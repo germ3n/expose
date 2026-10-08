@@ -9,14 +9,17 @@ Der Makler lädt eine einfache PDF mit den Eckdaten des Objekts hoch. Das Tool l
 ## 2. Zielgruppe
 
 - Immobilienmakler (Einzelmakler und Maklerbüros)
-- Markt: Deutschland, Sprache: Deutsch
+- Start-Markt: Deutschland. Pflichtangaben und rechtliche Hinweise im Exposé richten sich nach der **Region des Nutzers** (Land, im Profil gewählt), nicht nach der Sprache. Startregionen: **Deutschland, Spanien, England, USA und Australien**. Weitere kommen über Konfiguration dazu. Die Preise von expose.ai (30 €, Abos) sind in allen Regionen in Euro.
+- Sprachen: **Deutsch, Englisch und Spanisch** (weitere Sprachen später). Das gilt für die Oberfläche **und** für das Exposé. Die Sprache des Exposés wird pro Exposé gewählt und kann von der Oberflächensprache abweichen.
 
 ## 3. Geschäftsmodell
 
 - **Pay-per-Exposé:** 30 € pro Exposé. Bezahlt wird beim Download.
-- **Abonnement:** für Vielnutzer geplant. Details (Umfang, Stufen, Preis) sind noch offen.
-- **Bearbeitungen nach dem Kauf:** Ein gekauftes Exposé kann danach noch **3-mal bearbeitet** und jeweils erneut heruntergeladen werden.
-- **Wasserzeichen:** Die Vorschau ist immer mit einem Wasserzeichen versehen. Erst nach der Bezahlung ist das PDF ohne Wasserzeichen verfügbar.
+- **Abonnement:** für Vielnutzer, in drei Stufen: **Starter, Pro und Ultra**, monatlich oder jährlich. Bei Jahreszahlung gibt es einen Rabatt von **2 Monatspreisen** (zwei Monate gratis). Preise und Umfang (Exposés pro Monat) werden nachgetragen (Platzhalter: `TBD`). Nicht genutzte Exposés eines Monats **verfallen** am Ende des Abrechnungszeitraums.
+- **Umsatzsteuer:** Auf alle Preise fällt **19 % USt** an, die abgeführt wird (Stripe Tax). Alle Preise werden **netto** angezeigt („zzgl. 19 % USt“).
+- **Keine Bearbeitung nach dem Download:** Bearbeiten ist nur möglich, **bevor** das Exposé heruntergeladen wurde. Mit dem ersten Download ist es abgeschlossen und nicht mehr änderbar. Der Makler wird vor dem Kauf und vor dem Download ausdrücklich darauf hingewiesen.
+- **Wasserzeichen und Ansicht vor dem Kauf:** Vor der Bezahlung kann der Makler das Exposé im Browser als A4-Seiten ansehen, aber **immer nur mit Wasserzeichen**. Ein Download der Vorschau gibt es nicht. Erst nach der Bezahlung (oder mit Abo-Kontingent) ist das PDF ohne Wasserzeichen verfügbar.
+- **Speicherung:** Auch Einzelkäufer brauchen ein Konto (E-Mail-Anmeldung). **Abonnenten:** Exposés und Dateien bleiben dauerhaft gespeichert. Endet das Abo, werden sie **1 Monat später gelöscht**, mit Erinnerung per E-Mail. **Einzelkäufer ohne Abo:** Nach **6 Monaten Inaktivität** kommt eine E-Mail, dass das Konto **in 1 Monat gelöscht** wird. Meldet sich der Nutzer an, bleibt es bestehen.
 
 ## 4. Seitenstruktur
 
@@ -52,11 +55,12 @@ Ein Konto ist Pflicht, damit Makler zu ihren Exposés zurückkehren, sie bearbei
 
 Das Konto enthält:
 
-- **Exposé-Übersicht:** alle Exposés mit Status (Entwurf / gekauft), verbleibenden Bearbeitungen und Download-Möglichkeit
+- **Exposé-Übersicht:** alle Exposés mit Status (Entwurf / gekauft / heruntergeladen) und Download-Möglichkeit. Für Abonnenten dauerhaft, ohne Abo nur bis zum Ablauf der Speicherfrist.
 - **Makler-Profil:** Logo, Brand Color, Kontaktdaten, Foto und Impressum. Diese Angaben werden in jedes neue Exposé automatisch übernommen.
 - **Hausstil:** Der Makler kann sein gewähltes Design speichern (Layout-Stil, Farben, Schrift). Neue Exposés starten automatisch mit diesem Stil, damit alle Exposés eines Maklers einheitlich aussehen.
 - **Rechnungen:** Übersicht und Download aller Rechnungen
-- **Abo-Verwaltung:** sobald das Abo-Modell feststeht
+- **Abo-Verwaltung:** Plan (Starter / Pro / Ultra) wählen, wechseln und jederzeit kündigen, verbleibendes Monatskontingent sehen
+- **Sprache:** Oberflächensprache (Deutsch / Englisch / Spanisch) im Profil einstellbar
 
 ## 7. Exposé-Wizard
 
@@ -79,7 +83,7 @@ Ein Exposé wird über einen Wizard in 6 Schritten erstellt.
 - Alle Felder sind editierbar und können um weitere Angaben erweitert werden.
 - Alternativ ist auch eine Eingabe ganz ohne PDF möglich.
 
-**Pflichtfelder:**
+**Pflichtfelder** (Beispiel Region Deutschland, andere Regionen können abweichen):
 
 - Titel des Exposés
 - Objektart (z. B. Wohnung, Haus, Grundstück, Gewerbe)
@@ -119,6 +123,7 @@ Ein Exposé wird über einen Wizard in 6 Schritten erstellt.
 
 ### Schritt 4 – Texte
 
+- Der Makler wählt die **Sprache des Exposés** (Deutsch, Englisch, Spanisch). Vorbelegt ist die Oberflächensprache. Die Sprache gilt für die generierten Texte und alle festen Texte im Exposé.
 - Das Tool formuliert automatisch:
   - eine **Objektbeschreibung** auf Basis der Eckdaten
   - eine **Lagebeschreibung** auf Basis der Umfeldanalyse
@@ -157,18 +162,20 @@ Drei Möglichkeiten:
 
 ### Schritt 6 – Prüfen & Kaufen
 
-- Gesamtvorschau des Exposés (mit Wasserzeichen), Seite für Seite durchblätterbar
+- Gesamtansicht des Exposés als A4-Seiten im Browser (**immer mit Wasserzeichen**, ohne Download), Seite für Seite durchblätterbar
 - Prüfung auf Vollständigkeit: Fehlende Pflichtangaben werden aufgelistet und verlinken auf den passenden Schritt.
-- Bezahlung (30 €) bzw. Nutzung des Abos
+- Hinweis: Nach dem Download kann das Exposé nicht mehr bearbeitet werden.
+- Bezahlung (30 € netto zzgl. 19 % USt) bzw. Nutzung des Abo-Kontingents
 - Nach erfolgreicher Bezahlung: Download des Exposés als PDF (DIN A4) ohne Wasserzeichen
 - Rechnung wird automatisch erstellt und im Konto abgelegt.
 
 ## 8. Nach dem Kauf
 
-- Das gekaufte Exposé bleibt im Konto gespeichert.
-- Es kann **3-mal** bearbeitet und anschließend jeweils neu heruntergeladen werden.
-- Die Anzahl der verbleibenden Bearbeitungen ist jederzeit sichtbar.
-- Ist das Kontingent aufgebraucht, ist das Exposé nur noch herunterladbar, nicht mehr bearbeitbar.
+- Mit dem ersten Download ist das Exposé **abgeschlossen** und nicht mehr bearbeitbar. Es kann beliebig oft erneut heruntergeladen werden (solange es gespeichert ist).
+- Vor der Bezahlung und vor dem Download weist die Oberfläche deutlich darauf hin.
+- **Abonnenten:** Das Exposé bleibt dauerhaft im Konto gespeichert. Endet das Abo, werden alle Exposés und Dateien nach 1 Monat gelöscht. Der Nutzer wird vorher per E-Mail erinnert.
+- **Einzelkäufer ohne Abo:** Das Konto und die Exposés bleiben erhalten. Nach 6 Monaten Inaktivität erinnert eine E-Mail an die Löschung nach 1 weiterem Monat.
+- **Duplizieren:** Ein heruntergeladenes Exposé kann als neuer Entwurf kopiert und dann geändert werden. Das Duplikat zählt als neues Exposé (neuer Kauf bzw. Abo-Kontingent). Entschieden.
 
 ## 9. Das fertige Exposé
 
@@ -189,7 +196,4 @@ Drei Möglichkeiten:
 
 ## 10. Offene Punkte
 
-- Ausgestaltung des Abo-Modells (Umfang, Stufen, Preise, Bearbeitungsregeln im Abo)
-- Was gilt nach Ablauf der 3 Bearbeitungen (z. B. erneuter Kauf)?
-- Aufbewahrungsdauer von hochgeladenen PDFs und Bildern
-- Ob ein Konto mehrere Nutzer haben kann (Maklerbüro mit Team)
+Alle offenen Punkte (Abo-Preise, Löschfristen, netto/brutto u. a.) stehen in **`todo.md`**.

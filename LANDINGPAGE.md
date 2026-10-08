@@ -310,24 +310,25 @@ Aufbau im Gumloop-Stil: Text links, Produkt-Ausschnitt rechts, von Block zu Bloc
 **Subline:**
 > Erstellen Sie Ihr Exposé kostenlos mit Live-Vorschau. Bezahlt wird erst beim Download.
 
-**Umschalter:** Monatlich / Jährlich `[PLATZHALTER: Rabatt bei jährlicher Zahlung, z. B. „2 Monate gratis“]`
+**Umschalter:** Monatlich / Jährlich **Bei jährlicher Zahlung 2 Monate gratis** (Jahrespreis = 10 × Monatspreis)
 
-| | **Einzel-Exposé** | **`[PLATZHALTER: Paketname, z. B. Professional]`** ⭐ Beliebt | **`[PLATZHALTER: Paketname, z. B. Büro]`** |
-|---|---|---|---|
-| Für | Gelegentliche Vermarktung | `[PLATZHALTER: Zielgruppe, z. B. aktive Einzelmakler]` | `[PLATZHALTER: Zielgruppe, z. B. Maklerbüros mit Team]` |
-| Preis | **30 €** pro Exposé | `[PLATZHALTER: Preis]` / Monat | `[PLATZHALTER: Preis]` / Monat |
-| Exposés | 1 | `[PLATZHALTER: Anzahl]` pro Monat | `[PLATZHALTER: Anzahl / unbegrenzt]` |
-| Preis pro Exposé | 30 € | `[PLATZHALTER: rechnerisch]` | `[PLATZHALTER: rechnerisch]` |
-| Bearbeitungen nach Kauf | 3 | `[PLATZHALTER]` | `[PLATZHALTER]` |
-| Lageanalyse & KI-Texte | ✓ | ✓ | ✓ |
-| Hausstil speichern | ✓ | ✓ | ✓ |
-| Nutzer | 1 | 1 | `[PLATZHALTER: Anzahl]` |
-| `[PLATZHALTER: weitere Abo-Vorteile]` | – | ✓ | ✓ |
-| Button | `Exposé erstellen` | **`Jetzt starten`** | `Jetzt starten` / `Kontakt aufnehmen` |
+| | **Einzel-Exposé** | **Starter** | **Pro** ⭐ Empfohlen | **Ultra** |
+|---|---|---|---|---|
+| Für | Gelegentliche Vermarktung | `[PLATZHALTER: Zielgruppe]` | `[PLATZHALTER: Zielgruppe]` | `[PLATZHALTER: Zielgruppe]` |
+| Preis | **30 €** netto pro Exposé | `TBD` / Monat | `TBD` / Monat | `TBD` / Monat |
+| Exposés | 1 | `TBD` pro Monat | `TBD` pro Monat | `TBD` pro Monat |
+| Preis pro Exposé | 30 € | `TBD` | `TBD` | `TBD` |
+| Nicht genutzte Exposés | – | verfallen am Monatsende | verfallen am Monatsende | verfallen am Monatsende |
+| Speicherung | bis 6 Monate Inaktivität | dauerhaft (solange Abo aktiv) | dauerhaft (solange Abo aktiv) | dauerhaft (solange Abo aktiv) |
+| Lageanalyse & KI-Texte | ✓ | ✓ | ✓ | ✓ |
+| Sprachen (DE / EN / ES) | ✓ | ✓ | ✓ | ✓ |
+| Hausstil speichern | ✓ | ✓ | ✓ | ✓ |
+| Nutzer | 1 | 1 | 1 | 1 |
+| Button | `Exposé erstellen` | `Jetzt starten` | **`Jetzt starten`** | `Jetzt starten` |
 
 **Unter der Tabelle:**
-> ✓ Keine Kreditkarte für den Start · ✓ Abo jederzeit kündbar `[PLATZHALTER: Kündigungsfrist]` · ✓ Rechnung mit ausgewiesener MwSt.
-> Alle Preise `[PLATZHALTER: zzgl. / inkl.]` MwSt.
+> ✓ Keine Kreditkarte für den Start · ✓ Abo jederzeit kündbar · ✓ Rechnung mit ausgewiesener MwSt.
+> Alle Preise netto, zzgl. 19 % MwSt.
 
 **Psychologie:**
 - *Risikoumkehr* als Headline: das stärkste Argument des Geschäftsmodells.
@@ -349,7 +350,7 @@ Aufbau im Gumloop-Stil: Text links, Produkt-Ausschnitt rechts, von Block zu Bloc
 | **Muss ich vorher bezahlen?** | Nein. Sie erstellen Ihr Exposé kostenlos und sehen es vollständig in der Vorschau. Bezahlt wird erst beim Download. |
 | **Welche PDFs kann ich hochladen?** | Jede PDF mit Objektdaten, zum Beispiel Exporte aus Ihrer Maklersoftware. `[PLATZHALTER: unterstützte Formate / Einschränkungen, z. B. Scans]` Sie können die Daten auch direkt eintippen. |
 | **Was, wenn Daten falsch erkannt werden?** | Alle Felder sind editierbar. Automatisch erkannte Werte sind markiert, damit Sie sie schnell prüfen können. |
-| **Kann ich das Exposé nach dem Kauf noch ändern?** | Ja, jedes gekaufte Exposé können Sie 3-mal bearbeiten und erneut herunterladen. |
+| **Kann ich das Exposé nach dem Kauf noch ändern?** | Bis zum Download können Sie Ihr Exposé beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist es abgeschlossen und nicht mehr änderbar. |
 | **Muss die genaue Adresse im Exposé stehen?** | Nein. Die Adresse wird für die Lageanalyse genutzt. Im Exposé können Sie sie ausblenden und nur Ort bzw. Stadtteil anzeigen. |
 | **Sind die Pflichtangaben enthalten?** | Ja, Energieausweis-Angaben nach GEG und Provisionsangaben sind fester Bestandteil. |
 | **Gehören mir die Texte und das Exposé?** | `[PLATZHALTER: Nutzungsrechte klären und Antwort formulieren]` |
