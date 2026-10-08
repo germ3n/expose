@@ -7,6 +7,7 @@ const mockMode = process.env.NEXT_PUBLIC_MOCK_API === "1";
 const apiUrl = (process.env.API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
+  output: "standalone", // minimal self-contained server for the Docker image
   turbopack: {
     rules: {
       "*.css": {
