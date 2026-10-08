@@ -1,0 +1,105 @@
+variable "project_id" {
+  type        = string
+  description = "GCP project id"
+}
+
+variable "region" {
+  type        = string
+  default     = "europe-west3"
+  description = "Region for Cloud Run, Cloud SQL, GCS, Cloud Tasks and Scheduler"
+}
+
+variable "domain" {
+  type        = string
+  description = "Public domain served by the load balancer, e.g. expose.example.com (no scheme)"
+}
+
+variable "image_tag" {
+  type        = string
+  default     = "latest"
+  description = "Tag of the api/worker/web images in Artifact Registry (deploy.sh passes the git sha)"
+}
+
+variable "app_secrets" {
+  type        = map(string)
+  default     = {}
+  sensitive   = true
+  description = <<-E
+    Third-party secrets stored in Secret Manager and injected as env vars. Supported keys:
+    OPENAI_API_KEY, GOOGLE_MAPS_API_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
+    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD. Unset keys keep the app on its fakes.
+  E
+  validation {
+    condition = alltrue([for k in nonsensitive(keys(var.app_secrets)) : contains([
+      "OPENAI_API_KEY", "GOOGLE_MAPS_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET",
+      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD",
+    ], k)])
+    error_message = "app_secrets contains an unsupported key."
+  }
+}
+
+variable "app_env" {
+  type        = map(string)
+  default     = {}
+  description = "Extra non-secret env vars for api, worker and jobs (e.g. OPENAI_MODEL_EXTRACT, STRIPE_PRICE_ID_EXPOSE, SMTP_HOST, SMTP_USER, MAIL_FROM)."
+}
+
+variable "next_public_google_maps_key" {
+  type        = string
+  default     = ""
+  description = "Only used by deploy.sh as a web build arg (it is public by design; restrict it by HTTP referrer)"
+}
+
+variable "db_tier" {
+  type    = string
+  default = "db-g1-small"
+}
+
+variable "db_high_availability" {
+  type    = bool
+  default = false
+}
+
+variable "api_min_instances" {
+  type    = number
+  default = 0
+}
+
+variable "api_max_instances" {
+  type    = number
+  default = 10
+}
+
+variable "web_min_instances" {
+  type    = number
+  default = 0
+}
+
+variable "web_max_instances" {
+  type    = number
+  default = 10
+}
+
+variable "worker_max_instances" {
+  type        = number
+  default     = 5
+  description = "Each worker instance holds DB connections and a Chromium; keep this low"
+}
+
+variable "enable_cdn" {
+  type        = bool
+  default     = false
+  description = "Cloud CDN on the web backend (respects Cache-Control from Next.js)"
+}
+
+variable "armor_rate_limit_per_minute" {
+  type        = number
+  default     = 600
+  description = "Cloud Armor per-IP request limit across the whole site"
+}
+
+variable "deletion_protection" {
+  type        = bool
+  default     = true
+  description = "Protects the Cloud SQL instance and bucket from terraform destroy"
+}

@@ -1,7 +1,9 @@
-"""Task queue interface. Inline (tests), in-process threads (dev), Cloud Tasks (prod stub)."""
+"""Task queue interface. Inline (tests), in-process threads (dev), Cloud Tasks (prod)."""
 from abc import ABC, abstractmethod
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+
+from app.config import Settings
 
 
 class TaskQueue(ABC):
@@ -27,7 +29,36 @@ class ThreadTaskQueue(TaskQueue):
 
 
 class CloudTasksQueue(TaskQueue):
-    """Stub: would create an HTTP task targeting the worker service (POST /internal/jobs/{id}/run)."""
+    """Creates an HTTP task that calls POST {worker_url}/internal/jobs/{id}/run with an OIDC token.
+
+    The worker Cloud Run service requires IAM auth, so only `tasks_service_account` may invoke it.
+    The task name is derived from the job id, which makes enqueueing idempotent."""
+
+    def __init__(self, s: Settings):
+        from google.cloud import tasks_v2  # type: ignore[import-not-found]
+
+        if not (s.gcp_project and s.gcp_location and s.worker_url and s.tasks_service_account):
+            raise RuntimeError("cloud_tasks needs GCP_PROJECT, GCP_LOCATION, WORKER_URL and TASKS_SERVICE_ACCOUNT")
+        self._tasks = tasks_v2
+        self._client = tasks_v2.CloudTasksClient()
+        self._parent = self._client.queue_path(s.gcp_project, s.gcp_location, s.cloud_tasks_queue)
+        self._worker_url = s.worker_url.rstrip("/")
+        self._service_account = s.tasks_service_account
 
     def enqueue(self, job_id: str) -> None:
-        raise NotImplementedError("Cloud Tasks queue is not implemented yet; use TASK_QUEUE=thread")
+        from google.api_core.exceptions import AlreadyExists  # type: ignore[import-not-found]
+
+        t = self._tasks
+        task = t.Task(
+            name=f"{self._parent}/tasks/job-{job_id}",
+            http_request=t.HttpRequest(
+                http_method=t.HttpMethod.POST,
+                url=f"{self._worker_url}/internal/jobs/{job_id}/run",
+                oidc_token=t.OidcToken(service_account_email=self._service_account, audience=self._worker_url),
+            ),
+            dispatch_deadline={"seconds": 900},
+        )
+        try:
+            self._client.create_task(parent=self._parent, task=task)
+        except AlreadyExists:
+            pass

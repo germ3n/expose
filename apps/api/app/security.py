@@ -2,19 +2,21 @@
 import hashlib
 import hmac
 import secrets
-import threading
 import time
-from collections import defaultdict, deque
 from urllib.parse import urlparse
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 from fastapi import Request
+from sqlalchemy import delete, select, update
+from sqlalchemy.exc import IntegrityError
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
 from app.config import get_settings
+from app.db import get_sessionmaker
 from app.errors import ApiError, error_body
+from app.models import RateLimitCounter
 
 _hasher = PasswordHasher()  # argon2id by default
 _DUMMY_HASH = _hasher.hash("dummy-password-for-timing")
@@ -64,36 +66,60 @@ def check_render_token(expose_id: str, token: str | None) -> bool:
     return hmac.compare_digest(expected, sig)
 
 
-# ---- rate limiting (in-process sliding window; Cloud Armor is the outer layer) --------------
+# ---- rate limiting (fixed-window counters in the DB so all instances share them; Cloud Armor is the outer layer) --
 class RateLimiter:
-    def __init__(self) -> None:
-        self._hits: dict[str, deque[float]] = defaultdict(deque)
-        self._lock = threading.Lock()
-
     def check(self, key: str, limit: int, window: float = 60.0) -> None:
-        now = time.monotonic()
-        with self._lock:
-            q = self._hits[key]
-            while q and q[0] <= now - window:
-                q.popleft()
-            if len(q) >= limit:
-                raise ApiError(429, "rate_limited", "too many requests")
-            q.append(now)
+        key = key[:128]
+        ws = int(time.time() // window)
+        with get_sessionmaker()() as db:
+            bump = update(RateLimitCounter).where(
+                RateLimitCounter.key == key, RateLimitCounter.window_start == ws
+            ).values(count=RateLimitCounter.count + 1)
+            if db.execute(bump).rowcount == 0:
+                try:
+                    db.add(RateLimitCounter(key=key, window_start=ws, count=1))
+                    db.flush()
+                except IntegrityError:  # another instance created the row first
+                    db.rollback()
+                    db.execute(bump)
+            count = db.scalar(select(RateLimitCounter.count).where(
+                RateLimitCounter.key == key, RateLimitCounter.window_start == ws))
+            db.commit()
+        if (count or 0) > limit:
+            raise ApiError(429, "rate_limited", "too many requests")
+
+    def purge_expired(self, window: float = 60.0, keep_windows: int = 10) -> int:
+        cutoff = int(time.time() // window) - keep_windows
+        with get_sessionmaker()() as db:
+            n = db.execute(delete(RateLimitCounter).where(RateLimitCounter.window_start < cutoff)).rowcount
+            db.commit()
+        return n
 
     def reset(self) -> None:
-        with self._lock:
-            self._hits.clear()
+        with get_sessionmaker()() as db:
+            db.execute(delete(RateLimitCounter))
+            db.commit()
 
 
 rate_limiter = RateLimiter()
+
+
+def client_ip(request: Request) -> str:
+    """Client address. Behind the load balancer `trusted_proxy_hops` > 0 selects the X-Forwarded-For entry
+    appended by our own infrastructure (counted from the right); earlier entries are client-controlled."""
+    hops = get_settings().trusted_proxy_hops
+    if hops > 0:
+        parts = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+        if len(parts) >= hops:
+            return parts[-hops]
+    return request.client.host if request.client else "unknown"
 
 
 def auth_rate_limit(name: str):
     """FastAPI dependency factory limiting an auth endpoint per client IP."""
 
     def dep(request: Request) -> None:
-        ip = request.client.host if request.client else "unknown"
-        rate_limiter.check(f"{name}:{ip}", get_settings().auth_rate_limit_per_minute)
+        rate_limiter.check(f"{name}:{client_ip(request)}", get_settings().auth_rate_limit_per_minute)
 
     return dep
 

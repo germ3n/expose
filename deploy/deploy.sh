@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Build, push and roll out all services:  deploy/deploy.sh [image-tag]
+# Needs: gcloud (logged in: `gcloud auth login && gcloud auth application-default login`), terraform, docker buildx.
+# Settings come from deploy/terraform/terraform.tfvars (copy terraform.tfvars.example).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+TF="$ROOT/deploy/terraform"
+TAG="${1:-$(git -C "$ROOT" rev-parse --short HEAD)}"
+
+cd "$TF"
+terraform init -input=false >/dev/null
+tfvar() { echo "var.$1" | terraform console | tr -d '"'; }
+PROJECT="$(tfvar project_id)"; REGION="$(tfvar region)"; DOMAIN="$(tfvar domain)"
+MAPS_KEY="$(tfvar next_public_google_maps_key)"
+REGISTRY="$REGION-docker.pkg.dev/$PROJECT/expose"
+APPLY=(terraform apply -input=false -var "image_tag=$TAG")
+
+echo "==> 1/4 base infrastructure (APIs, Artifact Registry)"
+"${APPLY[@]}" -target=google_project_service.apis -target=google_artifact_registry_repository.main
+gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+
+echo "==> 2/4 build and push images ($TAG)"
+docker buildx build --platform linux/amd64 --push --target api    -t "$REGISTRY/api:$TAG"    "$ROOT/apps/api"
+docker buildx build --platform linux/amd64 --push --target worker -t "$REGISTRY/worker:$TAG" "$ROOT/apps/api"
+docker buildx build --platform linux/amd64 --push -t "$REGISTRY/web:$TAG" \
+  --build-arg "API_URL=https://$DOMAIN" \
+  --build-arg "NEXT_PUBLIC_APP_URL=https://$DOMAIN" \
+  --build-arg "NEXT_PUBLIC_GOOGLE_MAPS_KEY=$MAPS_KEY" \
+  "$ROOT/apps/web"
+
+echo "==> 3/4 database migrations (before the new revisions receive traffic)"
+"${APPLY[@]}" -target=google_cloud_run_v2_job.job
+gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" --wait
+
+echo "==> 4/4 roll out services, load balancer, scheduler"
+"${APPLY[@]}"
+terraform output

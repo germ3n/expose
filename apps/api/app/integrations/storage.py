@@ -59,27 +59,39 @@ class LocalStorage(Storage):
 
 
 class GcsStorage(Storage):
-    """Google Cloud Storage implementation (untested stub; needs the `gcs` extra and ADC credentials)."""
+    """Google Cloud Storage (needs the `gcp` extra; credentials via ADC, i.e. the Cloud Run service account)."""
 
     def __init__(self, bucket: str):
         from google.cloud import storage  # type: ignore[import-not-found]
 
+        if not bucket:
+            raise RuntimeError("STORAGE_BACKEND=gcs needs GCS_BUCKET")
         self._bucket = storage.Client().bucket(bucket)
 
+    @staticmethod
+    def _key(key: str) -> str:
+        if not _SAFE_KEY.match(key) or ".." in key.split("/"):
+            raise ValueError("invalid storage key")
+        return key
+
     def put(self, key: str, data: bytes, content_type: str) -> None:
-        self._bucket.blob(key).upload_from_string(data, content_type=content_type)
+        self._bucket.blob(self._key(key)).upload_from_string(data, content_type=content_type)
 
     def get(self, key: str) -> bytes:
-        return self._bucket.blob(key).download_as_bytes()
+        return self._bucket.blob(self._key(key)).download_as_bytes()
 
     def delete(self, key: str) -> None:
-        blob = self._bucket.blob(key)
-        if blob.exists():
-            blob.delete()
+        from google.api_core.exceptions import NotFound  # type: ignore[import-not-found]
+
+        try:
+            self._bucket.blob(self._key(key)).delete()
+        except NotFound:
+            pass
 
     def delete_prefix(self, prefix: str) -> None:
-        for blob in self._bucket.list_blobs(prefix=prefix):
+        # trailing slash: "users/1" must not match "users/10/..." (same semantics as LocalStorage)
+        for blob in list(self._bucket.list_blobs(prefix=self._key(prefix.rstrip("/")) + "/")):
             blob.delete()
 
     def exists(self, key: str) -> bool:
-        return self._bucket.blob(key).exists()
+        return self._bucket.blob(self._key(key)).exists()

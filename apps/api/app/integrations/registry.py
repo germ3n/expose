@@ -6,7 +6,7 @@ from app.config import Settings, get_settings
 from app.integrations.google_maps import FakeMapsClient, GoogleMapsClient, MapsClient
 from app.integrations.mailer import LogMailer, Mailer, SmtpMailer
 from app.integrations.openai_client import AiClient, FakeAiClient, OpenAiClient
-from app.integrations.pdf_render import FakePdfRenderer, PdfRenderer, PlaywrightPdfRenderer
+from app.integrations.pdf_render import FakePdfRenderer, PdfRenderer, PlaywrightPdfRenderer, RemotePdfRenderer
 from app.integrations.storage import GcsStorage, LocalStorage, Storage
 from app.integrations.stripe_client import FakeStripeGateway, RealStripeGateway, StripeGateway
 from app.integrations.taskqueue import CloudTasksQueue, InlineTaskQueue, TaskQueue, ThreadTaskQueue
@@ -23,6 +23,14 @@ class Integrations:
     queue: TaskQueue
 
 
+def build_pdf_renderer(s: Settings) -> PdfRenderer:
+    if s.pdf_renderer == "playwright":
+        return PlaywrightPdfRenderer(s)
+    if s.pdf_renderer == "remote":
+        return RemotePdfRenderer(s)
+    return FakePdfRenderer()
+
+
 def build_integrations(s: Settings) -> Integrations:
     from app.services.jobs import run_job  # late import: services depend on integrations
 
@@ -35,7 +43,7 @@ def build_integrations(s: Settings) -> Integrations:
     if s.task_queue == "inline":
         queue: TaskQueue = InlineTaskQueue(run_job)
     elif s.task_queue == "cloud_tasks":
-        queue = CloudTasksQueue()
+        queue = CloudTasksQueue(s)
     else:
         queue = ThreadTaskQueue(run_job)
     return Integrations(
@@ -46,7 +54,7 @@ def build_integrations(s: Settings) -> Integrations:
         stripe=RealStripeGateway(s) if s.stripe_secret_key else FakeStripeGateway(s),
         storage=storage,
         mailer=mailer,
-        pdf=PlaywrightPdfRenderer(s) if s.pdf_renderer == "playwright" else FakePdfRenderer(),
+        pdf=build_pdf_renderer(s),
         queue=queue,
     )
 

@@ -38,10 +38,10 @@ def fresh_env(tmp_path):
     get_settings.cache_clear()
     reset_db_caches()
     set_integrations(None)
-    rate_limiter.reset()
     eng = get_engine()
     Base.metadata.drop_all(eng)
     Base.metadata.create_all(eng)
+    rate_limiter.reset()
     with get_sessionmaker()() as db:
         for i, n in enumerate(["starter", "pro", "ultra"], 1):
             db.add(Plan(name=n, sort_order=i))

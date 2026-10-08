@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     password_reset_minutes: int = 60
     auth_rate_limit_per_minute: int = 10
+    # Number of trusted proxies appended to X-Forwarded-For (0 = use the socket peer). Behind the Google
+    # external HTTPS LB: 2 (client IP, LB address). Verify with a request log before relying on it.
+    trusted_proxy_hops: int = 0
     render_token_ttl_seconds: int = 300
 
     # --- OpenAI ----------------------------------------------------------------
@@ -61,8 +64,17 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_password: str = ""
-    pdf_renderer: str = "fake"  # fake | playwright
+    pdf_renderer: str = "fake"  # fake | playwright | remote
     task_queue: str = "thread"  # thread | inline | cloud_tasks
+
+    # --- GCP (prod) ----------------------------------------------------------------
+    # api: public API only; worker: also serves /internal/* (jobs, PDF rendering); all: dev default
+    service_role: str = "all"
+    gcp_project: str = ""
+    gcp_location: str = ""  # Cloud Tasks region
+    cloud_tasks_queue: str = "jobs"
+    worker_url: str = ""  # base URL of the worker Cloud Run service (task target, remote PDF renderer)
+    tasks_service_account: str = ""  # SA whose OIDC token Cloud Tasks attaches (needs run.invoker on the worker)
     max_upload_mb: int = 20
     max_image_mb: int = 15
     max_photos_per_expose: int = 60

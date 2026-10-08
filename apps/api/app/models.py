@@ -233,3 +233,12 @@ class AccountReminder(Base):
     ref: Mapped[str] = mapped_column(String(32))  # ISO date of last login / subscription end
     sent_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     deletion_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+
+class RateLimitCounter(Base):
+    """Fixed-window request counters shared by all instances (see security.RateLimiter)."""
+
+    __tablename__ = "rate_limit_counters"
+    key: Mapped[str] = mapped_column(String(128), primary_key=True)
+    window_start: Mapped[int] = mapped_column(Integer, primary_key=True)  # unix time // window
+    count: Mapped[int] = mapped_column(Integer, default=0)

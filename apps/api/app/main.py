@@ -6,7 +6,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import get_settings
 from app.errors import install_error_handlers
-from app.routers import auth, exposes, misc, profile
+from app.routers import auth, exposes, internal, misc, profile
 from app.security import CsrfOriginMiddleware
 
 
@@ -29,6 +29,8 @@ def create_app() -> FastAPI:
                        allow_methods=["*"], allow_headers=["*"])
     for r in (auth.router, profile.router, exposes.router, misc.router):
         app.include_router(r, prefix="/api")
+    if s.service_role in ("worker", "all"):
+        app.include_router(internal.router)
     return app
 
 

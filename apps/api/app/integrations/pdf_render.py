@@ -1,9 +1,13 @@
 """PDF rendering. Real: headless Chromium opens the frontend route /render/{id}?token=...; fake: reportlab."""
 import io
+import time
 from abc import ABC, abstractmethod
 from xml.sax.saxutils import escape
 
+import httpx
+
 from app.config import Settings
+from app.errors import ApiError
 
 
 class PdfRenderer(ABC):
@@ -29,6 +33,37 @@ class PlaywrightPdfRenderer(PdfRenderer):
                 return page.pdf(format="A4", print_background=True, prefer_css_page_size=True)
             finally:
                 browser.close()
+
+
+_METADATA_ID_TOKEN = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity"
+
+
+class RemotePdfRenderer(PdfRenderer):
+    """Delegates to the worker service (POST /internal/render), which has Chromium. Authenticates with the
+    Cloud Run service account's ID token from the metadata server; the worker requires IAM invocation."""
+
+    def __init__(self, s: Settings):
+        self.worker_url = s.worker_url.rstrip("/")
+        self._token: tuple[str, float] | None = None
+
+    def _id_token(self) -> str:
+        if self._token and self._token[1] > time.monotonic():
+            return self._token[0]
+        r = httpx.get(_METADATA_ID_TOKEN, params={"audience": self.worker_url, "format": "full"},
+                      headers={"Metadata-Flavor": "Google"}, timeout=5)
+        r.raise_for_status()
+        self._token = (r.text, time.monotonic() + 30 * 60)  # tokens live for 1h
+        return r.text
+
+    def render(self, *, expose_id: str, token: str, payload: dict) -> bytes:
+        try:
+            r = httpx.post(f"{self.worker_url}/internal/render", timeout=120,
+                           headers={"Authorization": f"Bearer {self._id_token()}"},
+                           json={"expose_id": expose_id, "token": token, "payload": payload})
+            r.raise_for_status()
+        except httpx.HTTPError as exc:
+            raise ApiError(502, "render_failed") from exc
+        return r.content
 
 
 class FakePdfRenderer(PdfRenderer):

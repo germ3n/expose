@@ -4,6 +4,7 @@ import json
 
 from app.db import get_sessionmaker
 from app.repositories import billing as billing_repo
+from app.security import rate_limiter
 from app.services.cleanup import run_cleanup
 
 
@@ -21,7 +22,8 @@ def main() -> None:
     with get_sessionmaker()() as db:
         if args.cmd == "cleanup":
             report = run_cleanup(db)
-            print(json.dumps({"mails": report.mails, "deleted": report.deleted}, indent=2))
+            purged = rate_limiter.purge_expired()
+            print(json.dumps({"mails": report.mails, "deleted": report.deleted, "rate_limit_rows_purged": purged}, indent=2))
         else:
             plan = billing_repo.get_plan_by_name(db, args.name)
             if plan is None:

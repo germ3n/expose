@@ -1,0 +1,43 @@
+# Deploying to Google Cloud
+
+```
+Internet ── Global HTTPS LB (managed cert, Cloud Armor, http→https)
+             ├─ /api/*  → Cloud Run  expose-api     (ingress: LB only)
+             └─ /*      → Cloud Run  expose-web     (ingress: LB only)
+
+expose-api ──► expose-worker   POST /internal/render  (PDF, Chromium; IAM ID token)
+expose-api ──► Cloud Tasks ──► expose-worker  POST /internal/jobs/{id}/run  (OIDC)
+Cloud Scheduler (daily) ──► Cloud Run job expose-cleanup     (retention mails/deletion)
+deploy.sh ──► Cloud Run job expose-migrate                    (alembic upgrade head)
+api / worker / jobs ──► Cloud SQL MySQL 8 (connector socket), GCS bucket (uploads + PDFs), Secret Manager
+```
+
+The worker is the API image plus Chromium (`--target worker`). It requires IAM invocation; only the API and
+Cloud Tasks service accounts may call it. Chromium opens `https://<domain>/render/{id}?token=…` through the LB.
+
+## First deploy
+
+1. `cp terraform/terraform.tfvars.example terraform/terraform.tfvars`, fill in project, domain and secrets.
+2. `gcloud auth login && gcloud auth application-default login && gcloud config set project <id>`
+3. `deploy/deploy.sh` (tag defaults to the git sha). It applies the base infra, builds and pushes the three
+   images (linux/amd64), runs the migration job, then applies everything else.
+4. Point an `A` record for the domain at `terraform output lb_ip`. The managed certificate becomes active
+   within about an hour of DNS resolving.
+5. Configure the outputs `stripe_webhook_url` (Stripe dashboard) and `google_oauth_redirect_uri` (Google OAuth client).
+6. Plans are seeded with TBD values: set them with the CLI inside a job or from a workstation connected via the
+   Cloud SQL Auth Proxy (`python -m app.cli set-plan …`).
+
+Every later release is just `deploy/deploy.sh`.
+
+## Things to verify after the first deploy
+
+- **Client IP for rate limiting.** `TRUSTED_PROXY_HOPS=2` assumes `X-Forwarded-For` ends in `<client>, <LB ip>`.
+  Check a request log from the API service; if the client IP is at another position, adjust `backend_env` in `run.tf`.
+- **Org policy.** If `allUsers` invoker bindings are blocked (domain restricted sharing), the LB cannot reach api/web.
+- **State.** Add a GCS backend to `versions.tf` before more than one person applies.
+- Cloud SQL and the bucket have `deletion_protection` on; set `deletion_protection = false` to destroy.
+
+## Not covered
+
+Terraform was validated (`terraform validate`) but not applied against a real project here. No monitoring or alert
+policies yet; Cloud Run and LB logs are enabled by default.
