@@ -1,0 +1,64 @@
+"use client";
+
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { formatCurrency } from "@/lib/format";
+import { siteConfig } from "@/lib/site-config";
+import type { BillingInterval, Locale } from "@/lib/types";
+import { BillingToggle } from "@/components/common/BillingToggle";
+import { PlanCard } from "@/components/common/PlanCard";
+import { StartCta } from "./StartCta";
+import { Section, SectionHead } from "./Section";
+
+const PLANS = ["starter", "pro", "ultra"] as const;
+
+/** Pricing: single exposé (30 EUR net) plus Starter/Pro/Ultra (prices TBD) with interval toggle. */
+export function PricingSection() {
+  const t = useTranslations("pricing");
+  const locale = useLocale() as Locale;
+  const [interval, setInterval] = useState<BillingInterval>("month");
+  const vat = { vat: siteConfig.vatPercent };
+
+  return (
+    <Section id="pricing">
+      <SectionHead eyebrow={t("eyebrow")} title={t("title")} lead={t("subtitle")} />
+      <BillingToggle
+        className="mb-8"
+        value={interval}
+        onChange={setInterval}
+        labels={{ month: t("monthly"), year: t("yearly"), yearHint: t("yearlyHint"), group: t("intervalLabel") }}
+      />
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <PlanCard
+          name={t("single.name")}
+          audience={t("single.audience")}
+          price={formatCurrency(siteConfig.singlePriceNet, "EUR", locale)}
+          priceNote={t("single.note")}
+          perExpose={t("single.per")}
+          features={[t("single.f1"), t("single.f2"), t("featuresCommon"), t("single.f3")]}
+          cta={<StartCta label={t("single.cta")} variant="outline" arrow={false} />}
+        />
+        {PLANS.map((p) => (
+          <PlanCard
+            key={p}
+            name={t(`plans.${p}.name`)}
+            audience={t(`plans.${p}.audience`)}
+            price={t("tbd")}
+            priceNote={interval === "month" ? t("perMonth") : t("perYear")}
+            perExpose={t("perExposeTbd")}
+            features={[t("quotaTbd"), t("expiresNote"), t("storageSub"), t("featuresCommon")]}
+            featured={p === "pro"}
+            badge={p === "pro" ? t("recommended") : undefined}
+            cta={<StartCta label={t("planCta")} variant={p === "pro" ? "secondary" : "default"} arrow={false} />}
+          />
+        ))}
+      </div>
+      <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-600">
+        <li>{t("below1")}</li>
+        <li>{t("below2")}</li>
+        <li>{t("below3")}</li>
+      </ul>
+      <p className="mt-3 text-sm font-medium">{t("vatNote", vat)}</p>
+    </Section>
+  );
+}

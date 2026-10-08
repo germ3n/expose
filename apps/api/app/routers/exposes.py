@@ -1,0 +1,181 @@
+from fastapi import APIRouter, Depends, Form, Query, Response, UploadFile
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.db import get_db
+from app.deps import FileUpload, current_user, optional_user, read_upload
+from app.errors import ApiError
+from app.models import User
+from app.repositories import exposes as repo
+from app.repositories import users as users_repo
+from app.routers.profile import image_response
+from app.schemas import (
+    CheckoutOut,
+    ErrorResponse,
+    ExposeCreate,
+    ExposeOut,
+    ExposePatch,
+    ExposeSummary,
+    FileOrderIn,
+    FileOut,
+    JobRef,
+    PreviewOut,
+    RenderOut,
+    TextGenerateIn,
+)
+from app.security import check_render_token
+from app.services import billing, downloads, extraction, files, location, texts
+from app.services import exposes as svc
+
+router = APIRouter(tags=["exposes"])
+ERR = {404: {"model": ErrorResponse}, 409: {"model": ErrorResponse}}
+PDF = {200: {"content": {"application/pdf": {}}}, 402: {"model": ErrorResponse}, 409: {"model": ErrorResponse}}
+
+
+def _pdf(content: bytes, filename: str) -> Response:
+    return Response(content, media_type="application/pdf", headers={
+        "Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff"})
+
+
+@router.get("/exposes", response_model=list[ExposeSummary])
+def list_exposes(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return [svc.summary(db, e) for e in repo.list_for_user(db, user.id)]
+
+
+@router.post("/exposes", status_code=201, response_model=ExposeOut)
+def create_expose(body: ExposeCreate | None = None, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    e = svc.create(db, user, body.language if body else None)
+    return svc.to_out(db, e)
+
+
+@router.get("/exposes/{expose_id}", response_model=ExposeOut, responses=ERR)
+def get_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return svc.to_out(db, svc.get_owned(db, user, expose_id))
+
+
+@router.patch("/exposes/{expose_id}", response_model=ExposeOut, responses=ERR)
+def patch_expose(expose_id: str, body: ExposePatch, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    e = svc.get_owned(db, user, expose_id)
+    svc.patch(db, user, e, body)
+    return svc.to_out(db, e)
+
+
+@router.delete("/exposes/{expose_id}", status_code=204, responses=ERR)
+def delete_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    svc.delete(db, svc.get_owned(db, user, expose_id))
+    return Response(status_code=204)
+
+
+@router.post("/exposes/{expose_id}/duplicate", status_code=201, response_model=ExposeOut, responses=ERR)
+def duplicate_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return svc.to_out(db, svc.duplicate(db, user, svc.get_owned(db, user, expose_id)))
+
+
+# ---- async jobs -------------------------------------------------------------------------------------
+@router.post("/exposes/{expose_id}/source-pdf", response_model=JobRef, responses=ERR)
+def upload_source_pdf(expose_id: str, file: UploadFile = FileUpload, user: User = Depends(current_user),
+                      db: Session = Depends(get_db)):
+    e = svc.get_owned(db, user, expose_id)
+    svc.ensure_editable(e)
+    data = read_upload(file, get_settings().max_upload_mb * 1024 * 1024)
+    return JobRef(job_id=extraction.upload_source_pdf(db, user, e, data, file.filename))
+
+
+@router.post("/exposes/{expose_id}/location/analyze", response_model=JobRef,
+             responses={**ERR, 429: {"model": ErrorResponse}})
+def analyze_location(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return JobRef(job_id=location.request_analysis(db, user, svc.get_owned(db, user, expose_id)))
+
+
+@router.post("/exposes/{expose_id}/texts/generate", response_model=JobRef, responses=ERR)
+def generate_texts(expose_id: str, body: TextGenerateIn, user: User = Depends(current_user),
+                   db: Session = Depends(get_db)):
+    return JobRef(job_id=texts.request_generation(db, user, svc.get_owned(db, user, expose_id), body))
+
+
+# ---- files -------------------------------------------------------------------------------------------
+@router.post("/exposes/{expose_id}/files", response_model=FileOut, status_code=200, responses=ERR)
+def upload_expose_file(expose_id: str, file: UploadFile = FileUpload, kind: str = Form(...),
+                       user: User = Depends(current_user), db: Session = Depends(get_db)):
+    e = svc.get_owned(db, user, expose_id)
+    svc.ensure_editable(e)
+    data = read_upload(file, get_settings().max_image_mb * 1024 * 1024)
+    return files.add_expose_image(db, user, e, kind, data, file.filename)
+
+
+@router.patch("/exposes/{expose_id}/files", response_model=list[FileOut], responses=ERR)
+def reorder_expose_files(expose_id: str, body: FileOrderIn, user: User = Depends(current_user),
+                         db: Session = Depends(get_db)):
+    return files.reorder(db, svc.get_owned(db, user, expose_id), body)
+
+
+@router.delete("/exposes/{expose_id}/files/{file_id}", status_code=204, responses=ERR)
+def delete_expose_file(expose_id: str, file_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    files.delete_file(db, svc.get_owned(db, user, expose_id), file_id)
+    return Response(status_code=204)
+
+
+@router.get("/files/{file_id}", responses={200: {"content": {"image/*": {}}}, 404: {"model": ErrorResponse}})
+def get_file(file_id: str, token: str | None = Query(None), user: User | None = Depends(optional_user),
+             db: Session = Depends(get_db)):
+    """Authenticated file delivery (owner session, or the short-lived render token for the PDF worker)."""
+    f = repo.get_file(db, file_id)
+    if f is None or f.kind not in ("photo", "floorplan"):
+        raise ApiError(404, "file_not_found")
+    e = repo.get(db, f.expose_id)
+    allowed = e is not None and ((user is not None and e.user_id == user.id) or check_render_token(e.id, token))
+    if not allowed:
+        raise ApiError(404, "file_not_found")
+    return image_response(f.storage_key)
+
+
+@router.get("/exposes/{expose_id}/brand/{which}", responses={200: {"content": {"image/*": {}}}})
+def get_brand_image(expose_id: str, which: str, token: str | None = Query(None),
+                    user: User | None = Depends(optional_user), db: Session = Depends(get_db)):
+    e = repo.get(db, expose_id)
+    if e is None or which not in ("logo", "photo") or not (
+        (user is not None and e.user_id == user.id) or check_render_token(e.id, token)
+    ):
+        raise ApiError(404, "file_not_found")
+    p = users_repo.get_profile(db, e.user_id)
+    key = p.logo_key if which == "logo" else p.photo_key
+    if not key:
+        raise ApiError(404, "file_not_found")
+    return image_response(key)
+
+
+# ---- preview / checkout / download ---------------------------------------------------------------------
+@router.get("/exposes/{expose_id}/preview", response_model=PreviewOut, responses=ERR)
+def preview_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return downloads.preview(db, user, svc.get_owned(db, user, expose_id))
+
+
+@router.get("/exposes/{expose_id}/render-data", response_model=RenderOut, responses=ERR, include_in_schema=True)
+def render_data(expose_id: str, token: str = Query(...), db: Session = Depends(get_db)):
+    """Internal: used by the Chromium worker via the frontend route /render/{id}?token=..."""
+    e = repo.get(db, expose_id)
+    if e is None or not check_render_token(expose_id, token):
+        raise ApiError(404, "expose_not_found")
+    return downloads.render_data(db, e, token)
+
+
+@router.post("/exposes/{expose_id}/checkout", response_model=CheckoutOut, responses={**ERR, 422: {"model": ErrorResponse}})
+def checkout(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    from app.services import regions
+
+    e = svc.get_owned(db, user, expose_id)
+    return billing.checkout_expose(db, user, e, regions.missing_required(e.data or {}, e.region))
+
+
+@router.post("/exposes/{expose_id}/download", responses=PDF)
+def download_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    content, name = downloads.download(db, user, svc.get_owned(db, user, expose_id))
+    return _pdf(content, name)
+
+
+@router.get("/exposes/{expose_id}/download", responses=PDF)
+def redownload_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    content, name = downloads.redownload(db, user, svc.get_owned(db, user, expose_id))
+    return _pdf(content, name)
+

@@ -1,0 +1,742 @@
+{
+  "common": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "meta": {
+    "homeTitle": "expose.ai – Dosieres inmobiliarios en minutos",
+    "homeDescription": "Suba sus datos del inmueble en PDF. expose.ai lo lee todo, analiza la ubicación, redacta los textos y diseña un dosier de alta calidad con su imagen de marca.",
+    "loginTitle": "Iniciar sesión",
+    "registerTitle": "Crear cuenta",
+    "forgotTitle": "Contraseña olvidada",
+    "resetTitle": "Nueva contraseña",
+    "dashboardTitle": "Mis dosieres",
+    "profileTitle": "Perfil",
+    "billingTitle": "Plan y facturas",
+    "examplesTitle": "Dosieres de ejemplo",
+    "examplesDescription": "Cuatro estilos de un vistazo: minimalista, elegante, premium y moderno. Con datos de ejemplo."
+  },
+  "locales": {
+    "label": "Elegir idioma",
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español"
+  },
+  "regions": {
+    "DE": "Alemania",
+    "ES": "España",
+    "GB": "Inglaterra / Reino Unido",
+    "US": "EE. UU.",
+    "AU": "Australia"
+  },
+  "nav": {
+    "main": "Navegación principal",
+    "menu": "Menú",
+    "how": "Cómo funciona",
+    "examples": "Ejemplos",
+    "pricing": "Precios",
+    "faq": "Preguntas",
+    "login": "Iniciar sesión",
+    "cta": "Crear dosier ahora",
+    "dashboard": "Panel",
+    "profile": "Perfil",
+    "billing": "Plan y facturas",
+    "createExpose": "Crear dosier ahora",
+    "account": "Cuenta",
+    "logout": "Cerrar sesión"
+  },
+  "errors": {
+    "unknown_error": "Algo ha salido mal. Inténtelo de nuevo.",
+    "network_error": "No hay conexión con el servidor. Compruebe su conexión a internet.",
+    "aborted": "Acción cancelada.",
+    "unauthenticated": "Inicie sesión, por favor.",
+    "unauthorized": "Inicie sesión, por favor.",
+    "invalid_credentials": "El correo o la contraseña no son correctos.",
+    "email_taken": "Ya existe una cuenta con este correo electrónico.",
+    "invalid_reset_token": "El enlace para restablecer no es válido o ha caducado.",
+    "validation_error": "Revise sus datos, por favor.",
+    "rate_limited": "Demasiados intentos. Espere un momento.",
+    "csrf_origin_mismatch": "La solicitud se ha rechazado por motivos de seguridad.",
+    "expose_not_found": "No se ha encontrado este dosier.",
+    "expose_locked": "Este dosier ya se ha descargado y no se puede editar.",
+    "location_limit_reached": "Se ha alcanzado el máximo de 2 análisis de ubicación para este dosier.",
+    "address_required": "Indique primero una dirección.",
+    "address_not_found": "No se ha encontrado la dirección. Revise calle y localidad.",
+    "location_required": "Realice primero el análisis de ubicación.",
+    "text_manually_edited": "Usted ha editado este texto.",
+    "text_generation_limit_reached": "Se ha alcanzado el límite de generaciones de texto de este dosier.",
+    "payment_required": "Para la descarga es necesario el pago.",
+    "missing_required_fields": "Faltan datos obligatorios. Complételos primero.",
+    "already_purchased": "Este dosier ya está pagado.",
+    "already_subscribed": "Ya tiene una suscripción.",
+    "plan_unavailable": "Este plan aún no está disponible.",
+    "expose_not_downloaded": "Este dosier aún no se ha descargado.",
+    "file_too_large": "El archivo es demasiado grande.",
+    "unsupported_file_type": "Este tipo de archivo no es compatible.",
+    "invalid_image": "No se ha podido leer la imagen.",
+    "pdf_unreadable": "No se ha podido leer el PDF. También puede introducir los datos manualmente.",
+    "job_failed": "El procesamiento ha fallado. Inténtelo de nuevo.",
+    "job_timeout": "El procesamiento tarda demasiado. Inténtelo más tarde.",
+    "internal_error": "Error interno. Inténtelo más tarde.",
+    "active_subscription": "Cancele primero su suscripción.",
+    "region_not_found": "Esta región no está disponible.",
+    "not_found": "No encontrado.",
+    "fields": {
+      "required": "Campo obligatorio",
+      "invalid": "Entrada no válida",
+      "invalid_email": "Introduzca un correo electrónico válido.",
+      "invalid_color": "Introduzca un color como #1A2B3C.",
+      "invalid_choice": "Selección no válida",
+      "too_short": "Demasiado corto",
+      "password_too_short": "La contraseña necesita al menos 8 caracteres.",
+      "too_small": "Valor demasiado pequeño",
+      "too_large": "Valor demasiado grande",
+      "email_taken": "Ya existe una cuenta con este correo electrónico."
+    }
+  },
+  "status": {
+    "draft": "Borrador",
+    "purchased": "Comprado",
+    "downloaded": "Descargado"
+  },
+  "download": {
+    "button": "Descargar PDF",
+    "started": "La descarga ha comenzado.",
+    "confirmTitle": "¿Descargar el PDF ahora?",
+    "confirmText": "Con la primera descarga su dosier queda finalizado. Después ya no se puede editar. Con «Duplicar» puede crear una copia como nuevo borrador (cuenta como nuevo dosier).",
+    "confirm": "Descargar y bloquear",
+    "cancel": "Cancelar"
+  },
+  "preview": {
+    "pageOf": "Página {n} de {total}",
+    "previous": "Página anterior",
+    "next": "Página siguiente"
+  },
+  "auth": {
+    "side": {
+      "title": "Su próximo dosier estará listo en minutos.",
+      "point1": "Empiece gratis, sin tarjeta de crédito",
+      "point2": "Vista previa en directo en cada paso",
+      "point3": "Solo paga al descargar"
+    },
+    "google": "Continuar con Google",
+    "or": "o",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 8 caracteres.",
+    "language": "Idioma",
+    "region": "Región",
+    "regionHint": "Determina los datos obligatorios del dosier.",
+    "register": {
+      "title": "Crear cuenta",
+      "subtitle": "Cree su cuenta gratuita. Su dosier se guarda automáticamente.",
+      "submit": "Crear cuenta y empezar",
+      "legal": "Sin tarjeta de crédito. Al registrarse acepta nuestras <terms>condiciones</terms> y la <privacy>política de privacidad</privacy>.",
+      "haveAccount": "¿Ya está registrado?"
+    },
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Bienvenido de nuevo. Inicie sesión para continuar.",
+      "forgot": "¿Olvidó la contraseña?",
+      "submit": "Iniciar sesión",
+      "noAccount": "¿Aún no tiene cuenta?"
+    },
+    "forgot": {
+      "title": "Contraseña olvidada",
+      "subtitle": "Le enviaremos un enlace para restablecerla.",
+      "sent": "Si existe una cuenta con este correo, le hemos enviado un enlace.",
+      "submit": "Enviar enlace",
+      "back": "Volver a iniciar sesión"
+    },
+    "reset": {
+      "title": "Establecer nueva contraseña",
+      "subtitle": "Elija una nueva contraseña para su cuenta.",
+      "missingToken": "El enlace está incompleto. Solicite uno nuevo.",
+      "done": "Su contraseña se ha cambiado. Le redirigiremos.",
+      "newPassword": "Nueva contraseña",
+      "submit": "Guardar contraseña"
+    }
+  },
+  "dashboard": {
+    "title": "Mis dosieres",
+    "subtitle": "Todos los borradores y dosieres terminados en un solo lugar.",
+    "new": "Nuevo dosier",
+    "emptyTitle": "Aún no hay dosieres",
+    "emptyText": "Suba un PDF con los datos del inmueble y vea su primer dosier en pocos minutos.",
+    "untitled": "Sin título",
+    "noCover": "Sin imagen de portada",
+    "locked": "Bloqueado",
+    "updated": "Modificado {date}",
+    "continue": "Seguir editando",
+    "view": "Ver",
+    "edit": "Editar",
+    "moreActions": "Más acciones",
+    "duplicate": "Duplicar",
+    "duplicated": "Copia creada como nuevo borrador.",
+    "delete": "Eliminar borrador",
+    "deleted": "Borrador eliminado.",
+    "deleteTitle": "¿Eliminar borrador?",
+    "deleteText": "El borrador y sus imágenes se eliminarán definitivamente.",
+    "cancel": "Cancelar",
+    "plan": {
+      "noneTitle": "Compra individual: 30 € netos por dosier",
+      "noneText": "Solo paga al descargar. Para una comercialización regular compensa un plan con cupo mensual.",
+      "compare": "Ver planes",
+      "title": "Su plan: {plan}",
+      "renews": "Se renueva el {date}",
+      "quotaLabel": "Cupo mensual utilizado",
+      "quota": "Quedan {left} de {total} dosieres",
+      "expires": "Los dosieres no utilizados caducan al final del periodo."
+    }
+  },
+  "pricing": {
+    "eyebrow": "Precios",
+    "title": "Pague solo si está satisfecho.",
+    "subtitle": "Cree su dosier gratis con vista previa en directo. Solo se paga al descargar.",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "yearlyHint": "2 meses gratis con pago anual",
+    "intervalLabel": "Periodo de facturación",
+    "tbd": "TBD",
+    "perMonth": "/ mes",
+    "perYear": "/ año",
+    "perExposeTbd": "Precio por dosier: TBD",
+    "quotaTbd": "TBD dosieres al mes",
+    "quota": "{n} dosieres al mes",
+    "expiresNote": "Los dosieres no utilizados caducan a final de mes",
+    "storageSub": "Almacenamiento permanente mientras el plan esté activo",
+    "featuresCommon": "Análisis de ubicación, textos con IA, DE / EN / ES, estilo propio",
+    "recommended": "Recomendado",
+    "planCta": "Empezar ahora",
+    "below1": "Sin tarjeta de crédito para empezar",
+    "below2": "Plan cancelable en cualquier momento",
+    "below3": "Factura con IVA desglosado",
+    "vatNote": "Todos los precios son netos, más {vat} % de IVA.",
+    "single": {
+      "name": "Dosier individual",
+      "audience": "Para comercialización ocasional",
+      "note": "neto por dosier",
+      "per": "1 dosier, pago al descargar",
+      "f1": "Almacenado hasta 6 meses de inactividad",
+      "f2": "1 usuario",
+      "f3": "Sin plan ni compromiso",
+      "cta": "Crear dosier"
+    },
+    "plans": {
+      "starter": { "name": "Starter", "audience": "Público objetivo por definir" },
+      "pro": { "name": "Pro", "audience": "Público objetivo por definir" },
+      "ultra": { "name": "Ultra", "audience": "Público objetivo por definir" }
+    }
+  },
+  "billing": {
+    "title": "Plan y facturas",
+    "subtitle": "Elija un plan, gestione los datos de pago y descargue facturas.",
+    "manage": "Gestionar plan",
+    "checkoutSuccess": "Gracias, su plan está activo.",
+    "checkoutCancel": "Se ha cancelado el pago.",
+    "currentPlan": "Plan actual: {plan}",
+    "currentDetails": "Quedan {left} de {total} dosieres. Se renueva el {date}.",
+    "plans": "Planes",
+    "active": "Plan actual",
+    "unavailable": "Próximamente",
+    "subscribe": "Suscribirse",
+    "invoices": "Facturas",
+    "noInvoices": "Aún no hay facturas.",
+    "col": {
+      "number": "Número",
+      "date": "Fecha",
+      "net": "Neto",
+      "tax": "IVA",
+      "gross": "Bruto",
+      "pdf": "PDF"
+    }
+  },
+  "profile": {
+    "title": "Perfil",
+    "subtitle": "Estos datos se aplican automáticamente a cada nuevo dosier.",
+    "brokerData": "Datos del agente",
+    "company": "Empresa",
+    "name": "Nombre",
+    "phone": "Teléfono",
+    "emailPublic": "Correo para interesados",
+    "website": "Sitio web",
+    "address": "Dirección",
+    "imprint": "Aviso legal",
+    "imprintHint": "Aparece en la página de avisos legales del dosier.",
+    "branding": "Marca",
+    "brandColor": "Color de marca",
+    "brandColorHint": "En el paso de diseño se puede generar una paleta a juego.",
+    "logo": "Logotipo",
+    "photo": "Foto",
+    "logoAlt": "Su logotipo",
+    "photoAlt": "Su foto",
+    "replace": "Reemplazar",
+    "upload": "Subir",
+    "imageHint": "PNG, JPG o SVG",
+    "uploaded": "Archivo subido.",
+    "houseStyle": "Estilo propio",
+    "layout": "Diseño",
+    "fonts": "Tipografía",
+    "clearHouseStyle": "Quitar estilo propio",
+    "clearHouseStyleTitle": "¿Quitar el estilo propio?",
+    "clearHouseStyleText": "Los nuevos dosieres volverán a empezar con el estilo predeterminado. Los existentes no cambian.",
+    "houseStyleCleared": "Estilo propio eliminado.",
+    "noHouseStyle": "Aún no hay estilo propio guardado. Puede guardarlo en el asistente (paso Diseño).",
+    "preferences": "Ajustes",
+    "uiLanguage": "Idioma de la interfaz",
+    "region": "Región",
+    "regionHint": "Determina los datos obligatorios y avisos del dosier.",
+    "save": "Guardar",
+    "saved": "Perfil guardado.",
+    "cancel": "Cancelar",
+    "dangerZone": "Eliminar cuenta",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteAccountTitle": "¿Eliminar realmente su cuenta?",
+    "deleteAccountText": "Su cuenta con todos los dosieres y archivos se eliminará definitivamente. Si tiene un plan activo, cancélelo primero."
+  },
+  "wizard": {
+    "stepsLabel": "Pasos del asistente de dosieres",
+    "stepOf": "Paso {n} de {total}",
+    "stepMissing": "faltan datos obligatorios",
+    "stepDone": "completo",
+    "steps": {
+      "1": "Datos",
+      "2": "Ubicación",
+      "3": "Imágenes",
+      "4": "Textos",
+      "5": "Diseño",
+      "6": "Revisar y comprar"
+    },
+    "intro": {
+      "1": "Suba un PDF con los datos del inmueble o introdúzcalos usted mismo. Los campos detectados están marcados.",
+      "2": "Revise la dirección y deje que se analice el entorno. El mapa también aparece en el dosier.",
+      "3": "Añada fotos y planos, defina el orden y elija la imagen de portada.",
+      "4": "Elija el idioma del dosier y deje que se redacten las descripciones del inmueble y de la ubicación.",
+      "5": "Estilo, colores, tipografía y marca. Todo se puede guardar como estilo propio.",
+      "6": "Hojee el dosier terminado, compruebe que esté completo y descárguelo."
+    },
+    "back": "Atrás",
+    "next": "Siguiente",
+    "close": "Al panel",
+    "viewTabs": "Vista",
+    "tabForm": "Datos",
+    "tabPreview": "Vista previa",
+    "livePreview": "Vista previa en directo",
+    "previewWatermarked": "Vista previa con marca de agua",
+    "toDashboard": "Al panel",
+    "new": {
+      "creating": "Creando un nuevo borrador …",
+      "failed": "No se ha podido crear el borrador.",
+      "retry": "Reintentar"
+    },
+    "save": {
+      "saved": "Guardado",
+      "dirty": "Cambios …",
+      "saving": "Guardando …",
+      "error": "Error al guardar",
+      "locked": "Bloqueado"
+    },
+    "locked": {
+      "text": "Este dosier se ha descargado y está bloqueado. Puede verlo, descargarlo de nuevo o duplicarlo como nuevo borrador.",
+      "duplicate": "Duplicar"
+    },
+    "source": {
+      "pdf": "PDF",
+      "ai": "IA",
+      "pdfHint": "Detectado en su PDF. Revíselo.",
+      "aiHint": "Generado por IA. Revíselo.",
+      "missing": "Falta un dato obligatorio"
+    },
+    "fields": {
+      "choose": "Seleccionar",
+      "title": "Título del dosier",
+      "property_type": "Tipo de inmueble",
+      "marketing_type": "Tipo de operación",
+      "price": "Precio",
+      "area_living": "Superficie útil",
+      "area_plot": "Superficie de parcela",
+      "rooms": "Habitaciones",
+      "bedrooms": "Dormitorios",
+      "bathrooms": "Baños",
+      "floor": "Planta",
+      "year_built": "Año de construcción",
+      "condition": "Estado",
+      "heating": "Calefacción",
+      "available_from": "Disponible desde",
+      "additional_costs": "Gastos adicionales",
+      "service_charge": "Gastos de comunidad",
+      "commission": "Comisión (a cargo del comprador)",
+      "street": "Calle",
+      "number": "Número",
+      "zip": "Código postal",
+      "city": "Localidad",
+      "country": "País",
+      "energy_certificate_type": "Tipo de certificado energético",
+      "energy_value": "Valor energético",
+      "energy_carrier": "Fuente de energía principal",
+      "energy_class": "Clase de eficiencia energética",
+      "address": "Dirección",
+      "energy": "Certificado energético"
+    },
+    "data": {
+      "pdfTitle": "Datos del inmueble desde PDF",
+      "pdfText": "Leemos los datos principales automáticamente. También puede rellenar el formulario directamente.",
+      "pdf": {
+        "label": "Arrastre un PDF aquí o selecciónelo",
+        "uploading": "Subiendo …",
+        "reading": "Leyendo datos …",
+        "hint": "Datos del inmueble, exportaciones de su software",
+        "done": "Los datos se han leído.",
+        "found": "{n} campos tomados del PDF. Revise los valores marcados."
+      },
+      "basics": "Datos básicos",
+      "sizes": "Superficies y habitaciones",
+      "conditionTitle": "Estado y disponibilidad",
+      "addressTitle": "Dirección",
+      "energyTitle": "Certificado energético",
+      "costsTitle": "Comisión y costes",
+      "moreTitle": "Equipamiento y más datos",
+      "features": "Equipamiento",
+      "removeFeature": "Quitar {name}",
+      "addFeaturePlaceholder": "Otro equipamiento",
+      "addFeature": "Añadir",
+      "extra": "Más datos",
+      "removeExtra": "Quitar {name}",
+      "extraLabel": "Denominación",
+      "extraValue": "Valor",
+      "addExtra": "Añadir"
+    },
+    "location": {
+      "addressTitle": "Dirección",
+      "addressText": "La dirección del paso 1. Los cambios valen para todo el dosier.",
+      "hideAddress": "No mostrar la dirección exacta en el dosier",
+      "hideAddressHint": "La dirección solo se usa para el análisis. En el dosier solo aparece la localidad y una zona aproximada en el mapa.",
+      "analysisTitle": "Análisis del entorno",
+      "analysisText": "Buscamos comercios, transporte, deporte, educación, salud, gastronomía y naturaleza cercanos.",
+      "analyze": "Analizar ubicación",
+      "reanalyze": "Analizar de nuevo",
+      "analyzing": "Analizando …",
+      "remaining": "Quedan {left} de {max} análisis",
+      "needAddress": "Introduzca primero al menos la localidad o la calle.",
+      "limitReached": "Ha usado todos los análisis de este dosier. El resultado permanece guardado.",
+      "done": "La ubicación se ha analizado.",
+      "resultTitle": "Resultado",
+      "nothingFound": "No se han encontrado instalaciones cercanas.",
+      "mapLabel": "Mapa con el inmueble y las instalaciones",
+      "mapCredit": "Datos del mapa © Google",
+      "approx": "Ubicación aproximada"
+    },
+    "images": {
+      "photosTitle": "Fotos del inmueble",
+      "photosText": "La primera foto, o la marcada con una estrella, es la imagen de portada.",
+      "plansTitle": "Planos",
+      "plansText": "Los planos se identifican como tales en el dosier.",
+      "uploadPhotos": "Arrastre fotos aquí o selecciónelas",
+      "uploadPlans": "Arrastre planos aquí o selecciónelos",
+      "hint": "JPG o PNG",
+      "noPhotos": "Aún no hay fotos. Sin imagen de portada, la portada queda vacía.",
+      "cover": "Portada",
+      "moveBack": "Mover antes",
+      "moveForward": "Mover después",
+      "setCover": "Usar como imagen de portada",
+      "delete": "Eliminar"
+    },
+    "texts": {
+      "languageTitle": "Idioma del dosier",
+      "languageText": "Se aplica a los textos generados y a todos los textos fijos del dosier. Puede ser distinto del idioma de la interfaz.",
+      "language": "Idioma del dosier",
+      "objectTitle": "Descripción del inmueble",
+      "locationTitle": "Descripción de la ubicación",
+      "object": {
+        "label": "Descripción del inmueble",
+        "placeholder": "Aún no hay texto. Genérelo o escríbalo usted mismo."
+      },
+      "location": {
+        "label": "Descripción de la ubicación",
+        "placeholder": "Aún no hay texto. Realice primero el análisis de ubicación."
+      },
+      "generate": "Generar texto",
+      "regenerate": "Generar de nuevo",
+      "generated": "El texto se ha creado.",
+      "editHint": "Puede ajustar cada frase.",
+      "needLocation": "Para la descripción de la ubicación necesitamos primero el análisis de ubicación (paso 2).",
+      "overwriteTitle": "¿Sobrescribir su propio texto?",
+      "overwriteText": "Ha editado este texto. Si lo genera de nuevo, se perderá su versión.",
+      "overwrite": "Sobrescribir",
+      "cancel": "Cancelar"
+    },
+    "design": {
+      "layoutTitle": "Estilo de diseño",
+      "layoutText": "Le sugerimos un estilo acorde con su inmueble. Puede cambiarlo en cualquier momento.",
+      "suggested": "Sugerido",
+      "suggestionNote": "Para este inmueble sugerimos «{style}».",
+      "applySuggestion": "Aplicar",
+      "layouts": {
+        "minimal": { "name": "Minimalista", "text": "Mucho espacio en blanco, líneas limpias, tipografía serena." },
+        "elegant": { "name": "Elegante", "text": "Títulos con serifa, portada centrada, detalles finos." },
+        "luxury": { "name": "Premium", "text": "Superficies oscuras, foto de portada a sangre, acentos dorados." },
+        "modern": { "name": "Moderno", "text": "Bloques de color, tipografía contundente, precio destacado." }
+      },
+      "colorsTitle": "Colores",
+      "colors": {
+        "mode": "Cómo elegir los colores",
+        "preset": "Paleta predefinida",
+        "brand": "Desde color de marca",
+        "custom": "Definir uno a uno",
+        "brandColor": "Color de marca",
+        "brandHint": "A partir de su color generamos automáticamente una paleta a juego.",
+        "presets": {
+          "graphite": "Grafito",
+          "forest": "Bosque",
+          "navy": "Marino",
+          "bordeaux": "Burdeos",
+          "stone": "Piedra",
+          "azure": "Azur"
+        },
+        "keys": {
+          "primary": "Principal",
+          "secondary": "Secundario",
+          "accent": "Acento",
+          "background": "Fondo",
+          "text": "Texto"
+        }
+      },
+      "fontsTitle": "Tipografía",
+      "fontsText": "Combinaciones seleccionadas y profesionales de tipografía de títulos y de texto.",
+      "fonts": {
+        "label": "Combinación tipográfica",
+        "sampleHeading": "Luminoso piso señorial",
+        "sampleBody": "Ä Ö Ü ß ñ ¿ ¡ – El piso es céntrico y tranquilo."
+      },
+      "brandingTitle": "Marca y contacto",
+      "branding": {
+        "logo": "Logotipo",
+        "profileHint": "Los cambios también se aplican a su perfil y a todos los nuevos dosieres.",
+        "toProfile": "Al perfil"
+      },
+      "houseStyleTitle": "Estilo propio",
+      "houseStyleText": "Guarde diseño, colores y tipografía. Los nuevos dosieres empezarán con este estilo.",
+      "saveHouseStyle": "Guardar como estilo propio",
+      "houseStyleSaved": "Estilo propio guardado."
+    },
+    "review": {
+      "previewTitle": "Su dosier",
+      "previewText": "Todas las páginas en vista previa. La vista previa siempre lleva marca de agua; el PDF tras la compra no.",
+      "complete": {
+        "title": "Integridad",
+        "allGood": "Todos los datos obligatorios están presentes.",
+        "missing": "Falta un dato obligatorio: {field}.",
+        "goToStep": "Ir al paso {n}",
+        "hints": {
+          "cover": "Aún no hay ninguna foto.",
+          "location": "La ubicación aún no se ha analizado.",
+          "objectText": "Aún falta la descripción del inmueble.",
+          "locationText": "Aún falta la descripción de la ubicación."
+        }
+      },
+      "buy": {
+        "title": "Comprar dosier",
+        "net": "neto",
+        "vat": "más {vat} % de IVA ({gross} brutos)",
+        "quotaTitle": "Usar cupo del plan",
+        "quotaText": "Se consumirá 1 de los {left} dosieres restantes (de {total}).",
+        "useQuota": "Usar cupo",
+        "pay": "Pagar ahora",
+        "blocked": "Complete primero los datos obligatorios que faltan.",
+        "watermarkNote": "Tras el pago descargará el PDF sin marca de agua.",
+        "lockWarningTitle": "Después no se puede editar",
+        "lockWarningText": "Con la primera descarga el dosier queda finalizado. Después no podrá modificarlo. Revise ahora todas las páginas.",
+        "paid": "Pagado. Ya puede descargar el dosier.",
+        "paidToast": "Pago realizado.",
+        "cancelledToast": "Se ha cancelado el pago.",
+        "quotaUsed": "Se ha consumido un dosier de su cupo.",
+        "lockedTitle": "Bloqueado",
+        "lockedText": "Este dosier se ha descargado y ya no se puede editar. Puede descargarlo de nuevo cuantas veces quiera.",
+        "duplicate": "Duplicar como nuevo borrador",
+        "duplicated": "Copia creada como nuevo borrador.",
+        "duplicateHint": "El duplicado cuenta como un nuevo dosier (nueva compra o cupo)."
+      }
+    }
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Para agentes inmobiliarios",
+      "title": "De sus datos a un dosier que vende, en 10 minutos.",
+      "subtitle": "Suba simplemente su PDF con los datos del inmueble. expose.ai lo lee todo, analiza la ubicación, redacta los textos y diseña un dosier de alta calidad con su imagen de marca. Verá cada paso en directo.",
+      "ctaPrimary": "Crear dosier ahora",
+      "ctaSecondary": "Ver ejemplos",
+      "micro1": "Empiece gratis",
+      "micro2": "Sin tarjeta de crédito",
+      "micro3": "Solo paga cuando le guste el resultado",
+      "stageLabel": "Un PDF de datos se convierte en un dosier diseñado",
+      "pdfName": "Datos-inmueble.pdf",
+      "pdfStatus": "Leyendo …",
+      "live": "Vista previa en directo"
+    },
+    "problem": {
+      "eyebrow": "¿Le suena?",
+      "title": "Un buen dosier le cuesta horas que preferiría dedicar a sus clientes.",
+      "p1": {
+        "title": "Horas en Word e InDesign",
+        "text": "Redactar textos, encajar imágenes, ajustar el diseño. Por inmueble se pierde mucho tiempo enseguida."
+      },
+      "p2": {
+        "title": "Agencias caras, esperas largas",
+        "text": "Un dosier diseñado profesionalmente por una agencia cuesta dinero y lleva tiempo. Hasta entonces, el inmueble no está online."
+      },
+      "p3": {
+        "title": "Dosieres que se parecen a todos los demás",
+        "text": "Las plantillas estándar del software inmobiliario hacen su inmueble intercambiable y su marca invisible."
+      },
+      "bridge": "Y, sin embargo, el dosier suele ser la primera impresión que un comprador se lleva de usted y de su inmueble."
+    },
+    "beforeAfter": {
+      "title": "De la lista de datos al documento de venta.",
+      "before": "Antes",
+      "after": "Después",
+      "slider": "Control entre antes y después",
+      "sheetTitle": "Datos del inmueble",
+      "caption": "Los mismos datos. Un dosier terminado.",
+      "rows": {
+        "r1": { "k": "Inmueble", "v": "Piso de 3 habitaciones" },
+        "r2": { "k": "Superficie", "v": "94,5 m²" },
+        "r3": { "k": "Precio", "v": "489.000 €" },
+        "r4": { "k": "Año", "v": "1998" },
+        "r5": { "k": "Planta", "v": "3.ª" },
+        "r6": { "k": "Clase energética", "v": "C" }
+      }
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "Tres pasos. Sin conocimientos de diseño.",
+      "s1": {
+        "title": "Subir PDF",
+        "text": "Suba los datos de su inmueble. Leemos precio, superficie, habitaciones, certificado energético y todo lo demás automáticamente. Lo que falte lo añade en unos clics."
+      },
+      "s2": {
+        "title": "Ajustar y ver en directo",
+        "text": "Añada imágenes, elija el estilo, defina colores y logotipo. La ubicación se analiza automáticamente y la IA redacta los textos. Cada cambio se ve al instante en la vista previa."
+      },
+      "s3": {
+        "title": "Descargar",
+        "text": "¿Le gusta el resultado? Entonces descargue su dosier como PDF listo para imprimir."
+      },
+      "cta": "Crear dosier ahora",
+      "micro": "El primer borrador es gratis."
+    },
+    "features": {
+      "eyebrow": "Funciones",
+      "title": "Todo lo que necesita un dosier sólido. Automáticamente.",
+      "read": {
+        "title": "Lectura automática",
+        "headline": "Se acabó teclear datos.",
+        "text": "Nuestra IA lee su PDF y rellena todos los campos. Los datos obligatorios que faltan se marcan para que no se olvide nada."
+      },
+      "location": {
+        "title": "Análisis de ubicación con mapa",
+        "headline": "La ubicación vende. Nosotros la mostramos.",
+        "text": "Introduzca la dirección. Encontramos supermercados, colegios, estaciones, médicos, gimnasios y parques cercanos y los mostramos en un mapa claro dentro del dosier. Si lo prefiere, sin la dirección exacta."
+      },
+      "texts": {
+        "title": "Textos",
+        "headline": "La descripción del inmueble con un clic.",
+        "text": "La IA redacta una descripción atractiva del inmueble y de la ubicación a partir de sus datos. Puede ajustar cada frase o regenerarla."
+      },
+      "brand": {
+        "title": "Marca",
+        "headline": "Cada dosier inconfundiblemente suyo.",
+        "text": "Defina una vez logotipo, color de marca y tipografía, y todos los dosieres futuros tendrán un aspecto coherente. Elija entre estilos como Minimalista, Elegante o Premium. Le sugerimos el estilo adecuado para su inmueble."
+      },
+      "live": {
+        "title": "Vista previa en directo",
+        "headline": "Ve lo que obtiene.",
+        "text": "Cada dato aparece al instante en la vista previa. Sin sorpresas al descargar."
+      },
+      "law": {
+        "title": "Datos obligatorios",
+        "headline": "Datos obligatorios incluidos.",
+        "text": "Los datos del certificado energético y los avisos de comisión están integrados según la región. La herramienta le avisa cuando falta algo."
+      },
+      "demo": {
+        "pdf": "Datos-inmueble.pdf",
+        "missing": "Falta",
+        "open": "Abierto",
+        "ok": "Ok",
+        "f1": { "k": "Precio", "v": "489.000 €" },
+        "f2": { "k": "Superficie", "v": "94,5 m²" },
+        "f3": { "k": "Habitaciones", "v": "3" },
+        "f4": { "k": "Clase energética", "v": "–" },
+        "l1": { "k": "Metro", "v": "450 m" },
+        "l2": { "k": "Supermercado", "v": "220 m" },
+        "l3": { "k": "Colegio", "v": "640 m" },
+        "l4": { "k": "Parque", "v": "700 m" },
+        "sampleText": "Este luminoso piso de 3 habitaciones destaca por su distribución bien pensada y sus grandes ventanales, que llenan de luz las estancias.",
+        "c1": "Datos del certificado energético",
+        "c2": "Aviso de comisión",
+        "c3": "Clase de eficiencia energética"
+      }
+    },
+    "styles": {
+      "eyebrow": "Estilos",
+      "title": "Encuentre su estilo.",
+      "lead": "Cuatro estilos, un clic. Los ejemplos muestran páginas reales de la plantilla con datos de ejemplo.",
+      "sampleNote": "Inmueble de ejemplo con datos ficticios.",
+      "cta": "Probar este estilo"
+    },
+    "compare": {
+      "title": "¿Cuánto le cuesta hoy un dosier?",
+      "criterion": "Criterio",
+      "diy": "Por su cuenta",
+      "agency": "Agencia / diseñador",
+      "rows": {
+        "time": { "label": "Tiempo necesario", "diy": "Alto", "agency": "Con espera", "us": "Pocos minutos" },
+        "cost": { "label": "Coste", "diy": "Su tiempo de trabajo", "agency": "Según el encargo", "us": "Desde 30 € netos" },
+        "design": { "label": "Diseño profesional", "diy": "Según el talento", "agency": "Sí", "us": "Sí" },
+        "location": { "label": "Análisis de ubicación con mapa", "diy": "Manual", "agency": "Normalmente aparte", "us": "Incluido" },
+        "texts": { "label": "Textos", "diy": "Escribirlos usted", "agency": "En parte", "us": "Generados por IA, editables" },
+        "brand": { "label": "Su marca", "diy": "Laborioso", "agency": "Sí", "us": "Guardar estilo propio" },
+        "changes": { "label": "Cambios", "diy": "Siempre, pero tedioso", "agency": "De pago", "us": "Ilimitados hasta la descarga" }
+      }
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": {
+        "pay": { "q": "¿Tengo que pagar por adelantado?", "a": "No. Crea su dosier gratis y lo ve completo en la vista previa. Solo se paga al descargar." },
+        "pdf": { "q": "¿Qué PDF puedo subir?", "a": "Cualquier PDF con datos del inmueble, por ejemplo exportaciones de su software inmobiliario. También puede introducir los datos directamente." },
+        "wrong": { "q": "¿Y si se reconocen mal los datos?", "a": "Todos los campos son editables. Los valores detectados automáticamente están marcados para que los revise rápido." },
+        "edit": { "q": "¿Puedo cambiar el dosier después de comprarlo?", "a": "Hasta la descarga puede cambiar su dosier tantas veces como quiera y verlo en el navegador con marca de agua. Tras la primera descarga queda finalizado y no se puede cambiar. Con «Duplicar» crea una copia como nuevo borrador." },
+        "address": { "q": "¿Tiene que aparecer la dirección exacta en el dosier?", "a": "No. La dirección se usa para el análisis de ubicación. En el dosier puede ocultarla y mostrar solo la localidad o el barrio." },
+        "legal": { "q": "¿Se incluyen los datos obligatorios?", "a": "Sí. Los datos del certificado energético y de la comisión forman parte del dosier según la región. La herramienta marca los datos obligatorios que faltan." },
+        "storage": { "q": "¿Cuánto tiempo se guardan mis dosieres?", "a": "Suscriptores: de forma permanente. Si el plan termina, los dosieres y archivos se eliminan un mes después, y le avisamos antes por correo. Compradores individuales: tras 6 meses sin iniciar sesión le avisamos por correo y un mes después se elimina la cuenta, salvo que inicie sesión." },
+        "cancel": { "q": "¿Puedo cancelar mi plan?", "a": "Sí, en cualquier momento. La cancelación se gestiona en su cuenta." },
+        "invoice": { "q": "¿Recibo una factura?", "a": "Sí, cada pago genera automáticamente una factura con IVA desglosado en su cuenta." }
+      }
+    },
+    "final": {
+      "title": "Su próximo inmueble merece un mejor dosier.",
+      "subtitle": "Empiece gratis ahora. En pocos minutos verá el resultado.",
+      "cta": "Crear dosier ahora",
+      "micro": "Sin tarjeta de crédito · Pague solo al descargar"
+    }
+  },
+  "examples": {
+    "title": "Dosieres de ejemplo",
+    "lead": "Cuatro estilos, una plantilla. Cada página se genera en directo a partir de los datos, igual que en su PDF final.",
+    "sampleNote": "Todos los ejemplos muestran un inmueble de muestra con datos ficticios.",
+    "cta": "Probar este estilo"
+  },
+  "footer": {
+    "tagline": "Dosieres inmobiliarios profesionales en minutos.",
+    "product": "Producto",
+    "features": "Funciones",
+    "legal": "Legal",
+    "vatNote": "Todos los precios son netos, más {vat} % de IVA."
+  },
+  "legal": {
+    "placeholder": "Marcador de posición: este texto legal se está redactando y se añadirá antes del lanzamiento.",
+    "binding": "La versión alemana es la jurídicamente vinculante. Las traducciones son solo orientativas.",
+    "imprint": { "title": "Aviso legal" },
+    "privacy": { "title": "Política de privacidad" },
+    "terms": { "title": "Condiciones generales" },
+    "withdrawal": { "title": "Derecho de desistimiento" }
+  }
+}

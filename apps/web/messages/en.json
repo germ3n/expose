@@ -1,0 +1,742 @@
+{
+  "common": {
+    "skipToContent": "Skip to content"
+  },
+  "meta": {
+    "homeTitle": "expose.ai – Property brochures in minutes",
+    "homeDescription": "Upload your property data as a PDF. expose.ai reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding.",
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "forgotTitle": "Forgot password",
+    "resetTitle": "New password",
+    "dashboardTitle": "My brochures",
+    "profileTitle": "Profile",
+    "billingTitle": "Plan and invoices",
+    "examplesTitle": "Example brochures",
+    "examplesDescription": "Four styles at a glance: minimal, elegant, premium and modern. Shown with sample data."
+  },
+  "locales": {
+    "label": "Choose language",
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español"
+  },
+  "regions": {
+    "DE": "Germany",
+    "ES": "Spain",
+    "GB": "England / Great Britain",
+    "US": "USA",
+    "AU": "Australia"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "menu": "Menu",
+    "how": "How it works",
+    "examples": "Examples",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "login": "Sign in",
+    "cta": "Create brochure now",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "billing": "Plan & invoices",
+    "createExpose": "Create brochure now",
+    "account": "Account",
+    "logout": "Sign out"
+  },
+  "errors": {
+    "unknown_error": "Something went wrong. Please try again.",
+    "network_error": "Cannot reach the server. Please check your internet connection.",
+    "aborted": "Action cancelled.",
+    "unauthenticated": "Please sign in.",
+    "unauthorized": "Please sign in.",
+    "invalid_credentials": "E-mail or password is incorrect.",
+    "email_taken": "An account with this e-mail address already exists.",
+    "invalid_reset_token": "The reset link is invalid or has expired.",
+    "validation_error": "Please check your input.",
+    "rate_limited": "Too many attempts. Please wait a moment.",
+    "csrf_origin_mismatch": "The request was rejected for security reasons.",
+    "expose_not_found": "This brochure was not found.",
+    "expose_locked": "This brochure has already been downloaded and can no longer be edited.",
+    "location_limit_reached": "The maximum of 2 location analyses for this brochure has been reached.",
+    "address_required": "Please enter an address first.",
+    "address_not_found": "The address was not found. Please check street and city.",
+    "location_required": "Please run the location analysis first.",
+    "text_manually_edited": "You have edited this text.",
+    "text_generation_limit_reached": "The text generation limit for this brochure has been reached.",
+    "payment_required": "Payment is required for the download.",
+    "missing_required_fields": "Required details are still missing. Please complete them first.",
+    "already_purchased": "This brochure has already been paid.",
+    "already_subscribed": "You already have a subscription.",
+    "plan_unavailable": "This plan is not available yet.",
+    "expose_not_downloaded": "This brochure has not been downloaded yet.",
+    "file_too_large": "The file is too large.",
+    "unsupported_file_type": "This file type is not supported.",
+    "invalid_image": "The image could not be read.",
+    "pdf_unreadable": "The PDF could not be read. You can also enter the data manually.",
+    "job_failed": "Processing failed. Please try again.",
+    "job_timeout": "Processing takes too long. Please try again later.",
+    "internal_error": "Internal error. Please try again later.",
+    "active_subscription": "Please cancel your subscription first.",
+    "region_not_found": "This region is not available.",
+    "not_found": "Not found.",
+    "fields": {
+      "required": "Required field",
+      "invalid": "Invalid input",
+      "invalid_email": "Please enter a valid e-mail address.",
+      "invalid_color": "Please enter a colour such as #1A2B3C.",
+      "invalid_choice": "Invalid selection",
+      "too_short": "Too short",
+      "password_too_short": "The password needs at least 8 characters.",
+      "too_small": "Value too small",
+      "too_large": "Value too large",
+      "email_taken": "An account with this e-mail address already exists."
+    }
+  },
+  "status": {
+    "draft": "Draft",
+    "purchased": "Purchased",
+    "downloaded": "Downloaded"
+  },
+  "download": {
+    "button": "Download PDF",
+    "started": "The download has started.",
+    "confirmTitle": "Download the PDF now?",
+    "confirmText": "With the first download your brochure is final. It can no longer be edited afterwards. Use “Duplicate” to create a copy as a new draft (counts as a new brochure).",
+    "confirm": "Download and lock",
+    "cancel": "Cancel"
+  },
+  "preview": {
+    "pageOf": "Page {n} of {total}",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "auth": {
+    "side": {
+      "title": "Your next brochure is ready in minutes.",
+      "point1": "Start for free, no credit card needed",
+      "point2": "Live preview at every step",
+      "point3": "You only pay when you download"
+    },
+    "google": "Continue with Google",
+    "or": "or",
+    "email": "E-mail",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "language": "Language",
+    "region": "Region",
+    "regionHint": "Determines the mandatory details in the brochure.",
+    "register": {
+      "title": "Create account",
+      "subtitle": "Create your free account. Your brochure is saved automatically.",
+      "submit": "Create account & get started",
+      "legal": "No credit card needed. By registering you accept our <terms>terms</terms> and <privacy>privacy policy</privacy>.",
+      "haveAccount": "Already registered?"
+    },
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back. Sign in to continue.",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "noAccount": "No account yet?"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "subtitle": "We will send you a link to reset it.",
+      "sent": "If an account exists for this e-mail address, we have sent you a link.",
+      "submit": "Send link",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "subtitle": "Choose a new password for your account.",
+      "missingToken": "The link is incomplete. Please request a new one.",
+      "done": "Your password has been changed. You are being redirected.",
+      "newPassword": "New password",
+      "submit": "Save password"
+    }
+  },
+  "dashboard": {
+    "title": "My brochures",
+    "subtitle": "All drafts and finished brochures in one place.",
+    "new": "New brochure",
+    "emptyTitle": "No brochure yet",
+    "emptyText": "Upload a PDF with property data and see your first brochure in a few minutes.",
+    "untitled": "Untitled",
+    "noCover": "No cover image",
+    "locked": "Locked",
+    "updated": "Changed {date}",
+    "continue": "Continue editing",
+    "view": "View",
+    "edit": "Edit",
+    "moreActions": "More actions",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created as a new draft.",
+    "delete": "Delete draft",
+    "deleted": "Draft deleted.",
+    "deleteTitle": "Delete draft?",
+    "deleteText": "The draft and its images will be deleted permanently.",
+    "cancel": "Cancel",
+    "plan": {
+      "noneTitle": "Single purchase: €30 net per brochure",
+      "noneText": "You only pay at download. For regular marketing, a plan with a monthly quota pays off.",
+      "compare": "View plans",
+      "title": "Your plan: {plan}",
+      "renews": "Renews on {date}",
+      "quotaLabel": "Monthly quota used",
+      "quota": "{left} of {total} brochures left",
+      "expires": "Unused brochures expire at the end of the period."
+    }
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Only pay when you are satisfied.",
+    "subtitle": "Create your brochure for free with a live preview. You only pay at download.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "yearlyHint": "2 months free when paid yearly",
+    "intervalLabel": "Billing period",
+    "tbd": "TBD",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "perExposeTbd": "Price per brochure: TBD",
+    "quotaTbd": "TBD brochures per month",
+    "quota": "{n} brochures per month",
+    "expiresNote": "Unused brochures expire at the end of the month",
+    "storageSub": "Permanent storage while the plan is active",
+    "featuresCommon": "Location analysis, AI texts, DE / EN / ES, house style",
+    "recommended": "Recommended",
+    "planCta": "Get started",
+    "below1": "No credit card to start",
+    "below2": "Cancel your plan anytime",
+    "below3": "Invoice with VAT shown",
+    "vatNote": "All prices net, plus {vat}% VAT.",
+    "single": {
+      "name": "Single brochure",
+      "audience": "For occasional marketing",
+      "note": "net per brochure",
+      "per": "1 brochure, pay at download",
+      "f1": "Stored until 6 months of inactivity",
+      "f2": "1 user",
+      "f3": "No plan, no commitment",
+      "cta": "Create brochure"
+    },
+    "plans": {
+      "starter": { "name": "Starter", "audience": "Target group to follow" },
+      "pro": { "name": "Pro", "audience": "Target group to follow" },
+      "ultra": { "name": "Ultra", "audience": "Target group to follow" }
+    }
+  },
+  "billing": {
+    "title": "Plan and invoices",
+    "subtitle": "Choose a plan, manage payment details and download invoices.",
+    "manage": "Manage plan",
+    "checkoutSuccess": "Thank you, your plan is active.",
+    "checkoutCancel": "The checkout was cancelled.",
+    "currentPlan": "Current plan: {plan}",
+    "currentDetails": "{left} of {total} brochures left. Renews on {date}.",
+    "plans": "Plans",
+    "active": "Current plan",
+    "unavailable": "Coming soon",
+    "subscribe": "Subscribe",
+    "invoices": "Invoices",
+    "noInvoices": "No invoices yet.",
+    "col": {
+      "number": "Number",
+      "date": "Date",
+      "net": "Net",
+      "tax": "VAT",
+      "gross": "Gross",
+      "pdf": "PDF"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "These details are applied automatically to every new brochure.",
+    "brokerData": "Broker details",
+    "company": "Company",
+    "name": "Name",
+    "phone": "Phone",
+    "emailPublic": "E-mail for enquiries",
+    "website": "Website",
+    "address": "Address",
+    "imprint": "Legal notice",
+    "imprintHint": "Appears on the legal notes page of the brochure.",
+    "branding": "Brand",
+    "brandColor": "Brand colour",
+    "brandColorHint": "A matching palette can be generated from it in the design step.",
+    "logo": "Logo",
+    "photo": "Photo",
+    "logoAlt": "Your logo",
+    "photoAlt": "Your photo",
+    "replace": "Replace",
+    "upload": "Upload",
+    "imageHint": "PNG, JPG or SVG",
+    "uploaded": "File uploaded.",
+    "houseStyle": "House style",
+    "layout": "Layout",
+    "fonts": "Typeface",
+    "clearHouseStyle": "Remove house style",
+    "clearHouseStyleTitle": "Remove house style?",
+    "clearHouseStyleText": "New brochures will start with the default style again. Existing brochures stay unchanged.",
+    "houseStyleCleared": "House style removed.",
+    "noHouseStyle": "No house style saved yet. You can save it in the wizard (design step).",
+    "preferences": "Preferences",
+    "uiLanguage": "Interface language",
+    "region": "Region",
+    "regionHint": "Determines mandatory details and notes in the brochure.",
+    "save": "Save",
+    "saved": "Profile saved.",
+    "cancel": "Cancel",
+    "dangerZone": "Delete account",
+    "deleteAccount": "Delete account",
+    "deleteAccountTitle": "Really delete your account?",
+    "deleteAccountText": "Your account including all brochures and files will be deleted permanently. If you have an active plan, cancel it first."
+  },
+  "wizard": {
+    "stepsLabel": "Steps of the brochure wizard",
+    "stepOf": "Step {n} of {total}",
+    "stepMissing": "required details missing",
+    "stepDone": "complete",
+    "steps": {
+      "1": "Key data",
+      "2": "Location",
+      "3": "Images",
+      "4": "Texts",
+      "5": "Design",
+      "6": "Review & buy"
+    },
+    "intro": {
+      "1": "Upload a PDF with the property data or enter it yourself. Detected fields are marked.",
+      "2": "Check the address and let the surroundings be analysed. The map also appears in the brochure.",
+      "3": "Add photos and floor plans, set the order and choose the cover image.",
+      "4": "Choose the language of the brochure and have the property and location descriptions written.",
+      "5": "Style, colours, typeface and branding. Everything can be saved as your house style.",
+      "6": "Page through the finished brochure, check completeness and download it."
+    },
+    "back": "Back",
+    "next": "Next",
+    "close": "To dashboard",
+    "viewTabs": "View",
+    "tabForm": "Input",
+    "tabPreview": "Preview",
+    "livePreview": "Live preview",
+    "previewWatermarked": "Preview with watermark",
+    "toDashboard": "To dashboard",
+    "new": {
+      "creating": "Creating a new draft …",
+      "failed": "The draft could not be created.",
+      "retry": "Try again"
+    },
+    "save": {
+      "saved": "Saved",
+      "dirty": "Changes …",
+      "saving": "Saving …",
+      "error": "Saving failed",
+      "locked": "Locked"
+    },
+    "locked": {
+      "text": "This brochure has been downloaded and is locked. You can view it, download it again or duplicate it as a new draft.",
+      "duplicate": "Duplicate"
+    },
+    "source": {
+      "pdf": "PDF",
+      "ai": "AI",
+      "pdfHint": "Detected from your PDF. Please check.",
+      "aiHint": "Generated by AI. Please check.",
+      "missing": "Required detail missing"
+    },
+    "fields": {
+      "choose": "Select",
+      "title": "Brochure title",
+      "property_type": "Property type",
+      "marketing_type": "Marketing type",
+      "price": "Price",
+      "area_living": "Living area",
+      "area_plot": "Plot size",
+      "rooms": "Rooms",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "floor": "Floor",
+      "year_built": "Year built",
+      "condition": "Condition",
+      "heating": "Heating",
+      "available_from": "Available from",
+      "additional_costs": "Additional costs",
+      "service_charge": "Service charge",
+      "commission": "Commission (buyer's commission)",
+      "street": "Street",
+      "number": "House number",
+      "zip": "Postcode",
+      "city": "City",
+      "country": "Country",
+      "energy_certificate_type": "Energy certificate type",
+      "energy_value": "Energy value",
+      "energy_carrier": "Main energy source",
+      "energy_class": "Energy efficiency class",
+      "address": "Address",
+      "energy": "Energy certificate"
+    },
+    "data": {
+      "pdfTitle": "Property data from PDF",
+      "pdfText": "We read the key data automatically. Alternatively, fill in the form directly.",
+      "pdf": {
+        "label": "Drop a PDF here or select one",
+        "uploading": "Uploading …",
+        "reading": "Reading data …",
+        "hint": "Property data, exports from your broker software",
+        "done": "The data has been read.",
+        "found": "{n} fields taken from the PDF. Please check the marked values."
+      },
+      "basics": "Basic data",
+      "sizes": "Areas and rooms",
+      "conditionTitle": "Condition and availability",
+      "addressTitle": "Address",
+      "energyTitle": "Energy certificate",
+      "costsTitle": "Commission and costs",
+      "moreTitle": "Features and further details",
+      "features": "Features",
+      "removeFeature": "Remove {name}",
+      "addFeaturePlaceholder": "Another feature",
+      "addFeature": "Add",
+      "extra": "Further details",
+      "removeExtra": "Remove {name}",
+      "extraLabel": "Label",
+      "extraValue": "Value",
+      "addExtra": "Add"
+    },
+    "location": {
+      "addressTitle": "Address",
+      "addressText": "The address from step 1. Changes apply to the whole brochure.",
+      "hideAddress": "Do not show the exact address in the brochure",
+      "hideAddressHint": "The address is only used for the analysis. The brochure shows only the city and an approximate area on the map.",
+      "analysisTitle": "Surroundings analysis",
+      "analysisText": "We look for shopping, transport, sport, education, health, food and nature nearby.",
+      "analyze": "Analyse location",
+      "reanalyze": "Analyse again",
+      "analyzing": "Analysing …",
+      "remaining": "{left} of {max} analyses left",
+      "needAddress": "Please enter at least the city or street first.",
+      "limitReached": "You have used all analyses for this brochure. The result stays saved.",
+      "done": "The location has been analysed.",
+      "resultTitle": "Result",
+      "nothingFound": "No facilities were found nearby.",
+      "mapLabel": "Map with property and facilities",
+      "mapCredit": "Map data © Google",
+      "approx": "Approximate location"
+    },
+    "images": {
+      "photosTitle": "Property photos",
+      "photosText": "The first photo, or the one marked with a star, is the cover image.",
+      "plansTitle": "Floor plans",
+      "plansText": "Floor plans are labelled as such in the brochure.",
+      "uploadPhotos": "Drop photos here or select them",
+      "uploadPlans": "Drop floor plans here or select them",
+      "hint": "JPG or PNG",
+      "noPhotos": "No photos yet. Without a cover image the cover page stays empty.",
+      "cover": "Cover",
+      "moveBack": "Move earlier",
+      "moveForward": "Move later",
+      "setCover": "Set as cover image",
+      "delete": "Delete"
+    },
+    "texts": {
+      "languageTitle": "Brochure language",
+      "languageText": "Applies to the generated texts and all fixed texts in the brochure. It can differ from the interface language.",
+      "language": "Brochure language",
+      "objectTitle": "Property description",
+      "locationTitle": "Location description",
+      "object": {
+        "label": "Property description",
+        "placeholder": "No text yet. Generate one or write it yourself."
+      },
+      "location": {
+        "label": "Location description",
+        "placeholder": "No text yet. Run the location analysis first."
+      },
+      "generate": "Generate text",
+      "regenerate": "Generate again",
+      "generated": "The text has been created.",
+      "editHint": "You can adjust every sentence.",
+      "needLocation": "For the location description we first need the location analysis (step 2).",
+      "overwriteTitle": "Overwrite your own text?",
+      "overwriteText": "You have edited this text. If you generate it again, your version is lost.",
+      "overwrite": "Overwrite",
+      "cancel": "Cancel"
+    },
+    "design": {
+      "layoutTitle": "Layout style",
+      "layoutText": "We suggest a style that fits your property. You can switch at any time.",
+      "suggested": "Suggested",
+      "suggestionNote": "For this property we suggest “{style}”.",
+      "applySuggestion": "Apply",
+      "layouts": {
+        "minimal": { "name": "Minimal", "text": "Lots of white space, clean lines, calm typography." },
+        "elegant": { "name": "Elegant", "text": "Serif headings, centred cover page, fine details." },
+        "luxury": { "name": "Premium", "text": "Dark surfaces, full-bleed cover photo, golden accents." },
+        "modern": { "name": "Modern", "text": "Colour blocks, bold typography, eye-catching price." }
+      },
+      "colorsTitle": "Colours",
+      "colors": {
+        "mode": "How to choose colours",
+        "preset": "Ready-made palette",
+        "brand": "From brand colour",
+        "custom": "Set individually",
+        "brandColor": "Brand colour",
+        "brandHint": "We generate a matching palette from your colour automatically.",
+        "presets": {
+          "graphite": "Graphite",
+          "forest": "Forest",
+          "navy": "Navy",
+          "bordeaux": "Bordeaux",
+          "stone": "Stone",
+          "azure": "Azure"
+        },
+        "keys": {
+          "primary": "Primary",
+          "secondary": "Secondary",
+          "accent": "Accent",
+          "background": "Background",
+          "text": "Text"
+        }
+      },
+      "fontsTitle": "Typeface",
+      "fontsText": "Selected, professional combinations of heading and body typeface.",
+      "fonts": {
+        "label": "Font pair",
+        "sampleHeading": "Bright period flat",
+        "sampleBody": "Ä Ö Ü ß ñ ¿ ¡ – The flat is central and quiet."
+      },
+      "brandingTitle": "Branding and contact",
+      "branding": {
+        "logo": "Logo",
+        "profileHint": "Changes also apply to your profile and all new brochures.",
+        "toProfile": "To profile"
+      },
+      "houseStyleTitle": "House style",
+      "houseStyleText": "Save layout, colours and typeface. New brochures will then start with this style.",
+      "saveHouseStyle": "Save as house style",
+      "houseStyleSaved": "House style saved."
+    },
+    "review": {
+      "previewTitle": "Your brochure",
+      "previewText": "All pages in preview. The preview always carries a watermark; the PDF after purchase does not.",
+      "complete": {
+        "title": "Completeness",
+        "allGood": "All required details are present.",
+        "missing": "Required detail missing: {field}.",
+        "goToStep": "Go to step {n}",
+        "hints": {
+          "cover": "No photo has been added yet.",
+          "location": "The location has not been analysed yet.",
+          "objectText": "The property description is still missing.",
+          "locationText": "The location description is still missing."
+        }
+      },
+      "buy": {
+        "title": "Buy brochure",
+        "net": "net",
+        "vat": "plus {vat}% VAT ({gross} gross)",
+        "quotaTitle": "Use plan quota",
+        "quotaText": "1 of your {left} remaining brochures (of {total}) will be used.",
+        "useQuota": "Use quota",
+        "pay": "Pay now",
+        "blocked": "Please complete the missing required details first.",
+        "watermarkNote": "After payment you download the PDF without a watermark.",
+        "lockWarningTitle": "Not editable afterwards",
+        "lockWarningText": "With the first download the brochure is final. You cannot change it afterwards. Check all pages now.",
+        "paid": "Paid. You can now download the brochure.",
+        "paidToast": "Payment successful.",
+        "cancelledToast": "The payment was cancelled.",
+        "quotaUsed": "One brochure from your quota has been used.",
+        "lockedTitle": "Locked",
+        "lockedText": "This brochure has been downloaded and can no longer be edited. You can download it again as often as you like.",
+        "duplicate": "Duplicate as new draft",
+        "duplicated": "Copy created as a new draft.",
+        "duplicateHint": "The duplicate counts as a new brochure (new purchase or quota)."
+      }
+    }
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "For real estate agents",
+      "title": "From your key data to a brochure that sells, in 10 minutes.",
+      "subtitle": "Simply upload your PDF with the property data. expose.ai reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding. You see every step live.",
+      "ctaPrimary": "Create brochure now",
+      "ctaSecondary": "View examples",
+      "micro1": "Start for free",
+      "micro2": "No credit card needed",
+      "micro3": "You only pay when you like the result",
+      "stageLabel": "A data PDF becomes a designed brochure",
+      "pdfName": "Property-data.pdf",
+      "pdfStatus": "Reading …",
+      "live": "Live preview"
+    },
+    "problem": {
+      "eyebrow": "Sound familiar?",
+      "title": "A good brochure costs you hours you would rather spend with clients.",
+      "p1": {
+        "title": "Hours in Word and InDesign",
+        "text": "Writing texts, fitting images, nudging the layout. Per property a lot of time is quickly lost."
+      },
+      "p2": {
+        "title": "Expensive agencies, long waits",
+        "text": "A professionally designed brochure from an agency costs money and takes time. Until then the property is not online."
+      },
+      "p3": {
+        "title": "Brochures that look like everyone else's",
+        "text": "Standard templates from broker software make your property interchangeable and your brand invisible."
+      },
+      "bridge": "Yet the brochure is often the first impression a buyer gets of you and your property."
+    },
+    "beforeAfter": {
+      "title": "From data list to sales document.",
+      "before": "Before",
+      "after": "After",
+      "slider": "Slider between before and after",
+      "sheetTitle": "Property data",
+      "caption": "The same data. A finished brochure.",
+      "rows": {
+        "r1": { "k": "Property", "v": "3-room apartment" },
+        "r2": { "k": "Area", "v": "94.5 sqm" },
+        "r3": { "k": "Price", "v": "€489,000" },
+        "r4": { "k": "Year built", "v": "1998" },
+        "r5": { "k": "Floor", "v": "3rd floor" },
+        "r6": { "k": "Energy class", "v": "C" }
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps. No design skills needed.",
+      "s1": {
+        "title": "Upload PDF",
+        "text": "Upload your property data. We read price, area, rooms, energy certificate and everything else automatically. You add what is missing in a few clicks."
+      },
+      "s2": {
+        "title": "Adjust & watch live",
+        "text": "Add images, choose a style, set colours and logo. The location is analysed automatically, the AI writes the texts. You see every change instantly in the preview."
+      },
+      "s3": {
+        "title": "Download",
+        "text": "Happy with the result? Then download your brochure as a print-ready PDF."
+      },
+      "cta": "Create brochure now",
+      "micro": "The first draft is free."
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything a strong brochure needs. Automatically.",
+      "read": {
+        "title": "Automatic reading",
+        "headline": "No more retyping.",
+        "text": "Our AI reads your PDF and pre-fills all fields. Missing mandatory details are highlighted so nothing is forgotten."
+      },
+      "location": {
+        "title": "Location analysis with map",
+        "headline": "Location sells. We show it.",
+        "text": "Enter the address. We find supermarkets, schools, stations, doctors, gyms and parks nearby and show them on a clear map in the brochure. Without the exact address if you prefer."
+      },
+      "texts": {
+        "title": "Texts",
+        "headline": "Property description at the push of a button.",
+        "text": "The AI writes an appealing property and location description based on your data. You can adjust every sentence or have it regenerated."
+      },
+      "brand": {
+        "title": "Branding",
+        "headline": "Every brochure unmistakably yours.",
+        "text": "Set logo, brand colour and typeface once, and all future brochures look consistent. Choose from styles such as Minimal, Elegant or Premium. We suggest the right style for your property."
+      },
+      "live": {
+        "title": "Live preview",
+        "headline": "You see what you get.",
+        "text": "Every input appears instantly in the preview. No surprises at download."
+      },
+      "law": {
+        "title": "Mandatory details",
+        "headline": "Mandatory details included.",
+        "text": "Energy certificate details and commission notes are built in per region. The tool reminds you when something is missing."
+      },
+      "demo": {
+        "pdf": "Property-data.pdf",
+        "missing": "Missing",
+        "open": "Open",
+        "ok": "Ok",
+        "f1": { "k": "Price", "v": "€489,000" },
+        "f2": { "k": "Area", "v": "94.5 sqm" },
+        "f3": { "k": "Rooms", "v": "3" },
+        "f4": { "k": "Energy class", "v": "–" },
+        "l1": { "k": "Metro", "v": "450 m" },
+        "l2": { "k": "Supermarket", "v": "220 m" },
+        "l3": { "k": "Primary school", "v": "640 m" },
+        "l4": { "k": "City park", "v": "700 m" },
+        "sampleText": "This bright 3-room apartment impresses with its well-planned layout and large windows that bring plenty of daylight into the rooms.",
+        "c1": "Energy certificate details",
+        "c2": "Commission notice",
+        "c3": "Energy efficiency class"
+      }
+    },
+    "styles": {
+      "eyebrow": "Styles",
+      "title": "Find your style.",
+      "lead": "Four styles, one click. The examples show real pages of the template with sample data.",
+      "sampleNote": "Sample property with example data.",
+      "cta": "Try this style"
+    },
+    "compare": {
+      "title": "What does a brochure cost you today?",
+      "criterion": "Criterion",
+      "diy": "Do it yourself",
+      "agency": "Agency / designer",
+      "rows": {
+        "time": { "label": "Time required", "diy": "High", "agency": "With waiting time", "us": "A few minutes" },
+        "cost": { "label": "Cost", "diy": "Your working time", "agency": "Depends on the job", "us": "From €30 net" },
+        "design": { "label": "Professional design", "diy": "Depends on talent", "agency": "Yes", "us": "Yes" },
+        "location": { "label": "Location analysis with map", "diy": "Manual", "agency": "Usually extra", "us": "Included" },
+        "texts": { "label": "Texts", "diy": "Write yourself", "agency": "Partly", "us": "AI-generated, editable" },
+        "brand": { "label": "Your branding", "diy": "Laborious", "agency": "Yes", "us": "Save house style" },
+        "changes": { "label": "Changes", "diy": "Anytime, but tedious", "agency": "Chargeable", "us": "Unlimited until download" }
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "pay": { "q": "Do I have to pay in advance?", "a": "No. You create your brochure for free and see it completely in the preview. You only pay at download." },
+        "pdf": { "q": "Which PDFs can I upload?", "a": "Any PDF with property data, for example exports from your broker software. You can also type in the data directly." },
+        "wrong": { "q": "What if data is recognised incorrectly?", "a": "All fields are editable. Automatically detected values are marked so you can check them quickly." },
+        "edit": { "q": "Can I still change the brochure after purchase?", "a": "Until download you can change your brochure as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed. Use “Duplicate” to create a copy as a new draft." },
+        "address": { "q": "Does the exact address have to appear in the brochure?", "a": "No. The address is used for the location analysis. In the brochure you can hide it and show only the city or district." },
+        "legal": { "q": "Are the mandatory details included?", "a": "Yes. Energy certificate details and commission details are built in per region. The tool flags missing mandatory details." },
+        "storage": { "q": "How long are my brochures stored?", "a": "Subscribers: permanently. If the plan ends, brochures and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in." },
+        "cancel": { "q": "Can I cancel my plan?", "a": "Yes, anytime. You manage cancellation in your account." },
+        "invoice": { "q": "Do I get an invoice?", "a": "Yes, every payment automatically creates an invoice with VAT shown in your account." }
+      }
+    },
+    "final": {
+      "title": "Your next property deserves a better brochure.",
+      "subtitle": "Start for free now. You will see the result in a few minutes.",
+      "cta": "Create brochure now",
+      "micro": "No credit card needed · Pay only at download"
+    }
+  },
+  "examples": {
+    "title": "Example brochures",
+    "lead": "Four styles, one template. Every page is rendered live from the data, exactly as in your finished PDF.",
+    "sampleNote": "All examples show a sample property with made-up example data.",
+    "cta": "Try this style"
+  },
+  "footer": {
+    "tagline": "Professional property brochures in minutes.",
+    "product": "Product",
+    "features": "Features",
+    "legal": "Legal",
+    "vatNote": "All prices net, plus {vat}% VAT."
+  },
+  "legal": {
+    "placeholder": "Placeholder: this legal text is still being drafted and will be added before launch.",
+    "binding": "The German version is legally binding. Translations are for guidance only.",
+    "imprint": { "title": "Legal notice" },
+    "privacy": { "title": "Privacy policy" },
+    "terms": { "title": "Terms and conditions" },
+    "withdrawal": { "title": "Right of withdrawal" }
+  }
+}

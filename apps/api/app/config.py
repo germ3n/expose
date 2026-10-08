@@ -1,0 +1,105 @@
+"""Application settings (env / .env). All secrets are optional: a missing key selects a fake integration."""
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    env: str = "dev"
+    database_url: str = "mysql+pymysql://expose:expose@localhost:3306/expose?charset=utf8mb4"
+    db_pool_size: int = 5
+
+    # --- domain / URLs -------------------------------------------------
+    app_domain: str = "example-expose.tld"
+    app_base_url: str = "http://localhost:3000"  # public URL of the web app (redirects, mail links)
+    api_public_url: str = "http://localhost:8000"  # public URL of this API (OAuth callback)
+    web_internal_url: str = "http://localhost:3000"  # used by the PDF renderer to open /render/{id}
+    cors_origins: str = "http://localhost:3000"  # comma separated, also accepted by the CSRF origin check
+    mail_from: str = ""  # defaults to noreply@APP_DOMAIN
+
+    # --- sessions / security ------------------------------------------------
+    secret_key: str = "dev-insecure-change-me"
+    session_cookie_name: str = "session"
+    session_days: int = 30
+    cookie_secure: bool = False
+    password_reset_minutes: int = 60
+    auth_rate_limit_per_minute: int = 10
+    render_token_ttl_seconds: int = 300
+
+    # --- OpenAI ----------------------------------------------------------------
+    openai_api_key: str = ""
+    openai_model_extract: str = "cheapest-extract-model-placeholder"
+    openai_model_text: str = "cheapest-text-model-placeholder"
+    text_generation_max_per_expose: int = 10
+
+    # --- Google ---------------------------------------------------------------
+    google_maps_api_key: str = ""
+    google_client_id: str = ""
+    google_client_secret: str = ""
+
+    # --- Stripe ----------------------------------------------------------------
+    stripe_secret_key: str = ""
+    stripe_webhook_secret: str = "whsec_dev_fake"
+    stripe_price_id_expose: str = ""  # optional; otherwise an inline price of expose_price_cents is used
+    expose_price_cents: int = 3000  # net
+    stripe_require_tos: bool = False
+    # Redirect targets after Stripe Checkout / Portal (relative to APP_BASE_URL)
+    checkout_expose_return_path: str = "/{locale}/wizard/{expose_id}?step=6"
+    checkout_billing_return_path: str = "/{locale}/account/billing"
+
+    # --- storage / mail / pdf / queue --------------------------------------------
+    storage_backend: str = "local"  # local | gcs
+    storage_local_dir: str = "var/storage"
+    gcs_bucket: str = ""
+    mail_backend: str = "log"  # log | smtp
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    pdf_renderer: str = "fake"  # fake | playwright
+    task_queue: str = "thread"  # thread | inline | cloud_tasks
+    max_upload_mb: int = 20
+    max_image_mb: int = 15
+    max_photos_per_expose: int = 60
+
+    # --- business rules (tech.md) -------------------------------------------------
+    max_location_analyses: int = 2
+    grace_days: int = 30
+    inactivity_months: int = 6
+    inactivity_warning_days: int = 30
+    subscription_reminder_days_before_deletion: int = 7
+    location_results_per_category: int = 3
+    location_radius_m: int = 1500
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        origins = {o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()}
+        origins.add(self.app_base_url.rstrip("/"))
+        return sorted(origins)
+
+    @property
+    def sender(self) -> str:
+        return self.mail_from or f"noreply@{self.app_domain}"
+
+    @property
+    def google_configured(self) -> bool:
+        return bool(self.google_client_id and self.google_client_secret)
+
+    @property
+    def prompts_dir(self) -> Path:
+        return BASE_DIR / "prompts"
+
+    @property
+    def regions_dir(self) -> Path:
+        return BASE_DIR / "regions"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+

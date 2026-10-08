@@ -1,0 +1,301 @@
+import type {
+  Expose,
+  ExposeFile,
+  LocationCategory,
+  LocationResult,
+  Profile,
+  RegionConfig,
+  Style,
+} from "../types";
+import { formatArea, formatCurrency, formatDate, formatDistance, formatNumber } from "../format";
+import { regionConfigFor } from "../demo/regions";
+import { isFilled } from "./fields";
+import { exposeTranslator, optionLabel, type Tx } from "./strings";
+import { readableOn } from "./palette";
+
+export interface Fact {
+  key: string;
+  label: string;
+  value: string;
+}
+
+export interface Brand {
+  company: string | null;
+  name: string | null;
+  phone: string | null;
+  email: string | null;
+  website: string | null;
+  address: string | null;
+  imprint: string | null;
+  logoUrl: string | null;
+  photoUrl: string | null;
+}
+
+export interface LocationGroup {
+  key: LocationCategory["key"];
+  label: string;
+  items: { name: string; distance: string; distance_m: number }[];
+}
+
+export interface EnergyInfo {
+  certificateType: string | null;
+  value: string | null;
+  carrier: string | null;
+  cls: string | null;
+}
+
+export type PageSpec =
+  | { kind: "cover" }
+  | { kind: "facts" }
+  | { kind: "description"; text: string; part: number; parts: number }
+  | { kind: "features" }
+  | { kind: "gallery"; files: ExposeFile[]; part: number }
+  | { kind: "floorplan"; file: ExposeFile; part: number }
+  | { kind: "location" }
+  | { kind: "legal" }
+  | { kind: "contact" };
+
+export type PageKind = PageSpec["kind"];
+
+export interface ExposeModel {
+  tx: Tx;
+  style: Style;
+  layout: Style["layout"];
+  /** Colors resolved for the layout (luxury uses the dark secondary color as page background). */
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    surface: string;
+    ink: string;
+    onPrimary: string;
+    onSecondary: string;
+  };
+  title: string;
+  marketing: "sale" | "rent";
+  marketingLabel: string;
+  priceLabel: string;
+  price: string | null;
+  priceSuffix: string | null;
+  addressLine: string | null;
+  cityLine: string | null;
+  hideAddress: boolean;
+  facts: Fact[];
+  coverFacts: Fact[];
+  coverUrl: string | null;
+  features: string[];
+  extra: Fact[];
+  energy: EnergyInfo | null;
+  energyClasses: string[];
+  commission: string | null;
+  legalNote: string | null;
+  objectText: string | null;
+  locationText: string | null;
+  location: LocationResult | null;
+  locationGroups: LocationGroup[];
+  brand: Brand;
+  pages: PageSpec[];
+}
+
+/** Split long text into page-sized chunks (by paragraphs, then sentences). */
+export function splitText(text: string, maxChars: number): string[] {
+  const clean = text.trim();
+  if (clean.length <= maxChars) return [clean];
+  const paragraphs = clean.split(/\n{1,}/).filter(Boolean);
+  const chunks: string[] = [];
+  let cur = "";
+  const push = () => {
+    if (cur.trim()) chunks.push(cur.trim());
+    cur = "";
+  };
+  for (const para of paragraphs) {
+    if ((cur + "\n\n" + para).length <= maxChars) {
+      cur = cur ? `${cur}\n\n${para}` : para;
+      continue;
+    }
+    push();
+    if (para.length <= maxChars) {
+      cur = para;
+      continue;
+    }
+    // very long paragraph: split by sentences
+    for (const sentence of para.split(/(?<=[.!?])\s+/)) {
+      if ((cur + " " + sentence).length > maxChars) push();
+      cur = cur ? `${cur} ${sentence}` : sentence;
+    }
+  }
+  push();
+  return chunks;
+}
+
+const TEXT_CHARS_PER_PAGE = 1900;
+const GALLERY_PER_PAGE = 4;
+
+export interface BuildOptions {
+  region?: RegionConfig | null;
+  brand?: Partial<Profile> | null;
+}
+
+export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): ExposeModel {
+  const lang = expose.language;
+  const tx = exposeTranslator(lang);
+  const region = opts.region ?? regionConfigFor(expose.region);
+  const d = expose.data;
+  const currency = region.currency;
+  const marketing = d.marketing_type === "rent" ? "rent" : "sale";
+  const style = expose.style;
+
+  const money = (v: number) => formatCurrency(v, currency, lang, expose.region);
+
+  /* ---- facts */
+  const facts: Fact[] = [];
+  const add = (key: string, value: string | null | undefined | false) => {
+    if (value) facts.push({ key, label: tx(`labels.${key}`), value });
+  };
+  add("property_type", d.property_type ? optionLabel(tx, "propertyTypes", d.property_type) : null);
+  if (typeof d.area_living === "number") add("area_living", formatArea(d.area_living, region.area_unit, lang, expose.region));
+  if (typeof d.rooms === "number") add("rooms", formatNumber(d.rooms, lang, expose.region, 1));
+  if (typeof d.bedrooms === "number") add("bedrooms", formatNumber(d.bedrooms, lang, expose.region, 0));
+  if (typeof d.bathrooms === "number") add("bathrooms", formatNumber(d.bathrooms, lang, expose.region, 0));
+  if (typeof d.floor === "number") add("floor", String(d.floor));
+  if (typeof d.year_built === "number") add("year_built", String(d.year_built));
+  if (typeof d.area_plot === "number") add("area_plot", formatArea(d.area_plot, region.area_unit, lang, expose.region));
+  add("condition", d.condition ? optionLabel(tx, "conditions", d.condition) : null);
+  add("heating", d.heating ? optionLabel(tx, "heatingTypes", d.heating) : null);
+  if (d.available_from) {
+    add("available_from", /^\d{4}-\d{2}-\d{2}/.test(d.available_from) ? formatDate(d.available_from, lang, expose.region) : d.available_from);
+  }
+  if (typeof d.additional_costs === "number") add("additional_costs", money(d.additional_costs));
+  if (typeof d.service_charge === "number") add("service_charge", money(d.service_charge));
+
+  const byKey = (k: string) => facts.find((f) => f.key === k);
+  const coverFacts = ["rooms", "area_living", "area_plot", "bedrooms", "year_built"]
+    .map(byKey)
+    .filter((f): f is Fact => !!f)
+    .slice(0, 3);
+
+  /* ---- address */
+  const a = d.address ?? {};
+  const street = [a.street, a.number].filter(Boolean).join(" ");
+  const cityPart = [a.zip, a.city].filter(Boolean).join(" ");
+  const hideAddress = expose.hide_address;
+  const addressLine = hideAddress ? null : [street, cityPart].filter(Boolean).join(", ") || null;
+  const cityLine = hideAddress ? (a.city ?? null) : cityPart || null;
+
+  /* ---- files */
+  const files = [...expose.files].sort((x, y) => x.position - y.position);
+  const photos = files.filter((f) => f.kind === "photo");
+  const cover = photos.find((f) => f.is_cover) ?? photos[0] ?? null;
+  const galleryPhotos = photos.filter((f) => f.id !== cover?.id);
+  const floorplans = files.filter((f) => f.kind === "floorplan");
+
+  /* ---- features & extras */
+  const features = (d.features ?? []).filter(Boolean).map((f) => optionLabel(tx, "features", f));
+  const extra: Fact[] = Object.entries(d.extra ?? {})
+    .filter(([, v]) => isFilled(v))
+    .map(([k, v]) => ({ key: `extra:${k}`, label: k, value: String(v) }));
+
+  /* ---- energy */
+  const e = d.energy;
+  const energy: EnergyInfo | null =
+    e && isFilled(e)
+      ? {
+          certificateType: e.certificate_type ? optionLabel(tx, "certificates", e.certificate_type) : null,
+          value: typeof e.value === "number" ? `${formatNumber(e.value, lang, expose.region, 1)} ${tx("misc.kwh")}` : null,
+          carrier: e.carrier ? optionLabel(tx, "carriers", e.carrier) : null,
+          cls: e.class ?? null,
+        }
+      : null;
+
+  /* ---- location */
+  const locationGroups: LocationGroup[] = (expose.location?.categories ?? [])
+    .filter((c) => c.items.length > 0)
+    .map((c) => ({
+      key: c.key,
+      label: tx(`categories.${c.key}`),
+      items: [...c.items]
+        .sort((x, y) => x.distance_m - y.distance_m)
+        .slice(0, 3)
+        .map((i) => ({ name: i.name, distance: formatDistance(i.distance_m, lang), distance_m: i.distance_m })),
+    }));
+
+  /* ---- brand */
+  const b = opts.brand ?? {};
+  const brand: Brand = {
+    company: b.company ?? null,
+    name: b.name ?? null,
+    phone: b.phone ?? null,
+    email: b.email_public ?? null,
+    website: b.website ?? null,
+    address: b.address ?? null,
+    imprint: b.imprint ?? null,
+    logoUrl: b.logo_url ?? null,
+    photoUrl: b.photo_url ?? null,
+  };
+
+  /* ---- colors */
+  const p = style.palette;
+  const dark = style.layout === "luxury";
+  const surface = dark ? p.secondary : p.background;
+  const colors: ExposeModel["colors"] = {
+    primary: p.primary,
+    secondary: p.secondary,
+    accent: p.accent,
+    surface,
+    ink: dark ? readableOn(surface, p.background, p.text) : p.text,
+    onPrimary: readableOn(p.primary, p.background, p.text),
+    onSecondary: readableOn(p.secondary, p.background, p.text),
+  };
+
+  /* ---- price */
+  const price = typeof d.price === "number" ? money(d.price) : null;
+
+  const objectText = isFilled(expose.texts.object) ? expose.texts.object : null;
+  const locationText = isFilled(expose.texts.location) ? expose.texts.location : null;
+
+  /* ---- pages */
+  const pages: PageSpec[] = [{ kind: "cover" }, { kind: "facts" }];
+  if (objectText) {
+    const parts = splitText(objectText, TEXT_CHARS_PER_PAGE);
+    parts.forEach((text, i) => pages.push({ kind: "description", text, part: i, parts: parts.length }));
+  }
+  if (features.length > 0 || extra.length > 0) pages.push({ kind: "features" });
+  for (let i = 0; i < galleryPhotos.length; i += GALLERY_PER_PAGE) {
+    pages.push({ kind: "gallery", files: galleryPhotos.slice(i, i + GALLERY_PER_PAGE), part: i / GALLERY_PER_PAGE });
+  }
+  floorplans.forEach((file, i) => pages.push({ kind: "floorplan", file, part: i }));
+  if (expose.location || locationText) pages.push({ kind: "location" });
+  pages.push({ kind: "legal" });
+  pages.push({ kind: "contact" });
+
+  return {
+    tx,
+    style,
+    layout: style.layout,
+    colors,
+    title: d.title?.trim() || "",
+    marketing,
+    marketingLabel: tx(marketing === "rent" ? "labels.marketing_rent" : "labels.marketing_sale"),
+    priceLabel: tx(marketing === "rent" ? "labels.price_rent" : "labels.price_sale"),
+    price,
+    priceSuffix: marketing === "rent" ? tx("labels.per_month") : null,
+    addressLine,
+    cityLine,
+    hideAddress,
+    facts,
+    coverFacts,
+    coverUrl: cover?.url ?? null,
+    features,
+    extra,
+    energy,
+    energyClasses: region.energy_classes,
+    commission: d.commission?.trim() || null,
+    legalNote: region.legal_notes?.[lang] ?? null,
+    objectText,
+    locationText,
+    location: expose.location,
+    locationGroups,
+    brand,
+    pages,
+  };
+}

@@ -1,0 +1,42 @@
+"""CLI: `python -m app.cli cleanup` (daily retention job, run by Cloud Scheduler) and plan administration."""
+import argparse
+import json
+
+from app.db import get_sessionmaker
+from app.repositories import billing as billing_repo
+from app.services.cleanup import run_cleanup
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="app.cli")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("cleanup", help="send retention reminders and delete expired accounts (idempotent)")
+    sp = sub.add_parser("set-plan", help="set TBD values of a plan")
+    sp.add_argument("name", choices=["starter", "pro", "ultra"])
+    sp.add_argument("--quota", type=int)
+    sp.add_argument("--price-month-cents", type=int)
+    sp.add_argument("--stripe-price-month")
+    sp.add_argument("--stripe-price-year")
+    args = parser.parse_args()
+    with get_sessionmaker()() as db:
+        if args.cmd == "cleanup":
+            report = run_cleanup(db)
+            print(json.dumps({"mails": report.mails, "deleted": report.deleted}, indent=2))
+        else:
+            plan = billing_repo.get_plan_by_name(db, args.name)
+            if plan is None:
+                raise SystemExit("plan not found (run alembic upgrade head)")
+            if args.quota is not None:
+                plan.monthly_quota = args.quota
+            if args.price_month_cents is not None:
+                plan.price_month_cents = args.price_month_cents
+            if args.stripe_price_month:
+                plan.stripe_price_id_month = args.stripe_price_month
+            if args.stripe_price_year:
+                plan.stripe_price_id_year = args.stripe_price_year
+            db.commit()
+            print("ok")
+
+
+if __name__ == "__main__":
+    main()

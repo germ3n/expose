@@ -1,0 +1,142 @@
+import hashlib
+import hmac
+import io
+import json
+import os
+import tempfile
+import time
+from pathlib import Path
+
+import pytest
+
+_TMP = Path(tempfile.mkdtemp(prefix="expose-test-"))
+os.environ.update({
+    "DATABASE_URL": f"sqlite:///{_TMP}/seed.db",
+    "TASK_QUEUE": "inline",
+    "STORAGE_LOCAL_DIR": str(_TMP / "storage"),
+    "AUTH_RATE_LIMIT_PER_MINUTE": "1000",
+    "OPENAI_API_KEY": "", "GOOGLE_MAPS_API_KEY": "", "STRIPE_SECRET_KEY": "", "GOOGLE_CLIENT_ID": "",
+    "GOOGLE_CLIENT_SECRET": "", "PDF_RENDERER": "fake", "MAIL_BACKEND": "log", "ENV": "test",
+    "STRIPE_WEBHOOK_SECRET": "whsec_test",
+})
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.config import get_settings  # noqa: E402
+from app.db import Base, get_engine, get_sessionmaker, reset_db_caches  # noqa: E402
+from app.integrations.registry import get_integrations, set_integrations  # noqa: E402
+from app.main import app  # noqa: E402
+from app.models import Plan  # noqa: E402
+from app.security import rate_limiter  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def fresh_env(tmp_path):
+    """Fresh DB (SQLite file, or TEST_DATABASE_URL e.g. MySQL), fresh storage, fresh fakes for every test."""
+    os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{tmp_path}/t.db"
+    os.environ["STORAGE_LOCAL_DIR"] = str(tmp_path / "storage")
+    get_settings.cache_clear()
+    reset_db_caches()
+    set_integrations(None)
+    rate_limiter.reset()
+    eng = get_engine()
+    Base.metadata.drop_all(eng)
+    Base.metadata.create_all(eng)
+    with get_sessionmaker()() as db:
+        for i, n in enumerate(["starter", "pro", "ultra"], 1):
+            db.add(Plan(name=n, sort_order=i))
+        db.commit()
+    yield
+    eng.dispose()
+
+
+@pytest.fixture
+def client():
+    with TestClient(app) as c:
+        yield c
+
+
+@pytest.fixture
+def db():
+    with get_sessionmaker()() as s:
+        yield s
+
+
+@pytest.fixture
+def mailer():
+    return get_integrations().mailer
+
+
+def register(c: TestClient, email="anna@example.com", password="correct-horse-1", locale="de", region="DE"):
+    r = c.post("/api/auth/register", json={"email": email, "password": password, "locale": locale, "region": region})
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+@pytest.fixture
+def user(client):
+    return register(client)
+
+
+DE_FULL = {
+    "title": "Helle 3-Zimmer-Wohnung", "property_type": "apartment", "marketing_type": "sale", "price": 450000,
+    "area_living": 92.5, "rooms": 3, "year_built": 1998,
+    "address": {"street": "Musterstrasse", "number": "12", "zip": "10115", "city": "Berlin", "country": "DE"},
+    "energy": {"certificate_type": "consumption", "value": 112, "carrier": "gas", "class": "C"},
+    "commission": "3,57 % inkl. MwSt.",
+}
+
+
+def create_expose(c: TestClient, data: dict | None = None, language: str | None = None) -> dict:
+    r = c.post("/api/exposes", json={"language": language} if language else {})
+    assert r.status_code == 201, r.text
+    e = r.json()
+    if data:
+        r = c.patch(f"/api/exposes/{e['id']}", json={"data": data})
+        assert r.status_code == 200, r.text
+        e = r.json()
+    return e
+
+
+def make_pdf(text="Property fact sheet. Apartment in Berlin, 92 sqm, 3 rooms, built 1998, price 450000 EUR.") -> bytes:
+    from reportlab.pdfgen import canvas
+
+    buf = io.BytesIO()
+    cv = canvas.Canvas(buf)
+    cv.drawString(72, 750, text)
+    cv.save()
+    return buf.getvalue()
+
+
+def make_png(color=(200, 30, 30)) -> bytes:
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.new("RGB", (40, 30), color).save(buf, "PNG")
+    return buf.getvalue()
+
+
+def sign(payload: bytes, secret="whsec_test") -> dict:
+    t = int(time.time())
+    sig = hmac.new(secret.encode(), f"{t}.".encode() + payload, hashlib.sha256).hexdigest()
+    return {"Stripe-Signature": f"t={t},v1={sig}", "Content-Type": "application/json"}
+
+
+def post_event(c: TestClient, event: dict, headers: dict | None = None):
+    payload = json.dumps(event).encode()
+    return c.post("/api/webhooks/stripe", content=payload, headers=headers or sign(payload))
+
+
+def complete_checkout(c: TestClient, url: str):
+    """Follow the fake checkout URL (dev endpoint simulating the Stripe webhook)."""
+    assert "/api/dev/stripe/checkout/" in url
+    r = c.get(url[url.index("/api/"):], follow_redirects=False)
+    assert r.status_code == 302, r.text
+    return r
+
+
+def set_plan_quota(name="starter", quota=1):
+    with get_sessionmaker()() as s:
+        p = s.query(Plan).filter_by(name=name).one()
+        p.monthly_quota = quota
+        s.commit()

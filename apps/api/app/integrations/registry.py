@@ -1,0 +1,69 @@
+"""Chooses real vs fake integrations from config. Tests may replace them with `set_integrations`."""
+from dataclasses import dataclass
+from functools import lru_cache
+
+from app.config import Settings, get_settings
+from app.integrations.google_maps import FakeMapsClient, GoogleMapsClient, MapsClient
+from app.integrations.mailer import LogMailer, Mailer, SmtpMailer
+from app.integrations.openai_client import AiClient, FakeAiClient, OpenAiClient
+from app.integrations.pdf_render import FakePdfRenderer, PdfRenderer, PlaywrightPdfRenderer
+from app.integrations.storage import GcsStorage, LocalStorage, Storage
+from app.integrations.stripe_client import FakeStripeGateway, RealStripeGateway, StripeGateway
+from app.integrations.taskqueue import CloudTasksQueue, InlineTaskQueue, TaskQueue, ThreadTaskQueue
+
+
+@dataclass
+class Integrations:
+    ai: AiClient
+    maps: MapsClient
+    stripe: StripeGateway
+    storage: Storage
+    mailer: Mailer
+    pdf: PdfRenderer
+    queue: TaskQueue
+
+
+def build_integrations(s: Settings) -> Integrations:
+    from app.services.jobs import run_job  # late import: services depend on integrations
+
+    storage: Storage = GcsStorage(s.gcs_bucket) if s.storage_backend == "gcs" else LocalStorage(s.storage_local_dir)
+    mailer: Mailer = (
+        SmtpMailer(s.smtp_host, s.smtp_port, s.smtp_user, s.smtp_password, s.sender)
+        if s.mail_backend == "smtp" and s.smtp_host
+        else LogMailer()
+    )
+    if s.task_queue == "inline":
+        queue: TaskQueue = InlineTaskQueue(run_job)
+    elif s.task_queue == "cloud_tasks":
+        queue = CloudTasksQueue()
+    else:
+        queue = ThreadTaskQueue(run_job)
+    return Integrations(
+        ai=OpenAiClient(s.openai_api_key, s.openai_model_extract, s.openai_model_text)
+        if s.openai_api_key
+        else FakeAiClient(),
+        maps=GoogleMapsClient(s.google_maps_api_key) if s.google_maps_api_key else FakeMapsClient(),
+        stripe=RealStripeGateway(s) if s.stripe_secret_key else FakeStripeGateway(s),
+        storage=storage,
+        mailer=mailer,
+        pdf=PlaywrightPdfRenderer(s) if s.pdf_renderer == "playwright" else FakePdfRenderer(),
+        queue=queue,
+    )
+
+
+_override: Integrations | None = None
+
+
+@lru_cache
+def _default() -> Integrations:
+    return build_integrations(get_settings())
+
+
+def get_integrations() -> Integrations:
+    return _override or _default()
+
+
+def set_integrations(i: Integrations | None) -> None:
+    global _override
+    _override = i
+    _default.cache_clear()

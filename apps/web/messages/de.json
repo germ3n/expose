@@ -1,0 +1,742 @@
+{
+  "common": {
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "meta": {
+    "homeTitle": "expose.ai – Immobilien-Exposés in Minuten",
+    "homeDescription": "Laden Sie Ihre Objektdaten als PDF hoch. expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding.",
+    "loginTitle": "Anmelden",
+    "registerTitle": "Konto erstellen",
+    "forgotTitle": "Passwort vergessen",
+    "resetTitle": "Neues Passwort",
+    "dashboardTitle": "Meine Exposés",
+    "profileTitle": "Profil",
+    "billingTitle": "Abo und Rechnungen",
+    "examplesTitle": "Beispiel-Exposés",
+    "examplesDescription": "Vier Stilrichtungen im Überblick: minimalistisch, elegant, hochwertig und modern. Mit Musterdaten dargestellt."
+  },
+  "locales": {
+    "label": "Sprache wählen",
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español"
+  },
+  "regions": {
+    "DE": "Deutschland",
+    "ES": "Spanien",
+    "GB": "England / Großbritannien",
+    "US": "USA",
+    "AU": "Australien"
+  },
+  "nav": {
+    "main": "Hauptnavigation",
+    "menu": "Menü",
+    "how": "So funktioniert's",
+    "examples": "Beispiele",
+    "pricing": "Preise",
+    "faq": "FAQ",
+    "login": "Anmelden",
+    "cta": "Jetzt Exposé erstellen",
+    "dashboard": "Dashboard",
+    "profile": "Profil",
+    "billing": "Abo & Rechnungen",
+    "createExpose": "Jetzt Exposé erstellen",
+    "account": "Konto",
+    "logout": "Abmelden"
+  },
+  "errors": {
+    "unknown_error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "network_error": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
+    "aborted": "Vorgang abgebrochen.",
+    "unauthenticated": "Bitte melden Sie sich an.",
+    "unauthorized": "Bitte melden Sie sich an.",
+    "invalid_credentials": "E-Mail oder Passwort ist falsch.",
+    "email_taken": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
+    "invalid_reset_token": "Der Link zum Zurücksetzen ist ungültig oder abgelaufen.",
+    "validation_error": "Bitte prüfen Sie Ihre Eingaben.",
+    "rate_limited": "Zu viele Versuche. Bitte warten Sie einen Moment.",
+    "csrf_origin_mismatch": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
+    "expose_not_found": "Dieses Exposé wurde nicht gefunden.",
+    "expose_locked": "Dieses Exposé wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
+    "location_limit_reached": "Die maximale Zahl von 2 Lage-Analysen für dieses Exposé ist erreicht.",
+    "address_required": "Bitte geben Sie zuerst eine Adresse an.",
+    "address_not_found": "Die Adresse wurde nicht gefunden. Bitte prüfen Sie Straße und Ort.",
+    "location_required": "Bitte führen Sie zuerst die Lage-Analyse durch.",
+    "text_manually_edited": "Dieser Text wurde von Ihnen bearbeitet.",
+    "text_generation_limit_reached": "Das Limit für Textgenerierungen dieses Exposés ist erreicht.",
+    "payment_required": "Für den Download ist eine Zahlung nötig.",
+    "missing_required_fields": "Es fehlen noch Pflichtangaben. Bitte ergänzen Sie diese zuerst.",
+    "already_purchased": "Dieses Exposé wurde bereits bezahlt.",
+    "already_subscribed": "Sie haben bereits ein Abo.",
+    "plan_unavailable": "Dieser Tarif ist noch nicht verfügbar.",
+    "expose_not_downloaded": "Dieses Exposé wurde noch nicht heruntergeladen.",
+    "file_too_large": "Die Datei ist zu groß.",
+    "unsupported_file_type": "Dieser Dateityp wird nicht unterstützt.",
+    "invalid_image": "Das Bild konnte nicht gelesen werden.",
+    "pdf_unreadable": "Die PDF konnte nicht gelesen werden. Sie können die Daten auch manuell eingeben.",
+    "job_failed": "Die Verarbeitung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "job_timeout": "Die Verarbeitung dauert zu lange. Bitte versuchen Sie es später erneut.",
+    "internal_error": "Interner Fehler. Bitte versuchen Sie es später erneut.",
+    "active_subscription": "Bitte kündigen Sie zuerst Ihr Abo.",
+    "region_not_found": "Diese Region ist nicht verfügbar.",
+    "not_found": "Nicht gefunden.",
+    "fields": {
+      "required": "Pflichtfeld",
+      "invalid": "Ungültige Eingabe",
+      "invalid_email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "invalid_color": "Bitte geben Sie eine Farbe wie #1A2B3C ein.",
+      "invalid_choice": "Ungültige Auswahl",
+      "too_short": "Zu kurz",
+      "password_too_short": "Das Passwort braucht mindestens 8 Zeichen.",
+      "too_small": "Wert zu klein",
+      "too_large": "Wert zu groß",
+      "email_taken": "Für diese E-Mail-Adresse existiert bereits ein Konto."
+    }
+  },
+  "status": {
+    "draft": "Entwurf",
+    "purchased": "Gekauft",
+    "downloaded": "Heruntergeladen"
+  },
+  "download": {
+    "button": "PDF herunterladen",
+    "started": "Der Download wurde gestartet.",
+    "confirmTitle": "PDF jetzt herunterladen?",
+    "confirmText": "Mit dem ersten Download ist Ihr Exposé abgeschlossen. Danach kann es nicht mehr bearbeitet werden. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neues Exposé).",
+    "confirm": "Herunterladen und sperren",
+    "cancel": "Abbrechen"
+  },
+  "preview": {
+    "pageOf": "Seite {n} von {total}",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite"
+  },
+  "auth": {
+    "side": {
+      "title": "Ihr nächstes Exposé ist in Minuten fertig.",
+      "point1": "Kostenlos starten, keine Kreditkarte nötig",
+      "point2": "Live-Vorschau bei jedem Schritt",
+      "point3": "Bezahlt wird erst beim Download"
+    },
+    "google": "Mit Google fortfahren",
+    "or": "oder",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 8 Zeichen.",
+    "language": "Sprache",
+    "region": "Region",
+    "regionHint": "Bestimmt Pflichtangaben im Exposé.",
+    "register": {
+      "title": "Konto erstellen",
+      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihr Exposé wird automatisch gespeichert.",
+      "submit": "Konto erstellen & loslegen",
+      "legal": "Keine Kreditkarte nötig. Mit der Registrierung akzeptieren Sie unsere <terms>AGB</terms> und <privacy>Datenschutzerklärung</privacy>.",
+      "haveAccount": "Bereits registriert?"
+    },
+    "login": {
+      "title": "Anmelden",
+      "subtitle": "Willkommen zurück. Melden Sie sich an, um weiterzumachen.",
+      "forgot": "Passwort vergessen?",
+      "submit": "Anmelden",
+      "noAccount": "Noch kein Konto?"
+    },
+    "forgot": {
+      "title": "Passwort vergessen",
+      "subtitle": "Wir senden Ihnen einen Link zum Zurücksetzen.",
+      "sent": "Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir Ihnen einen Link geschickt.",
+      "submit": "Link senden",
+      "back": "Zurück zur Anmeldung"
+    },
+    "reset": {
+      "title": "Neues Passwort festlegen",
+      "subtitle": "Wählen Sie ein neues Passwort für Ihr Konto.",
+      "missingToken": "Der Link ist unvollständig. Bitte fordern Sie einen neuen an.",
+      "done": "Ihr Passwort wurde geändert. Sie werden weitergeleitet.",
+      "newPassword": "Neues Passwort",
+      "submit": "Passwort speichern"
+    }
+  },
+  "dashboard": {
+    "title": "Meine Exposés",
+    "subtitle": "Alle Entwürfe und fertigen Exposés an einem Ort.",
+    "new": "Neues Exposé",
+    "emptyTitle": "Noch kein Exposé",
+    "emptyText": "Laden Sie eine PDF mit Objektdaten hoch und sehen Sie in wenigen Minuten Ihr erstes Exposé.",
+    "untitled": "Ohne Titel",
+    "noCover": "Kein Titelbild",
+    "locked": "Gesperrt",
+    "updated": "Geändert {date}",
+    "continue": "Weiter bearbeiten",
+    "view": "Ansehen",
+    "edit": "Bearbeiten",
+    "moreActions": "Weitere Aktionen",
+    "duplicate": "Duplizieren",
+    "duplicated": "Kopie als neuer Entwurf angelegt.",
+    "delete": "Entwurf löschen",
+    "deleted": "Entwurf gelöscht.",
+    "deleteTitle": "Entwurf löschen?",
+    "deleteText": "Der Entwurf samt Bildern wird endgültig gelöscht.",
+    "cancel": "Abbrechen",
+    "plan": {
+      "noneTitle": "Einzelkauf: 30 € netto pro Exposé",
+      "noneText": "Sie zahlen erst beim Download. Für regelmäßige Vermarktung lohnt sich ein Abo mit monatlichem Kontingent.",
+      "compare": "Abos ansehen",
+      "title": "Ihr Tarif: {plan}",
+      "renews": "Verlängert sich am {date}",
+      "quotaLabel": "Verbrauchtes Monatskontingent",
+      "quota": "{left} von {total} Exposés übrig",
+      "expires": "Nicht genutzte Exposés verfallen am Ende des Zeitraums."
+    }
+  },
+  "pricing": {
+    "eyebrow": "Preise",
+    "title": "Zahlen Sie nur, wenn Sie zufrieden sind.",
+    "subtitle": "Erstellen Sie Ihr Exposé kostenlos mit Live-Vorschau. Bezahlt wird erst beim Download.",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "yearlyHint": "Bei jährlicher Zahlung 2 Monate gratis",
+    "intervalLabel": "Abrechnungszeitraum",
+    "tbd": "TBD",
+    "perMonth": "/ Monat",
+    "perYear": "/ Jahr",
+    "perExposeTbd": "Preis pro Exposé: TBD",
+    "quotaTbd": "TBD Exposés pro Monat",
+    "quota": "{n} Exposés pro Monat",
+    "expiresNote": "Nicht genutzte Exposés verfallen am Monatsende",
+    "storageSub": "Dauerhafte Speicherung, solange das Abo aktiv ist",
+    "featuresCommon": "Lageanalyse, KI-Texte, DE / EN / ES, Hausstil",
+    "recommended": "Empfohlen",
+    "planCta": "Jetzt starten",
+    "below1": "Keine Kreditkarte für den Start",
+    "below2": "Abo jederzeit kündbar",
+    "below3": "Rechnung mit ausgewiesener MwSt.",
+    "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt.",
+    "single": {
+      "name": "Einzel-Exposé",
+      "audience": "Für gelegentliche Vermarktung",
+      "note": "netto pro Exposé",
+      "per": "1 Exposé, Bezahlung beim Download",
+      "f1": "Speicherung bis 6 Monate Inaktivität",
+      "f2": "1 Nutzer",
+      "f3": "Kein Abo, keine Bindung",
+      "cta": "Exposé erstellen"
+    },
+    "plans": {
+      "starter": { "name": "Starter", "audience": "Zielgruppe folgt" },
+      "pro": { "name": "Pro", "audience": "Zielgruppe folgt" },
+      "ultra": { "name": "Ultra", "audience": "Zielgruppe folgt" }
+    }
+  },
+  "billing": {
+    "title": "Abo und Rechnungen",
+    "subtitle": "Tarif wählen, Zahlungsdaten verwalten und Rechnungen herunterladen.",
+    "manage": "Abo verwalten",
+    "checkoutSuccess": "Vielen Dank, Ihr Abo ist aktiv.",
+    "checkoutCancel": "Der Bezahlvorgang wurde abgebrochen.",
+    "currentPlan": "Aktueller Tarif: {plan}",
+    "currentDetails": "{left} von {total} Exposés übrig. Verlängert sich am {date}.",
+    "plans": "Tarife",
+    "active": "Aktueller Tarif",
+    "unavailable": "Bald verfügbar",
+    "subscribe": "Abonnieren",
+    "invoices": "Rechnungen",
+    "noInvoices": "Noch keine Rechnungen.",
+    "col": {
+      "number": "Nummer",
+      "date": "Datum",
+      "net": "Netto",
+      "tax": "MwSt.",
+      "gross": "Brutto",
+      "pdf": "PDF"
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "subtitle": "Diese Angaben werden automatisch in jedes neue Exposé übernommen.",
+    "brokerData": "Maklerdaten",
+    "company": "Firma",
+    "name": "Name",
+    "phone": "Telefon",
+    "emailPublic": "E-Mail für Interessenten",
+    "website": "Webseite",
+    "address": "Anschrift",
+    "imprint": "Impressum",
+    "imprintHint": "Erscheint auf der Seite mit den rechtlichen Hinweisen im Exposé.",
+    "branding": "Marke",
+    "brandColor": "Brand Color",
+    "brandColorHint": "Daraus kann im Design-Schritt eine passende Palette erzeugt werden.",
+    "logo": "Logo",
+    "photo": "Foto",
+    "logoAlt": "Ihr Logo",
+    "photoAlt": "Ihr Foto",
+    "replace": "Ersetzen",
+    "upload": "Hochladen",
+    "imageHint": "PNG, JPG oder SVG",
+    "uploaded": "Datei hochgeladen.",
+    "houseStyle": "Hausstil",
+    "layout": "Layout",
+    "fonts": "Schrift",
+    "clearHouseStyle": "Hausstil entfernen",
+    "clearHouseStyleTitle": "Hausstil entfernen?",
+    "clearHouseStyleText": "Neue Exposés starten dann wieder mit dem Standardstil. Bestehende Exposés bleiben unverändert.",
+    "houseStyleCleared": "Hausstil entfernt.",
+    "noHouseStyle": "Noch kein Hausstil gespeichert. Sie können ihn im Wizard (Schritt Design) speichern.",
+    "preferences": "Einstellungen",
+    "uiLanguage": "Oberflächensprache",
+    "region": "Region",
+    "regionHint": "Bestimmt Pflichtangaben und Hinweise im Exposé.",
+    "save": "Speichern",
+    "saved": "Profil gespeichert.",
+    "cancel": "Abbrechen",
+    "dangerZone": "Konto löschen",
+    "deleteAccount": "Konto löschen",
+    "deleteAccountTitle": "Konto wirklich löschen?",
+    "deleteAccountText": "Ihr Konto samt aller Exposés und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
+  },
+  "wizard": {
+    "stepsLabel": "Schritte des Exposé-Assistenten",
+    "stepOf": "Schritt {n} von {total}",
+    "stepMissing": "Pflichtangaben fehlen",
+    "stepDone": "vollständig",
+    "steps": {
+      "1": "Eckdaten",
+      "2": "Lage",
+      "3": "Bilder",
+      "4": "Texte",
+      "5": "Design",
+      "6": "Prüfen & Kaufen"
+    },
+    "intro": {
+      "1": "Laden Sie eine PDF mit den Objektdaten hoch oder tragen Sie die Daten selbst ein. Erkannte Felder sind markiert.",
+      "2": "Prüfen Sie die Adresse und lassen Sie das Umfeld analysieren. Die Karte erscheint auch im Exposé.",
+      "3": "Fügen Sie Fotos und Grundrisse hinzu, legen Sie die Reihenfolge fest und wählen Sie das Titelbild.",
+      "4": "Wählen Sie die Sprache des Exposés und lassen Sie Objekt- und Lagebeschreibung formulieren.",
+      "5": "Stil, Farben, Schrift und Branding. Alles lässt sich als Hausstil speichern.",
+      "6": "Blättern Sie durch das fertige Exposé, prüfen Sie die Vollständigkeit und laden Sie es herunter."
+    },
+    "back": "Zurück",
+    "next": "Weiter",
+    "close": "Zum Dashboard",
+    "viewTabs": "Ansicht",
+    "tabForm": "Eingabe",
+    "tabPreview": "Vorschau",
+    "livePreview": "Live-Vorschau",
+    "previewWatermarked": "Vorschau mit Wasserzeichen",
+    "toDashboard": "Zum Dashboard",
+    "new": {
+      "creating": "Neuer Entwurf wird angelegt …",
+      "failed": "Der Entwurf konnte nicht angelegt werden.",
+      "retry": "Erneut versuchen"
+    },
+    "save": {
+      "saved": "Gespeichert",
+      "dirty": "Änderungen …",
+      "saving": "Speichert …",
+      "error": "Speichern fehlgeschlagen",
+      "locked": "Gesperrt"
+    },
+    "locked": {
+      "text": "Dieses Exposé wurde heruntergeladen und ist gesperrt. Sie können es ansehen, erneut herunterladen oder als neuen Entwurf duplizieren.",
+      "duplicate": "Duplizieren"
+    },
+    "source": {
+      "pdf": "PDF",
+      "ai": "KI",
+      "pdfHint": "Aus Ihrer PDF erkannt. Bitte prüfen.",
+      "aiHint": "Von der KI erzeugt. Bitte prüfen.",
+      "missing": "Pflichtangabe fehlt"
+    },
+    "fields": {
+      "choose": "Auswählen",
+      "title": "Titel des Exposés",
+      "property_type": "Objektart",
+      "marketing_type": "Vermarktungsart",
+      "price": "Preis",
+      "area_living": "Wohnfläche",
+      "area_plot": "Grundstücksfläche",
+      "rooms": "Zimmer",
+      "bedrooms": "Schlafzimmer",
+      "bathrooms": "Badezimmer",
+      "floor": "Etage",
+      "year_built": "Baujahr",
+      "condition": "Zustand",
+      "heating": "Heizungsart",
+      "available_from": "Verfügbar ab",
+      "additional_costs": "Nebenkosten",
+      "service_charge": "Hausgeld",
+      "commission": "Provision (Käuferprovision)",
+      "street": "Straße",
+      "number": "Hausnummer",
+      "zip": "PLZ",
+      "city": "Ort",
+      "country": "Land",
+      "energy_certificate_type": "Art des Energieausweises",
+      "energy_value": "Energiekennwert",
+      "energy_carrier": "Wesentlicher Energieträger",
+      "energy_class": "Energieeffizienzklasse",
+      "address": "Adresse",
+      "energy": "Energieausweis"
+    },
+    "data": {
+      "pdfTitle": "Objektdaten aus PDF",
+      "pdfText": "Wir lesen die Eckdaten automatisch aus. Alternativ füllen Sie das Formular direkt aus.",
+      "pdf": {
+        "label": "PDF hierher ziehen oder auswählen",
+        "uploading": "Wird hochgeladen …",
+        "reading": "Daten werden ausgelesen …",
+        "hint": "Exposé-Daten, Exporte aus Ihrer Maklersoftware",
+        "done": "Die Daten wurden ausgelesen.",
+        "found": "{n} Felder aus der PDF übernommen. Bitte prüfen Sie die markierten Werte."
+      },
+      "basics": "Grunddaten",
+      "sizes": "Flächen und Räume",
+      "conditionTitle": "Zustand und Verfügbarkeit",
+      "addressTitle": "Adresse",
+      "energyTitle": "Energieausweis",
+      "costsTitle": "Provision und Kosten",
+      "moreTitle": "Ausstattung und weitere Angaben",
+      "features": "Ausstattung",
+      "removeFeature": "{name} entfernen",
+      "addFeaturePlaceholder": "Weitere Ausstattung",
+      "addFeature": "Hinzufügen",
+      "extra": "Weitere Angaben",
+      "removeExtra": "{name} entfernen",
+      "extraLabel": "Bezeichnung",
+      "extraValue": "Wert",
+      "addExtra": "Hinzufügen"
+    },
+    "location": {
+      "addressTitle": "Adresse",
+      "addressText": "Die Adresse aus Schritt 1. Änderungen gelten für das ganze Exposé.",
+      "hideAddress": "Genaue Adresse im Exposé nicht anzeigen",
+      "hideAddressHint": "Die Adresse wird nur für die Analyse verwendet. Im Exposé erscheint nur der Ort und ein ungefährer Bereich auf der Karte.",
+      "analysisTitle": "Umfeld-Analyse",
+      "analysisText": "Wir suchen Einkauf, Verkehr, Sport, Bildung, Gesundheit, Gastronomie und Natur in der Umgebung.",
+      "analyze": "Lage analysieren",
+      "reanalyze": "Erneut analysieren",
+      "analyzing": "Analysiere …",
+      "remaining": "{left} von {max} Analysen übrig",
+      "needAddress": "Bitte tragen Sie zuerst mindestens Ort oder Straße ein.",
+      "limitReached": "Sie haben alle Analysen dieses Exposés genutzt. Das Ergebnis bleibt gespeichert.",
+      "done": "Die Lage wurde analysiert.",
+      "resultTitle": "Ergebnis",
+      "nothingFound": "In der Umgebung wurden keine Einrichtungen gefunden.",
+      "mapLabel": "Karte mit Objekt und Einrichtungen",
+      "mapCredit": "Kartendaten © Google",
+      "approx": "Ungefähre Lage"
+    },
+    "images": {
+      "photosTitle": "Objektfotos",
+      "photosText": "Das erste Foto oder das mit Stern markierte ist das Titelbild.",
+      "plansTitle": "Grundrisse",
+      "plansText": "Grundrisse werden im Exposé als solche gekennzeichnet.",
+      "uploadPhotos": "Fotos hierher ziehen oder auswählen",
+      "uploadPlans": "Grundrisse hierher ziehen oder auswählen",
+      "hint": "JPG oder PNG",
+      "noPhotos": "Noch keine Fotos. Ohne Titelbild bleibt das Titelblatt leer.",
+      "cover": "Titel",
+      "moveBack": "Nach vorn",
+      "moveForward": "Nach hinten",
+      "setCover": "Als Titelbild festlegen",
+      "delete": "Löschen"
+    },
+    "texts": {
+      "languageTitle": "Sprache des Exposés",
+      "languageText": "Gilt für die generierten Texte und alle festen Texte im Exposé. Sie kann von der Oberflächensprache abweichen.",
+      "language": "Exposé-Sprache",
+      "objectTitle": "Objektbeschreibung",
+      "locationTitle": "Lagebeschreibung",
+      "object": {
+        "label": "Objektbeschreibung",
+        "placeholder": "Noch kein Text. Lassen Sie ihn generieren oder schreiben Sie selbst."
+      },
+      "location": {
+        "label": "Lagebeschreibung",
+        "placeholder": "Noch kein Text. Führen Sie zuerst die Lage-Analyse durch."
+      },
+      "generate": "Text generieren",
+      "regenerate": "Neu generieren",
+      "generated": "Der Text wurde erstellt.",
+      "editHint": "Sie können jeden Satz anpassen.",
+      "needLocation": "Für die Lagebeschreibung brauchen wir zuerst die Lage-Analyse (Schritt 2).",
+      "overwriteTitle": "Eigenen Text überschreiben?",
+      "overwriteText": "Sie haben diesen Text bearbeitet. Wenn Sie neu generieren, geht Ihre Fassung verloren.",
+      "overwrite": "Überschreiben",
+      "cancel": "Abbrechen"
+    },
+    "design": {
+      "layoutTitle": "Layout-Stil",
+      "layoutText": "Passend zu Ihrem Objekt schlagen wir einen Stil vor. Sie können jederzeit wechseln.",
+      "suggested": "Empfohlen",
+      "suggestionNote": "Für dieses Objekt empfehlen wir „{style}“.",
+      "applySuggestion": "Übernehmen",
+      "layouts": {
+        "minimal": { "name": "Minimalistisch", "text": "Viel Weißraum, klare Linien, ruhige Typografie." },
+        "elegant": { "name": "Elegant", "text": "Serifen-Überschriften, zentrierte Titelseite, feine Details." },
+        "luxury": { "name": "Hochwertig", "text": "Dunkle Flächen, Vollbild-Titelfoto, goldene Akzente." },
+        "modern": { "name": "Modern", "text": "Farbblöcke, kräftige Typografie, auffälliger Preis." }
+      },
+      "colorsTitle": "Farben",
+      "colors": {
+        "mode": "Art der Farbwahl",
+        "preset": "Fertige Palette",
+        "brand": "Aus Brand Color",
+        "custom": "Einzeln festlegen",
+        "brandColor": "Brand Color",
+        "brandHint": "Aus Ihrer Farbe erzeugen wir automatisch eine passende Palette.",
+        "presets": {
+          "graphite": "Graphit",
+          "forest": "Wald",
+          "navy": "Marine",
+          "bordeaux": "Bordeaux",
+          "stone": "Stein",
+          "azure": "Azur"
+        },
+        "keys": {
+          "primary": "Hauptfarbe",
+          "secondary": "Zweitfarbe",
+          "accent": "Akzent",
+          "background": "Hintergrund",
+          "text": "Text"
+        }
+      },
+      "fontsTitle": "Schrift",
+      "fontsText": "Ausgewählte, seriöse Schriftkombinationen aus Überschrift und Fließtext.",
+      "fonts": {
+        "label": "Schriftkombination",
+        "sampleHeading": "Helle Altbauwohnung",
+        "sampleBody": "Ä Ö Ü ß ñ ¿ ¡ – Die Wohnung liegt zentral und ruhig."
+      },
+      "brandingTitle": "Branding und Kontakt",
+      "branding": {
+        "logo": "Logo",
+        "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Exposés.",
+        "toProfile": "Zum Profil"
+      },
+      "houseStyleTitle": "Hausstil",
+      "houseStyleText": "Speichern Sie Layout, Farben und Schrift. Neue Exposés starten dann mit diesem Stil.",
+      "saveHouseStyle": "Als Hausstil speichern",
+      "houseStyleSaved": "Hausstil gespeichert."
+    },
+    "review": {
+      "previewTitle": "Ihr Exposé",
+      "previewText": "Alle Seiten in der Vorschau. Die Vorschau trägt immer ein Wasserzeichen; das PDF nach dem Kauf nicht.",
+      "complete": {
+        "title": "Vollständigkeit",
+        "allGood": "Alle Pflichtangaben sind vorhanden.",
+        "missing": "Pflichtangabe fehlt: {field}.",
+        "goToStep": "Zu Schritt {n}",
+        "hints": {
+          "cover": "Es ist noch kein Foto hinterlegt.",
+          "location": "Die Lage wurde noch nicht analysiert.",
+          "objectText": "Die Objektbeschreibung fehlt noch.",
+          "locationText": "Die Lagebeschreibung fehlt noch."
+        }
+      },
+      "buy": {
+        "title": "Exposé kaufen",
+        "net": "netto",
+        "vat": "zzgl. {vat} % MwSt. ({gross} brutto)",
+        "quotaTitle": "Abo-Kontingent nutzen",
+        "quotaText": "Es werden 1 von {left} verbleibenden Exposés (von {total}) verbraucht.",
+        "useQuota": "Kontingent nutzen",
+        "pay": "Jetzt bezahlen",
+        "blocked": "Bitte ergänzen Sie zuerst die fehlenden Pflichtangaben.",
+        "watermarkNote": "Nach der Zahlung laden Sie das PDF ohne Wasserzeichen herunter.",
+        "lockWarningTitle": "Danach nicht mehr bearbeitbar",
+        "lockWarningText": "Mit dem ersten Download ist das Exposé abgeschlossen. Danach können Sie es nicht mehr ändern. Prüfen Sie jetzt alle Seiten.",
+        "paid": "Bezahlt. Sie können das Exposé jetzt herunterladen.",
+        "paidToast": "Zahlung erfolgreich.",
+        "cancelledToast": "Die Zahlung wurde abgebrochen.",
+        "quotaUsed": "Ein Exposé aus Ihrem Kontingent wurde verbraucht.",
+        "lockedTitle": "Gesperrt",
+        "lockedText": "Dieses Exposé wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können es beliebig oft erneut herunterladen.",
+        "duplicate": "Als neuen Entwurf duplizieren",
+        "duplicated": "Kopie als neuer Entwurf angelegt.",
+        "duplicateHint": "Das Duplikat zählt als neues Exposé (neuer Kauf bzw. Kontingent)."
+      }
+    }
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Für Immobilienmakler",
+      "title": "Aus Ihren Eckdaten wird in 10 Minuten ein Exposé, das verkauft.",
+      "subtitle": "Laden Sie einfach Ihre PDF mit den Objektdaten hoch. expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
+      "ctaPrimary": "Jetzt Exposé erstellen",
+      "ctaSecondary": "Beispiele ansehen",
+      "micro1": "Kostenlos starten",
+      "micro2": "Keine Kreditkarte nötig",
+      "micro3": "Sie zahlen erst, wenn Ihnen das Ergebnis gefällt",
+      "stageLabel": "Aus einer Daten-PDF wird ein gestaltetes Exposé",
+      "pdfName": "Objektdaten.pdf",
+      "pdfStatus": "Wird ausgelesen …",
+      "live": "Live-Vorschau"
+    },
+    "problem": {
+      "eyebrow": "Kennen Sie das?",
+      "title": "Ein gutes Exposé kostet Sie Stunden, die Sie lieber mit Kunden verbringen würden.",
+      "p1": {
+        "title": "Stunden in Word und InDesign",
+        "text": "Texte formulieren, Bilder einpassen, Layout zurechtschieben. Pro Objekt geht schnell viel Zeit verloren."
+      },
+      "p2": {
+        "title": "Teure Agenturen, lange Wartezeiten",
+        "text": "Ein professionell gestaltetes Exposé von der Agentur kostet Geld und braucht Zeit. Bis dahin ist das Objekt nicht online."
+      },
+      "p3": {
+        "title": "Exposés, die aussehen wie alle anderen",
+        "text": "Standard-Vorlagen aus der Maklersoftware machen Ihr Objekt austauschbar und Ihre Marke unsichtbar."
+      },
+      "bridge": "Dabei ist das Exposé oft der erste Eindruck, den ein Käufer von Ihnen und Ihrem Objekt bekommt."
+    },
+    "beforeAfter": {
+      "title": "Von der Datenliste zum Verkaufsdokument.",
+      "before": "Vorher",
+      "after": "Nachher",
+      "slider": "Regler zwischen Vorher und Nachher",
+      "sheetTitle": "Objektdaten",
+      "caption": "Dieselben Daten. Ein fertiges Exposé.",
+      "rows": {
+        "r1": { "k": "Objekt", "v": "3-Zimmer-Wohnung" },
+        "r2": { "k": "Fläche", "v": "94,5 m²" },
+        "r3": { "k": "Preis", "v": "489.000 €" },
+        "r4": { "k": "Baujahr", "v": "1998" },
+        "r5": { "k": "Etage", "v": "3. OG" },
+        "r6": { "k": "Energieklasse", "v": "C" }
+      }
+    },
+    "how": {
+      "eyebrow": "So funktioniert's",
+      "title": "Drei Schritte. Kein Design-Wissen nötig.",
+      "s1": {
+        "title": "PDF hochladen",
+        "text": "Laden Sie Ihre Objektdaten hoch. Wir lesen Preis, Fläche, Zimmer, Energieausweis und alles Weitere automatisch aus. Fehlendes ergänzen Sie mit wenigen Klicks."
+      },
+      "s2": {
+        "title": "Anpassen & live ansehen",
+        "text": "Bilder hinzufügen, Stil wählen, Farben und Logo festlegen. Die Lage wird automatisch analysiert, die Texte schreibt die KI. Jede Änderung sehen Sie sofort in der Vorschau."
+      },
+      "s3": {
+        "title": "Herunterladen",
+        "text": "Gefällt Ihnen das Ergebnis? Dann laden Sie Ihr Exposé als druckfertige PDF herunter."
+      },
+      "cta": "Jetzt Exposé erstellen",
+      "micro": "Der erste Entwurf ist kostenlos."
+    },
+    "features": {
+      "eyebrow": "Funktionen",
+      "title": "Alles, was ein starkes Exposé braucht. Automatisch.",
+      "read": {
+        "title": "Automatisches Auslesen",
+        "headline": "Schluss mit Abtippen.",
+        "text": "Unsere KI liest Ihre PDF und füllt alle Felder vor. Pflichtangaben, die fehlen, werden markiert, damit nichts vergessen wird."
+      },
+      "location": {
+        "title": "Lageanalyse mit Karte",
+        "headline": "Die Lage verkauft. Wir zeigen sie.",
+        "text": "Geben Sie die Adresse ein. Wir finden Supermärkte, Schulen, Bahnhöfe, Ärzte, Fitnessstudios und Parks in der Umgebung und zeigen sie auf einer übersichtlichen Karte im Exposé. Auf Wunsch ohne genaue Adresse."
+      },
+      "texts": {
+        "title": "Texte",
+        "headline": "Objektbeschreibung auf Knopfdruck.",
+        "text": "Die KI schreibt eine ansprechende Objekt- und Lagebeschreibung auf Basis Ihrer Daten. Sie können jeden Satz anpassen oder neu generieren lassen."
+      },
+      "brand": {
+        "title": "Branding",
+        "headline": "Jedes Exposé unverwechselbar Ihres.",
+        "text": "Logo, Markenfarbe und Schrift einmal festlegen, und alle künftigen Exposés sehen einheitlich aus. Wählen Sie aus Stilen wie Minimalistisch, Elegant oder Hochwertig. Wir schlagen Ihnen den passenden Stil zu Ihrem Objekt vor."
+      },
+      "live": {
+        "title": "Live-Vorschau",
+        "headline": "Sie sehen, was Sie bekommen.",
+        "text": "Jede Eingabe erscheint sofort in der Vorschau. Keine Überraschungen beim Download."
+      },
+      "law": {
+        "title": "Pflichtangaben",
+        "headline": "Pflichtangaben inklusive.",
+        "text": "Energieausweis-Angaben und Provisionshinweise je nach Region sind fest eingebaut. Das Tool erinnert Sie, wenn etwas fehlt."
+      },
+      "demo": {
+        "pdf": "Objektdaten.pdf",
+        "missing": "Fehlt",
+        "open": "Offen",
+        "ok": "Ok",
+        "f1": { "k": "Preis", "v": "489.000 €" },
+        "f2": { "k": "Fläche", "v": "94,5 m²" },
+        "f3": { "k": "Zimmer", "v": "3" },
+        "f4": { "k": "Energieklasse", "v": "–" },
+        "l1": { "k": "U-Bahn", "v": "450 m" },
+        "l2": { "k": "Supermarkt", "v": "220 m" },
+        "l3": { "k": "Grundschule", "v": "640 m" },
+        "l4": { "k": "Stadtpark", "v": "700 m" },
+        "sampleText": "Diese helle 3-Zimmer-Wohnung überzeugt durch ihren durchdachten Grundriss und große Fensterflächen, die viel Tageslicht in die Räume bringen.",
+        "c1": "Energieausweis-Angaben",
+        "c2": "Provisionshinweis",
+        "c3": "Energieeffizienzklasse"
+      }
+    },
+    "styles": {
+      "eyebrow": "Stile",
+      "title": "Finden Sie Ihren Stil.",
+      "lead": "Vier Stilrichtungen, ein Klick. Die Beispiele zeigen echte Seiten der Vorlage mit Musterdaten.",
+      "sampleNote": "Musterobjekt mit Beispieldaten.",
+      "cta": "Diesen Stil ausprobieren"
+    },
+    "compare": {
+      "title": "Was kostet Sie ein Exposé heute?",
+      "criterion": "Kriterium",
+      "diy": "Selbst gemacht",
+      "agency": "Agentur / Grafiker",
+      "rows": {
+        "time": { "label": "Zeitaufwand", "diy": "Hoch", "agency": "Mit Wartezeit", "us": "Wenige Minuten" },
+        "cost": { "label": "Kosten", "diy": "Ihre Arbeitszeit", "agency": "Je nach Auftrag", "us": "Ab 30 € netto" },
+        "design": { "label": "Professionelles Design", "diy": "Je nach Talent", "agency": "Ja", "us": "Ja" },
+        "location": { "label": "Lageanalyse mit Karte", "diy": "Manuell", "agency": "Meist extra", "us": "Inklusive" },
+        "texts": { "label": "Texte", "diy": "Selbst schreiben", "agency": "Teilweise", "us": "KI-generiert, editierbar" },
+        "brand": { "label": "Ihr Branding", "diy": "Aufwendig", "agency": "Ja", "us": "Hausstil speichern" },
+        "changes": { "label": "Änderungen", "diy": "Jederzeit, aber mühsam", "agency": "Kostenpflichtig", "us": "Bis zum Download beliebig oft" }
+      }
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": {
+        "pay": { "q": "Muss ich vorher bezahlen?", "a": "Nein. Sie erstellen Ihr Exposé kostenlos und sehen es vollständig in der Vorschau. Bezahlt wird erst beim Download." },
+        "pdf": { "q": "Welche PDFs kann ich hochladen?", "a": "Jede PDF mit Objektdaten, zum Beispiel Exporte aus Ihrer Maklersoftware. Sie können die Daten auch direkt eintippen." },
+        "wrong": { "q": "Was, wenn Daten falsch erkannt werden?", "a": "Alle Felder sind editierbar. Automatisch erkannte Werte sind markiert, damit Sie sie schnell prüfen können." },
+        "edit": { "q": "Kann ich das Exposé nach dem Kauf noch ändern?", "a": "Bis zum Download können Sie Ihr Exposé beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist es abgeschlossen und nicht mehr änderbar. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an." },
+        "address": { "q": "Muss die genaue Adresse im Exposé stehen?", "a": "Nein. Die Adresse wird für die Lageanalyse genutzt. Im Exposé können Sie sie ausblenden und nur Ort bzw. Stadtteil anzeigen." },
+        "legal": { "q": "Sind die Pflichtangaben enthalten?", "a": "Ja. Energieausweis-Angaben und Provisionsangaben sind je nach Region fester Bestandteil. Das Tool markiert fehlende Pflichtangaben." },
+        "storage": { "q": "Wie lange werden meine Exposés gespeichert?", "a": "Abonnenten: dauerhaft. Endet das Abo, werden Exposés und Dateien einen Monat später gelöscht, vorher erinnern wir Sie per E-Mail. Einzelkäufer: Nach 6 Monaten ohne Anmeldung erinnern wir Sie per E-Mail, einen Monat später wird das Konto gelöscht, sofern Sie sich nicht anmelden." },
+        "cancel": { "q": "Kann ich mein Abo kündigen?", "a": "Ja, jederzeit. Die Kündigung verwalten Sie in Ihrem Konto." },
+        "invoice": { "q": "Gibt es eine Rechnung?", "a": "Ja, jede Zahlung erzeugt automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto." }
+      }
+    },
+    "final": {
+      "title": "Ihr nächstes Objekt verdient ein besseres Exposé.",
+      "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie das Ergebnis.",
+      "cta": "Jetzt Exposé erstellen",
+      "micro": "Keine Kreditkarte nötig · Zahlen erst beim Download"
+    }
+  },
+  "examples": {
+    "title": "Beispiel-Exposés",
+    "lead": "Vier Stilrichtungen, dieselbe Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie in Ihrem fertigen PDF.",
+    "sampleNote": "Alle Beispiele zeigen ein Musterobjekt mit erfundenen Beispieldaten.",
+    "cta": "Diesen Stil ausprobieren"
+  },
+  "footer": {
+    "tagline": "Professionelle Immobilien-Exposés in Minuten.",
+    "product": "Produkt",
+    "features": "Funktionen",
+    "legal": "Rechtliches",
+    "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt."
+  },
+  "legal": {
+    "placeholder": "Platzhalter: Dieser Rechtstext wird noch erstellt und vor dem Livegang ergänzt.",
+    "binding": "Rechtlich verbindlich ist die deutsche Fassung. Übersetzungen dienen nur der Orientierung.",
+    "imprint": { "title": "Impressum" },
+    "privacy": { "title": "Datenschutz" },
+    "terms": { "title": "AGB" },
+    "withdrawal": { "title": "Widerrufsbelehrung" }
+  }
+}

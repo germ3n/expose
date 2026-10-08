@@ -1,0 +1,74 @@
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import RedirectResponse
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.db import get_db
+from app.deps import current_user
+from app.errors import ApiError
+from app.integrations.registry import get_integrations
+from app.integrations.stripe_client import InvalidSignature
+from app.models import User
+from app.repositories import jobs as jobs_repo
+from app.schemas import ErrorResponse, InvoiceOut, JobOut, PlanOut, RegionOut, SubscribeIn, UrlOut
+from app.services import billing, regions
+
+router = APIRouter()
+
+
+@router.get("/health", tags=["misc"])
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@router.get("/regions/{code}", response_model=RegionOut, tags=["misc"], responses={404: {"model": ErrorResponse}})
+def get_region(code: str):
+    return regions.get_region(code)
+
+
+@router.get("/jobs/{job_id}", response_model=JobOut, tags=["jobs"], responses={404: {"model": ErrorResponse}})
+def get_job(job_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    job = jobs_repo.get(db, job_id)
+    if job is None or job.user_id != user.id:
+        raise ApiError(404, "job_not_found")
+    return JobOut(status=job.status, error_code=job.error_code)  # type: ignore[arg-type]
+
+
+# ---- billing ---------------------------------------------------------------------------------------
+@router.get("/billing/plans", response_model=list[PlanOut], tags=["billing"])
+def list_plans(db: Session = Depends(get_db)):
+    return billing.list_plans(db)
+
+
+@router.post("/billing/subscribe", response_model=UrlOut, tags=["billing"],
+             responses={409: {"model": ErrorResponse}})
+def subscribe(body: SubscribeIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return UrlOut(url=billing.subscribe(db, user, body.plan, body.interval))
+
+
+@router.post("/billing/portal", response_model=UrlOut, tags=["billing"])
+def billing_portal(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return UrlOut(url=billing.portal(db, user))
+
+
+@router.get("/billing/invoices", response_model=list[InvoiceOut], tags=["billing"])
+def list_invoices(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return billing.invoices(db, user)
+
+
+@router.post("/webhooks/stripe", tags=["billing"], responses={400: {"model": ErrorResponse}})
+async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
+    payload = await request.body()
+    try:
+        fresh = billing.handle_webhook(db, payload, request.headers.get("stripe-signature"))
+    except InvalidSignature as exc:
+        raise ApiError(400, "invalid_signature") from exc
+    return {"received": True, "duplicate": not fresh}
+
+
+# ---- dev-only: completes a fake Stripe checkout (only with the fake gateway) ------------------------------
+@router.get("/dev/stripe/checkout/{session_id}", tags=["dev"], include_in_schema=False)
+def dev_complete_checkout(session_id: str, db: Session = Depends(get_db)):
+    if not get_integrations().stripe.is_fake or get_settings().env == "prod":
+        raise ApiError(404, "not_found")
+    return RedirectResponse(billing.complete_fake_checkout(db, session_id), status_code=302)

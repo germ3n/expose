@@ -1,0 +1,325 @@
+"""Pydantic v2 request/response models matching API.md."""
+from datetime import datetime
+from typing import Annotated, Any, Literal
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints
+
+Locale = Literal["de", "en", "es"]
+RegionCode = Literal["DE", "ES", "GB", "US", "AU"]
+HexColor = Annotated[str, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$")]
+
+
+class ErrorBody(BaseModel):
+    code: str
+    message: str
+    fields: dict[str, str] | None = None
+
+
+class ErrorResponse(BaseModel):
+    error: ErrorBody
+
+
+# ---- Auth ------------------------------------------------------------------
+class RegisterIn(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
+    locale: Locale
+    region: RegionCode
+
+
+class LoginIn(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=1, max_length=128)
+
+
+class ForgotIn(BaseModel):
+    email: EmailStr
+
+
+class ResetIn(BaseModel):
+    token: str = Field(min_length=10, max_length=256)
+    password: str = Field(min_length=8, max_length=128)
+
+
+class PlanState(BaseModel):
+    name: Literal["starter", "pro", "ultra"]
+    interval: Literal["month", "year"]
+    status: str
+    current_period_end: datetime | None
+    quota_total: int | None
+    quota_used: int
+
+
+class UserOut(BaseModel):
+    id: str
+    email: str
+    locale: Locale
+    region: RegionCode
+    has_password: bool
+    plan: PlanState | None
+
+
+# ---- Profile ---------------------------------------------------------------------
+class PaletteModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    primary: HexColor
+    secondary: HexColor
+    accent: HexColor
+    background: HexColor
+    text: HexColor
+
+
+class StyleModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    layout: Literal["minimal", "elegant", "luxury", "modern"]
+    palette: PaletteModel
+    fonts: str = Field(min_length=1, max_length=64)
+
+
+class ProfileOut(BaseModel):
+    locale: Locale
+    region: RegionCode
+    company: str | None
+    name: str | None
+    phone: str | None
+    email_public: str | None
+    website: str | None
+    address: str | None
+    imprint: str | None
+    brand_color: str | None
+    logo_url: str | None
+    photo_url: str | None
+    house_style: StyleModel | None
+
+
+class ProfilePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    locale: Locale | None = None
+    region: RegionCode | None = None
+    company: str | None = Field(None, max_length=255)
+    name: str | None = Field(None, max_length=255)
+    phone: str | None = Field(None, max_length=64)
+    email_public: str | None = Field(None, max_length=255)
+    website: str | None = Field(None, max_length=255)
+    address: str | None = Field(None, max_length=2000)
+    imprint: str | None = Field(None, max_length=20000)
+    brand_color: HexColor | None = None
+    house_style: StyleModel | None = None
+
+
+# ---- Expose data -------------------------------------------------------------------
+class AddressModel(BaseModel):
+    street: str | None = Field(None, max_length=255)
+    number: str | None = Field(None, max_length=32)
+    zip: str | None = Field(None, max_length=32)
+    city: str | None = Field(None, max_length=255)
+    country: str | None = Field(None, max_length=64)
+
+
+class EnergyModel(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+    certificate_type: str | None = Field(None, max_length=64)
+    value: float | None = Field(None, ge=0, le=10000)
+    carrier: str | None = Field(None, max_length=128)
+    class_: str | None = Field(None, alias="class", max_length=4)
+
+
+class ExposeData(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+    title: str | None = Field(None, max_length=255)
+    property_type: str | None = Field(None, max_length=64)
+    marketing_type: Literal["sale", "rent"] | None = None
+    price: float | None = Field(None, ge=0, le=1e12)
+    area_living: float | None = Field(None, ge=0, le=1e7)
+    area_plot: float | None = Field(None, ge=0, le=1e9)
+    rooms: float | None = Field(None, ge=0, le=1000)
+    bedrooms: int | None = Field(None, ge=0, le=1000)
+    bathrooms: int | None = Field(None, ge=0, le=1000)
+    floor: int | None = Field(None, ge=-10, le=500)
+    year_built: int | None = Field(None, ge=1000, le=2200)
+    condition: str | None = Field(None, max_length=128)
+    heating: str | None = Field(None, max_length=128)
+    features: list[Annotated[str, StringConstraints(max_length=128)]] | None = Field(None, max_length=100)
+    address: AddressModel | None = None
+    energy: EnergyModel | None = None
+    commission: str | None = Field(None, max_length=255)
+    additional_costs: float | None = Field(None, ge=0, le=1e9)
+    service_charge: float | None = Field(None, ge=0, le=1e9)
+    available_from: str | None = Field(None, max_length=64)
+    extra: dict[Annotated[str, StringConstraints(max_length=64)], str | float | int | bool | None] | None = None
+
+
+class TextsModel(BaseModel):
+    object: str | None = None
+    location: str | None = None
+
+
+class TextsPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    object: str | None = Field(None, max_length=20000)
+    location: str | None = Field(None, max_length=20000)
+
+
+class FileOut(BaseModel):
+    id: str
+    kind: Literal["photo", "floorplan"]
+    url: str
+    position: int
+    is_cover: bool
+
+
+class LocationItem(BaseModel):
+    name: str
+    distance_m: int
+    lat: float | None
+    lng: float | None
+
+
+class LocationCategory(BaseModel):
+    key: Literal["shopping", "transit", "sport", "education", "health", "food", "nature"]
+    items: list[LocationItem]
+
+
+class LocationResult(BaseModel):
+    lat: float
+    lng: float
+    categories: list[LocationCategory]
+
+
+class ExposeSummary(BaseModel):
+    id: str
+    title: str | None
+    status: Literal["draft", "purchased", "downloaded"]
+    language: Locale
+    region: RegionCode
+    cover_url: str | None
+    updated_at: datetime
+    locked: bool
+
+
+class ExposeOut(ExposeSummary):
+    data: ExposeData
+    field_sources: dict[str, Literal["pdf", "manual", "ai"]]
+    missing_required: list[str]
+    style: StyleModel
+    texts: TextsModel
+    hide_address: bool
+    files: list[FileOut]
+    location: LocationResult | None
+    location_analyses_left: int
+    can_download: bool
+
+
+class ExposeCreate(BaseModel):
+    language: Locale | None = None
+
+
+class ExposePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    data: ExposeData | None = None
+    style: StyleModel | None = None
+    texts: TextsPatch | None = None
+    hide_address: bool | None = None
+    language: Locale | None = None
+
+
+class JobRef(BaseModel):
+    job_id: str
+
+
+class JobOut(BaseModel):
+    status: Literal["pending", "running", "done", "failed"]
+    error_code: str | None = None
+
+
+class TextGenerateIn(BaseModel):
+    kind: Literal["object", "location"]
+    force: bool = False  # overwrite a manually edited text
+
+
+class FileOrderIn(BaseModel):
+    order: list[str]
+    cover_id: str | None = None
+
+
+class BrandOut(BaseModel):
+    company: str | None
+    name: str | None
+    phone: str | None
+    email_public: str | None
+    website: str | None
+    address: str | None
+    imprint: str | None
+    brand_color: str | None
+    logo_url: str | None
+    photo_url: str | None
+
+
+class PreviewOut(BaseModel):
+    expose: ExposeOut
+    watermark: Literal[True] = True
+    brand: BrandOut
+
+
+class RenderOut(BaseModel):
+    """Internal: unwatermarked data for the PDF renderer (render-token protected)."""
+
+    expose: ExposeOut
+    watermark: Literal[False] = False
+    brand: BrandOut
+
+
+# ---- Billing -----------------------------------------------------------------------
+class Money(BaseModel):
+    amount: int | None  # net cents, null while TBD
+    currency: Literal["EUR"] = "EUR"
+
+
+class PlanPrices(BaseModel):
+    month: Money
+    year: Money
+
+
+class PlanOut(BaseModel):
+    name: Literal["starter", "pro", "ultra"]
+    prices: PlanPrices
+    monthly_quota: int | None
+
+
+class SubscribeIn(BaseModel):
+    plan: Literal["starter", "pro", "ultra"]
+    interval: Literal["month", "year"]
+
+
+class UrlOut(BaseModel):
+    url: str
+
+
+class CheckoutOut(BaseModel):
+    url: str | None
+    paid_with_plan: bool = False
+
+
+class InvoiceOut(BaseModel):
+    id: str
+    number: str | None
+    amount_net: int
+    tax: int
+    amount_gross: int
+    currency: str
+    issued_at: datetime
+    pdf_url: str | None
+
+
+class RegionOut(BaseModel):
+    code: RegionCode
+    currency: str
+    area_unit: Literal["sqm", "sqft"]
+    required_fields: list[str]
+    optional_fields: list[str]
+    energy_classes: list[str]
+    legal_notes: dict[str, str]
+    todo_legal_review: bool = False
+
+
+Json = dict[str, Any]

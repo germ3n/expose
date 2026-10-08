@@ -1,0 +1,182 @@
+import type {
+  ApiErrorBody,
+  BillingInterval,
+  BillingPlan,
+  CheckoutResult,
+  Expose,
+  ExposeFile,
+  ExposePatch,
+  ExposeSummary,
+  Invoice,
+  Job,
+  Locale,
+  PlanName,
+  PreviewResponse,
+  Profile,
+  RegionCode,
+  RegionConfig,
+  User,
+} from "./types";
+
+export const API_BASE = "/api";
+
+/** Error thrown for every non-2xx response; `code` is the snake_case API error code. */
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code: string;
+  readonly fields: Record<string, string>;
+
+  constructor(status: number, code: string, message?: string, fields?: Record<string, string>) {
+    super(message ?? code);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+    this.fields = fields ?? {};
+  }
+}
+
+export function isApiError(e: unknown): e is ApiError {
+  return e instanceof ApiError;
+}
+
+interface RequestOptions {
+  method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+  body?: unknown;
+  form?: FormData;
+  signal?: AbortSignal;
+  /** Return the raw Blob (for PDF downloads). */
+  blob?: boolean;
+}
+
+async function parseError(res: Response): Promise<ApiError> {
+  let code = res.status === 401 ? "unauthenticated" : "unknown_error";
+  let message: string | undefined;
+  let fields: Record<string, string> | undefined;
+  try {
+    const json = (await res.json()) as Partial<ApiErrorBody>;
+    if (json.error) {
+      code = json.error.code || code;
+      message = json.error.message;
+      fields = json.error.fields;
+    }
+  } catch {
+    // not JSON, keep defaults
+  }
+  return new ApiError(res.status, code, message, fields);
+}
+
+export async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  let body: BodyInit | undefined;
+  if (opts.form) {
+    body = opts.form;
+  } else if (opts.body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    body = JSON.stringify(opts.body);
+  }
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      method: opts.method ?? "GET",
+      credentials: "include",
+      headers: opts.blob ? { ...headers, Accept: "application/pdf, application/json" } : headers,
+      body,
+      signal: opts.signal,
+    });
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") throw e;
+    throw new ApiError(0, "network_error");
+  }
+  if (!res.ok) throw await parseError(res);
+  if (res.status === 204) return undefined as T;
+  if (opts.blob) return (await res.blob()) as T;
+  return (await res.json()) as T;
+}
+
+const json = (body: unknown) => ({ body });
+
+export const api = {
+  // ---- auth
+  me: () => request<User>("/auth/me"),
+  register: (b: { email: string; password: string; locale: Locale; region: RegionCode }) =>
+    request<User>("/auth/register", { method: "POST", ...json(b) }),
+  login: (b: { email: string; password: string }) =>
+    request<User>("/auth/login", { method: "POST", ...json(b) }),
+  logout: () => request<void>("/auth/logout", { method: "POST" }),
+  forgotPassword: (email: string) =>
+    request<void>("/auth/forgot-password", { method: "POST", ...json({ email }) }),
+  resetPassword: (b: { token: string; password: string }) =>
+    request<void>("/auth/reset-password", { method: "POST", ...json(b) }),
+  googleStartUrl: (next: string) => `${API_BASE}/auth/google/start?next=${encodeURIComponent(next)}`,
+
+  // ---- profile
+  profile: () => request<Profile>("/profile"),
+  updateProfile: (b: Partial<Profile>) => request<Profile>("/profile", { method: "PATCH", ...json(b) }),
+  uploadProfileFile: (kind: "logo" | "photo", file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<Profile>(`/profile/${kind}`, { method: "POST", form });
+  },
+
+  // ---- exposes
+  exposes: () => request<ExposeSummary[]>("/exposes"),
+  createExpose: (b: { language?: Locale } = {}) =>
+    request<Expose>("/exposes", { method: "POST", ...json(b) }),
+  expose: (id: string) => request<Expose>(`/exposes/${id}`),
+  patchExpose: (id: string, patch: ExposePatch) =>
+    request<Expose>(`/exposes/${id}`, { method: "PATCH", ...json(patch) }),
+  deleteExpose: (id: string) => request<void>(`/exposes/${id}`, { method: "DELETE" }),
+  duplicateExpose: (id: string) => request<Expose>(`/exposes/${id}/duplicate`, { method: "POST" }),
+  uploadSourcePdf: (id: string, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<{ job_id: string }>(`/exposes/${id}/source-pdf`, { method: "POST", form });
+  },
+  job: (jobId: string) => request<Job>(`/jobs/${jobId}`),
+  analyzeLocation: (id: string) =>
+    request<{ job_id: string }>(`/exposes/${id}/location/analyze`, { method: "POST" }),
+  generateText: (id: string, kind: "object" | "location", force = false) =>
+    request<{ job_id: string }>(`/exposes/${id}/texts/generate`, { method: "POST", ...json({ kind, force }) }),
+  deleteAccount: () => request<void>("/account", { method: "DELETE" }),
+  uploadFile: (id: string, file: File, kind: "photo" | "floorplan") => {
+    const form = new FormData();
+    form.append("file", file);
+    form.append("kind", kind);
+    return request<ExposeFile>(`/exposes/${id}/files`, { method: "POST", form });
+  },
+  reorderFiles: (id: string, order: string[], coverId: string | null) =>
+    request<ExposeFile[]>(`/exposes/${id}/files`, {
+      method: "PATCH",
+      ...json({ order, cover_id: coverId }),
+    }),
+  deleteFile: (id: string, fileId: string) =>
+    request<void>(`/exposes/${id}/files/${fileId}`, { method: "DELETE" }),
+  preview: (id: string) => request<PreviewResponse>(`/exposes/${id}/preview`),
+  checkout: (id: string) => request<CheckoutResult>(`/exposes/${id}/checkout`, { method: "POST", ...json({}) }),
+  /** First download (locks the exposé). */
+  download: (id: string) => request<Blob>(`/exposes/${id}/download`, { method: "POST", blob: true }),
+  /** Repeated download of an already downloaded exposé. */
+  redownload: (id: string) => request<Blob>(`/exposes/${id}/download`, { blob: true }),
+
+  // ---- billing
+  plans: () => request<BillingPlan[]>("/billing/plans"),
+  subscribe: (plan: PlanName, interval: BillingInterval) =>
+    request<{ url: string }>("/billing/subscribe", { method: "POST", ...json({ plan, interval }) }),
+  portal: () => request<{ url: string }>("/billing/portal", { method: "POST" }),
+  invoices: () => request<Invoice[]>("/billing/invoices"),
+
+  // ---- misc
+  region: (code: RegionCode) => request<RegionConfig>(`/regions/${code}`),
+};
+
+/** Save a Blob (PDF) through a temporary link. */
+export function saveBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}

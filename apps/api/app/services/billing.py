@@ -1,0 +1,341 @@
+"""Stripe checkout, subscriptions, quota (expires per period), webhook handling."""
+import logging
+import uuid
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.db import utcnow
+from app.errors import ApiError
+from app.integrations.registry import get_integrations
+from app.models import Expose, Invoice, Order, Plan, Subscription, User, WebhookEvent
+from app.repositories import billing as repo
+from app.repositories import users as users_repo
+from app.schemas import CheckoutOut, InvoiceOut, Money, PlanOut, PlanPrices, PlanState
+
+log = logging.getLogger("billing")
+LIVE_STATUSES = ("active", "trialing", "past_due", "unpaid")
+
+
+# ---- time helpers ------------------------------------------------------------------------
+def add_months(dt: datetime, months: int) -> datetime:
+    y, m = divmod(dt.month - 1 + months, 12)
+    year, month = dt.year + y, m + 1
+    for day in (dt.day, 30, 29, 28):
+        try:
+            return dt.replace(year=year, month=month, day=day)
+        except ValueError:
+            continue
+    raise AssertionError
+
+
+def months_between(start: datetime, now: datetime) -> int:
+    n = (now.year - start.year) * 12 + now.month - start.month
+    if add_months(start, n) > now:
+        n -= 1
+    return max(n, 0)
+
+
+# ---- quota -----------------------------------------------------------------------------------
+def quota_window_start(sub: Subscription, now: datetime) -> datetime:
+    """Quota is monthly even for yearly plans; unused quota expires when the window rolls over."""
+    start = sub.current_period_start or sub.quota_window_start or now
+    return add_months(start, months_between(start, now))
+
+
+def sync_quota(sub: Subscription, now: datetime) -> None:
+    ws = quota_window_start(sub, now)
+    if sub.quota_window_start != ws:
+        sub.quota_window_start = ws
+        sub.quota_used = 0
+
+
+def quota_total(sub: Subscription) -> int | None:
+    return sub.plan.monthly_quota if sub.plan else None
+
+
+def quota_available(db: Session, user_id: str, now: datetime | None = None) -> bool:
+    sub = repo.active_subscription(db, user_id)
+    if not sub:
+        return False
+    total = quota_total(sub)
+    if total is None:
+        return False
+    ws = quota_window_start(sub, now or utcnow())
+    used = sub.quota_used if sub.quota_window_start == ws else 0
+    return used < total
+
+
+def consume_quota(db: Session, user_id: str, now: datetime | None = None) -> bool:
+    now = now or utcnow()
+    sub = repo.active_subscription(db, user_id)
+    if not sub:
+        return False
+    db.refresh(sub, with_for_update=True)
+    sync_quota(sub, now)
+    total = quota_total(sub)
+    if total is None or sub.quota_used >= total:
+        return False
+    sub.quota_used += 1
+    return True
+
+
+def plan_state(db: Session, user_id: str) -> PlanState | None:
+    sub = repo.latest_subscription(db, user_id)
+    if not sub or sub.status not in LIVE_STATUSES or not sub.plan:
+        return None
+    now = utcnow()
+    ws = quota_window_start(sub, now)
+    used = sub.quota_used if sub.quota_window_start == ws else 0
+    return PlanState(
+        name=sub.plan.name, interval=sub.interval, status=sub.status,  # type: ignore[arg-type]
+        current_period_end=sub.current_period_end, quota_total=quota_total(sub), quota_used=used,
+    )
+
+
+# ---- plans ----------------------------------------------------------------------------------------
+def list_plans(db: Session) -> list[PlanOut]:
+    out = []
+    for p in repo.list_plans(db):
+        m = p.price_month_cents
+        out.append(PlanOut(
+            name=p.name,  # type: ignore[arg-type]
+            prices=PlanPrices(month=Money(amount=m), year=Money(amount=None if m is None else m * 10)),
+            monthly_quota=p.monthly_quota,
+        ))
+    return out
+
+
+# ---- redirect URLs ---------------------------------------------------------------------------------
+def _url(path: str, **kw) -> str:
+    return get_settings().app_base_url.rstrip("/") + path.format(**kw)
+
+
+def _customer(db: Session, user: User) -> str:
+    cid = get_integrations().stripe.ensure_customer(existing_id=user.stripe_customer_id, email=user.email, user_id=user.id)
+    if user.stripe_customer_id != cid:
+        user.stripe_customer_id = cid
+        db.commit()
+    return cid
+
+
+# ---- expose checkout ----------------------------------------------------------------------------------
+def checkout_expose(db: Session, user: User, expose: Expose, missing: list[str]) -> CheckoutOut:
+    s = get_settings()
+    if expose.status in ("purchased", "downloaded"):
+        raise ApiError(409, "already_purchased")
+    if missing:
+        raise ApiError(422, "missing_required_fields", fields={k: "required" for k in missing})
+    if consume_quota(db, user.id):
+        expose.status = "purchased"
+        expose.paid_with_plan = True
+        expose.purchased_at = utcnow()
+        db.commit()
+        return CheckoutOut(url=None, paid_with_plan=True)
+    cid = _customer(db, user)
+    ret = _url(s.checkout_expose_return_path, locale=user.locale, expose_id=expose.id)
+    sess = get_integrations().stripe.create_payment_checkout(
+        customer_id=cid, expose_id=expose.id, user_id=user.id,
+        success_url=ret + ("&" if "?" in ret else "?") + "checkout=success",
+        cancel_url=ret + ("&" if "?" in ret else "?") + "checkout=cancel", locale=user.locale,
+    )
+    db.add(Order(user_id=user.id, expose_id=expose.id, stripe_session_id=sess.id, amount=s.expose_price_cents,
+                 currency="EUR", status="pending"))
+    db.commit()
+    return CheckoutOut(url=sess.url, paid_with_plan=False)
+
+
+# ---- subscriptions --------------------------------------------------------------------------------------
+def subscribe(db: Session, user: User, plan_name: str, interval: str) -> str:
+    gw = get_integrations().stripe
+    plan = repo.get_plan_by_name(db, plan_name)
+    if plan is None:
+        raise ApiError(404, "plan_not_found")
+    if repo.active_subscription(db, user.id):
+        raise ApiError(409, "already_subscribed")
+    price_id = plan.stripe_price_id_month if interval == "month" else plan.stripe_price_id_year
+    if not price_id and not gw.is_fake:
+        raise ApiError(409, "plan_unavailable", "price for this plan is not configured yet (TBD)")
+    cid = _customer(db, user)
+    ret = _url(get_settings().checkout_billing_return_path, locale=user.locale)
+    sess = gw.create_subscription_checkout(
+        customer_id=cid, user_id=user.id, price_id=price_id, plan=plan_name, interval=interval,
+        success_url=ret + "?checkout=success", cancel_url=ret + "?checkout=cancel", locale=user.locale,
+    )
+    return sess.url
+
+
+def portal(db: Session, user: User) -> str:
+    cid = _customer(db, user)
+    return get_integrations().stripe.create_portal(
+        customer_id=cid, return_url=_url(get_settings().checkout_billing_return_path, locale=user.locale),
+        locale=user.locale,
+    )
+
+
+def invoices(db: Session, user: User) -> list[InvoiceOut]:
+    return [
+        InvoiceOut(id=i.id, number=i.number, amount_net=i.amount_net, tax=i.tax, amount_gross=i.amount_gross,
+                   currency=i.currency, issued_at=i.issued_at, pdf_url=i.pdf_url)
+        for i in repo.list_invoices(db, user.id)
+    ]
+
+
+# ---- webhooks -------------------------------------------------------------------------------------------
+def _ts(v) -> datetime | None:
+    return datetime.fromtimestamp(v, UTC) if v else None
+
+
+def handle_webhook(db: Session, payload: bytes, sig_header: str | None) -> bool:
+    """Returns False for a duplicate event. Raises InvalidSignature for bad signatures."""
+    event = get_integrations().stripe.verify_webhook(payload, sig_header)
+    return apply_event(db, event)
+
+
+def apply_event(db: Session, event: dict) -> bool:
+    """Idempotent: the event id is inserted first (unique); processing and the marker commit together."""
+    try:
+        db.add(WebhookEvent(stripe_event_id=event["id"], type=event["type"]))
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        return False
+    try:
+        _dispatch(db, event["type"], event["data"]["object"])
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    return True
+
+
+def _dispatch(db: Session, etype: str, obj: dict) -> None:
+    if etype in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
+        _on_checkout(db, obj)
+    elif etype in ("customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"):
+        _on_subscription(db, obj, deleted=etype.endswith("deleted"))
+    elif etype == "invoice.paid":
+        _on_invoice_paid(db, obj)
+    elif etype == "invoice.payment_failed":
+        log.warning("invoice payment failed: %s", obj.get("id"))
+    # everything else: recorded in webhook_events and ignored
+
+
+def _user_for(db: Session, obj: dict) -> User | None:
+    cid = obj.get("customer")
+    user = users_repo.get_by_stripe_customer(db, cid) if cid else None
+    if user is None:
+        uid = (obj.get("metadata") or {}).get("user_id")
+        user = users_repo.get(db, uid) if uid else None
+        if user and cid and not user.stripe_customer_id:
+            user.stripe_customer_id = cid
+    return user
+
+
+def _on_checkout(db: Session, sess: dict) -> None:
+    if sess.get("mode") == "subscription":
+        _user_for(db, sess)  # links the customer id; the subscription itself arrives via subscription events
+        return
+    if sess.get("payment_status") not in ("paid", "no_payment_required"):
+        return  # async payment (e.g. SEPA) still pending; async_payment_succeeded follows
+    expose_id = (sess.get("metadata") or {}).get("expose_id")
+    if not expose_id:
+        return
+    expose = db.get(Expose, expose_id)
+    if expose is None:
+        log.error("checkout for unknown expose %s", expose_id)
+        return
+    order = repo.get_order_by_session(db, sess["id"])
+    if order is None:
+        order = Order(user_id=expose.user_id, expose_id=expose.id, stripe_session_id=sess["id"],
+                      amount=sess.get("amount_subtotal") or get_settings().expose_price_cents)
+        db.add(order)
+    order.status = "paid"
+    if expose.status == "draft":
+        expose.status = "purchased"
+        expose.purchased_at = utcnow()
+    user = users_repo.get(db, expose.user_id)
+    if user and sess.get("customer") and not user.stripe_customer_id:
+        user.stripe_customer_id = sess["customer"]
+
+
+def _on_subscription(db: Session, obj: dict, deleted: bool) -> None:
+    user = _user_for(db, obj)
+    if user is None:
+        log.error("subscription event for unknown customer %s", obj.get("customer"))
+        return
+    item = ((obj.get("items") or {}).get("data") or [{}])[0]
+    price = item.get("price") or {}
+    meta = obj.get("metadata") or {}
+    plan: Plan | None = None
+    interval = (price.get("recurring") or {}).get("interval") or meta.get("interval") or "month"
+    if price.get("id"):
+        found = repo.find_plan_by_price(db, price["id"])
+        if found:
+            plan, interval = found
+    if plan is None and meta.get("plan"):
+        plan = repo.get_plan_by_name(db, meta["plan"])
+    sub = repo.get_subscription_by_stripe_id(db, obj["id"])
+    if sub is None:
+        sub = Subscription(user_id=user.id, stripe_subscription_id=obj["id"], status=obj["status"])
+        db.add(sub)
+    sub.status = "canceled" if deleted else obj["status"]
+    sub.plan_id = plan.id if plan else sub.plan_id
+    sub.interval = interval
+    sub.current_period_start = _ts(obj.get("current_period_start") or item.get("current_period_start")) or sub.current_period_start
+    sub.current_period_end = _ts(obj.get("current_period_end") or item.get("current_period_end")) or sub.current_period_end
+    sub.cancel_at_period_end = bool(obj.get("cancel_at_period_end"))
+    if sub.status in ("canceled", "incomplete_expired"):
+        sub.ended_at = _ts(obj.get("ended_at")) or sub.ended_at or utcnow()
+    else:
+        sub.ended_at = None  # reactivated: cancels any pending deletion
+    db.flush()
+    db.refresh(sub)
+    if sub.status in ("active", "trialing"):
+        sync_quota(sub, utcnow())
+
+
+def _on_invoice_paid(db: Session, inv: dict) -> None:
+    user = _user_for(db, inv)
+    if repo.get_invoice_by_stripe_id(db, inv["id"]):
+        return
+    gross = inv.get("total", 0)
+    net = inv.get("total_excluding_tax", inv.get("subtotal", gross))
+    db.add(Invoice(
+        user_id=user.id if user else None, stripe_invoice_id=inv["id"], number=inv.get("number"),
+        pdf_url=inv.get("invoice_pdf"), amount_net=net, tax=gross - net, amount_gross=gross,
+        currency=(inv.get("currency") or "eur").upper(), issued_at=_ts(inv.get("created")) or utcnow(),
+    ))
+
+
+# ---- dev only: simulate a completed fake checkout ---------------------------------------------------------
+def complete_fake_checkout(db: Session, session_id: str) -> str:
+    gw = get_integrations().stripe
+    meta = getattr(gw, "sessions", {}).get(session_id)
+    if meta is None:
+        raise ApiError(404, "checkout_session_not_found")
+    now = utcnow()
+    eid = lambda: f"evt_fake_{uuid.uuid4().hex[:16]}"  # noqa: E731
+    cust = meta["customer"]
+    if meta["mode"] == "payment":
+        apply_event(db, {"id": eid(), "type": "checkout.session.completed", "data": {"object": {
+            "id": session_id, "mode": "payment", "payment_status": "paid", "customer": cust,
+            "metadata": {"expose_id": meta["expose_id"], "user_id": meta["user_id"]},
+            "amount_subtotal": get_settings().expose_price_cents}}})
+        net = get_settings().expose_price_cents
+        apply_event(db, {"id": eid(), "type": "invoice.paid", "data": {"object": {
+            "id": f"in_fake_{uuid.uuid4().hex[:12]}", "customer": cust, "currency": "eur",
+            "total_excluding_tax": net, "total": round(net * 1.19), "created": int(now.timestamp()),
+            "number": f"FAKE-{now:%Y%m%d%H%M%S}", "invoice_pdf": None}}})
+    else:
+        days = 365 if meta["interval"] == "year" else 30
+        sub_id = f"sub_fake_{uuid.uuid4().hex[:12]}"
+        apply_event(db, {"id": eid(), "type": "customer.subscription.created", "data": {"object": {
+            "id": sub_id, "customer": cust, "status": "active",
+            "current_period_start": int(now.timestamp()),
+            "current_period_end": int((now + timedelta(days=days)).timestamp()),
+            "metadata": {"user_id": meta["user_id"], "plan": meta["plan"], "interval": meta["interval"]},
+            "items": {"data": []}}}})
+    return meta["success_url"]

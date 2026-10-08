@@ -1,0 +1,199 @@
+@import "../styles/tokens.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Theme wiring: styles/tokens.css (copy of brand/tokens.css, see `npm run tokens:sync`)
+ * is the single source of truth. Components use Tailwind utilities that resolve to
+ * these tokens. No hex values in components.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+/* Font families come from next/font (see lib/fonts.ts). */
+:root {
+  --font-display: var(--font-plus-jakarta), "Helvetica Neue", Arial, sans-serif;
+  --font-text: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* shadcn theme variables -> brand tokens */
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
+  --card: var(--surface-page);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-page);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--action-primary);
+  --primary-foreground: var(--text-inverse);
+  --secondary: var(--neutral-100);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-subtle);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--neutral-100);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--color-error);
+  --border: var(--border-hairline);
+  --input: var(--border-strong);
+  --ring: var(--focus-ring);
+  --chart-1: var(--neutral-300);
+  --chart-2: var(--neutral-500);
+  --chart-3: var(--neutral-700);
+  --chart-4: var(--ziegel-500);
+  --chart-5: var(--neutral-950);
+  --radius: var(--radius-l);
+  --sidebar: var(--surface-subtle);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-primary: var(--action-primary);
+  --sidebar-primary-foreground: var(--text-inverse);
+  --sidebar-accent: var(--neutral-100);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--border-hairline);
+  --sidebar-ring: var(--focus-ring);
+}
+
+@theme inline {
+  --font-sans: var(--font-text);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand scales */
+  --color-neutral-0: var(--neutral-0);
+  --color-neutral-25: var(--neutral-25);
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-900: var(--neutral-900);
+  --color-neutral-950: var(--neutral-950);
+  --color-ziegel-50: var(--ziegel-50);
+  --color-ziegel-100: var(--ziegel-100);
+  --color-ziegel-200: var(--ziegel-200);
+  --color-ziegel-300: var(--ziegel-300);
+  --color-ziegel-400: var(--ziegel-400);
+  --color-ziegel-500: var(--ziegel-500);
+  --color-ziegel-600: var(--ziegel-600);
+  --color-ziegel-700: var(--ziegel-700);
+  --color-ziegel-800: var(--ziegel-800);
+  --color-ziegel-900: var(--ziegel-900);
+  --color-sand-50: var(--sand-50);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-400: var(--sand-400);
+
+  /* Status colors (token names clash with Tailwind namespaces, hence the prefix) */
+  --color-status-success: var(--color-success);
+  --color-status-success-bg: var(--color-success-bg);
+  --color-status-warning: var(--color-warning);
+  --color-status-warning-bg: var(--color-warning-bg);
+  --color-status-error: var(--color-error);
+  --color-status-error-bg: var(--color-error-bg);
+  --color-status-info: var(--color-info);
+  --color-status-info-bg: var(--color-info-bg);
+
+  /* Location categories */
+  --color-cat-shopping: var(--cat-einkaufen);
+  --color-cat-transit: var(--cat-oepnv);
+  --color-cat-education: var(--cat-bildung);
+  --color-cat-health: var(--cat-gesundheit);
+  --color-cat-sport: var(--cat-sport);
+  --color-cat-food: var(--cat-gastronomie);
+  --color-cat-nature: var(--cat-natur);
+
+  /* Radii from tokens (xl = 10px, 2xl = 16px come straight from tokens.css) */
+  --radius-sm: var(--radius-s);
+  --radius-md: var(--radius-m);
+  --radius-lg: var(--radius-l);
+
+  /* Shadows */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-s);
+  --shadow-md: var(--shadow-m);
+  --shadow-lg: var(--shadow-l);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 16px);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: var(--text-body-m);
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Never let the browser print the (watermarked) in-app preview. */
+@media print {
+  [data-app-chrome] {
+    display: none !important;
+  }
+}

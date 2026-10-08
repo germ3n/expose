@@ -1,0 +1,45 @@
+# Local development: MySQL 8 + API. The web app (apps/web) runs on the host (`npm run dev`) and proxies /api to :8000.
+services:
+  db:
+    image: mysql:8.0
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    environment:
+      MYSQL_DATABASE: expose
+      MYSQL_USER: expose
+      MYSQL_PASSWORD: expose
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./apps/api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: mysql+pymysql://expose:expose@db:3306/expose?charset=utf8mb4
+      APP_DOMAIN: example-expose.tld
+      APP_BASE_URL: http://localhost:3000
+      API_PUBLIC_URL: http://localhost:8000
+      STORAGE_LOCAL_DIR: /data/storage
+      TASK_QUEUE: thread
+      # OPENAI_API_KEY, GOOGLE_MAPS_API_KEY, STRIPE_SECRET_KEY, GOOGLE_CLIENT_ID/SECRET: leave empty for fakes
+    env_file:
+      - path: ./apps/api/.env
+        required: false
+    ports:
+      - "8000:8000"
+    volumes:
+      - apidata:/data
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers"
+
+volumes:
+  dbdata:
+  apidata:

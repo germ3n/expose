@@ -1,0 +1,117 @@
+"""PDF source upload -> text extraction -> OpenAI structured output -> merge with field sources."""
+import io
+import logging
+import uuid
+
+import pdfplumber
+from pydantic import ValidationError
+from sqlalchemy.orm import Session
+
+from app.errors import ApiError
+from app.extraction_schema import ExtractedData
+from app.integrations.registry import get_integrations
+from app.models import Expose, ExposeFile, Job, User
+from app.repositories import exposes as repo
+from app.schemas import ExposeData
+from app.services import exposes as expose_service
+from app.services import files as files_service
+from app.services import jobs, prompts, regions
+
+log = logging.getLogger("extraction")
+MIN_TEXT_CHARS = 50
+MAX_TEXT_CHARS = 60_000
+
+
+def upload_source_pdf(db: Session, user: User, e: Expose, data: bytes, name: str | None) -> str:
+    expose_service.ensure_editable(e)
+    files_service.check_pdf(data)
+    storage = get_integrations().storage
+    for old in repo.list_files(db, e.id, ("source_pdf",)):
+        storage.delete(old.storage_key)
+        db.delete(old)
+    key = f"users/{user.id}/exposes/{e.id}/source-{uuid.uuid4().hex[:8]}.pdf"
+    storage.put(key, data, "application/pdf")
+    db.add(ExposeFile(expose_id=e.id, kind="source_pdf", storage_key=key, content_type="application/pdf",
+                      original_name=(name or "")[:255], size=len(data)))
+    db.commit()
+    job = jobs.create_and_enqueue(db, user_id=user.id, expose_id=e.id, kind="extract_pdf")
+    return job.id
+
+
+def pdf_text(data: bytes) -> str:
+    try:
+        with pdfplumber.open(io.BytesIO(data)) as pdf:
+            text = "\n\n".join((p.extract_text() or "") for p in pdf.pages[:30])
+    except Exception as exc:  # noqa: BLE001
+        raise ApiError(422, "pdf_unreadable") from exc
+    return text.strip()
+
+
+def pdf_page_images(data: bytes, max_pages: int = 4) -> list[bytes]:
+    """Scanned PDFs: render the first pages to PNG for the vision fallback."""
+    import fitz  # PyMuPDF
+
+    out = []
+    with fitz.open(stream=data, filetype="pdf") as doc:
+        for page in list(doc)[:max_pages]:
+            out.append(page.get_pixmap(dpi=110).tobytes("png"))
+    return out
+
+
+def extracted_to_flat(x: ExtractedData, region: str) -> tuple[dict, set[str]]:
+    """Converts the model output to validated flat dotted values. Invalid fields are dropped, not stored."""
+    raw = x.model_dump(exclude={"inferred_fields", "extra"}, exclude_none=True)
+    if "energy" in raw and "energy_class" in raw["energy"]:
+        raw["energy"]["class"] = raw["energy"].pop("energy_class")
+    if x.extra:
+        raw["extra"] = {i.label: i.value for i in x.extra if i.label}
+    if isinstance(raw.get("marketing_type"), str):
+        raw["marketing_type"] = raw["marketing_type"].strip().lower()
+    cfg = regions.get_region(region)
+    cls = (raw.get("energy") or {}).get("class")
+    if cls and cfg.energy_classes and cls not in cfg.energy_classes:
+        raw["energy"].pop("class")
+    for _ in range(40):  # drop offending fields one by one
+        try:
+            ExposeData.model_validate(raw)
+            break
+        except ValidationError as exc:
+            for err in exc.errors():
+                loc = list(err["loc"])
+                node = raw
+                try:
+                    for p in loc[:-1]:
+                        node = node[p]
+                    node.pop(loc[-1], None)
+                except (KeyError, TypeError):
+                    raw = {}
+    model = ExposeData.model_validate(raw)
+    flat = expose_service.flatten_patch(model.model_dump(by_alias=True, exclude_none=True))
+    inferred = {f.replace("energy_class", "class") for f in x.inferred_fields}
+    return flat, inferred
+
+
+def run(db: Session, job: Job) -> None:
+    e = repo.get(db, job.expose_id or "")
+    if e is None:
+        raise ApiError(404, "expose_not_found")
+    if expose_service.is_locked(e):
+        raise ApiError(409, "expose_locked")
+    src = next(iter(repo.list_files(db, e.id, ("source_pdf",))), None)
+    if src is None:
+        raise ApiError(404, "source_pdf_missing")
+    data = get_integrations().storage.get(src.storage_key)
+    text = pdf_text(data)
+    images = None
+    if len(text) < MIN_TEXT_CHARS:  # scan: vision fallback
+        images = pdf_page_images(data)
+    cfg = regions.get_region(e.region)
+    system = prompts.render("extract", currency=cfg.currency, area_unit=cfg.area_unit)
+    result = get_integrations().ai.extract(system=system, text=text[:MAX_TEXT_CHARS], images=images)
+    flat, inferred = extracted_to_flat(result, e.region)
+    # field by field so the source can differ (pdf vs ai); manual values are never overwritten
+    for key, val in flat.items():
+        expose_service.apply_values(e, {key: val}, "ai" if key in inferred else "pdf", respect_manual=True)
+    db.commit()
+    log.info("extracted %d fields for expose %s", len(flat), e.id)
+

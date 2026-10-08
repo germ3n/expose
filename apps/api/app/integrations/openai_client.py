@@ -1,0 +1,142 @@
+"""OpenAI integration (structured extraction + text generation) and a deterministic fake."""
+import base64
+import logging
+from abc import ABC, abstractmethod
+
+from app.extraction_schema import ExtractedAddress, ExtractedData, ExtractedEnergy, ExtraItem
+
+log = logging.getLogger("openai")
+
+
+class AiClient(ABC):
+    @abstractmethod
+    def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData: ...
+
+    @abstractmethod
+    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str: ...
+
+
+class OpenAiClient(AiClient):
+    def __init__(self, api_key: str, model_extract: str, model_text: str):
+        from openai import OpenAI
+
+        self.client = OpenAI(api_key=api_key, max_retries=3, timeout=90)
+        self.model_extract = model_extract
+        self.model_text = model_text
+
+    def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
+        content: list[dict] = [{"type": "text", "text": f"<document>\n{text}\n</document>"}]
+        for img in images or []:
+            b64 = base64.b64encode(img).decode()
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
+        resp = self.client.chat.completions.parse(
+            model=self.model_extract,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": content}],
+            response_format=ExtractedData,
+        )
+        log.info("openai extract tokens=%s", getattr(resp.usage, "total_tokens", None))
+        parsed = resp.choices[0].message.parsed
+        if parsed is None:
+            raise ValueError("model returned no parsable output")
+        return parsed
+
+    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str:
+        resp = self.client.chat.completions.create(
+            model=self.model_text,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        )
+        log.info("openai text tokens=%s", getattr(resp.usage, "total_tokens", None))
+        return (resp.choices[0].message.content or "").strip()
+
+
+class FakeAiClient(AiClient):
+    """Deterministic stand-in used when OPENAI_API_KEY is empty."""
+
+    def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
+        return ExtractedData(
+            title="Sample apartment with balcony",
+            property_type="apartment",
+            marketing_type="sale",
+            price=450000,
+            area_living=92.5,
+            rooms=3.5,
+            bedrooms=2,
+            bathrooms=1,
+            floor=3,
+            year_built=1998,
+            condition="well kept",
+            heating="gas central heating",
+            features=["balcony", "cellar", "lift"],
+            address=ExtractedAddress(street="Sample Street", number="12", zip="10115", city="Berlin", country="DE"),
+            energy=ExtractedEnergy(certificate_type="consumption", value=112.0, carrier="gas", energy_class="C"),
+            commission="3.57% incl. VAT paid by buyer",
+            service_charge=310.0,
+            extra=[ExtraItem(label="Parking", value="underground space")],
+            inferred_fields=["condition"],
+        )
+
+    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str:
+        return _fake_text(kind, language, facts)
+
+
+_L = {
+    "de": {
+        "obj": "Diese Immobilie ({ptype}) bietet {area} und {rooms} Zimmer. ",
+        "year": "Baujahr {y}. ",
+        "city": "Sie befindet sich in {c}. ",
+        "feat": "Ausstattung: {f}. ",
+        "loc": "Im Umfeld des Objekts finden sich: ",
+        "cat": {"shopping": "Einkaufen", "transit": "ÖPNV", "sport": "Sport", "education": "Bildung",
+                "health": "Gesundheit", "food": "Gastronomie", "nature": "Natur"},
+        "none": "Zur Lage liegen keine Daten vor.",
+        "away": "{n} ({d} m)",
+    },
+    "en": {
+        "obj": "This property ({ptype}) offers {area} and {rooms} rooms. ",
+        "year": "Built in {y}. ",
+        "city": "It is located in {c}. ",
+        "feat": "Features: {f}. ",
+        "loc": "Nearby you will find: ",
+        "cat": {"shopping": "Shopping", "transit": "Transit", "sport": "Sports", "education": "Education",
+                "health": "Health", "food": "Dining", "nature": "Nature"},
+        "none": "No location data is available.",
+        "away": "{n} ({d} m)",
+    },
+    "es": {
+        "obj": "Esta propiedad ({ptype}) ofrece {area} y {rooms} habitaciones. ",
+        "year": "Construida en {y}. ",
+        "city": "Se encuentra en {c}. ",
+        "feat": "Características: {f}. ",
+        "loc": "En los alrededores encontrará: ",
+        "cat": {"shopping": "Compras", "transit": "Transporte", "sport": "Deporte", "education": "Educación",
+                "health": "Salud", "food": "Gastronomía", "nature": "Naturaleza"},
+        "none": "No hay datos de ubicación disponibles.",
+        "away": "{n} ({d} m)",
+    },
+}
+
+
+def _fake_text(kind: str, language: str, facts: dict) -> str:
+    t = _L.get(language, _L["en"])
+    if kind == "object":
+        d = facts.get("data", {})
+        out = t["obj"].format(
+            ptype=d.get("property_type", "-"), area=d.get("area_living", "-"), rooms=d.get("rooms", "-")
+        )
+        if d.get("year_built"):
+            out += t["year"].format(y=d["year_built"])
+        city = (d.get("address") or {}).get("city")
+        if city:
+            out += t["city"].format(c=city)
+        if d.get("features"):
+            out += t["feat"].format(f=", ".join(d["features"]))
+        return out.strip()
+    cats = facts.get("location", {}).get("categories", [])
+    if not cats:
+        return t["none"]
+    parts = []
+    for c in cats:
+        if c["items"]:
+            items = "; ".join(t["away"].format(n=i["name"], d=i["distance_m"]) for i in c["items"])
+            parts.append(f"{t['cat'].get(c['key'], c['key'])}: {items}")
+    return (t["loc"] + " | ".join(parts) + ".").strip()

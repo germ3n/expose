@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD6E2"/><stop offset="1" stop-color="#EEF2EF"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5F7684"/><stop offset=".55" stop-color="#34444F"/><stop offset="1" stop-color="#26323A"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B98A5C"/><stop offset="1" stop-color="#9C6F45"/></linearGradient>
+</defs>
+<rect width="400" height="260" fill="url(#sky)"/>
+<ellipse cx="40" cy="190" rx="70" ry="60" fill="#8EA88A"/><ellipse cx="370" cy="185" rx="80" ry="70" fill="#7C9878"/><ellipse cx="300" cy="200" rx="60" ry="40" fill="#93AE8C"/>
+<rect x="0" y="212" width="400" height="48" fill="#A3B98E"/><rect x="0" y="212" width="400" height="5" fill="#8DA57A"/>
+<rect x="78" y="104" width="170" height="110" fill="#F5F2EC"/>
+<rect x="236" y="70" width="104" height="144" fill="url(#wood)"/>
+<g stroke="#8a6440" stroke-width="1" opacity=".5"><path d="M246 70v144M256 70v144M266 70v144M276 70v144M286 70v144M296 70v144M306 70v144M316 70v144M326 70v144"/></g>
+<rect x="70" y="98" width="186" height="8" fill="#2A2B2E"/><rect x="230" y="64" width="116" height="8" fill="#2A2B2E"/>
+<rect x="92" y="122" width="70" height="56" fill="url(#glass)"/><rect x="170" y="122" width="56" height="92" fill="url(#glass)"/>
+<rect x="252" y="88" width="72" height="50" fill="url(#glass)"/><rect x="252" y="150" width="34" height="64" fill="#3A2C22"/>
+<path d="M96 126l22 0-30 48z" fill="#fff" opacity=".18"/><path d="M174 126l14 0-18 40z" fill="#fff" opacity=".18"/>
+<rect x="40" y="214" width="320" height="4" fill="#C9C2B4"/>
+<circle cx="58" cy="168" r="26" fill="#6E8C69"/><rect x="56" y="190" width="4" height="26" fill="#5b4a3a"/>
+</svg>
