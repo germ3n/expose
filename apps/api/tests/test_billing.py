@@ -243,7 +243,7 @@ def _change(client, plan, interval="month"):
     return client.post("/api/billing/change-plan", json={"plan": plan, "interval": interval})
 
 
-def test_upgrade_applies_now_and_keeps_used_quota(client, user, monkeypatch):
+def test_upgrade_applies_now_with_a_fresh_allowance(client, user, monkeypatch):
     _set_plan("starter", 2, 1900)
     _set_plan("pro", 10, 4900)
     _subscribe(client, "starter")
@@ -252,8 +252,12 @@ def test_upgrade_applies_now_and_keeps_used_quota(client, user, monkeypatch):
     calls = _spy(monkeypatch)
     r = _change(client, "pro")
     assert r.status_code == 200, r.text
-    assert r.json()["name"] == "pro" and r.json()["quota_total"] == 10 and r.json()["quota_used"] == 1
+    # what was used on the old plan does not count: the new plan starts with its full allowance
+    assert r.json()["name"] == "pro" and r.json()["quota_total"] == 10 and r.json()["quota_used"] == 0
     assert r.json()["pending"] is None and calls == ["change_subscription"]
+    again = create_expose(client, DE_FULL)
+    assert client.post(f"/api/exposes/{again['id']}/checkout").json()["paid_with_plan"] is True
+    assert client.get("/api/auth/me").json()["plan"]["quota_used"] == 1
     assert client.get("/api/auth/me").json()["plan"]["name"] == "pro"
     assert _change(client, "pro").json()["error"]["code"] == "already_on_plan"
 
@@ -334,7 +338,9 @@ def test_real_gateway_change_subscription_calls_stripe(monkeypatch):
                                  interval="month")
     assert out["id"] == "sub_1"
     assert calls["items"] == [{"id": "si_1", "price": "price_pro"}]
-    assert calls["proration_behavior"] == "always_invoice" and calls["payment_behavior"] == "error_if_incomplete"
+    # full price now, new period from today, no credit for the old plan
+    assert calls["billing_cycle_anchor"] == "now" and calls["proration_behavior"] == "none"
+    assert calls["payment_behavior"] == "error_if_incomplete"
     assert calls["metadata"] == {"user_id": "u1", "plan": "pro", "interval": "month"}
 
     def declined(sid, **kw):
@@ -365,3 +371,22 @@ def test_real_gateway_schedules_downgrade_for_period_end(monkeypatch):
     assert phases[0] == {"items": [{"price": "price_pro", "quantity": 1}], "start_date": 100, "end_date": 200}
     assert phases[1]["items"] == [{"price": "price_starter", "quantity": 1}] and phases[1]["iterations"] == 1
     assert "proration_behavior" not in seen  # no credit, no charge: it simply renews on the new price
+
+
+def test_upgrade_restarts_the_billing_period(client, user):
+    _set_plan("starter", 2, 1900)
+    _set_plan("pro", 10, 4900)
+    now = int(time.time())
+    # starter subscription 20 days into its month: 10 days left
+    post_event(client, _sub_event(user["id"], plan="starter", start=now - 20 * 86400, end=now + 10 * 86400))
+    old_end = client.get("/api/auth/me").json()["plan"]["current_period_end"]
+    r = _change(client, "pro")
+    assert r.status_code == 200, r.text
+    from datetime import datetime
+    new_end = datetime.fromisoformat(r.json()["current_period_end"]).timestamp()
+    assert datetime.fromisoformat(old_end).timestamp() < now + 11 * 86400
+    assert abs(new_end - (now + 30 * 86400)) < 120  # a full new month from today
+    # and the allowance window restarted with it
+    with get_sessionmaker()() as s:
+        sub = s.query(Subscription).one()
+        assert sub.quota_used == 0 and abs(sub.current_period_start.timestamp() - now) < 120

@@ -256,7 +256,7 @@
     "confirmCta": "Wechsel bestätigen",
     "cancelCta": "Abbrechen",
     "confirmUpgradeTitle": "Auf {plan} upgraden?",
-    "confirmUpgradeBody": "Der neue Tarif gilt sofort. Die Preisdifferenz für den Rest des laufenden Zeitraums wird jetzt berechnet. Bereits genutzte Exposés dieses Monats zählen weiter.",
+    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Du zahlst jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute und bereits genutzte Exposés des bisherigen Tarifs zählen nicht mit.",
     "confirmSwitchTitle": "Zu {plan} wechseln?",
     "confirmSwitchBody": "Dein aktueller Tarif und sein Kontingent bleiben bis zum Ende des laufenden Zeitraums ({date}) bestehen. Danach gilt der neue Tarif. Es gibt keine Gutschrift und keine Zusatzkosten.",
     "planScheduled": "Erledigt. Der neue Tarif startet am {date}.",

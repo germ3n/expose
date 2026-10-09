@@ -256,7 +256,7 @@
     "confirmCta": "Confirmar cambio",
     "cancelCta": "Cancelar",
     "confirmUpgradeTitle": "¿Mejorar a {plan}?",
-    "confirmUpgradeBody": "El nuevo plan empieza de inmediato. La diferencia de precio por el resto del período actual se cobra ahora. Los dosieres que ya usaste este mes siguen contando.",
+    "confirmUpgradeBody": "El nuevo plan empieza hoy con su cupo completo. Pagas ahora el precio completo del nuevo plan, hoy comienza un nuevo período de facturación y los dosieres usados en tu plan actual no cuentan.",
     "confirmSwitchTitle": "¿Cambiar a {plan}?",
     "confirmSwitchBody": "Tu plan actual y su cupo se mantienen hasta el final del período en curso ({date}). Después pasas al nuevo plan. No hay abono ni cargo adicional.",
     "planScheduled": "Listo. El nuevo plan empieza el {date}.",

@@ -390,6 +390,8 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
         name: b.plan,
         interval: b.interval,
         quota_total: b.plan === "starter" ? 5 : b.plan === "pro" ? 15 : 40,
+        quota_used: 0,
+        current_period_end: new Date(Date.now() + (b.interval === "year" ? 365 : 30) * 86400_000).toISOString(),
         pending: null,
       };
     } else {

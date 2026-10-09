@@ -185,8 +185,9 @@ def _stripe_errors():
 def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanState:
     """Move the active subscription to another plan / interval.
 
-    Upgrade (higher tier): applies now, the prorated difference is charged immediately and the quota already used
-    this period is kept. Anything else (lower tier, or the same tier on another interval) is a scheduled change:
+    Upgrade (higher tier): applies now as a fresh start: the full price of the new plan is charged immediately, a new
+    billing period begins today and the allowance starts from zero (what was used on the old plan is forgotten).
+    Anything else (lower tier, or the same tier on another interval) is a scheduled change:
     the current plan and its allowance stay until the period ends, then the new plan takes over, no credit.
     Choosing the current plan again cancels a scheduled change."""
     gw = get_integrations().stripe
@@ -215,14 +216,13 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
         sub.pending_plan_id = sub.pending_interval = None
         # Apply right away; the customer.subscription.updated webhook that follows carries the same data.
         if gw.is_fake:
+            now = utcnow()
             obj.update(customer=user.stripe_customer_id, status=sub.status, items={"data": []},
-                       current_period_start=_epoch(sub.current_period_start),
-                       current_period_end=_epoch(sub.current_period_end))
-            if interval != sub.interval:  # a new interval starts a new billing period
-                now = utcnow()
-                obj.update(current_period_start=int(now.timestamp()),
-                           current_period_end=int((now + timedelta(days=365 if interval == "year" else 30)).timestamp()))
+                       current_period_start=int(now.timestamp()),
+                       current_period_end=int((now + timedelta(days=365 if interval == "year" else 30)).timestamp()))
         _on_subscription(db, obj, deleted=False)
+        sub.quota_used = 0  # the new plan starts with its full allowance
+        sub.quota_window_start = sub.current_period_start or utcnow()
     else:
         with _stripe_errors():
             gw.schedule_subscription_change(**args)
@@ -236,10 +236,6 @@ def _state_or_fail(db: Session, user: User) -> PlanState:
     if state is None:
         raise ApiError(409, "no_active_subscription")
     return state
-
-
-def _epoch(dt: datetime | None) -> int | None:
-    return int(dt.timestamp()) if dt else None
 
 
 def portal(db: Session, user: User) -> str:

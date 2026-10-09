@@ -256,7 +256,7 @@
     "confirmCta": "Confirm change",
     "cancelCta": "Cancel",
     "confirmUpgradeTitle": "Upgrade to {plan}?",
-    "confirmUpgradeBody": "The new plan starts immediately. The price difference for the rest of the current period is charged now. Brochures you already used this month still count.",
+    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and brochures you used on your current plan do not count.",
     "confirmSwitchTitle": "Switch to {plan}?",
     "confirmSwitchBody": "Your current plan and its allowance stay until the end of the current period ({date}). From then on you are on the new plan. No credit or extra charge applies.",
     "planScheduled": "Done. The new plan starts on {date}.",

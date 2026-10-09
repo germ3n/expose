@@ -61,8 +61,9 @@ class StripeGateway(ABC):
     def change_subscription(
         self, *, subscription_id: str, user_id: str, price_id: str | None, plan: str, interval: str
     ) -> dict:
-        """Upgrade now: switch the subscription to another price and charge the prorated difference immediately.
-        Drops a scheduled change, if any. Returns the subscription as a webhook-shaped dict."""
+        """Upgrade now: switch the subscription to another price, start a new billing period today and charge the
+        full price of the new plan immediately (no proration, nothing credited for the old plan). Drops a scheduled
+        change, if any. Returns the subscription as a webhook-shaped dict."""
 
     @abstractmethod
     def schedule_subscription_change(
@@ -165,7 +166,8 @@ class RealStripeGateway(StripeGateway):
             updated = stripe.Subscription.modify(
                 subscription_id, api_key=self.key,
                 items=[{"id": item_id, "price": price_id}],
-                proration_behavior="always_invoice",
+                billing_cycle_anchor="now",  # new period starts today and the new price is invoiced in full
+                proration_behavior="none",
                 payment_behavior="error_if_incomplete",
                 metadata=meta,
             )
