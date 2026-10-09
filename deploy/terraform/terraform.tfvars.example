@@ -22,4 +22,5 @@ app_env = {
   # MAIL_FROM              = "noreply@expose.example.com"
 }
 
+# next_public_ga_id = "G-XXXXXXXXXX"   # Google Analytics 4, build arg for the web image; loads only after cookie consent
 # next_public_google_maps_key = "..."   # build arg for the web image (public key, restrict by referrer)

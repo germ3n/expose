@@ -130,3 +130,36 @@ terraform {
 3. Run terraform init -migrate-state. It offers to copy your local state to the bucket. Answer yes.
 
 Migrating later is safe and easy, so skip it for the first test deploy. In the meantime, copy terraform.tfstate somewhere safe after each deploy. I can add the backend block for you whenever you want it.
+
+
+
+
+
+
+
+
+Google Analytics 4 support is in. It only loads after the visitor accepts a cookie banner. I haven't tried it in a browser, so it hasn't been seen running. The type check, lint, i18n check and tests pass, and terraform validate passes.
+
+How it works
+- Set your measurement ID (G-XXXXXXXXXX, from GA, Admin, then Data streams). Without one there is no tracking and no banner, so nothing changes in dev.
+- With an ID set, visitors see an Accept / Decline banner in German, English and Spanish. The choice is remembered in the browser. The GA script loads only after Accept.
+- Declining after accepting stops measurement and clears the _ga cookies.
+- A new "Cookie settings" link in the footer's legal list lets visitors change their choice.
+- The PDF render route sits outside this layout, so the Chromium renderer never loads analytics.
+
+Where it lives
+- apps/web/lib/analytics.ts holds the consent logic.
+- apps/web/components/common/Analytics.tsx has the banner and the footer button.
+- The banner is mounted in app/[locale]/layout.tsx.
+- The banner text is in messages/{de,en,es}.json.
+
+Turning it on
+- In production: uncomment next_public_ga_id = "G-..." in terraform.tfvars and run deploy/deploy.sh. The ID is baked in when the web image is built, like the Maps key. I wired it through the Dockerfile, deploy.sh and variables.tf.
+- Locally: set NEXT_PUBLIC_GA_ID in apps/web/.env.local, or NEXT_PUBLIC_GA_ID=G-... ./test.sh, then check the banner.
+
+Things to be aware of
+- Privacy policy. The page is still a placeholder (todo.md). Before going live with GA, it must mention Google Analytics. The banner links to it.
+- Page views. GA4 tracks navigation within the site automatically, so there's no custom page-view code.
+- Banner wording. It's my wording. Have it checked if you need a stricter legal text.
+
+The changes are uncommitted, like the earlier ones.

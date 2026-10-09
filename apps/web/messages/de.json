@@ -1,6 +1,14 @@
 {
   "common": {
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "consent": {
+      "title": "Cookies",
+      "text": "Wir nutzen Google Analytics, um zu verstehen, wie die Seite genutzt wird. Es läuft nur, wenn du zustimmst.",
+      "privacy": "Datenschutzerklärung",
+      "accept": "Akzeptieren",
+      "decline": "Ablehnen",
+      "settings": "Cookie-Einstellungen"
+    }
   },
   "meta": {
     "homeTitle": "expose.ai – Immobilien-Exposés in Minuten",

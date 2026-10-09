@@ -1,6 +1,14 @@
 {
   "common": {
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "consent": {
+      "title": "Cookies",
+      "text": "Usamos Google Analytics para entender cómo se usa el sitio. Solo se activa si lo aceptas.",
+      "privacy": "Política de privacidad",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "settings": "Ajustes de cookies"
+    }
   },
   "meta": {
     "homeTitle": "expose.ai – Dosieres inmobiliarios en minutos",

@@ -1,6 +1,14 @@
 {
   "common": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "consent": {
+      "title": "Cookies",
+      "text": "We use Google Analytics to understand how the site is used. It only runs if you accept.",
+      "privacy": "Privacy policy",
+      "accept": "Accept",
+      "decline": "Decline",
+      "settings": "Cookie settings"
+    }
   },
   "meta": {
     "homeTitle": "expose.ai – Property brochures in minutes",

@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { CookieSettingsButton } from "@/components/common/Analytics";
 import { Logo } from "@/components/common/Logo";
 import { LocaleSwitcher } from "@/components/common/LocaleSwitcher";
 import { siteConfig } from "@/lib/site-config";
@@ -37,6 +38,7 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li><CookieSettingsButton className="hover:text-neutral-950" /></li>
           </ul>
         </nav>
       </div>

@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { Providers } from "@/components/common/Providers";
+import { Analytics } from "@/components/common/Analytics";
 import { localizedMetadata } from "@/lib/seo";
 import "../globals.css";
 
@@ -46,6 +47,7 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>
