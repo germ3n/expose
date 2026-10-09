@@ -33,7 +33,12 @@ docker buildx build --platform linux/amd64 --push -t "$REGISTRY/web:$TAG" \
 
 echo "==> 3/4 database migrations (before the new revisions receive traffic)"
 "${APPLY[@]}" -target=google_cloud_run_v2_job.job
-gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" --wait
+# A freshly created IAM binding (Cloud SQL client) can take a minute to take effect, so retry once.
+gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" --wait || {
+  echo "migration failed, retrying in 60s (new IAM permissions may still be propagating)"
+  sleep 60
+  gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" --wait
+}
 
 echo "==> 4/4 roll out services, load balancer, scheduler"
 "${APPLY[@]}"

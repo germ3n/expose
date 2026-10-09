@@ -85,7 +85,12 @@ resource "google_cloud_run_v2_service" "api" {
       }
     }
   }
-  depends_on = [google_secret_manager_secret_version.app, google_secret_manager_secret_iam_member.access]
+  depends_on = [
+    google_secret_manager_secret_version.app,
+    google_secret_manager_secret_iam_member.access,
+    google_project_iam_member.cloudsql_client,
+    google_storage_bucket_iam_member.uploads,
+  ]
 }
 
 # ---------------------------------------------------------------- worker (IAM-protected: tasks SA + API SA)
@@ -140,7 +145,12 @@ resource "google_cloud_run_v2_service" "worker" {
       }
     }
   }
-  depends_on = [google_secret_manager_secret_version.app, google_secret_manager_secret_iam_member.access]
+  depends_on = [
+    google_secret_manager_secret_version.app,
+    google_secret_manager_secret_iam_member.access,
+    google_project_iam_member.cloudsql_client,
+    google_storage_bucket_iam_member.uploads,
+  ]
 }
 
 resource "google_cloud_run_v2_service_iam_member" "worker_invokers" {
@@ -249,7 +259,12 @@ resource "google_cloud_run_v2_job" "job" {
       }
     }
   }
-  depends_on = [google_secret_manager_secret_version.app, google_secret_manager_secret_iam_member.access]
+  depends_on = [
+    google_secret_manager_secret_version.app,
+    google_secret_manager_secret_iam_member.access,
+    google_project_iam_member.cloudsql_client,
+    google_storage_bucket_iam_member.uploads,
+  ]
 }
 
 resource "google_cloud_run_v2_job_iam_member" "scheduler_runs_cleanup" {

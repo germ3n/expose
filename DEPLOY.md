@@ -7,14 +7,14 @@ Status when this was written: code and Terraform are complete and tested locally
 
 ## 1. Before the first deploy
 
-- [ ] GCP project exists, billing enabled, you are `Owner` (or equivalent) on it.
-- [ ] `gcloud auth login` and `gcloud auth application-default login`, `gcloud config set project <id>`.
+- [x] GCP project exists, billing enabled, you are `Owner` (or equivalent) on it.
+- [x] `gcloud auth login` and `gcloud auth application-default login`, `gcloud config set project <id>`.
 - [x] Tools installed locally: `terraform` (>= 1.6), `docker` with `buildx`, `gcloud`.
 - [ ] `deploy/terraform/terraform.tfvars` created from the `.example` (project, region, domain, secrets). It is gitignored.
-- [ ] Domain is under your control and you can create an `A` record.
+- [x] Domain is under your control and you can create an `A` record.
 - [ ] Optional: GCS bucket for Terraform state, and a `backend "gcs"` block in `versions.tf` (otherwise state stays local; do this before a second person applies).
-- [ ] Org policy check: `allUsers` Cloud Run invoker bindings must be allowed (domain restricted sharing blocks them, and then the load balancer cannot reach api/web).
-- [ ] Third-party accounts ready: OpenAI key and model names, Stripe live keys and price ids, Google OAuth client, Google Maps keys (server key and a referrer-restricted public key), SMTP provider.
+- [x] Org policy check: `allUsers` Cloud Run invoker bindings must be allowed (domain restricted sharing blocks them, and then the load balancer cannot reach api/web).
+- [x] Third-party accounts ready: OpenAI key and model names, Stripe live keys and price ids, Google OAuth client, Google Maps keys (server key and a referrer-restricted public key), SMTP provider.
 
 ┌────────────────────────────────┬───────────────────────────────────────────────────────┐
 │              Key               │                    Where to get it                    │
