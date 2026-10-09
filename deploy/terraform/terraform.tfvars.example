@@ -25,5 +25,6 @@ app_env = {
   # MAIL_FROM              = "noreply@expose.example.com"
 }
 
+# enable_cloud_armor = false   # only if the project has no "Security policy rules" quota yet (see DEPLOY.md)
 # next_public_ga_id = "G-XXXXXXXXXX"   # Google Analytics 4, build arg for the web image; loads only after cookie consent
 # next_public_google_maps_key = "..."   # build arg for the web image (public key, restrict by referrer)

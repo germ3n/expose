@@ -49,7 +49,7 @@ Status when this was written: code and Terraform are complete and tested locally
 ## 2. First deploy
 
 - [ ] Run `deploy/deploy.sh`. It applies base infra, builds and pushes `api`, `worker`, `web` (linux/amd64), runs the migration job, then applies the rest.
-- [ ] Create the `A` record for the domain pointing at `terraform output lb_ip`.
+- [ ] Create the `A` record for the domain pointing at `terraform -chdir=deploy/terraform output lb_ip`.
 - [ ] Wait for the managed certificate to become `ACTIVE` (up to about an hour after DNS resolves):
       `gcloud compute ssl-certificates describe expose-cert --global --format='value(managed.status)'`.
 - [ ] https://<domain> loads, http redirects to https.
@@ -163,3 +163,17 @@ Things to be aware of
 - Banner wording. It's my wording. Have it checked if you need a stricter legal text.
 
 The changes are uncommitted, like the earlier ones.
+
+
+
+
+Google has refused the quota increase for now. Its message says it can't grant 20 "at this moment", so 0 stays in place. This happens on brand-new projects and usually clears after some billing history.
+
+What to do now: set enable_cloud_armor = false in terraform.tfvars and run deploy/deploy.sh. The site works without Cloud Armor. The app still limits login, registration and password-reset attempts per IP on its own, so brute-force protection is covered. Only the site-wide per-IP request cap is missing.
+
+Getting it later:
+- The quota request stays on file. If Google grants it, you don't need to do anything except remove the enable_cloud_armor = false line and redeploy.
+- Check for it with gcloud beta quotas preferences list --project=expose-ai-project. When grantedValue becomes 20 or more, you can redeploy with Cloud Armor on.
+- If it hasn't been granted after a week or two, ask in the console: Quotas page, find the quota, Edit quota. A short note that this is a production deploy helps.
+
+I'd put "re-enable Cloud Armor" on your post-launch list in DEPLOY.md. I can add the line if you'd like.

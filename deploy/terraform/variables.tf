@@ -98,6 +98,12 @@ variable "enable_cdn" {
   description = "Cloud CDN on the web backend (respects Cache-Control from Next.js)"
 }
 
+variable "enable_cloud_armor" {
+  type        = bool
+  default     = true
+  description = "Per-IP rate limit at the load balancer (Cloud Armor). New projects can have a quota of 0 for security policy rules: request an increase, or set this to false (the API still rate-limits logins itself)."
+}
+
 variable "armor_rate_limit_per_minute" {
   type        = number
   default     = 600

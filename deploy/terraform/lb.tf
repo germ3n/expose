@@ -15,7 +15,8 @@ resource "google_compute_region_network_endpoint_group" "neg" {
 }
 
 resource "google_compute_security_policy" "armor" {
-  name = "expose-armor"
+  count = var.enable_cloud_armor ? 1 : 0
+  name  = "expose-armor"
 
   rule {
     priority = 1000
@@ -54,7 +55,7 @@ resource "google_compute_backend_service" "backend" {
   name                  = "expose-${each.key}-backend"
   load_balancing_scheme = "EXTERNAL_MANAGED"
   protocol              = "HTTPS"
-  security_policy       = google_compute_security_policy.armor.id
+  security_policy       = var.enable_cloud_armor ? google_compute_security_policy.armor[0].id : null
   enable_cdn            = each.value
 
   backend {
