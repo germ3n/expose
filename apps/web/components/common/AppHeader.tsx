@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -76,7 +77,9 @@ export function AppHeader() {
               }
             />
             <DropdownMenuContent align="end" className="w-60">
-              <DropdownMenuLabel className="truncate">{me.data?.email}</DropdownMenuLabel>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className="truncate">{me.data?.email}</DropdownMenuLabel>
+              </DropdownMenuGroup>
               <DropdownMenuSeparator />
               {LINKS.map((l) => (
                 <DropdownMenuItem key={l.href} onClick={() => router.push(l.href)} className="md:hidden">
