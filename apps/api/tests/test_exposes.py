@@ -229,3 +229,16 @@ def test_partial_style_patch_merges_into_stored_style(client, user):
     assert r.json()["style"]["palette"] == {**base["palette"], "primary": "#112233"}
     r = client.patch(f"/api/exposes/{e['id']}", json={"style": {"fonts": "serif-1"}})
     assert r.json()["style"]["fonts"] == "serif-1" and r.json()["style"]["layout"] == "modern"
+
+
+def test_list_summary_has_filterable_fields(client, user):
+    e = create_expose(client, DE_FULL)
+    client.patch(f"/api/exposes/{e['id']}", json={"data": {"property_type": "house", "marketing_type": "rent",
+                                                           "address": {"city": "Leipzig"}}})
+    create_expose(client)  # an empty draft
+    rows = {r["id"]: r for r in client.get("/api/exposes").json()}
+    row = rows[e["id"]]
+    assert (row["property_type"], row["marketing_type"], row["city"]) == ("house", "rent", "Leipzig")
+    assert row["created_at"] and row["created_at"] <= row["updated_at"]
+    empty = next(r for r in rows.values() if r["id"] != e["id"])
+    assert empty["city"] is None and empty["property_type"] is None

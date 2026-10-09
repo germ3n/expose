@@ -218,8 +218,13 @@ class ExposeSummary(BaseModel):
     language: Locale
     region: RegionCode
     cover_url: str | None
+    created_at: datetime
     updated_at: datetime
     locked: bool
+    # Taken from the exposé data, so the dashboard can filter without loading every exposé
+    property_type: str | None = None
+    marketing_type: str | None = None
+    city: str | None = None
 
 
 class ExposeOut(ExposeSummary):

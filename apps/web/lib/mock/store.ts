@@ -72,6 +72,7 @@ export function emptyExpose(ownerProfile: Profile, language: Expose["language"])
     language,
     region: ownerProfile.region,
     cover_url: null,
+    created_at: now,
     updated_at: now,
     locked: false,
     data: { features: [], extra: {} },
@@ -124,6 +125,7 @@ function seed(store: MockStore) {
     e.data.title = title;
     e.title = title;
     e.updated_at = new Date(Date.now() - daysAgo * 86400_000).toISOString();
+    e.created_at = e.updated_at;
     e.location = DEMO_LOCATION;
     e.files = demoFiles();
     e.location_analyses_left = 1;

@@ -2956,6 +2956,11 @@
             ],
             "title": "Cover Url"
           },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
           "updated_at": {
             "type": "string",
             "format": "date-time",
@@ -2964,6 +2969,39 @@
           "locked": {
             "type": "boolean",
             "title": "Locked"
+          },
+          "property_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Type"
+          },
+          "marketing_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marketing Type"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
           },
           "data": {
             "$ref": "#/components/schemas/ExposeData"
@@ -3031,6 +3069,7 @@
           "language",
           "region",
           "cover_url",
+          "created_at",
           "updated_at",
           "locked",
           "data",
@@ -3167,6 +3206,11 @@
             ],
             "title": "Cover Url"
           },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
           "updated_at": {
             "type": "string",
             "format": "date-time",
@@ -3175,6 +3219,39 @@
           "locked": {
             "type": "boolean",
             "title": "Locked"
+          },
+          "property_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Type"
+          },
+          "marketing_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marketing Type"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
           }
         },
         "type": "object",
@@ -3185,6 +3262,7 @@
           "language",
           "region",
           "cover_url",
+          "created_at",
           "updated_at",
           "locked"
         ],

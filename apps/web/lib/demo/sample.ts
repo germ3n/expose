@@ -121,6 +121,7 @@ export function sampleExpose(overrides: Partial<Expose> = {}, layout: Style["lay
     language: "de",
     region,
     cover_url: DEMO_PHOTOS[0],
+    created_at: "2026-10-08T10:00:00Z",
     updated_at: "2026-10-08T10:00:00Z",
     locked: false,
     data,

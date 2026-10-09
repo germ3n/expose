@@ -135,8 +135,12 @@ function summary(e: Expose) {
     language: e.language,
     region: e.region,
     cover_url: e.cover_url,
+    created_at: e.created_at,
     updated_at: e.updated_at,
     locked: e.locked,
+    property_type: e.data.property_type ?? null,
+    marketing_type: e.data.marketing_type ?? null,
+    city: e.data.address?.city ?? null,
   };
 }
 

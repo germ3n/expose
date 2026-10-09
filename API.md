@@ -25,7 +25,7 @@ Locales: `de` | `en` | `es`. Regionen: `DE` | `ES` | `GB` | `US` | `AU`. IDs sin
 `Style`: `{layout: "minimal"|"elegant"|"luxury"|"modern", palette: {primary, secondary, accent, background, text}, fonts: "<fontpair-id>"}`
 
 ## Exposés
-`ExposeSummary`: `{id, title, status: "draft"|"purchased"|"downloaded", language, region, cover_url, updated_at, locked: bool}`
+`ExposeSummary`: `{id, title, status: "draft"|"purchased"|"downloaded", language, region, cover_url, created_at, updated_at, locked: bool, property_type, marketing_type, city}` (die letzten drei stammen aus `data`, für Suche/Filter im Dashboard; `null`, solange nicht gesetzt)
 `Expose`: `ExposeSummary` + `{data: ExposeData, field_sources: {<feld>: "pdf"|"manual"|"ai"}, missing_required: [<feld>], style: Style, texts: {object: string|null, location: string|null}, hide_address: bool, files: [File], location: LocationResult|null, location_analyses_left: int, can_download: bool}`
 `ExposeData` (alle optional, Zahlen als number): `title, property_type, marketing_type ("sale"|"rent"), price, area_living, area_plot, rooms, bedrooms, bathrooms, floor, year_built, condition, heating, features: [string], address: {street, number, zip, city, country}, energy: {certificate_type, value, carrier, class}, commission, additional_costs, service_charge, available_from, extra: {<label>: <wert>}`
 `File`: `{id, kind: "photo"|"floorplan", url, position, is_cover}`

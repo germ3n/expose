@@ -209,7 +209,9 @@ def summary(db: Session, e: Expose) -> ExposeSummary:
     cover = next((f for f in repo.list_files(db, e.id, ("photo",)) if f.is_cover), None)
     return ExposeSummary(
         id=e.id, title=e.title, status=e.status, language=e.language, region=e.region,  # type: ignore[arg-type]
-        cover_url=file_url(cover.id) if cover else None, updated_at=e.updated_at, locked=is_locked(e),
+        cover_url=file_url(cover.id) if cover else None, created_at=e.created_at, updated_at=e.updated_at,
+        locked=is_locked(e), property_type=(e.data or {}).get("property_type"),
+        marketing_type=(e.data or {}).get("marketing_type"), city=((e.data or {}).get("address") or {}).get("city"),
     )
 
 

@@ -71,8 +71,12 @@ export interface ExposeSummary {
   language: Locale;
   region: RegionCode;
   cover_url: string | null;
+  created_at: string;
   updated_at: string;
   locked: boolean;
+  property_type?: string | null;
+  marketing_type?: MarketingType | null;
+  city?: string | null;
 }
 
 export type MarketingType = "sale" | "rent";
