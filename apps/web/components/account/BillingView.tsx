@@ -34,7 +34,8 @@ export function BillingView() {
   const plans = usePlans();
   const invoices = useInvoices();
   const params = useSearchParams();
-  const [interval, setInterval] = useState<BillingInterval>("month");
+  // Show the user's own billing period until they pick another one, so their plan is visible right away.
+  const [picked, setPicked] = useState<BillingInterval | null>(null);
   const [target, setTarget] = useState<{ plan: PlanName; upgrade: boolean } | null>(null);
 
   useEffect(() => {
@@ -71,6 +72,7 @@ export function BillingView() {
   });
 
   const current = me.data?.plan ?? null;
+  const interval: BillingInterval = picked ?? current?.interval ?? "month";
 
   /** A higher tier applies now (and is charged right away); anything else waits for the end of the period. */
   const isUpgrade = (name: PlanName): boolean => {
@@ -131,7 +133,7 @@ export function BillingView() {
           <h2 className="text-2xl">{t("plans")}</h2>
           <BillingToggle
             value={interval}
-            onChange={setInterval}
+            onChange={setPicked}
             labels={{ month: tp("monthly"), year: tp("yearly"), yearHint: tp("yearlyHint"), group: tp("intervalLabel") }}
           />
         </div>
@@ -143,6 +145,7 @@ export function BillingView() {
             {plans.data?.map((p) => {
               const price = p.prices[interval];
               const isCurrent = current?.name === p.name && current.interval === interval;
+              const isScheduled = current?.pending?.name === p.name && current.pending.interval === interval;
               return (
                 <PlanCard
                   key={p.name}
@@ -161,18 +164,20 @@ export function BillingView() {
                   cta={
                     <Button
                       variant={p.name === "pro" ? "secondary" : "default"}
-                      disabled={isCurrent || subscribe.isPending || changePlan.isPending || price?.amount == null}
+                      disabled={isCurrent || isScheduled || subscribe.isPending || changePlan.isPending || price?.amount == null}
                       onClick={() => (current ? setTarget({ plan: p.name, upgrade: isUpgrade(p.name) }) : subscribe.mutate(p.name))}
                     >
                       {isCurrent
                         ? t("active")
-                        : price?.amount == null
-                          ? t("unavailable")
-                          : current
-                            ? isUpgrade(p.name)
-                              ? t("upgrade")
-                              : t("switch")
-                            : t("subscribe")}
+                        : isScheduled
+                          ? t("scheduled", { date: endDate })
+                          : price?.amount == null
+                            ? t("unavailable")
+                            : current
+                              ? isUpgrade(p.name)
+                                ? t("upgrade")
+                                : t("switch")
+                              : t("subscribe")}
                     </Button>
                   }
                 />

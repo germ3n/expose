@@ -262,6 +262,7 @@
     "planScheduled": "Listo. El nuevo plan empieza el {date}.",
     "pendingNotice": "Tu plan cambiará a {plan} ({interval}) el {date}. Hasta entonces conservas tu cupo actual.",
     "keepCurrent": "Mantener el plan actual",
+    "scheduled": "Empieza el {date}",
     "monthly": "mensual",
     "yearly": "anual",
     "planChanged": "Tu plan ha sido cambiado.",

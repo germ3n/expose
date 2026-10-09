@@ -262,6 +262,7 @@
     "planScheduled": "Done. The new plan starts on {date}.",
     "pendingNotice": "Your plan changes to {plan} ({interval}) on {date}. Until then you keep your current allowance.",
     "keepCurrent": "Keep current plan",
+    "scheduled": "Starts {date}",
     "monthly": "monthly",
     "yearly": "yearly",
     "planChanged": "Your plan was changed.",

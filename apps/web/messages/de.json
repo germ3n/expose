@@ -262,6 +262,7 @@
     "planScheduled": "Erledigt. Der neue Tarif startet am {date}.",
     "pendingNotice": "Dein Tarif wechselt am {date} zu {plan} ({interval}). Bis dahin behältst du dein aktuelles Kontingent.",
     "keepCurrent": "Aktuellen Tarif behalten",
+    "scheduled": "Startet am {date}",
     "monthly": "monatlich",
     "yearly": "jährlich",
     "planChanged": "Dein Tarif wurde geändert.",
