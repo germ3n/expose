@@ -238,6 +238,7 @@ export interface BillingPlan {
 export interface Invoice {
   id: string;
   number: string;
+  /** All amounts in cents, like the API. */
   amount_net: number;
   tax: number;
   amount_gross: number;

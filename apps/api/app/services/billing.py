@@ -12,10 +12,11 @@ from app.db import utcnow
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.integrations.stripe_client import BillingUnavailable, PaymentFailed
-from app.models import Expose, Invoice, Order, Plan, Subscription, User, WebhookEvent
+from app.models import BrokerProfile, Expose, Invoice, Order, Plan, Subscription, User, WebhookEvent
 from app.repositories import billing as repo
 from app.repositories import users as users_repo
 from app.schemas import CheckoutOut, InvoiceOut, Money, PendingPlan, PlanOut, PlanPrices, PlanState
+from app.services.invoice_pdf import render_invoice
 
 log = logging.getLogger("billing")
 LIVE_STATUSES = ("active", "trialing", "past_due", "unpaid")
@@ -210,7 +211,8 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
         raise ApiError(409, "plan_unavailable", "price for this plan is not configured yet (TBD)")
     args = dict(subscription_id=sub.stripe_subscription_id, user_id=user.id, price_id=price_id, plan=plan_name,
                 interval=interval)
-    if sub.plan is None or plan.sort_order > sub.plan.sort_order:
+    upgraded = sub.plan is None or plan.sort_order > sub.plan.sort_order
+    if upgraded:
         with _stripe_errors():
             obj = gw.change_subscription(**args)
         sub.pending_plan_id = sub.pending_interval = None
@@ -228,6 +230,8 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
             gw.schedule_subscription_change(**args)
         sub.pending_plan_id, sub.pending_interval = plan.id, interval
     db.commit()
+    if upgraded and gw.is_fake:  # real Stripe sends invoice.paid for the upgrade charge by itself
+        _fake_invoice(db, user.stripe_customer_id, _plan_price(plan, interval))
     return _state_or_fail(db, user)
 
 
@@ -246,12 +250,37 @@ def portal(db: Session, user: User) -> str:
     )
 
 
+def _fetch_pdf_url(inv: Invoice) -> str | None:
+    """Ask Stripe for the hosted PDF link (it can be missing when the invoice.paid event is sent). Never raises."""
+    try:
+        return get_integrations().stripe.invoice_pdf_url(inv.stripe_invoice_id) or None
+    except Exception:  # noqa: BLE001 - network / Stripe errors must not break the webhook or the invoice list
+        log.warning("could not fetch the PDF link of invoice %s", inv.stripe_invoice_id, exc_info=True)
+        return None
+
+
 def invoices(db: Session, user: User) -> list[InvoiceOut]:
+    rows = repo.list_invoices(db, user.id)
+    # Invoices stored without a PDF link: look it up at Stripe again (a few per request) and keep what we find.
+    missing = [i for i in rows if not i.pdf_url and not i.stripe_invoice_id.startswith("in_fake_")][:5]
+    for i in missing:
+        i.pdf_url = _fetch_pdf_url(i)
+    if any(i.pdf_url for i in missing):
+        db.commit()
+    # Stripe's hosted PDF when there is one, otherwise the copy this API generates.
     return [
         InvoiceOut(id=i.id, number=i.number, amount_net=i.amount_net, tax=i.tax, amount_gross=i.amount_gross,
-                   currency=i.currency, issued_at=i.issued_at, pdf_url=i.pdf_url)
-        for i in repo.list_invoices(db, user.id)
+                   currency=i.currency, issued_at=i.issued_at, pdf_url=i.pdf_url or f"/api/billing/invoices/{i.id}/pdf")
+        for i in rows
     ]
+
+
+def invoice_pdf(db: Session, user: User, invoice_id: str) -> tuple[bytes, str]:
+    inv = db.get(Invoice, invoice_id)
+    if inv is None or inv.user_id != user.id:
+        raise ApiError(404, "invoice_not_found")
+    pdf = render_invoice(inv, user, db.get(BrokerProfile, user.id))
+    return pdf, f"invoice-{(inv.number or inv.id[:8]).replace('/', '-')}.pdf"
 
 
 # ---- webhooks -------------------------------------------------------------------------------------------
@@ -379,11 +408,15 @@ def _on_invoice_paid(db: Session, inv: dict) -> None:
         return
     gross = inv.get("total", 0)
     net = inv.get("total_excluding_tax", inv.get("subtotal", gross))
-    db.add(Invoice(
+    pdf_url = inv.get("invoice_pdf")
+    row = Invoice(
         user_id=user.id if user else None, stripe_invoice_id=inv["id"], number=inv.get("number"),
-        pdf_url=inv.get("invoice_pdf"), amount_net=net, tax=gross - net, amount_gross=gross,
+        pdf_url=pdf_url, amount_net=net, tax=gross - net, amount_gross=gross,
         currency=(inv.get("currency") or "eur").upper(), issued_at=_ts(inv.get("created")) or utcnow(),
-    ))
+    )
+    if not row.pdf_url:
+        row.pdf_url = _fetch_pdf_url(row)
+    db.add(row)
 
 
 # ---- dev only: simulate a completed fake checkout ---------------------------------------------------------
@@ -400,11 +433,7 @@ def complete_fake_checkout(db: Session, session_id: str) -> str:
             "id": session_id, "mode": "payment", "payment_status": "paid", "customer": cust,
             "metadata": {"expose_id": meta["expose_id"], "user_id": meta["user_id"]},
             "amount_subtotal": get_settings().expose_price_cents}}})
-        net = get_settings().expose_price_cents
-        apply_event(db, {"id": eid(), "type": "invoice.paid", "data": {"object": {
-            "id": f"in_fake_{uuid.uuid4().hex[:12]}", "customer": cust, "currency": "eur",
-            "total_excluding_tax": net, "total": round(net * 1.19), "created": int(now.timestamp()),
-            "number": f"FAKE-{now:%Y%m%d%H%M%S}", "invoice_pdf": None}}})
+        _fake_invoice(db, cust, get_settings().expose_price_cents)
     else:
         days = 365 if meta["interval"] == "year" else 30
         sub_id = f"sub_fake_{uuid.uuid4().hex[:12]}"
@@ -414,4 +443,24 @@ def complete_fake_checkout(db: Session, session_id: str) -> str:
             "current_period_end": int((now + timedelta(days=days)).timestamp()),
             "metadata": {"user_id": meta["user_id"], "plan": meta["plan"], "interval": meta["interval"]},
             "items": {"data": []}}}})
+        plan = repo.get_plan_by_name(db, meta["plan"])
+        _fake_invoice(db, cust, _plan_price(plan, meta["interval"]))
     return meta["success_url"]
+
+
+def _plan_price(plan: Plan | None, interval: str) -> int | None:
+    """Net price in cents of a plan for an interval (yearly = 10 x monthly); None while the price is TBD."""
+    if plan is None or plan.price_month_cents is None:
+        return None
+    return plan.price_month_cents * (10 if interval == "year" else 1)
+
+
+def _fake_invoice(db: Session, customer: str, net: int | None) -> None:
+    """Stand-in for Stripe's invoice.paid webhook (the fake gateway never creates invoices itself)."""
+    if not net:
+        return
+    now = utcnow()
+    apply_event(db, {"id": f"evt_fake_{uuid.uuid4().hex[:16]}", "type": "invoice.paid", "data": {"object": {
+        "id": f"in_fake_{uuid.uuid4().hex[:12]}", "customer": customer, "currency": "eur",
+        "total_excluding_tax": net, "total": round(net * 1.19), "created": int(now.timestamp()),
+        "number": f"FAKE-{now:%Y%m%d%H%M%S}-{uuid.uuid4().hex[:4]}", "invoice_pdf": None}}})

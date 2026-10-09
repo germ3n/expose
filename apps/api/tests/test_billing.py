@@ -390,3 +390,92 @@ def test_upgrade_restarts_the_billing_period(client, user):
     with get_sessionmaker()() as s:
         sub = s.query(Subscription).one()
         assert sub.quota_used == 0 and abs(sub.current_period_start.timestamp() - now) < 120
+
+
+def test_fake_subscription_and_upgrade_create_invoices(client, user):
+    _set_plan("starter", 2, 1900)
+    _set_plan("pro", 10, 4900)
+    _subscribe(client, "starter")
+    inv = client.get("/api/billing/invoices").json()
+    assert [i["amount_net"] for i in inv] == [1900]
+    assert _change(client, "pro").status_code == 200
+    inv = client.get("/api/billing/invoices").json()
+    assert sorted(i["amount_net"] for i in inv) == [1900, 4900]  # the upgrade charges the full new price
+    # a scheduled downgrade charges nothing yet
+    assert _change(client, "starter").json()["pending"] is not None
+    assert len(client.get("/api/billing/invoices").json()) == 2
+
+
+def test_invoice_pdf_is_a_real_pdf_and_private(client, user):
+    _set_plan("pro", 10, 4900)
+    _subscribe(client, "pro")
+    inv = client.get("/api/billing/invoices").json()[0]
+    assert inv["pdf_url"] == f"/api/billing/invoices/{inv['id']}/pdf"
+    r = client.get(inv["pdf_url"])
+    assert r.status_code == 200 and r.headers["content-type"] == "application/pdf" and r.content.startswith(b"%PDF")
+    # another account cannot fetch it
+    client.post("/api/auth/logout")
+    from tests.conftest import register
+    register(client, email="other@example.com")
+    assert client.get(inv["pdf_url"]).status_code == 404
+    assert client.get("/api/billing/invoices/nope/pdf").status_code == 404
+
+
+def test_invoice_keeps_stripe_pdf_link_when_present(client, user):
+    event = {"id": "evt_inv", "type": "invoice.paid", "data": {"object": {
+        "id": "in_real_1", "customer": "cus_x", "currency": "eur", "total_excluding_tax": 1000, "total": 1190,
+        "created": int(time.time()), "number": "R-1", "invoice_pdf": "https://pay.stripe.com/invoice/x/pdf"}}}
+    with get_sessionmaker()() as s:
+        s.query(User).one().stripe_customer_id = "cus_x"
+        s.commit()
+    post_event(client, event)
+    assert client.get("/api/billing/invoices").json()[0]["pdf_url"] == "https://pay.stripe.com/invoice/x/pdf"
+
+
+def _invoice_event(event_id="evt_inv2", inv_id="in_real_2", pdf=None):
+    return {"id": event_id, "type": "invoice.paid", "data": {"object": {
+        "id": inv_id, "customer": "cus_x", "currency": "eur", "total_excluding_tax": 1000, "total": 1190,
+        "created": int(time.time()), "number": "R-2", "invoice_pdf": pdf}}}
+
+
+def _link_customer():
+    with get_sessionmaker()() as s:
+        s.query(User).one().stripe_customer_id = "cus_x"
+        s.commit()
+
+
+def test_missing_invoice_pdf_link_is_fetched_from_stripe(client, user, monkeypatch):
+    from app.integrations.stripe_client import FakeStripeGateway
+
+    _link_customer()
+    asked = []
+    monkeypatch.setattr(FakeStripeGateway, "invoice_pdf_url",
+                        lambda self, invoice_id: asked.append(invoice_id) or "https://pay.stripe.com/i/refetched.pdf")
+    post_event(client, _invoice_event())  # the event carried no invoice_pdf
+    assert client.get("/api/billing/invoices").json()[0]["pdf_url"] == "https://pay.stripe.com/i/refetched.pdf"
+    assert asked == ["in_real_2"]  # asked once, at webhook time; the stored link is reused afterwards
+
+
+def test_invoice_list_retries_the_pdf_link_later(client, user, monkeypatch):
+    from app.integrations.stripe_client import FakeStripeGateway
+
+    _link_customer()
+    monkeypatch.setattr(FakeStripeGateway, "invoice_pdf_url", lambda self, invoice_id: None)
+    post_event(client, _invoice_event())
+    first = client.get("/api/billing/invoices").json()[0]["pdf_url"]
+    assert first.endswith("/pdf") and first.startswith("/api/billing/invoices/")  # generated copy for now
+    monkeypatch.setattr(FakeStripeGateway, "invoice_pdf_url", lambda self, invoice_id: "https://pay.stripe.com/i/late.pdf")
+    assert client.get("/api/billing/invoices").json()[0]["pdf_url"] == "https://pay.stripe.com/i/late.pdf"
+
+
+def test_stripe_error_while_fetching_pdf_link_does_not_break_anything(client, user, monkeypatch):
+    from app.integrations.stripe_client import FakeStripeGateway
+
+    def boom(self, invoice_id):
+        raise RuntimeError("stripe down")
+
+    _link_customer()
+    monkeypatch.setattr(FakeStripeGateway, "invoice_pdf_url", boom)
+    assert post_event(client, _invoice_event()).status_code == 200  # webhook still succeeds
+    inv = client.get("/api/billing/invoices")
+    assert inv.status_code == 200 and inv.json()[0]["pdf_url"].endswith("/pdf")

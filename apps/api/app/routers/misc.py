@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
@@ -60,6 +60,15 @@ def billing_portal(user: User = Depends(current_user), db: Session = Depends(get
 @router.get("/billing/invoices", response_model=list[InvoiceOut], tags=["billing"])
 def list_invoices(user: User = Depends(current_user), db: Session = Depends(get_db)):
     return billing.invoices(db, user)
+
+
+@router.get("/billing/invoices/{invoice_id}/pdf", tags=["billing"],
+            responses={200: {"content": {"application/pdf": {}}}, 404: {"model": ErrorResponse}})
+def invoice_pdf(invoice_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    content, filename = billing.invoice_pdf(db, user, invoice_id)
+    return Response(content, media_type="application/pdf", headers={
+        "Content-Disposition": f'inline; filename="{filename}"', "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff"})
 
 
 @router.post("/webhooks/stripe", tags=["billing"], responses={400: {"model": ErrorResponse}})

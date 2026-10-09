@@ -60,7 +60,8 @@ Preview: `GET /exposes/{id}/preview` → `{expose: Expose, watermark: true, bran
 | POST | `/billing/subscribe` | `{plan, interval}` → `{url}` |
 | POST | `/billing/change-plan` | `{plan, interval}` → `PlanState` (wie `User.plan`, plus `pending`). **Höherer Tarif (Upgrade):** gilt sofort als Neustart: der volle Preis des neuen Tarifs wird sofort berechnet (keine Anteilsberechnung, keine Gutschrift für den alten Tarif), ein neuer Abrechnungszeitraum beginnt heute und das Kontingent startet bei 0 (Verbrauch im alten Tarif zählt nicht). **Niedrigerer Tarif oder anderes Intervall:** wird zum Ende des laufenden Zeitraums wirksam; bis dahin bleiben Tarif und Kontingent unverändert, es gibt keine Gutschrift (`pending: {name, interval}`). Den aktuellen Tarif erneut wählen verwirft einen geplanten Wechsel. Fehler: `409 no_active_subscription`, `409 already_on_plan`, `409 plan_unavailable`, `402 payment_failed`, `502 billing_unavailable` |
 | POST | `/billing/portal` | `{url}` |
-| GET | `/billing/invoices` | `[{id, number, amount_net, tax, amount_gross, currency, issued_at, pdf_url}]` |
+| GET | `/billing/invoices` | `[{id, number, amount_net, tax, amount_gross, currency, issued_at, pdf_url}]`; Beträge in Cent. `pdf_url` ist Stripes gehostetes PDF, sonst `/api/billing/invoices/{id}/pdf` |
+| GET | `/billing/invoices/{id}/pdf` | PDF der eigenen Rechnung (von der API erzeugt; `404 invoice_not_found` bei fremder/unbekannter Id) |
 | POST | `/webhooks/stripe` | Stripe-Webhook (idempotent) |
 
 ## Sonstiges

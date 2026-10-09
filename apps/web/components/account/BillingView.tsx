@@ -218,9 +218,9 @@ export function BillingView() {
                   <tr key={i.id} className="border-t border-border">
                     <td className="px-4 py-3 font-mono">{i.number}</td>
                     <td className="px-4 py-3">{formatDate(i.issued_at, locale)}</td>
-                    <td className="px-4 py-3">{formatCurrency(i.amount_net, i.currency, locale)}</td>
-                    <td className="px-4 py-3">{formatCurrency(i.tax, i.currency, locale)}</td>
-                    <td className="px-4 py-3">{formatCurrency(i.amount_gross, i.currency, locale)}</td>
+                    <td className="px-4 py-3">{formatCurrency(i.amount_net / 100, i.currency, locale)}</td>
+                    <td className="px-4 py-3">{formatCurrency(i.tax / 100, i.currency, locale)}</td>
+                    <td className="px-4 py-3">{formatCurrency(i.amount_gross / 100, i.currency, locale)}</td>
                     <td className="px-4 py-3 text-right">
                       <a href={i.pdf_url} className="font-medium underline underline-offset-2" target="_blank" rel="noreferrer">
                         {t("col.pdf")}

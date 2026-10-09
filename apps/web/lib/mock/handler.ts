@@ -577,9 +577,9 @@ async function handleExpose(ctx: Ctx, method: string, id: string, rest: string):
     const inv: Invoice = {
       id: newId(),
       number: `RE-2026-${String(invoices.length + 1).padStart(4, "0")}`,
-      amount_net: 30,
-      tax: 5.7,
-      amount_gross: 35.7,
+      amount_net: 3000,
+      tax: 570,
+      amount_gross: 3570,
       currency: "EUR",
       issued_at: new Date().toISOString(),
       pdf_url: `/api/billing/invoices/${id}/pdf`,

@@ -75,6 +75,10 @@ class StripeGateway(ABC):
     def clear_scheduled_change(self, *, subscription_id: str) -> None:
         """Forget a scheduled change; the subscription simply renews on its current price."""
 
+    def invoice_pdf_url(self, invoice_id: str) -> str | None:
+        """Stripe's hosted PDF link of an invoice, or None when there is none (yet)."""
+        return None
+
     def verify_webhook(self, payload: bytes, sig_header: str | None) -> dict:
         return verify_webhook(payload, sig_header, self.webhook_secret)
 
@@ -176,6 +180,9 @@ class RealStripeGateway(StripeGateway):
         except stripe.StripeError as exc:
             raise BillingUnavailable(str(exc)) from exc
         return updated.to_dict()
+
+    def invoice_pdf_url(self, invoice_id: str) -> str | None:
+        return stripe.Invoice.retrieve(invoice_id, api_key=self.key).get("invoice_pdf")
 
     def schedule_subscription_change(self, *, subscription_id, user_id, price_id, plan, interval) -> None:
         try:

@@ -137,9 +137,9 @@ function seed(store: MockStore) {
     {
       id: newId(),
       number: "RE-2026-0001",
-      amount_net: 30,
-      tax: 5.7,
-      amount_gross: 35.7,
+      amount_net: 3000,
+      tax: 570,
+      amount_gross: 3570,
       currency: "EUR",
       issued_at: dl.updated_at,
       pdf_url: "/api/billing/invoices/demo/pdf",
