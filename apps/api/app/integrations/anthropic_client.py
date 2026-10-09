@@ -1,0 +1,50 @@
+"""Anthropic (Claude) integration: structured extraction + text generation, same interface as the OpenAI client."""
+import base64
+import logging
+
+import anthropic
+
+from app.extraction_schema import ExtractedData
+from app.integrations.openai_client import AiClient
+
+log = logging.getLogger("anthropic")
+
+
+class AnthropicAiClient(AiClient):
+    def __init__(self, api_key: str, model_extract: str, model_text: str):
+        # Claude reasons before it answers, so allow more time than a plain completion.
+        self.client = anthropic.Anthropic(api_key=api_key, max_retries=3, timeout=180)
+        self.model_extract = model_extract
+        self.model_text = model_text
+
+    def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
+        content: list[dict] = [
+            {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": base64.b64encode(img).decode()}}
+            for img in images or []
+        ]
+        content.append({"type": "text", "text": f"<document>\n{text}\n</document>"})
+        resp = self.client.messages.parse(
+            model=self.model_extract,
+            max_tokens=16000,
+            system=system,
+            messages=[{"role": "user", "content": content}],
+            output_format=ExtractedData,
+        )
+        log.info("anthropic extract tokens in=%s out=%s", resp.usage.input_tokens, resp.usage.output_tokens)
+        if resp.stop_reason == "refusal":
+            raise ValueError("model refused the request")
+        if resp.parsed_output is None:
+            raise ValueError("model returned no parsable output")
+        return resp.parsed_output
+
+    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str:
+        resp = self.client.messages.create(
+            model=self.model_text,
+            max_tokens=16000,
+            system=system,
+            messages=[{"role": "user", "content": user}],
+        )
+        log.info("anthropic text tokens in=%s out=%s", resp.usage.input_tokens, resp.usage.output_tokens)
+        if resp.stop_reason == "refusal":
+            raise ValueError("model refused the request")
+        return "".join(b.text for b in resp.content if b.type == "text").strip()

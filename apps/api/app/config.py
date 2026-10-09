@@ -35,10 +35,15 @@ class Settings(BaseSettings):
     render_token_ttl_seconds: int = 300
 
     # --- OpenAI ----------------------------------------------------------------
+    # Which provider serves extraction + texts: "openai", "anthropic", or empty = whichever API key is set (OpenAI first).
+    ai_provider: str = ""
     openai_api_key: str = ""
     openai_model_extract: str = "cheapest-extract-model-placeholder"
     openai_model_text: str = "cheapest-text-model-placeholder"
     text_generation_max_per_expose: int = 10
+    anthropic_api_key: str = ""
+    anthropic_model_extract: str = "claude-opus-5-5"
+    anthropic_model_text: str = "claude-opus-5-5"
 
     # --- Google ---------------------------------------------------------------
     google_maps_api_key: str = ""

@@ -5,6 +5,7 @@ domain     = "expose.example.com"
 # Leave a key out to keep the matching fake integration.
 app_secrets = {
   # OPENAI_API_KEY        = "sk-..."
+  # ANTHROPIC_API_KEY     = "sk-ant-..."   # alternative to OpenAI; with both set, OpenAI is used unless AI_PROVIDER=anthropic
   # GOOGLE_MAPS_API_KEY   = "..."
   # STRIPE_SECRET_KEY     = "sk_live_..."
   # STRIPE_WEBHOOK_SECRET = "whsec_..."
@@ -16,6 +17,8 @@ app_secrets = {
 app_env = {
   # OPENAI_MODEL_EXTRACT   = "..."
   # OPENAI_MODEL_TEXT      = "..."
+  # AI_PROVIDER            = "anthropic"   # openai | anthropic; empty = whichever key is set
+  # ANTHROPIC_MODEL_EXTRACT = "claude-opus-5-5"   # also ..._TEXT; cheaper: claude-sonnet-5-5, claude-haiku-5-5
   # STRIPE_PRICE_ID_EXPOSE = "price_..."
   # SMTP_HOST              = "smtp.example.com"
   # SMTP_USER              = "..."
