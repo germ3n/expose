@@ -16,6 +16,8 @@ export interface UserPlan {
   current_period_end: string;
   quota_total: number;
   quota_used: number;
+  /** Plan that replaces this one when the current period ends (scheduled downgrade). */
+  pending?: { name: PlanName; interval: BillingInterval } | null;
 }
 
 export interface User {

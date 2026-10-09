@@ -13,6 +13,7 @@ import type { BillingInterval, Locale, PlanName } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/common/PageHeader";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { PlanCard } from "@/components/common/PlanCard";
 import { BillingToggle } from "@/components/common/BillingToggle";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
@@ -34,6 +35,7 @@ export function BillingView() {
   const invoices = useInvoices();
   const params = useSearchParams();
   const [interval, setInterval] = useState<BillingInterval>("month");
+  const [target, setTarget] = useState<{ plan: PlanName; upgrade: boolean } | null>(null);
 
   useEffect(() => {
     const c = params.get("checkout");
@@ -49,6 +51,19 @@ export function BillingView() {
     onSuccess: (r) => go(r.url),
     onError: (e) => toast.error(errMsg(e)),
   });
+  const changePlan = useMutation({
+    mutationFn: (v: { plan: PlanName; interval: BillingInterval }) => api.changePlan(v.plan, v.interval),
+    onSuccess: (r) => {
+      toast.success(r.pending ? t("planScheduled", { date: formatDate(r.current_period_end, locale) }) : t("planChanged"));
+      qc.invalidateQueries({ queryKey: qk.me });
+      qc.invalidateQueries({ queryKey: qk.invoices });
+      setTarget(null);
+    },
+    onError: (e) => {
+      toast.error(errMsg(e));
+      setTarget(null);
+    },
+  });
   const portal = useMutation({
     mutationFn: () => api.portal(),
     onSuccess: (r) => go(r.url),
@@ -56,6 +71,13 @@ export function BillingView() {
   });
 
   const current = me.data?.plan ?? null;
+
+  /** A higher tier applies now (and is charged right away); anything else waits for the end of the period. */
+  const isUpgrade = (name: PlanName): boolean => {
+    const order = plans.data?.map((p) => p.name) ?? [];
+    return !!current && order.indexOf(name) > order.indexOf(current.name);
+  };
+  const endDate = current ? formatDate(current.current_period_end, locale) : "";
 
   return (
     <div className="flex flex-col gap-10">
@@ -82,6 +104,25 @@ export function BillingView() {
               date: formatDate(current.current_period_end, locale),
             })}
           </p>
+          {current.pending ? (
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <p>
+                {t("pendingNotice", {
+                  plan: tp(`plans.${current.pending.name}.name`),
+                  interval: t(current.pending.interval === "year" ? "yearly" : "monthly"),
+                  date: endDate,
+                })}
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={changePlan.isPending}
+                onClick={() => changePlan.mutate({ plan: current.name, interval: current.interval })}
+              >
+                {t("keepCurrent")}
+              </Button>
+            </div>
+          ) : null}
         </section>
       ) : null}
 
@@ -120,10 +161,18 @@ export function BillingView() {
                   cta={
                     <Button
                       variant={p.name === "pro" ? "secondary" : "default"}
-                      disabled={isCurrent || subscribe.isPending || price?.amount == null}
-                      onClick={() => subscribe.mutate(p.name)}
+                      disabled={isCurrent || subscribe.isPending || changePlan.isPending || price?.amount == null}
+                      onClick={() => (current ? setTarget({ plan: p.name, upgrade: isUpgrade(p.name) }) : subscribe.mutate(p.name))}
                     >
-                      {isCurrent ? t("active") : price?.amount == null ? t("unavailable") : t("subscribe")}
+                      {isCurrent
+                        ? t("active")
+                        : price?.amount == null
+                          ? t("unavailable")
+                          : current
+                            ? isUpgrade(p.name)
+                              ? t("upgrade")
+                              : t("switch")
+                            : t("subscribe")}
                     </Button>
                   }
                 />
@@ -133,6 +182,17 @@ export function BillingView() {
         )}
         <p className="text-xs text-muted-foreground">{tp("vatNote", { vat: siteConfig.vatPercent })}</p>
       </section>
+
+      <ConfirmDialog
+        open={target !== null}
+        onOpenChange={(open) => !open && !changePlan.isPending && setTarget(null)}
+        title={target ? t(target.upgrade ? "confirmUpgradeTitle" : "confirmSwitchTitle", { plan: tp(`plans.${target.plan}.name`) }) : ""}
+        description={target ? t(target.upgrade ? "confirmUpgradeBody" : "confirmSwitchBody", { date: endDate }) : undefined}
+        confirmLabel={t("confirmCta")}
+        cancelLabel={t("cancelCta")}
+        busy={changePlan.isPending}
+        onConfirm={() => target && changePlan.mutate({ plan: target.plan, interval })}
+      />
 
       <section className="flex flex-col gap-4">
         <h2 className="text-2xl">{t("invoices")}</h2>

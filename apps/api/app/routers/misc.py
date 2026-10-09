@@ -10,7 +10,7 @@ from app.integrations.registry import get_integrations
 from app.integrations.stripe_client import InvalidSignature
 from app.models import User
 from app.repositories import jobs as jobs_repo
-from app.schemas import ErrorResponse, InvoiceOut, JobOut, PlanOut, RegionOut, SubscribeIn, UrlOut
+from app.schemas import ErrorResponse, InvoiceOut, JobOut, PlanOut, PlanState, RegionOut, SubscribeIn, UrlOut
 from app.services import billing, regions
 
 router = APIRouter()
@@ -44,6 +44,12 @@ def list_plans(db: Session = Depends(get_db)):
              responses={409: {"model": ErrorResponse}})
 def subscribe(body: SubscribeIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
     return UrlOut(url=billing.subscribe(db, user, body.plan, body.interval))
+
+
+@router.post("/billing/change-plan", response_model=PlanState, tags=["billing"],
+             responses={402: {"model": ErrorResponse}, 409: {"model": ErrorResponse}})
+def change_plan(body: SubscribeIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return billing.change_plan(db, user, body.plan, body.interval)
 
 
 @router.post("/billing/portal", response_model=UrlOut, tags=["billing"])

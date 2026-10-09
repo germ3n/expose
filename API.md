@@ -16,7 +16,7 @@ Locales: `de` | `en` | `es`. Regionen: `DE` | `ES` | `GB` | `US` | `AU`. IDs sin
 | POST | `/auth/forgot-password` | `{email}` → `204` (immer) |
 | POST | `/auth/reset-password` | `{token, password}` → `204` |
 
-`User`: `{id, email, locale, region, has_password, plan: null | {name: "starter"|"pro"|"ultra", interval: "month"|"year", status, current_period_end, quota_total, quota_used}}`
+`User`: `{id, email, locale, region, has_password, plan: null | {name: "starter"|"pro"|"ultra", interval: "month"|"year", status, current_period_end, quota_total, quota_used, pending: null | {name, interval}}}`
 
 ## Profil
 | GET/PATCH | `/profile` | `Profile`: `{locale, region, company, name, phone, email_public, website, address, imprint, brand_color, logo_url, photo_url, house_style: null | Style}` |
@@ -58,6 +58,7 @@ Preview: `GET /exposes/{id}/preview` → `{expose: Expose, watermark: true, bran
 |---|---|---|
 | GET | `/billing/plans` | `[{name, prices: {month: {amount, currency: "EUR"}, year: {...}}, monthly_quota}]` (Beträge `null`/`TBD`, solange nicht festgelegt) |
 | POST | `/billing/subscribe` | `{plan, interval}` → `{url}` |
+| POST | `/billing/change-plan` | `{plan, interval}` → `PlanState` (wie `User.plan`, plus `pending`). **Höherer Tarif (Upgrade):** gilt sofort, die anteilige Differenz wird sofort berechnet, das bereits verbrauchte Kontingent des laufenden Monats bleibt erhalten. **Niedrigerer Tarif oder anderes Intervall:** wird zum Ende des laufenden Zeitraums wirksam; bis dahin bleiben Tarif und Kontingent unverändert, es gibt keine Gutschrift (`pending: {name, interval}`). Den aktuellen Tarif erneut wählen verwirft einen geplanten Wechsel. Fehler: `409 no_active_subscription`, `409 already_on_plan`, `409 plan_unavailable`, `402 payment_failed`, `502 billing_unavailable` |
 | POST | `/billing/portal` | `{url}` |
 | GET | `/billing/invoices` | `[{id, number, amount_net, tax, amount_gross, currency, issued_at, pdf_url}]` |
 | POST | `/webhooks/stripe` | Stripe-Webhook (idempotent) |
@@ -74,7 +75,7 @@ Das Backend setzt den Vertrag oben um. Folgende Punkte sind präzisiert bzw. erg
 
 **Auth/CSRF.** Cookie `session`: httpOnly, SameSite=Lax, Secure in Produktion, 30 Tage, serverseitig in der DB. CSRF-Schutz ohne zusätzlichen Header: bei schreibenden Methoden wird der `Origin`-Header gegen `APP_BASE_URL`/`CORS_ORIGINS` geprüft (`403 csrf_origin_mismatch`). Das Frontend muss nichts Besonderes senden, Requests laufen same-origin über `/api`. Rate Limit auf register/login/forgot/reset: `429 rate_limited`. Passwort: 8 bis 128 Zeichen.
 
-**Fehlerformat.** Validierungsfehler: `422 validation_error` mit `fields: {"password": "too_short" | "required" | "invalid" | "invalid_choice" | "too_small" | "too_large" | ...}`; verschachtelte Felder mit Punkt (`data.energy.class`). Weitere Codes: `unauthenticated` (401), `invalid_credentials` (401), `email_taken` (409), `invalid_reset_token` (400), `expose_not_found` (404), `expose_locked` (409), `location_limit_reached` (429), `address_required` (422), `address_not_found` (Job-Fehler), `location_required` (422), `text_manually_edited` (409), `text_generation_limit_reached` (429), `payment_required` (402), `missing_required_fields` (422, mit `fields`), `already_purchased` (409), `already_subscribed` (409), `plan_unavailable` (409), `expose_not_downloaded` (409), `file_too_large` (413), `unsupported_file_type` (422), `invalid_image` (422), `pdf_unreadable` (Job-Fehler), `invalid_signature` (400), `region_not_found` (404), `active_subscription` (409).
+**Fehlerformat.** Validierungsfehler: `422 validation_error` mit `fields: {"password": "too_short" | "required" | "invalid" | "invalid_choice" | "too_small" | "too_large" | ...}`; verschachtelte Felder mit Punkt (`data.energy.class`). Weitere Codes: `unauthenticated` (401), `invalid_credentials` (401), `email_taken` (409), `invalid_reset_token` (400), `expose_not_found` (404), `expose_locked` (409), `location_limit_reached` (429), `address_required` (422), `address_not_found` (Job-Fehler), `location_required` (422), `text_manually_edited` (409), `text_generation_limit_reached` (429), `payment_required` (402), `missing_required_fields` (422, mit `fields`), `already_purchased` (409), `already_subscribed` (409), `no_active_subscription` (409), `already_on_plan` (409), `payment_failed` (402), `billing_unavailable` (502), `plan_unavailable` (409), `expose_not_downloaded` (409), `file_too_large` (413), `unsupported_file_type` (422), `invalid_image` (422), `pdf_unreadable` (Job-Fehler), `invalid_signature` (400), `region_not_found` (404), `active_subscription` (409).
 
 **field_sources / missing_required.** Schlüssel sind Feldnamen, verschachtelte Felder mit Punkt: `address.city`, `energy.class`, `energy.value` usw. Ein Feld mit `null` im PATCH wird geleert (Wert und Quelle entfallen). `missing_required` nutzt dieselben Schlüssel und kommt aus `GET /regions/{code}` (`required_fields`). `extra` zählt als ein Feld.
 

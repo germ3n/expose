@@ -19,6 +19,14 @@ class InvalidSignature(Exception):
     pass
 
 
+class PaymentFailed(Exception):
+    """The card was declined while charging a plan change."""
+
+
+class BillingUnavailable(Exception):
+    """Stripe rejected the request or could not be reached."""
+
+
 def verify_webhook(payload: bytes, sig_header: str | None, secret: str) -> dict:
     if not sig_header:
         raise InvalidSignature("missing signature")
@@ -48,6 +56,23 @@ class StripeGateway(ABC):
 
     @abstractmethod
     def create_portal(self, *, customer_id: str, return_url: str, locale: str) -> str: ...
+
+    @abstractmethod
+    def change_subscription(
+        self, *, subscription_id: str, user_id: str, price_id: str | None, plan: str, interval: str
+    ) -> dict:
+        """Upgrade now: switch the subscription to another price and charge the prorated difference immediately.
+        Drops a scheduled change, if any. Returns the subscription as a webhook-shaped dict."""
+
+    @abstractmethod
+    def schedule_subscription_change(
+        self, *, subscription_id: str, user_id: str, price_id: str | None, plan: str, interval: str
+    ) -> None:
+        """Downgrade later: keep the current price until the period ends, then continue with `price_id`. No credit."""
+
+    @abstractmethod
+    def clear_scheduled_change(self, *, subscription_id: str) -> None:
+        """Forget a scheduled change; the subscription simply renews on its current price."""
 
     def verify_webhook(self, payload: bytes, sig_header: str | None) -> dict:
         return verify_webhook(payload, sig_header, self.webhook_secret)
@@ -130,6 +155,53 @@ class RealStripeGateway(StripeGateway):
         return p.url
 
 
+    def change_subscription(self, *, subscription_id, user_id, price_id, plan, interval) -> dict:
+        meta = {"user_id": user_id, "plan": plan, "interval": interval}
+        try:
+            current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
+            if current.get("schedule"):  # a subscription that follows a schedule cannot be edited directly
+                stripe.SubscriptionSchedule.release(current["schedule"], api_key=self.key)
+            item_id = current["items"]["data"][0]["id"]
+            updated = stripe.Subscription.modify(
+                subscription_id, api_key=self.key,
+                items=[{"id": item_id, "price": price_id}],
+                proration_behavior="always_invoice",
+                payment_behavior="error_if_incomplete",
+                metadata=meta,
+            )
+        except stripe.CardError as exc:
+            raise PaymentFailed(str(exc)) from exc
+        except stripe.StripeError as exc:
+            raise BillingUnavailable(str(exc)) from exc
+        return updated.to_dict()
+
+    def schedule_subscription_change(self, *, subscription_id, user_id, price_id, plan, interval) -> None:
+        try:
+            current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
+            schedule_id = current.get("schedule") or stripe.SubscriptionSchedule.create(
+                api_key=self.key, from_subscription=subscription_id).id
+            phase = stripe.SubscriptionSchedule.retrieve(schedule_id, api_key=self.key)["phases"][0]
+            stripe.SubscriptionSchedule.modify(
+                schedule_id, api_key=self.key, end_behavior="release",
+                phases=[
+                    {"items": [{"price": i["price"], "quantity": i.get("quantity", 1)} for i in phase["items"]],
+                     "start_date": phase["start_date"], "end_date": phase["end_date"]},
+                    {"items": [{"price": price_id, "quantity": 1}], "iterations": 1,
+                     "metadata": {"user_id": user_id, "plan": plan, "interval": interval}},
+                ],
+            )
+        except stripe.StripeError as exc:
+            raise BillingUnavailable(str(exc)) from exc
+
+    def clear_scheduled_change(self, *, subscription_id) -> None:
+        try:
+            current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
+            if current.get("schedule"):
+                stripe.SubscriptionSchedule.release(current["schedule"], api_key=self.key)
+        except stripe.StripeError as exc:
+            raise BillingUnavailable(str(exc)) from exc
+
+
 @dataclass
 class FakeStripeGateway(StripeGateway):
     """No network. Checkout URLs point to a dev endpoint that simulates the paid webhook."""
@@ -160,3 +232,12 @@ class FakeStripeGateway(StripeGateway):
 
     def create_portal(self, *, customer_id, return_url, locale) -> str:
         return return_url
+
+    def change_subscription(self, *, subscription_id, user_id, price_id, plan, interval) -> dict:
+        return {"id": subscription_id, "metadata": {"user_id": user_id, "plan": plan, "interval": interval}}
+
+    def schedule_subscription_change(self, *, subscription_id, user_id, price_id, plan, interval) -> None:
+        pass
+
+    def clear_scheduled_change(self, *, subscription_id) -> None:
+        pass

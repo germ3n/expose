@@ -16,6 +16,7 @@ import type {
   RegionCode,
   RegionConfig,
   User,
+  UserPlan,
 } from "./types";
 
 export const API_BASE = "/api";
@@ -162,6 +163,8 @@ export const api = {
   plans: () => request<BillingPlan[]>("/billing/plans"),
   subscribe: (plan: PlanName, interval: BillingInterval) =>
     request<{ url: string }>("/billing/subscribe", { method: "POST", ...json({ plan, interval }) }),
+  changePlan: (plan: PlanName, interval: BillingInterval) =>
+    request<UserPlan>("/billing/change-plan", { method: "POST", ...json({ plan, interval }) }),
   portal: () => request<{ url: string }>("/billing/portal", { method: "POST" }),
   invoices: () => request<Invoice[]>("/billing/invoices"),
 

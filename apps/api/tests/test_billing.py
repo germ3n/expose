@@ -203,3 +203,165 @@ def test_subscribe_via_fake_checkout_and_invoices(client, user):
     inv = client.get("/api/billing/invoices").json()
     assert len(inv) == 1 and inv[0]["amount_net"] == 3000 and inv[0]["tax"] == 570 and inv[0]["amount_gross"] == 3570
     assert client.post("/api/billing/portal").status_code == 200
+
+
+def _set_plan(name, quota, price_cents):
+    with get_sessionmaker()() as s:
+        from app.models import Plan
+        p = s.query(Plan).filter_by(name=name).one()
+        p.monthly_quota, p.price_month_cents = quota, price_cents
+        s.commit()
+
+
+def _subscribe(client, plan, interval="month"):
+    r = client.post("/api/billing/subscribe", json={"plan": plan, "interval": interval})
+    complete_checkout(client, r.json()["url"])
+
+
+def test_change_plan_requires_active_subscription(client, user):
+    r = client.post("/api/billing/change-plan", json={"plan": "pro", "interval": "month"})
+    assert r.status_code == 409 and r.json()["error"]["code"] == "no_active_subscription"
+
+
+def _spy(monkeypatch):
+    """Record the gateway calls a plan change makes."""
+    from app.integrations.stripe_client import FakeStripeGateway
+
+    calls = []
+    for name in ("change_subscription", "schedule_subscription_change", "clear_scheduled_change"):
+        orig = getattr(FakeStripeGateway, name)
+
+        def wrapper(self, _orig=orig, _name=name, **kw):
+            calls.append(_name)
+            return _orig(self, **kw)
+
+        monkeypatch.setattr(FakeStripeGateway, name, wrapper)
+    return calls
+
+
+def _change(client, plan, interval="month"):
+    return client.post("/api/billing/change-plan", json={"plan": plan, "interval": interval})
+
+
+def test_upgrade_applies_now_and_keeps_used_quota(client, user, monkeypatch):
+    _set_plan("starter", 2, 1900)
+    _set_plan("pro", 10, 4900)
+    _subscribe(client, "starter")
+    e = create_expose(client, DE_FULL)
+    assert client.post(f"/api/exposes/{e['id']}/checkout").json()["paid_with_plan"] is True
+    calls = _spy(monkeypatch)
+    r = _change(client, "pro")
+    assert r.status_code == 200, r.text
+    assert r.json()["name"] == "pro" and r.json()["quota_total"] == 10 and r.json()["quota_used"] == 1
+    assert r.json()["pending"] is None and calls == ["change_subscription"]
+    assert client.get("/api/auth/me").json()["plan"]["name"] == "pro"
+    assert _change(client, "pro").json()["error"]["code"] == "already_on_plan"
+
+
+def test_downgrade_waits_for_renewal_and_keeps_allowance(client, user, monkeypatch):
+    _set_plan("starter", 2, 1900)
+    _set_plan("pro", 10, 4900)
+    _subscribe(client, "pro")
+    calls = _spy(monkeypatch)
+    r = _change(client, "starter")
+    assert r.status_code == 200, r.text
+    # nothing changes yet: same plan, same allowance, change is only scheduled
+    assert r.json()["name"] == "pro" and r.json()["quota_total"] == 10
+    assert r.json()["pending"] == {"name": "starter", "interval": "month"} and calls == ["schedule_subscription_change"]
+    assert client.get("/api/auth/me").json()["plan"]["pending"]["name"] == "starter"
+    # a plain renewal of the current plan leaves the pending change alone
+    now = int(time.time())
+    post_event(client, _sub_event(user["id"], plan="pro", event_id="evt_same", start=now, end=now + 30 * 86400))
+    assert client.get("/api/auth/me").json()["plan"]["pending"] is not None
+    # at the renewal Stripe switches the price: the new plan takes over and the allowance resets
+    post_event(client, _sub_event(user["id"], plan="starter", event_id="evt_renew", start=now + 100, end=now + 30 * 86400 + 100))
+    plan = client.get("/api/auth/me").json()["plan"]
+    assert plan["name"] == "starter" and plan["quota_total"] == 2 and plan["quota_used"] == 0 and plan["pending"] is None
+
+
+def test_choosing_current_plan_cancels_scheduled_change(client, user, monkeypatch):
+    _set_plan("starter", 2, 1900)
+    _set_plan("pro", 10, 4900)
+    _subscribe(client, "pro")
+    _change(client, "starter")
+    calls = _spy(monkeypatch)
+    r = _change(client, "pro")
+    assert r.status_code == 200 and r.json()["pending"] is None and r.json()["name"] == "pro"
+    assert calls == ["clear_scheduled_change"]
+    assert _change(client, "pro").json()["error"]["code"] == "already_on_plan"
+
+
+def test_upgrade_discards_scheduled_downgrade(client, user):
+    _set_plan("starter", 2, 1900)
+    _set_plan("pro", 10, 4900)
+    _set_plan("ultra", 40, 9900)
+    _subscribe(client, "pro")
+    assert _change(client, "starter").json()["pending"]["name"] == "starter"
+    r = _change(client, "ultra")
+    assert r.status_code == 200 and r.json()["name"] == "ultra" and r.json()["pending"] is None
+
+
+def test_same_tier_other_interval_is_scheduled(client, user):
+    _set_plan("pro", 10, 4900)
+    _subscribe(client, "pro", "month")
+    r = _change(client, "pro", "year")
+    assert r.status_code == 200 and r.json()["interval"] == "month"
+    assert r.json()["pending"] == {"name": "pro", "interval": "year"}
+
+
+def test_change_plan_unknown_plan_and_validation(client, user):
+    _subscribe(client, "starter")
+    assert client.post("/api/billing/change-plan", json={"plan": "gold", "interval": "month"}).status_code == 422
+
+
+def test_real_gateway_change_subscription_calls_stripe(monkeypatch):
+    import pytest
+    import stripe
+
+    from app.config import Settings
+    from app.integrations.stripe_client import PaymentFailed, RealStripeGateway
+
+    calls = {}
+    monkeypatch.setattr(stripe.Subscription, "retrieve", lambda sid, **kw: {"items": {"data": [{"id": "si_1"}]}})
+
+    def modify(sid, **kw):
+        calls.update(kw, sid=sid)
+        return stripe.StripeObject.construct_from({"id": sid, "status": "active"}, "k")
+
+    monkeypatch.setattr(stripe.Subscription, "modify", modify)
+    gw = RealStripeGateway(Settings(stripe_secret_key="sk_test_x", _env_file=None))
+    out = gw.change_subscription(subscription_id="sub_1", user_id="u1", price_id="price_pro", plan="pro",
+                                 interval="month")
+    assert out["id"] == "sub_1"
+    assert calls["items"] == [{"id": "si_1", "price": "price_pro"}]
+    assert calls["proration_behavior"] == "always_invoice" and calls["payment_behavior"] == "error_if_incomplete"
+    assert calls["metadata"] == {"user_id": "u1", "plan": "pro", "interval": "month"}
+
+    def declined(sid, **kw):
+        raise stripe.CardError("declined", "card", "card_declined")
+
+    monkeypatch.setattr(stripe.Subscription, "modify", declined)
+    with pytest.raises(PaymentFailed):
+        gw.change_subscription(subscription_id="sub_1", user_id="u1", price_id="p", plan="pro", interval="month")
+
+
+def test_real_gateway_schedules_downgrade_for_period_end(monkeypatch):
+    import stripe
+
+    from app.config import Settings
+    from app.integrations.stripe_client import RealStripeGateway
+
+    seen = {}
+    monkeypatch.setattr(stripe.Subscription, "retrieve", lambda sid, **kw: {"schedule": None})
+    monkeypatch.setattr(stripe.SubscriptionSchedule, "create", lambda **kw: stripe.StripeObject.construct_from({"id": "sub_sched_1"}, "k"))
+    monkeypatch.setattr(stripe.SubscriptionSchedule, "retrieve", lambda sid, **kw: {"phases": [{
+        "start_date": 100, "end_date": 200, "items": [{"price": "price_pro", "quantity": 1}]}]})
+    monkeypatch.setattr(stripe.SubscriptionSchedule, "modify", lambda sid, **kw: seen.update(kw, sid=sid))
+    gw = RealStripeGateway(Settings(stripe_secret_key="sk_test_x", _env_file=None))
+    gw.schedule_subscription_change(subscription_id="sub_1", user_id="u1", price_id="price_starter", plan="starter",
+                                    interval="month")
+    phases = seen["phases"]
+    assert seen["sid"] == "sub_sched_1" and seen["end_behavior"] == "release"
+    assert phases[0] == {"items": [{"price": "price_pro", "quantity": 1}], "start_date": 100, "end_date": 200}
+    assert phases[1]["items"] == [{"price": "price_starter", "quantity": 1}] and phases[1]["iterations"] == 1
+    assert "proration_behavior" not in seen  # no credit, no charge: it simply renews on the new price

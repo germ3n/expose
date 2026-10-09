@@ -41,6 +41,11 @@ class ResetIn(BaseModel):
     password: str = Field(min_length=8, max_length=128)
 
 
+class PendingPlan(BaseModel):
+    name: Literal["starter", "pro", "ultra"]
+    interval: Literal["month", "year"]
+
+
 class PlanState(BaseModel):
     name: Literal["starter", "pro", "ultra"]
     interval: Literal["month", "year"]
@@ -48,6 +53,7 @@ class PlanState(BaseModel):
     current_period_end: datetime | None
     quota_total: int | None
     quota_used: int
+    pending: PendingPlan | None = None  # plan that replaces this one at current_period_end
 
 
 class UserOut(BaseModel):

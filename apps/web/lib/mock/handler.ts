@@ -377,6 +377,26 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
     };
     return json({ url: `/${localeFromReferer(req)}/account/billing?checkout=success` });
   }
+  if (route === "POST /billing/change-plan") {
+    const b = await body<{ plan: PlanName; interval: "month" | "year" }>(req);
+    if (!user.plan) return fail(409, "no_active_subscription");
+    if (user.plan.name === b.plan && user.plan.interval === b.interval && !user.plan.pending) return fail(409, "already_on_plan");
+    const order = ["starter", "pro", "ultra"];
+    if (user.plan.name === b.plan && user.plan.interval === b.interval) {
+      user.plan = { ...user.plan, pending: null };
+    } else if (order.indexOf(b.plan) > order.indexOf(user.plan.name)) {
+      user.plan = {
+        ...user.plan,
+        name: b.plan,
+        interval: b.interval,
+        quota_total: b.plan === "starter" ? 5 : b.plan === "pro" ? 15 : 40,
+        pending: null,
+      };
+    } else {
+      user.plan = { ...user.plan, pending: { name: b.plan, interval: b.interval } };
+    }
+    return json(user.plan);
+  }
   if (route === "POST /billing/portal") return json({ url: `/${localeFromReferer(req)}/account/billing` });
   if (route === "GET /billing/invoices") return json(store.invoices.get(user.id) ?? []);
 

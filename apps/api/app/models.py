@@ -184,7 +184,11 @@ class Subscription(Base):
     ended_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
     quota_used: Mapped[int] = mapped_column(Integer, default=0)
     quota_window_start: Mapped[datetime | None] = mapped_column(UTCDateTime)
-    plan: Mapped[Plan | None] = relationship()
+    # Downgrade chosen by the customer: takes effect at current_period_end (the current plan stays until then).
+    pending_plan_id: Mapped[str | None] = mapped_column(ForeignKey("plans.id"))
+    pending_interval: Mapped[str | None] = mapped_column(String(8))
+    plan: Mapped[Plan | None] = relationship(foreign_keys=[plan_id])
+    pending_plan: Mapped[Plan | None] = relationship(foreign_keys=[pending_plan_id])
 
 
 class Order(Base):

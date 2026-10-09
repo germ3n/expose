@@ -1,6 +1,7 @@
 """Stripe checkout, subscriptions, quota (expires per period), webhook handling."""
 import logging
 import uuid
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.exc import IntegrityError
@@ -10,10 +11,11 @@ from app.config import get_settings
 from app.db import utcnow
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
+from app.integrations.stripe_client import BillingUnavailable, PaymentFailed
 from app.models import Expose, Invoice, Order, Plan, Subscription, User, WebhookEvent
 from app.repositories import billing as repo
 from app.repositories import users as users_repo
-from app.schemas import CheckoutOut, InvoiceOut, Money, PlanOut, PlanPrices, PlanState
+from app.schemas import CheckoutOut, InvoiceOut, Money, PendingPlan, PlanOut, PlanPrices, PlanState
 
 log = logging.getLogger("billing")
 LIVE_STATUSES = ("active", "trialing", "past_due", "unpaid")
@@ -92,6 +94,8 @@ def plan_state(db: Session, user_id: str) -> PlanState | None:
     return PlanState(
         name=sub.plan.name, interval=sub.interval, status=sub.status,  # type: ignore[arg-type]
         current_period_end=sub.current_period_end, quota_total=quota_total(sub), quota_used=used,
+        pending=PendingPlan(name=sub.pending_plan.name, interval=sub.pending_interval or sub.interval)  # type: ignore[arg-type]
+        if sub.pending_plan else None,
     )
 
 
@@ -165,6 +169,77 @@ def subscribe(db: Session, user: User, plan_name: str, interval: str) -> str:
         success_url=ret + "?checkout=success", cancel_url=ret + "?checkout=cancel", locale=user.locale,
     )
     return sess.url
+
+
+@contextmanager
+def _stripe_errors():
+    try:
+        yield
+    except PaymentFailed as exc:
+        raise ApiError(402, "payment_failed") from exc
+    except BillingUnavailable as exc:
+        log.error("plan change failed: %s", exc)
+        raise ApiError(502, "billing_unavailable") from exc
+
+
+def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanState:
+    """Move the active subscription to another plan / interval.
+
+    Upgrade (higher tier): applies now, the prorated difference is charged immediately and the quota already used
+    this period is kept. Anything else (lower tier, or the same tier on another interval) is a scheduled change:
+    the current plan and its allowance stay until the period ends, then the new plan takes over, no credit.
+    Choosing the current plan again cancels a scheduled change."""
+    gw = get_integrations().stripe
+    plan = repo.get_plan_by_name(db, plan_name)
+    if plan is None:
+        raise ApiError(404, "plan_not_found")
+    sub = repo.active_subscription(db, user.id)
+    if sub is None:
+        raise ApiError(409, "no_active_subscription")
+    if sub.plan_id == plan.id and sub.interval == interval:
+        if sub.pending_plan_id is None:
+            raise ApiError(409, "already_on_plan")
+        with _stripe_errors():
+            gw.clear_scheduled_change(subscription_id=sub.stripe_subscription_id)
+        sub.pending_plan_id = sub.pending_interval = None
+        db.commit()
+        return _state_or_fail(db, user)
+    price_id = plan.stripe_price_id_month if interval == "month" else plan.stripe_price_id_year
+    if not price_id and not gw.is_fake:
+        raise ApiError(409, "plan_unavailable", "price for this plan is not configured yet (TBD)")
+    args = dict(subscription_id=sub.stripe_subscription_id, user_id=user.id, price_id=price_id, plan=plan_name,
+                interval=interval)
+    if sub.plan is None or plan.sort_order > sub.plan.sort_order:
+        with _stripe_errors():
+            obj = gw.change_subscription(**args)
+        sub.pending_plan_id = sub.pending_interval = None
+        # Apply right away; the customer.subscription.updated webhook that follows carries the same data.
+        if gw.is_fake:
+            obj.update(customer=user.stripe_customer_id, status=sub.status, items={"data": []},
+                       current_period_start=_epoch(sub.current_period_start),
+                       current_period_end=_epoch(sub.current_period_end))
+            if interval != sub.interval:  # a new interval starts a new billing period
+                now = utcnow()
+                obj.update(current_period_start=int(now.timestamp()),
+                           current_period_end=int((now + timedelta(days=365 if interval == "year" else 30)).timestamp()))
+        _on_subscription(db, obj, deleted=False)
+    else:
+        with _stripe_errors():
+            gw.schedule_subscription_change(**args)
+        sub.pending_plan_id, sub.pending_interval = plan.id, interval
+    db.commit()
+    return _state_or_fail(db, user)
+
+
+def _state_or_fail(db: Session, user: User) -> PlanState:
+    state = plan_state(db, user.id)
+    if state is None:
+        raise ApiError(409, "no_active_subscription")
+    return state
+
+
+def _epoch(dt: datetime | None) -> int | None:
+    return int(dt.timestamp()) if dt else None
 
 
 def portal(db: Session, user: User) -> str:
@@ -284,6 +359,11 @@ def _on_subscription(db: Session, obj: dict, deleted: bool) -> None:
     sub.status = "canceled" if deleted else obj["status"]
     sub.plan_id = plan.id if plan else sub.plan_id
     sub.interval = interval
+    if sub.pending_plan_id and (
+        sub.status in ("canceled", "incomplete_expired")
+        or (sub.plan_id == sub.pending_plan_id and sub.interval == sub.pending_interval)
+    ):
+        sub.pending_plan_id = sub.pending_interval = None  # the scheduled change has taken effect (or is moot)
     sub.current_period_start = _ts(obj.get("current_period_start") or item.get("current_period_start")) or sub.current_period_start
     sub.current_period_end = _ts(obj.get("current_period_end") or item.get("current_period_end")) or sub.current_period_end
     sub.cancel_at_period_end = bool(obj.get("cancel_at_period_end"))
