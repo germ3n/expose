@@ -52,6 +52,18 @@ def change_plan(body: SubscribeIn, user: User = Depends(current_user), db: Sessi
     return billing.change_plan(db, user, body.plan, body.interval)
 
 
+@router.post("/billing/cancel", response_model=PlanState, tags=["billing"],
+             responses={409: {"model": ErrorResponse}, 502: {"model": ErrorResponse}})
+def cancel_subscription(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return billing.set_cancellation(db, user, True)
+
+
+@router.post("/billing/resume", response_model=PlanState, tags=["billing"],
+             responses={409: {"model": ErrorResponse}, 502: {"model": ErrorResponse}})
+def resume_subscription(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return billing.set_cancellation(db, user, False)
+
+
 @router.post("/billing/portal", response_model=UrlOut, tags=["billing"])
 def billing_portal(user: User = Depends(current_user), db: Session = Depends(get_db)):
     return UrlOut(url=billing.portal(db, user))

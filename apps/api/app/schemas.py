@@ -54,6 +54,7 @@ class PlanState(BaseModel):
     quota_total: int | None
     quota_used: int
     pending: PendingPlan | None = None  # plan that replaces this one at current_period_end
+    cancel_at_period_end: bool = False  # the subscription ends at current_period_end
 
 
 class UserOut(BaseModel):

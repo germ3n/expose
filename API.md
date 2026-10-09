@@ -16,7 +16,7 @@ Locales: `de` | `en` | `es`. Regionen: `DE` | `ES` | `GB` | `US` | `AU`. IDs sin
 | POST | `/auth/forgot-password` | `{email}` → `204` (immer) |
 | POST | `/auth/reset-password` | `{token, password}` → `204` |
 
-`User`: `{id, email, locale, region, has_password, plan: null | {name: "starter"|"pro"|"ultra", interval: "month"|"year", status, current_period_end, quota_total, quota_used, pending: null | {name, interval}}}`
+`User`: `{id, email, locale, region, has_password, plan: null | {name: "starter"|"pro"|"ultra", interval: "month"|"year", status, current_period_end, quota_total, quota_used, pending: null | {name, interval}, cancel_at_period_end: bool}}`
 
 ## Profil
 | GET/PATCH | `/profile` | `Profile`: `{locale, region, company, name, phone, email_public, website, address, imprint, brand_color, logo_url, photo_url, house_style: null | Style}` |
@@ -59,6 +59,8 @@ Preview: `GET /exposes/{id}/preview` → `{expose: Expose, watermark: true, bran
 | GET | `/billing/plans` | `[{name, prices: {month: {amount, currency: "EUR"}, year: {...}}, monthly_quota}]` (Beträge `null`/`TBD`, solange nicht festgelegt) |
 | POST | `/billing/subscribe` | `{plan, interval}` → `{url}` |
 | POST | `/billing/change-plan` | `{plan, interval}` → `PlanState` (wie `User.plan`, plus `pending`). **Höherer Tarif (Upgrade):** gilt sofort als Neustart: der volle Preis des neuen Tarifs wird sofort berechnet (keine Anteilsberechnung, keine Gutschrift für den alten Tarif), ein neuer Abrechnungszeitraum beginnt heute und das Kontingent startet bei 0 (Verbrauch im alten Tarif zählt nicht). **Niedrigerer Tarif oder anderes Intervall:** wird zum Ende des laufenden Zeitraums wirksam; bis dahin bleiben Tarif und Kontingent unverändert, es gibt keine Gutschrift (`pending: {name, interval}`). Den aktuellen Tarif erneut wählen verwirft einen geplanten Wechsel. Fehler: `409 no_active_subscription`, `409 already_on_plan`, `409 plan_unavailable`, `402 payment_failed`, `502 billing_unavailable` |
+| POST | `/billing/cancel` | → `PlanState` mit `cancel_at_period_end: true`. Kündigt zum Ende des bezahlten Zeitraums; Tarif und Kontingent bleiben bis dahin voll nutzbar, keine Erstattung. Ein geplanter Tarifwechsel entfällt. Idempotent; `409 no_active_subscription` |
+| POST | `/billing/resume` | → `PlanState`. Nimmt die Kündigung zurück. Auch ein Tarifwechsel (`/billing/change-plan`) hebt sie auf |
 | POST | `/billing/portal` | `{url}` |
 | GET | `/billing/invoices` | `[{id, number, amount_net, tax, amount_gross, currency, issued_at, pdf_url}]`; Beträge in Cent. `pdf_url` ist Stripes gehostetes PDF, sonst `/api/billing/invoices/{id}/pdf` |
 | GET | `/billing/invoices/{id}/pdf` | PDF der eigenen Rechnung (von der API erzeugt; `404 invoice_not_found` bei fremder/unbekannter Id) |

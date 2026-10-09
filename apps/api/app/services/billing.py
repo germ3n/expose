@@ -97,6 +97,7 @@ def plan_state(db: Session, user_id: str) -> PlanState | None:
         current_period_end=sub.current_period_end, quota_total=quota_total(sub), quota_used=used,
         pending=PendingPlan(name=sub.pending_plan.name, interval=sub.pending_interval or sub.interval)  # type: ignore[arg-type]
         if sub.pending_plan else None,
+        cancel_at_period_end=bool(sub.cancel_at_period_end),
     )
 
 
@@ -209,6 +210,10 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
     price_id = plan.stripe_price_id_month if interval == "month" else plan.stripe_price_id_year
     if not price_id and not gw.is_fake:
         raise ApiError(409, "plan_unavailable", "price for this plan is not configured yet (TBD)")
+    if sub.cancel_at_period_end:  # choosing a plan means the customer wants to stay
+        with _stripe_errors():
+            gw.set_cancel_at_period_end(subscription_id=sub.stripe_subscription_id, cancel=False)
+        sub.cancel_at_period_end = False
     args = dict(subscription_id=sub.stripe_subscription_id, user_id=user.id, price_id=price_id, plan=plan_name,
                 interval=interval)
     upgraded = sub.plan is None or plan.sort_order > sub.plan.sort_order
@@ -232,6 +237,21 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
     db.commit()
     if upgraded and gw.is_fake:  # real Stripe sends invoice.paid for the upgrade charge by itself
         _fake_invoice(db, user.stripe_customer_id, _plan_price(plan, interval))
+    return _state_or_fail(db, user)
+
+
+def set_cancellation(db: Session, user: User, cancel: bool) -> PlanState:
+    """Cancel at the end of the paid period (the plan stays fully usable until then), or take the cancellation back."""
+    sub = repo.active_subscription(db, user.id)
+    if sub is None:
+        raise ApiError(409, "no_active_subscription")
+    if bool(sub.cancel_at_period_end) != cancel:
+        with _stripe_errors():
+            get_integrations().stripe.set_cancel_at_period_end(subscription_id=sub.stripe_subscription_id, cancel=cancel)
+        sub.cancel_at_period_end = cancel
+        if cancel:
+            sub.pending_plan_id = sub.pending_interval = None  # a scheduled downgrade is moot
+        db.commit()
     return _state_or_fail(db, user)
 
 

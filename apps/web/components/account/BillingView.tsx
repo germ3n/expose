@@ -36,6 +36,7 @@ export function BillingView() {
   const params = useSearchParams();
   // Show the user's own billing period until they pick another one, so their plan is visible right away.
   const [picked, setPicked] = useState<BillingInterval | null>(null);
+  const [confirmCancel, setConfirmCancel] = useState(false);
   const [target, setTarget] = useState<{ plan: PlanName; upgrade: boolean } | null>(null);
 
   useEffect(() => {
@@ -63,6 +64,18 @@ export function BillingView() {
     onError: (e) => {
       toast.error(errMsg(e));
       setTarget(null);
+    },
+  });
+  const cancel = useMutation({
+    mutationFn: (stop: boolean) => (stop ? api.cancelPlan() : api.resumePlan()),
+    onSuccess: (r) => {
+      toast.success(r.cancel_at_period_end ? t("canceledToast", { date: formatDate(r.current_period_end, locale) }) : t("resumedToast"));
+      qc.invalidateQueries({ queryKey: qk.me });
+      setConfirmCancel(false);
+    },
+    onError: (e) => {
+      toast.error(errMsg(e));
+      setConfirmCancel(false);
     },
   });
   const portal = useMutation({
@@ -106,6 +119,20 @@ export function BillingView() {
               date: formatDate(current.current_period_end, locale),
             })}
           </p>
+          {current.cancel_at_period_end ? (
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <p>{t("cancelNotice", { date: endDate })}</p>
+              <Button variant="outline" size="sm" disabled={cancel.isPending} onClick={() => cancel.mutate(false)}>
+                {t("resume")}
+              </Button>
+            </div>
+          ) : (
+            <div className="mt-3">
+              <Button variant="outline" size="sm" disabled={cancel.isPending} onClick={() => setConfirmCancel(true)}>
+                {t("cancelSubscription")}
+              </Button>
+            </div>
+          )}
           {current.pending ? (
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <p>
@@ -187,6 +214,18 @@ export function BillingView() {
         )}
         <p className="text-xs text-muted-foreground">{tp("vatNote", { vat: siteConfig.vatPercent })}</p>
       </section>
+
+      <ConfirmDialog
+        open={confirmCancel}
+        onOpenChange={(open) => !open && !cancel.isPending && setConfirmCancel(false)}
+        title={t("confirmCancelTitle")}
+        description={t("confirmCancelBody", { date: endDate })}
+        confirmLabel={t("confirmCancelCta")}
+        cancelLabel={t("keepIt")}
+        destructive
+        busy={cancel.isPending}
+        onConfirm={() => cancel.mutate(true)}
+      />
 
       <ConfirmDialog
         open={target !== null}

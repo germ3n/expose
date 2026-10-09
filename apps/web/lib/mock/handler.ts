@@ -399,6 +399,12 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
     }
     return json(user.plan);
   }
+  if (route === "POST /billing/cancel" || route === "POST /billing/resume") {
+    if (!user.plan) return fail(409, "no_active_subscription");
+    const cancel = route.endsWith("cancel");
+    user.plan = { ...user.plan, cancel_at_period_end: cancel, pending: cancel ? null : user.plan.pending };
+    return json(user.plan);
+  }
   if (route === "POST /billing/portal") return json({ url: `/${localeFromReferer(req)}/account/billing` });
   if (route === "GET /billing/invoices") return json(store.invoices.get(user.id) ?? []);
 

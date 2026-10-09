@@ -479,3 +479,49 @@ def test_stripe_error_while_fetching_pdf_link_does_not_break_anything(client, us
     assert post_event(client, _invoice_event()).status_code == 200  # webhook still succeeds
     inv = client.get("/api/billing/invoices")
     assert inv.status_code == 200 and inv.json()[0]["pdf_url"].endswith("/pdf")
+
+
+def test_cancel_at_period_end_and_resume(client, user, monkeypatch):
+    _set_plan("starter", 2, 1900)
+    _set_plan("pro", 10, 4900)
+    _subscribe(client, "pro")
+    assert _change(client, "starter").json()["pending"] is not None
+    r = client.post("/api/billing/cancel")
+    assert r.status_code == 200, r.text
+    # still fully usable until the period ends; a scheduled downgrade is dropped
+    assert r.json()["cancel_at_period_end"] is True and r.json()["name"] == "pro" and r.json()["pending"] is None
+    assert client.get("/api/auth/me").json()["plan"]["cancel_at_period_end"] is True
+    assert client.post("/api/billing/cancel").status_code == 200  # idempotent
+    r = client.post("/api/billing/resume")
+    assert r.status_code == 200 and r.json()["cancel_at_period_end"] is False
+    assert client.get("/api/auth/me").json()["plan"]["cancel_at_period_end"] is False
+
+
+def test_choosing_a_plan_resumes_a_cancelled_subscription(client, user):
+    _set_plan("starter", 2, 1900)
+    _set_plan("pro", 10, 4900)
+    _subscribe(client, "starter")
+    client.post("/api/billing/cancel")
+    r = _change(client, "pro")
+    assert r.status_code == 200 and r.json()["name"] == "pro" and r.json()["cancel_at_period_end"] is False
+
+
+def test_cancel_needs_a_subscription(client, user):
+    r = client.post("/api/billing/cancel")
+    assert r.status_code == 409 and r.json()["error"]["code"] == "no_active_subscription"
+    assert client.post("/api/billing/resume").status_code == 409
+
+
+def test_real_gateway_cancels_at_period_end_and_releases_schedule(monkeypatch):
+    import stripe
+
+    from app.config import Settings
+    from app.integrations.stripe_client import RealStripeGateway
+
+    calls = []
+    monkeypatch.setattr(stripe.Subscription, "retrieve", lambda sid, **kw: {"schedule": "sub_sched_9"})
+    monkeypatch.setattr(stripe.SubscriptionSchedule, "release", lambda sid, **kw: calls.append(("release", sid)))
+    monkeypatch.setattr(stripe.Subscription, "modify", lambda sid, **kw: calls.append(("modify", sid, kw["cancel_at_period_end"])))
+    gw = RealStripeGateway(Settings(stripe_secret_key="sk_test_x", _env_file=None))
+    gw.set_cancel_at_period_end(subscription_id="sub_1", cancel=True)
+    assert calls == [("release", "sub_sched_9"), ("modify", "sub_1", True)]

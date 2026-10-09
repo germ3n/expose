@@ -72,6 +72,10 @@ class StripeGateway(ABC):
         """Downgrade later: keep the current price until the period ends, then continue with `price_id`. No credit."""
 
     @abstractmethod
+    def set_cancel_at_period_end(self, *, subscription_id: str, cancel: bool) -> None:
+        """Cancel the subscription when the paid period ends (or take that back). Drops a scheduled change."""
+
+    @abstractmethod
     def clear_scheduled_change(self, *, subscription_id: str) -> None:
         """Forget a scheduled change; the subscription simply renews on its current price."""
 
@@ -202,6 +206,15 @@ class RealStripeGateway(StripeGateway):
         except stripe.StripeError as exc:
             raise BillingUnavailable(str(exc)) from exc
 
+    def set_cancel_at_period_end(self, *, subscription_id, cancel) -> None:
+        try:
+            current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
+            if current.get("schedule"):
+                stripe.SubscriptionSchedule.release(current["schedule"], api_key=self.key)
+            stripe.Subscription.modify(subscription_id, api_key=self.key, cancel_at_period_end=cancel)
+        except stripe.StripeError as exc:
+            raise BillingUnavailable(str(exc)) from exc
+
     def clear_scheduled_change(self, *, subscription_id) -> None:
         try:
             current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
@@ -249,4 +262,7 @@ class FakeStripeGateway(StripeGateway):
         pass
 
     def clear_scheduled_change(self, *, subscription_id) -> None:
+        pass
+
+    def set_cancel_at_period_end(self, *, subscription_id, cancel) -> None:
         pass

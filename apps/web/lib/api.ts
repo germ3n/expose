@@ -165,6 +165,8 @@ export const api = {
     request<{ url: string }>("/billing/subscribe", { method: "POST", ...json({ plan, interval }) }),
   changePlan: (plan: PlanName, interval: BillingInterval) =>
     request<UserPlan>("/billing/change-plan", { method: "POST", ...json({ plan, interval }) }),
+  cancelPlan: () => request<UserPlan>("/billing/cancel", { method: "POST" }),
+  resumePlan: () => request<UserPlan>("/billing/resume", { method: "POST" }),
   portal: () => request<{ url: string }>("/billing/portal", { method: "POST" }),
   invoices: () => request<Invoice[]>("/billing/invoices"),
 
