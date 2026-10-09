@@ -2867,7 +2867,7 @@
           "style": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/StyleModel"
+                "$ref": "#/components/schemas/StylePatch"
               },
               {
                 "type": "null"
@@ -3376,6 +3376,73 @@
           "text"
         ],
         "title": "PaletteModel"
+      },
+      "PalettePatch": {
+        "properties": {
+          "primary": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary"
+          },
+          "secondary": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secondary"
+          },
+          "accent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accent"
+          },
+          "background": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Background"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PalettePatch"
       },
       "PlanOut": {
         "properties": {
@@ -4008,6 +4075,54 @@
           "fonts"
         ],
         "title": "StyleModel"
+      },
+      "StylePatch": {
+        "properties": {
+          "layout": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "minimal",
+                  "elegant",
+                  "luxury",
+                  "modern"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layout"
+          },
+          "palette": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PalettePatch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fonts": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fonts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "StylePatch",
+        "description": "Partial style update (the wizard sends only the changed part); merged into the stored style."
       },
       "SubscribeIn": {
         "properties": {

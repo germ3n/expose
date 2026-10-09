@@ -3148,3 +3148,4 @@ Error [PageNotFoundError]: Cannot find module for page: /proxy
 
 ✓ Running next.config.ts took 57ms
 
+[?25h

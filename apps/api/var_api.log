@@ -180168,3 +180168,7 @@ INFO:     127.0.0.1:57364 - "PATCH /api/exposes/183ff743-b67b-46f9-b80d-ffa8c894
 INFO:     127.0.0.1:57364 - "PATCH /api/exposes/183ff743-b67b-46f9-b80d-ffa8c89437f1 HTTP/1.1" 422 Unprocessable Entity
 INFO:     127.0.0.1:57364 - "PATCH /api/exposes/183ff743-b67b-46f9-b80d-ffa8c89437f1 HTTP/1.1" 422 Unprocessable Entity
 INFO:     127.0.0.1:57364 - "PATCH /api/exposes/183ff743-b67b-46f9-b80d-ffa8c89437f1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [29336]

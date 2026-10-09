@@ -216,3 +216,16 @@ def test_delete_draft(client, user):
     assert client.get(f"/api/exposes/{e['id']}").status_code == 404
     with get_sessionmaker()() as s:
         assert s.query(Expose).count() == 0
+
+
+def test_partial_style_patch_merges_into_stored_style(client, user):
+    e = create_expose(client)
+    base = e["style"]
+    r = client.patch(f"/api/exposes/{e['id']}", json={"style": {"layout": "modern"}})
+    assert r.status_code == 200, r.text
+    assert r.json()["style"] == {**base, "layout": "modern"}
+    r = client.patch(f"/api/exposes/{e['id']}", json={"style": {"palette": {"primary": "#112233"}}})
+    assert r.status_code == 200, r.text
+    assert r.json()["style"]["palette"] == {**base["palette"], "primary": "#112233"}
+    r = client.patch(f"/api/exposes/{e['id']}", json={"style": {"fonts": "serif-1"}})
+    assert r.json()["style"]["fonts"] == "serif-1" and r.json()["style"]["layout"] == "modern"

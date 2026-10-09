@@ -179,7 +179,10 @@ def patch(db: Session, user: User, e: Expose, body: ExposePatch) -> Expose:
         validate_region_rules(flat, e.region)
         apply_values(e, flat, "manual", respect_manual=False)
     if "style" in sent and body.style is not None:
-        e.style = body.style.model_dump()
+        cur = copy.deepcopy(e.style or DEFAULT_STYLE)
+        part = body.style.model_dump(exclude_none=True)
+        cur["palette"] = {**cur.get("palette", {}), **part.pop("palette", {})}
+        e.style = {**cur, **part}
     if "hide_address" in sent and body.hide_address is not None:
         e.hide_address = body.hide_address
     if "language" in sent and body.language is not None:

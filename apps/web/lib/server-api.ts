@@ -19,7 +19,7 @@ export async function fetchRenderData(
     const preview = mockRenderData(id, token);
     return preview ? { preview, region: regionConfigFor(preview.expose.region) } : null;
   }
-  const res = await fetch(`${API_URL}/api/exposes/${encodeURIComponent(id)}/preview?token=${encodeURIComponent(token)}`, {
+  const res = await fetch(`${API_URL}/api/exposes/${encodeURIComponent(id)}/render-data?token=${encodeURIComponent(token)}`, {
     cache: "no-store",
   });
   if (!res.ok) return null;

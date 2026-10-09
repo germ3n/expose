@@ -9,12 +9,42 @@ Status when this was written: code and Terraform are complete and tested locally
 
 - [ ] GCP project exists, billing enabled, you are `Owner` (or equivalent) on it.
 - [ ] `gcloud auth login` and `gcloud auth application-default login`, `gcloud config set project <id>`.
-- [ ] Tools installed locally: `terraform` (>= 1.6), `docker` with `buildx`, `gcloud`.
+- [x] Tools installed locally: `terraform` (>= 1.6), `docker` with `buildx`, `gcloud`.
 - [ ] `deploy/terraform/terraform.tfvars` created from the `.example` (project, region, domain, secrets). It is gitignored.
 - [ ] Domain is under your control and you can create an `A` record.
 - [ ] Optional: GCS bucket for Terraform state, and a `backend "gcs"` block in `versions.tf` (otherwise state stays local; do this before a second person applies).
 - [ ] Org policy check: `allUsers` Cloud Run invoker bindings must be allowed (domain restricted sharing blocks them, and then the load balancer cannot reach api/web).
 - [ ] Third-party accounts ready: OpenAI key and model names, Stripe live keys and price ids, Google OAuth client, Google Maps keys (server key and a referrer-restricted public key), SMTP provider.
+
+┌────────────────────────────────┬───────────────────────────────────────────────────────┐
+│              Key               │                    Where to get it                    │
+├────────────────────────────────┼───────────────────────────────────────────────────────┤
+│ OPENAI_API_KEY                 │ platform.openai.com, then API keys                    │
+├────────────────────────────────┼───────────────────────────────────────────────────────┤
+│ OPENAI_MODEL_EXTRACT,          │ model names you choose, such as a cheaper one for     │
+│ OPENAI_MODEL_TEXT              │ extraction and a stronger one for text. I can check   │
+│                                │ what the code expects.                                │
+├────────────────────────────────┼───────────────────────────────────────────────────────┤
+│ STRIPE_SECRET_KEY              │ Stripe Dashboard, then Developers, then API keys      │
+│                                │ (live key, sk_live_...)                               │
+├────────────────────────────────┼───────────────────────────────────────────────────────┤
+│                                │ Stripe Dashboard, then Webhooks, after you add an     │
+│ STRIPE_WEBHOOK_SECRET          │ endpoint at your deployed API URL. This is only       │
+│                                │ available after the first deploy, so skip it for now. │
+├────────────────────────────────┼───────────────────────────────────────────────────────┤
+│ STRIPE_PRICE_ID_EXPOSE         │ Stripe Dashboard, then Product catalog, then the      │
+│                                │ price (price_...)                                     │
+├────────────────────────────────┼───────────────────────────────────────────────────────┤
+│ GOOGLE_CLIENT_ID,              │ Google Cloud Console, then APIs & Services, then      │
+│ GOOGLE_CLIENT_SECRET           │ Credentials, then OAuth client. Add the redirect URI  │
+│                                │ for expose-ai.app.                                    │
+├────────────────────────────────┼───────────────────────────────────────────────────────┤
+│ GOOGLE_MAPS_API_KEY            │ Google Cloud Console, then Credentials, then API key  │
+│                                │ (server key, restrict by API)                         │
+├────────────────────────────────┼───────────────────────────────────────────────────────┤
+│ next_public_google_maps_key    │ A second Maps key, restricted by HTTP referrer to     │
+│                                │ expose-ai.app/*                                       │
+└────────────────────────────────┴──────────────────────────────────────────────────
 
 ## 2. First deploy
 
@@ -63,3 +93,40 @@ Status when this was written: code and Terraform are complete and tested locally
 - [ ] Backups and restore have not been rehearsed. Automated backups and point-in-time recovery are on; do a restore test.
 - [ ] `deletion_protection` is on for Cloud SQL and the bucket; set `deletion_protection = false` in tfvars to tear down.
 - [ ] Legal and content items outside this deployment still open per `todo.md` (for example region rules marked `todo_legal_review`).
+
+
+
+
+
+
+
+
+
+───────────────────────────────────── 1 new message ────────────────────────────────────────
+
+Terraform keeps a state file, terraform.tfstate. It records which real GCP resources it created, such as the Cloud Run services, database, load balancer and bucket. Terraform compares that file against your .tf files to work out what to change on the next deploy.sh.
+
+"Stays local" means the file sits on your laptop, in deploy/terraform/, and nowhere else.
+
+What goes wrong with local state:
+- You lose or wipe the laptop or folder. Terraform then no longer knows the resources exist. It tries to create them again and fails with "already exists" errors, and you have to import everything by hand.
+- Someone else, or you from another computer, runs deploy.sh. They have no state, so they hit the same problem. Or two people apply with different copies and overwrite each other.
+- The file contains secrets in plain text, including your API keys and the DB password. It's gitignored, which is good. But a copy sitting around on a laptop isn't great.
+
+Is it needed?
+- Not for the first deploy, and not if you're the only person deploying from one machine. It works fine for testing.
+- Yes, before real use. It's a cheap safeguard once the app has users, since losing state on a production setup is painful. Do it at least before anyone else deploys, or before you rely on this setup for real.
+
+How to switch later:
+1. Create a bucket: gcloud storage buckets create gs://expose-ai-project-tfstate --location=europe-west3, then turn on versioning with gcloud storage buckets update gs://expose-ai-project-tfstate --versioning.
+2. Add this to versions.tf:
+hcl
+terraform {
+  backend "gcs" {
+    bucket = "expose-ai-project-tfstate"
+    prefix = "terraform/state"
+  }
+}
+3. Run terraform init -migrate-state. It offers to copy your local state to the bucket. Answer yes.
+
+Migrating later is safe and easy, so skip it for the first test deploy. In the meantime, copy terraform.tfstate somewhere safe after each deploy. I can add the backend block for you whenever you want it.

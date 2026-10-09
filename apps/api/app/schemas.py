@@ -76,6 +76,24 @@ class StyleModel(BaseModel):
     fonts: str = Field(min_length=1, max_length=64)
 
 
+class PalettePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    primary: HexColor | None = None
+    secondary: HexColor | None = None
+    accent: HexColor | None = None
+    background: HexColor | None = None
+    text: HexColor | None = None
+
+
+class StylePatch(BaseModel):
+    """Partial style update (the wizard sends only the changed part); merged into the stored style."""
+
+    model_config = ConfigDict(extra="forbid")
+    layout: Literal["minimal", "elegant", "luxury", "modern"] | None = None
+    palette: PalettePatch | None = None
+    fonts: str | None = Field(None, min_length=1, max_length=64)
+
+
 class ProfileOut(BaseModel):
     locale: Locale
     region: RegionCode
@@ -217,7 +235,7 @@ class ExposeCreate(BaseModel):
 class ExposePatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     data: ExposeData | None = None
-    style: StyleModel | None = None
+    style: StylePatch | None = None
     texts: TextsPatch | None = None
     hide_address: bool | None = None
     language: Locale | None = None

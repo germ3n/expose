@@ -6,3 +6,4 @@ var/
 *.db
 .pytest_cache/
 .ruff_cache/
+.env.test
