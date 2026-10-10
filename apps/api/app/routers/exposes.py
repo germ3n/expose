@@ -11,6 +11,7 @@ from app.repositories import users as users_repo
 from app.routers.profile import image_response
 from app.schemas import (
     CheckoutOut,
+    DesignGenerateIn,
     ErrorResponse,
     ExposeCreate,
     ExposeOut,
@@ -21,6 +22,7 @@ from app.schemas import (
     JobRef,
     PreviewOut,
     RenderOut,
+    StyleModel,
     TextGenerateIn,
 )
 from app.security import check_render_token
@@ -92,6 +94,14 @@ def analyze_location(expose_id: str, user: User = Depends(current_user), db: Ses
 def generate_texts(expose_id: str, body: TextGenerateIn, user: User = Depends(current_user),
                    db: Session = Depends(get_db)):
     return JobRef(job_id=texts.request_generation(db, user, svc.get_owned(db, user, expose_id), body))
+
+
+@router.post("/exposes/{expose_id}/design", response_model=StyleModel, responses=ERR)
+def generate_design(expose_id: str, body: DesignGenerateIn | None = None, user: User = Depends(current_user),
+                    db: Session = Depends(get_db)):
+    """Generate a new, unique design for this exposé (AI when configured, procedural otherwise)."""
+    e = svc.get_owned(db, user, expose_id)
+    return StyleModel.model_validate(svc.regenerate_design(db, user, e, seed=body.seed if body else None))
 
 
 # ---- files -------------------------------------------------------------------------------------------

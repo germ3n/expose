@@ -24,7 +24,7 @@ from app.schemas import (
     TextsModel,
 )
 from app.schemas import LocationResult as LocationResultOut
-from app.services import billing, regions
+from app.services import billing, design, regions
 
 DEFAULT_STYLE = {
     "layout": "elegant",
@@ -69,8 +69,35 @@ def create(db: Session, user: User, language: str | None) -> Expose:
     e = Expose(user_id=user.id, language=language or user.locale, region=user.region, status="draft",
                data={}, field_sources={}, style=style, created_at=utcnow(), updated_at=utcnow())
     db.add(e)
+    db.flush()
+    # every exposé starts with its own generated design (procedural: instant, no model call)
+    brand = (hs.palette or {}).get("primary") if hs else profile.brand_color
+    brief = design.build_brief(e, brand_color=brand, legacy_layout=style.get("layout") if hs else None)
+    e.style = design.style_with_design(style, design.generate_procedural(e.id, brief), keep_legacy=hs is not None)
     db.commit()
     return e
+
+
+def regenerate_design(db: Session, user: User, e: Expose, *, seed: str | None = None) -> dict:
+    """New design for this exposé from the full brief (data, photos, brand). Uses the AI model when configured."""
+    from app.integrations.registry import get_integrations
+    from app.security import rate_limiter
+
+    ensure_editable(e)
+    rate_limiter.check(f"design:{e.id}", get_settings().design_generations_per_hour, 3600)
+    profile = users_repo.get_profile(db, user.id)
+    hs = users_repo.get_house_style(db, user.id)
+    files_ = repo.list_files(db, e.id, ("photo", "floorplan"))
+    brand = (hs.palette or {}).get("primary") if hs else profile.brand_color
+    brief = design.build_brief(
+        e, brand_color=brand, photo_count=sum(1 for f in files_ if f.kind == "photo"),
+        has_floorplan=any(f.kind == "floorplan" for f in files_),
+    )
+    spec = design.design_for(seed=seed or design.new_seed(), brief=brief, ai=get_integrations().ai)
+    e.style = design.style_with_design(e.style or copy.deepcopy(DEFAULT_STYLE), spec, keep_legacy=hs is not None)
+    e.updated_at = utcnow()
+    db.commit()
+    return e.style
 
 
 def duplicate(db: Session, user: User, src: Expose) -> Expose:

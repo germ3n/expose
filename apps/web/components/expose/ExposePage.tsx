@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ExposeModel, PageKind } from "@/lib/expose/model";
+import { designDataAttrs } from "@/lib/expose/design";
 import { Watermark } from "./Watermark";
 
 /**
@@ -28,7 +29,14 @@ export function ExposePage({
   const { tx, brand } = model;
   const brandName = brand.company || brand.name;
   return (
-    <section className="xp-page" data-layout={model.layout} data-kind={kind} data-page={pageNo}>
+    <section
+      className="xp-page"
+      data-layout={model.design ? "studio" : model.layout}
+      data-kind={kind}
+      data-page={pageNo}
+      {...(model.design ? designDataAttrs(model.design) : {})}
+    >
+      {model.design && !bare ? <div className="xd-shape" aria-hidden="true" /> : null}
       {bare ? (
         children
       ) : (

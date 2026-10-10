@@ -15,6 +15,7 @@ import type {
   Profile,
   RegionCode,
   RegionConfig,
+  Style,
   User,
   UserPlan,
 } from "./types";
@@ -156,6 +157,9 @@ export const api = {
   deleteFile: (id: string, fileId: string) =>
     request<void>(`/exposes/${id}/files/${fileId}`, { method: "DELETE" }),
   preview: (id: string) => request<PreviewResponse>(`/exposes/${id}/preview`),
+  /** New generated design for this exposé (AI when configured, procedural otherwise). */
+  generateDesign: (id: string, seed?: string) =>
+    request<Style>(`/exposes/${id}/design`, { method: "POST", ...json(seed ? { seed } : {}) }),
   checkout: (id: string) => request<CheckoutResult>(`/exposes/${id}/checkout`, { method: "POST", ...json({}) }),
   /** First download (locks the exposé). */
   download: (id: string) => request<Blob>(`/exposes/${id}/download`, { method: "POST", blob: true }),

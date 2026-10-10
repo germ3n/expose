@@ -1,0 +1,87 @@
+import type { CSSProperties } from "react";
+import type { DesignSpec } from "../types";
+import { catalogFont, fontStack } from "./font-catalog";
+import { readableOn } from "./palette";
+
+/** Resolved colors for a generated design (what components/ExposeScope read). */
+export function designColors(d: DesignSpec) {
+  const p = d.palette;
+  return {
+    primary: p.accent,
+    secondary: p.dark,
+    accent: p.accent,
+    surface: p.paper,
+    ink: p.ink,
+    onPrimary: readableOn(p.accent, p.paper, p.ink),
+    onSecondary: readableOn(p.dark, p.paper, p.ink),
+  };
+}
+
+/** Effective fill of the page-furniture shape. Overlap panels sit behind text, so they never use the dark tone. */
+function shapeColor(d: DesignSpec): string {
+  const { tone, device } = d.shape;
+  if (device === "overlap") return tone === "accent" ? `color-mix(in srgb, ${d.palette.accent} 16%, ${d.palette.paper})` : d.palette.panel;
+  return tone === "dark" ? d.palette.dark : tone === "accent" ? d.palette.accent : d.palette.panel;
+}
+
+function coverColors(d: DesignSpec) {
+  const p = d.palette;
+  const bg = { dark: p.dark, paper: p.paper, accent: p.accent, panel: p.panel }[d.cover.tone];
+  return { bg, fg: readableOn(bg, p.paper, p.ink) };
+}
+
+/**
+ * CSS custom properties for a design, set on `.xp-doc`. The stylesheet (expose.css, "generated design"
+ * section) is written against these names only, so every design is just a different set of values.
+ */
+export function designCssVars(d: DesignSpec): CSSProperties {
+  const heading = catalogFont(d.type.heading, "poppins");
+  const body = catalogFont(d.type.body, "inter");
+  const pt = d.type.body_pt;
+  const s = d.type.scale;
+  const cover = coverColors(d);
+  const vars: Record<string, string> = {
+    "--d-ink": d.palette.ink,
+    "--d-paper": d.palette.paper,
+    "--d-panel": d.palette.panel,
+    "--d-accent": d.palette.accent,
+    "--d-dark": d.palette.dark,
+    "--d-on-dark": readableOn(d.palette.dark, d.palette.paper, d.palette.ink),
+    "--d-shape": shapeColor(d),
+    "--d-cover-bg": cover.bg,
+    "--d-cover-fg": cover.fg,
+    "--d-angle": `${d.shape.angle}deg`,
+    "--d-size": String(d.shape.size),
+    "--d-cols": String(d.grid.columns),
+    "--d-margin": `${d.grid.margin_mm}mm`,
+    "--d-gutter": `${d.grid.gutter_mm}mm`,
+    "--d-radius": `${d.radius_mm}mm`,
+    "--d-ratio": String(d.cover.photo_ratio),
+    "--d-body": `${pt}pt`,
+    "--d-leading": String(d.type.leading),
+    "--d-h3": `${(pt * s).toFixed(2)}pt`,
+    "--d-h2": `${(pt * s ** 2).toFixed(2)}pt`,
+    "--d-h1": `${(pt * s ** 3).toFixed(2)}pt`,
+    "--d-display": `${(pt * s ** 4.6).toFixed(2)}pt`,
+    "--d-heading-weight": String(d.type.heading_weight),
+    "--d-heading-case": d.type.heading_case === "upper" ? "uppercase" : "none",
+    "--d-tracking": `${d.type.tracking}em`,
+    "--x-font-heading": fontStack(heading),
+    "--x-font-body": fontStack(body),
+  };
+  return vars as CSSProperties;
+}
+
+/** data-* attributes on every `.xp-page`; the stylesheet keys its variants on these. */
+export function designDataAttrs(d: DesignSpec) {
+  return {
+    "data-shape": d.shape.device,
+    "data-head": d.furniture.head,
+    "data-foot": d.furniture.foot,
+    "data-section": d.furniture.section,
+    "data-facts": d.facts,
+    "data-gallery": d.gallery,
+    "data-cover": d.cover.variant,
+    "data-align": d.cover.align,
+  } as const;
+}

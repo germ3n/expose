@@ -13,6 +13,13 @@ import {
   DM_Sans,
   Lora,
   Lato,
+  Fira_Sans_Condensed,
+  Barlow_Condensed,
+  Outfit,
+  Fraunces,
+  Libre_Baskerville,
+  Work_Sans,
+  Instrument_Serif,
 } from "next/font/google";
 
 /**
@@ -51,6 +58,15 @@ const dmSans = DM_Sans({ subsets: ["latin"], display: "swap", preload: false, va
 const lora = Lora({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-lora", style: ["normal", "italic"] });
 const lato = Lato({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-lato", weight: ["400", "700"] });
 
+/** Additional faces for generated designs (see lib/expose/font-catalog.ts). */
+const firaCond = Fira_Sans_Condensed({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-fira-cond", weight: ["300", "400", "500", "600", "700"] });
+const barlowCond = Barlow_Condensed({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-barlow-cond", weight: ["300", "400", "500", "600", "700"] });
+const outfit = Outfit({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-outfit" });
+const fraunces = Fraunces({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-fraunces" });
+const baskerville = Libre_Baskerville({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-baskerville", weight: ["400", "700"] });
+const workSans = Work_Sans({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-work-sans" });
+const instrument = Instrument_Serif({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-instrument", weight: "400" });
+
 /** All font CSS-variable classes, to be put on <html>. */
 export const fontVariables = [
   poppins,
@@ -67,6 +83,13 @@ export const fontVariables = [
   dmSans,
   lora,
   lato,
+  firaCond,
+  barlowCond,
+  outfit,
+  fraunces,
+  baskerville,
+  workSans,
+  instrument,
 ]
   .map((f) => f.variable)
   .join(" ");

@@ -82,11 +82,89 @@ class PaletteModel(BaseModel):
     text: HexColor
 
 
+# ---- generated design ----------------------------------------------------------------------------
+class DesignPalette(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    ink: HexColor  # text
+    paper: HexColor  # page background
+    panel: HexColor  # quiet panels / image backing
+    accent: HexColor  # headings, quotes, markers
+    dark: HexColor  # dark panels (text on it is white or paper)
+
+
+class DesignType(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    heading: str = Field(min_length=1, max_length=40)  # font id from the catalog (services/design.py)
+    body: str = Field(min_length=1, max_length=40)
+    scale: float = Field(ge=1.12, le=1.5)  # modular scale ratio for headings
+    heading_weight: Literal[300, 400, 500, 600, 700]
+    heading_case: Literal["none", "upper"]
+    tracking: float = Field(ge=-0.03, le=0.14)  # em, headings
+    body_pt: float = Field(ge=9.0, le=10.5)
+    leading: float = Field(ge=1.35, le=1.75)
+
+
+class DesignShape(BaseModel):
+    """The one repeating graphic device of a brochure (brochure.md section 5)."""
+
+    model_config = ConfigDict(extra="forbid")
+    device: Literal["diagonal", "overlap", "band", "corner", "frame", "none"]
+    angle: float = Field(ge=10, le=42)  # degrees, diagonal / corner cuts
+    size: float = Field(ge=0.15, le=0.45)  # fraction of the page
+    tone: Literal["panel", "dark", "accent"]
+
+
+class DesignGrid(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    margin_mm: float = Field(ge=12, le=22)
+    columns: Literal[1, 2]
+    gutter_mm: float = Field(ge=3, le=8)
+
+
+class DesignCover(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    variant: Literal["bleed", "diagonal", "overlap", "split", "frame", "band", "masthead"]
+    align: Literal["left", "center"]
+    tone: Literal["dark", "paper", "accent", "panel"]
+    photo_ratio: float = Field(ge=0.5, le=0.9)
+
+
+class DesignFurniture(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    head: Literal["caps", "rule", "minimal", "none"]
+    foot: Literal["line", "number", "none"]
+    section: Literal["numbered", "ghost", "rule", "plain"]
+
+
+class DesignSpec(BaseModel):
+    """A generated, parametric design. Rendered by apps/web (components/expose); never picked from a preset list."""
+
+    model_config = ConfigDict(extra="forbid")
+    version: Literal[1] = 1
+    seed: str = Field(min_length=1, max_length=64)
+    name: str = Field(min_length=1, max_length=60)  # human label, e.g. "Slate diagonal, condensed"
+    palette: DesignPalette
+    type: DesignType
+    shape: DesignShape
+    grid: DesignGrid
+    cover: DesignCover
+    furniture: DesignFurniture
+    facts: Literal["table", "columns", "cards"]
+    gallery: Literal["grid", "stagger", "feature"]
+    radius_mm: float = Field(ge=0, le=4)
+
+
+class DesignGenerateIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    seed: str | None = Field(None, min_length=1, max_length=64)  # omit for a fresh random design
+
+
 class StyleModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
     layout: Literal["minimal", "elegant", "luxury", "modern"]
     palette: PaletteModel
     fonts: str = Field(min_length=1, max_length=64)
+    design: DesignSpec | None = None  # when present the exposé is rendered from this, not from layout/palette/fonts
 
 
 class PalettePatch(BaseModel):
@@ -105,6 +183,7 @@ class StylePatch(BaseModel):
     layout: Literal["minimal", "elegant", "luxury", "modern"] | None = None
     palette: PalettePatch | None = None
     fonts: str | None = Field(None, min_length=1, max_length=64)
+    design: DesignSpec | None = None
 
 
 class ProfileOut(BaseModel):

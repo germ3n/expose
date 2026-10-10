@@ -48,3 +48,15 @@ class AnthropicAiClient(AiClient):
         if resp.stop_reason == "refusal":
             raise ValueError("model refused the request")
         return "".join(b.text for b in resp.content if b.type == "text").strip()
+
+    def generate_design(self, *, system: str, user: str) -> str | None:
+        resp = self.client.messages.create(
+            model=self.model_text,
+            max_tokens=4000,
+            system=system,
+            messages=[{"role": "user", "content": user}],
+        )
+        log.info("anthropic design tokens in=%s out=%s", resp.usage.input_tokens, resp.usage.output_tokens)
+        if resp.stop_reason == "refusal":
+            return None
+        return "".join(b.text for b in resp.content if b.type == "text").strip()

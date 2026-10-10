@@ -15,6 +15,10 @@ class AiClient(ABC):
     @abstractmethod
     def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str: ...
 
+    def generate_design(self, *, system: str, user: str) -> str | None:
+        """Raw JSON text of a brochure design, or None when no model is available (fake client)."""
+        return None
+
 
 class OpenAiClient(AiClient):
     def __init__(self, api_key: str, model_extract: str, model_text: str):
@@ -46,6 +50,15 @@ class OpenAiClient(AiClient):
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         )
         log.info("openai text tokens=%s", getattr(resp.usage, "total_tokens", None))
+        return (resp.choices[0].message.content or "").strip()
+
+    def generate_design(self, *, system: str, user: str) -> str | None:
+        resp = self.client.chat.completions.create(
+            model=self.model_text,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            response_format={"type": "json_object"},
+        )
+        log.info("openai design tokens=%s", getattr(resp.usage, "total_tokens", None))
         return (resp.choices[0].message.content or "").strip()
 
 

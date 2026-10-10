@@ -5,7 +5,7 @@ from string import Template
 from app.config import get_settings
 
 # system/object v2: premium exposé voice from brochure.md section 6 (concrete, short paragraphs, claim line)
-PROMPT_VERSIONS = {"system": "v2", "object": "v2", "location": "v1", "extract": "v1"}
+PROMPT_VERSIONS = {"system": "v2", "object": "v2", "location": "v1", "extract": "v1", "design": "v1"}
 LANGUAGE_NAMES = {"de": "German", "en": "English", "es": "Spanish"}
 TONES = {
     "minimal": "clear, sober and concise",
@@ -23,3 +23,9 @@ def _load(name: str, version: str) -> Template:
 
 def render(name: str, **values: str) -> str:
     return _load(name, PROMPT_VERSIONS[name]).safe_substitute(**values)
+
+
+@lru_cache
+def design_language() -> str:
+    """The design language document (prompts/brochure.md) that drives generated designs."""
+    return (get_settings().prompts_dir / "brochure.md").read_text(encoding="utf-8")

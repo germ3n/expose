@@ -1,0 +1,143 @@
+"""Generated designs: unique per seed, always legible, anchored on the brand color, never a fixed preset."""
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from app.schemas import DesignSpec
+from app.services import design, prompts
+from tests.conftest import DE_FULL, create_expose
+
+BRIEFS = [
+    {},
+    {"marketing": "sale", "property_type": "office building", "price": 4_200_000},
+    {"marketing": "rent", "property_type": "Wohnung", "price": 1200},
+    {"marketing": "sale", "property_type": "villa", "price": 2_500_000, "brand_color": "#1F6F5C"},
+]
+
+
+def _specs(n: int = 400):
+    return [design.generate_procedural(f"seed-{i}", BRIEFS[i % len(BRIEFS)]) for i in range(n)]
+
+
+def test_designs_are_unique_not_presets():
+    specs = _specs(400)
+    prints = {design.fingerprint(s) for s in specs}
+    assert len(prints) >= 396  # effectively every seed gives a different design
+    assert {s.shape.device for s in specs} == {"diagonal", "overlap", "band", "corner", "frame", "none"}
+    assert {s.cover.variant for s in specs} == {"bleed", "diagonal", "overlap", "split", "frame", "band", "masthead"}
+    assert len({s.type.heading for s in specs}) >= 12
+    assert len({round(s.shape.angle) for s in specs}) >= 15  # continuous parameters really vary
+
+
+def test_same_seed_same_design():
+    a = design.generate_procedural("abc", BRIEFS[1])
+    b = design.generate_procedural("abc", BRIEFS[1])
+    assert a == b
+    assert design.fingerprint(a) != design.fingerprint(design.generate_procedural("abd", BRIEFS[1]))
+
+
+def test_designs_obey_the_hard_rules():
+    for s in _specs(300):
+        p = s.palette
+        assert design.contrast(p.ink, p.paper) >= 7.0
+        assert design.contrast(p.accent, p.paper) >= 3.2 - 0.05
+        assert design.contrast("#FFFFFF", p.dark) >= 4.5 - 0.05
+        assert s.type.heading in design.FONTS and s.type.body in design.BODY_OK
+        assert s.type.body_pt >= 9.0
+        assert not (s.shape.device == "none" and s.furniture.section == "plain")
+
+
+def test_brand_color_anchors_the_palette():
+    brand = "#1F6F5C"
+    specs = [design.generate_procedural(f"b{i}", {"brand_color": brand}) for i in range(60)]
+    assert all(s.palette.accent.upper() == brand for s in specs)
+    assert len({design.fingerprint(s) for s in specs}) >= 58  # still different designs
+
+
+def test_mood_follows_the_brief():
+    office = design.mood_weights({"property_type": "Bürogebäude"})
+    assert max(office, key=office.get) == "corporate"
+    villa = design.mood_weights({"property_type": "villa", "price": 3_000_000})
+    assert max(villa, key=villa.get) in ("editorial", "classic")
+
+
+def test_repair_clamps_and_replaces_bad_values():
+    spec = design.generate_procedural("x")
+    raw = spec.model_dump(mode="json")
+    raw["type"].update(heading="comic-sans", body="bodoni", body_pt=6, scale=3, heading_weight=460)
+    raw["palette"].update(ink="#CCCCCC", paper="#FFFFFF", accent="#EEEEEE")
+    raw["shape"]["angle"] = 80
+    raw["grid"]["columns"] = 3
+    fixed = design.repair(raw)
+    assert fixed.type.heading == "poppins" and fixed.type.body == "inter"
+    assert fixed.type.body_pt == 9.0 and fixed.type.scale == 1.5 and fixed.type.heading_weight == 500
+    assert design.contrast(fixed.palette.ink, "#FFFFFF") >= 7.0
+    assert fixed.shape.angle == 42 and fixed.grid.columns == 2
+
+
+class _Ai:
+    def __init__(self, reply):
+        self.reply = reply
+
+    def generate_design(self, *, system, user):
+        assert "design_language" in system or "art director" in system
+        assert "Brief" in user
+        return self.reply
+
+
+def test_ai_design_is_used_and_repaired():
+    spec = design.generate_procedural("src").model_dump(mode="json")
+    spec["name"] = "Model made"
+    spec["type"]["body_pt"] = 7  # repaired
+    out = design.design_for(seed="s1", brief={}, ai=_Ai("```json\n" + json.dumps(spec) + "\n```"))
+    assert out.name == "Model made" and out.seed == "s1" and out.type.body_pt == 9.0
+
+
+@pytest.mark.parametrize("reply", [None, "", "not json", '{"palette": 1}'])
+def test_unusable_ai_output_falls_back_to_procedural(reply):
+    out = design.design_for(seed="s2", brief={}, ai=_Ai(reply))
+    assert out == design.generate_procedural("s2", {})
+
+
+def test_design_language_document_is_valid_and_loaded():
+    doc = prompts.design_language()
+    assert "Reference designs" in doc and "Design parameters" in doc
+    blocks = re.findall(r"```json\n(.*?)\n```", doc, re.S)
+    assert len(blocks) >= 4
+    for b in blocks:
+        design.repair(json.loads(b))  # every reference in the document is a valid design
+
+
+def test_catalog_matches_the_frontend_font_catalog():
+    path = Path(__file__).resolve().parents[2] / "web" / "lib" / "expose" / "font-catalog.ts"
+    if not path.exists():
+        pytest.skip("web app not present")
+    ids = set(re.findall(r'^\s*"?([a-z-]+)"?: \{', path.read_text(), re.M))
+    assert set(design.FONTS) <= ids
+
+
+def test_new_exposé_gets_a_design_and_can_regenerate(client, user):
+    e = create_expose(client, DE_FULL)
+    first = client.get(f"/api/exposes/{e['id']}").json()["style"]
+    assert first["design"] and DesignSpec.model_validate(first["design"])
+    r = client.post(f"/api/exposes/{e['id']}/design", json={})
+    assert r.status_code == 200
+    second = r.json()["design"]
+    assert second["seed"] != first["design"]["seed"]
+    assert design.fingerprint(second) != design.fingerprint(first["design"])
+    # explicit seed is reproducible
+    a = client.post(f"/api/exposes/{e['id']}/design", json={"seed": "fixed"}).json()["design"]
+    b = client.post(f"/api/exposes/{e['id']}/design", json={"seed": "fixed"}).json()["design"]
+    assert a == b
+    # persisted
+    assert client.get(f"/api/exposes/{e['id']}").json()["style"]["design"] == b
+
+
+def test_two_new_exposes_never_share_a_design(client, user):
+    prints = set()
+    for _ in range(8):
+        e = create_expose(client, DE_FULL)
+        prints.add(design.fingerprint(client.get(f"/api/exposes/{e['id']}").json()["style"]["design"]))
+    assert len(prints) == 8

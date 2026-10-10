@@ -85,6 +85,11 @@ Current (`apps/web/lib/fonts.ts`, `styles/tokens.css`, `brand/`): Plus Jakarta S
 
 ## 5. Making generated brochures consistently premium (decision)
 
+> **Status: implemented as generated designs.** The design language lives in `apps/api/prompts/brochure.md` and is
+> read by the app (`services/design.py`). Each exposé gets its own parametric `DesignSpec` (AI-composed when a model
+> is configured, otherwise a seeded procedural generator), rendered by `components/expose` from CSS variables. The
+> four legacy presets remain only for exposés created before this change. The notes below are the original decision record.
+
 Question: one `design-brochure.md`, or upload 50+ premium reference brochures?
 
 Recommendation: do both, but in different roles. Do not feed 50 brochures to the model on every generation.

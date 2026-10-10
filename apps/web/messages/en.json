@@ -555,6 +555,12 @@
       "cancel": "Cancel"
     },
     "design": {
+      "designTitle": "Your design",
+      "designText": "Every brochure gets its own generated design: colours, typefaces, shapes and cover are composed for this property. Not happy? Generate another one.",
+      "designNew": "Generate new design",
+      "designBusy": "Designing …",
+      "designDone": "New design generated.",
+      "designFonts": "Type: {heading} + {body}",
       "layoutTitle": "Layout style",
       "layoutText": "We suggest a style that fits your property. You can switch at any time.",
       "suggested": "Suggested",

@@ -555,6 +555,12 @@
       "cancel": "Abbrechen"
     },
     "design": {
+      "designTitle": "Ihr Design",
+      "designText": "Jedes Exposé bekommt ein eigenes, generiertes Design: Farben, Schriften, Formen und Titelseite werden für diese Immobilie zusammengestellt. Nicht zufrieden? Erzeugen Sie ein anderes.",
+      "designNew": "Neues Design generieren",
+      "designBusy": "Wird gestaltet …",
+      "designDone": "Neues Design erzeugt.",
+      "designFonts": "Schrift: {heading} + {body}",
       "layoutTitle": "Layout-Stil",
       "layoutText": "Passend zu Ihrem Objekt schlagen wir einen Stil vor. Sie können jederzeit wechseln.",
       "suggested": "Empfohlen",

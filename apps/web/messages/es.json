@@ -555,6 +555,12 @@
       "cancel": "Cancelar"
     },
     "design": {
+      "designTitle": "Su diseño",
+      "designText": "Cada dosier recibe su propio diseño generado: colores, tipografías, formas y portada se componen para este inmueble. ¿No le convence? Genere otro.",
+      "designNew": "Generar nuevo diseño",
+      "designBusy": "Diseñando …",
+      "designDone": "Nuevo diseño generado.",
+      "designFonts": "Tipografía: {heading} + {body}",
       "layoutTitle": "Estilo de diseño",
       "layoutText": "Le sugerimos un estilo acorde con su inmueble. Puede cambiarlo en cualquier momento.",
       "suggested": "Sugerido",

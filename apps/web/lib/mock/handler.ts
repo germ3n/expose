@@ -580,6 +580,11 @@ async function handleExpose(ctx: Ctx, method: string, id: string, rest: string):
     return json(res);
   }
 
+  if (method === "POST" && rest === "design") {
+    // mock mode has no generator: keep the current style
+    return json(e.style);
+  }
+
   if (method === "POST" && rest === "checkout") {
     if (e.status !== "draft") return fail(409, "already_purchased");
     const missing = e.missing_required;

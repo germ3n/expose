@@ -56,6 +56,7 @@ class Settings(BaseSettings):
     stripe_webhook_secret: str = "whsec_dev_fake"
     stripe_price_id_expose: str = ""  # optional; otherwise an inline price of expose_price_cents is used
     expose_price_cents: int = 3000  # net
+    design_generations_per_hour: int = 20  # per exposé; each call may use the AI model
     free_exposes_per_user: int = 1  # lifetime allowance; used only when no plan quota is available
     stripe_require_tos: bool = False
     # Redirect targets after Stripe Checkout / Portal (relative to APP_BASE_URL)

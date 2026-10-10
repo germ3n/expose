@@ -6,12 +6,14 @@ import type {
   Profile,
   RegionConfig,
   Style,
+  DesignSpec,
 } from "../types";
 import { formatArea, formatCurrency, formatDate, formatDistance, formatNumber } from "../format";
 import { regionConfigFor } from "../demo/regions";
 import { isFilled } from "./fields";
 import { exposeTranslator, optionLabel, type Tx } from "./strings";
 import { readableOn } from "./palette";
+import { designColors } from "./design";
 
 export interface Fact {
   key: string;
@@ -61,6 +63,8 @@ export interface ExposeModel {
   tx: Tx;
   style: Style;
   layout: Style["layout"];
+  /** Generated design (null for exposés that use the legacy layout/palette/fonts). */
+  design: DesignSpec | null;
   /** Colors resolved for the layout (luxury uses the dark secondary color as page background). */
   colors: {
     primary: string;
@@ -237,7 +241,8 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const p = style.palette;
   const dark = style.layout === "luxury";
   const surface = dark ? p.secondary : p.background;
-  const colors: ExposeModel["colors"] = {
+  const design = style.design ?? null;
+  const legacyColors: ExposeModel["colors"] = {
     primary: p.primary,
     secondary: p.secondary,
     accent: p.accent,
@@ -246,6 +251,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     onPrimary: readableOn(p.primary, p.background, p.text),
     onSecondary: readableOn(p.secondary, p.background, p.text),
   };
+  const colors: ExposeModel["colors"] = design ? designColors(design) : legacyColors;
 
   /* ---- price */
   const price = typeof d.price === "number" ? money(d.price) : null;
@@ -272,6 +278,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     tx,
     style,
     layout: style.layout,
+    design,
     colors,
     title: d.title?.trim() || "",
     marketing,

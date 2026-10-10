@@ -5,6 +5,7 @@ import { FactRow } from "../FactRow";
 import { PriceBlock } from "../PriceBlock";
 import { BrokerMark } from "../BrokerMark";
 import { Heading } from "../Heading";
+import { DesignCover } from "./DesignCover";
 
 interface Props {
   model: ExposeModel;
@@ -15,6 +16,7 @@ interface Props {
 
 /** Cover page. Four distinct compositions, one per layout style. */
 export function CoverPage({ model, pageNo, total, watermark }: Props) {
+  if (model.design) return <DesignCover model={model} pageNo={pageNo} total={total} watermark={watermark} />;
   const { layout, brand, coverFacts } = model;
   const place = model.hideAddress ? model.cityLine : model.addressLine;
   const title = model.title || model.tx("misc.no_data");

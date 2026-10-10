@@ -42,11 +42,43 @@ export interface Palette {
   text: string;
 }
 
+/** A generated, parametric design (API: DesignSpec). When present the exposé renders from it, not from layout/palette/fonts. */
+export interface DesignSpec {
+  version: 1;
+  seed: string;
+  name: string;
+  palette: { ink: string; paper: string; panel: string; accent: string; dark: string };
+  type: {
+    heading: string;
+    body: string;
+    scale: number;
+    heading_weight: 300 | 400 | 500 | 600 | 700;
+    heading_case: "none" | "upper";
+    tracking: number;
+    body_pt: number;
+    leading: number;
+  };
+  shape: { device: "diagonal" | "overlap" | "band" | "corner" | "frame" | "none"; angle: number; size: number; tone: "panel" | "dark" | "accent" };
+  grid: { margin_mm: number; columns: 1 | 2; gutter_mm: number };
+  cover: {
+    variant: "bleed" | "diagonal" | "overlap" | "split" | "frame" | "band" | "masthead";
+    align: "left" | "center";
+    tone: "dark" | "paper" | "accent" | "panel";
+    photo_ratio: number;
+  };
+  furniture: { head: "caps" | "rule" | "minimal" | "none"; foot: "line" | "number" | "none"; section: "numbered" | "ghost" | "rule" | "plain" };
+  facts: "table" | "columns" | "cards";
+  gallery: "grid" | "stagger" | "feature";
+  radius_mm: number;
+}
+
 export interface Style {
   layout: LayoutStyle;
   palette: Palette;
   /** font pair id, see lib/expose/font-pairs.ts */
   fonts: string;
+  /** Generated design; takes precedence over layout/palette/fonts when set. */
+  design?: DesignSpec | null;
 }
 
 export interface Profile {

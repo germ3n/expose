@@ -1,4 +1,10 @@
-# brochure.md: design reference for generated exposés
+# brochure.md: design language for generated exposés
+
+> **This file is read by the app.** `app/services/prompts.py` loads it and `app/services/design.py` sends it to
+> the model together with a brief about the property, so editing this file changes what gets generated.
+> The code enforces the hard rules in section 8 and the parameter ranges in section 11 after generation.
+> Designs are **composed per exposé, never picked from a preset list**. The three style families in section 9
+> are inspiration, not templates; the reference designs in section 12 must not be copied.
 
 Derived from the files in `examples/`:
 
@@ -176,21 +182,269 @@ Both devices do the same job: they let text sit on a calm surface *on top of* a 
 
 | This doc | Where it plugs in |
 |---|---|
-| §2 tokens | `apps/web/lib/expose/font-pairs.ts`, palette derivation; add per-style token sets |
+| §2 tokens | `DesignSpec.palette/type/grid` (`app/schemas.py`), generated in `app/services/design.py` |
 | §4 page types | `apps/web/components/expose/pages/*` (one component per type), `renderPage.tsx` |
-| §5 shape devices | styles `diagonal` and `overlap` as two presets in the style picker (`StyleShowcase`) |
-| §6 content + voice | `apps/api/app/services/prompts.py`, `texts.py`: include §6 verbatim as the system prompt for text generation |
+| §5 shape devices | `DesignSpec.shape` + `cover`, rendered by `ExposePage` / `CoverPage` from CSS variables |
+| §6 content + voice | `prompts/system.v2.md`, `object.v2.md`: voice rules used by text generation |
 | §7 imagery | upload validation (`apps/api/app/services/files.py`): warn below the §7 resolution |
 | §8 do/don't | lint step after layout: fail on >2 fonts, text over photo without panel, body < 9 pt |
 
-### Presets suggested by the three references
+### Style families (priors, not presets)
 
-1. **Corporate diagonal** (A/B): slate or sage accent, portrait, bilingual, investment highlights → for commercial and investment sales.
-2. **Editorial overlap** (C): deep green-gray, spread, large renders, lifestyle copy → for residential and new-build.
-3. **Quiet neutral** (from D): warm greige/beige palette, wide margins, sparse text, large type for chapter numbers → for interiors/rentals/boutique listings.
+These describe tendencies the references share. A generated design may sit between families, pick another shape
+device or palette, and always has its own angle, proportions, colors and type.
+
+1. **Corporate diagonal** (A/B): slate or sage accent, diagonal cuts, condensed sans, numbered sections → commercial and investment sales.
+2. **Editorial overlap** (C): deep green-gray, overlapping panels, large renders, ghost labels → residential and new-build.
+3. **Quiet neutral** (from D): warm greige palette, wide margins, sparse text, large numerals → interiors, rentals, boutique listings.
 
 ## 10. Open points
 
 - Fira Sans Condensed, Acumin Pro, New Hero and Univia Pro are not all free; verify licenses before embedding. Use the web-safe equivalents in §2.1 for generated output.
 - A and B come from the same agency template; do not over-fit the generator to its exact diagonal look. C is the better target for residential.
 - D is template art, not real listings. It shows the layout language (greige, thin type, huge section numerals) but no real content structure, so do not take copy rules from it.
+
+## 11. Design parameters (what a generated design consists of)
+
+A design is a `DesignSpec`. The model returns **only** this JSON object; values outside the ranges are clamped.
+
+| Group | Field | Allowed values |
+|---|---|---|
+| palette | `ink`, `paper`, `panel`, `accent`, `dark` | hex colors. ink/paper contrast ≥ 7:1, accent/paper ≥ 3.2:1, white text on dark ≥ 4.5:1 |
+| type | `heading`, `body` | font ids from the catalog: fira-condensed, barlow-condensed, poppins, outfit, jost, montserrat, manrope, work-sans, inter, dm-sans, source-sans, lato, playfair, fraunces, cormorant, bodoni, dm-serif, instrument-serif, libre-baskerville, lora (body: not display serifs) |
+| type | `scale` 1.12-1.5, `heading_weight` 300-700, `heading_case` none/upper, `tracking` -0.03-0.14 em, `body_pt` 9-10.5, `leading` 1.35-1.75 | |
+| shape | `device` | diagonal, overlap, band, corner, frame, none (exactly one per brochure) |
+| shape | `angle` 10-42°, `size` 0.15-0.45 of the page, `tone` panel/dark/accent | |
+| grid | `margin_mm` 12-22, `columns` 1/2, `gutter_mm` 3-8 | |
+| cover | `variant` | bleed, diagonal, overlap, split, frame, band, masthead |
+| cover | `align` left/center, `tone` dark/paper/accent/panel, `photo_ratio` 0.5-0.9 | |
+| furniture | `head` caps/rule/minimal/none, `foot` line/number/none, `section` numbered/ghost/rule/plain | |
+| layout | `facts` table/columns/cards, `gallery` grid/stagger/feature, `radius_mm` 0-4 | |
+| meta | `seed` (given), `name` (short human label such as "Slate diagonal, condensed") | |
+
+### How to compose a design
+
+1. Read the brief: marketing type, property type, price tier, city, brand color, photo count.
+2. Decide the character first (one sentence), then derive the parameters from it. Do not start from a family
+   and fill in defaults.
+3. Choose **one** shape device and use it consistently; angle and size are yours to vary.
+4. Anchor the palette on the brand color when given; otherwise on a hue that suits the property and the photos.
+   One accent only, muted. Dark panels are tinted, never pure black.
+5. Pair type deliberately: a distinctive heading with a quiet body. Condensed headings take a light grotesk body;
+   serif headings take a neutral sans body.
+6. Keep the rules of section 8. When in doubt, remove decoration rather than add it.
+
+## 12. Reference designs (inspiration, never to be copied)
+
+Specs distilled from the example brochures. Use them to calibrate taste: how restrained the palette is, how
+large the type scale, how one device carries the whole brochure. A new design must differ from each of them in
+at least its device or cover, its palette hue and its type pairing.
+
+**A: office building, corporate diagonal (Vicus Group, Herzogenaurach)**
+
+```json
+{
+  "version": 1,
+  "seed": "ref-a",
+  "name": "Slate diagonal, condensed",
+  "palette": {
+    "ink": "#3B3C43",
+    "paper": "#FFFFFF",
+    "panel": "#EDEFF0",
+    "accent": "#6E7077",
+    "dark": "#3B3C43"
+  },
+  "type": {
+    "heading": "fira-condensed",
+    "body": "fira-condensed",
+    "scale": 1.3,
+    "heading_weight": 500,
+    "heading_case": "none",
+    "tracking": 0.02,
+    "body_pt": 10,
+    "leading": 1.5
+  },
+  "shape": {
+    "device": "diagonal",
+    "angle": 32,
+    "size": 0.35,
+    "tone": "dark"
+  },
+  "grid": {
+    "margin_mm": 14,
+    "columns": 2,
+    "gutter_mm": 5
+  },
+  "cover": {
+    "variant": "diagonal",
+    "align": "left",
+    "tone": "dark",
+    "photo_ratio": 0.85
+  },
+  "furniture": {
+    "head": "caps",
+    "foot": "number",
+    "section": "numbered"
+  },
+  "facts": "table",
+  "gallery": "feature",
+  "radius_mm": 0
+}
+```
+
+**B: historic villa, corporate diagonal in sage (Vicus Group, Leipzig)**
+
+```json
+{
+  "version": 1,
+  "seed": "ref-b",
+  "name": "Sage diagonal, condensed",
+  "palette": {
+    "ink": "#3E4A4B",
+    "paper": "#FFFFFF",
+    "panel": "#EDEFF0",
+    "accent": "#5F7577",
+    "dark": "#5F7577"
+  },
+  "type": {
+    "heading": "fira-condensed",
+    "body": "fira-condensed",
+    "scale": 1.28,
+    "heading_weight": 500,
+    "heading_case": "none",
+    "tracking": 0.0,
+    "body_pt": 10,
+    "leading": 1.5
+  },
+  "shape": {
+    "device": "diagonal",
+    "angle": 35,
+    "size": 0.38,
+    "tone": "dark"
+  },
+  "grid": {
+    "margin_mm": 14,
+    "columns": 2,
+    "gutter_mm": 5
+  },
+  "cover": {
+    "variant": "diagonal",
+    "align": "left",
+    "tone": "dark",
+    "photo_ratio": 0.88
+  },
+  "furniture": {
+    "head": "caps",
+    "foot": "number",
+    "section": "numbered"
+  },
+  "facts": "table",
+  "gallery": "grid",
+  "radius_mm": 0
+}
+```
+
+**C: luxury residential, editorial overlap (INNfinity, Schwaz)**
+
+```json
+{
+  "version": 1,
+  "seed": "ref-c",
+  "name": "Forest overlap, condensed",
+  "palette": {
+    "ink": "#3D433D",
+    "paper": "#FFFFFF",
+    "panel": "#D7D8D6",
+    "accent": "#65776D",
+    "dark": "#3D433D"
+  },
+  "type": {
+    "heading": "barlow-condensed",
+    "body": "inter",
+    "scale": 1.4,
+    "heading_weight": 700,
+    "heading_case": "upper",
+    "tracking": 0.04,
+    "body_pt": 9.2,
+    "leading": 1.55
+  },
+  "shape": {
+    "device": "overlap",
+    "angle": 14,
+    "size": 0.3,
+    "tone": "panel"
+  },
+  "grid": {
+    "margin_mm": 15,
+    "columns": 1,
+    "gutter_mm": 6
+  },
+  "cover": {
+    "variant": "overlap",
+    "align": "left",
+    "tone": "dark",
+    "photo_ratio": 0.72
+  },
+  "furniture": {
+    "head": "none",
+    "foot": "number",
+    "section": "ghost"
+  },
+  "facts": "cards",
+  "gallery": "stagger",
+  "radius_mm": 0
+}
+```
+
+**D: quiet neutral listing deck (template mood board)**
+
+```json
+{
+  "version": 1,
+  "seed": "ref-d",
+  "name": "Greige clean, geometric",
+  "palette": {
+    "ink": "#2B2622",
+    "paper": "#F4EFE8",
+    "panel": "#E6DED3",
+    "accent": "#8A6F58",
+    "dark": "#3A322C"
+  },
+  "type": {
+    "heading": "poppins",
+    "body": "poppins",
+    "scale": 1.35,
+    "heading_weight": 300,
+    "heading_case": "none",
+    "tracking": -0.01,
+    "body_pt": 9.4,
+    "leading": 1.6
+  },
+  "shape": {
+    "device": "none",
+    "angle": 20,
+    "size": 0.2,
+    "tone": "panel"
+  },
+  "grid": {
+    "margin_mm": 18,
+    "columns": 1,
+    "gutter_mm": 6
+  },
+  "cover": {
+    "variant": "masthead",
+    "align": "left",
+    "tone": "paper",
+    "photo_ratio": 0.62
+  },
+  "furniture": {
+    "head": "minimal",
+    "foot": "none",
+    "section": "numbered"
+  },
+  "facts": "columns",
+  "gallery": "feature",
+  "radius_mm": 0
+}
+```
+

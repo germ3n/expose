@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { ExposeModel } from "@/lib/expose/model";
 import { getFontPair } from "@/lib/expose/font-pairs";
+import { designCssVars } from "@/lib/expose/design";
 import "./expose.css";
 
 /**
@@ -33,9 +34,10 @@ export function ExposeScope({
     "--x-on-secondary": c.onSecondary,
     "--x-font-heading": `var(${pair.headingVar}), "${pair.heading}", ${pair.headingFallback}`,
     "--x-font-body": `var(${pair.bodyVar}), "${pair.body}", sans-serif`,
+    ...(model.design ? designCssVars(model.design) : {}),
   } as CSSProperties;
   return (
-    <div className={`xp-doc ${className ?? ""}`} data-mode={mode} style={style} {...(appChrome ? { "data-app-chrome": "" } : {})}>
+    <div className={`xp-doc ${model.design ? "xp-designed" : ""} ${className ?? ""}`} data-mode={mode} style={style} {...(appChrome ? { "data-app-chrome": "" } : {})}>
       {children}
     </div>
   );
