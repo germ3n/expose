@@ -11,8 +11,8 @@
     }
   },
   "meta": {
-    "homeTitle": "expose.ai – Dosieres inmobiliarios en minutos",
-    "homeDescription": "Suba sus datos del inmueble en PDF. expose.ai lo lee todo, analiza la ubicación, redacta los textos y diseña un dosier de alta calidad con su imagen de marca.",
+    "homeTitle": "Crear dosieres inmobiliarios en minutos – expose.ai",
+    "homeDescription": "Convierta sus datos del inmueble en un dosier: expose.ai los lee, analiza la ubicación, redacta los textos y lo diseña con su marca. Primer dosier gratis.",
     "loginTitle": "Iniciar sesión",
     "registerTitle": "Crear cuenta",
     "forgotTitle": "Contraseña olvidada",
@@ -242,6 +242,8 @@
     "plan": {
       "noneTitle": "Compra individual: 30 € netos por dosier",
       "noneText": "Solo paga al descargar. Para una comercialización regular compensa un plan con cupo mensual.",
+      "freeTitle": "Tu primer dosier es gratis",
+      "freeText": "Crea y descarga un dosier sin coste. Después pagas por dosier (30 € netos) o eliges un plan con cupo mensual.",
       "compare": "Ver planes",
       "title": "Su plan: {plan}",
       "renews": "Se renueva el {date}",
@@ -637,6 +639,10 @@
         "paidToast": "Pago realizado.",
         "cancelledToast": "Se ha cancelado el pago.",
         "quotaUsed": "Se ha consumido un dosier de su cupo.",
+        "freeTitle": "Tu primer dosier es gratis",
+        "freeText": "Este dosier corre de nuestra cuenta. Después, cada dosier cuesta 30 € netos, o puedes elegir un plan.",
+        "useFree": "Usar mi dosier gratis",
+        "freeUsed": "Dosier gratis utilizado. Ya puedes descargarlo.",
         "lockedTitle": "Bloqueado",
         "lockedText": "Este dosier se ha descargado y ya no se puede editar. Puede descargarlo de nuevo cuantas veces quiera.",
         "duplicate": "Duplicar como nuevo borrador",

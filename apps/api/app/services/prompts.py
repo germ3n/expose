@@ -4,7 +4,8 @@ from string import Template
 
 from app.config import get_settings
 
-PROMPT_VERSIONS = {"system": "v1", "object": "v1", "location": "v1", "extract": "v1"}
+# system/object v2: premium exposé voice from brochure.md section 6 (concrete, short paragraphs, claim line)
+PROMPT_VERSIONS = {"system": "v2", "object": "v2", "location": "v1", "extract": "v1"}
 LANGUAGE_NAMES = {"de": "German", "en": "English", "es": "Spanish"}
 TONES = {
     "minimal": "clear, sober and concise",

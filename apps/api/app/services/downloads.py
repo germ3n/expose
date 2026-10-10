@@ -56,11 +56,14 @@ def download(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
         db.commit()
         return pdf, filename
 
-    via_plan = False
+    via_plan = via_free = False
     if e.status != "purchased":
-        if not billing.quota_available(db, user.id):
+        if billing.quota_available(db, user.id):
+            via_plan = True
+        elif billing.free_remaining(db, user.id) > 0:
+            via_free = True
+        else:
             raise ApiError(402, "payment_required")
-        via_plan = True
     missing = regions.missing_required(e.data or {}, e.region)
     if missing:
         raise ApiError(422, "missing_required_fields", fields={k: "required" for k in missing})
@@ -69,10 +72,13 @@ def download(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
     if via_plan and not billing.consume_quota(db, user.id):
         db.rollback()
         raise ApiError(402, "payment_required")
+    if via_free and not billing.consume_free(db, user.id):
+        db.rollback()
+        raise ApiError(402, "payment_required")
     _store(db, e, pdf)
     now = utcnow()
-    if via_plan:
-        e.paid_with_plan = True
+    if via_plan or via_free:
+        e.paid_with_plan = via_plan
         e.purchased_at = now
     e.status = "downloaded"
     e.first_downloaded_at = now

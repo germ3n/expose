@@ -13,8 +13,8 @@
 
 /* Font families come from next/font (see lib/fonts.ts). */
 :root {
-  --font-display: var(--font-plus-jakarta), "Helvetica Neue", Arial, sans-serif;
-  --font-text: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-poppins), "Helvetica Neue", Arial, sans-serif;
+  --font-text: var(--font-poppins), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* shadcn theme variables -> brand tokens */

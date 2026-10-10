@@ -2,6 +2,7 @@ import type { ExposeModel } from "@/lib/expose/model";
 import { ExposePage } from "../ExposePage";
 import { Photo } from "../Photo";
 import { BrokerMark } from "../BrokerMark";
+import { Heading } from "../Heading";
 
 interface Props {
   model: ExposeModel;
@@ -29,7 +30,7 @@ export function ContactPage({ model, pageNo, total, watermark }: Props) {
             </div>
           ) : null}
           <div style={{ display: "flex", flexDirection: "column", gap: "2mm" }}>
-            <h2 className="xp-title">{brand.name || brand.company || tx("misc.no_data")}</h2>
+            <Heading as="h2" className="xp-title">{brand.name || brand.company || tx("misc.no_data")}</Heading>
             {brand.name && brand.company ? <p style={{ color: "var(--x-muted)", fontSize: "12pt" }}>{brand.company}</p> : null}
           </div>
         </div>

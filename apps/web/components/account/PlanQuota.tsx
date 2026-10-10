@@ -15,6 +15,20 @@ export function PlanQuota({ user }: { user: User }) {
   const locale = useLocale() as Locale;
   const plan = user.plan;
 
+  if (!plan && (user.free_exposes_remaining ?? 0) > 0) {
+    return (
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-sand-100 p-5">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-lg">{t("freeTitle")}</h2>
+          <p className="max-w-xl text-sm text-neutral-700">{t("freeText")}</p>
+        </div>
+        <Link href="/billing" className={cn(buttonVariants({ variant: "outline" }))}>
+          {t("compare")}
+        </Link>
+      </section>
+    );
+  }
+
   if (!plan) {
     return (
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-sand-100 p-5">

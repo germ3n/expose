@@ -11,8 +11,8 @@
     }
   },
   "meta": {
-    "homeTitle": "expose.ai – Immobilien-Exposés in Minuten",
-    "homeDescription": "Laden Sie Ihre Objektdaten als PDF hoch. expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding.",
+    "homeTitle": "Immobilien-Exposé erstellen in Minuten – expose.ai",
+    "homeDescription": "Exposé aus Objektdaten: PDF hochladen, expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet es in Ihrem Branding. Erstes Exposé gratis.",
     "loginTitle": "Anmelden",
     "registerTitle": "Konto erstellen",
     "forgotTitle": "Passwort vergessen",
@@ -242,6 +242,8 @@
     "plan": {
       "noneTitle": "Einzelkauf: 30 € netto pro Exposé",
       "noneText": "Sie zahlen erst beim Download. Für regelmäßige Vermarktung lohnt sich ein Abo mit monatlichem Kontingent.",
+      "freeTitle": "Ihr erstes Exposé ist kostenlos",
+      "freeText": "Erstellen und laden Sie ein Exposé kostenlos herunter. Danach zahlen Sie pro Exposé (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
       "compare": "Abos ansehen",
       "title": "Ihr Tarif: {plan}",
       "renews": "Verlängert sich am {date}",
@@ -637,6 +639,10 @@
         "paidToast": "Zahlung erfolgreich.",
         "cancelledToast": "Die Zahlung wurde abgebrochen.",
         "quotaUsed": "Ein Exposé aus Ihrem Kontingent wurde verbraucht.",
+        "freeTitle": "Ihr erstes Exposé ist kostenlos",
+        "freeText": "Dieses Exposé schenken wir Ihnen. Danach kostet jedes Exposé 30 € netto, oder Sie wählen ein Abo.",
+        "useFree": "Kostenloses Exposé einlösen",
+        "freeUsed": "Kostenloses Exposé eingelöst. Sie können es jetzt herunterladen.",
         "lockedTitle": "Gesperrt",
         "lockedText": "Dieses Exposé wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können es beliebig oft erneut herunterladen.",
         "duplicate": "Als neuen Entwurf duplizieren",

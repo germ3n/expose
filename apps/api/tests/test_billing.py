@@ -64,7 +64,7 @@ def test_checkout_uses_net_price_and_tax_params(client, user, monkeypatch):
     get_integrations().stripe = gw
     e = create_expose(client, DE_FULL)
     r = client.post(f"/api/exposes/{e['id']}/checkout")
-    assert r.json() == {"url": Sess.url, "paid_with_plan": False}
+    assert r.json() == {"url": Sess.url, "paid_with_plan": False, "free": False}
     assert captured["mode"] == "payment" and captured["automatic_tax"] == {"enabled": True}
     assert captured["tax_id_collection"] == {"enabled": True}
     assert captured["metadata"]["expose_id"] == e["id"]
@@ -137,7 +137,7 @@ def test_subscription_mirrored_and_quota(client, user):
 
     e1 = create_expose(client, DE_FULL)
     r = client.post(f"/api/exposes/{e1['id']}/checkout")
-    assert r.json() == {"url": None, "paid_with_plan": True}
+    assert r.json() == {"url": None, "paid_with_plan": True, "free": False}
     assert client.get("/api/auth/me").json()["plan"]["quota_used"] == 1
     assert client.post(f"/api/exposes/{e1['id']}/download").status_code == 200
     assert client.get("/api/auth/me").json()["plan"]["quota_used"] == 1  # download of a plan-paid expose is free

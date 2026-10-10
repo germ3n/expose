@@ -35,6 +35,7 @@ def fresh_env(tmp_path):
     """Fresh DB (SQLite file, or TEST_DATABASE_URL e.g. MySQL), fresh storage, fresh fakes for every test."""
     os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{tmp_path}/t.db"
     os.environ["STORAGE_LOCAL_DIR"] = str(tmp_path / "storage")
+    os.environ["FREE_EXPOSES_PER_USER"] = "0"  # payment tests assume the first exposé is paid; test_free_expose.py opts in
     get_settings.cache_clear()
     reset_db_caches()
     set_integrations(None)

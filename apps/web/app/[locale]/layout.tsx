@@ -5,9 +5,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
+import { MotionProvider } from "@/components/common/Reveal";
 import { Providers } from "@/components/common/Providers";
 import { Analytics } from "@/components/common/Analytics";
-import { localizedMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -18,9 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
+  // Site-wide defaults only. Canonical/hreflang/OG per page come from localizedMetadata() in each page,
+  // so a page without its own metadata never canonicalizes to the home page.
   return {
-    ...localizedMetadata({ locale, title: t("homeTitle"), description: t("homeDescription") }),
-    title: { default: t("homeTitle"), template: `%s · expose.ai` },
+    metadataBase: new URL(siteConfig.domain),
+    title: { default: t("homeTitle"), template: `%s · ${siteConfig.name}` },
+    description: t("homeDescription"),
   };
 }
 
@@ -46,7 +50,9 @@ export default async function LocaleLayout({
           {t("skipToContent")}
         </a>
         <NextIntlClientProvider>
-          <Providers>{children}</Providers>
+          <Providers>
+            <MotionProvider>{children}</MotionProvider>
+          </Providers>
           <Analytics />
         </NextIntlClientProvider>
       </body>

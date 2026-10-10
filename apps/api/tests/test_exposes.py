@@ -165,8 +165,11 @@ def test_texts_generation_languages_and_manual_protection(client, user):
 def test_prompts_forbid_invented_facts():
     from pathlib import Path
 
-    system = (Path(__file__).resolve().parent.parent / "prompts" / "system.v1.md").read_text()
+    from app.services.prompts import PROMPT_VERSIONS
+
+    system = (Path(__file__).resolve().parent.parent / "prompts" / f"system.{PROMPT_VERSIONS['system']}.md").read_text()
     assert "Do not invent" in system and "ONLY the facts" in system
+    assert "premium exposé voice" in system
 
 
 def test_files_order_cover_and_delete(client, user):

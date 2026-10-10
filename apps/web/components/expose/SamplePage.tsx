@@ -5,6 +5,7 @@ import type { Locale, Palette, LayoutStyle } from "@/lib/types";
 import { sampleExpose, styleDefaults, DEMO_BRAND } from "@/lib/demo/sample";
 import { buildExposeModel, type PageKind } from "@/lib/expose/model";
 import { ExposeScope } from "./ExposeScope";
+import { DemoProvider } from "./Heading";
 import { ScaledPage } from "./ScaledPage";
 import { renderPage } from "./renderPage";
 
@@ -37,8 +38,10 @@ export function SamplePage({
   }, [layout, palette, fonts, language]);
   const index = Math.max(0, model.pages.findIndex((p) => p.kind === kind));
   return (
-    <ExposeScope model={model} mode="screen" className={className}>
-      <ScaledPage shadow={shadow}>{renderPage(model, model.pages[index], index, { watermark: false })}</ScaledPage>
-    </ExposeScope>
+    <DemoProvider value>
+      <ExposeScope model={model} mode="screen" className={className}>
+        <ScaledPage shadow={shadow}>{renderPage(model, model.pages[index], index, { watermark: false })}</ScaledPage>
+      </ExposeScope>
+    </DemoProvider>
   );
 }

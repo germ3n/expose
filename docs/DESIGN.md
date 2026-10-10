@@ -19,7 +19,7 @@ Dieses Dokument ist die **Stil-Analyse der Referenz**. Verbindlich für expose.a
 Wo die Gumloop-Werte unten von den Tokens abweichen, **gelten die Tokens**. Die wichtigsten Unterschiede:
 
 - **Eigene Farben:** Ink `#141518`, Papier `#FFFFFF`, Sand `#F4EFE6`, Signaturfarbe **Ziegel `#E9562C`**. Gumloops bunte Akzentpalette wird nicht übernommen.
-- **Schriften:** Plus Jakarta Sans (Display), Geist (Text/UI), Geist Mono (Daten).
+- **Schriften:** Poppins (Display und Text/UI), Geist Mono (Daten).
 - **Abstände:** festes 4-px-System (`--space-*`).
 - **Fokusring:** Ziegel statt Blau.
 - Die monochrome UI-Logik, Haarlinien, leisen Schatten und Radien bleiben wie unten beschrieben.
@@ -98,7 +98,7 @@ Statusfarben folgen demselben Prinzip: kleiner Punkt (8 px) + Text, z. B. Grün 
 | Rolle | Schrift | Charakter |
 |---|---|---|
 | Display / Headlines | **Gellix** (Medium 500) | Geometrische Grotesk mit runden, freundlichen Formen und markantem „g“ |
-| UI / Fließtext | **Geist Sans** (400 / 500) | Neutrale, technische Grotesk, sehr gut lesbar in kleinen Größen |
+| UI / Fließtext | **Poppins** (400 / 500) | Moderne, geometrische Grotesk, klar und freundlich |
 | Daten / Datum / Code | **Geist Mono** (300 / 500) | Für Zahlen, Datumsangaben („OCT 6, 2026“), Tags |
 
 Gellix ist eine kommerzielle Schrift (Lizenz nötig). Geist Sans und Geist Mono sind frei verfügbar (OFL).
@@ -107,8 +107,8 @@ Gellix ist eine kommerzielle Schrift (Lizenz nötig). Geist Sans und Geist Mono 
 
 | Rolle | Schrift | Lizenz |
 |---|---|---|
-| Display / Headlines | **Plus Jakarta Sans** (Medium 500) | OFL, Google Fonts |
-| UI / Fließtext | **Geist Sans** (400 / 500) | OFL |
+| Display / Headlines | **Poppins** (Medium 500 / SemiBold 600) | OFL, Google Fonts |
+| UI / Fließtext | **Poppins** (Regular 400 / Medium 500) | OFL |
 | Daten / Datum / Zahlen | **Geist Mono** (300 / 500) | OFL |
 
 **Warum Plus Jakarta Sans statt Gellix:** Im direkten Vergleich mit dem Gumloop-Hero kommt sie Gellix am nächsten: zweistöckiges „a“, einstöckiges, rundes „g“, offene Rundungen und eine leicht breite, freundliche Proportion. Getestet wurden außerdem Figtree, Outfit, Urbanist, Manrope, Onest, Instrument Sans und Albert Sans.

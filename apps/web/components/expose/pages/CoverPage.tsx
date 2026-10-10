@@ -4,6 +4,7 @@ import { Photo } from "../Photo";
 import { FactRow } from "../FactRow";
 import { PriceBlock } from "../PriceBlock";
 import { BrokerMark } from "../BrokerMark";
+import { Heading } from "../Heading";
 
 interface Props {
   model: ExposeModel;
@@ -32,7 +33,7 @@ export function CoverPage({ model, pageNo, total, watermark }: Props) {
           </div>
           <div className="xp-cover-body">
             {place ? <span className="xp-eyebrow">{place}</span> : null}
-            <h1 className="xp-cover-title">{title}</h1>
+            <Heading as="h1" className="xp-cover-title">{title}</Heading>
             <PriceBlock model={model} />
             <FactRow facts={coverFacts} />
           </div>
@@ -47,7 +48,7 @@ export function CoverPage({ model, pageNo, total, watermark }: Props) {
         <div className="xp-cover">
           <div className="xp-cover-block">
             <span className="xp-eyebrow">{model.marketingLabel}</span>
-            <h1 className="xp-cover-title">{title}</h1>
+            <Heading as="h1" className="xp-cover-title">{title}</Heading>
           </div>
           <div className="xp-cover-photo">
             <Photo src={model.coverUrl} />
@@ -81,7 +82,7 @@ export function CoverPage({ model, pageNo, total, watermark }: Props) {
               {model.marketingLabel}
               {place ? ` · ${place}` : ""}
             </span>
-            <h1 className="xp-cover-title">{title}</h1>
+            <Heading as="h1" className="xp-cover-title">{title}</Heading>
             <div className="xp-rule" />
             <PriceBlock model={model} showLabel={false} />
             <FactRow facts={coverFacts} />
@@ -107,7 +108,7 @@ export function CoverPage({ model, pageNo, total, watermark }: Props) {
               {model.marketingLabel}
               {place ? ` · ${place}` : ""}
             </span>
-            <h1 className="xp-cover-title">{title}</h1>
+            <Heading as="h1" className="xp-cover-title">{title}</Heading>
           </div>
           <div className="xp-cover-meta">
             <div style={{ display: "flex", flexDirection: "column", gap: "4mm" }}>

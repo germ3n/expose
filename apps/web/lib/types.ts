@@ -30,6 +30,8 @@ export interface User {
   has_password: boolean;
   email_verified: boolean;
   plan: UserPlan | null;
+  /** Lifetime free exposés left (used after plan quota, before paying). */
+  free_exposes_remaining?: number;
 }
 
 export interface Palette {
@@ -257,6 +259,8 @@ export interface Invoice {
 export interface CheckoutResult {
   url: string | null;
   paid_with_plan?: boolean;
+  /** Covered by the user's free exposé. */
+  free?: boolean;
 }
 
 export interface ApiErrorBody {

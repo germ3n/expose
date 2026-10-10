@@ -234,7 +234,7 @@ def location_out(db: Session, e: Expose, *, public: bool = False) -> LocationRes
 def can_download(db: Session, e: Expose) -> bool:
     if e.status in ("purchased", "downloaded"):
         return True
-    return billing.quota_available(db, e.user_id)
+    return billing.can_pay_without_checkout(db, e.user_id)
 
 
 def to_out(db: Session, e: Expose, *, public: bool = False, url_suffix: str = "") -> ExposeOut:

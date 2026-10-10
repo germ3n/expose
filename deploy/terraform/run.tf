@@ -8,6 +8,10 @@ locals {
   public_url = "https://${var.domain}"
   cloudsql   = google_sql_database_instance.main.connection_name
 
+  # Cloud Run reads a secret's "latest" version only when an instance starts. Putting a fingerprint of the current
+  # secret versions on the revision template makes every secret change roll out a new revision.
+  secrets_revision = substr(sha256(join(",", [for k, v in google_secret_manager_secret_version.app : "${k}:${v.version}"])), 0, 12)
+
   # env shared by api, worker and jobs (the API adds WORKER_URL itself; the worker cannot reference its own URL)
   backend_env = merge(
     {
@@ -41,6 +45,7 @@ resource "google_cloud_run_v2_service" "api" {
   deletion_protection = false
 
   template {
+    labels                           = { secrets = local.secrets_revision }
     service_account                  = google_service_account.api.email
     max_instance_request_concurrency = 40
     timeout                          = "120s" # PDF download renders synchronously via the worker
@@ -101,6 +106,7 @@ resource "google_cloud_run_v2_service" "worker" {
   deletion_protection = false
 
   template {
+    labels                           = { secrets = local.secrets_revision }
     service_account                  = google_service_account.worker.email
     max_instance_request_concurrency = 4
     timeout                          = "900s"

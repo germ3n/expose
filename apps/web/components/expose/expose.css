@@ -58,7 +58,8 @@
 .xp-h,
 .xp-doc h1,
 .xp-doc h2,
-.xp-doc h3 {
+.xp-doc h3,
+.xp-doc div:where([data-xp-h]) {
   font-family: var(--x-font-heading);
   letter-spacing: normal;
   margin: 0;
@@ -385,7 +386,8 @@
   gap: 5mm 10mm;
 }
 
-.xp-cat h3 {
+.xp-cat h3,
+.xp-cat div:where([data-xp-h="h3"]) {
   font-family: var(--x-font-body);
   font-size: 8pt;
   letter-spacing: 0.1em;
@@ -458,7 +460,8 @@
   gap: 3mm;
 }
 
-.xp-block h2 {
+.xp-block h2,
+.xp-block div:where([data-xp-h="h2"]) {
   font-size: 13pt;
 }
 

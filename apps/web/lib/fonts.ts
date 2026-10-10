@@ -1,6 +1,5 @@
 import {
-  Plus_Jakarta_Sans,
-  Geist,
+  Poppins,
   Geist_Mono,
   Playfair_Display,
   Source_Sans_3,
@@ -17,16 +16,15 @@ import {
 } from "next/font/google";
 
 /**
- * Platform UI fonts (DESIGN.md): Plus Jakarta Sans for display, Geist for text/data.
+ * Platform UI fonts (DESIGN.md): Poppins for display and text, Geist Mono for data.
  * The "latin" subset covers ä ö ü ß ñ ¿ ¡ and the Spanish accents.
  */
-const plusJakarta = Plus_Jakarta_Sans({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  weight: ["300", "400", "500", "600"],
+  variable: "--font-poppins",
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 /**
@@ -55,8 +53,7 @@ const lato = Lato({ subsets: ["latin"], display: "swap", preload: false, variabl
 
 /** All font CSS-variable classes, to be put on <html>. */
 export const fontVariables = [
-  plusJakarta,
-  geist,
+  poppins,
   geistMono,
   playfair,
   sourceSans,

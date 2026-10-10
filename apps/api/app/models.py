@@ -23,6 +23,7 @@ class User(Base):
     stripe_customer_id: Mapped[str | None] = mapped_column(String(64), unique=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     last_login_at: Mapped[datetime | None] = mapped_column(UTCDateTime, index=True)
+    free_exposes_used: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
 
 class OAuthIdentity(Base):

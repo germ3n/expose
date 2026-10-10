@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { animate, useInView } from "motion/react";
 import { useTranslations } from "next-intl";
 import { MoveHorizontal } from "lucide-react";
 import { SamplePage } from "@/components/expose/SamplePage";
@@ -12,10 +13,30 @@ const ROWS = ["r1", "r2", "r3", "r4", "r5", "r6"] as const;
 export function BeforeAfter() {
   const t = useTranslations("landing.beforeAfter");
   const [pos, setPos] = useState(50);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const autoplay = useRef<ReturnType<typeof animate> | null>(null);
+  const inView = useInView(stageRef, { amount: 0.5, once: true });
+
+  /** Once the section is on screen the divider sweeps right, left, back to the middle (~3 s). */
+  useEffect(() => {
+    if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    autoplay.current = animate(0, 1, {
+      duration: 3,
+      delay: 0.5,
+      ease: "easeInOut",
+      onUpdate: (v) => setPos(50 + 30 * Math.sin(v * Math.PI * 2)),
+    });
+    return () => autoplay.current?.stop();
+  }, [inView]);
+  const stopAutoplay = () => autoplay.current?.stop();
+
   return (
     <Section id="vergleich" tone="subtle">
       <SectionHead title={t("title")} center />
       <div
+        ref={stageRef}
+        onPointerDown={stopAutoplay}
+        onKeyDown={stopAutoplay}
         className="relative mx-auto aspect-[3/4] max-w-[1180px] overflow-hidden rounded-xl bg-background shadow-md select-none sm:aspect-[16/10]"
         style={{ ["--pos" as string]: `${pos}%` }}
       >

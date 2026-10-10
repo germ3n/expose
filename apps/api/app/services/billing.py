@@ -85,6 +85,27 @@ def consume_quota(db: Session, user_id: str, now: datetime | None = None) -> boo
     return True
 
 
+def free_remaining(db: Session, user_id: str) -> int:
+    """Lifetime free exposés left (not tied to a plan)."""
+    user = db.get(User, user_id)
+    if user is None:
+        return 0
+    return max(get_settings().free_exposes_per_user - (user.free_exposes_used or 0), 0)
+
+
+def consume_free(db: Session, user_id: str) -> bool:
+    user = db.get(User, user_id, with_for_update=True)
+    if user is None or (user.free_exposes_used or 0) >= get_settings().free_exposes_per_user:
+        return False
+    user.free_exposes_used = (user.free_exposes_used or 0) + 1
+    return True
+
+
+def can_pay_without_checkout(db: Session, user_id: str, now: datetime | None = None) -> bool:
+    """Plan quota first (it expires monthly), then the lifetime free exposé."""
+    return quota_available(db, user_id, now) or free_remaining(db, user_id) > 0
+
+
 def plan_state(db: Session, user_id: str) -> PlanState | None:
     sub = repo.latest_subscription(db, user_id)
     if not sub or sub.status not in LIVE_STATUSES or not sub.plan:
@@ -140,6 +161,11 @@ def checkout_expose(db: Session, user: User, expose: Expose, missing: list[str])
         expose.purchased_at = utcnow()
         db.commit()
         return CheckoutOut(url=None, paid_with_plan=True)
+    if consume_free(db, user.id):
+        expose.status = "purchased"
+        expose.purchased_at = utcnow()
+        db.commit()
+        return CheckoutOut(url=None, paid_with_plan=False, free=True)
     cid = _customer(db, user)
     ret = _url(s.checkout_expose_return_path, locale=user.locale, expose_id=expose.id)
     sess = get_integrations().stripe.create_payment_checkout(

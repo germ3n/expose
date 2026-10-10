@@ -281,6 +281,7 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
       has_password: true,
       email_verified: false,
       plan: null,
+      free_exposes_remaining: 1,
     };
     store.users.set(user.id, user);
     store.profiles.set(user.id, defaultProfile(user.locale, user.region));
@@ -589,6 +590,12 @@ async function handleExpose(ctx: Ctx, method: string, id: string, rest: string):
       e.status = "purchased";
       recompute(e);
       return json({ url: null, paid_with_plan: true });
+    }
+    if ((user.free_exposes_remaining ?? 0) > 0) {
+      user.free_exposes_remaining = 0;
+      e.status = "purchased";
+      recompute(e);
+      return json({ url: null, paid_with_plan: false, free: true });
     }
     e.status = "purchased";
     recompute(e);

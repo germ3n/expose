@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Reveal, RevealWords } from "@/components/common/Reveal";
 
 /** Landing page section wrapper: consistent spacing, container and tone. */
 export function Section({
@@ -53,8 +54,14 @@ export function SectionHead({
           {eyebrow}
         </span>
       ) : null}
-      <h2 className="text-[clamp(30px,3.6vw,48px)] leading-[1.06] tracking-[-0.025em]">{title}</h2>
-      {lead ? <p className={cn("max-w-[56ch] text-lg", inverse ? "text-neutral-0/70" : "text-neutral-600")}>{lead}</p> : null}
+      <h2 className="text-[clamp(30px,3.6vw,48px)] leading-[1.06] tracking-[-0.025em]">
+        <RevealWords text={title} />
+      </h2>
+      {lead ? (
+        <Reveal delay={0.25}>
+          <p className={cn("max-w-[56ch] text-lg", inverse ? "text-neutral-0/70" : "text-neutral-600")}>{lead}</p>
+        </Reveal>
+      ) : null}
     </div>
   );
 }

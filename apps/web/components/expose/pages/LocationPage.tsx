@@ -3,6 +3,7 @@ import { CATEGORY_COLOR_VAR } from "@/lib/categories";
 import { ExposePage } from "../ExposePage";
 import { ExposeMap } from "../ExposeMap";
 import { SectionHead } from "./SectionHead";
+import { Heading } from "../Heading";
 
 interface Props {
   model: ExposeModel;
@@ -37,10 +38,10 @@ export function LocationPage({ model, pageNo, total, watermark, region }: Props)
         <div className="xp-cats">
           {model.locationGroups.map((g) => (
             <div key={g.key} className="xp-cat">
-              <h3>
+              <Heading as="h3">
                 <span className="xp-dot" style={{ background: CATEGORY_COLOR_VAR[g.key] }} />
                 {g.label}
-              </h3>
+              </Heading>
               <ul>
                 {g.items.map((i, idx) => (
                   <li key={idx}>

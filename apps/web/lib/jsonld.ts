@@ -1,0 +1,78 @@
+import type { Locale } from "@/i18n/routing";
+import { absoluteUrl } from "./seo";
+import { siteConfig } from "./site-config";
+
+type Json = Record<string, unknown>;
+
+const site = () => siteConfig.domain.replace(/\/$/, "");
+
+/** Organization + WebSite (one @graph so the entities reference each other). */
+export function siteGraph(locale: Locale, description: string): Json {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": `${site()}/#organization`, name: siteConfig.name, url: site() },
+      {
+        "@type": "WebSite",
+        "@id": `${site()}/#website`,
+        url: absoluteUrl(locale),
+        name: siteConfig.name,
+        description,
+        inLanguage: locale,
+        publisher: { "@id": `${site()}/#organization` },
+      },
+    ],
+  };
+}
+
+/** The product, with the real single-purchase price (net). No ratings: we have no real review data. */
+export function softwareApplication(locale: Locale, name: string, description: string): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    description,
+    url: absoluteUrl(locale),
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: locale,
+    offers: {
+      "@type": "Offer",
+      price: String(siteConfig.singlePriceNet),
+      priceCurrency: "EUR",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: String(siteConfig.singlePriceNet),
+        priceCurrency: "EUR",
+        valueAddedTaxIncluded: false,
+      },
+      url: absoluteUrl(locale, "/#pricing"),
+    },
+  };
+}
+
+/** FAQPage: must mirror the visible FAQ section 1:1. */
+export function faqPage(items: { q: string; a: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((i) => ({
+      "@type": "Question",
+      name: i.q,
+      acceptedAnswer: { "@type": "Answer", text: i.a },
+    })),
+  };
+}
+
+export function breadcrumbs(locale: Locale, trail: { name: string; path: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: absoluteUrl(locale, t.path),
+    })),
+  };
+}

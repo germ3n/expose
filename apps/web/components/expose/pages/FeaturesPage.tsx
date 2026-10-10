@@ -1,6 +1,7 @@
 import type { ExposeModel } from "@/lib/expose/model";
 import { ExposePage } from "../ExposePage";
 import { SectionHead } from "./SectionHead";
+import { Heading } from "../Heading";
 
 interface Props {
   model: ExposeModel;
@@ -23,7 +24,7 @@ export function FeaturesPage({ model, pageNo, total, watermark }: Props) {
       ) : null}
       {model.extra.length > 0 ? (
         <div className="xp-block">
-          <h2>{tx("sections.details")}</h2>
+          <Heading as="h2">{tx("sections.details")}</Heading>
           <dl className="xp-facts" style={{ margin: 0 }}>
             {model.extra.map((f) => (
               <div key={f.key} className="xp-fact">

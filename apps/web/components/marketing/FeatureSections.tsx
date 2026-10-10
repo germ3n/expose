@@ -1,20 +1,21 @@
 import { useTranslations } from "next-intl";
 import { Check, FileText } from "lucide-react";
 import { SamplePage } from "@/components/expose/SamplePage";
-import { DEMO_LOCATION } from "@/lib/demo/sample";
 import { CATEGORY_COLOR_VAR } from "@/lib/categories";
+import { RevealArticle, RevealItem } from "@/components/common/Reveal";
+import { LocationDots } from "./LocationDots";
 import { FONT_PAIRS } from "@/lib/expose/font-pairs";
 import { PALETTE_PRESETS } from "@/lib/expose/palette";
 import { Section, SectionHead } from "./Section";
 
 function Cell({ id, title, headline, text, className, children }: { id: string; title: string; headline: string; text: string; className?: string; children: React.ReactNode }) {
   return (
-    <article id={id} className={`flex flex-col gap-4 overflow-hidden rounded-xl bg-neutral-50 p-7 ${className ?? ""}`}>
+    <RevealArticle id={id} className={`flex flex-col gap-4 overflow-hidden rounded-xl bg-neutral-50 p-7 ${className ?? ""}`}>
       <span className="font-mono text-[11px] tracking-[0.08em] text-neutral-500 uppercase">{title}</span>
       <h3 className="text-[22px] leading-tight tracking-[-0.02em]">{headline}</h3>
       <p className="max-w-[46ch] text-[15px] text-neutral-600">{text}</p>
       <div className="mt-auto pt-3">{children}</div>
-    </article>
+    </RevealArticle>
   );
 }
 
@@ -47,31 +48,16 @@ export function FeatureSections() {
         </Cell>
         <Cell id="f-location" title={t("location.title")} headline={t("location.headline")} text={t("location.text")} className="lg:col-span-3">
           <div className="grid gap-3 sm:grid-cols-[1.3fr_1fr]">
-            <div className="relative aspect-[16/11] overflow-hidden rounded-lg bg-sand-100 shadow-sm">
-              {DEMO_LOCATION.categories.flatMap((c, ci) =>
-                c.items.map((it, ii) => (
-                  <span
-                    key={`${ci}-${ii}`}
-                    className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] border-background shadow-sm"
-                    style={{
-                      background: CATEGORY_COLOR_VAR[c.key],
-                      left: `${50 + ((it.lng ?? 0) - DEMO_LOCATION.lng) * 6000}%`,
-                      top: `${50 - ((it.lat ?? 0) - DEMO_LOCATION.lat) * 9000}%`,
-                    }}
-                  />
-                )),
-              )}
-              <span className="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-background bg-neutral-950 shadow-md" />
-            </div>
+            <LocationDots />
             <ul className="flex flex-col text-sm">
               {(["l1", "l2", "l3", "l4"] as const).map((k, i) => (
-                <li key={k} className="flex items-center justify-between gap-3 border-b border-border py-2 last:border-0">
+                <RevealItem key={k} index={i + 1} className="flex items-center justify-between gap-3 border-b border-border py-2 last:border-0">
                   <span className="flex items-center gap-2">
                     <span className="size-2.5 rounded-full" style={{ background: CATEGORY_COLOR_VAR[(["transit", "shopping", "education", "nature"] as const)[i]] }} />
                     {tc(`${k}.k`)}
                   </span>
                   <span className="font-mono text-xs text-neutral-500">{tc(`${k}.v`)}</span>
-                </li>
+                </RevealItem>
               ))}
             </ul>
           </div>

@@ -172,4 +172,5 @@ def user_out(db: Session, user: User) -> UserOut:
     return UserOut(
         id=user.id, email=user.email, locale=user.locale, region=user.region,  # type: ignore[arg-type]
         has_password=user.password_hash is not None, email_verified=user.email_verified_at is not None, plan=plan,
+        free_exposes_remaining=billing.free_remaining(db, user.id),
     )

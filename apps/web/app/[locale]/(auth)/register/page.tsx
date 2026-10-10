@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/routing";
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return localizedMetadata({ locale, path: "/register", title: t("registerTitle"), description: t("homeDescription") });
+  return localizedMetadata({ locale, path: "/register", title: t("registerTitle"), description: t("homeDescription"), noindex: true });
 }
 
 export default async function RegisterPage({

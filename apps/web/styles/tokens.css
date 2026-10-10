@@ -79,8 +79,8 @@
   --focus-ring: var(--ziegel-500);
 
   /* ---------- Typografie ---------- */
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-text: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
   --text-display-2xl: 72px;  /* lh 1.0  ls -0.03em  w500  Social/Ads Hero */

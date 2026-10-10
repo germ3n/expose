@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Check, FileText } from "lucide-react";
 import { SamplePage } from "@/components/expose/SamplePage";
 import { LinkButton } from "@/components/common/LinkButton";
+import { Reveal, RevealWords } from "@/components/common/Reveal";
 import { StartCta } from "./StartCta";
 
 /** Hero: promise, CTAs, risk reversal and a stage showing the real template on demo data. */
@@ -16,14 +17,18 @@ export function Hero() {
             <span className="size-1.5 rounded-[1px] bg-ziegel-500" aria-hidden="true" />
             {t("eyebrow")}
           </span>
-          <h1 className="text-[clamp(36px,4.6vw,64px)] leading-[1.02] tracking-[-0.03em]">{t("title")}</h1>
-          <p className="max-w-[56ch] text-lg text-neutral-600">{t("subtitle")}</p>
-          <div className="flex flex-wrap gap-3">
+          <h1 className="text-[clamp(36px,4.6vw,64px)] leading-[1.02] tracking-[-0.03em]">
+            <RevealWords text={t("title")} />
+          </h1>
+          <Reveal delay={0.35}>
+            <p className="max-w-[56ch] text-lg text-neutral-600">{t("subtitle")}</p>
+          </Reveal>
+          <Reveal delay={0.5} className="flex flex-wrap gap-3">
             <StartCta label={t("ctaPrimary")} />
             <LinkButton href="/examples" size="lg" variant="outline">
               {t("ctaSecondary")}
             </LinkButton>
-          </div>
+          </Reveal>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-600">
             {micro.map((m) => (
               <li key={m} className="flex items-center gap-1.5">

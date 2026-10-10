@@ -11,8 +11,8 @@
     }
   },
   "meta": {
-    "homeTitle": "expose.ai – Property brochures in minutes",
-    "homeDescription": "Upload your property data as a PDF. expose.ai reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding.",
+    "homeTitle": "Create Property Brochures in Minutes – expose.ai",
+    "homeDescription": "Turn your property data PDF into a brochure: expose.ai reads it, analyses the location, writes the texts and designs it in your branding. First brochure free.",
     "loginTitle": "Sign in",
     "registerTitle": "Create account",
     "forgotTitle": "Forgot password",
@@ -242,6 +242,8 @@
     "plan": {
       "noneTitle": "Single purchase: €30 net per brochure",
       "noneText": "You only pay at download. For regular marketing, a plan with a monthly quota pays off.",
+      "freeTitle": "Your first brochure is free",
+      "freeText": "Create and download one brochure at no cost. After that you pay per brochure (€30 net) or choose a plan with a monthly quota.",
       "compare": "View plans",
       "title": "Your plan: {plan}",
       "renews": "Renews on {date}",
@@ -637,6 +639,10 @@
         "paidToast": "Payment successful.",
         "cancelledToast": "The payment was cancelled.",
         "quotaUsed": "One brochure from your quota has been used.",
+        "freeTitle": "Your first brochure is free",
+        "freeText": "This brochure is on us. After this one, each brochure costs €30 net, or you can pick a plan.",
+        "useFree": "Use my free brochure",
+        "freeUsed": "Free brochure used. You can download it now.",
         "lockedTitle": "Locked",
         "lockedText": "This brochure has been downloaded and can no longer be edited. You can download it again as often as you like.",
         "duplicate": "Duplicate as new draft",

@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { LocaleSwitcher } from "@/components/common/LocaleSwitcher";
+import { BrochureStack } from "./BrochureStack";
 
 /** Two-column frame for login/register: form on the left, product promise on the right. */
 export async function AuthShell({ children }: { children: ReactNode }) {
@@ -19,7 +20,7 @@ export async function AuthShell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
-      <aside className="relative hidden flex-col justify-center gap-8 overflow-hidden bg-sand-100 px-16 lg:flex">
+      <aside className="relative hidden flex-col justify-center gap-10 overflow-hidden bg-sand-100 px-16 py-10 lg:flex">
         <div className="absolute top-0 right-0 size-28 bg-ziegel-500 [clip-path:polygon(0_0,100%_100%,100%_0)]" aria-hidden="true" />
         <h2 className="max-w-md text-4xl leading-[1.08] tracking-[-0.03em]">{t("title")}</h2>
         <ul className="flex flex-col gap-3 text-[15px]">
@@ -30,6 +31,7 @@ export async function AuthShell({ children }: { children: ReactNode }) {
             </li>
           ))}
         </ul>
+        <BrochureStack />
       </aside>
     </div>
   );

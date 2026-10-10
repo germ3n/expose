@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { setLocale } from "@/lib/set-locale";
 import { ExamplesGallery } from "@/components/marketing/ExamplesGallery";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs } from "@/lib/jsonld";
 import { localizedMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -11,8 +13,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return localizedMetadata({ locale, path: "/examples", title: t("examplesTitle"), description: t("examplesDescription") });
 }
 
-export default async function ExamplesPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ExamplesPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   setLocale(locale);
-  return <ExamplesGallery />;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbs(locale, [
+          { name: "expose.ai", path: "" },
+          { name: t("examplesTitle"), path: "/examples" },
+        ])}
+      />
+      <ExamplesGallery />
+    </>
+  );
 }

@@ -2,6 +2,7 @@ import type { ExposeModel } from "@/lib/expose/model";
 import { ExposePage } from "../ExposePage";
 import { EnergyScale } from "../EnergyScale";
 import { SectionHead } from "./SectionHead";
+import { Heading } from "../Heading";
 
 interface Props {
   model: ExposeModel;
@@ -26,7 +27,7 @@ export function LegalPage({ model, pageNo, total, watermark }: Props) {
       <SectionHead eyebrow={model.title} title={tx("sections.legal")} />
       {energy ? (
         <div className="xp-block">
-          <h2>{tx("sections.energy")}</h2>
+          <Heading as="h2">{tx("sections.energy")}</Heading>
           {model.energyClasses.length > 0 && energy.cls ? (
             <EnergyScale classes={model.energyClasses} active={energy.cls} label={tx("misc.energy_scale")} />
           ) : null}
@@ -44,7 +45,7 @@ export function LegalPage({ model, pageNo, total, watermark }: Props) {
       ) : null}
       {model.commission ? (
         <div className="xp-block">
-          <h2>{tx("sections.commission")}</h2>
+          <Heading as="h2">{tx("sections.commission")}</Heading>
           <p style={{ fontSize: "10.5pt" }}>{model.commission}</p>
         </div>
       ) : null}

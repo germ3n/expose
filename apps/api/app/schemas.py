@@ -69,6 +69,7 @@ class UserOut(BaseModel):
     has_password: bool
     email_verified: bool
     plan: PlanState | None
+    free_exposes_remaining: int = 0
 
 
 # ---- Profile ---------------------------------------------------------------------
@@ -333,6 +334,7 @@ class UrlOut(BaseModel):
 class CheckoutOut(BaseModel):
     url: str | None
     paid_with_plan: bool = False
+    free: bool = False  # covered by the user's free exposé
 
 
 class InvoiceOut(BaseModel):

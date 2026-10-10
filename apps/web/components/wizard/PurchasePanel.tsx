@@ -35,6 +35,7 @@ export function PurchasePanel() {
   const plan = me.data?.plan;
   const quotaLeft = plan ? plan.quota_total - plan.quota_used : 0;
   const useQuota = !!plan && quotaLeft > 0;
+  const useFree = !useQuota && (me.data?.free_exposes_remaining ?? 0) > 0;
   const missing = computeMissing(expose.data, required);
   const blocked = missing.length > 0;
   const [redirecting, setRedirecting] = useState(false);
@@ -64,7 +65,7 @@ export function PurchasePanel() {
       }
       await refresh();
       qc.invalidateQueries({ queryKey: qk.me });
-      toast.success(t("quotaUsed"));
+      toast.success(r.free ? t("freeUsed") : t("quotaUsed"));
     },
     onError: (e) => toast.error(errMsg(e)),
   });
@@ -125,6 +126,11 @@ export function PurchasePanel() {
             <h3 className="text-lg">{t("quotaTitle")}</h3>
             <p className="text-sm text-muted-foreground">{t("quotaText", { left: quotaLeft, total: plan!.quota_total })}</p>
           </>
+        ) : useFree ? (
+          <>
+            <h3 className="text-lg">{t("freeTitle")}</h3>
+            <p className="text-sm text-muted-foreground">{t("freeText")}</p>
+          </>
         ) : (
           <>
             <h3 className="text-lg">{t("title")}</h3>
@@ -142,7 +148,7 @@ export function PurchasePanel() {
       {blocked ? <p className="text-sm text-status-warning">{t("blocked")}</p> : null}
       <Button size="lg" disabled={blocked || checkout.isPending || redirecting} onClick={() => checkout.mutate()}>
         {checkout.isPending || redirecting ? <Spinner /> : <CreditCard aria-hidden="true" />}
-        {useQuota ? t("useQuota") : t("pay")}
+        {useQuota ? t("useQuota") : useFree ? t("useFree") : t("pay")}
       </Button>
       <p className="text-xs text-muted-foreground">{t("watermarkNote")}</p>
     </div>

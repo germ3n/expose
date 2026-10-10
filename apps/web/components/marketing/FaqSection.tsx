@@ -3,7 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Section, SectionHead } from "./Section";
 
 // Questions whose answers still need legal input (usage rights, hosting location) stay hidden.
-const ITEMS = ["pay", "pdf", "wrong", "edit", "address", "legal", "storage", "cancel", "invoice"] as const;
+export const FAQ_ITEMS = ["pay", "pdf", "wrong", "edit", "address", "legal", "storage", "cancel", "invoice"] as const;
 
 export function FaqSection() {
   const t = useTranslations("landing.faq");
@@ -11,7 +11,7 @@ export function FaqSection() {
     <Section id="faq">
       <SectionHead title={t("title")} center />
       <Accordion className="mx-auto max-w-3xl border-t border-border">
-        {ITEMS.map((k) => (
+        {FAQ_ITEMS.map((k) => (
           <AccordionItem key={k} value={k}>
             <AccordionTrigger className="py-5 font-heading text-[19px] font-medium tracking-[-0.015em]">
               {t(`items.${k}.q`)}
