@@ -10,7 +10,13 @@ from app.integrations.openai_client import AiClient, FakeAiClient, OpenAiClient
 from app.integrations.pdf_render import FakePdfRenderer, PdfRenderer, PlaywrightPdfRenderer, RemotePdfRenderer
 from app.integrations.storage import GcsStorage, LocalStorage, Storage
 from app.integrations.stripe_client import FakeStripeGateway, RealStripeGateway, StripeGateway
-from app.integrations.taskqueue import CloudTasksQueue, InlineTaskQueue, TaskQueue, ThreadTaskQueue
+from app.integrations.taskqueue import (
+    CloudTasksQueue,
+    InlineTaskQueue,
+    LazyTaskQueue,
+    TaskQueue,
+    ThreadTaskQueue,
+)
 
 
 @dataclass
@@ -53,7 +59,7 @@ def build_integrations(s: Settings) -> Integrations:
     if s.task_queue == "inline":
         queue: TaskQueue = InlineTaskQueue(run_job)
     elif s.task_queue == "cloud_tasks":
-        queue = CloudTasksQueue(s)
+        queue = LazyTaskQueue(lambda: CloudTasksQueue(s))
     else:
         queue = ThreadTaskQueue(run_job)
     return Integrations(

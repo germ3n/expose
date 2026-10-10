@@ -177,3 +177,7 @@ Getting it later:
 - If it hasn't been granted after a week or two, ask in the console: Quotas page, find the quota, Edit quota. A short note that this is a production deploy helps.
 
 I'd put "re-enable Cloud Armor" on your post-launch list in DEPLOY.md. I can add the line if you'd like.
+
+
+
+limit amount of drafts maybe

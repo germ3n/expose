@@ -62,3 +62,17 @@ class CloudTasksQueue(TaskQueue):
             self._client.create_task(parent=self._parent, task=task)
         except AlreadyExists:
             pass
+
+
+class LazyTaskQueue(TaskQueue):
+    """Defers building the queue until the first enqueue. The worker service only runs jobs and has no
+    WORKER_URL (a service cannot reference its own URL in Terraform), so it must not validate it at startup."""
+
+    def __init__(self, factory: Callable[[], TaskQueue]):
+        self._factory = factory
+        self._queue: TaskQueue | None = None
+
+    def enqueue(self, job_id: str) -> None:
+        if self._queue is None:
+            self._queue = self._factory()
+        self._queue.enqueue(job_id)
