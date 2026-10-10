@@ -12,6 +12,8 @@ from app.routers.profile import image_response
 from app.schemas import (
     CheckoutOut,
     DesignGenerateIn,
+    DesignOptionsIn,
+    DesignSpec,
     ErrorResponse,
     ExposeCreate,
     ExposeOut,
@@ -102,6 +104,20 @@ def generate_design(expose_id: str, body: DesignGenerateIn | None = None, user: 
     """Generate a new, unique design for this exposé (AI when configured, procedural otherwise)."""
     e = svc.get_owned(db, user, expose_id)
     return StyleModel.model_validate(svc.regenerate_design(db, user, e, seed=body.seed if body else None))
+
+
+@router.post("/exposes/{expose_id}/design/options", response_model=list[DesignSpec], responses=ERR)
+def design_options(expose_id: str, body: DesignOptionsIn | None = None, user: User = Depends(current_user),
+                   db: Session = Depends(get_db)):
+    """A handful of distinct procedural designs to choose from. Nothing is stored until one is selected."""
+    e = svc.get_owned(db, user, expose_id)
+    return svc.design_options(db, user, e, count=body.count if body else 6)
+
+
+@router.post("/exposes/{expose_id}/design/select", response_model=StyleModel, responses=ERR)
+def select_design(expose_id: str, body: DesignSpec, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    e = svc.get_owned(db, user, expose_id)
+    return StyleModel.model_validate(svc.select_design(db, user, e, body))
 
 
 # ---- files -------------------------------------------------------------------------------------------

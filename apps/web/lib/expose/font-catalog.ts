@@ -29,6 +29,15 @@ export const FONT_CATALOG: Record<string, CatalogFont> = {
   "instrument-serif": { family: "Instrument Serif", cssVar: "--font-x-instrument", fallback: "serif" },
   "libre-baskerville": { family: "Libre Baskerville", cssVar: "--font-x-baskerville", fallback: "serif" },
   lora: { family: "Lora", cssVar: "--font-x-lora", fallback: "serif" },
+  figtree: { family: "Figtree", cssVar: "--font-x-figtree", fallback: "sans-serif" },
+  sora: { family: "Sora", cssVar: "--font-x-sora", fallback: "sans-serif" },
+  syne: { family: "Syne", cssVar: "--font-x-syne", fallback: "sans-serif" },
+  bricolage: { family: "Bricolage Grotesque", cssVar: "--font-x-bricolage", fallback: "sans-serif" },
+  "space-grotesk": { family: "Space Grotesk", cssVar: "--font-x-space-grotesk", fallback: "sans-serif" },
+  "archivo-narrow": { family: "Archivo Narrow", cssVar: "--font-x-archivo-narrow", fallback: "sans-serif" },
+  marcellus: { family: "Marcellus", cssVar: "--font-x-marcellus", fallback: "serif" },
+  newsreader: { family: "Newsreader", cssVar: "--font-x-newsreader", fallback: "serif" },
+  "eb-garamond": { family: "EB Garamond", cssVar: "--font-x-eb-garamond", fallback: "serif" },
 };
 
 export function catalogFont(id: string, fallbackId = "inter"): CatalogFont {

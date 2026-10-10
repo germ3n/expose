@@ -9,10 +9,10 @@ import { qk, useErrorMessage } from "@/lib/queries";
 import { useWizard } from "@/lib/wizard/context";
 import { suggestStyle } from "@/lib/expose/suggest";
 import { LAYOUT_STYLES } from "@/lib/types";
-import { catalogFont } from "@/lib/expose/font-catalog";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/common/Spinner";
 import { StepSection } from "./StepSection";
+import { DesignPicker } from "./DesignPicker";
 import { StyleCard } from "./StyleCard";
 import { PalettePicker } from "./PalettePicker";
 import { FontPairPicker } from "./FontPairPicker";
@@ -59,24 +59,16 @@ export function StepDesign() {
   return (
     <div className="flex flex-col gap-8">
       <StepSection title={t("designTitle")} description={t("designText")}>
-        {design ? (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl bg-neutral-50 p-4">
-            <div className="flex overflow-hidden rounded-md shadow-sm" aria-hidden="true">
-              {Object.values(design.palette).map((c, i) => (
-                <span key={i} className="h-8 w-8" style={{ background: c }} />
-              ))}
-            </div>
-            <div className="flex flex-col">
-              <span className="font-medium">{design.name}</span>
-              <span className="text-xs text-muted-foreground">
-                {t("designFonts", { heading: catalogFont(design.type.heading).family, body: catalogFont(design.type.body).family })}
-              </span>
-            </div>
-          </div>
-        ) : null}
+        <DesignPicker
+          expose={expose}
+          brand={brand}
+          current={design}
+          disabled={readOnly}
+          onSelected={() => void refresh()}
+        />
         {!readOnly ? (
           <div>
-            <Button variant="outline" onClick={newDesign} disabled={designing}>
+            <Button variant="ghost" onClick={newDesign} disabled={designing}>
               {designing ? <Spinner /> : null}
               {designing ? t("designBusy") : t("designNew")}
             </Button>

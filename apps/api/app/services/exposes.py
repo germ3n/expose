@@ -12,6 +12,7 @@ from app.models import Expose, ExposeFile, ExposeText, LocationResult, User
 from app.repositories import exposes as repo
 from app.repositories import users as users_repo
 from app.schemas import (
+    DesignSpec,
     BrandOut,
     ExposeData,
     ExposeOut,
@@ -76,6 +77,34 @@ def create(db: Session, user: User, language: str | None) -> Expose:
     e.style = design.style_with_design(style, design.generate_procedural(e.id, brief), keep_legacy=hs is not None)
     db.commit()
     return e
+
+
+def design_options(db: Session, user: User, e: Expose, *, count: int = 6) -> list[DesignSpec]:
+    """A set of distinct procedural designs to choose from (not stored)."""
+    from app.security import rate_limiter
+
+    ensure_editable(e)
+    rate_limiter.check(f"design-options:{e.id}", get_settings().design_options_per_hour, 3600)
+    profile = users_repo.get_profile(db, user.id)
+    hs = users_repo.get_house_style(db, user.id)
+    files_ = repo.list_files(db, e.id, ("photo", "floorplan"))
+    brand = (hs.palette or {}).get("primary") if hs else profile.brand_color
+    brief = design.build_brief(
+        e, brand_color=brand, photo_count=sum(1 for f in files_ if f.kind == "photo"),
+        has_floorplan=any(f.kind == "floorplan" for f in files_),
+    )
+    return design.generate_options(brief, count)
+
+
+def select_design(db: Session, user: User, e: Expose, spec: DesignSpec) -> dict:
+    """Store a design the user picked. The spec is re-validated and repaired, never trusted as sent."""
+    ensure_editable(e)
+    hs = users_repo.get_house_style(db, user.id)
+    fixed = design.repair(spec)
+    e.style = design.style_with_design(e.style or copy.deepcopy(DEFAULT_STYLE), fixed, keep_legacy=hs is not None)
+    e.updated_at = utcnow()
+    db.commit()
+    return e.style
 
 
 def regenerate_design(db: Session, user: User, e: Expose, *, seed: str | None = None) -> dict:

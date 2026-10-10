@@ -415,6 +415,9 @@
     "toDashboard": "To dashboard",
     "new": {
       "creating": "Creating a new draft …",
+      "pickTitle": "Choose a design for your brochure",
+      "pickText": "Each brochure gets its own design for the whole document. Pick one of these suggestions or ask for new ones; you can change it later.",
+      "pickContinue": "Continue",
       "failed": "The draft could not be created.",
       "retry": "Try again"
     },
@@ -556,8 +559,11 @@
     },
     "design": {
       "designTitle": "Your design",
-      "designText": "Every brochure gets its own generated design: colours, typefaces, shapes and cover are composed for this property. Not happy? Generate another one.",
-      "designNew": "Generate new design",
+      "designText": "Every brochure gets its own generated design for the whole document. Pick one of these, or ask for new suggestions.",
+      "designNew": "Compose one with AI",
+      "pickerLabel": "Choose a design",
+      "pickerMore": "New suggestions",
+      "pickerSelected": "Selected",
       "designBusy": "Designing …",
       "designDone": "New design generated.",
       "designFonts": "Type: {heading} + {body}",

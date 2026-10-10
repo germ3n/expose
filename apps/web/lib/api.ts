@@ -16,6 +16,7 @@ import type {
   RegionCode,
   RegionConfig,
   Style,
+  DesignSpec,
   User,
   UserPlan,
 } from "./types";
@@ -160,6 +161,12 @@ export const api = {
   /** New generated design for this exposé (AI when configured, procedural otherwise). */
   generateDesign: (id: string, seed?: string) =>
     request<Style>(`/exposes/${id}/design`, { method: "POST", ...json(seed ? { seed } : {}) }),
+  /** Distinct procedural designs to choose from (nothing is stored). */
+  designOptions: (id: string, count = 6) =>
+    request<DesignSpec[]>(`/exposes/${id}/design/options`, { method: "POST", ...json({ count }) }),
+  /** Store the chosen design on the exposé. */
+  selectDesign: (id: string, design: DesignSpec) =>
+    request<Style>(`/exposes/${id}/design/select`, { method: "POST", ...json(design) }),
   checkout: (id: string) => request<CheckoutResult>(`/exposes/${id}/checkout`, { method: "POST", ...json({}) }),
   /** First download (locks the exposé). */
   download: (id: string) => request<Blob>(`/exposes/${id}/download`, { method: "POST", blob: true }),

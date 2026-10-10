@@ -20,7 +20,7 @@ export function designColors(d: DesignSpec) {
 /** Effective fill of the page-furniture shape. Overlap panels sit behind text, so they never use the dark tone. */
 function shapeColor(d: DesignSpec): string {
   const { tone, device } = d.shape;
-  if (device === "overlap") return tone === "accent" ? `color-mix(in srgb, ${d.palette.accent} 16%, ${d.palette.paper})` : d.palette.panel;
+  if (device === "overlap" || device === "circle") return tone === "accent" ? `color-mix(in srgb, ${d.palette.accent} 16%, ${d.palette.paper})` : d.palette.panel;
   return tone === "dark" ? d.palette.dark : tone === "accent" ? d.palette.accent : d.palette.panel;
 }
 
@@ -40,12 +40,14 @@ export function designCssVars(d: DesignSpec): CSSProperties {
   const pt = d.type.body_pt;
   const s = d.type.scale;
   const cover = coverColors(d);
+  const pages = pagesOf(d);
   const vars: Record<string, string> = {
     "--d-ink": d.palette.ink,
     "--d-paper": d.palette.paper,
     "--d-panel": d.palette.panel,
     "--d-accent": d.palette.accent,
     "--d-dark": d.palette.dark,
+    "--d-on-accent": readableOn(d.palette.accent, d.palette.paper, d.palette.ink),
     "--d-on-dark": readableOn(d.palette.dark, d.palette.paper, d.palette.ink),
     "--d-shape": shapeColor(d),
     "--d-cover-bg": cover.bg,
@@ -56,6 +58,13 @@ export function designCssVars(d: DesignSpec): CSSProperties {
     "--d-margin": `${d.grid.margin_mm}mm`,
     "--d-gutter": `${d.grid.gutter_mm}mm`,
     "--d-radius": `${d.radius_mm}mm`,
+    "--d-rule": {
+      hairline: "0.25mm solid var(--x-line)",
+      thick: `0.8mm solid ${d.palette.ink}`,
+      double: `1.1mm double color-mix(in srgb, ${d.palette.ink} 70%, ${d.palette.paper})`,
+      none: "0 solid transparent",
+    }[pages.rule],
+    "--d-space": { airy: "1.3", regular: "1", tight: "0.78" }[pages.density],
     "--d-ratio": String(d.cover.photo_ratio),
     "--d-body": `${pt}pt`,
     "--d-leading": String(d.type.leading),
@@ -72,9 +81,33 @@ export function designCssVars(d: DesignSpec): CSSProperties {
   return vars as CSSProperties;
 }
 
+/** Page-level options with defaults, so designs generated before they existed still render. */
+export function pagesOf(d: DesignSpec): NonNullable<DesignSpec["pages"]> {
+  return {
+    band: "none",
+    background: "paper",
+    text: "plain",
+    features: "list",
+    contact: "minimal",
+    rule: "hairline",
+    image: "flush",
+    density: "regular",
+    ...(d.pages ?? {}),
+  };
+}
+
 /** data-* attributes on every `.xp-page`; the stylesheet keys its variants on these. */
 export function designDataAttrs(d: DesignSpec) {
+  const pg = pagesOf(d);
   return {
+    "data-band": pg.band,
+    "data-bg": pg.background,
+    "data-text": pg.text,
+    "data-features": pg.features,
+    "data-contact": pg.contact,
+    "data-rule": pg.rule,
+    "data-image": pg.image,
+    "data-density": pg.density,
     "data-shape": d.shape.device,
     "data-head": d.furniture.head,
     "data-foot": d.furniture.foot,

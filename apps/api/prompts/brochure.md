@@ -207,19 +207,32 @@ device or palette, and always has its own angle, proportions, colors and type.
 ## 11. Design parameters (what a generated design consists of)
 
 A design is a `DesignSpec`. The model returns **only** this JSON object; values outside the ranges are clamped.
+A design styles the **whole document**: cover, facts, text, features, gallery, floor plans, location and contact
+page all follow it. A brochure where only the cover is designed is a failure.
 
 | Group | Field | Allowed values |
 |---|---|---|
-| palette | `ink`, `paper`, `panel`, `accent`, `dark` | hex colors. ink/paper contrast ≥ 7:1, accent/paper ≥ 3.2:1, white text on dark ≥ 4.5:1 |
-| type | `heading`, `body` | font ids from the catalog: fira-condensed, barlow-condensed, poppins, outfit, jost, montserrat, manrope, work-sans, inter, dm-sans, source-sans, lato, playfair, fraunces, cormorant, bodoni, dm-serif, instrument-serif, libre-baskerville, lora (body: not display serifs) |
+| palette | `ink`, `paper`, `panel`, `accent`, `dark` | hex colors. ink/paper contrast ≥ 7:1, accent/paper ≥ 3.2:1, light text on `dark` ≥ 4.5:1. A dark-page brochure is allowed: a deep `paper`, light `ink`, `dark` slightly lighter than `paper` |
+| type | `heading`, `body` | font ids: fira-condensed, barlow-condensed, archivo-narrow (condensed); poppins, outfit, jost, montserrat, figtree, sora, syne (geometric); manrope, work-sans, inter, dm-sans, source-sans, lato, bricolage, space-grotesk (grotesk); playfair, fraunces, cormorant, bodoni, dm-serif, instrument-serif, marcellus (display serif); libre-baskerville, lora, newsreader, eb-garamond (text serif). Display serifs are not used for body text |
 | type | `scale` 1.12-1.5, `heading_weight` 300-700, `heading_case` none/upper, `tracking` -0.03-0.14 em, `body_pt` 9-10.5, `leading` 1.35-1.75 | |
-| shape | `device` | diagonal, overlap, band, corner, frame, none (exactly one per brochure) |
+| shape | `device` | diagonal, overlap, band, corner, frame, stripe, circle, none (exactly one per brochure, repeated on every page) |
 | shape | `angle` 10-42°, `size` 0.15-0.45 of the page, `tone` panel/dark/accent | |
 | grid | `margin_mm` 12-22, `columns` 1/2, `gutter_mm` 3-8 | |
-| cover | `variant` | bleed, diagonal, overlap, split, frame, band, masthead |
+| cover | `variant` | bleed, diagonal, overlap, split, frame, band, masthead, quarter, poster |
 | cover | `align` left/center, `tone` dark/paper/accent/panel, `photo_ratio` 0.5-0.9 | |
-| furniture | `head` caps/rule/minimal/none, `foot` line/number/none, `section` numbered/ghost/rule/plain | |
-| layout | `facts` table/columns/cards, `gallery` grid/stagger/feature, `radius_mm` 0-4 | |
+| furniture | `head` caps/rule/minimal/none, `foot` line/number/none | |
+| furniture | `section` | numbered, ghost, rule, plain, tab, stack (how every page title is set) |
+| layout | `facts` | table, columns, cards, sidebar, ledger |
+| layout | `gallery` | grid, stagger, feature, mosaic, strip |
+| layout | `radius_mm` 0-4 | |
+| pages | `band` | none, photo, color, tint: a header band across all inner pages |
+| pages | `background` | paper, tint, alternate: page background (alternate = every second page tinted) |
+| pages | `text` | plain, lead, quote, sidebar: how the description page is composed |
+| pages | `features` | list, chips, columns, numbered |
+| pages | `contact` | minimal, panel, split: the back page (panel = full dark page) |
+| pages | `rule` | hairline, thick, double, none: the divider style used everywhere |
+| pages | `image` | flush, inset, offset: photo treatment on inner pages |
+| pages | `density` | airy, regular, tight: spacing |
 | meta | `seed` (given), `name` (short human label such as "Slate diagonal, condensed") | |
 
 ### How to compose a design
@@ -232,7 +245,10 @@ A design is a `DesignSpec`. The model returns **only** this JSON object; values 
    One accent only, muted. Dark panels are tinted, never pure black.
 5. Pair type deliberately: a distinctive heading with a quiet body. Condensed headings take a light grotesk body;
    serif headings take a neutral sans body.
-6. Keep the rules of section 8. When in doubt, remove decoration rather than add it.
+6. Compose the **whole document** from the same idea: the cover variant, the page `band`, the `section` style,
+   `rule`, `image` treatment and `contact` page should read as one system, not as independent choices.
+7. Vary boldly between brochures: a quiet airy listing and a dark, graphic one are both valid outputs.
+8. Keep the rules of section 8. When in doubt, remove decoration rather than add it.
 
 ## 12. Reference designs (inspiration, never to be copied)
 

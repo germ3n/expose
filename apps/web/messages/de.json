@@ -415,6 +415,9 @@
     "toDashboard": "Zum Dashboard",
     "new": {
       "creating": "Neuer Entwurf wird angelegt …",
+      "pickTitle": "Wählen Sie ein Design für Ihr Exposé",
+      "pickText": "Jedes Exposé bekommt ein eigenes Design für das gesamte Dokument. Wählen Sie einen Vorschlag oder lassen Sie sich neue zeigen. Sie können es später ändern.",
+      "pickContinue": "Weiter",
       "failed": "Der Entwurf konnte nicht angelegt werden.",
       "retry": "Erneut versuchen"
     },
@@ -556,8 +559,11 @@
     },
     "design": {
       "designTitle": "Ihr Design",
-      "designText": "Jedes Exposé bekommt ein eigenes, generiertes Design: Farben, Schriften, Formen und Titelseite werden für diese Immobilie zusammengestellt. Nicht zufrieden? Erzeugen Sie ein anderes.",
-      "designNew": "Neues Design generieren",
+      "designText": "Jedes Exposé bekommt ein eigenes, generiertes Design für das gesamte Dokument. Wählen Sie eines aus oder lassen Sie sich neue Vorschläge zeigen.",
+      "designNew": "Mit KI gestalten lassen",
+      "pickerLabel": "Design auswählen",
+      "pickerMore": "Neue Vorschläge",
+      "pickerSelected": "Ausgewählt",
       "designBusy": "Wird gestaltet …",
       "designDone": "Neues Design erzeugt.",
       "designFonts": "Schrift: {heading} + {body}",

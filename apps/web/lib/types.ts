@@ -58,18 +58,34 @@ export interface DesignSpec {
     body_pt: number;
     leading: number;
   };
-  shape: { device: "diagonal" | "overlap" | "band" | "corner" | "frame" | "none"; angle: number; size: number; tone: "panel" | "dark" | "accent" };
+  shape: {
+    device: "diagonal" | "overlap" | "band" | "corner" | "frame" | "stripe" | "circle" | "none";
+    angle: number;
+    size: number;
+    tone: "panel" | "dark" | "accent";
+  };
   grid: { margin_mm: number; columns: 1 | 2; gutter_mm: number };
   cover: {
-    variant: "bleed" | "diagonal" | "overlap" | "split" | "frame" | "band" | "masthead";
+    variant: "bleed" | "diagonal" | "overlap" | "split" | "frame" | "band" | "masthead" | "quarter" | "poster";
     align: "left" | "center";
     tone: "dark" | "paper" | "accent" | "panel";
     photo_ratio: number;
   };
-  furniture: { head: "caps" | "rule" | "minimal" | "none"; foot: "line" | "number" | "none"; section: "numbered" | "ghost" | "rule" | "plain" };
-  facts: "table" | "columns" | "cards";
-  gallery: "grid" | "stagger" | "feature";
+  furniture: { head: "caps" | "rule" | "minimal" | "none"; foot: "line" | "number" | "none"; section: "numbered" | "ghost" | "rule" | "plain" | "tab" | "stack" };
+  facts: "table" | "columns" | "cards" | "sidebar" | "ledger";
+  gallery: "grid" | "stagger" | "feature" | "mosaic" | "strip";
   radius_mm: number;
+  /** How inner pages are composed (older designs have none: plain defaults). */
+  pages?: {
+    band: "none" | "photo" | "color" | "tint";
+    background: "paper" | "tint" | "alternate";
+    text: "plain" | "lead" | "quote" | "sidebar";
+    features: "list" | "chips" | "columns" | "numbered";
+    contact: "minimal" | "panel" | "split";
+    rule: "hairline" | "thick" | "double" | "none";
+    image: "flush" | "inset" | "offset";
+    density: "airy" | "regular" | "tight";
+  };
 }
 
 export interface Style {

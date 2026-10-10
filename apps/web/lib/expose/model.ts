@@ -87,6 +87,8 @@ export interface ExposeModel {
   facts: Fact[];
   coverFacts: Fact[];
   coverUrl: string | null;
+  /** All photo urls (cover first), used by header bands of generated designs. */
+  photoUrls: string[];
   features: string[];
   extra: Fact[];
   energy: EnergyInfo | null;
@@ -292,6 +294,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     facts,
     coverFacts,
     coverUrl: cover?.url ?? null,
+    photoUrls: [cover, ...galleryPhotos].filter((f): f is NonNullable<typeof f> => !!f).map((f) => f.url),
     features,
     extra,
     energy,

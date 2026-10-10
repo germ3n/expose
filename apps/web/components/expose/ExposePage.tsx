@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ExposeModel, PageKind } from "@/lib/expose/model";
-import { designDataAttrs } from "@/lib/expose/design";
+import { designDataAttrs, pagesOf } from "@/lib/expose/design";
+import { Photo } from "./Photo";
 import { Watermark } from "./Watermark";
 
 /**
@@ -34,9 +35,17 @@ export function ExposePage({
       data-layout={model.design ? "studio" : model.layout}
       data-kind={kind}
       data-page={pageNo}
+      data-parity={pageNo % 2 === 0 ? "even" : "odd"}
       {...(model.design ? designDataAttrs(model.design) : {})}
     >
       {model.design && !bare ? <div className="xd-shape" aria-hidden="true" /> : null}
+      {model.design && !bare && pagesOf(model.design).band !== "none" ? (
+        <div className="xd-band" aria-hidden="true">
+          {pagesOf(model.design).band === "photo" ? (
+            <Photo src={model.photoUrls.length ? model.photoUrls[pageNo % model.photoUrls.length] : null} />
+          ) : null}
+        </div>
+      ) : null}
       {bare ? (
         children
       ) : (

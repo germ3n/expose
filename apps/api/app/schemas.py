@@ -108,7 +108,7 @@ class DesignShape(BaseModel):
     """The one repeating graphic device of a brochure (brochure.md section 5)."""
 
     model_config = ConfigDict(extra="forbid")
-    device: Literal["diagonal", "overlap", "band", "corner", "frame", "none"]
+    device: Literal["diagonal", "overlap", "band", "corner", "frame", "stripe", "circle", "none"]
     angle: float = Field(ge=10, le=42)  # degrees, diagonal / corner cuts
     size: float = Field(ge=0.15, le=0.45)  # fraction of the page
     tone: Literal["panel", "dark", "accent"]
@@ -123,7 +123,7 @@ class DesignGrid(BaseModel):
 
 class DesignCover(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    variant: Literal["bleed", "diagonal", "overlap", "split", "frame", "band", "masthead"]
+    variant: Literal["bleed", "diagonal", "overlap", "split", "frame", "band", "masthead", "quarter", "poster"]
     align: Literal["left", "center"]
     tone: Literal["dark", "paper", "accent", "panel"]
     photo_ratio: float = Field(ge=0.5, le=0.9)
@@ -133,7 +133,21 @@ class DesignFurniture(BaseModel):
     model_config = ConfigDict(extra="forbid")
     head: Literal["caps", "rule", "minimal", "none"]
     foot: Literal["line", "number", "none"]
-    section: Literal["numbered", "ghost", "rule", "plain"]
+    section: Literal["numbered", "ghost", "rule", "plain", "tab", "stack"]
+
+
+class DesignPages(BaseModel):
+    """How the inner pages (not the cover) are composed. All fields default to the plain look."""
+
+    model_config = ConfigDict(extra="forbid")
+    band: Literal["none", "photo", "color", "tint"] = "none"  # header band across inner pages
+    background: Literal["paper", "tint", "alternate"] = "paper"
+    text: Literal["plain", "lead", "quote", "sidebar"] = "plain"  # description page composition
+    features: Literal["list", "chips", "columns", "numbered"] = "list"
+    contact: Literal["minimal", "panel", "split"] = "minimal"
+    rule: Literal["hairline", "thick", "double", "none"] = "hairline"  # the line style used for dividers
+    image: Literal["flush", "inset", "offset"] = "flush"  # photo treatment on inner pages
+    density: Literal["airy", "regular", "tight"] = "regular"
 
 
 class DesignSpec(BaseModel):
@@ -149,9 +163,15 @@ class DesignSpec(BaseModel):
     grid: DesignGrid
     cover: DesignCover
     furniture: DesignFurniture
-    facts: Literal["table", "columns", "cards"]
-    gallery: Literal["grid", "stagger", "feature"]
+    facts: Literal["table", "columns", "cards", "sidebar", "ledger"]
+    gallery: Literal["grid", "stagger", "feature", "mosaic", "strip"]
     radius_mm: float = Field(ge=0, le=4)
+    pages: DesignPages = Field(default_factory=DesignPages)
+
+
+class DesignOptionsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    count: int = Field(6, ge=1, le=12)
 
 
 class DesignGenerateIn(BaseModel):

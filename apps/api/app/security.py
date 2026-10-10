@@ -9,7 +9,7 @@ from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 from fastapi import Request
 from sqlalchemy import delete, select, update
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
@@ -71,6 +71,20 @@ class RateLimiter:
     def check(self, key: str, limit: int, window: float = 60.0) -> None:
         key = key[:128]
         ws = int(time.time() // window)
+        count = 0
+        for attempt in range(4):
+            try:
+                count = self._bump(key, ws)
+                break
+            except OperationalError:
+                # MySQL deadlock / lock wait when several requests create the counter row at once
+                if attempt == 3:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
+        if (count or 0) > limit:
+            raise ApiError(429, "rate_limited", "too many requests")
+
+    def _bump(self, key: str, ws: int) -> int:
         with get_sessionmaker()() as db:
             bump = update(RateLimitCounter).where(
                 RateLimitCounter.key == key, RateLimitCounter.window_start == ws
@@ -85,8 +99,7 @@ class RateLimiter:
             count = db.scalar(select(RateLimitCounter.count).where(
                 RateLimitCounter.key == key, RateLimitCounter.window_start == ws))
             db.commit()
-        if (count or 0) > limit:
-            raise ApiError(429, "rate_limited", "too many requests")
+        return count or 0
 
     def purge_expired(self, window: float = 60.0, keep_windows: int = 10) -> int:
         cutoff = int(time.time() // window) - keep_windows

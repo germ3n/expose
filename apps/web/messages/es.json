@@ -415,6 +415,9 @@
     "toDashboard": "Al panel",
     "new": {
       "creating": "Creando un nuevo borrador …",
+      "pickTitle": "Elija un diseño para su dosier",
+      "pickText": "Cada dosier recibe su propio diseño para todo el documento. Elija una propuesta o pida nuevas; podrá cambiarlo más tarde.",
+      "pickContinue": "Continuar",
       "failed": "No se ha podido crear el borrador.",
       "retry": "Reintentar"
     },
@@ -556,8 +559,11 @@
     },
     "design": {
       "designTitle": "Su diseño",
-      "designText": "Cada dosier recibe su propio diseño generado: colores, tipografías, formas y portada se componen para este inmueble. ¿No le convence? Genere otro.",
-      "designNew": "Generar nuevo diseño",
+      "designText": "Cada dosier recibe su propio diseño generado para todo el documento. Elija uno o pida nuevas propuestas.",
+      "designNew": "Componer uno con IA",
+      "pickerLabel": "Elegir un diseño",
+      "pickerMore": "Nuevas propuestas",
+      "pickerSelected": "Elegido",
       "designBusy": "Diseñando …",
       "designDone": "Nuevo diseño generado.",
       "designFonts": "Tipografía: {heading} + {body}",

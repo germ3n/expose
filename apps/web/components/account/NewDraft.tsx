@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@/i18n/navigation";
+import { useProfile } from "@/lib/queries";
+import { DesignPicker } from "@/components/wizard/DesignPicker";
 import { api } from "@/lib/api";
 import { qk, useErrorMessage } from "@/lib/queries";
 import { styleDefaults } from "@/lib/demo/sample";
@@ -24,6 +26,8 @@ export function NewDraft({ style }: { style?: string }) {
   const errMsg = useErrorMessage();
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [created, setCreated] = useState<Expose | null>(null);
+  const profile = useProfile();
 
   useEffect(() => {
     let active = true;
@@ -38,7 +42,7 @@ export function NewDraft({ style }: { style?: string }) {
       .then((expose) => {
         qc.setQueryData(qk.expose(expose.id), expose);
         qc.invalidateQueries({ queryKey: qk.exposes });
-        if (active) router.replace(`/wizard/${expose.id}/1`);
+        if (active) setCreated(expose);
       })
       .catch((e) => {
         creating = null;
@@ -68,6 +72,31 @@ export function NewDraft({ style }: { style?: string }) {
         >
           {t("retry")}
         </Button>
+      </div>
+    );
+  }
+  if (created) {
+    return (
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 py-10 sm:px-8">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl tracking-[-0.02em]">{t("pickTitle")}</h1>
+          <p className="max-w-2xl text-muted-foreground">{t("pickText")}</p>
+        </div>
+        <DesignPicker
+          expose={created}
+          brand={profile.data}
+          current={created.style.design ?? null}
+          onSelected={(style) => {
+            const next = { ...created, style };
+            setCreated(next);
+            qc.setQueryData(qk.expose(created.id), next);
+          }}
+        />
+        <div>
+          <Button size="lg" onClick={() => router.replace(`/wizard/${created.id}/1`)}>
+            {t("pickContinue")}
+          </Button>
+        </div>
       </div>
     );
   }

@@ -20,6 +20,15 @@ import {
   Libre_Baskerville,
   Work_Sans,
   Instrument_Serif,
+  Figtree,
+  Sora,
+  Syne,
+  Bricolage_Grotesque,
+  Space_Grotesk,
+  Archivo_Narrow,
+  Marcellus,
+  Newsreader,
+  EB_Garamond,
 } from "next/font/google";
 
 /**
@@ -67,6 +76,16 @@ const baskerville = Libre_Baskerville({ subsets: ["latin"], display: "swap", pre
 const workSans = Work_Sans({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-work-sans" });
 const instrument = Instrument_Serif({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-instrument", weight: "400" });
 
+const figtree = Figtree({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-figtree" });
+const sora = Sora({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-sora" });
+const syne = Syne({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-syne" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-bricolage" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-space-grotesk" });
+const archivoNarrow = Archivo_Narrow({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-archivo-narrow" });
+const marcellus = Marcellus({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-marcellus", weight: "400" });
+const newsreader = Newsreader({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-newsreader" });
+const ebGaramond = EB_Garamond({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-eb-garamond" });
+
 /** All font CSS-variable classes, to be put on <html>. */
 export const fontVariables = [
   poppins,
@@ -90,6 +109,15 @@ export const fontVariables = [
   baskerville,
   workSans,
   instrument,
+  figtree,
+  sora,
+  syne,
+  bricolage,
+  spaceGrotesk,
+  archivoNarrow,
+  marcellus,
+  newsreader,
+  ebGaramond,
 ]
   .map((f) => f.variable)
   .join(" ");

@@ -25,9 +25,17 @@ def test_designs_are_unique_not_presets():
     specs = _specs(400)
     prints = {design.fingerprint(s) for s in specs}
     assert len(prints) >= 396  # effectively every seed gives a different design
-    assert {s.shape.device for s in specs} == {"diagonal", "overlap", "band", "corner", "frame", "none"}
-    assert {s.cover.variant for s in specs} == {"bleed", "diagonal", "overlap", "split", "frame", "band", "masthead"}
-    assert len({s.type.heading for s in specs}) >= 12
+    assert {s.shape.device for s in specs} == {"diagonal", "overlap", "band", "corner", "frame", "stripe", "circle", "none"}
+    assert {s.cover.variant for s in specs} == {
+        "bleed", "diagonal", "overlap", "split", "frame", "band", "masthead", "quarter", "poster"}
+    assert len({s.type.heading for s in specs}) >= 18
+    # whole-document composition varies too, not just the cover
+    assert {s.pages.band for s in specs} == {"none", "photo", "color", "tint"}
+    assert {s.pages.text for s in specs} == {"plain", "lead", "quote", "sidebar"}
+    assert {s.pages.contact for s in specs} == {"minimal", "panel", "split"}
+    assert {s.facts for s in specs} == {"table", "columns", "cards", "sidebar", "ledger"}
+    assert {s.gallery for s in specs} == {"grid", "stagger", "feature", "mosaic", "strip"}
+    assert any(design._lum(s.palette.paper) < 0.18 for s in specs)  # dark-page designs exist
     assert len({round(s.shape.angle) for s in specs}) >= 15  # continuous parameters really vary
 
 
@@ -47,6 +55,12 @@ def test_designs_obey_the_hard_rules():
         assert s.type.heading in design.FONTS and s.type.body in design.BODY_OK
         assert s.type.body_pt >= 9.0
         assert not (s.shape.device == "none" and s.furniture.section == "plain")
+        night = design._lum(p.paper) < 0.18
+        if night:
+            assert design.contrast(p.ink, p.paper) >= 7.0
+            assert design.contrast(p.dark, p.ink) >= 4.4  # light text on the dark panel stays readable
+        if s.pages.band == "photo":
+            assert s.shape.device not in ("diagonal", "overlap", "circle")
 
 
 def test_brand_color_anchors_the_palette():
@@ -141,3 +155,35 @@ def test_two_new_exposes_never_share_a_design(client, user):
         e = create_expose(client, DE_FULL)
         prints.add(design.fingerprint(client.get(f"/api/exposes/{e['id']}").json()["style"]["design"]))
     assert len(prints) == 8
+
+
+def test_options_are_distinct_and_varied(client, user):
+    e = create_expose(client, DE_FULL)
+    r = client.post(f"/api/exposes/{e['id']}/design/options", json={})
+    assert r.status_code == 200
+    opts = r.json()
+    assert len(opts) == 6
+    assert len({design.fingerprint(o) for o in opts}) == 6
+    assert len({o["cover"]["variant"] for o in opts}) >= 4  # the picker offers real alternatives
+    assert len({o["shape"]["device"] for o in opts}) >= 3
+    again = client.post(f"/api/exposes/{e['id']}/design/options", json={"count": 3}).json()
+    assert len(again) == 3 and {o["seed"] for o in again}.isdisjoint({o["seed"] for o in opts})
+
+
+def test_select_stores_a_repaired_design(client, user):
+    e = create_expose(client, DE_FULL)
+    pick = client.post(f"/api/exposes/{e['id']}/design/options", json={}).json()[2]
+    r = client.post(f"/api/exposes/{e['id']}/design/select", json=pick)
+    assert r.status_code == 200 and r.json()["design"] == pick
+    assert client.get(f"/api/exposes/{e['id']}").json()["style"]["design"] == pick
+    # a tampered spec is repaired, not stored as sent; malformed specs are rejected
+    bad = {**pick, "type": {**pick["type"], "body_pt": 9.0, "heading": "comic-sans"}}
+    stored = client.post(f"/api/exposes/{e['id']}/design/select", json=bad).json()["design"]
+    assert stored["type"]["heading"] == "poppins"
+    assert client.post(f"/api/exposes/{e['id']}/design/select", json={"seed": "x"}).status_code == 422
+
+
+def test_options_and_select_need_ownership(client, user):
+    e = create_expose(client, DE_FULL)
+    client.post("/api/auth/logout")
+    assert client.post(f"/api/exposes/{e['id']}/design/options", json={}).status_code in (401, 403)
