@@ -36,6 +36,10 @@ class ForgotIn(BaseModel):
     email: EmailStr
 
 
+class VerifyEmailIn(BaseModel):
+    token: str = Field(min_length=10, max_length=512)
+
+
 class ResetIn(BaseModel):
     token: str = Field(min_length=10, max_length=256)
     password: str = Field(min_length=8, max_length=128)
@@ -63,6 +67,7 @@ class UserOut(BaseModel):
     locale: Locale
     region: RegionCode
     has_password: bool
+    email_verified: bool
     plan: PlanState | None
 
 

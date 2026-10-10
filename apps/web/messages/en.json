@@ -17,6 +17,7 @@
     "registerTitle": "Create account",
     "forgotTitle": "Forgot password",
     "resetTitle": "New password",
+    "verifyTitle": "Confirm e-mail",
     "dashboardTitle": "My brochures",
     "profileTitle": "Profile",
     "billingTitle": "Plan and invoices",
@@ -61,6 +62,7 @@
     "invalid_credentials": "E-mail or password is incorrect.",
     "email_taken": "An account with this e-mail address already exists.",
     "invalid_reset_token": "The reset link is invalid or has expired.",
+    "invalid_verification_token": "The confirmation link is invalid or has expired. Please request a new one.",
     "validation_error": "Please check your input.",
     "rate_limited": "Too many attempts. Please wait a moment.",
     "csrf_origin_mismatch": "The request was rejected for security reasons.",
@@ -159,6 +161,19 @@
       "submit": "Send link",
       "back": "Back to sign in"
     },
+    "verify": {
+      "title": "Confirming your e-mail",
+      "subtitle": "One moment, we are checking your link.",
+      "done": "Your e-mail address is confirmed. Thank you!",
+      "missingToken": "The link is incomplete. Please request a new one from your account.",
+      "toApp": "Go to my brochures",
+      "retry": "Back to sign in"
+    },
+    "verifyBanner": {
+      "text": "Please confirm your e-mail address. We sent a link to {email}.",
+      "resend": "Resend e-mail",
+      "sent": "E-mail sent. Please check your inbox."
+    },
     "reset": {
       "title": "Set a new password",
       "subtitle": "Choose a new password for your account.",
@@ -242,6 +257,7 @@
     "tbd": "TBD",
     "perMonth": "/ month",
     "perYear": "/ year",
+    "perExpose": "About {price} per brochure",
     "perExpose": "About {price} per brochure",
     "perExposeTbd": "Price per brochure: TBD",
     "quotaTbd": "TBD brochures per month",

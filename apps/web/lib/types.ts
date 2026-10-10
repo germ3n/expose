@@ -28,6 +28,7 @@ export interface User {
   locale: Locale;
   region: RegionCode;
   has_password: boolean;
+  email_verified: boolean;
   plan: UserPlan | null;
 }
 

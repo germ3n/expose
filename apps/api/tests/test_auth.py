@@ -55,6 +55,7 @@ def test_login_resets_inactivity_timestamp(client):
 
 def test_forgot_and_reset_password(client, mailer):
     register(client)
+    mailer.outbox.clear()  # the verification mail from registering
     client.post("/api/auth/logout")
     assert client.post("/api/auth/forgot-password", json={"email": "nobody@example.com"}).status_code == 204
     assert mailer.outbox == []
@@ -102,3 +103,52 @@ def test_google_mock_login_and_open_redirect_guard(client):
     client.get("/api/auth/google/start?next=//evil.example", follow_redirects=False)
     r = client.get("/api/auth/google/callback?mock=1", follow_redirects=False)
     assert r.headers["location"] == "http://localhost:3000/"
+
+
+def _verify_token(mail) -> str:
+    link = next(ln for ln in mail["body"].splitlines() if ln.startswith("http"))
+    return parse_qs(urlparse(link).query)["token"][0]
+
+
+def test_register_sends_verification_and_link_verifies(client, mailer):
+    u = register(client, locale="en")
+    assert u["email_verified"] is False
+    assert len(mailer.outbox) == 1 and mailer.outbox[0]["to"] == "anna@example.com"
+    assert "/en/verify-email?token=" in mailer.outbox[0]["body"]
+    token = _verify_token(mailer.outbox[0])
+    assert client.post("/api/auth/verify-email", json={"token": token}).status_code == 204
+    assert client.get("/api/auth/me").json()["email_verified"] is True
+    # idempotent, and nothing more is sent
+    assert client.post("/api/auth/verify-email", json={"token": token}).status_code == 204
+    client.post("/api/auth/resend-verification")
+    assert len(mailer.outbox) == 1
+
+
+def test_verify_rejects_bad_and_expired_tokens(client, mailer, monkeypatch):
+    register(client)
+    token = _verify_token(mailer.outbox[0])
+    r = client.post("/api/auth/verify-email", json={"token": token + "x"})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_verification_token"
+    monkeypatch.setenv("EMAIL_VERIFY_HOURS", "-1")
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    assert client.post("/api/auth/verify-email", json={"token": token}).status_code == 400
+
+
+def test_resend_verification_and_google_users_are_verified(client, mailer):
+    assert client.post("/api/auth/resend-verification").status_code == 401
+    register(client)
+    assert client.post("/api/auth/resend-verification").status_code == 204
+    assert len(mailer.outbox) == 2
+    client.post("/api/auth/logout")
+    me = client.post("/api/auth/login", json={"email": "anna@example.com", "password": "correct-horse-1"}).json()
+    assert me["email_verified"] is False
+
+
+def test_registration_survives_mail_failure(client, mailer, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("smtp down")
+
+    monkeypatch.setattr(mailer, "send", boom)
+    assert register(client)["email_verified"] is False

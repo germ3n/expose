@@ -12,7 +12,7 @@ from app.deps import current_user, session_token
 from app.errors import ApiError
 from app.models import User
 from app.repositories import billing as billing_repo
-from app.schemas import ErrorResponse, ForgotIn, LoginIn, RegisterIn, ResetIn, UserOut
+from app.schemas import ErrorResponse, ForgotIn, LoginIn, RegisterIn, ResetIn, UserOut, VerifyEmailIn
 from app.security import auth_rate_limit
 from app.services import accounts, cleanup
 from app.services.billing import LIVE_STATUSES
@@ -60,6 +60,20 @@ def logout(request: Request, response: Response, db: Session = Depends(get_db)):
 @router.get("/auth/me", response_model=UserOut, responses={401: {"model": ErrorResponse}})
 def me(user: User = Depends(current_user), db: Session = Depends(get_db)):
     return accounts.user_out(db, user)
+
+
+@router.post("/auth/verify-email", status_code=204, responses={400: {"model": ErrorResponse}},
+             dependencies=[Depends(auth_rate_limit("verify"))])
+def verify_email(body: VerifyEmailIn, db: Session = Depends(get_db)):
+    accounts.verify_email(db, body.token)
+    return Response(status_code=204)
+
+
+@router.post("/auth/resend-verification", status_code=204, responses={401: {"model": ErrorResponse}},
+             dependencies=[Depends(auth_rate_limit("resend_verify"))])
+def resend_verification(user: User = Depends(current_user)):
+    accounts.send_verification(user)
+    return Response(status_code=204)
 
 
 @router.post("/auth/forgot-password", status_code=204, dependencies=[Depends(auth_rate_limit("forgot"))])

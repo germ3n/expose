@@ -106,6 +106,9 @@ export const api = {
   logout: () => request<void>("/auth/logout", { method: "POST" }),
   forgotPassword: (email: string) =>
     request<void>("/auth/forgot-password", { method: "POST", ...json({ email }) }),
+  verifyEmail: (token: string) =>
+    request<void>("/auth/verify-email", { method: "POST", ...json({ token }) }),
+  resendVerification: () => request<void>("/auth/resend-verification", { method: "POST" }),
   resetPassword: (b: { token: string; password: string }) =>
     request<void>("/auth/reset-password", { method: "POST", ...json(b) }),
   googleStartUrl: (next: string) => `${API_BASE}/auth/google/start?next=${encodeURIComponent(next)}`,

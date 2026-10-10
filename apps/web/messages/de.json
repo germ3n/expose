@@ -17,6 +17,7 @@
     "registerTitle": "Konto erstellen",
     "forgotTitle": "Passwort vergessen",
     "resetTitle": "Neues Passwort",
+    "verifyTitle": "E-Mail bestätigen",
     "dashboardTitle": "Meine Exposés",
     "profileTitle": "Profil",
     "billingTitle": "Abo und Rechnungen",
@@ -61,6 +62,7 @@
     "invalid_credentials": "E-Mail oder Passwort ist falsch.",
     "email_taken": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
     "invalid_reset_token": "Der Link zum Zurücksetzen ist ungültig oder abgelaufen.",
+    "invalid_verification_token": "Der Bestätigungslink ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
     "validation_error": "Bitte prüfen Sie Ihre Eingaben.",
     "rate_limited": "Zu viele Versuche. Bitte warten Sie einen Moment.",
     "csrf_origin_mismatch": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
@@ -159,6 +161,19 @@
       "submit": "Link senden",
       "back": "Zurück zur Anmeldung"
     },
+    "verify": {
+      "title": "E-Mail wird bestätigt",
+      "subtitle": "Einen Moment, wir prüfen deinen Link.",
+      "done": "Deine E-Mail-Adresse ist bestätigt. Danke!",
+      "missingToken": "Der Link ist unvollständig. Bitte fordere in deinem Konto einen neuen an.",
+      "toApp": "Zu meinen Exposés",
+      "retry": "Zurück zur Anmeldung"
+    },
+    "verifyBanner": {
+      "text": "Bitte bestätige deine E-Mail-Adresse. Wir haben einen Link an {email} gesendet.",
+      "resend": "E-Mail erneut senden",
+      "sent": "E-Mail gesendet. Bitte prüfe dein Postfach."
+    },
     "reset": {
       "title": "Neues Passwort festlegen",
       "subtitle": "Wählen Sie ein neues Passwort für Ihr Konto.",
@@ -242,6 +257,7 @@
     "tbd": "TBD",
     "perMonth": "/ Monat",
     "perYear": "/ Jahr",
+    "perExpose": "Ca. {price} pro Exposé",
     "perExpose": "Ca. {price} pro Exposé",
     "perExposeTbd": "Preis pro Exposé: TBD",
     "quotaTbd": "TBD Exposés pro Monat",

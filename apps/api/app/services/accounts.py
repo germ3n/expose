@@ -1,6 +1,8 @@
 """Authentication: registration, login, sessions, password reset, Google linking."""
+import logging
 from datetime import timedelta
 
+from itsdangerous import BadData, URLSafeTimedSerializer
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -19,6 +21,12 @@ from app.security import (
     verify_password,
 )
 from app.services import emails
+
+log = logging.getLogger("accounts")
+
+
+def _verify_serializer() -> URLSafeTimedSerializer:
+    return URLSafeTimedSerializer(get_settings().secret_key, salt="verify-email")
 
 
 def create_session(db: Session, user: User, user_agent: str | None) -> str:
@@ -47,6 +55,10 @@ def register(db: Session, body: RegisterIn, user_agent: str | None) -> tuple[Use
         raise ApiError(409, "email_taken", fields={"email": "taken"}) from exc
     token = create_session(db, user, user_agent)
     db.commit()
+    try:
+        send_verification(user)
+    except Exception:  # noqa: BLE001  mail trouble must not break registration; the user can resend
+        log.exception("could not send verification email to user %s", user.id)
     return user, token
 
 
@@ -60,6 +72,30 @@ def login(db: Session, email: str, password: str, user_agent: str | None) -> tup
     token = create_session(db, user, user_agent)
     db.commit()
     return user, token
+
+
+def send_verification(user: User) -> None:
+    """Mails a signed, time-limited link. Stateless: the token carries the user id and the address it verifies."""
+    if user.email_verified_at is not None:
+        return
+    s = get_settings()
+    token = _verify_serializer().dumps({"uid": user.id, "email": user.email})
+    link = f"{s.app_base_url.rstrip('/')}/{user.locale}/verify-email?token={token}"
+    subject, body = emails.render("verify_email", user.locale, link=link, hours=s.email_verify_hours)
+    get_integrations().mailer.send(user.email, subject, body)
+
+
+def verify_email(db: Session, token: str) -> None:
+    try:
+        data = _verify_serializer().loads(token, max_age=get_settings().email_verify_hours * 3600)
+    except BadData as exc:
+        raise ApiError(400, "invalid_verification_token") from exc
+    user = users_repo.get(db, data.get("uid", ""))
+    if user is None or user.email != data.get("email"):
+        raise ApiError(400, "invalid_verification_token")
+    if user.email_verified_at is None:
+        user.email_verified_at = utcnow()
+        db.commit()
 
 
 def user_for_token(db: Session, token: str | None) -> User | None:
@@ -135,5 +171,5 @@ def user_out(db: Session, user: User) -> UserOut:
     plan: PlanState | None = billing.plan_state(db, user.id)
     return UserOut(
         id=user.id, email=user.email, locale=user.locale, region=user.region,  # type: ignore[arg-type]
-        has_password=user.password_hash is not None, plan=plan,
+        has_password=user.password_hash is not None, email_verified=user.email_verified_at is not None, plan=plan,
     )

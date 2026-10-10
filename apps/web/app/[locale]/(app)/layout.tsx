@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { setLocale } from "@/lib/set-locale";
 import { AppHeader } from "@/components/common/AppHeader";
 import { AuthGate } from "@/components/common/AuthGate";
+import { VerifyEmailBanner } from "@/components/common/VerifyEmailBanner";
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -18,7 +19,10 @@ export default async function AppLayout({
     <>
       <AppHeader />
       <main id="main" className="mx-auto w-full max-w-[var(--container-max)] px-4 py-8 sm:px-6 sm:py-10">
-        <AuthGate>{children}</AuthGate>
+        <AuthGate>
+          <VerifyEmailBanner />
+          {children}
+        </AuthGate>
       </main>
     </>
   );

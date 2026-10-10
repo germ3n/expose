@@ -279,6 +279,7 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
       locale: b.locale ?? "de",
       region: b.region ?? "DE",
       has_password: true,
+      email_verified: false,
       plan: null,
     };
     store.users.set(user.id, user);
@@ -311,6 +312,14 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
     if (u) store.users.delete(u.id);
     return new Response(null, { status: 204, headers: { "Set-Cookie": sessionCookie(null) } });
   }
+  if (route === "POST /auth/verify-email") {
+    const b = await body<{ token?: string }>(req);
+    const target = store.users.get(b.token ?? "");
+    if (!target) return fail(400, "invalid_verification_token");
+    target.email_verified = true;
+    return noContent();
+  }
+  if (route === "POST /auth/resend-verification") return currentUser(req) ? noContent() : fail(401, "unauthenticated");
   if (route === "POST /auth/forgot-password" || route === "POST /auth/reset-password") return noContent();
 
   // ---------- everything below needs a session

@@ -98,6 +98,7 @@ function seed(store: MockStore) {
     locale: "de",
     region: "DE",
     has_password: true,
+    email_verified: true,
     plan: {
       name: plan,
       interval: "month",

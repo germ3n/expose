@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     secret_key: str = "dev-insecure-change-me"
     session_cookie_name: str = "session"
     session_days: int = 30
+    email_verify_hours: int = 48
     cookie_secure: bool = False
     password_reset_minutes: int = 60
     auth_rate_limit_per_minute: int = 10

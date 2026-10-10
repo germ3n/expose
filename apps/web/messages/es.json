@@ -17,6 +17,7 @@
     "registerTitle": "Crear cuenta",
     "forgotTitle": "Contraseña olvidada",
     "resetTitle": "Nueva contraseña",
+    "verifyTitle": "Confirmar correo",
     "dashboardTitle": "Mis dosieres",
     "profileTitle": "Perfil",
     "billingTitle": "Plan y facturas",
@@ -61,6 +62,7 @@
     "invalid_credentials": "El correo o la contraseña no son correctos.",
     "email_taken": "Ya existe una cuenta con este correo electrónico.",
     "invalid_reset_token": "El enlace para restablecer no es válido o ha caducado.",
+    "invalid_verification_token": "El enlace de confirmación no es válido o ha caducado. Solicita uno nuevo.",
     "validation_error": "Revise sus datos, por favor.",
     "rate_limited": "Demasiados intentos. Espere un momento.",
     "csrf_origin_mismatch": "La solicitud se ha rechazado por motivos de seguridad.",
@@ -159,6 +161,19 @@
       "submit": "Enviar enlace",
       "back": "Volver a iniciar sesión"
     },
+    "verify": {
+      "title": "Confirmando tu correo",
+      "subtitle": "Un momento, estamos comprobando tu enlace.",
+      "done": "Tu dirección de correo está confirmada. ¡Gracias!",
+      "missingToken": "El enlace está incompleto. Solicita uno nuevo desde tu cuenta.",
+      "toApp": "Ir a mis dosieres",
+      "retry": "Volver a iniciar sesión"
+    },
+    "verifyBanner": {
+      "text": "Confirma tu dirección de correo. Hemos enviado un enlace a {email}.",
+      "resend": "Reenviar correo",
+      "sent": "Correo enviado. Revisa tu bandeja de entrada."
+    },
     "reset": {
       "title": "Establecer nueva contraseña",
       "subtitle": "Elija una nueva contraseña para su cuenta.",
@@ -242,6 +257,7 @@
     "tbd": "TBD",
     "perMonth": "/ mes",
     "perYear": "/ año",
+    "perExpose": "Aprox. {price} por dosier",
     "perExpose": "Aprox. {price} por dosier",
     "perExposeTbd": "Precio por dosier: TBD",
     "quotaTbd": "TBD dosieres al mes",
