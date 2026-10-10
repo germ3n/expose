@@ -242,6 +242,7 @@
     "tbd": "TBD",
     "perMonth": "/ Monat",
     "perYear": "/ Jahr",
+    "perExpose": "Ca. {price} pro Exposé",
     "perExposeTbd": "Preis pro Exposé: TBD",
     "quotaTbd": "TBD Exposés pro Monat",
     "quota": "{n} Exposés pro Monat",

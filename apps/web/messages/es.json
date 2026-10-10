@@ -242,6 +242,7 @@
     "tbd": "TBD",
     "perMonth": "/ mes",
     "perYear": "/ año",
+    "perExpose": "Aprox. {price} por dosier",
     "perExposeTbd": "Precio por dosier: TBD",
     "quotaTbd": "TBD dosieres al mes",
     "quota": "{n} dosieres al mes",

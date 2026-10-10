@@ -242,6 +242,7 @@
     "tbd": "TBD",
     "perMonth": "/ month",
     "perYear": "/ year",
+    "perExpose": "About {price} per brochure",
     "perExposeTbd": "Price per brochure: TBD",
     "quotaTbd": "TBD brochures per month",
     "quota": "{n} brochures per month",
