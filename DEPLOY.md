@@ -64,7 +64,7 @@ Status when this was written: code and Terraform are complete and tested locally
 - [ ] SMTP: set `SMTP_HOST`, `SMTP_USER`, `MAIL_FROM` in `app_env` and `SMTP_PASSWORD` in `app_secrets`. Without `SMTP_HOST` the app only logs mails. Set up SPF / DKIM for the sending domain.
 - [ ] OpenAI: set `OPENAI_MODEL_EXTRACT` and `OPENAI_MODEL_TEXT` in `app_env` (the defaults are placeholders).
 
-## 4. Verify after the first deploy
+## 4. Verify after the first deploy .
 
 - [ ] **Client IP / rate limiting.** `TRUSTED_PROXY_HOPS=2` assumes `X-Forwarded-For` ends in `<client>, <LB ip>`. Read a request log of `expose-api` (Logs Explorer, `httpRequest` / headers) and confirm the entry at position -2 is your real IP. Adjust `backend_env` in `deploy/terraform/run.tf` if not. Then hit `/api/auth/login` more than `AUTH_RATE_LIMIT_PER_MINUTE` times and confirm a 429, and that a different network is not affected.
 - [ ] **Health:** `GET /api/health` returns ok through the domain.
