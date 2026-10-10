@@ -25,16 +25,20 @@ def test_designs_are_unique_not_presets():
     specs = _specs(400)
     prints = {design.fingerprint(s) for s in specs}
     assert len(prints) >= 396  # effectively every seed gives a different design
-    assert {s.shape.device for s in specs} == {"diagonal", "overlap", "band", "corner", "frame", "stripe", "circle", "none"}
+    assert {s.shape.device for s in specs} == {
+        "diagonal", "overlap", "band", "corner", "frame", "stripe", "circle", "slab", "arc", "dots", "none"}
     assert {s.cover.variant for s in specs} == {
-        "bleed", "diagonal", "overlap", "split", "frame", "band", "masthead", "quarter", "poster"}
-    assert len({s.type.heading for s in specs}) >= 18
+        "bleed", "diagonal", "overlap", "split", "frame", "band", "masthead", "quarter", "poster", "window",
+        "tiles", "typeset"}
+    assert len({s.type.heading for s in specs}) >= 40
+    assert len({s.type.body for s in specs}) >= 25
     # whole-document composition varies too, not just the cover
     assert {s.pages.band for s in specs} == {"none", "photo", "color", "tint"}
     assert {s.pages.text for s in specs} == {"plain", "lead", "quote", "sidebar"}
     assert {s.pages.contact for s in specs} == {"minimal", "panel", "split"}
-    assert {s.facts for s in specs} == {"table", "columns", "cards", "sidebar", "ledger"}
-    assert {s.gallery for s in specs} == {"grid", "stagger", "feature", "mosaic", "strip"}
+    assert {s.facts for s in specs} == {"table", "columns", "cards", "sidebar", "ledger", "zebra"}
+    assert {s.gallery for s in specs} == {"grid", "stagger", "feature", "mosaic", "strip", "stack"}
+    assert {s.furniture.section for s in specs} >= {"bar", "boxed", "tab", "stack", "ghost"}
     assert any(design._lum(s.palette.paper) < 0.18 for s in specs)  # dark-page designs exist
     assert len({round(s.shape.angle) for s in specs}) >= 15  # continuous parameters really vary
 
@@ -53,6 +57,15 @@ def test_designs_obey_the_hard_rules():
         assert design.contrast(p.accent, p.paper) >= 3.2 - 0.05
         assert design.contrast("#FFFFFF", p.dark) >= 4.5 - 0.05
         assert s.type.heading in design.FONTS and s.type.body in design.BODY_OK
+        hm = design.FONT_META[s.type.heading]
+        assert design.pair_ok(s.type.heading, s.type.body)  # the pairing rule holds for every design
+        assert s.type.heading_weight in hm.weights  # the face really has this weight
+        if hm.caps == "only":
+            assert s.type.heading_case == "upper"
+        if hm.caps == "no":
+            assert s.type.heading_case == "none"
+        if s.type.heading_italic:
+            assert hm.italic and s.type.heading_case == "none"
         assert s.type.body_pt >= 9.0
         assert not (s.shape.device == "none" and s.furniture.section == "plain")
         night = design._lum(p.paper) < 0.18
@@ -86,7 +99,7 @@ def test_repair_clamps_and_replaces_bad_values():
     raw["grid"]["columns"] = 3
     fixed = design.repair(raw)
     assert fixed.type.heading == "poppins" and fixed.type.body == "inter"
-    assert fixed.type.body_pt == 9.0 and fixed.type.scale == 1.5 and fixed.type.heading_weight == 500
+    assert fixed.type.body_pt == 9.0 and fixed.type.scale == 1.5 and fixed.type.heading_weight in (400, 500)
     assert design.contrast(fixed.palette.ink, "#FFFFFF") >= 7.0
     assert fixed.shape.angle == 42 and fixed.grid.columns == 2
 
@@ -187,3 +200,33 @@ def test_options_and_select_need_ownership(client, user):
     e = create_expose(client, DE_FULL)
     client.post("/api/auth/logout")
     assert client.post(f"/api/exposes/{e['id']}/design/options", json={}).status_code in (401, 403)
+
+
+def test_font_pairing_rules():
+    assert design.pair_ok("barlow-condensed", "inter")  # condensed heading + neutral grotesk
+    assert design.pair_ok("playfair", "dm-sans")  # display serif + sans
+    assert design.pair_ok("poppins", "poppins")  # one family
+    assert not design.pair_ok("playfair", "lora")  # two serifs clash
+    assert not design.pair_ok("manrope", "inter")  # two grotesks clash
+    assert not design.pair_ok("inter", "bebas-neue")  # display-only face never as body
+
+
+def test_repair_fixes_clashing_pairs_and_unavailable_features():
+    spec = design.generate_procedural("fit").model_dump(mode="json")
+    spec["type"].update(heading="playfair", body="lora", heading_weight=300, heading_case="upper", heading_italic=True)
+    fixed = design.repair(spec)
+    assert design.pair_ok(fixed.type.heading, fixed.type.body)
+    assert fixed.type.heading_case == "none"  # Playfair is not set in capitals
+    assert fixed.type.heading_weight in design.FONT_META["playfair"].weights
+    caps_only = dict(spec, type={**spec["type"], "heading": "bebas-neue", "heading_case": "none", "heading_italic": True})
+    fixed = design.repair(caps_only)
+    assert fixed.type.heading_case == "upper" and fixed.type.heading_italic is False and fixed.type.heading_weight == 400
+
+
+def test_fonts_fit_the_mood_more_often_than_chance():
+    hits = total = 0
+    for i in range(300):
+        s = design.generate_procedural(f"m{i}", {"property_type": "office building"})  # corporate-leaning brief
+        total += 1
+        hits += "corporate" in design.FONT_META[s.type.heading].moods
+    assert hits / total > 0.55  # random choice over the catalog would land around a third of the time

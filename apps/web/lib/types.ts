@@ -57,23 +57,26 @@ export interface DesignSpec {
     tracking: number;
     body_pt: number;
     leading: number;
+    heading_italic?: boolean;
+    numerals?: "lining" | "oldstyle";
+    drop_cap?: boolean;
   };
   shape: {
-    device: "diagonal" | "overlap" | "band" | "corner" | "frame" | "stripe" | "circle" | "none";
+    device: "diagonal" | "overlap" | "band" | "corner" | "frame" | "stripe" | "circle" | "slab" | "arc" | "dots" | "none";
     angle: number;
     size: number;
     tone: "panel" | "dark" | "accent";
   };
   grid: { margin_mm: number; columns: 1 | 2; gutter_mm: number };
   cover: {
-    variant: "bleed" | "diagonal" | "overlap" | "split" | "frame" | "band" | "masthead" | "quarter" | "poster";
+    variant: "bleed" | "diagonal" | "overlap" | "split" | "frame" | "band" | "masthead" | "quarter" | "poster" | "window" | "tiles" | "typeset";
     align: "left" | "center";
     tone: "dark" | "paper" | "accent" | "panel";
     photo_ratio: number;
   };
-  furniture: { head: "caps" | "rule" | "minimal" | "none"; foot: "line" | "number" | "none"; section: "numbered" | "ghost" | "rule" | "plain" | "tab" | "stack" };
-  facts: "table" | "columns" | "cards" | "sidebar" | "ledger";
-  gallery: "grid" | "stagger" | "feature" | "mosaic" | "strip";
+  furniture: { head: "caps" | "rule" | "minimal" | "none"; foot: "line" | "number" | "none"; section: "numbered" | "ghost" | "rule" | "plain" | "tab" | "stack" | "bar" | "boxed" };
+  facts: "table" | "columns" | "cards" | "sidebar" | "ledger" | "zebra";
+  gallery: "grid" | "stagger" | "feature" | "mosaic" | "strip" | "stack";
   radius_mm: number;
   /** How inner pages are composed (older designs have none: plain defaults). */
   pages?: {

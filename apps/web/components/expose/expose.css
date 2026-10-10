@@ -1851,3 +1851,227 @@
   top: var(--d-margin);
   left: var(--d-margin);
 }
+
+/* ====================================================================
+   MORE VARIANTS: type details, shapes (slab, arc, dots), section bar/boxed,
+   facts zebra, gallery stack, covers (window, tiles, typeset)
+   ==================================================================== */
+
+/* type details chosen per design */
+.xp-designed {
+  font-variant-numeric: var(--d-numerals);
+}
+.xp-designed h1,
+.xp-designed h2,
+.xp-designed h3,
+.xp-designed div:where([data-xp-h]),
+.xp-designed .xp-price-value,
+.xp-designed .xd-c-title {
+  font-style: var(--d-heading-style);
+}
+.xp-page[data-dropcap="on"] .xp-text p:first-child::first-letter {
+  float: left;
+  font-family: var(--x-font-heading);
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding: 0.6mm 2mm 0 0;
+  color: var(--d-accent);
+}
+
+/* ---------- shapes ---------- */
+.xp-page[data-shape="slab"] .xd-shape {
+  display: block;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(3mm + 210mm * var(--d-size) * 0.03);
+}
+.xp-page[data-shape="arc"] .xd-shape {
+  --r: calc(26mm + 210mm * var(--d-size) * 0.5);
+  display: block;
+  left: 0;
+  bottom: 0;
+  width: var(--r);
+  height: var(--r);
+  border-radius: 0 100% 0 0;
+}
+.xp-page[data-shape="arc"] .xp-foot span:first-child {
+  display: none;
+}
+.xp-page[data-shape="arc"] .xp-foot {
+  justify-content: flex-end;
+}
+.xp-page[data-shape="dots"] .xd-shape {
+  display: block;
+  top: calc(var(--d-margin) * 0.6);
+  right: calc(var(--d-margin) * 0.6);
+  width: calc(26mm + 210mm * var(--d-size) * 0.35);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--d-shape) 0.55mm, transparent 0.65mm) 0 0 / 4.2mm 4.2mm;
+}
+.xp-page[data-shape="dots"] .xp-head span:last-child {
+  display: none;
+}
+
+/* ---------- section titles ---------- */
+.xp-page[data-section="bar"] .xp-section-title {
+  border-left: 1.6mm solid var(--d-accent);
+  padding-left: 5mm;
+}
+.xp-page[data-section="boxed"] .xp-section-title {
+  background: var(--d-dark);
+  padding: 5mm 6mm;
+  border-radius: var(--d-radius);
+}
+.xp-page[data-section="boxed"] .xp-section-title .xp-title {
+  color: var(--d-on-dark);
+}
+.xp-page[data-section="boxed"] .xp-section-title .xp-eyebrow {
+  color: color-mix(in srgb, var(--d-on-dark) 75%, transparent);
+}
+
+/* ---------- facts: zebra ---------- */
+.xp-page[data-facts="zebra"] .xp-facts {
+  grid-template-columns: 1fr;
+  column-gap: 0;
+}
+.xp-page[data-facts="zebra"] .xp-fact {
+  border-bottom: 0;
+  padding: 3mm 4mm;
+}
+.xp-page[data-facts="zebra"] .xp-fact:nth-child(odd) {
+  background: var(--d-card);
+}
+
+/* ---------- gallery: stack ---------- */
+.xp-page[data-gallery="stack"] .xp-gallery {
+  grid-template-columns: 1fr;
+  grid-template-rows: none;
+  grid-auto-rows: 1fr;
+}
+.xp-page[data-gallery="stack"] .xp-gallery > * {
+  grid-column: 1;
+  grid-row: auto;
+}
+.xp-page[data-gallery="stack"] .xp-gallery > :nth-child(even) {
+  width: 74%;
+  justify-self: end;
+}
+
+/* ---------- covers ---------- */
+/* window: photo in an arch, text below */
+.xd-cover[data-variant="window"] {
+  background: var(--d-cover-bg);
+}
+.xd-cover[data-variant="window"] .xd-c-photo {
+  top: var(--d-margin);
+  left: 50%;
+  width: calc(100% - var(--d-margin) * 2 - 20mm * (1 - var(--d-ratio)) * 2);
+  transform: translateX(-50%);
+  height: calc(150mm + var(--d-ratio) * 50mm);
+  border-radius: 999px 999px var(--d-radius) var(--d-radius);
+}
+.xd-cover[data-variant="window"] .xd-c-panel {
+  left: var(--d-margin);
+  right: var(--d-margin);
+  bottom: calc(var(--d-margin) * 1.2);
+  padding: 0;
+  background: none;
+  text-align: center;
+  align-items: center;
+}
+.xd-cover[data-variant="window"] .xd-c-mark {
+  top: calc(var(--d-margin) * 0.5);
+  right: var(--d-margin);
+  background: none;
+  padding: 0;
+  color: var(--d-cover-fg);
+}
+
+/* tiles: three photos as a mosaic, text block overlapping */
+.xd-cover[data-variant="tiles"] .xd-c-photo {
+  top: 0;
+  left: 0;
+  width: 58%;
+  height: calc(58% + var(--d-ratio) * 14%);
+  border-radius: 0;
+}
+.xd-cover[data-variant="tiles"] .xd-c-photo2 {
+  display: block;
+  top: 0;
+  left: calc(58% + var(--d-gutter));
+  right: 0;
+  width: auto;
+  height: calc((58% + var(--d-ratio) * 14%) * 0.5 - var(--d-gutter) / 2);
+}
+.xd-cover[data-variant="tiles"] .xd-c-photo3 {
+  display: block;
+  left: calc(58% + var(--d-gutter));
+  right: 0;
+  width: auto;
+  top: calc((58% + var(--d-ratio) * 14%) * 0.5 + var(--d-gutter) / 2);
+  height: calc((58% + var(--d-ratio) * 14%) * 0.5 - var(--d-gutter) / 2);
+}
+.xd-cover[data-variant="tiles"] .xd-c-panel {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(58% + var(--d-ratio) * 14% + var(--d-gutter));
+  border-radius: 0;
+  padding: calc(var(--d-margin) * 0.8) var(--d-margin);
+  justify-content: center;
+}
+.xd-cover[data-variant="tiles"] .xd-c-mark {
+  top: var(--d-margin);
+  left: var(--d-margin);
+}
+.xd-c-photo2,
+.xd-c-photo3 {
+  display: none;
+}
+
+/* typeset: the title is the cover, a small photo sits under it */
+.xd-cover[data-variant="typeset"] {
+  background: var(--d-cover-bg);
+}
+/* flow layout: the title block takes what it needs, the photo sits below it and can never overlap it */
+.xd-cover[data-variant="typeset"] {
+  display: flex;
+  flex-direction: column;
+  gap: 9mm;
+  padding: var(--d-margin);
+}
+.xd-cover[data-variant="typeset"] > * {
+  position: static;
+}
+.xd-cover[data-variant="typeset"] .xd-c-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  gap: 6mm;
+}
+.xd-cover[data-variant="typeset"] .xd-c-title {
+  font-size: calc(var(--d-h1) * 2.5);
+  line-height: 0.98;
+  letter-spacing: var(--d-tracking);
+  overflow-wrap: anywhere;
+}
+.xd-cover[data-variant="typeset"] .xd-c-photo {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  width: calc(46% + var(--d-ratio) * 18%);
+  height: calc(30% + var(--d-ratio) * 8%);
+}
+.xd-cover[data-variant="typeset"] .xd-c-mark {
+  position: absolute;
+  left: var(--d-margin);
+  bottom: var(--d-margin);
+  background: none;
+  padding: 0;
+  color: var(--d-cover-fg);
+}
+.xd-cover[data-variant="typeset"] .xd-c-back,
+.xd-cover[data-variant="typeset"] .xd-c-wedge {
+  display: none;
+}

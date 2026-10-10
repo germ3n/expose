@@ -213,17 +213,18 @@ page all follow it. A brochure where only the cover is designed is a failure.
 | Group | Field | Allowed values |
 |---|---|---|
 | palette | `ink`, `paper`, `panel`, `accent`, `dark` | hex colors. ink/paper contrast ≥ 7:1, accent/paper ≥ 3.2:1, light text on `dark` ≥ 4.5:1. A dark-page brochure is allowed: a deep `paper`, light `ink`, `dark` slightly lighter than `paper` |
-| type | `heading`, `body` | font ids: fira-condensed, barlow-condensed, archivo-narrow (condensed); poppins, outfit, jost, montserrat, figtree, sora, syne (geometric); manrope, work-sans, inter, dm-sans, source-sans, lato, bricolage, space-grotesk (grotesk); playfair, fraunces, cormorant, bodoni, dm-serif, instrument-serif, marcellus (display serif); libre-baskerville, lora, newsreader, eb-garamond (text serif). Display serifs are not used for body text |
+| type | `heading`, `body` | font ids from the catalog below (65 faces). Pairing and weight rules below are enforced |
 | type | `scale` 1.12-1.5, `heading_weight` 300-700, `heading_case` none/upper, `tracking` -0.03-0.14 em, `body_pt` 9-10.5, `leading` 1.35-1.75 | |
-| shape | `device` | diagonal, overlap, band, corner, frame, stripe, circle, none (exactly one per brochure, repeated on every page) |
+| type | `heading_italic` (true italics only), `numerals` lining/oldstyle (old-style suits text serifs), `drop_cap` true/false | |
+| shape | `device` | diagonal, overlap, band, corner, frame, stripe, circle, slab, arc, dots, none (exactly one per brochure, repeated on every page) |
 | shape | `angle` 10-42°, `size` 0.15-0.45 of the page, `tone` panel/dark/accent | |
 | grid | `margin_mm` 12-22, `columns` 1/2, `gutter_mm` 3-8 | |
-| cover | `variant` | bleed, diagonal, overlap, split, frame, band, masthead, quarter, poster |
+| cover | `variant` | bleed, diagonal, overlap, split, frame, band, masthead, quarter, poster, window, tiles, typeset |
 | cover | `align` left/center, `tone` dark/paper/accent/panel, `photo_ratio` 0.5-0.9 | |
 | furniture | `head` caps/rule/minimal/none, `foot` line/number/none | |
-| furniture | `section` | numbered, ghost, rule, plain, tab, stack (how every page title is set) |
-| layout | `facts` | table, columns, cards, sidebar, ledger |
-| layout | `gallery` | grid, stagger, feature, mosaic, strip |
+| furniture | `section` | numbered, ghost, rule, plain, tab, stack, bar, boxed (how every page title is set) |
+| layout | `facts` | table, columns, cards, sidebar, ledger, zebra |
+| layout | `gallery` | grid, stagger, feature, mosaic, strip, stack |
 | layout | `radius_mm` 0-4 | |
 | pages | `band` | none, photo, color, tint: a header band across all inner pages |
 | pages | `background` | paper, tint, alternate: page background (alternate = every second page tinted) |
@@ -234,6 +235,24 @@ page all follow it. A brochure where only the cover is designed is a failure.
 | pages | `image` | flush, inset, offset: photo treatment on inner pages |
 | pages | `density` | airy, regular, tight: spacing |
 | meta | `seed` (given), `name` (short human label such as "Slate diagonal, condensed") | |
+
+### Typeface catalog and fit rules
+
+The font must fit the design: a typeface carries a mood, so choose it from the brochure's character, not by
+habit. The `moods` column lists the characters each face suits. Rules (the app enforces them):
+
+- **Pairing:** a heading face may only be combined with a body face of a different, compatible role, or be used
+  for the body itself. Condensed headings take a grotesk, geometric or text-serif body. Geometric headings take
+  a grotesk or text-serif body. Grotesk headings take a text-serif body (or themselves). Display serifs take a
+  grotesk or geometric body, never a second serif. Two different faces of the same role clash.
+- **Weights:** `heading_weight` must be one the face has (column "heading weights"); faces with a single weight
+  are always 400. Avoid weight 300 on dark pages.
+- **Capitals:** `heading_case: upper` only where `caps` is `ok` or `only`; `only` faces are always capitals.
+  Capitals want tracking +0.05 to +0.14 em; display serifs want near zero.
+- **Italics:** `heading_italic` only for faces marked `+italic`, never together with capitals.
+- **Body text:** only faces with "use as body: yes".
+
+{{FONT_CATALOG}}
 
 ### How to compose a design
 

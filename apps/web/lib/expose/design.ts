@@ -20,7 +20,7 @@ export function designColors(d: DesignSpec) {
 /** Effective fill of the page-furniture shape. Overlap panels sit behind text, so they never use the dark tone. */
 function shapeColor(d: DesignSpec): string {
   const { tone, device } = d.shape;
-  if (device === "overlap" || device === "circle") return tone === "accent" ? `color-mix(in srgb, ${d.palette.accent} 16%, ${d.palette.paper})` : d.palette.panel;
+  if (device === "overlap" || device === "circle" || device === "arc" || device === "dots") return tone === "accent" ? `color-mix(in srgb, ${d.palette.accent} 16%, ${d.palette.paper})` : d.palette.panel;
   return tone === "dark" ? d.palette.dark : tone === "accent" ? d.palette.accent : d.palette.panel;
 }
 
@@ -73,6 +73,8 @@ export function designCssVars(d: DesignSpec): CSSProperties {
     "--d-h1": `${(pt * s ** 3).toFixed(2)}pt`,
     "--d-display": `${(pt * s ** 4.6).toFixed(2)}pt`,
     "--d-heading-weight": String(d.type.heading_weight),
+    "--d-heading-style": d.type.heading_italic && catalogFont(d.type.heading, "poppins").italic ? "italic" : "normal",
+    "--d-numerals": d.type.numerals === "oldstyle" ? "oldstyle-nums" : "lining-nums",
     "--d-heading-case": d.type.heading_case === "upper" ? "uppercase" : "none",
     "--d-tracking": `${d.type.tracking}em`,
     "--x-font-heading": fontStack(heading),
@@ -116,5 +118,6 @@ export function designDataAttrs(d: DesignSpec) {
     "data-gallery": d.gallery,
     "data-cover": d.cover.variant,
     "data-align": d.cover.align,
+    "data-dropcap": d.type.drop_cap ? "on" : "off",
   } as const;
 }

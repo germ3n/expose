@@ -13,23 +13,8 @@ import {
   DM_Sans,
   Lora,
   Lato,
-  Fira_Sans_Condensed,
-  Barlow_Condensed,
-  Outfit,
-  Fraunces,
-  Libre_Baskerville,
-  Work_Sans,
-  Instrument_Serif,
-  Figtree,
-  Sora,
-  Syne,
-  Bricolage_Grotesque,
-  Space_Grotesk,
-  Archivo_Narrow,
-  Marcellus,
-  Newsreader,
-  EB_Garamond,
 } from "next/font/google";
+import { designFontVariables } from "./fonts-design";
 
 /**
  * Platform UI fonts (DESIGN.md): Poppins for display and text, Geist Mono for data.
@@ -67,25 +52,6 @@ const dmSans = DM_Sans({ subsets: ["latin"], display: "swap", preload: false, va
 const lora = Lora({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-lora", style: ["normal", "italic"] });
 const lato = Lato({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-lato", weight: ["400", "700"] });
 
-/** Additional faces for generated designs (see lib/expose/font-catalog.ts). */
-const firaCond = Fira_Sans_Condensed({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-fira-cond", weight: ["300", "400", "500", "600", "700"] });
-const barlowCond = Barlow_Condensed({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-barlow-cond", weight: ["300", "400", "500", "600", "700"] });
-const outfit = Outfit({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-outfit" });
-const fraunces = Fraunces({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-fraunces" });
-const baskerville = Libre_Baskerville({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-baskerville", weight: ["400", "700"] });
-const workSans = Work_Sans({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-work-sans" });
-const instrument = Instrument_Serif({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-instrument", weight: "400" });
-
-const figtree = Figtree({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-figtree" });
-const sora = Sora({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-sora" });
-const syne = Syne({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-syne" });
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-bricolage" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-space-grotesk" });
-const archivoNarrow = Archivo_Narrow({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-archivo-narrow" });
-const marcellus = Marcellus({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-marcellus", weight: "400" });
-const newsreader = Newsreader({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-newsreader" });
-const ebGaramond = EB_Garamond({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-x-eb-garamond" });
-
 /** All font CSS-variable classes, to be put on <html>. */
 export const fontVariables = [
   poppins,
@@ -102,22 +68,7 @@ export const fontVariables = [
   dmSans,
   lora,
   lato,
-  firaCond,
-  barlowCond,
-  outfit,
-  fraunces,
-  baskerville,
-  workSans,
-  instrument,
-  figtree,
-  sora,
-  syne,
-  bricolage,
-  spaceGrotesk,
-  archivoNarrow,
-  marcellus,
-  newsreader,
-  ebGaramond,
 ]
   .map((f) => f.variable)
+  .concat(designFontVariables)
   .join(" ");

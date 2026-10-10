@@ -102,13 +102,16 @@ class DesignType(BaseModel):
     tracking: float = Field(ge=-0.03, le=0.14)  # em, headings
     body_pt: float = Field(ge=9.0, le=10.5)
     leading: float = Field(ge=1.35, le=1.75)
+    heading_italic: bool = False  # only applied when the heading font has a true italic
+    numerals: Literal["lining", "oldstyle"] = "lining"  # old-style figures suit text serifs
+    drop_cap: bool = False  # drop cap on the first paragraph of the description
 
 
 class DesignShape(BaseModel):
     """The one repeating graphic device of a brochure (brochure.md section 5)."""
 
     model_config = ConfigDict(extra="forbid")
-    device: Literal["diagonal", "overlap", "band", "corner", "frame", "stripe", "circle", "none"]
+    device: Literal["diagonal", "overlap", "band", "corner", "frame", "stripe", "circle", "slab", "arc", "dots", "none"]
     angle: float = Field(ge=10, le=42)  # degrees, diagonal / corner cuts
     size: float = Field(ge=0.15, le=0.45)  # fraction of the page
     tone: Literal["panel", "dark", "accent"]
@@ -123,7 +126,7 @@ class DesignGrid(BaseModel):
 
 class DesignCover(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    variant: Literal["bleed", "diagonal", "overlap", "split", "frame", "band", "masthead", "quarter", "poster"]
+    variant: Literal["bleed", "diagonal", "overlap", "split", "frame", "band", "masthead", "quarter", "poster", "window", "tiles", "typeset"]
     align: Literal["left", "center"]
     tone: Literal["dark", "paper", "accent", "panel"]
     photo_ratio: float = Field(ge=0.5, le=0.9)
@@ -133,7 +136,7 @@ class DesignFurniture(BaseModel):
     model_config = ConfigDict(extra="forbid")
     head: Literal["caps", "rule", "minimal", "none"]
     foot: Literal["line", "number", "none"]
-    section: Literal["numbered", "ghost", "rule", "plain", "tab", "stack"]
+    section: Literal["numbered", "ghost", "rule", "plain", "tab", "stack", "bar", "boxed"]
 
 
 class DesignPages(BaseModel):
@@ -163,8 +166,8 @@ class DesignSpec(BaseModel):
     grid: DesignGrid
     cover: DesignCover
     furniture: DesignFurniture
-    facts: Literal["table", "columns", "cards", "sidebar", "ledger"]
-    gallery: Literal["grid", "stagger", "feature", "mosaic", "strip"]
+    facts: Literal["table", "columns", "cards", "sidebar", "ledger", "zebra"]
+    gallery: Literal["grid", "stagger", "feature", "mosaic", "strip", "stack"]
     radius_mm: float = Field(ge=0, le=4)
     pages: DesignPages = Field(default_factory=DesignPages)
 

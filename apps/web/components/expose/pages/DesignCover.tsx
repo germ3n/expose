@@ -29,6 +29,16 @@ export function DesignCover({ model, pageNo, total, watermark }: Props) {
         <div className="xd-c-photo">
           <Photo src={model.coverUrl} />
         </div>
+        {d.cover.variant === "tiles" ? (
+          <>
+            <div className="xd-c-photo xd-c-photo2">
+              <Photo src={model.photoUrls[1] ?? model.coverUrl} />
+            </div>
+            <div className="xd-c-photo xd-c-photo3">
+              <Photo src={model.photoUrls[2] ?? model.photoUrls[1] ?? model.coverUrl} />
+            </div>
+          </>
+        ) : null}
         <div className="xd-c-wedge" />
         <div className="xd-c-panel">
           <span className="xp-eyebrow">

@@ -50,8 +50,17 @@ describe("generated design -> css", () => {
     expect(c.secondary).toBe(spec.palette.dark);
   });
 
+  it("exposes italics and numerals as variables, italics only when the face has them", () => {
+    const italic = designCssVars({ ...spec, type: { ...spec.type, heading: "playfair", heading_case: "none", heading_italic: true, numerals: "oldstyle" } }) as Record<string, string>;
+    expect(italic["--d-heading-style"]).toBe("italic");
+    expect(italic["--d-numerals"]).toBe("oldstyle-nums");
+    const none = designCssVars({ ...spec, type: { ...spec.type, heading: "inter", heading_italic: true } }) as Record<string, string>;
+    expect(none["--d-heading-style"]).toBe("normal"); // Inter is not an italic heading face in the catalog
+  });
+
   it("falls back to a known font for unknown ids", () => {
     expect(catalogFont("comic-sans").family).toBe("Inter");
+    expect(Object.keys(FONT_CATALOG).length).toBeGreaterThanOrEqual(60);
     expect(fontStack(FONT_CATALOG.playfair)).toContain("serif");
   });
 });

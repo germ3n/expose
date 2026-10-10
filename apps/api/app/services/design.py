@@ -18,6 +18,7 @@ import colorsys
 import hashlib
 import json
 import logging
+import math
 import random
 import re
 from typing import Any
@@ -28,49 +29,46 @@ from app.schemas import DesignSpec
 
 log = logging.getLogger("design")
 
-# ---- font catalog (ids must match apps/web/lib/expose/font-catalog.ts; test_design.py checks it) -------------
-# role: condensed | geometric | grotesk | serif_display | serif_text
-FONTS: dict[str, str] = {
-    "fira-condensed": "condensed",
-    "barlow-condensed": "condensed",
-    "poppins": "geometric",
-    "outfit": "geometric",
-    "jost": "geometric",
-    "montserrat": "geometric",
-    "manrope": "grotesk",
-    "work-sans": "grotesk",
-    "inter": "grotesk",
-    "dm-sans": "grotesk",
-    "source-sans": "grotesk",
-    "lato": "grotesk",
-    "playfair": "serif_display",
-    "fraunces": "serif_display",
-    "cormorant": "serif_display",
-    "bodoni": "serif_display",
-    "dm-serif": "serif_display",
-    "instrument-serif": "serif_display",
-    "libre-baskerville": "serif_text",
-    "lora": "serif_text",
-    "figtree": "geometric",
-    "sora": "geometric",
-    "syne": "geometric",
-    "bricolage": "grotesk",
-    "space-grotesk": "grotesk",
-    "archivo-narrow": "condensed",
-    "marcellus": "serif_display",
-    "newsreader": "serif_text",
-    "eb-garamond": "serif_text",
+# ---- font catalog (see design_fonts.py; ids must match apps/web/lib/expose/font-catalog.ts) ----------------
+from app.services.design_fonts import FONT_META, Font  # noqa: E402
+
+FONTS: dict[str, str] = {f.id: f.role for f in FONT_META.values()}  # id -> role
+BODY_OK = {f.id for f in FONT_META.values() if f.body}
+HEADING_WEIGHTS = {r: [400] for r in ("condensed", "geometric", "grotesk", "serif_display", "serif_text")}
+
+# Which body roles may follow a heading role. Two different faces of the same role clash, so the same role is
+# only allowed as the very same family.
+_BODY_ROLES = {
+    "condensed": {"grotesk", "geometric", "serif_text"},
+    "geometric": {"grotesk", "serif_text"},
+    "grotesk": {"serif_text"},
+    "serif_display": {"grotesk", "geometric"},
+    "serif_text": {"grotesk", "geometric"},
 }
-BODY_OK = {"inter", "dm-sans", "source-sans", "lato", "manrope", "work-sans", "jost", "poppins", "outfit",
-           "fira-condensed", "lora", "libre-baskerville", "figtree", "sora", "newsreader", "eb-garamond",
-           "archivo-narrow"}
-HEADING_WEIGHTS = {
-    "condensed": [500, 600, 700],
-    "geometric": [300, 400, 500, 600],
-    "grotesk": [400, 500, 600],
-    "serif_display": [400, 500, 600],
-    "serif_text": [400, 500, 700],
-}
+
+
+def pair_ok(heading: str, body: str) -> bool:
+    """Heading/body pairing rule: same family, or different roles that are known to work together."""
+    h, b = FONT_META.get(heading), FONT_META.get(body)
+    if h is None or b is None or not b.body:
+        return False
+    if h.id == b.id:
+        return True
+    if h.role == "condensed" and b.role == "condensed":
+        return h.id.split("-")[0] == b.id.split("-")[0]  # fira-condensed + fira... only within one family
+    return b.role in _BODY_ROLES[h.role]
+
+
+def font_catalog_markdown() -> str:
+    """Compact table of the catalog for the design prompt (generated, so it can never drift from the code)."""
+    rows = ["| id | role | heading weights | moods | caps | use as body |", "|---|---|---|---|---|---|"]
+    for f in FONT_META.values():
+        rows.append(
+            f"| {f.id} | {f.role} | {'/'.join(map(str, f.weights))}{' +italic' if f.italic else ''} | "
+            f"{', '.join(sorted(f.moods))} | {f.caps} | {'yes' if f.body else 'no'} |"
+        )
+    return "\n".join(rows)
+
 
 MOODS = ("corporate", "editorial", "quiet", "classic", "bold", "airy", "graphic", "heritage")
 
@@ -379,10 +377,33 @@ _PRIORS: dict[str, dict[str, Any]] = {
     ),
 }
 
+_EXTRA: dict[str, dict[str, list[tuple[str, float]]]] = {
+    "corporate": {"device": [("slab", 2), ("dots", 0.8), ("arc", 0.6)], "cover": [("tiles", 1.5), ("typeset", 0.8), ("window", 0.4)],
+                  "section": [("bar", 2), ("boxed", 1)], "facts": [("zebra", 1.5)], "gallery": [("stack", 1)]},
+    "editorial": {"device": [("arc", 1.5), ("dots", 0.8), ("slab", 0.8)], "cover": [("window", 1.5), ("typeset", 2), ("tiles", 1.5)],
+                  "section": [("bar", 1.5), ("boxed", 0.6)], "facts": [("zebra", 0.8)], "gallery": [("stack", 1.5)]},
+    "quiet": {"device": [("arc", 2), ("dots", 1), ("slab", 1)], "cover": [("window", 2.5), ("typeset", 1.5), ("tiles", 1)],
+              "section": [("bar", 1.5)], "facts": [("zebra", 1)], "gallery": [("stack", 1.5)]},
+    "classic": {"device": [("arc", 1), ("slab", 0.8)], "cover": [("window", 2), ("typeset", 1)],
+                "section": [("bar", 1), ("boxed", 0.5)], "facts": [("zebra", 1)], "gallery": [("stack", 1)]},
+    "bold": {"device": [("slab", 3), ("dots", 1.5), ("arc", 1.5)], "cover": [("tiles", 2.5), ("typeset", 2.5)],
+             "section": [("boxed", 3), ("bar", 2)], "facts": [("zebra", 1.5)], "gallery": [("stack", 1.5)]},
+    "airy": {"device": [("arc", 2), ("dots", 1.5), ("slab", 0.8)], "cover": [("window", 3), ("typeset", 2)],
+             "section": [("bar", 1.5)], "facts": [("zebra", 0.5)], "gallery": [("stack", 2)]},
+    "graphic": {"device": [("slab", 3), ("dots", 2.5), ("arc", 1.5)], "cover": [("typeset", 3.5), ("tiles", 3)],
+                "section": [("boxed", 3), ("bar", 2)], "facts": [("zebra", 2)], "gallery": [("stack", 1.5)]},
+    "heritage": {"device": [("arc", 1.2), ("slab", 1)], "cover": [("window", 2.5), ("typeset", 1.2)],
+                 "section": [("bar", 1.2), ("boxed", 0.6)], "facts": [("zebra", 1)], "gallery": [("stack", 1)]},
+}
+for _mood, _extras in _EXTRA.items():
+    for _key, _opts in _extras.items():
+        _PRIORS[_mood][_key] = _PRIORS[_mood][_key] + _opts
+
 _HUE_NAMES = [(15, "Red"), (45, "Amber"), (70, "Olive"), (160, "Green"), (200, "Teal"), (255, "Blue"),
               (290, "Violet"), (345, "Plum"), (361, "Red")]
 _DEVICE_LABEL = {"diagonal": "diagonal", "overlap": "overlap", "band": "band", "corner": "corner",
-                 "frame": "frame", "stripe": "stripe", "circle": "circle", "none": "clean"}
+                 "frame": "frame", "stripe": "stripe", "circle": "circle", "slab": "slab", "arc": "arc",
+                 "dots": "dots", "none": "clean"}
 _ROLE_LABEL = {"condensed": "condensed", "geometric": "geometric", "grotesk": "grotesk",
                "serif_display": "serif", "serif_text": "serif"}
 
@@ -394,6 +415,35 @@ def _hue_name(h: float, sat: float) -> str:
         if h % 360 < lim:
             return name
     return "Red"
+
+
+_WEIGHT_TARGET = {"quiet": 350, "airy": 330, "classic": 430, "heritage": 450, "corporate": 500, "editorial": 480,
+                  "bold": 650, "graphic": 680}
+
+
+def _pick_font(rng: random.Random, fonts: list[Font], mood: str) -> Font:
+    """Weighted pick: fonts that list the mood are three times as likely."""
+    return _pick(rng, [(f, 3.0 if mood in f.moods else 1.0) for f in fonts])
+
+
+def _pick_body(rng: random.Random, heading: Font, mood: str) -> Font:
+    options = [f for f in FONT_META.values() if f.body and pair_ok(heading.id, f.id)]
+    if not options:
+        return FONT_META["inter"]
+    weighted = []
+    for f in options:
+        w = 3.0 if mood in f.moods else 1.0
+        if f.id == heading.id:
+            w *= 2.5  # one family for everything is the quietest, most coherent choice
+        weighted.append((f, w))
+    return _pick(rng, weighted)
+
+
+def _pick_weight(rng: random.Random, font: Font, mood: str, night: bool) -> int:
+    target = _WEIGHT_TARGET[mood]
+    allowed = [w for w in font.weights if (w >= 400 or not night)]  # hairlines vanish on dark pages
+    allowed = allowed or list(font.weights)
+    return int(_pick(rng, [(w, math.exp(-abs(w - target) / 110)) for w in allowed]))
 
 
 def generate_procedural(seed: str, brief: dict | None = None) -> DesignSpec:
@@ -418,9 +468,10 @@ def generate_procedural(seed: str, brief: dict | None = None) -> DesignSpec:
         night = False  # a dark brand color would not read on a dark page; keep the brand color intact
 
     # colour scheme: how far the accent sits from the base hue
-    scheme = _pick(rng, [("mono", 3), ("analogous", 4), ("complement", 1.3), ("split", 1.2)])
+    scheme = _pick(rng, [("mono", 3), ("analogous", 4), ("complement", 1.3), ("split", 1.2), ("triad", 0.9)])
     shift = {"mono": 0, "analogous": rng.uniform(-28, 28), "complement": 180 + rng.uniform(-12, 12),
-             "split": rng.choice([150, 210]) + rng.uniform(-10, 10)}[scheme]
+             "split": rng.choice([150, 210]) + rng.uniform(-10, 10),
+             "triad": rng.choice([120, 240]) + rng.uniform(-8, 8)}[scheme]
 
     if night:
         paper = _hls(hue + _u(rng, -6, 6), _u(rng, 0.07, 0.13), _u(rng, 0.10, 0.32))
@@ -440,20 +491,30 @@ def generate_procedural(seed: str, brief: dict | None = None) -> DesignSpec:
     else:
         accent = _hls(hue + shift, accent_l, min(0.75, sat + _u(rng, 0.05, 0.22)))
 
-    # type
+    # type: a heading face that suits the mood, a body face that is allowed to follow it, and weight / case /
+    # tracking / italics chosen from what that particular face actually offers
     role = _pick(rng, p["heading_roles"])
-    heading = rng.choice([f for f, r in FONTS.items() if r == role])
+    hf = _pick_font(rng, [f for f in FONT_META.values() if f.role == role], mood)
+    bf = _pick_body(rng, hf, mood)
+    heading, body = hf.id, bf.id
+    weight = _pick_weight(rng, hf, mood, night)
+    upper = hf.caps == "only" or (
+        hf.caps == "ok" and role in ("condensed", "geometric") and rng.random() < (0.45 if mood in ("bold", "graphic") else 0.22)
+    )
     if role == "condensed":
-        body = _pick(rng, [("inter", 2), ("dm-sans", 2), ("source-sans", 1), ("work-sans", 1.5), ("lato", 1),
-                           ("figtree", 1.5), ("archivo-narrow", 0.8)])
-    elif role in ("serif_display", "serif_text"):
-        body = _pick(rng, [("inter", 2), ("dm-sans", 1.5), ("source-sans", 2), ("lato", 1), ("manrope", 1),
-                           ("figtree", 1), ("newsreader", 0.8), ("sora", 0.6)])
+        tracking = _u(rng, 0.04, 0.12) if upper else _u(rng, 0.0, 0.04)
+    elif upper:
+        tracking = _u(rng, 0.05, 0.14)
+    elif role == "serif_display":
+        tracking = _u(rng, -0.015, 0.01)
     else:
-        body = _pick(rng, [(heading, 3), ("inter", 2), ("dm-sans", 1.5), ("source-sans", 1), ("work-sans", 1),
-                           ("figtree", 1), ("newsreader", 0.7), ("eb-garamond", 0.4)])
-    if body not in BODY_OK:
-        body = "inter"
+        tracking = _u(rng, -0.025, 0.02)
+    italic = (
+        hf.italic and role == "serif_display" and not upper
+        and mood in ("classic", "heritage", "airy", "editorial", "quiet") and rng.random() < 0.26
+    )
+    oldstyle = (hf.onum or bf.onum) and mood in ("classic", "heritage", "editorial", "quiet") and rng.random() < 0.45
+    drop_cap = role in ("serif_display", "serif_text") and mood in ("classic", "heritage", "editorial") and rng.random() < 0.35
 
     device = _pick(rng, p["device"])
     cover_variant = _pick(rng, p["cover"])
@@ -468,11 +529,14 @@ def generate_procedural(seed: str, brief: dict | None = None) -> DesignSpec:
             "heading": heading,
             "body": body,
             "scale": _u(rng, 1.2, 1.46),
-            "heading_weight": rng.choice(HEADING_WEIGHTS[role]),
-            "heading_case": "upper" if (role in ("condensed", "geometric") and rng.random() < 0.3) else "none",
-            "tracking": _u(rng, -0.02, 0.02) if role != "condensed" else _u(rng, 0.0, 0.08),
+            "heading_weight": weight,
+            "heading_case": "upper" if upper else "none",
+            "tracking": tracking,
             "body_pt": _u(rng, 9.2, 10.2),
             "leading": _u(rng, 1.42, 1.66),
+            "heading_italic": italic,
+            "numerals": "oldstyle" if oldstyle else "lining",
+            "drop_cap": drop_cap,
         },
         "shape": {
             "device": device,
@@ -551,11 +615,24 @@ def repair(raw: dict | DesignSpec) -> DesignSpec:
         t["body"] = "inter"
     if FONTS[t["body"]] in ("serif_display",):
         t["body"] = "inter"
-    role = FONTS[t["heading"]]
-    if t.get("heading_weight") not in HEADING_WEIGHTS[role] and role == "condensed":
-        t["heading_weight"] = min(HEADING_WEIGHTS[role], key=lambda w: abs(w - int(t.get("heading_weight", 500))))
-    if role == "serif_display" and t.get("heading_case") == "upper":
+    hmeta = FONT_META[t["heading"]]
+    role = hmeta.role
+    if not pair_ok(t["heading"], t["body"]):  # a pairing that clashes: fall back to the closest allowed body face
+        t["body"] = hmeta.id if hmeta.body else ("inter" if role in ("serif_display", "serif_text") else "dm-sans")
+        if not pair_ok(t["heading"], t["body"]):
+            t["body"] = "inter"
+    # weight must be one the face really has, capitals only where the face supports them, italics only if it exists
+    t["heading_weight"] = min(hmeta.weights, key=lambda w: abs(w - int(t.get("heading_weight", 500))))
+    if hmeta.caps == "only":
+        t["heading_case"] = "upper"
+    elif hmeta.caps == "no" and t.get("heading_case") == "upper":
+        t["heading_case"] = "none"
+    elif role == "serif_display" and t.get("heading_case") == "upper":
         t["heading_case"] = "none"  # tracked caps on display serifs read as costume
+    if t.get("heading_italic") and not hmeta.italic:
+        t["heading_italic"] = False
+    if t.get("heading_case") == "upper":
+        t["heading_italic"] = False
     t["body_pt"] = max(9.0, min(10.5, float(t.get("body_pt", 9.5))))
     d["type"] = t
 

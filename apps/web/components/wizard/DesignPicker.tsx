@@ -33,18 +33,26 @@ export function DesignPicker({
 }) {
   const t = useTranslations("wizard.design");
   const errMsg = useErrorMessage();
-  const [options, setOptions] = useState<DesignSpec[]>([]);
+  // The cards on screen are a stable list: picking one only moves the highlight, it never reshuffles or drops cards.
+  const [shown, setShown] = useState<DesignSpec[]>(current ? [current] : []);
   const [selected, setSelected] = useState<DesignSpec | null>(current);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
   const [round, setRound] = useState(0);
+  // the design that stays as first card when new suggestions replace the others
+  const [keep, setKeep] = useState<DesignSpec | null>(current);
 
   // one request per "round"; the first round runs on mount, "New suggestions" starts the next
   useEffect(() => {
     let active = true;
     api
       .designOptions(expose.id, OTHERS)
-      .then((opts) => active && setOptions(opts))
+      .then((opts) => {
+        if (!active) return;
+        // keep the selected design as the first card and fill the rest with the fresh suggestions
+        const fresh = opts.filter((o) => o.seed !== keep?.seed);
+        setShown((keep ? [keep, ...fresh] : fresh).slice(0, OTHERS + 1));
+      })
       .catch((e) => active && toast.error(errMsg(e)))
       .finally(() => active && setLoading(false));
     return () => {
@@ -56,6 +64,7 @@ export function DesignPicker({
 
   const more = () => {
     setLoading(true);
+    setKeep(selected);
     setRound((r) => r + 1);
   };
 
@@ -73,7 +82,7 @@ export function DesignPicker({
     }
   };
 
-  const cards = [...(current ? [current] : []), ...options.filter((o) => o.seed !== current?.seed)].slice(0, OTHERS + 1);
+  const cards = shown;
 
   return (
     <div className="flex flex-col gap-4">

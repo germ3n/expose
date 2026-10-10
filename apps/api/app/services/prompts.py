@@ -28,4 +28,7 @@ def render(name: str, **values: str) -> str:
 @lru_cache
 def design_language() -> str:
     """The design language document (prompts/brochure.md) that drives generated designs."""
-    return (get_settings().prompts_dir / "brochure.md").read_text(encoding="utf-8")
+    from app.services.design import font_catalog_markdown
+
+    text = (get_settings().prompts_dir / "brochure.md").read_text(encoding="utf-8")
+    return text.replace("{{FONT_CATALOG}}", font_catalog_markdown())
