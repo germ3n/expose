@@ -59,6 +59,19 @@ def pair_ok(heading: str, body: str) -> bool:
     return b.role in _BODY_ROLES[h.role]
 
 
+def directions_markdown() -> str:
+    """The design directions for the prompt, generated from the same table the procedural generator uses."""
+    from app.services.design_directions import BLURBS, DIRECTIONS
+
+    rows = ["| concept | character | typical page family / rhythm | typical type |", "|---|---|---|---|"]
+    for k, d in DIRECTIONS.items():
+        comp = "/".join(v for v, _ in d["compose"][:2])
+        rhy = "/".join(v for v, _ in d["rhythm"][:2])
+        roles = "/".join(v for v, _ in d["roles"][:2])
+        rows.append(f"| {k} | {BLURBS[k]} | {comp}; {rhy} | {roles} |")
+    return "\n".join(rows)
+
+
 def font_catalog_markdown() -> str:
     """Compact table of the catalog for the design prompt (generated, so it can never drift from the code)."""
     rows = ["| id | role | heading weights | moods | caps | use as body |", "|---|---|---|---|---|---|"]
@@ -213,210 +226,6 @@ def mood_weights(brief: dict) -> dict[str, float]:
 
 
 # ---- procedural generator ----------------------------------------------------------------------------------
-# Per mood: priors for each decision. Weights, not templates: every continuous parameter is sampled.
-_PRIORS: dict[str, dict[str, Any]] = {
-    "corporate": dict(
-        device=[("diagonal", 6), ("corner", 2), ("band", 1.5), ("stripe", 1.2), ("frame", 0.5)],
-        cover=[("diagonal", 5), ("bleed", 2.5), ("band", 1.5), ("split", 1), ("quarter", 1)],
-        head=[("caps", 4), ("rule", 2), ("minimal", 1)],
-        foot=[("number", 3), ("line", 2)],
-        section=[("numbered", 5), ("rule", 2), ("tab", 1.5), ("plain", 0.5)],
-        facts=[("table", 5), ("columns", 2), ("sidebar", 2), ("ledger", 1), ("cards", 1)],
-        gallery=[("grid", 4), ("feature", 3), ("mosaic", 1.5), ("stagger", 1)],
-        heading_roles=[("condensed", 6), ("grotesk", 2), ("geometric", 1.5)],
-        hue=(185, 235), sat=(0.10, 0.28), accent_l=(0.34, 0.46), ink_l=(0.18, 0.25),
-        paper=[("white", 5), ("tint", 1.5)], radius=[(0, 8), (1, 1.5)], dark=0.04,
-        band=[("none", 3), ("color", 2.5), ("photo", 2), ("tint", 1)],
-        background=[("paper", 6), ("tint", 1), ("alternate", 1)],
-        text=[("plain", 3), ("lead", 3), ("sidebar", 2), ("quote", 0.5)],
-        features=[("list", 3), ("columns", 3), ("numbered", 2), ("chips", 1)],
-        contact=[("panel", 3), ("split", 3), ("minimal", 1.5)],
-        rule=[("hairline", 4), ("thick", 3), ("none", 0.5)],
-        image=[("flush", 5), ("inset", 1.5), ("offset", 1)],
-        density=[("regular", 4), ("tight", 2), ("airy", 1)],
-    ),
-    "editorial": dict(
-        device=[("overlap", 6), ("band", 2.5), ("circle", 1.5), ("none", 1.5), ("corner", 1)],
-        cover=[("overlap", 5), ("split", 3), ("masthead", 2.5), ("bleed", 2), ("quarter", 2.5), ("poster", 1.5)],
-        head=[("minimal", 3), ("none", 2), ("caps", 2)],
-        foot=[("number", 4), ("none", 1.5)],
-        section=[("ghost", 6), ("numbered", 2), ("stack", 2), ("plain", 1)],
-        facts=[("cards", 4), ("columns", 3), ("ledger", 2.5), ("sidebar", 1.5), ("table", 1)],
-        gallery=[("stagger", 6), ("mosaic", 3), ("feature", 2), ("strip", 1), ("grid", 1)],
-        heading_roles=[("condensed", 4), ("geometric", 3), ("grotesk", 2), ("serif_display", 1.5)],
-        hue=(90, 170), sat=(0.08, 0.24), accent_l=(0.30, 0.42), ink_l=(0.16, 0.24),
-        paper=[("white", 4), ("tint", 2)], radius=[(0, 8), (2, 1)], dark=0.16,
-        band=[("photo", 3), ("none", 3), ("tint", 1.5), ("color", 1)],
-        background=[("paper", 4), ("tint", 2), ("alternate", 2)],
-        text=[("lead", 4), ("quote", 3), ("plain", 1.5), ("sidebar", 1.5)],
-        features=[("chips", 3), ("columns", 3), ("list", 1.5), ("numbered", 1)],
-        contact=[("panel", 4), ("split", 2), ("minimal", 1)],
-        rule=[("thick", 3), ("hairline", 2.5), ("none", 1.5)],
-        image=[("offset", 3), ("flush", 3), ("inset", 2)],
-        density=[("airy", 3), ("regular", 4), ("tight", 0.5)],
-    ),
-    "quiet": dict(
-        device=[("none", 3), ("frame", 3), ("corner", 3), ("stripe", 2), ("band", 1.5), ("circle", 1)],
-        cover=[("masthead", 5), ("frame", 3), ("band", 2.5), ("split", 1.5), ("quarter", 1.5)],
-        head=[("minimal", 4), ("rule", 2), ("none", 1.5)],
-        foot=[("number", 3), ("none", 3), ("line", 1)],
-        section=[("numbered", 5), ("plain", 2), ("rule", 2), ("tab", 1)],
-        facts=[("columns", 4), ("table", 3), ("ledger", 2), ("cards", 1.5)],
-        gallery=[("feature", 4), ("grid", 3), ("strip", 2), ("stagger", 2), ("mosaic", 1)],
-        heading_roles=[("geometric", 6), ("grotesk", 3), ("serif_display", 1)],
-        hue=(20, 55), sat=(0.06, 0.20), accent_l=(0.36, 0.48), ink_l=(0.15, 0.22),
-        paper=[("tint", 5), ("white", 2)], radius=[(0, 5), (2, 2), (4, 1)], dark=0.05,
-        band=[("none", 6), ("tint", 2), ("photo", 1)],
-        background=[("paper", 6), ("tint", 1.5)],
-        text=[("plain", 4), ("lead", 3), ("sidebar", 1.5)],
-        features=[("list", 3), ("columns", 3), ("chips", 1.5)],
-        contact=[("minimal", 4), ("split", 1.5), ("panel", 1)],
-        rule=[("hairline", 6), ("none", 2)],
-        image=[("flush", 4), ("inset", 3), ("offset", 0.5)],
-        density=[("airy", 4), ("regular", 3)],
-    ),
-    "classic": dict(
-        device=[("frame", 5), ("none", 3), ("corner", 1.5), ("stripe", 1), ("band", 1)],
-        cover=[("frame", 5), ("bleed", 3), ("masthead", 2), ("band", 1), ("quarter", 1)],
-        head=[("rule", 4), ("caps", 3), ("minimal", 1)],
-        foot=[("line", 4), ("number", 2)],
-        section=[("rule", 4), ("numbered", 2), ("tab", 1.5), ("plain", 1.5)],
-        facts=[("table", 5), ("columns", 2), ("ledger", 1)],
-        gallery=[("grid", 4), ("feature", 3), ("strip", 1.5), ("stagger", 1)],
-        heading_roles=[("serif_display", 6), ("serif_text", 2), ("geometric", 1)],
-        hue=(205, 260), sat=(0.18, 0.40), accent_l=(0.30, 0.42), ink_l=(0.14, 0.22),
-        paper=[("white", 4), ("tint", 3)], radius=[(0, 8)], dark=0.10,
-        band=[("none", 5), ("tint", 2), ("color", 1.5)],
-        background=[("paper", 5), ("tint", 2)],
-        text=[("plain", 3), ("lead", 3), ("quote", 2)],
-        features=[("list", 4), ("columns", 2), ("numbered", 2)],
-        contact=[("minimal", 3), ("panel", 2), ("split", 1.5)],
-        rule=[("double", 3), ("hairline", 4), ("thick", 1)],
-        image=[("inset", 4), ("flush", 3), ("offset", 0.5)],
-        density=[("regular", 4), ("airy", 2)],
-    ),
-    "bold": dict(
-        device=[("band", 4), ("overlap", 3), ("diagonal", 2.5), ("corner", 2), ("circle", 2), ("stripe", 1.5)],
-        cover=[("split", 4), ("band", 3.5), ("overlap", 3), ("poster", 3), ("diagonal", 1.5), ("quarter", 1.5)],
-        head=[("caps", 3), ("minimal", 2.5), ("none", 1.5)],
-        foot=[("number", 4), ("line", 1)],
-        section=[("stack", 4), ("ghost", 3), ("numbered", 3), ("tab", 2)],
-        facts=[("cards", 5), ("ledger", 3), ("sidebar", 2), ("columns", 2)],
-        gallery=[("feature", 4), ("mosaic", 3), ("grid", 3), ("stagger", 2)],
-        heading_roles=[("geometric", 4), ("condensed", 3.5), ("grotesk", 3)],
-        hue=(0, 360), sat=(0.35, 0.65), accent_l=(0.36, 0.50), ink_l=(0.13, 0.20),
-        paper=[("white", 6), ("tint", 1)], radius=[(0, 5), (2, 2)], dark=0.08,
-        band=[("color", 4), ("photo", 2), ("none", 2)],
-        background=[("paper", 4), ("alternate", 2), ("tint", 1)],
-        text=[("lead", 4), ("sidebar", 2), ("quote", 2), ("plain", 1)],
-        features=[("chips", 4), ("numbered", 3), ("columns", 2)],
-        contact=[("panel", 5), ("split", 2)],
-        rule=[("thick", 5), ("hairline", 1)],
-        image=[("offset", 4), ("flush", 3)],
-        density=[("regular", 4), ("tight", 2), ("airy", 1)],
-    ),
-    "airy": dict(
-        device=[("none", 5), ("stripe", 2), ("circle", 2), ("frame", 1.5)],
-        cover=[("masthead", 4), ("frame", 3), ("quarter", 3), ("band", 1.5)],
-        head=[("minimal", 4), ("none", 3)],
-        foot=[("number", 4), ("none", 3)],
-        section=[("plain", 3), ("numbered", 3), ("tab", 1.5)],
-        facts=[("columns", 4), ("ledger", 3), ("table", 1.5)],
-        gallery=[("feature", 4), ("strip", 3), ("grid", 2)],
-        heading_roles=[("geometric", 5), ("serif_display", 2.5), ("grotesk", 2)],
-        hue=(0, 360), sat=(0.04, 0.16), accent_l=(0.38, 0.52), ink_l=(0.16, 0.24),
-        paper=[("tint", 4), ("white", 4)], radius=[(0, 4), (3, 2), (4, 1)], dark=0.03,
-        band=[("none", 8), ("tint", 1)],
-        background=[("paper", 6), ("tint", 2)],
-        text=[("plain", 4), ("lead", 3)],
-        features=[("list", 3), ("chips", 3), ("columns", 2)],
-        contact=[("minimal", 5), ("split", 1)],
-        rule=[("hairline", 4), ("none", 4)],
-        image=[("inset", 3), ("flush", 3)],
-        density=[("airy", 8), ("regular", 1)],
-    ),
-    "graphic": dict(
-        device=[("stripe", 3), ("band", 3), ("circle", 2.5), ("diagonal", 2), ("overlap", 2)],
-        cover=[("poster", 5), ("split", 3), ("quarter", 3), ("band", 2), ("overlap", 1.5)],
-        head=[("caps", 4), ("rule", 2), ("none", 1)],
-        foot=[("line", 3), ("number", 3)],
-        section=[("stack", 5), ("tab", 3), ("ghost", 2)],
-        facts=[("ledger", 5), ("cards", 3), ("sidebar", 2)],
-        gallery=[("mosaic", 4), ("feature", 3), ("stagger", 2), ("strip", 1)],
-        heading_roles=[("condensed", 5), ("geometric", 3), ("grotesk", 2)],
-        hue=(0, 360), sat=(0.40, 0.75), accent_l=(0.40, 0.52), ink_l=(0.10, 0.18),
-        paper=[("white", 5), ("tint", 2)], radius=[(0, 8)], dark=0.14,
-        band=[("color", 4), ("photo", 3), ("none", 1)],
-        background=[("alternate", 3), ("paper", 3), ("tint", 1)],
-        text=[("quote", 4), ("lead", 3), ("sidebar", 2)],
-        features=[("chips", 4), ("numbered", 3), ("columns", 2)],
-        contact=[("panel", 5), ("split", 2)],
-        rule=[("thick", 6), ("double", 1.5)],
-        image=[("offset", 5), ("flush", 2)],
-        density=[("tight", 4), ("regular", 4)],
-    ),
-    "heritage": dict(
-        device=[("frame", 5), ("stripe", 2.5), ("none", 2), ("corner", 1.5)],
-        cover=[("frame", 5), ("masthead", 3), ("bleed", 2), ("quarter", 1.5)],
-        head=[("rule", 4), ("caps", 3)],
-        foot=[("line", 5), ("number", 1.5)],
-        section=[("rule", 4), ("stack", 2), ("numbered", 2), ("tab", 1.5)],
-        facts=[("table", 5), ("columns", 2), ("ledger", 1.5)],
-        gallery=[("grid", 4), ("feature", 3), ("strip", 2)],
-        heading_roles=[("serif_display", 6), ("serif_text", 3)],
-        hue=(0, 50), sat=(0.15, 0.35), accent_l=(0.28, 0.40), ink_l=(0.13, 0.20),
-        paper=[("tint", 5), ("white", 2)], radius=[(0, 8)], dark=0.08,
-        band=[("none", 4), ("tint", 3), ("color", 1.5)],
-        background=[("paper", 4), ("tint", 3)],
-        text=[("quote", 3), ("plain", 3), ("lead", 2)],
-        features=[("list", 4), ("numbered", 3), ("columns", 1.5)],
-        contact=[("minimal", 3), ("panel", 2), ("split", 2)],
-        rule=[("double", 5), ("hairline", 3), ("thick", 1)],
-        image=[("inset", 5), ("flush", 2)],
-        density=[("regular", 4), ("airy", 3)],
-    ),
-}
-
-_EXTRA: dict[str, dict[str, list[tuple[str, float]]]] = {
-    "corporate": {"device": [("slab", 2), ("dots", 0.8), ("arc", 0.6)], "cover": [("tiles", 1.5), ("typeset", 0.8), ("window", 0.4)],
-                  "section": [("bar", 2), ("boxed", 1)], "facts": [("zebra", 1.5)], "gallery": [("stack", 1)]},
-    "editorial": {"device": [("arc", 1.5), ("dots", 0.8), ("slab", 0.8)], "cover": [("window", 1.5), ("typeset", 2), ("tiles", 1.5)],
-                  "section": [("bar", 1.5), ("boxed", 0.6)], "facts": [("zebra", 0.8)], "gallery": [("stack", 1.5)]},
-    "quiet": {"device": [("arc", 2), ("dots", 1), ("slab", 1)], "cover": [("window", 2.5), ("typeset", 1.5), ("tiles", 1)],
-              "section": [("bar", 1.5)], "facts": [("zebra", 1)], "gallery": [("stack", 1.5)]},
-    "classic": {"device": [("arc", 1), ("slab", 0.8)], "cover": [("window", 2), ("typeset", 1)],
-                "section": [("bar", 1), ("boxed", 0.5)], "facts": [("zebra", 1)], "gallery": [("stack", 1)]},
-    "bold": {"device": [("slab", 3), ("dots", 1.5), ("arc", 1.5)], "cover": [("tiles", 2.5), ("typeset", 2.5)],
-             "section": [("boxed", 3), ("bar", 2)], "facts": [("zebra", 1.5)], "gallery": [("stack", 1.5)]},
-    "airy": {"device": [("arc", 2), ("dots", 1.5), ("slab", 0.8)], "cover": [("window", 3), ("typeset", 2)],
-             "section": [("bar", 1.5)], "facts": [("zebra", 0.5)], "gallery": [("stack", 2)]},
-    "graphic": {"device": [("slab", 3), ("dots", 2.5), ("arc", 1.5)], "cover": [("typeset", 3.5), ("tiles", 3)],
-                "section": [("boxed", 3), ("bar", 2)], "facts": [("zebra", 2)], "gallery": [("stack", 1.5)]},
-    "heritage": {"device": [("arc", 1.2), ("slab", 1)], "cover": [("window", 2.5), ("typeset", 1.2)],
-                 "section": [("bar", 1.2), ("boxed", 0.6)], "facts": [("zebra", 1)], "gallery": [("stack", 1)]},
-}
-for _mood, _extras in _EXTRA.items():
-    for _key, _opts in _extras.items():
-        _PRIORS[_mood][_key] = _PRIORS[_mood][_key] + _opts
-
-_HUE_NAMES = [(15, "Red"), (45, "Amber"), (70, "Olive"), (160, "Green"), (200, "Teal"), (255, "Blue"),
-              (290, "Violet"), (345, "Plum"), (361, "Red")]
-_DEVICE_LABEL = {"diagonal": "diagonal", "overlap": "overlap", "band": "band", "corner": "corner",
-                 "frame": "frame", "stripe": "stripe", "circle": "circle", "slab": "slab", "arc": "arc",
-                 "dots": "dots", "none": "clean"}
-_ROLE_LABEL = {"condensed": "condensed", "geometric": "geometric", "grotesk": "grotesk",
-               "serif_display": "serif", "serif_text": "serif"}
-
-
-def _hue_name(h: float, sat: float) -> str:
-    if sat < 0.09:
-        return "Stone"
-    for lim, name in _HUE_NAMES:
-        if h % 360 < lim:
-            return name
-    return "Red"
-
-
 _WEIGHT_TARGET = {"quiet": 350, "airy": 330, "classic": 430, "heritage": 450, "corporate": 500, "editorial": 480,
                   "bold": 650, "graphic": 680}
 
@@ -446,137 +255,196 @@ def _pick_weight(rng: random.Random, font: Font, mood: str, night: bool) -> int:
     return int(_pick(rng, [(w, math.exp(-abs(w - target) / 110)) for w in allowed]))
 
 
-def generate_procedural(seed: str, brief: dict | None = None) -> DesignSpec:
-    brief = brief or {}
+# ---- procedural generator: direction -> coupled decisions -> best of N by the critic ---------------------
+from app.services import design_color as dc  # noqa: E402
+from app.services.design_directions import (  # noqa: E402
+    COVER_FOR_DEVICE,
+    DIRECTIONS,
+    FACTS_FOR_COMPOSE,
+    GALLERY_FOR_IMAGE,
+    SECTION_FOR_COMPOSE,
+)
+
+
+def direction_weights(brief: dict) -> dict[str, float]:
+    """How well each design direction suits the property (a prior; the seed still decides)."""
+    w = {k: 1.0 for k in DIRECTIONS}
+
+    def add(**kv: float) -> None:
+        for k, v in kv.items():
+            w[k] += v
+
+    pt = str(brief.get("property_type") or "")
+    if _COMMERCIAL.search(pt):
+        add(slate=4, swiss=3, loft=2.5, graphic=1)
+    elif _HOUSE.search(pt):
+        add(heritage=1.5, editorial=1.5, nocturne=1.5, botanic=1.5, gallery=1.5, coastal=1)
+    elif _FLAT.search(pt):
+        add(soft=1.5, swiss=1.5, loft=1.5, gallery=1.5, coastal=1, graphic=0.7)
+    if brief.get("marketing") == "rent":
+        add(soft=1.5, swiss=1, loft=1, graphic=1)
+    price = brief.get("price")
+    if isinstance(price, (int, float)):
+        if price >= 1_000_000:
+            add(nocturne=2.5, gallery=2, heritage=1.5, editorial=1.5)
+        elif price < 250_000:
+            add(graphic=1, soft=1, swiss=1)
+    yb = brief.get("year_built")
+    if isinstance(yb, (int, float)) and yb < 1935:
+        add(heritage=4, botanic=1)
+    hint = str(brief.get("style_hint") or "")
+    if hint == "minimal":
+        add(gallery=2, swiss=2)
+    elif hint == "elegant":
+        add(heritage=2, gallery=1.5)
+    elif hint == "luxury":
+        add(nocturne=2, editorial=2)
+    elif hint == "modern":
+        add(graphic=2, soft=1.5, slate=1.5)
+    return w
+
+
+def _couple(rng: random.Random, own: list[tuple[str, float]], ctx: list[tuple[str, float]] | None) -> str:
+    """Pick from the direction's own options, weighted by how well each fits the decision it must agree with."""
+    if not ctx:
+        return _pick(rng, own)
+    cw = dict(ctx)
+    weighted = [(v, w * cw.get(v, 0.25)) for v, w in own]
+    return _pick(rng, weighted)
+
+
+def _brand_is_dark(brief: dict) -> bool:
+    b = brief.get("brand_color")
+    return bool(b and re.fullmatch(r"#[0-9a-fA-F]{6}", b) and dc._lum(b) < 0.2)
+
+
+def _compose_one(seed: str, brief: dict, dir_id: str) -> DesignSpec:
     rng = _rng(seed)
-    weights = mood_weights(brief)
-    mood = _pick(rng, list(weights.items()))
-    p = _PRIORS[mood]
+    d = DIRECTIONS[dir_id]
+    # a dark brand colour would not read as an accent on a dark page: keep the page light and the brand intact
+    night = rng.random() < d["night"] and not _brand_is_dark(brief)
+    base_pal, pal = dc.build_palette(rng, dir_id, brief.get("brand_color"), want_night=night)
+    night = base_pal.night
 
-    # palette: anchored on the brand color when there is one, otherwise a hue from the mood's range
-    anchor = brief.get("brand_color")
-    brand_ok = False
-    if anchor and re.fullmatch(r"#[0-9a-fA-F]{6}", anchor):
-        hue = _hue(anchor)
-        r, g, b = _rgb(anchor)
-        brand_ok = colorsys.rgb_to_hls(r, g, b)[2] > 0.12
-    else:
-        hue = rng.uniform(*p["hue"])
-    sat = rng.uniform(*p["sat"])
-    night = rng.random() < p["dark"]  # a dark-page brochure (light ink on a deep background)
-    if night and brand_ok and _lum(anchor) < 0.2:
-        night = False  # a dark brand color would not read on a dark page; keep the brand color intact
+    compose = _pick(rng, d["compose"])
+    rhythm = _pick(rng, d["rhythm"])
+    device = _pick(rng, d["device"])
+    cover = _couple(rng, d["cover"], COVER_FOR_DEVICE[device])
+    section = _pick(rng, SECTION_FOR_COMPOSE[compose])
+    facts = _pick(rng, FACTS_FOR_COMPOSE[compose])
+    image = _pick(rng, d["image"])
+    gallery = _pick(rng, GALLERY_FOR_IMAGE[image])
+    if int(brief.get("photo_count") or 0) == 1:
+        gallery = "feature"
 
-    # colour scheme: how far the accent sits from the base hue
-    scheme = _pick(rng, [("mono", 3), ("analogous", 4), ("complement", 1.3), ("split", 1.2), ("triad", 0.9)])
-    shift = {"mono": 0, "analogous": rng.uniform(-28, 28), "complement": 180 + rng.uniform(-12, 12),
-             "split": rng.choice([150, 210]) + rng.uniform(-10, 10),
-             "triad": rng.choice([120, 240]) + rng.uniform(-8, 8)}[scheme]
-
-    if night:
-        paper = _hls(hue + _u(rng, -6, 6), _u(rng, 0.07, 0.13), _u(rng, 0.10, 0.32))
-        ink = _hls(hue + _u(rng, -6, 6), _u(rng, 0.92, 0.96), _u(rng, 0.05, 0.25))
-        panel = _mix(paper, ink, _u(rng, 0.07, 0.12))
-        dark = _mix(paper, ink, _u(rng, 0.0, 0.05))
-        accent_l = _u(rng, 0.56, 0.72)
-    else:
-        ink = _hls(hue + _u(rng, -8, 8), _u(rng, *p["ink_l"]), _u(rng, 0.05, 0.16))
-        paper_kind = _pick(rng, p["paper"])
-        paper = "#FFFFFF" if paper_kind == "white" else _hls(_u(rng, 28, 52), _u(rng, 0.955, 0.985), _u(rng, 0.2, 0.55))
-        panel = _mix(ink, paper, _u(rng, 0.86, 0.93))
-        dark = _hls(hue + _u(rng, -10, 10), _u(rng, 0.14, 0.27), min(0.45, sat + _u(rng, 0.0, 0.12)))
-        accent_l = _u(rng, *p["accent_l"])
-    if brand_ok:
-        accent = anchor
-    else:
-        accent = _hls(hue + shift, accent_l, min(0.75, sat + _u(rng, 0.05, 0.22)))
-
-    # type: a heading face that suits the mood, a body face that is allowed to follow it, and weight / case /
-    # tracking / italics chosen from what that particular face actually offers
-    role = _pick(rng, p["heading_roles"])
-    hf = _pick_font(rng, [f for f in FONT_META.values() if f.role == role], mood)
-    bf = _pick_body(rng, hf, mood)
-    heading, body = hf.id, bf.id
-    weight = _pick_weight(rng, hf, mood, night)
+    # type: a face that suits the direction, a body face that may follow it, and weight/case/italics
+    role = _pick(rng, d["roles"])
+    hf = _pick_font(rng, [f for f in FONT_META.values() if f.role == role], d["mood"])
+    bf = _pick_body(rng, hf, d["mood"])
+    target = d["weight"]
+    allowed = [w for w in hf.weights if (w >= 400 or not night)] or list(hf.weights)
+    weight = int(_pick(rng, [(w, math.exp(-abs(w - target) / 110)) for w in allowed]))
     upper = hf.caps == "only" or (
-        hf.caps == "ok" and role in ("condensed", "geometric") and rng.random() < (0.45 if mood in ("bold", "graphic") else 0.22)
+        hf.caps == "ok" and role in ("condensed", "geometric", "grotesk") and rng.random() < d["caps"]
     )
-    if role == "condensed":
-        tracking = _u(rng, 0.04, 0.12) if upper else _u(rng, 0.0, 0.04)
-    elif upper:
+    if upper:
         tracking = _u(rng, 0.05, 0.14)
+    elif role == "condensed":
+        tracking = _u(rng, 0.0, 0.04)
     elif role == "serif_display":
         tracking = _u(rng, -0.015, 0.01)
     else:
-        tracking = _u(rng, -0.025, 0.02)
-    italic = (
-        hf.italic and role == "serif_display" and not upper
-        and mood in ("classic", "heritage", "airy", "editorial", "quiet") and rng.random() < 0.26
-    )
-    oldstyle = (hf.onum or bf.onum) and mood in ("classic", "heritage", "editorial", "quiet") and rng.random() < 0.45
-    drop_cap = role in ("serif_display", "serif_text") and mood in ("classic", "heritage", "editorial") and rng.random() < 0.35
+        tracking = _u(rng, -0.025, 0.015)
+    italic = hf.italic and role == "serif_display" and not upper and rng.random() < d["italic"]
+    oldstyle = (hf.onum or bf.onum) and rng.random() < d["oldstyle"]
+    dropcap = role in ("serif_display", "serif_text") and rng.random() < d["dropcap"]
 
-    device = _pick(rng, p["device"])
-    cover_variant = _pick(rng, p["cover"])
-    cover_tone = _pick(rng, [("dark", 4), ("paper", 3), ("panel", 2), ("accent", 1.2)])
-    density = _pick(rng, p["density"])
+    density = _pick(rng, d["density"])
+    shape_tone = _pick(rng, [("dark", 3), ("panel", 3), ("accent", 1.6)]) if device not in ("dots", "arc", "circle") else \
+        _pick(rng, [("panel", 3), ("accent", 2)])
     spec = {
         "version": 1,
         "seed": seed,
-        "name": "",
-        "palette": {"ink": ink, "paper": paper, "panel": panel, "accent": accent, "dark": dark},
+        "name": f"{d['label']} · {base_pal.name}"[:60],
+        "concept": dir_id,
+        "palette": {k: pal[k] for k in ("ink", "paper", "panel", "accent", "dark")},
         "type": {
-            "heading": heading,
-            "body": body,
-            "scale": _u(rng, 1.2, 1.46),
-            "heading_weight": weight,
-            "heading_case": "upper" if upper else "none",
-            "tracking": tracking,
-            "body_pt": _u(rng, 9.2, 10.2),
-            "leading": _u(rng, 1.42, 1.66),
-            "heading_italic": italic,
-            "numerals": "oldstyle" if oldstyle else "lining",
-            "drop_cap": drop_cap,
+            "heading": hf.id, "body": bf.id,
+            "scale": _u(rng, *d["scale"]), "heading_weight": weight,
+            "heading_case": "upper" if upper else "none", "tracking": tracking,
+            "body_pt": _u(rng, *d["body"]), "leading": _u(rng, *d["leading"]),
+            "heading_italic": italic, "numerals": "oldstyle" if oldstyle else "lining", "drop_cap": dropcap,
         },
-        "shape": {
-            "device": device,
-            "angle": _u(rng, 12, 40, 1),
-            "size": _u(rng, 0.18, 0.42),
-            "tone": _pick(rng, [("panel", 3), ("dark", 3), ("accent", 1.8)]),
-        },
+        "shape": {"device": device, "angle": _u(rng, *d["angle"], 1), "size": _u(rng, *d["size"]), "tone": shape_tone},
         "grid": {
-            "margin_mm": _u(rng, 13, 21, 1) + (3 if density == "airy" else 0),
-            "columns": _pick(rng, [(1, 3), (2, 2)]),
-            "gutter_mm": _u(rng, 4, 7.5, 1),
+            "margin_mm": _u(rng, *d["margin"], 1) + (2 if density == "airy" else 0),
+            "columns": _pick(rng, [(1, 3), (2, 2)]), "gutter_mm": _u(rng, 4.5, 7.5, 1),
         },
         "cover": {
-            "variant": cover_variant,
-            "align": _pick(rng, [("left", 5), ("center", 1.5 if mood in ("classic", "quiet", "heritage") else 0.5)]),
-            "tone": cover_tone,
-            "photo_ratio": _u(rng, 0.55, 0.88),
+            "variant": cover,
+            "align": "center" if (cover in ("frame", "window") and rng.random() < 0.5) else "left",
+            "tone": _pick(rng, [("dark", 4), ("paper", 3), ("panel", 1.6), ("accent", 1.0)]),
+            "photo_ratio": _u(rng, 0.58, 0.88),
         },
-        "furniture": {
-            "head": _pick(rng, p["head"]),
-            "foot": _pick(rng, p["foot"]),
-            "section": _pick(rng, p["section"]),
-        },
-        "facts": _pick(rng, p["facts"]),
-        "gallery": _pick(rng, p["gallery"]),
-        "radius_mm": float(_pick(rng, p["radius"])),
+        "furniture": {"head": _pick(rng, d["head"]), "foot": _pick(rng, d["foot"]), "section": section},
+        "facts": facts,
+        "gallery": gallery,
+        "radius_mm": float(_pick(rng, d["radius"])),
         "pages": {
-            "band": _pick(rng, p["band"]),
-            "background": _pick(rng, p["background"]),
-            "text": _pick(rng, p["text"]),
-            "features": _pick(rng, p["features"]),
-            "contact": _pick(rng, p["contact"]),
-            "rule": _pick(rng, p["rule"]),
-            "image": _pick(rng, p["image"]),
-            "density": density,
+            "compose": compose, "rhythm": rhythm,
+            "band": _pick(rng, d["band"]), "background": _pick(rng, d["background"]),
+            "text": _pick(rng, d["text"]), "features": _pick(rng, d["features"]),
+            "contact": _pick(rng, d["contact"]), "rule": _pick(rng, d["rule"]),
+            "image": image, "density": density,
         },
     }
-    label = _hue_name(hue + (shift if not brand_ok else 0), sat)
-    spec["name"] = f"{'Night ' if night else ''}{label} {_DEVICE_LABEL[device]}, {_ROLE_LABEL[role]}"
     return repair(spec)
+
+
+def design_quality(spec: DesignSpec) -> float:
+    """The critic: 0-100 for how well-formed and coherent a design is. Used to pick the best candidate."""
+    d = DIRECTIONS.get(spec.concept) or next(iter(DIRECTIONS.values()))
+    pal = spec.palette.model_dump()
+    q = 40 * dc.palette_quality(pal)
+    pg = spec.pages
+    # decisions that must agree
+    q += 15 * min(1.0, dict(COVER_FOR_DEVICE[spec.shape.device]).get(spec.cover.variant, 0.4) / 3)
+    q += 10 * min(1.0, dict(SECTION_FOR_COMPOSE.get(pg.compose, [])).get(spec.furniture.section, 0.5) / 3)
+    q += 8 * min(1.0, dict(FACTS_FOR_COMPOSE.get(pg.compose, [])).get(spec.facts, 0.5) / 3)
+    q += 6 * min(1.0, dict(GALLERY_FOR_IMAGE[pg.image]).get(spec.gallery, 0.5) / 2.5)
+    # type
+    h, b = FONT_META[spec.type.heading], FONT_META[spec.type.body]
+    q += 5 if h.id == b.id else 3
+    q += 5 if h.role == d["roles"][0][0] else 3
+    unit = spec.type.body_pt * spec.type.leading
+    q += 5 if 14.0 <= unit <= 17.0 else 2
+    if spec.type.heading_case == "upper" and spec.type.tracking < 0.04:
+        q -= 6  # capitals need air
+    if spec.type.heading_weight <= 300 and spec.type.scale < 1.3:
+        q -= 4  # hairlines at a small size
+    # a device that fights the page family
+    if spec.shape.device in ("diagonal", "overlap", "circle") and pg.band == "photo":
+        q -= 5
+    return q
+
+
+def generate_procedural(seed: str, brief: dict | None = None, *, candidates: int = 5) -> DesignSpec:
+    """A complete, coherent design for `seed`: best of a few candidates composed within one direction."""
+    brief = brief or {}
+    rng = _rng(seed)
+    weights = direction_weights(brief)
+    if _brand_is_dark(brief):
+        weights["nocturne"] = 0.0
+    dir_id = _pick(rng, list(weights.items()))
+    best: DesignSpec | None = None
+    best_q = -1e9
+    for k in range(candidates):
+        cand = _compose_one(f"{seed}#{k}", brief, dir_id)
+        q = design_quality(cand)
+        if q > best_q:
+            best, best_q = cand, q
+    assert best is not None
+    return best.model_copy(update={"seed": seed})
 
 
 # ---- repair: the hard rules of the design language ------------------------------------------------------
@@ -749,6 +617,7 @@ def _traits(spec: DesignSpec) -> tuple:
         FONTS.get(spec.type.heading, "grotesk"),
         round(_hue(spec.palette.accent) / 45) % 8,  # hue bucket
         spec.cover.tone,
+        spec.concept,
     )
 
 

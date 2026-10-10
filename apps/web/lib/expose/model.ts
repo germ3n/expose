@@ -55,7 +55,11 @@ export type PageSpec =
   | { kind: "floorplan"; file: ExposeFile; part: number }
   | { kind: "location" }
   | { kind: "legal" }
-  | { kind: "contact" };
+  | { kind: "contact" }
+  /* rhythm pages (generated designs only) */
+  | { kind: "statement"; text: string }
+  | { kind: "photo"; url: string; caption: string | null }
+  | { kind: "opener"; title: string; number: string; url: string | null; text: string | null };
 
 export type PageKind = PageSpec["kind"];
 
@@ -101,6 +105,32 @@ export interface ExposeModel {
   locationGroups: LocationGroup[];
   brand: Brand;
   pages: PageSpec[];
+}
+
+function model_title(t: string | null | undefined): string | null {
+  return t?.trim() || null;
+}
+
+/** The first sentence(s) of a text, up to `max` characters: used for pull quotes. */
+export function leadSentence(text: string, max: number): string | null {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return null;
+  const m = clean.match(/^.+?[.!?](?=\s|$)/);
+  let out = m ? m[0] : clean;
+  if (out.length > max) out = `${out.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+  return out;
+}
+
+/**
+ * The sentence for a statement page. The description page already leads with the first paragraph, so prefer the
+ * first sentence of the second paragraph, then the last sentence, and only then the very first one.
+ */
+export function statementSentence(text: string, max: number): string | null {
+  const paragraphs = text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length > 1) return leadSentence(paragraphs[1], max);
+  const sentences = paragraphs[0]?.match(/[^.!?]+[.!?]+(?=\s|$)/g)?.map((s) => s.trim()) ?? [];
+  if (sentences.length > 1) return leadSentence(sentences[sentences.length - 1], max);
+  return leadSentence(text, max);
 }
 
 /** Split long text into page-sized chunks (by paragraphs, then sentences). */
@@ -262,16 +292,35 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const locationText = isFilled(expose.texts.location) ? expose.texts.location : null;
 
   /* ---- pages */
-  const pages: PageSpec[] = [{ kind: "cover" }, { kind: "facts" }];
+  const rhythm = design?.pages?.rhythm ?? "dense";
+  const photoUrls = [cover, ...galleryPhotos].filter((f): f is NonNullable<typeof f> => !!f).map((f) => f.url);
+  const placeLine = hideAddress ? cityLine : addressLine;
+  const pages: PageSpec[] = [{ kind: "cover" }];
+  const statementText = objectText ? statementSentence(objectText, 170) : null;
+  if (rhythm === "editorial" && statementText) pages.push({ kind: "statement", text: statementText });
+  pages.push({ kind: "facts" });
   if (objectText) {
     const parts = splitText(objectText, TEXT_CHARS_PER_PAGE);
     parts.forEach((text, i) => pages.push({ kind: "description", text, part: i, parts: parts.length }));
   }
+  if (rhythm === "paced" && statementText) pages.push({ kind: "statement", text: statementText });
+  if (rhythm !== "dense" && photoUrls.length >= 3) {
+    pages.push({ kind: "photo", url: photoUrls[1], caption: placeLine });
+  }
   if (features.length > 0 || extra.length > 0) pages.push({ kind: "features" });
+  if (rhythm === "editorial" && galleryPhotos.length > 0 && photoUrls.length > 0) {
+    pages.push({ kind: "opener", title: tx("sections.gallery"), number: "01", url: photoUrls[Math.min(2, photoUrls.length - 1)] ?? null, text: model_title(d.title) });
+  }
   for (let i = 0; i < galleryPhotos.length; i += GALLERY_PER_PAGE) {
     pages.push({ kind: "gallery", files: galleryPhotos.slice(i, i + GALLERY_PER_PAGE), part: i / GALLERY_PER_PAGE });
   }
+  if (rhythm === "paced" && photoUrls.length >= 5) {
+    pages.push({ kind: "photo", url: photoUrls[photoUrls.length - 1], caption: null });
+  }
   floorplans.forEach((file, i) => pages.push({ kind: "floorplan", file, part: i }));
+  if (rhythm === "editorial" && (expose.location || locationText) && photoUrls.length > 0) {
+    pages.push({ kind: "opener", title: tx("sections.location"), number: "02", url: photoUrls[photoUrls.length - 1] ?? null, text: placeLine });
+  }
   if (expose.location || locationText) pages.push({ kind: "location" });
   pages.push({ kind: "legal" });
   pages.push({ kind: "contact" });
@@ -294,7 +343,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     facts,
     coverFacts,
     coverUrl: cover?.url ?? null,
-    photoUrls: [cover, ...galleryPhotos].filter((f): f is NonNullable<typeof f> => !!f).map((f) => f.url),
+    photoUrls,
     features,
     extra,
     energy,

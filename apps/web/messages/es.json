@@ -784,9 +784,9 @@
     "styles": {
       "eyebrow": "Estilos",
       "title": "Encuentre su estilo.",
-      "lead": "Cuatro estilos, un clic. Los ejemplos muestran páginas reales de la plantilla con datos de ejemplo.",
+      "lead": "Cada dosier recibe su propio diseño para todo el documento. Estas seis direcciones muestran la variedad; el suyo se compone para su inmueble.",
       "sampleNote": "Inmueble de ejemplo con datos ficticios.",
-      "cta": "Probar este estilo"
+      "cta": "Empezar con este diseño"
     },
     "compare": {
       "title": "¿Cuánto le cuesta hoy un dosier?",
@@ -824,11 +824,19 @@
       "micro": "Sin tarjeta de crédito · Pague solo al descargar"
     }
   },
+  "showcase": {
+    "gallery": { "name": "Galería", "text": "Lujo discreto: mucho espacio en blanco, tipografía fina y fotografía protagonista. Con páginas de imagen a sangre." },
+    "slate": { "name": "Pizarra", "text": "Estructurado y seguro: columnas claras, líneas firmes y tipografía condensada. Para inmuebles comerciales y de inversión." },
+    "editorial": { "name": "Editorial", "text": "Aire de revista: citas destacadas, grandes cifras y juego asimétrico de imágenes con ritmo." },
+    "heritage": { "name": "Heritage", "text": "Para fincas y edificios históricos: serifas de exhibición, marcos finos y adornos medidos." },
+    "nocturne": { "name": "Nocturne", "text": "Páginas oscuras, un acento cálido y fotografía grande. Cinematográfico, con páginas de capítulo." },
+    "graphic": { "name": "Gráfico", "text": "Contundente y directo: grandes mayúsculas, líneas gruesas, imágenes desplazadas y portada tipográfica." }
+  },
   "examples": {
     "title": "Dosieres de ejemplo",
-    "lead": "Cuatro estilos, una plantilla. Cada página se genera en directo a partir de los datos, igual que en su PDF final.",
+    "lead": "Seis direcciones de diseño, una plantilla. Cada página se genera en directo a partir de los datos, igual que en su PDF final, y su dosier recibe un diseño compuesto a medida.",
     "sampleNote": "Todos los ejemplos muestran un inmueble de muestra con datos ficticios.",
-    "cta": "Probar este estilo"
+    "cta": "Empezar con este diseño"
   },
   "footer": {
     "tagline": "Dosieres inmobiliarios profesionales en minutos.",

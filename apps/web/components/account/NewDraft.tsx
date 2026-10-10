@@ -9,6 +9,7 @@ import { DesignPicker } from "@/components/wizard/DesignPicker";
 import { api } from "@/lib/api";
 import { qk, useErrorMessage } from "@/lib/queries";
 import { styleDefaults } from "@/lib/demo/sample";
+import { showcaseDesign } from "@/lib/demo/showcase-designs";
 import { LAYOUT_STYLES, type Expose, type Locale } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
@@ -18,7 +19,7 @@ import { Spinner } from "@/components/common/Spinner";
 let creating: Promise<Expose> | null = null;
 
 /** Creates a fresh draft (POST /exposes) and continues in wizard step 1. */
-export function NewDraft({ style }: { style?: string }) {
+export function NewDraft({ style, design }: { style?: string; design?: string }) {
   const t = useTranslations("wizard.new");
   const locale = useLocale() as Locale;
   const router = useRouter();
@@ -34,6 +35,12 @@ export function NewDraft({ style }: { style?: string }) {
     if (!creating) {
       creating = (async () => {
         const created = await api.createExpose({ language: locale });
+        // a design chosen on the marketing pages is applied to the fresh draft; the picker still lets the user change it
+        const chosen = showcaseDesign(design);
+        if (chosen) {
+          const style = await api.selectDesign(created.id, chosen);
+          return { ...created, style };
+        }
         const preset = (LAYOUT_STYLES as string[]).includes(style ?? "") ? styleDefaults(style as never) : null;
         return preset ? await api.patchExpose(created.id, { style: preset }) : created;
       })();

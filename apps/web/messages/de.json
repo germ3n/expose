@@ -784,9 +784,9 @@
     "styles": {
       "eyebrow": "Stile",
       "title": "Finden Sie Ihren Stil.",
-      "lead": "Vier Stilrichtungen, ein Klick. Die Beispiele zeigen echte Seiten der Vorlage mit Musterdaten.",
+      "lead": "Jedes Exposé bekommt sein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihre Immobilie zusammengestellt.",
       "sampleNote": "Musterobjekt mit Beispieldaten.",
-      "cta": "Diesen Stil ausprobieren"
+      "cta": "Mit diesem Design starten"
     },
     "compare": {
       "title": "Was kostet Sie ein Exposé heute?",
@@ -824,11 +824,19 @@
       "micro": "Keine Kreditkarte nötig · Zahlen erst beim Download"
     }
   },
+  "showcase": {
+    "gallery": { "name": "Galerie", "text": "Stiller Luxus: viel Weißraum, feine Typografie und Fotografie im Mittelpunkt. Mit ganzseitigen Bildseiten getaktet." },
+    "slate": { "name": "Schiefer", "text": "Klar und souverän: deutliche Spalten, kräftige Linien und schmale Schrift. Für Gewerbe- und Anlageobjekte." },
+    "editorial": { "name": "Editorial", "text": "Magazin-Anmutung: Zitate, große Ziffern und asymmetrisches Bildspiel mit bewusstem Rhythmus." },
+    "heritage": { "name": "Heritage", "text": "Für Anwesen und Altbauten: Display-Serifen, feine Rahmen und wohldosierter Schmuck." },
+    "nocturne": { "name": "Nocturne", "text": "Dunkle Seiten, ein warmer Akzent und große Fotografie. Filmisch, mit Kapitelseiten." },
+    "graphic": { "name": "Grafisch", "text": "Kräftig und direkt: große Versalien, dicke Linien, versetzte Bilder und ein gesetztes Titelblatt." }
+  },
   "examples": {
     "title": "Beispiel-Exposés",
-    "lead": "Vier Stilrichtungen, dieselbe Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie in Ihrem fertigen PDF.",
+    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihr Exposé bekommt ein eigens zusammengestelltes Design.",
     "sampleNote": "Alle Beispiele zeigen ein Musterobjekt mit erfundenen Beispieldaten.",
-    "cta": "Diesen Stil ausprobieren"
+    "cta": "Mit diesem Design starten"
   },
   "footer": {
     "tagline": "Professionelle Immobilien-Exposés in Minuten.",

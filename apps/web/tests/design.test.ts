@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { designColors, designCssVars, designDataAttrs } from "@/lib/expose/design";
 import { FONT_CATALOG, catalogFont, fontStack } from "@/lib/expose/font-catalog";
+import { DEMO_BRAND, sampleExpose } from "@/lib/demo/sample";
+import { buildExposeModel, leadSentence, statementSentence } from "@/lib/expose/model";
 import type { DesignSpec } from "@/lib/types";
 
 const spec: DesignSpec = {
@@ -62,5 +64,53 @@ describe("generated design -> css", () => {
     expect(catalogFont("comic-sans").family).toBe("Inter");
     expect(Object.keys(FONT_CATALOG).length).toBeGreaterThanOrEqual(60);
     expect(fontStack(FONT_CATALOG.playfair)).toContain("serif");
+  });
+});
+
+describe("page sequence of generated designs", () => {
+  const withRhythm = (rhythm: "dense" | "paced" | "editorial", compose: "hero" | "split" | "statement" = "hero") => {
+    const e = sampleExpose({ language: "de" }, "elegant");
+    e.style = {
+      ...e.style,
+      design: { ...spec, pages: { band: "none", background: "paper", text: "plain", features: "list", contact: "minimal", rule: "hairline", image: "flush", density: "regular", compose, rhythm } },
+    };
+    return buildExposeModel(e, { brand: DEMO_BRAND });
+  };
+  const kinds = (m: ReturnType<typeof withRhythm>) => m.pages.map((p) => p.kind);
+
+  it("dense designs have the content pages only", () => {
+    const k = kinds(withRhythm("dense"));
+    expect(k).not.toContain("statement");
+    expect(k).not.toContain("photo");
+    expect(k).not.toContain("opener");
+    expect(k[0]).toBe("cover");
+    expect(k[k.length - 1]).toBe("contact");
+  });
+
+  it("paced adds a statement and full-bleed photos, editorial also chapter openers", () => {
+    const paced = kinds(withRhythm("paced"));
+    expect(paced).toContain("statement");
+    expect(paced).toContain("photo");
+    expect(paced).not.toContain("opener");
+    const editorial = kinds(withRhythm("editorial"));
+    expect(editorial).toContain("opener");
+    expect(editorial[1]).toBe("statement"); // an editorial opens with the statement right after the cover
+  });
+
+  it("the statement never repeats the lead sentence of the description", () => {
+    const m = withRhythm("paced");
+    const statement = m.pages.find((p) => p.kind === "statement");
+    const first = (m.objectText ?? "").split(/\n+/)[0];
+    expect(statement && "text" in statement && first.startsWith(statement.text.replace(/…$/, ""))).toBe(false);
+  });
+});
+
+describe("text helpers", () => {
+  it("statementSentence prefers the second paragraph, leadSentence caps the length", () => {
+    expect(statementSentence("Erster Absatz. Mehr.\n\nZweiter Absatz hier. Und mehr.", 100)).toBe("Zweiter Absatz hier.");
+    expect(statementSentence("Eins. Zwei. Drei.", 100)).toBe("Drei.");
+    const long = leadSentence("Wort ".repeat(60), 50) ?? "";
+    expect(long.length).toBeLessThanOrEqual(50);
+    expect(long.endsWith("…")).toBe(true);
   });
 });

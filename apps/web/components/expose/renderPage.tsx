@@ -8,6 +8,10 @@ import { FloorplanPage } from "./pages/FloorplanPage";
 import { LocationPage } from "./pages/LocationPage";
 import { LegalPage } from "./pages/LegalPage";
 import { ContactPage } from "./pages/ContactPage";
+import { StudioFacts } from "./studio/StudioFacts";
+import { StudioDescription } from "./studio/StudioDescription";
+import { StudioFeatures } from "./studio/StudioFeatures";
+import { OpenerPage, PhotoPage, StatementPage } from "./studio/RhythmPages";
 
 /** Render one page of the exposé from its spec. */
 export function renderPage(
@@ -17,15 +21,27 @@ export function renderPage(
   opts: { watermark: boolean; region?: string },
 ) {
   const common = { model, pageNo: index + 1, total: model.pages.length, watermark: opts.watermark };
+  // generated designs with a composition family use the studio pages for the three text-led kinds
+  const studio = !!model.design && (model.design.pages?.compose ?? "classic") !== "classic";
   switch (spec.kind) {
     case "cover":
       return <CoverPage key={index} {...common} />;
     case "facts":
-      return <FactsPage key={index} {...common} />;
+      return studio ? <StudioFacts key={index} {...common} /> : <FactsPage key={index} {...common} />;
     case "description":
-      return <DescriptionPage key={index} {...common} text={spec.text} />;
+      return studio ? (
+        <StudioDescription key={index} {...common} text={spec.text} />
+      ) : (
+        <DescriptionPage key={index} {...common} text={spec.text} />
+      );
     case "features":
-      return <FeaturesPage key={index} {...common} />;
+      return studio ? <StudioFeatures key={index} {...common} /> : <FeaturesPage key={index} {...common} />;
+    case "statement":
+      return <StatementPage key={index} {...common} text={spec.text} />;
+    case "photo":
+      return <PhotoPage key={index} {...common} url={spec.url} caption={spec.caption} />;
+    case "opener":
+      return <OpenerPage key={index} {...common} title={spec.title} number={spec.number} url={spec.url} text={spec.text} />;
     case "gallery":
       return <GalleryPage key={index} {...common} files={spec.files} />;
     case "floorplan":

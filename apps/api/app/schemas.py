@@ -143,6 +143,12 @@ class DesignPages(BaseModel):
     """How the inner pages (not the cover) are composed. All fields default to the plain look."""
 
     model_config = ConfigDict(extra="forbid")
+    # How the facts / description / features pages are composed (all three follow one family):
+    #   hero = photo-led, split = column-led, statement = type-led, classic = the plain text-only pages
+    compose: Literal["classic", "hero", "split", "statement"] = "classic"
+    # Page sequence: dense = content pages only, paced = adds a statement and a full-bleed photo,
+    # editorial = adds statement, full-bleed photos and chapter openers
+    rhythm: Literal["dense", "paced", "editorial"] = "dense"
     band: Literal["none", "photo", "color", "tint"] = "none"  # header band across inner pages
     background: Literal["paper", "tint", "alternate"] = "paper"
     text: Literal["plain", "lead", "quote", "sidebar"] = "plain"  # description page composition
@@ -160,6 +166,7 @@ class DesignSpec(BaseModel):
     version: Literal[1] = 1
     seed: str = Field(min_length=1, max_length=64)
     name: str = Field(min_length=1, max_length=60)  # human label, e.g. "Slate diagonal, condensed"
+    concept: str = Field("", max_length=48)  # the design direction this was composed from
     palette: DesignPalette
     type: DesignType
     shape: DesignShape

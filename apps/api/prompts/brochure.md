@@ -226,6 +226,8 @@ page all follow it. A brochure where only the cover is designed is a failure.
 | layout | `facts` | table, columns, cards, sidebar, ledger, zebra |
 | layout | `gallery` | grid, stagger, feature, mosaic, strip, stack |
 | layout | `radius_mm` 0-4 | |
+| pages | `compose` | hero, split, statement: the page family of the facts, description and features pages (hero = photo-led with an overlapping title card, split = a coloured column beside the photo, statement = type-led with a pull quote). `classic` is the plain text-only fallback and should not be used for new designs |
+| pages | `rhythm` | dense, paced, editorial: the page sequence. paced adds a statement page and full-bleed photo pages, editorial also adds chapter openers |
 | pages | `band` | none, photo, color, tint: a header band across all inner pages |
 | pages | `background` | paper, tint, alternate: page background (alternate = every second page tinted) |
 | pages | `text` | plain, lead, quote, sidebar: how the description page is composed |
@@ -234,7 +236,7 @@ page all follow it. A brochure where only the cover is designed is a failure.
 | pages | `rule` | hairline, thick, double, none: the divider style used everywhere |
 | pages | `image` | flush, inset, offset: photo treatment on inner pages |
 | pages | `density` | airy, regular, tight: spacing |
-| meta | `seed` (given), `name` (short human label such as "Slate diagonal, condensed") | |
+| meta | `seed` (given), `name` (short human label such as "Slate diagonal, condensed"), `concept` (the direction id below) | |
 
 ### Typeface catalog and fit rules
 
@@ -254,11 +256,27 @@ habit. The `moods` column lists the characters each face suits. Rules (the app e
 
 {{FONT_CATALOG}}
 
+### Design directions
+
+A good brochure is one idea carried through every page, not a pile of independent options. Start by choosing a
+direction (write its id into `concept`), then let it decide the cover, the shape device, the page family, the
+type and the palette, so that everything belongs together. You may bend a direction, but not break it.
+
+{{DIRECTIONS}}
+
+Coupling rules the app also enforces when it scores a design:
+- the cover must agree with the shape device (a diagonal device wants a diagonal, quarter or bleed cover; a frame
+  wants a frame or window cover; no device wants masthead, typeset or poster);
+- the section title style follows the page family (statement: stack or ghost; split: bar or boxed; hero: numbered,
+  rule or tab);
+- the photo treatment (`image`) decides the gallery composition (offset images want the staggered gallery);
+- use one corner radius, one divider style and one angle everywhere.
+
 ### How to compose a design
 
 1. Read the brief: marketing type, property type, price tier, city, brand color, photo count.
-2. Decide the character first (one sentence), then derive the parameters from it. Do not start from a family
-   and fill in defaults.
+2. Pick a direction and write its id into `concept`. Decide the character in one sentence, then derive the
+   parameters from it. Do not start from defaults and fill in.
 3. Choose **one** shape device and use it consistently; angle and size are yours to vary.
 4. Anchor the palette on the brand color when given; otherwise on a hue that suits the property and the photos.
    One accent only, muted. Dark panels are tinted, never pure black.

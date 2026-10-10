@@ -36,7 +36,10 @@ def test_designs_are_unique_not_presets():
     assert {s.pages.band for s in specs} == {"none", "photo", "color", "tint"}
     assert {s.pages.text for s in specs} == {"plain", "lead", "quote", "sidebar"}
     assert {s.pages.contact for s in specs} == {"minimal", "panel", "split"}
-    assert {s.facts for s in specs} == {"table", "columns", "cards", "sidebar", "ledger", "zebra"}
+    assert {s.facts for s in specs} == {"table", "columns", "cards", "ledger", "zebra"}
+    assert {s.pages.compose for s in specs} == {"hero", "split", "statement"}
+    assert {s.pages.rhythm for s in specs} == {"dense", "paced", "editorial"}
+    assert len({s.concept for s in specs}) == 11  # every direction is reachable
     assert {s.gallery for s in specs} == {"grid", "stagger", "feature", "mosaic", "strip", "stack"}
     assert {s.furniture.section for s in specs} >= {"bar", "boxed", "tab", "stack", "ghost"}
     assert any(design._lum(s.palette.paper) < 0.18 for s in specs)  # dark-page designs exist
@@ -145,7 +148,7 @@ def test_catalog_matches_the_frontend_font_catalog():
     assert set(design.FONTS) <= ids
 
 
-def test_new_exposé_gets_a_design_and_can_regenerate(client, user):
+def test_new_exposé_gets_a_design_and_can_regenerate(client, user, seeded):
     e = create_expose(client, DE_FULL)
     first = client.get(f"/api/exposes/{e['id']}").json()["style"]
     assert first["design"] and DesignSpec.model_validate(first["design"])
@@ -170,7 +173,16 @@ def test_two_new_exposes_never_share_a_design(client, user):
     assert len(prints) == 8
 
 
-def test_options_are_distinct_and_varied(client, user):
+@pytest.fixture
+def seeded(monkeypatch):
+    """Option sets draw their seeds from entropy; make them a fixed sequence so these tests cannot flake."""
+    import itertools
+
+    counter = itertools.count(1)
+    monkeypatch.setattr(design, "new_seed", lambda: f"fixed{next(counter):04d}")
+
+
+def test_options_are_distinct_and_varied(client, user, seeded):
     e = create_expose(client, DE_FULL)
     r = client.post(f"/api/exposes/{e['id']}/design/options", json={})
     assert r.status_code == 200
@@ -183,7 +195,7 @@ def test_options_are_distinct_and_varied(client, user):
     assert len(again) == 3 and {o["seed"] for o in again}.isdisjoint({o["seed"] for o in opts})
 
 
-def test_select_stores_a_repaired_design(client, user):
+def test_select_stores_a_repaired_design(client, user, seeded):
     e = create_expose(client, DE_FULL)
     pick = client.post(f"/api/exposes/{e['id']}/design/options", json={}).json()[2]
     r = client.post(f"/api/exposes/{e['id']}/design/select", json=pick)
@@ -230,3 +242,37 @@ def test_fonts_fit_the_mood_more_often_than_chance():
         total += 1
         hits += "corporate" in design.FONT_META[s.type.heading].moods
     assert hits / total > 0.55  # random choice over the catalog would land around a third of the time
+
+
+def test_designs_are_coherent_by_construction():
+    """Decisions that must agree do: the cover fits the device, the section style fits the page family."""
+    from app.services.design_directions import COVER_FOR_DEVICE, SECTION_FOR_COMPOSE
+
+    specs = _specs(300)
+    cover_ok = sum(1 for s in specs if s.cover.variant in dict(COVER_FOR_DEVICE[s.shape.device]))
+    section_ok = sum(1 for s in specs if s.furniture.section in dict(SECTION_FOR_COMPOSE[s.pages.compose]))
+    assert cover_ok / len(specs) > 0.95
+    assert section_ok == len(specs)
+    assert min(design.design_quality(s) for s in specs) > 70
+
+
+def test_every_design_has_a_concept_and_a_composed_page_family():
+    for s in _specs(100):
+        assert s.concept in design.DIRECTIONS if hasattr(design, "DIRECTIONS") else s.concept
+        assert s.pages.compose in ("hero", "split", "statement")  # never the plain text-only fallback
+        assert s.name and "·" in s.name
+
+
+def test_dark_brand_color_never_gets_a_dark_page():
+    for i in range(80):
+        s = design.generate_procedural(f"dk{i}", {"brand_color": "#1B3A57"})
+        assert design._lum(s.palette.paper) > 0.18
+        assert s.palette.accent.upper() == "#1B3A57"
+        assert s.concept != "nocturne"
+
+
+def test_options_span_several_directions(client, user, seeded):
+    e = create_expose(client, DE_FULL)
+    opts = client.post(f"/api/exposes/{e['id']}/design/options", json={}).json()
+    assert len({o["concept"] for o in opts}) >= 4  # six suggestions are not six variations of one idea
+    assert len({o["pages"]["compose"] for o in opts}) >= 2

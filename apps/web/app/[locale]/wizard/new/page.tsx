@@ -8,10 +8,10 @@ export default async function NewWizardPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ style?: string }>;
+  searchParams: Promise<{ style?: string; design?: string }>;
 }) {
   const { locale } = await params;
   setLocale(locale);
-  const { style } = await searchParams;
-  return <NewDraft style={style} />;
+  const { style, design } = await searchParams;
+  return <NewDraft style={style} design={design} />;
 }

@@ -784,9 +784,9 @@
     "styles": {
       "eyebrow": "Styles",
       "title": "Find your style.",
-      "lead": "Four styles, one click. The examples show real pages of the template with sample data.",
+      "lead": "Every brochure gets its own design for the whole document. These six directions show the range; yours is composed for your property.",
       "sampleNote": "Sample property with example data.",
-      "cta": "Try this style"
+      "cta": "Start with this design"
     },
     "compare": {
       "title": "What does a brochure cost you today?",
@@ -824,11 +824,19 @@
       "micro": "No credit card needed · Pay only at download"
     }
   },
+  "showcase": {
+    "gallery": { "name": "Gallery", "text": "Quiet luxury: generous white space, fine type and photography that leads. Paced with full-bleed picture pages." },
+    "slate": { "name": "Slate", "text": "Structured and confident: clear columns, strong rules and condensed type. Made for commercial and investment properties." },
+    "editorial": { "name": "Editorial", "text": "Magazine feel: pull quotes, big numerals and asymmetric image play with a deliberate rhythm." },
+    "heritage": { "name": "Heritage", "text": "For estates and period buildings: display serifs, fine frames and considered ornament." },
+    "nocturne": { "name": "Nocturne", "text": "Dark pages, one warm accent and big photography. Cinematic, with chapter openers." },
+    "graphic": { "name": "Graphic", "text": "Bold and direct: big capitals, thick rules, offset images and a typeset cover." }
+  },
   "examples": {
     "title": "Example brochures",
-    "lead": "Four styles, one template. Every page is rendered live from the data, exactly as in your finished PDF.",
+    "lead": "Six design directions, one template. Every page is rendered live from the data, exactly as in your finished PDF, and your own brochure gets a design composed just for it.",
     "sampleNote": "All examples show a sample property with made-up example data.",
-    "cta": "Try this style"
+    "cta": "Start with this design"
   },
   "footer": {
     "tagline": "Professional property brochures in minutes.",

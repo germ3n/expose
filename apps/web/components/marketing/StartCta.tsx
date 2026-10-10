@@ -4,11 +4,13 @@ import { cn } from "@/lib/utils";
 
 /**
  * The primary "Jetzt Exposé erstellen" button. Links to /start, which sends signed-in users to
- * the wizard and everyone else to registration. `style` preselects a layout style.
+ * the wizard and everyone else to registration. `design` starts the draft with one of the showcase designs
+ * (lib/demo/showcase-designs.ts); `style` is the legacy layout-style preselect.
  */
 export function StartCta({
   label,
   style,
+  design,
   size = "lg",
   variant = "default",
   className,
@@ -16,6 +18,7 @@ export function StartCta({
 }: {
   label: string;
   style?: string;
+  design?: string;
   size?: "default" | "lg";
   variant?: "default" | "outline" | "secondary";
   className?: string;
@@ -23,7 +26,7 @@ export function StartCta({
 }) {
   return (
     <LinkButton
-      href={style ? `/start?style=${style}` : "/start"}
+      href={design ? `/start?design=${encodeURIComponent(design)}` : style ? `/start?style=${style}` : "/start"}
       size={size}
       variant={variant}
       className={cn("group", className)}

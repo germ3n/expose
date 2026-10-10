@@ -68,6 +68,11 @@ export function designCssVars(d: DesignSpec): CSSProperties {
     "--d-ratio": String(d.cover.photo_ratio),
     "--d-body": `${pt}pt`,
     "--d-leading": String(d.type.leading),
+    "--d-u": `${(pt * d.type.leading).toFixed(2)}pt`,
+    "--d-lead": `${(pt * (1.45 + ((s - 1.12) / 0.38) * 0.4)).toFixed(2)}pt`,
+    "--d-title": `${(pt * (2.3 + ((s - 1.12) / 0.38) * 1.1)).toFixed(2)}pt`,
+    "--d-stat": `${(pt * (1.9 + ((s - 1.12) / 0.38) * 0.9)).toFixed(2)}pt`,
+    "--d-big": `${(pt * (3.6 + ((s - 1.12) / 0.38) * 2.4)).toFixed(2)}pt`,
     "--d-h3": `${(pt * s).toFixed(2)}pt`,
     "--d-h2": `${(pt * s ** 2).toFixed(2)}pt`,
     "--d-h1": `${(pt * s ** 3).toFixed(2)}pt`,
@@ -86,6 +91,8 @@ export function designCssVars(d: DesignSpec): CSSProperties {
 /** Page-level options with defaults, so designs generated before they existed still render. */
 export function pagesOf(d: DesignSpec): NonNullable<DesignSpec["pages"]> {
   return {
+    compose: "classic",
+    rhythm: "dense",
     band: "none",
     background: "paper",
     text: "plain",
@@ -102,6 +109,7 @@ export function pagesOf(d: DesignSpec): NonNullable<DesignSpec["pages"]> {
 export function designDataAttrs(d: DesignSpec) {
   const pg = pagesOf(d);
   return {
+    "data-compose": pg.compose,
     "data-band": pg.band,
     "data-bg": pg.background,
     "data-text": pg.text,

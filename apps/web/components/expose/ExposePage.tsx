@@ -15,6 +15,7 @@ export function ExposePage({
   total,
   watermark,
   bare,
+  shape,
   headLabel,
   children,
 }: {
@@ -24,6 +25,8 @@ export function ExposePage({
   total: number;
   watermark: boolean;
   bare?: boolean;
+  /** Show the design's repeating shape device even on a bare (self-composed) page. */
+  shape?: boolean;
   headLabel?: string;
   children: ReactNode;
 }) {
@@ -38,7 +41,7 @@ export function ExposePage({
       data-parity={pageNo % 2 === 0 ? "even" : "odd"}
       {...(model.design ? designDataAttrs(model.design) : {})}
     >
-      {model.design && !bare ? <div className="xd-shape" aria-hidden="true" /> : null}
+      {model.design && (!bare || shape) ? <div className="xd-shape" aria-hidden="true" /> : null}
       {model.design && !bare && pagesOf(model.design).band !== "none" ? (
         <div className="xd-band" aria-hidden="true">
           {pagesOf(model.design).band === "photo" ? (

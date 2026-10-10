@@ -47,6 +47,7 @@ export interface DesignSpec {
   version: 1;
   seed: string;
   name: string;
+  concept?: string;
   palette: { ink: string; paper: string; panel: string; accent: string; dark: string };
   type: {
     heading: string;
@@ -80,6 +81,8 @@ export interface DesignSpec {
   radius_mm: number;
   /** How inner pages are composed (older designs have none: plain defaults). */
   pages?: {
+    compose?: "classic" | "hero" | "split" | "statement";
+    rhythm?: "dense" | "paced" | "editorial";
     band: "none" | "photo" | "color" | "tint";
     background: "paper" | "tint" | "alternate";
     text: "plain" | "lead" | "quote" | "sidebar";
