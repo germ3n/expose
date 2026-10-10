@@ -169,10 +169,14 @@
       "toApp": "Zu meinen Exposés",
       "retry": "Zurück zur Anmeldung"
     },
-    "verifyBanner": {
-      "text": "Bitte bestätige deine E-Mail-Adresse. Wir haben einen Link an {email} gesendet.",
+    "verifyRequired": {
+      "title": "Prüfe dein Postfach",
+      "text": "Wir haben einen Bestätigungslink an {email} gesendet. Bitte öffne ihn, um fortzufahren.",
       "resend": "E-Mail erneut senden",
-      "sent": "E-Mail gesendet. Bitte prüfe dein Postfach."
+      "sent": "E-Mail gesendet. Bitte prüfe dein Postfach.",
+      "check": "Ich habe bestätigt",
+      "notYet": "Noch nicht bestätigt. Bitte öffne den Link in der E-Mail.",
+      "logout": "Abmelden"
     },
     "reset": {
       "title": "Neues Passwort festlegen",

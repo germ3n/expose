@@ -4,10 +4,11 @@ import { useEffect, type ReactNode } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { useMe } from "@/lib/queries";
 import { Skeleton } from "@/components/ui/skeleton";
+import { VerifyEmailRequired } from "./VerifyEmailRequired";
 
 /**
  * Client-side guard for the signed-in area: redirects to the login page (with `next`)
- * when the API says the user is not authenticated.
+ * when the API says the user is not authenticated, and holds back unverified users.
  */
 export function AuthGate({ children }: { children: ReactNode }) {
   const me = useMe();
@@ -29,5 +30,6 @@ export function AuthGate({ children }: { children: ReactNode }) {
       </div>
     );
   }
+  if (!me.data.email_verified) return <VerifyEmailRequired email={me.data.email} />;
   return <>{children}</>;
 }

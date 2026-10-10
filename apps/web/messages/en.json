@@ -169,10 +169,14 @@
       "toApp": "Go to my brochures",
       "retry": "Back to sign in"
     },
-    "verifyBanner": {
-      "text": "Please confirm your e-mail address. We sent a link to {email}.",
+    "verifyRequired": {
+      "title": "Check your inbox",
+      "text": "We sent a confirmation link to {email}. Please open it to continue.",
       "resend": "Resend e-mail",
-      "sent": "E-mail sent. Please check your inbox."
+      "sent": "E-mail sent. Please check your inbox.",
+      "check": "I have confirmed",
+      "notYet": "Not confirmed yet. Please open the link in the e-mail.",
+      "logout": "Sign out"
     },
     "reset": {
       "title": "Set a new password",

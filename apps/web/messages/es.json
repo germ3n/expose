@@ -169,10 +169,14 @@
       "toApp": "Ir a mis dosieres",
       "retry": "Volver a iniciar sesión"
     },
-    "verifyBanner": {
-      "text": "Confirma tu dirección de correo. Hemos enviado un enlace a {email}.",
+    "verifyRequired": {
+      "title": "Revisa tu bandeja de entrada",
+      "text": "Hemos enviado un enlace de confirmación a {email}. Ábrelo para continuar.",
       "resend": "Reenviar correo",
-      "sent": "Correo enviado. Revisa tu bandeja de entrada."
+      "sent": "Correo enviado. Revisa tu bandeja de entrada.",
+      "check": "Ya he confirmado",
+      "notYet": "Aún sin confirmar. Abre el enlace del correo.",
+      "logout": "Cerrar sesión"
     },
     "reset": {
       "title": "Establecer nueva contraseña",
