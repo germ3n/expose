@@ -381,7 +381,7 @@ export function Contact({ model, pageNo, total, watermark }: Common) {
           </div>
         </div>
         <p className="x2-lead" data-b="lead" style={{ maxWidth: "130mm" }}>
-          {tx("misc.contact_intro")}
+          {model.contactText ?? tx("misc.contact_intro")}
         </p>
         <dl className="x2-contact-list" data-b="contact">
           {rows

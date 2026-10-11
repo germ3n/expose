@@ -7,6 +7,7 @@ import { FormField } from "@/components/common/FormField";
 import { locales, type Locale } from "@/i18n/routing";
 import { StepSection } from "./StepSection";
 import { TextEditor } from "./TextEditor";
+import { ContactTextEditor } from "./ContactTextEditor";
 
 /** Step 4: exposé language, generated object and location texts (editable). */
 export function StepTexts() {
@@ -31,6 +32,9 @@ export function StepTexts() {
       </StepSection>
       <StepSection title={t("locationTitle")}>
         <TextEditor kind="location" disabledReason={expose.location ? undefined : t("needLocation")} />
+      </StepSection>
+      <StepSection title={t("contactTitle")}>
+        <ContactTextEditor />
       </StepSection>
     </div>
   );

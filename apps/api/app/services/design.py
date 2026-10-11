@@ -616,9 +616,10 @@ def _traits(spec: DesignSpec) -> tuple:
     )
 
 
-def generate_options(brief: dict, n: int = 6, *, pool: int = 48) -> list[DesignSpec]:
+def generate_options(brief: dict, n: int = 6, *, pool: int | None = None) -> list[DesignSpec]:
     """`n` procedural designs that look clearly different from each other (greedy max-diversity pick)."""
     candidates: dict[str, DesignSpec] = {}
+    pool = pool or max(48, n * 6)  # a bigger pool keeps twelve picks as different from each other as six were
     while len(candidates) < pool:
         spec = generate_procedural(new_seed(), brief)
         candidates.setdefault(fingerprint(spec), spec)

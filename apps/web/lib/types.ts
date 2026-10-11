@@ -249,6 +249,8 @@ export interface LocationResult {
 export interface ExposeTexts {
   object: string | null;
   location: string | null;
+  /** The line on the contact page; empty = the standard sentence. */
+  contact?: string | null;
 }
 
 export interface Expose extends ExposeSummary {

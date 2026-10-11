@@ -340,7 +340,8 @@ def to_out(db: Session, e: Expose, *, public: bool = False, url_suffix: str = ""
         missing_required=missing,
         style=StyleModel.model_validate(design.coerce_style(e.style or DEFAULT_STYLE)),
         texts=TextsModel(object=texts["object"].text if "object" in texts else None,
-                         location=texts["location"].text if "location" in texts else None),
+                         location=texts["location"].text if "location" in texts else None,
+                         contact=texts["contact"].text if "contact" in texts else None),
         hide_address=e.hide_address,
         files=[FileOut(id=f.id, kind=f.kind, url=file_url(f.id) + url_suffix, position=f.position,  # type: ignore[arg-type]
                        is_cover=f.is_cover) for f in files],

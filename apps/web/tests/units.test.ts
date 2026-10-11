@@ -45,3 +45,14 @@ describe("currency and area unit", () => {
     expect(energyClassesOf({ address: { country: "GB" } }, ["A+", "A"])).toEqual(["A", "B", "C", "D", "E", "F", "G"]);
   });
 });
+
+describe("contact page text", () => {
+  it("uses the custom line when set and the standard sentence otherwise", () => {
+    const e = sampleExpose({ language: "de" });
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBeNull();
+    e.texts = { ...e.texts, contact: "  Rufen Sie mich gern an.  " };
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBe("Rufen Sie mich gern an.");
+    e.texts = { ...e.texts, contact: "   " };
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBeNull();
+  });
+});

@@ -79,7 +79,7 @@ export function emptyExpose(ownerProfile: Profile, language: Expose["language"])
     field_sources: {},
     missing_required: computeMissing({}, required),
     style,
-    texts: { object: null, location: null },
+    texts: { object: null, location: null, contact: null },
     hide_address: false,
     files: [],
     location: null,

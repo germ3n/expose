@@ -104,6 +104,8 @@ export interface ExposeModel {
   legalNote: string | null;
   objectText: string | null;
   locationText: string | null;
+  /** Custom line on the contact page (null = the standard sentence). */
+  contactText: string | null;
   location: LocationResult | null;
   locationGroups: LocationGroup[];
   brand: Brand;
@@ -314,6 +316,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
 
   const objectText = isFilled(expose.texts.object) ? expose.texts.object : null;
   const locationText = isFilled(expose.texts.location) ? expose.texts.location : null;
+  const contactText = isFilled(expose.texts.contact) ? (expose.texts.contact as string).trim() : null;
 
   /* ---- pages */
   const rhythm = design?.pages?.rhythm ?? "dense";
@@ -378,6 +381,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     legalNote: region.legal_notes?.[lang] ?? null,
     objectText,
     locationText,
+    contactText,
     location: expose.location,
     locationGroups,
     brand,

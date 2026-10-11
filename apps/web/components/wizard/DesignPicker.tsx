@@ -12,11 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/common/Spinner";
 import { cn } from "@/lib/utils";
 
-const OTHERS = 5;
+const OTHERS = 11;
 
 /**
- * Six designs to choose from: the exposé's current design plus five fresh procedural suggestions.
- * "New suggestions" replaces the five; the pick is stored on the exposé immediately.
+ * Twelve designs to choose from: the exposé's current design plus eleven fresh procedural suggestions
+ * (generating them takes about 50 ms). "New suggestions" replaces the eleven; the pick is stored immediately.
  */
 export function DesignPicker({
   expose,

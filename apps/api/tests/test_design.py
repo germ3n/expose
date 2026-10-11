@@ -366,3 +366,18 @@ def test_cover_mark_is_a_choice_that_defaults_to_shown():
     assert design.repair(raw).cover.mark is False
     del raw["cover"]["mark"]  # stored designs from before the option
     assert design.repair(raw).cover.mark is True
+
+
+def test_twelve_options_are_distinct_and_cheap(client, user, seeded):
+    import time
+
+    e = create_expose(client, DE_FULL)
+    t0 = time.time()
+    r = client.post(f"/api/exposes/{e['id']}/design/options", json={"count": 12})
+    assert r.status_code == 200
+    opts = r.json()
+    assert len(opts) == 12 and len({design.fingerprint(o) for o in opts}) == 12
+    assert len({o["concept"] for o in opts}) >= 6  # twelve suggestions still span the style families
+    assert len({o["cover"]["variant"] for o in opts}) >= 4
+    assert time.time() - t0 < 2.0
+    assert client.post(f"/api/exposes/{e['id']}/design/options", json={"count": 13}).status_code == 422

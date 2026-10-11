@@ -303,12 +303,14 @@ class ExposeData(BaseModel):
 class TextsModel(BaseModel):
     object: str | None = None
     location: str | None = None
+    contact: str | None = None  # the line on the contact page; empty = the standard sentence
 
 
 class TextsPatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     object: str | None = Field(None, max_length=20000)
     location: str | None = Field(None, max_length=20000)
+    contact: str | None = Field(None, max_length=600)
 
 
 class FileOut(BaseModel):

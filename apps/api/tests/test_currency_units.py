@@ -32,3 +32,16 @@ def test_energy_scale_follows_country_then_region(client, user):
     e = create_expose(client, DE_FULL)
     ok = client.patch(f"/api/exposes/{e['id']}", json={"data": {"address": {"country": "DE"}, "energy": {"class": "H"}}})
     assert ok.status_code == 200, ok.text
+
+
+def test_contact_page_text_is_editable_and_resettable(client, user):
+    e = create_expose(client, DE_FULL)
+    eid = e["id"]
+    assert client.get(f"/api/exposes/{eid}").json()["texts"]["contact"] is None
+    r = client.patch(f"/api/exposes/{eid}", json={"texts": {"contact": "Rufen Sie mich gern an."}})
+    assert r.status_code == 200, r.text
+    assert client.get(f"/api/exposes/{eid}").json()["texts"]["contact"] == "Rufen Sie mich gern an."
+    assert client.get(f"/api/exposes/{eid}/preview").json()["expose"]["texts"]["contact"] == "Rufen Sie mich gern an."
+    assert client.patch(f"/api/exposes/{eid}", json={"texts": {"contact": "x" * 601}}).status_code == 422
+    client.patch(f"/api/exposes/{eid}", json={"texts": {"contact": None}})  # back to the standard sentence
+    assert client.get(f"/api/exposes/{eid}").json()["texts"]["contact"] is None

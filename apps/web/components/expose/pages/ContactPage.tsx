@@ -34,7 +34,7 @@ export function ContactPage({ model, pageNo, total, watermark }: Props) {
             {brand.name && brand.company ? <p style={{ color: "var(--x-muted)", fontSize: "12pt" }}>{brand.company}</p> : null}
           </div>
         </div>
-        <p style={{ maxWidth: "120mm", fontSize: "11pt" }}>{tx("misc.contact_intro")}</p>
+        <p style={{ maxWidth: "120mm", fontSize: "11pt" }}>{model.contactText ?? tx("misc.contact_intro")}</p>
         <dl className="xp-contact-list" style={{ margin: 0 }}>
           {rows
             .filter((r): r is [string, string] => !!r[1])
