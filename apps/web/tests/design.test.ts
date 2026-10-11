@@ -1,48 +1,53 @@
 import { describe, expect, it } from "vitest";
 import { designColors, designCssVars, designDataAttrs } from "@/lib/expose/design";
-import { FONT_CATALOG, catalogFont, fontStack } from "@/lib/expose/font-catalog";
+import { FONT_CATALOG, FONT_PAIRINGS, catalogFont, fontStack } from "@/lib/expose/font-catalog";
+import { budgetOf, descriptionCapacity } from "@/lib/expose/budget";
+import { contrastRatio } from "@/lib/expose/palette";
 import { DEMO_BRAND, sampleExpose } from "@/lib/demo/sample";
 import { buildExposeModel, leadSentence, statementSentence } from "@/lib/expose/model";
 import type { DesignSpec } from "@/lib/types";
 
 const spec: DesignSpec = {
-  version: 1,
+  version: 2,
   seed: "t",
   name: "Test",
   palette: { ink: "#222B2B", paper: "#FFFFFF", panel: "#E8ECEC", accent: "#2F6F73", dark: "#1F3A3D" },
-  type: { heading: "fira-condensed", body: "inter", scale: 1.3, heading_weight: 500, heading_case: "upper", tracking: 0.04, body_pt: 9.5, leading: 1.5 },
-  shape: { device: "diagonal", angle: 30, size: 0.3, tone: "dark" },
-  grid: { margin_mm: 16, columns: 2, gutter_mm: 5 },
-  cover: { variant: "diagonal", align: "left", tone: "dark", photo_ratio: 0.7 },
-  furniture: { head: "caps", foot: "number", section: "numbered" },
-  facts: "table",
-  gallery: "feature",
-  radius_mm: 0,
+  type: { heading: "fira-condensed", body: "inter", scale: 1.3, weight: 500, case: "upper", tracking: 0.04, body_pt: 9.5, leading: 1.5, italic: false },
+  frame: { margin_mm: 16, head: "rule", foot: "number", title: "number", device: "bar", device_tone: "accent", device_size: 0.6, background: "paper", density: "regular", image: "flush", radius_mm: 0 },
+  cover: { variant: "split", tone: "dark", align: "left" },
+  pages: { compose: "hero", rhythm: "dense", facts: "list", features: "list", gallery: "grid" },
 };
 
 describe("generated design -> css", () => {
   it("maps the spec to variables the stylesheet reads", () => {
     const v = designCssVars(spec) as Record<string, string>;
     expect(v["--d-accent"]).toBe("#2F6F73");
-    expect(v["--d-angle"]).toBe("30deg");
-    expect(v["--d-margin"]).toBe("16mm");
-    expect(v["--d-heading-case"]).toBe("uppercase");
+    expect(v["--d-m"]).toBe("16mm");
+    expect(v["--d-case"]).toBe("uppercase");
     expect(v["--x-font-heading"]).toContain("Fira Sans Condensed");
     expect(v["--x-font-body"]).toContain("Inter");
-    // modular scale: h1 = body * scale^3
-    expect(parseFloat(v["--d-h1"])).toBeCloseTo(9.5 * 1.3 ** 3, 1);
+    // the page title is always larger than the lead, which is larger than the body
+    expect(parseFloat(v["--d-title"])).toBeGreaterThan(parseFloat(v["--d-lead"]));
+    expect(parseFloat(v["--d-lead"])).toBeGreaterThan(9.5);
   });
 
-  it("uses a light text color on dark cover tone and keeps overlap panels light", () => {
+  it("derives readable text colours for the cover and for small accent text", () => {
     const v = designCssVars(spec) as Record<string, string>;
     expect(v["--d-cover-bg"]).toBe("#1F3A3D");
     expect(v["--d-cover-fg"]).toBe("#FFFFFF");
-    const overlap = designCssVars({ ...spec, shape: { ...spec.shape, device: "overlap", tone: "dark" } }) as Record<string, string>;
-    expect(overlap["--d-shape"]).toBe("#E8ECEC");
+    const pale = designCssVars({ ...spec, palette: { ...spec.palette, accent: "#C9B8A0" } }) as Record<string, string>;
+    expect(pale["--d-accent"]).toBe("#C9B8A0"); // the accent itself is untouched
+    expect(contrastRatio(pale["--d-accent-text"], "#FFFFFF")).toBeGreaterThanOrEqual(4.5); // small labels get a readable one
+  });
+
+  it("the split page family sets smaller titles so they fit the narrow column", () => {
+    const split = designCssVars({ ...spec, pages: { ...spec.pages, compose: "split" } }) as Record<string, string>;
+    const hero = designCssVars(spec) as Record<string, string>;
+    expect(parseFloat(split["--d-title"])).toBeLessThan(parseFloat(hero["--d-title"]));
   });
 
   it("exposes the variants as data attributes", () => {
-    expect(designDataAttrs(spec)).toMatchObject({ "data-shape": "diagonal", "data-cover": "diagonal", "data-gallery": "feature" });
+    expect(designDataAttrs(spec)).toMatchObject({ "data-device": "bar", "data-compose": "hero", "data-gallery": "grid", "data-title": "number" });
   });
 
   it("derives legacy color roles from the palette", () => {
@@ -52,18 +57,32 @@ describe("generated design -> css", () => {
     expect(c.secondary).toBe(spec.palette.dark);
   });
 
-  it("exposes italics and numerals as variables, italics only when the face has them", () => {
-    const italic = designCssVars({ ...spec, type: { ...spec.type, heading: "playfair", heading_case: "none", heading_italic: true, numerals: "oldstyle" } }) as Record<string, string>;
-    expect(italic["--d-heading-style"]).toBe("italic");
-    expect(italic["--d-numerals"]).toBe("oldstyle-nums");
-    const none = designCssVars({ ...spec, type: { ...spec.type, heading: "inter", heading_italic: true } }) as Record<string, string>;
-    expect(none["--d-heading-style"]).toBe("normal"); // Inter is not an italic heading face in the catalog
-  });
-
-  it("falls back to a known font for unknown ids", () => {
+  it("falls back to a known font for unknown ids and ships weights and pairings", () => {
     expect(catalogFont("comic-sans").family).toBe("Inter");
     expect(Object.keys(FONT_CATALOG).length).toBeGreaterThanOrEqual(60);
     expect(fontStack(FONT_CATALOG.playfair)).toContain("serif");
+    expect(FONT_CATALOG.oswald.weights.length).toBeGreaterThan(0);
+    expect(FONT_PAIRINGS.playfair).not.toContain("lora"); // two serifs clash
+  });
+});
+
+describe("budget", () => {
+  it("fits fewer characters on a page with a photo, and fewer in the narrow split column", () => {
+    const b = budgetOf(spec);
+    const withPhoto = descriptionCapacity(spec, b, true);
+    const without = descriptionCapacity(spec, b, false);
+    expect(without).toBeGreaterThan(withPhoto);
+    const split = { ...spec, pages: { ...spec.pages, compose: "split" as const } };
+    expect(descriptionCapacity(split, budgetOf(split), false)).toBeLessThan(without * 1.2);
+    expect(withPhoto).toBeGreaterThan(500);
+  });
+
+  it("long descriptions are split over pages sized from the design", () => {
+    const e = sampleExpose({ language: "de" }, "elegant");
+    e.texts = { object: Array.from({ length: 30 }, () => "Ein langer Absatz mit viel Text über das Objekt, seine Lage und die Ausstattung.").join("\n\n"), location: null };
+    e.style = { ...e.style, design: spec };
+    const m = buildExposeModel(e, { brand: DEMO_BRAND });
+    expect(m.pages.filter((p) => p.kind === "description").length).toBeGreaterThan(1);
   });
 });
 
@@ -72,7 +91,7 @@ describe("page sequence of generated designs", () => {
     const e = sampleExpose({ language: "de" }, "elegant");
     e.style = {
       ...e.style,
-      design: { ...spec, pages: { band: "none", background: "paper", text: "plain", features: "list", contact: "minimal", rule: "hairline", image: "flush", density: "regular", compose, rhythm } },
+      design: { ...spec, pages: { ...spec.pages, compose, rhythm } },
     };
     return buildExposeModel(e, { brand: DEMO_BRAND });
   };

@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { Move } from "lucide-react";
 import { useWizard } from "@/lib/wizard/context";
 import type { PageKind } from "@/lib/expose/model";
-import type { BlockKey } from "@/lib/expose/arrange";
 import { PreviewViewer } from "@/components/expose/PreviewViewer";
 import { Button } from "@/components/ui/button";
 
@@ -26,7 +25,7 @@ export function PreviewPane({ step }: { step: number }) {
   const canMove = !!design && !readOnly;
   const moved = Object.keys(design?.arrange?.offsets ?? {}).length > 0;
 
-  const onArrange = (pageId: string, block: BlockKey, x: number, y: number) => {
+  const onArrange = (pageId: string, block: string, x: number, y: number) => {
     if (!design) return;
     const prev = design.arrange ?? { order: [], offsets: {} };
     update({ style: { design: { ...design, arrange: { ...prev, offsets: { ...prev.offsets, [`${pageId}.${block}`]: { x, y } } } } } });

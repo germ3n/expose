@@ -42,9 +42,9 @@ export interface Palette {
   text: string;
 }
 
-/** A generated, parametric design (API: DesignSpec). When present the exposé renders from it, not from layout/palette/fonts. */
+/** A generated, parametric design (API: DesignSpec, version 2). When present the exposé renders from it, not from layout/palette/fonts. */
 export interface DesignSpec {
-  version: 1;
+  version: 2;
   seed: string;
   name: string;
   concept?: string;
@@ -53,44 +53,37 @@ export interface DesignSpec {
     heading: string;
     body: string;
     scale: number;
-    heading_weight: 300 | 400 | 500 | 600 | 700;
-    heading_case: "none" | "upper";
+    weight: number;
+    case: "none" | "upper";
     tracking: number;
     body_pt: number;
     leading: number;
-    heading_italic?: boolean;
-    numerals?: "lining" | "oldstyle";
-    drop_cap?: boolean;
+    italic: boolean;
   };
-  shape: {
-    device: "diagonal" | "overlap" | "band" | "corner" | "frame" | "stripe" | "circle" | "slab" | "arc" | "dots" | "none";
-    angle: number;
-    size: number;
-    tone: "panel" | "dark" | "accent";
-  };
-  grid: { margin_mm: number; columns: 1 | 2; gutter_mm: number };
-  cover: {
-    variant: "bleed" | "diagonal" | "overlap" | "split" | "frame" | "band" | "masthead" | "quarter" | "poster" | "window" | "tiles" | "typeset";
-    align: "left" | "center";
-    tone: "dark" | "paper" | "accent" | "panel";
-    photo_ratio: number;
-  };
-  furniture: { head: "caps" | "rule" | "minimal" | "none"; foot: "line" | "number" | "none"; section: "numbered" | "ghost" | "rule" | "plain" | "tab" | "stack" | "bar" | "boxed" };
-  facts: "table" | "columns" | "cards" | "sidebar" | "ledger" | "zebra";
-  gallery: "grid" | "stagger" | "feature" | "mosaic" | "strip" | "stack";
-  radius_mm: number;
-  /** How inner pages are composed (older designs have none: plain defaults). */
-  pages?: {
-    compose?: "classic" | "hero" | "split" | "statement";
-    rhythm?: "dense" | "paced" | "editorial";
-    band: "none" | "photo" | "color" | "tint";
-    background: "paper" | "tint" | "alternate";
-    text: "plain" | "lead" | "quote" | "sidebar";
-    features: "list" | "chips" | "columns" | "numbered";
-    contact: "minimal" | "panel" | "split";
-    rule: "hairline" | "thick" | "double" | "none";
-    image: "flush" | "inset" | "offset";
+  frame: {
+    margin_mm: number;
+    head: "none" | "minimal" | "rule";
+    foot: "none" | "number" | "rule";
+    title: "plain" | "rule" | "tag" | "number" | "bar";
+    device: "none" | "bar" | "edge" | "corner" | "frame" | "dots";
+    device_tone: "accent" | "dark" | "panel";
+    device_size: number;
+    background: "paper" | "panel";
     density: "airy" | "regular" | "tight";
+    image: "flush" | "inset";
+    radius_mm: number;
+  };
+  cover: {
+    variant: "bleed" | "split" | "band" | "frame" | "type";
+    tone: "dark" | "paper" | "accent" | "panel";
+    align: "left" | "center";
+  };
+  pages: {
+    compose: "hero" | "split" | "statement";
+    rhythm: "dense" | "paced" | "editorial";
+    facts: "list" | "cards" | "columns";
+    features: "list" | "chips" | "columns";
+    gallery: "grid" | "mosaic" | "strip";
   };
   /** Hand edits on top of the generated design (page order, moved text blocks). */
   arrange?: { order: string[]; offsets: Record<string, { x: number; y: number }> } | null;

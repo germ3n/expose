@@ -599,7 +599,133 @@
         "heading": "Heading typeface",
         "body": "Body typeface",
         "bodyHint": "Only typefaces that pair well with the heading are shown.",
-        "reset": "Back to generated"
+        "reset": "Back to generated",
+        "groups": {
+          "colors": "Colours",
+          "type": "Typography",
+          "frame": "Page layout",
+          "families": "Page families",
+          "cover": "Cover"
+        },
+        "fields": {
+          "type_scale": "Heading scale",
+          "type_body": "Body size (pt)",
+          "type_leading": "Line spacing",
+          "type_tracking": "Letter spacing",
+          "type_weight": "Heading weight",
+          "type_case": "Capitals",
+          "type_italic": "Italic headings",
+          "frame_margin": "Margin (mm)",
+          "frame_radius": "Corner radius (mm)",
+          "frame_device_size": "Device size",
+          "frame_title": "Page title style",
+          "frame_head": "Running head",
+          "frame_foot": "Running foot",
+          "frame_device": "Repeating device",
+          "frame_device_tone": "Device colour",
+          "frame_density": "Spacing",
+          "frame_image": "Photos",
+          "frame_background": "Page background",
+          "pages_compose": "Page family",
+          "pages_rhythm": "Rhythm",
+          "pages_facts": "Facts",
+          "pages_features": "Amenities",
+          "pages_gallery": "Gallery",
+          "cover_variant": "Cover layout",
+          "cover_tone": "Cover colour",
+          "cover_align": "Alignment"
+        },
+        "values": {
+          "type_case": {
+            "none": "Normal",
+            "upper": "Capitals"
+          },
+          "frame_title": {
+            "plain": "Plain",
+            "rule": "Rule",
+            "tag": "Tag",
+            "number": "Number",
+            "bar": "Bar"
+          },
+          "frame_head": {
+            "none": "None",
+            "minimal": "Text",
+            "rule": "With rule"
+          },
+          "frame_foot": {
+            "none": "None",
+            "number": "Page number",
+            "rule": "With rule"
+          },
+          "frame_device": {
+            "none": "None",
+            "bar": "Top bar",
+            "edge": "Side edge",
+            "corner": "Corner",
+            "frame": "Frame",
+            "dots": "Dots"
+          },
+          "frame_device_tone": {
+            "accent": "Accent",
+            "dark": "Dark",
+            "panel": "Soft"
+          },
+          "frame_density": {
+            "airy": "Airy",
+            "regular": "Regular",
+            "tight": "Tight"
+          },
+          "frame_image": {
+            "flush": "Full width",
+            "inset": "Inset"
+          },
+          "frame_background": {
+            "paper": "Paper",
+            "panel": "Tinted"
+          },
+          "pages_compose": {
+            "hero": "Photo band",
+            "split": "Photo column",
+            "statement": "Type-led"
+          },
+          "pages_rhythm": {
+            "dense": "Dense",
+            "paced": "Paced",
+            "editorial": "Editorial"
+          },
+          "pages_facts": {
+            "list": "List",
+            "cards": "Cards",
+            "columns": "Columns"
+          },
+          "pages_features": {
+            "list": "List",
+            "chips": "Chips",
+            "columns": "Columns"
+          },
+          "pages_gallery": {
+            "grid": "Grid",
+            "mosaic": "Mosaic",
+            "strip": "Strip"
+          },
+          "cover_variant": {
+            "bleed": "Full photo",
+            "split": "Split",
+            "band": "Photo band",
+            "frame": "Framed",
+            "type": "Typographic"
+          },
+          "cover_tone": {
+            "dark": "Dark",
+            "paper": "Paper",
+            "accent": "Accent",
+            "panel": "Soft"
+          },
+          "cover_align": {
+            "left": "Left",
+            "center": "Centred"
+          }
+        }
       },
       "designTitle": "Your design",
       "designText": "Every brochure gets its own generated design for the whole document. Pick one of these, or ask for new suggestions.",

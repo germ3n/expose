@@ -30,6 +30,9 @@ def main() -> None:
         "  italic: boolean;",
         "  /** usable as body text */",
         "  body: boolean;",
+        "  /** heading weights the face really has */",
+        "  weights: number[];",
+        "  caps: \"ok\" | \"only\" | \"no\";",
         '  role: "condensed" | "geometric" | "grotesk" | "serif_display" | "serif_text";',
         "}",
         "",
@@ -38,7 +41,7 @@ def main() -> None:
     for f in FONT_LIST:
         fb = "serif" if f.role.startswith("serif") else "sans-serif"
         key = f'"{f.id}"' if "-" in f.id else f.id
-        cat.append(f'  {key}: {{ family: "{f.google}", cssVar: "--font-d-{f.id}", fallback: "{fb}", italic: {str(f.italic).lower()}, body: {str(f.body).lower()}, role: "{f.role}" }},')
+        cat.append(f'  {key}: {{ family: "{f.google}", cssVar: "--font-d-{f.id}", fallback: "{fb}", italic: {str(f.italic).lower()}, body: {str(f.body).lower()}, weights: [{", ".join(map(str, f.weights))}], caps: "{f.caps}", role: "{f.role}" }},')
     cat += [
         "};",
         "",

@@ -1,0 +1,38 @@
+import type { ExposeModel, PageSpec } from "@/lib/expose/model";
+import { Contact, Cover, Description, Facts, Features, Floorplan, Gallery, Legal, Location, Opener, PhotoPage, Statement } from "./pages";
+
+/** Render one page of a generated design (v2). */
+export function renderPage2(
+  model: ExposeModel,
+  spec: PageSpec,
+  index: number,
+  opts: { watermark: boolean; region?: string },
+) {
+  const common = { model, pageNo: index + 1, total: model.pages.length, watermark: opts.watermark };
+  switch (spec.kind) {
+    case "cover":
+      return <Cover key={index} {...common} />;
+    case "facts":
+      return <Facts key={index} {...common} />;
+    case "description":
+      return <Description key={index} {...common} text={spec.text} part={spec.part} />;
+    case "features":
+      return <Features key={index} {...common} />;
+    case "statement":
+      return <Statement key={index} {...common} text={spec.text} />;
+    case "photo":
+      return <PhotoPage key={index} {...common} url={spec.url} caption={spec.caption} />;
+    case "opener":
+      return <Opener key={index} {...common} title={spec.title} number={spec.number} url={spec.url} text={spec.text} />;
+    case "gallery":
+      return <Gallery key={index} {...common} files={spec.files} />;
+    case "floorplan":
+      return <Floorplan key={index} {...common} file={spec.file} />;
+    case "location":
+      return <Location key={index} {...common} region={opts.region} />;
+    case "legal":
+      return <Legal key={index} {...common} />;
+    case "contact":
+      return <Contact key={index} {...common} />;
+  }
+}

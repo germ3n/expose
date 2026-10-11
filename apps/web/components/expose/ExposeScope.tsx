@@ -3,6 +3,7 @@ import type { ExposeModel } from "@/lib/expose/model";
 import { getFontPair } from "@/lib/expose/font-pairs";
 import { designCssVars } from "@/lib/expose/design";
 import "./expose.css";
+import "./d2/d2.css";
 
 /**
  * Wrapper that applies the exposé's palette and font pair as CSS variables.
@@ -37,7 +38,7 @@ export function ExposeScope({
     ...(model.design ? designCssVars(model.design) : {}),
   } as CSSProperties;
   return (
-    <div className={`xp-doc ${model.design ? "xp-designed" : ""} ${className ?? ""}`} data-mode={mode} style={style} {...(appChrome ? { "data-app-chrome": "" } : {})}>
+    <div className={`xp-doc  ${className ?? ""}`} data-mode={mode} style={style} {...(appChrome ? { "data-app-chrome": "" } : {})}>
       {children}
     </div>
   );

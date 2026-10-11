@@ -1,4 +1,5 @@
 import type { ExposeModel, PageSpec } from "@/lib/expose/model";
+import { renderPage2 } from "./d2/render";
 import { CoverPage } from "./pages/CoverPage";
 import { FactsPage } from "./pages/FactsPage";
 import { DescriptionPage } from "./pages/DescriptionPage";
@@ -8,40 +9,25 @@ import { FloorplanPage } from "./pages/FloorplanPage";
 import { LocationPage } from "./pages/LocationPage";
 import { LegalPage } from "./pages/LegalPage";
 import { ContactPage } from "./pages/ContactPage";
-import { StudioFacts } from "./studio/StudioFacts";
-import { StudioDescription } from "./studio/StudioDescription";
-import { StudioFeatures } from "./studio/StudioFeatures";
-import { OpenerPage, PhotoPage, StatementPage } from "./studio/RhythmPages";
 
-/** Render one page of the exposé from its spec. */
+/** Render one page of the exposé from its spec (generated designs use the d2 renderer, legacy styles the old pages). */
 export function renderPage(
   model: ExposeModel,
   spec: PageSpec,
   index: number,
   opts: { watermark: boolean; region?: string },
 ) {
+  if (model.design) return renderPage2(model, spec, index, opts);
   const common = { model, pageNo: index + 1, total: model.pages.length, watermark: opts.watermark };
-  // generated designs with a composition family use the studio pages for the three text-led kinds
-  const studio = !!model.design && (model.design.pages?.compose ?? "classic") !== "classic";
   switch (spec.kind) {
     case "cover":
       return <CoverPage key={index} {...common} />;
     case "facts":
-      return studio ? <StudioFacts key={index} {...common} /> : <FactsPage key={index} {...common} />;
+      return <FactsPage key={index} {...common} />;
     case "description":
-      return studio ? (
-        <StudioDescription key={index} {...common} text={spec.text} />
-      ) : (
-        <DescriptionPage key={index} {...common} text={spec.text} />
-      );
+      return <DescriptionPage key={index} {...common} text={spec.text} />;
     case "features":
-      return studio ? <StudioFeatures key={index} {...common} /> : <FeaturesPage key={index} {...common} />;
-    case "statement":
-      return <StatementPage key={index} {...common} text={spec.text} />;
-    case "photo":
-      return <PhotoPage key={index} {...common} url={spec.url} caption={spec.caption} />;
-    case "opener":
-      return <OpenerPage key={index} {...common} title={spec.title} number={spec.number} url={spec.url} text={spec.text} />;
+      return <FeaturesPage key={index} {...common} />;
     case "gallery":
       return <GalleryPage key={index} {...common} files={spec.files} />;
     case "floorplan":
@@ -52,5 +38,7 @@ export function renderPage(
       return <LegalPage key={index} {...common} />;
     case "contact":
       return <ContactPage key={index} {...common} />;
+    default:
+      return null; // statement / photo / opener exist only in generated designs
   }
 }

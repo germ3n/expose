@@ -15,73 +15,60 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
   {
     id: "gallery",
     design: {
-      "version": 1,
+      "version": 2,
       "seed": "showcase-gallery",
-      "name": "Gallery · Stone",
+      "name": "Gallery · Limewash",
       "concept": "gallery",
       "palette": {
-        "ink": "#2E2D2B",
-        "paper": "#F9F7F2",
-        "panel": "#E8E3DD",
-        "accent": "#79644F",
-        "dark": "#383735"
+        "ink": "#22251F",
+        "paper": "#F8F6ED",
+        "panel": "#E7E5D6",
+        "accent": "#556A46",
+        "dark": "#303527"
       },
       "type": {
-        "heading": "italiana",
-        "body": "inter",
-        "scale": 1.4,
-        "heading_weight": 400,
-        "heading_case": "none",
-        "tracking": -0.01,
-        "body_pt": 10.14,
-        "leading": 1.53,
-        "heading_italic": false,
-        "numerals": "lining",
-        "drop_cap": false
+        "heading": "onest",
+        "body": "onest",
+        "scale": 1.3,
+        "weight": 400,
+        "case": "none",
+        "tracking": -0.02,
+        "body_pt": 9.86,
+        "leading": 1.58,
+        "italic": false
       },
-      "shape": {
-        "device": "corner",
-        "angle": 24.9,
-        "size": 0.2,
-        "tone": "panel"
-      },
-      "grid": {
-        "margin_mm": 20.8,
-        "columns": 2,
-        "gutter_mm": 7.4
-      },
-      "cover": {
-        "variant": "bleed",
-        "align": "left",
-        "tone": "panel",
-        "photo_ratio": 0.7
-      },
-      "furniture": {
+      "frame": {
+        "margin_mm": 24.3,
         "head": "minimal",
         "foot": "number",
-        "section": "ghost"
-      },
-      "facts": "cards",
-      "gallery": "feature",
-      "radius_mm": 2.0,
-      "pages": {
-        "compose": "statement",
-        "rhythm": "dense",
-        "band": "none",
+        "title": "tag",
+        "device": "none",
+        "device_tone": "accent",
+        "device_size": 0.54,
         "background": "paper",
-        "text": "plain",
-        "features": "list",
-        "contact": "split",
-        "rule": "hairline",
-        "image": "inset",
-        "density": "regular"
-      }
+        "density": "airy",
+        "image": "flush",
+        "radius_mm": 0.0
+      },
+      "cover": {
+        "variant": "frame",
+        "tone": "paper",
+        "align": "left"
+      },
+      "pages": {
+        "compose": "hero",
+        "rhythm": "editorial",
+        "facts": "list",
+        "features": "chips",
+        "gallery": "grid"
+      },
+      "arrange": null
     },
   },
   {
     id: "slate",
     design: {
-      "version": 1,
+      "version": 2,
       "seed": "showcase-slate",
       "name": "Slate · Slate Blue",
       "concept": "slate",
@@ -95,59 +82,46 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "type": {
         "heading": "fira-condensed",
         "body": "dm-sans",
-        "scale": 1.37,
-        "heading_weight": 500,
-        "heading_case": "none",
+        "scale": 1.34,
+        "weight": 500,
+        "case": "none",
         "tracking": 0.0,
-        "body_pt": 9.86,
-        "leading": 1.53,
-        "heading_italic": false,
-        "numerals": "lining",
-        "drop_cap": false
+        "body_pt": 9.96,
+        "leading": 1.55,
+        "italic": false
       },
-      "shape": {
+      "frame": {
+        "margin_mm": 17.2,
+        "head": "rule",
+        "foot": "number",
+        "title": "rule",
         "device": "corner",
-        "angle": 24.1,
-        "size": 0.39,
-        "tone": "accent"
-      },
-      "grid": {
-        "margin_mm": 13.7,
-        "columns": 1,
-        "gutter_mm": 5.7
+        "device_tone": "accent",
+        "device_size": 0.65,
+        "background": "paper",
+        "density": "regular",
+        "image": "flush",
+        "radius_mm": 0.0
       },
       "cover": {
         "variant": "bleed",
-        "align": "left",
         "tone": "dark",
-        "photo_ratio": 0.67
+        "align": "left"
       },
-      "furniture": {
-        "head": "caps",
-        "foot": "number",
-        "section": "plain"
-      },
-      "facts": "zebra",
-      "gallery": "strip",
-      "radius_mm": 0.0,
       "pages": {
         "compose": "hero",
         "rhythm": "dense",
-        "band": "photo",
-        "background": "paper",
-        "text": "lead",
+        "facts": "list",
         "features": "columns",
-        "contact": "panel",
-        "rule": "hairline",
-        "image": "flush",
-        "density": "regular"
-      }
+        "gallery": "strip"
+      },
+      "arrange": null
     },
   },
   {
     id: "editorial",
     design: {
-      "version": 1,
+      "version": 2,
       "seed": "showcase-editorial",
       "name": "Editorial · Concrete & Ember",
       "concept": "editorial",
@@ -161,59 +135,46 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "type": {
         "heading": "bebas-neue",
         "body": "source-serif",
-        "scale": 1.34,
-        "heading_weight": 400,
-        "heading_case": "upper",
-        "tracking": 0.14,
-        "body_pt": 9.77,
-        "leading": 1.47,
-        "heading_italic": false,
-        "numerals": "lining",
-        "drop_cap": false
+        "scale": 1.45,
+        "weight": 400,
+        "case": "upper",
+        "tracking": 0.12,
+        "body_pt": 9.76,
+        "leading": 1.49,
+        "italic": false
       },
-      "shape": {
-        "device": "arc",
-        "angle": 15.6,
-        "size": 0.28,
-        "tone": "accent"
-      },
-      "grid": {
-        "margin_mm": 18.3,
-        "columns": 1,
-        "gutter_mm": 5.7
-      },
-      "cover": {
-        "variant": "quarter",
-        "align": "left",
-        "tone": "dark",
-        "photo_ratio": 0.85
-      },
-      "furniture": {
+      "frame": {
+        "margin_mm": 19.1,
         "head": "minimal",
         "foot": "number",
-        "section": "ghost"
+        "title": "number",
+        "device": "bar",
+        "device_tone": "accent",
+        "device_size": 0.86,
+        "background": "paper",
+        "density": "regular",
+        "image": "inset",
+        "radius_mm": 0.0
       },
-      "facts": "ledger",
-      "gallery": "strip",
-      "radius_mm": 0.0,
+      "cover": {
+        "variant": "band",
+        "tone": "dark",
+        "align": "left"
+      },
       "pages": {
         "compose": "statement",
         "rhythm": "paced",
-        "band": "photo",
-        "background": "tint",
-        "text": "quote",
-        "features": "numbered",
-        "contact": "panel",
-        "rule": "thick",
-        "image": "inset",
-        "density": "regular"
-      }
+        "facts": "columns",
+        "features": "chips",
+        "gallery": "mosaic"
+      },
+      "arrange": null
     },
   },
   {
     id: "heritage",
     design: {
-      "version": 1,
+      "version": 2,
       "seed": "showcase-heritage",
       "name": "Heritage · Pine & Brass",
       "concept": "heritage",
@@ -227,185 +188,146 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "type": {
         "heading": "playfair",
         "body": "work-sans",
-        "scale": 1.37,
-        "heading_weight": 400,
-        "heading_case": "none",
+        "scale": 1.29,
+        "weight": 400,
+        "case": "none",
         "tracking": -0.01,
-        "body_pt": 9.93,
-        "leading": 1.58,
-        "heading_italic": false,
-        "numerals": "lining",
-        "drop_cap": true
+        "body_pt": 9.65,
+        "leading": 1.57,
+        "italic": false
       },
-      "shape": {
+      "frame": {
+        "margin_mm": 21.0,
+        "head": "rule",
+        "foot": "rule",
+        "title": "rule",
         "device": "frame",
-        "angle": 14.1,
-        "size": 0.21,
-        "tone": "dark"
-      },
-      "grid": {
-        "margin_mm": 17.3,
-        "columns": 1,
-        "gutter_mm": 5.5
+        "device_tone": "accent",
+        "device_size": 0.51,
+        "background": "paper",
+        "density": "airy",
+        "image": "inset",
+        "radius_mm": 0.0
       },
       "cover": {
         "variant": "frame",
-        "align": "left",
         "tone": "paper",
-        "photo_ratio": 0.8
+        "align": "left"
       },
-      "furniture": {
-        "head": "rule",
-        "foot": "line",
-        "section": "ghost"
-      },
-      "facts": "columns",
-      "gallery": "strip",
-      "radius_mm": 0.0,
       "pages": {
         "compose": "statement",
         "rhythm": "paced",
-        "band": "tint",
-        "background": "paper",
-        "text": "plain",
+        "facts": "cards",
         "features": "list",
-        "contact": "split",
-        "rule": "double",
-        "image": "inset",
-        "density": "regular"
-      }
+        "gallery": "mosaic"
+      },
+      "arrange": null
     },
   },
   {
     id: "nocturne",
     design: {
-      "version": 1,
+      "version": 2,
       "seed": "showcase-nocturne",
-      "name": "Nocturne · Aubergine",
+      "name": "Nocturne · Charcoal Copper",
       "concept": "nocturne",
       "palette": {
-        "ink": "#EDE9EB",
-        "paper": "#1A1218",
-        "panel": "#261C27",
-        "accent": "#CA8B9D",
-        "dark": "#1D1420"
+        "ink": "#F2EDE8",
+        "paper": "#1B1816",
+        "panel": "#282624",
+        "accent": "#CE7D51",
+        "dark": "#1F1D1B"
       },
       "type": {
-        "heading": "red-hat",
-        "body": "libre-baskerville",
-        "scale": 1.35,
-        "heading_weight": 500,
-        "heading_case": "none",
-        "tracking": -0.02,
-        "body_pt": 9.66,
-        "leading": 1.55,
-        "heading_italic": false,
-        "numerals": "lining",
-        "drop_cap": false
+        "heading": "urbanist",
+        "body": "onest",
+        "scale": 1.41,
+        "weight": 400,
+        "case": "none",
+        "tracking": -0.01,
+        "body_pt": 10.02,
+        "leading": 1.59,
+        "italic": false
       },
-      "shape": {
-        "device": "slab",
-        "angle": 25.0,
-        "size": 0.2,
-        "tone": "panel"
-      },
-      "grid": {
-        "margin_mm": 15.3,
-        "columns": 1,
-        "gutter_mm": 6.4
+      "frame": {
+        "margin_mm": 21.3,
+        "head": "none",
+        "foot": "none",
+        "title": "rule",
+        "device": "none",
+        "device_tone": "accent",
+        "device_size": 0.78,
+        "background": "paper",
+        "density": "regular",
+        "image": "inset",
+        "radius_mm": 0.0
       },
       "cover": {
-        "variant": "typeset",
-        "align": "left",
+        "variant": "bleed",
         "tone": "dark",
-        "photo_ratio": 0.85
+        "align": "left"
       },
-      "furniture": {
-        "head": "none",
-        "foot": "number",
-        "section": "bar"
-      },
-      "facts": "ledger",
-      "gallery": "feature",
-      "radius_mm": 0.0,
       "pages": {
-        "compose": "split",
-        "rhythm": "editorial",
-        "band": "none",
-        "background": "paper",
-        "text": "lead",
+        "compose": "hero",
+        "rhythm": "paced",
+        "facts": "columns",
         "features": "list",
-        "contact": "minimal",
-        "rule": "hairline",
-        "image": "inset",
-        "density": "regular"
-      }
+        "gallery": "grid"
+      },
+      "arrange": null
     },
   },
   {
     id: "graphic",
     design: {
-      "version": 1,
+      "version": 2,
       "seed": "showcase-graphic",
-      "name": "Graphic · Mint Studio",
+      "name": "Graphic · Concrete & Ember",
       "concept": "graphic",
       "palette": {
-        "ink": "#122329",
-        "paper": "#F8F9F8",
-        "panel": "#E3F3EA",
-        "accent": "#11876D",
-        "dark": "#1F3B36"
+        "ink": "#20201E",
+        "paper": "#F3F3F1",
+        "panel": "#DFE0DB",
+        "accent": "#C65914",
+        "dark": "#282828"
       },
       "type": {
-        "heading": "sora",
-        "body": "schibsted",
-        "scale": 1.48,
-        "heading_weight": 500,
-        "heading_case": "none",
-        "tracking": -0.0,
-        "body_pt": 9.58,
-        "leading": 1.49,
-        "heading_italic": false,
-        "numerals": "lining",
-        "drop_cap": false
+        "heading": "bebas-neue",
+        "body": "source-serif",
+        "scale": 1.31,
+        "weight": 400,
+        "case": "upper",
+        "tracking": 0.05,
+        "body_pt": 9.75,
+        "leading": 1.54,
+        "italic": false
       },
-      "shape": {
-        "device": "slab",
-        "angle": 32.1,
-        "size": 0.36,
-        "tone": "dark"
-      },
-      "grid": {
-        "margin_mm": 15.4,
-        "columns": 2,
-        "gutter_mm": 5.3
+      "frame": {
+        "margin_mm": 19.2,
+        "head": "minimal",
+        "foot": "number",
+        "title": "bar",
+        "device": "corner",
+        "device_tone": "dark",
+        "device_size": 0.79,
+        "background": "paper",
+        "density": "regular",
+        "image": "inset",
+        "radius_mm": 0.0
       },
       "cover": {
-        "variant": "poster",
-        "align": "left",
+        "variant": "bleed",
         "tone": "dark",
-        "photo_ratio": 0.79
+        "align": "left"
       },
-      "furniture": {
-        "head": "caps",
-        "foot": "line",
-        "section": "bar"
-      },
-      "facts": "ledger",
-      "gallery": "feature",
-      "radius_mm": 0.0,
       "pages": {
         "compose": "split",
-        "rhythm": "dense",
-        "band": "color",
-        "background": "paper",
-        "text": "lead",
-        "features": "chips",
-        "contact": "panel",
-        "rule": "thick",
-        "image": "flush",
-        "density": "tight"
-      }
+        "rhythm": "editorial",
+        "facts": "list",
+        "features": "columns",
+        "gallery": "strip"
+      },
+      "arrange": null
     },
   },
 ];

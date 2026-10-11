@@ -599,7 +599,133 @@
         "heading": "Schrift für Überschriften",
         "body": "Schrift für Fließtext",
         "bodyHint": "Angezeigt werden nur Schriften, die zur Überschrift passen.",
-        "reset": "Zurück zum generierten Design"
+        "reset": "Zurück zum generierten Design",
+        "groups": {
+          "colors": "Farben",
+          "type": "Schrift",
+          "frame": "Seitenlayout",
+          "families": "Seitenfamilien",
+          "cover": "Titelblatt"
+        },
+        "fields": {
+          "type_scale": "Überschriftengröße",
+          "type_body": "Textgröße (pt)",
+          "type_leading": "Zeilenabstand",
+          "type_tracking": "Buchstabenabstand",
+          "type_weight": "Schriftstärke Überschriften",
+          "type_case": "Großbuchstaben",
+          "type_italic": "Überschriften kursiv",
+          "frame_margin": "Rand (mm)",
+          "frame_radius": "Eckenradius (mm)",
+          "frame_device_size": "Größe des Elements",
+          "frame_title": "Stil der Seitentitel",
+          "frame_head": "Kopfzeile",
+          "frame_foot": "Fußzeile",
+          "frame_device": "Wiederkehrendes Element",
+          "frame_device_tone": "Farbe des Elements",
+          "frame_density": "Abstände",
+          "frame_image": "Fotos",
+          "frame_background": "Seitenhintergrund",
+          "pages_compose": "Seitenfamilie",
+          "pages_rhythm": "Rhythmus",
+          "pages_facts": "Eckdaten",
+          "pages_features": "Ausstattung",
+          "pages_gallery": "Galerie",
+          "cover_variant": "Titelblatt-Layout",
+          "cover_tone": "Farbe des Titelblatts",
+          "cover_align": "Ausrichtung"
+        },
+        "values": {
+          "type_case": {
+            "none": "Normal",
+            "upper": "Großbuchstaben"
+          },
+          "frame_title": {
+            "plain": "Schlicht",
+            "rule": "Linie",
+            "tag": "Etikett",
+            "number": "Nummer",
+            "bar": "Balken"
+          },
+          "frame_head": {
+            "none": "Keine",
+            "minimal": "Text",
+            "rule": "Mit Linie"
+          },
+          "frame_foot": {
+            "none": "Keine",
+            "number": "Seitenzahl",
+            "rule": "Mit Linie"
+          },
+          "frame_device": {
+            "none": "Keines",
+            "bar": "Balken oben",
+            "edge": "Streifen links",
+            "corner": "Ecke",
+            "frame": "Rahmen",
+            "dots": "Punkte"
+          },
+          "frame_device_tone": {
+            "accent": "Akzent",
+            "dark": "Dunkel",
+            "panel": "Zart"
+          },
+          "frame_density": {
+            "airy": "Luftig",
+            "regular": "Normal",
+            "tight": "Kompakt"
+          },
+          "frame_image": {
+            "flush": "Randlos",
+            "inset": "Eingerückt"
+          },
+          "frame_background": {
+            "paper": "Papier",
+            "panel": "Getönt"
+          },
+          "pages_compose": {
+            "hero": "Fotoband",
+            "split": "Fotospalte",
+            "statement": "Typografisch"
+          },
+          "pages_rhythm": {
+            "dense": "Dicht",
+            "paced": "Aufgelockert",
+            "editorial": "Redaktionell"
+          },
+          "pages_facts": {
+            "list": "Liste",
+            "cards": "Karten",
+            "columns": "Spalten"
+          },
+          "pages_features": {
+            "list": "Liste",
+            "chips": "Chips",
+            "columns": "Spalten"
+          },
+          "pages_gallery": {
+            "grid": "Raster",
+            "mosaic": "Mosaik",
+            "strip": "Streifen"
+          },
+          "cover_variant": {
+            "bleed": "Ganzes Foto",
+            "split": "Geteilt",
+            "band": "Fotoband",
+            "frame": "Gerahmt",
+            "type": "Typografisch"
+          },
+          "cover_tone": {
+            "dark": "Dunkel",
+            "paper": "Papier",
+            "accent": "Akzent",
+            "panel": "Zart"
+          },
+          "cover_align": {
+            "left": "Links",
+            "center": "Zentriert"
+          }
+        }
       },
       "designTitle": "Ihr Design",
       "designText": "Jedes Exposé bekommt ein eigenes, generiertes Design für das gesamte Dokument. Wählen Sie eines aus oder lassen Sie sich neue Vorschläge zeigen.",

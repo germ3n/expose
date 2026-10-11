@@ -1,4 +1,5 @@
 import { orderPages, pageIdsOf } from "./arrange";
+import { budgetOf, descriptionCapacity } from "./budget";
 import type {
   Expose,
   ExposeFile,
@@ -168,6 +169,24 @@ export function splitText(text: string, maxChars: number): string[] {
 }
 
 const TEXT_CHARS_PER_PAGE = 1900;
+
+/** Split the description over pages. Generated designs size the pages from their own type and margins. */
+function paginate(text: string, design: DesignSpec | null, hasPhoto: boolean): string[] {
+  if (!design) return splitText(text, TEXT_CHARS_PER_PAGE);
+  const b = budgetOf(design);
+  const first = descriptionCapacity(design, b, hasPhoto);
+  const rest = descriptionCapacity(design, b, false);
+  const head = splitText(text, first);
+  if (head.length <= 1) return head;
+  // the first page keeps its photo, so the remainder is re-split at the roomier size
+  const tail = splitText(head.slice(1).join("\n\n"), rest);
+  const pages = [head[0], ...tail];
+  // balance: n pages of about equal length read better than full pages and a stub
+  const target = Math.min(first, Math.ceil((text.length / pages.length) * 1.12));
+  const even = splitText(text, target);
+  return even.length <= pages.length ? even : pages;
+}
+
 const GALLERY_PER_PAGE = 4;
 
 export interface BuildOptions {
@@ -303,7 +322,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   if (rhythm === "editorial" && statementText) pages.push({ kind: "statement", text: statementText });
   pages.push({ kind: "facts" });
   if (objectText) {
-    const parts = splitText(objectText, TEXT_CHARS_PER_PAGE);
+    const parts = paginate(objectText, design, photoUrls.length > 0);
     parts.forEach((text, i) => pages.push({ kind: "description", text, part: i, parts: parts.length }));
   }
   if (rhythm === "paced" && statementText) pages.push({ kind: "statement", text: statementText });

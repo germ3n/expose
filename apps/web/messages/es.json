@@ -599,7 +599,133 @@
         "heading": "Tipografía de títulos",
         "body": "Tipografía del texto",
         "bodyHint": "Solo se muestran las tipografías que combinan con la de los títulos.",
-        "reset": "Volver al diseño generado"
+        "reset": "Volver al diseño generado",
+        "groups": {
+          "colors": "Colores",
+          "type": "Tipografía",
+          "frame": "Diseño de página",
+          "families": "Familias de página",
+          "cover": "Portada"
+        },
+        "fields": {
+          "type_scale": "Tamaño de títulos",
+          "type_body": "Tamaño del texto (pt)",
+          "type_leading": "Interlineado",
+          "type_tracking": "Espaciado de letras",
+          "type_weight": "Grosor de títulos",
+          "type_case": "Mayúsculas",
+          "type_italic": "Títulos en cursiva",
+          "frame_margin": "Margen (mm)",
+          "frame_radius": "Radio de esquinas (mm)",
+          "frame_device_size": "Tamaño del elemento",
+          "frame_title": "Estilo de títulos",
+          "frame_head": "Cabecera",
+          "frame_foot": "Pie de página",
+          "frame_device": "Elemento repetido",
+          "frame_device_tone": "Color del elemento",
+          "frame_density": "Espaciado",
+          "frame_image": "Fotos",
+          "frame_background": "Fondo de página",
+          "pages_compose": "Familia de página",
+          "pages_rhythm": "Ritmo",
+          "pages_facts": "Datos",
+          "pages_features": "Equipamiento",
+          "pages_gallery": "Galería",
+          "cover_variant": "Diseño de portada",
+          "cover_tone": "Color de portada",
+          "cover_align": "Alineación"
+        },
+        "values": {
+          "type_case": {
+            "none": "Normal",
+            "upper": "Mayúsculas"
+          },
+          "frame_title": {
+            "plain": "Simple",
+            "rule": "Línea",
+            "tag": "Etiqueta",
+            "number": "Número",
+            "bar": "Barra"
+          },
+          "frame_head": {
+            "none": "Ninguna",
+            "minimal": "Texto",
+            "rule": "Con línea"
+          },
+          "frame_foot": {
+            "none": "Ninguno",
+            "number": "Número de página",
+            "rule": "Con línea"
+          },
+          "frame_device": {
+            "none": "Ninguno",
+            "bar": "Barra superior",
+            "edge": "Franja lateral",
+            "corner": "Esquina",
+            "frame": "Marco",
+            "dots": "Puntos"
+          },
+          "frame_device_tone": {
+            "accent": "Acento",
+            "dark": "Oscuro",
+            "panel": "Suave"
+          },
+          "frame_density": {
+            "airy": "Aireado",
+            "regular": "Normal",
+            "tight": "Compacto"
+          },
+          "frame_image": {
+            "flush": "A sangre",
+            "inset": "Con margen"
+          },
+          "frame_background": {
+            "paper": "Papel",
+            "panel": "Teñido"
+          },
+          "pages_compose": {
+            "hero": "Banda de foto",
+            "split": "Columna de foto",
+            "statement": "Tipográfica"
+          },
+          "pages_rhythm": {
+            "dense": "Denso",
+            "paced": "Pausado",
+            "editorial": "Editorial"
+          },
+          "pages_facts": {
+            "list": "Lista",
+            "cards": "Tarjetas",
+            "columns": "Columnas"
+          },
+          "pages_features": {
+            "list": "Lista",
+            "chips": "Etiquetas",
+            "columns": "Columnas"
+          },
+          "pages_gallery": {
+            "grid": "Cuadrícula",
+            "mosaic": "Mosaico",
+            "strip": "Tira"
+          },
+          "cover_variant": {
+            "bleed": "Foto completa",
+            "split": "Dividida",
+            "band": "Banda de foto",
+            "frame": "Enmarcada",
+            "type": "Tipográfica"
+          },
+          "cover_tone": {
+            "dark": "Oscuro",
+            "paper": "Papel",
+            "accent": "Acento",
+            "panel": "Suave"
+          },
+          "cover_align": {
+            "left": "Izquierda",
+            "center": "Centrado"
+          }
+        }
       },
       "designTitle": "Su diseño",
       "designText": "Cada dosier recibe su propio diseño generado para todo el documento. Elija uno o pida nuevas propuestas.",

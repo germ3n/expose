@@ -82,81 +82,66 @@ class PaletteModel(BaseModel):
     text: HexColor
 
 
-# ---- generated design ----------------------------------------------------------------------------
+# ---- generated design (v2) -----------------------------------------------------------------------
+# Numeric fields are deliberately not range-constrained here: `services.design.repair` is the single authority
+# that clamps them, so a hand-tweaked or model-written value is corrected instead of rejected.
 class DesignPalette(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ink: HexColor  # text
     paper: HexColor  # page background
-    panel: HexColor  # quiet panels / image backing
-    accent: HexColor  # headings, quotes, markers
-    dark: HexColor  # dark panels (text on it is white or paper)
+    panel: HexColor  # quiet panels, chips, cards
+    accent: HexColor  # price, markers, device
+    dark: HexColor  # dark surfaces (cover, statement and contact pages)
 
 
 class DesignType(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    heading: str = Field(min_length=1, max_length=40)  # font id from the catalog (services/design.py)
+    heading: str = Field(min_length=1, max_length=40)  # font id from the catalog (services/design_fonts.py)
     body: str = Field(min_length=1, max_length=40)
-    scale: float = Field(ge=1.12, le=1.5)  # modular scale ratio for headings
-    heading_weight: Literal[300, 400, 500, 600, 700]
-    heading_case: Literal["none", "upper"]
-    tracking: float = Field(ge=-0.03, le=0.14)  # em, headings
-    body_pt: float = Field(ge=9.0, le=10.5)
-    leading: float = Field(ge=1.35, le=1.75)
-    heading_italic: bool = False  # only applied when the heading font has a true italic
-    numerals: Literal["lining", "oldstyle"] = "lining"  # old-style figures suit text serifs
-    drop_cap: bool = False  # drop cap on the first paragraph of the description
+    scale: float = 1.3  # modular-scale ratio, 1.16-1.48
+    weight: int = 500  # heading weight, snapped to what the face has
+    case: Literal["none", "upper"] = "none"
+    tracking: float = 0.0  # em, -0.02..0.14
+    body_pt: float = 9.8  # 9..10.6
+    leading: float = 1.55  # 1.4..1.7
+    italic: bool = False  # italic headings (serif faces that ship an italic)
 
 
-class DesignShape(BaseModel):
-    """The one repeating graphic device of a brochure (brochure.md section 5)."""
+class DesignFrame(BaseModel):
+    """What every inner page shares: margins, running head/foot, page-title style, repeating device."""
 
     model_config = ConfigDict(extra="forbid")
-    device: Literal["diagonal", "overlap", "band", "corner", "frame", "stripe", "circle", "slab", "arc", "dots", "none"]
-    angle: float = Field(ge=10, le=42)  # degrees, diagonal / corner cuts
-    size: float = Field(ge=0.15, le=0.45)  # fraction of the page
-    tone: Literal["panel", "dark", "accent"]
-
-
-class DesignGrid(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    margin_mm: float = Field(ge=12, le=22)
-    columns: Literal[1, 2]
-    gutter_mm: float = Field(ge=3, le=8)
+    margin_mm: float = 19  # 14..26
+    head: Literal["none", "minimal", "rule"] = "minimal"
+    foot: Literal["none", "number", "rule"] = "number"
+    title: Literal["plain", "rule", "tag", "number", "bar"] = "plain"  # page-title style
+    device: Literal["none", "bar", "edge", "corner", "frame", "dots"] = "none"
+    device_tone: Literal["accent", "dark", "panel"] = "accent"
+    device_size: float = 0.6  # 0.3..1
+    background: Literal["paper", "panel"] = "paper"
+    density: Literal["airy", "regular", "tight"] = "regular"
+    image: Literal["flush", "inset"] = "flush"
+    radius_mm: float = 0.0  # 0..4
 
 
 class DesignCover(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    variant: Literal["bleed", "diagonal", "overlap", "split", "frame", "band", "masthead", "quarter", "poster", "window", "tiles", "typeset"]
-    align: Literal["left", "center"]
-    tone: Literal["dark", "paper", "accent", "panel"]
-    photo_ratio: float = Field(ge=0.5, le=0.9)
-
-
-class DesignFurniture(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    head: Literal["caps", "rule", "minimal", "none"]
-    foot: Literal["line", "number", "none"]
-    section: Literal["numbered", "ghost", "rule", "plain", "tab", "stack", "bar", "boxed"]
+    variant: Literal["bleed", "split", "band", "frame", "type"] = "bleed"
+    tone: Literal["dark", "paper", "accent", "panel"] = "dark"
+    align: Literal["left", "center"] = "left"
 
 
 class DesignPages(BaseModel):
-    """How the inner pages (not the cover) are composed. All fields default to the plain look."""
+    """How the content pages are built."""
 
     model_config = ConfigDict(extra="forbid")
-    # How the facts / description / features pages are composed (all three follow one family):
-    #   hero = photo-led, split = column-led, statement = type-led, classic = the plain text-only pages
-    compose: Literal["classic", "hero", "split", "statement"] = "classic"
-    # Page sequence: dense = content pages only, paced = adds a statement and a full-bleed photo,
-    # editorial = adds statement, full-bleed photos and chapter openers
-    rhythm: Literal["dense", "paced", "editorial"] = "dense"
-    band: Literal["none", "photo", "color", "tint"] = "none"  # header band across inner pages
-    background: Literal["paper", "tint", "alternate"] = "paper"
-    text: Literal["plain", "lead", "quote", "sidebar"] = "plain"  # description page composition
-    features: Literal["list", "chips", "columns", "numbered"] = "list"
-    contact: Literal["minimal", "panel", "split"] = "minimal"
-    rule: Literal["hairline", "thick", "double", "none"] = "hairline"  # the line style used for dividers
-    image: Literal["flush", "inset", "offset"] = "flush"  # photo treatment on inner pages
-    density: Literal["airy", "regular", "tight"] = "regular"
+    # photo-led pages (facts / description / features): hero = photo band under the title, split = photo column,
+    # statement = type-led with a large lead
+    compose: Literal["hero", "split", "statement"] = "hero"
+    rhythm: Literal["dense", "paced", "editorial"] = "dense"  # extra statement / photo / opener pages
+    facts: Literal["list", "cards", "columns"] = "list"
+    features: Literal["list", "chips", "columns"] = "list"
+    gallery: Literal["grid", "mosaic", "strip"] = "grid"
 
 
 class DesignOffset(BaseModel):
@@ -176,22 +161,17 @@ class DesignArrange(BaseModel):
 
 
 class DesignSpec(BaseModel):
-    """A generated, parametric design. Rendered by apps/web (components/expose); never picked from a preset list."""
+    """A generated, parametric design (v2). Rendered by apps/web (components/expose/d2); never a preset."""
 
     model_config = ConfigDict(extra="forbid")
-    version: Literal[1] = 1
+    version: Literal[2] = 2
     seed: str = Field(min_length=1, max_length=64)
-    name: str = Field(min_length=1, max_length=60)  # human label, e.g. "Slate diagonal, condensed"
-    concept: str = Field("", max_length=48)  # the design direction this was composed from
+    name: str = Field(min_length=1, max_length=60)
+    concept: str = Field("", max_length=48)  # the style family this was composed from
     palette: DesignPalette
     type: DesignType
-    shape: DesignShape
-    grid: DesignGrid
-    cover: DesignCover
-    furniture: DesignFurniture
-    facts: Literal["table", "columns", "cards", "sidebar", "ledger", "zebra"]
-    gallery: Literal["grid", "stagger", "feature", "mosaic", "strip", "stack"]
-    radius_mm: float = Field(ge=0, le=4)
+    frame: DesignFrame = Field(default_factory=DesignFrame)
+    cover: DesignCover = Field(default_factory=DesignCover)
     pages: DesignPages = Field(default_factory=DesignPages)
     arrange: DesignArrange | None = None
 

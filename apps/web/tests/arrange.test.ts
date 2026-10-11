@@ -19,9 +19,8 @@ describe("arrange", () => {
 
   it("emits scoped CSS only for moved blocks", () => {
     const css = offsetCss("facts", { "facts.title": { x: 3, y: -2 }, "facts.lead": { x: 0, y: 0 }, "legal.title": { x: 9, y: 9 } });
-    expect(css).toContain('.xp-page[data-pid="facts"] .xs-title');
-    expect(css).toContain("translate:3mm -2mm");
-    expect(css).not.toContain(".xs-lead");
+    expect(css).toContain('.x2-page[data-pid="facts"] [data-b="title"]{translate:3mm -2mm}');
+    expect(css).not.toContain("lead");
     expect(css).not.toContain("9mm");
   });
 });

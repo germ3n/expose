@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Expose, Profile, RegionConfig } from "@/lib/types";
 import { buildExposeModel, type PageKind } from "@/lib/expose/model";
-import { blockOf, type BlockKey } from "@/lib/expose/arrange";
+import { blockOf } from "@/lib/expose/arrange";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ExposeScope } from "./ExposeScope";
@@ -35,7 +35,7 @@ export function PreviewViewer({
   /** Jump to the first page of this kind when it changes (e.g. location page in step 2). */
   focusKind?: PageKind;
   /** When set, text blocks of the current page can be dragged; called with the new offset in mm. */
-  onArrange?: (pageId: string, block: BlockKey, x: number, y: number) => void;
+  onArrange?: (pageId: string, block: string, x: number, y: number) => void;
   className?: string;
 }) {
   const t = useTranslations("preview");
@@ -59,7 +59,7 @@ export function PreviewViewer({
   const drag = useRef<{
     el: HTMLElement;
     pid: string;
-    key: BlockKey;
+    key: string;
     sx: number;
     sy: number;
     ox: number;
@@ -73,8 +73,8 @@ export function PreviewViewer({
   const down = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!onArrange || !(e.target instanceof Element)) return;
     const hit = blockOf(e.target);
-    const page = e.target.closest<HTMLElement>(".xp-page");
-    if (!hit || !page?.dataset.pid || !(hit.el instanceof HTMLElement)) return;
+    const page = e.target.closest<HTMLElement>(".x2-page");
+    if (!hit || !page?.dataset.pid) return;
     const o = offsets?.[`${page.dataset.pid}.${hit.key}`] ?? { x: 0, y: 0 };
     drag.current = {
       el: hit.el,

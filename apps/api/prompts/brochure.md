@@ -182,9 +182,9 @@ Both devices do the same job: they let text sit on a calm surface *on top of* a 
 
 | This doc | Where it plugs in |
 |---|---|
-| §2 tokens | `DesignSpec.palette/type/grid` (`app/schemas.py`), generated in `app/services/design.py` |
-| §4 page types | `apps/web/components/expose/pages/*` (one component per type), `renderPage.tsx` |
-| §5 shape devices | `DesignSpec.shape` + `cover`, rendered by `ExposePage` / `CoverPage` from CSS variables |
+| §2 tokens | `DesignSpec.palette/type/frame` (`app/schemas.py`), generated in `app/services/design.py` |
+| §4 page types | `apps/web/components/expose/d2/*` (one component per type), `d2/render.tsx` |
+| §5 shape devices | `DesignSpec.frame.device` + `cover`, rendered by `d2/Frame.tsx` / `d2/Cover.tsx` from CSS variables |
 | §6 content + voice | `prompts/system.v2.md`, `object.v2.md`: voice rules used by text generation |
 | §7 imagery | upload validation (`apps/api/app/services/files.py`): warn below the §7 resolution |
 | §8 do/don't | lint step after layout: fail on >2 fonts, text over photo without panel, body < 9 pt |
@@ -206,37 +206,36 @@ device or palette, and always has its own angle, proportions, colors and type.
 
 ## 11. Design parameters (what a generated design consists of)
 
-A design is a `DesignSpec`. The model returns **only** this JSON object; values outside the ranges are clamped.
-A design styles the **whole document**: cover, facts, text, features, gallery, floor plans, location and contact
-page all follow it. A brochure where only the cover is designed is a failure.
+A design is a `DesignSpec` (version 2). The model returns **only** this JSON object; values outside the ranges are
+clamped and the design is repaired (contrast, font pairing). A design styles the **whole document**: cover, facts,
+description, features, gallery, floor plan, location, legal and contact page all follow it, and every inner page
+puts its title in the same place at the same size.
 
 | Group | Field | Allowed values |
 |---|---|---|
-| palette | `ink`, `paper`, `panel`, `accent`, `dark` | hex colors. ink/paper contrast ≥ 7:1, accent/paper ≥ 3.2:1, light text on `dark` ≥ 4.5:1. A dark-page brochure is allowed: a deep `paper`, light `ink`, `dark` slightly lighter than `paper` |
-| type | `heading`, `body` | font ids from the catalog below (65 faces). Pairing and weight rules below are enforced |
-| type | `scale` 1.12-1.5, `heading_weight` 300-700, `heading_case` none/upper, `tracking` -0.03-0.14 em, `body_pt` 9-10.5, `leading` 1.35-1.75 | |
-| type | `heading_italic` (true italics only), `numerals` lining/oldstyle (old-style suits text serifs), `drop_cap` true/false | |
-| shape | `device` | diagonal, overlap, band, corner, frame, stripe, circle, slab, arc, dots, none (exactly one per brochure, repeated on every page) |
-| shape | `angle` 10-42°, `size` 0.15-0.45 of the page, `tone` panel/dark/accent | |
-| grid | `margin_mm` 12-22, `columns` 1/2, `gutter_mm` 3-8 | |
-| cover | `variant` | bleed, diagonal, overlap, split, frame, band, masthead, quarter, poster, window, tiles, typeset |
-| cover | `align` left/center, `tone` dark/paper/accent/panel, `photo_ratio` 0.5-0.9 | |
-| furniture | `head` caps/rule/minimal/none, `foot` line/number/none | |
-| furniture | `section` | numbered, ghost, rule, plain, tab, stack, bar, boxed (how every page title is set) |
-| layout | `facts` | table, columns, cards, sidebar, ledger, zebra |
-| layout | `gallery` | grid, stagger, feature, mosaic, strip, stack |
-| layout | `radius_mm` 0-4 | |
-| pages | `compose` | hero, split, statement: the page family of the facts, description and features pages (hero = photo-led with an overlapping title card, split = a coloured column beside the photo, statement = type-led with a pull quote). `classic` is the plain text-only fallback and should not be used for new designs |
-| pages | `rhythm` | dense, paced, editorial: the page sequence. paced adds a statement page and full-bleed photo pages, editorial also adds chapter openers |
-| pages | `band` | none, photo, color, tint: a header band across all inner pages |
-| pages | `background` | paper, tint, alternate: page background (alternate = every second page tinted) |
-| pages | `text` | plain, lead, quote, sidebar: how the description page is composed |
-| pages | `features` | list, chips, columns, numbered |
-| pages | `contact` | minimal, panel, split: the back page (panel = full dark page) |
-| pages | `rule` | hairline, thick, double, none: the divider style used everywhere |
-| pages | `image` | flush, inset, offset: photo treatment on inner pages |
-| pages | `density` | airy, regular, tight: spacing |
-| meta | `seed` (given), `name` (short human label such as "Slate diagonal, condensed"), `concept` (the direction id below) | |
+| palette | `ink`, `paper`, `panel`, `accent`, `dark` | hex colors. ink/paper contrast ≥ 7:1, accent/paper ≥ 3.2:1, panel visibly different from paper (≥ 1.12:1), light text on `dark` ≥ 4.5:1. A dark-page brochure is allowed: a deep `paper`, light `ink` |
+| type | `heading`, `body` | font ids from the catalog below. Pairing and weight rules are enforced |
+| type | `scale` 1.16-1.48, `weight` 300-700, `case` none/upper, `tracking` -0.03-0.14 em, `body_pt` 9-10.6, `leading` 1.4-1.72, `italic` | |
+| frame | `margin_mm` 14-26 | page margin |
+| frame | `head` | none, minimal, rule (running head) |
+| frame | `foot` | none, number, rule (running foot) |
+| frame | `title` | plain, rule, tag, number, bar (how every page title is set) |
+| frame | `device` | none, bar (top), edge (left), corner (bottom right), frame (inset border), dots; exactly one per brochure, repeated on every page |
+| frame | `device_tone` accent/dark/panel, `device_size` 0.3-1 | |
+| frame | `background` | paper, panel |
+| frame | `density` | airy, regular, tight |
+| frame | `image` | flush, inset (photo treatment on inner pages) |
+| frame | `radius_mm` 0-4 | one corner radius everywhere |
+| cover | `variant` | bleed (full photo, text on a scrim), split (panel left, photo right), band (photo above, panel below), frame (framed photo on paper), type (large type, photo block) |
+| cover | `tone` dark/paper/accent/panel, `align` left/center | |
+| pages | `compose` | hero (photo band under the title), split (photo column beside the text), statement (type-led, large lead): the page family of facts, description and features |
+| pages | `rhythm` | dense, paced, editorial: paced adds a statement page and full-bleed photo pages, editorial also adds chapter openers |
+| pages | `facts` | list, cards, columns |
+| pages | `features` | list, chips, columns |
+| pages | `gallery` | grid, mosaic, strip |
+| meta | `seed` (given), `name` (short human label), `concept` (the style family id below), `version` 2 | |
+
+Do **not** output `arrange`; it holds hand edits made by the user.
 
 ### Typeface catalog and fit rules
 
@@ -247,257 +246,38 @@ habit. The `moods` column lists the characters each face suits. Rules (the app e
   for the body itself. Condensed headings take a grotesk, geometric or text-serif body. Geometric headings take
   a grotesk or text-serif body. Grotesk headings take a text-serif body (or themselves). Display serifs take a
   grotesk or geometric body, never a second serif. Two different faces of the same role clash.
-- **Weights:** `heading_weight` must be one the face has (column "heading weights"); faces with a single weight
-  are always 400. Avoid weight 300 on dark pages.
-- **Capitals:** `heading_case: upper` only where `caps` is `ok` or `only`; `only` faces are always capitals.
-  Capitals want tracking +0.05 to +0.14 em; display serifs want near zero.
-- **Italics:** `heading_italic` only for faces marked `+italic`, never together with capitals.
+- **Weights:** `weight` must be one the face has (column "heading weights"); faces with a single weight are
+  always 400. Avoid weight 300 on dark pages.
+- **Capitals:** `case: upper` only where `caps` is `ok` or `only`; `only` faces are always capitals.
+  Capitals want tracking +0.05 to +0.12 em; display serifs want near zero.
+- **Italics:** `italic` only for faces marked `+italic`, never together with capitals.
 - **Body text:** only faces with "use as body: yes".
 
 {{FONT_CATALOG}}
 
-### Design directions
+### Style families
 
 A good brochure is one idea carried through every page, not a pile of independent options. Start by choosing a
-direction (write its id into `concept`), then let it decide the cover, the shape device, the page family, the
-type and the palette, so that everything belongs together. You may bend a direction, but not break it.
+family (write its id into `concept`), then let it decide the cover, the device, the page family, the type and
+the palette, so that everything belongs together. You may bend a family, but not break it.
 
 {{DIRECTIONS}}
 
 Coupling rules the app also enforces when it scores a design:
-- the cover must agree with the shape device (a diagonal device wants a diagonal, quarter or bleed cover; a frame
-  wants a frame or window cover; no device wants masthead, typeset or poster);
-- the section title style follows the page family (statement: stack or ghost; split: bar or boxed; hero: numbered,
-  rule or tab);
-- the photo treatment (`image`) decides the gallery composition (offset images want the staggered gallery);
-- use one corner radius, one divider style and one angle everywhere.
+- the cover agrees with the device (a frame device wants a frame cover; no device wants bleed, frame or band);
+- the page-title style follows the page family (statement: number or tag; split: bar or number; hero: rule or number);
+- one corner radius, one divider style and one device everywhere.
 
 ### How to compose a design
 
 1. Read the brief: marketing type, property type, price tier, city, brand color, photo count.
-2. Pick a direction and write its id into `concept`. Decide the character in one sentence, then derive the
+2. Pick a family and write its id into `concept`. Decide the character in one sentence, then derive the
    parameters from it. Do not start from defaults and fill in.
-3. Choose **one** shape device and use it consistently; angle and size are yours to vary.
+3. Choose **one** device and use it consistently.
 4. Anchor the palette on the brand color when given; otherwise on a hue that suits the property and the photos.
-   One accent only, muted. Dark panels are tinted, never pure black.
-5. Pair type deliberately: a distinctive heading with a quiet body. Condensed headings take a light grotesk body;
-   serif headings take a neutral sans body.
-6. Compose the **whole document** from the same idea: the cover variant, the page `band`, the `section` style,
-   `rule`, `image` treatment and `contact` page should read as one system, not as independent choices.
+   One accent only, muted. Dark surfaces are tinted, never pure black.
+5. Pair type deliberately: a distinctive heading with a quiet body.
+6. Compose the **whole document** from the same idea: the cover, the page title style, the device, the image
+   treatment should read as one system, not as independent choices.
 7. Vary boldly between brochures: a quiet airy listing and a dark, graphic one are both valid outputs.
 8. Keep the rules of section 8. When in doubt, remove decoration rather than add it.
-
-## 12. Reference designs (inspiration, never to be copied)
-
-Specs distilled from the example brochures. Use them to calibrate taste: how restrained the palette is, how
-large the type scale, how one device carries the whole brochure. A new design must differ from each of them in
-at least its device or cover, its palette hue and its type pairing.
-
-**A: office building, corporate diagonal (Vicus Group, Herzogenaurach)**
-
-```json
-{
-  "version": 1,
-  "seed": "ref-a",
-  "name": "Slate diagonal, condensed",
-  "palette": {
-    "ink": "#3B3C43",
-    "paper": "#FFFFFF",
-    "panel": "#EDEFF0",
-    "accent": "#6E7077",
-    "dark": "#3B3C43"
-  },
-  "type": {
-    "heading": "fira-condensed",
-    "body": "fira-condensed",
-    "scale": 1.3,
-    "heading_weight": 500,
-    "heading_case": "none",
-    "tracking": 0.02,
-    "body_pt": 10,
-    "leading": 1.5
-  },
-  "shape": {
-    "device": "diagonal",
-    "angle": 32,
-    "size": 0.35,
-    "tone": "dark"
-  },
-  "grid": {
-    "margin_mm": 14,
-    "columns": 2,
-    "gutter_mm": 5
-  },
-  "cover": {
-    "variant": "diagonal",
-    "align": "left",
-    "tone": "dark",
-    "photo_ratio": 0.85
-  },
-  "furniture": {
-    "head": "caps",
-    "foot": "number",
-    "section": "numbered"
-  },
-  "facts": "table",
-  "gallery": "feature",
-  "radius_mm": 0
-}
-```
-
-**B: historic villa, corporate diagonal in sage (Vicus Group, Leipzig)**
-
-```json
-{
-  "version": 1,
-  "seed": "ref-b",
-  "name": "Sage diagonal, condensed",
-  "palette": {
-    "ink": "#3E4A4B",
-    "paper": "#FFFFFF",
-    "panel": "#EDEFF0",
-    "accent": "#5F7577",
-    "dark": "#5F7577"
-  },
-  "type": {
-    "heading": "fira-condensed",
-    "body": "fira-condensed",
-    "scale": 1.28,
-    "heading_weight": 500,
-    "heading_case": "none",
-    "tracking": 0.0,
-    "body_pt": 10,
-    "leading": 1.5
-  },
-  "shape": {
-    "device": "diagonal",
-    "angle": 35,
-    "size": 0.38,
-    "tone": "dark"
-  },
-  "grid": {
-    "margin_mm": 14,
-    "columns": 2,
-    "gutter_mm": 5
-  },
-  "cover": {
-    "variant": "diagonal",
-    "align": "left",
-    "tone": "dark",
-    "photo_ratio": 0.88
-  },
-  "furniture": {
-    "head": "caps",
-    "foot": "number",
-    "section": "numbered"
-  },
-  "facts": "table",
-  "gallery": "grid",
-  "radius_mm": 0
-}
-```
-
-**C: luxury residential, editorial overlap (INNfinity, Schwaz)**
-
-```json
-{
-  "version": 1,
-  "seed": "ref-c",
-  "name": "Forest overlap, condensed",
-  "palette": {
-    "ink": "#3D433D",
-    "paper": "#FFFFFF",
-    "panel": "#D7D8D6",
-    "accent": "#65776D",
-    "dark": "#3D433D"
-  },
-  "type": {
-    "heading": "barlow-condensed",
-    "body": "inter",
-    "scale": 1.4,
-    "heading_weight": 700,
-    "heading_case": "upper",
-    "tracking": 0.04,
-    "body_pt": 9.2,
-    "leading": 1.55
-  },
-  "shape": {
-    "device": "overlap",
-    "angle": 14,
-    "size": 0.3,
-    "tone": "panel"
-  },
-  "grid": {
-    "margin_mm": 15,
-    "columns": 1,
-    "gutter_mm": 6
-  },
-  "cover": {
-    "variant": "overlap",
-    "align": "left",
-    "tone": "dark",
-    "photo_ratio": 0.72
-  },
-  "furniture": {
-    "head": "none",
-    "foot": "number",
-    "section": "ghost"
-  },
-  "facts": "cards",
-  "gallery": "stagger",
-  "radius_mm": 0
-}
-```
-
-**D: quiet neutral listing deck (template mood board)**
-
-```json
-{
-  "version": 1,
-  "seed": "ref-d",
-  "name": "Greige clean, geometric",
-  "palette": {
-    "ink": "#2B2622",
-    "paper": "#F4EFE8",
-    "panel": "#E6DED3",
-    "accent": "#8A6F58",
-    "dark": "#3A322C"
-  },
-  "type": {
-    "heading": "poppins",
-    "body": "poppins",
-    "scale": 1.35,
-    "heading_weight": 300,
-    "heading_case": "none",
-    "tracking": -0.01,
-    "body_pt": 9.4,
-    "leading": 1.6
-  },
-  "shape": {
-    "device": "none",
-    "angle": 20,
-    "size": 0.2,
-    "tone": "panel"
-  },
-  "grid": {
-    "margin_mm": 18,
-    "columns": 1,
-    "gutter_mm": 6
-  },
-  "cover": {
-    "variant": "masthead",
-    "align": "left",
-    "tone": "paper",
-    "photo_ratio": 0.62
-  },
-  "furniture": {
-    "head": "minimal",
-    "foot": "none",
-    "section": "numbered"
-  },
-  "facts": "columns",
-  "gallery": "feature",
-  "radius_mm": 0
-}
-```
-
