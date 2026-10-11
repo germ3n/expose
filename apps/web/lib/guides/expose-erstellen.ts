@@ -4,13 +4,18 @@
  *
  * REVIEW BEFORE PROMOTING: the section "Pflichtangaben zum Energieausweis" summarises § 87 GEG
  * (Gebäudeenergiegesetz, Pflichtangaben in Immobilienanzeigen). Have it checked against the current
- * law text before the page is linked from anywhere prominent.
+ * law text (the act has been amended and renamed in parts; paragraph numbers may have moved) before the
+ * page is linked from anywhere prominent. Sources are listed at the bottom of the page.
  */
 export type GuideBlock =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  /** Inline call to action into the tool. */
+  | { type: "cta"; text: string; label: string }
+  /** A few rendered example covers, linking to /examples. */
+  | { type: "examples"; caption: string };
 
 export type GuideSection = { id: string; title: string; blocks: GuideBlock[] };
 
@@ -57,6 +62,11 @@ export const EXPOSE_GUIDE = {
             "Kontaktdaten und Ansprechpartner, bei Maklern mit Firmenangaben",
           ],
         },
+        {
+          type: "cta",
+          text: "Diese Bausteine setzt expose.ai automatisch zusammen: Sie laden Ihre Objektdaten hoch, wir lesen sie aus und gestalten das Exposé.",
+          label: "Exposé erstellen",
+        },
       ],
     },
     {
@@ -65,7 +75,7 @@ export const EXPOSE_GUIDE = {
       blocks: [
         {
           type: "p",
-          text: "Wer eine Immobilie zum Verkauf oder zur Vermietung bewirbt, muss in der Anzeige bestimmte Angaben aus dem Energieausweis machen, sofern bei Anzeigenschaltung ein Energieausweis vorliegen muss. Das regelt das Gebäudeenergiegesetz (GEG). Für Wohngebäude sind das in der Regel:",
+          text: "Wer eine Immobilie zum Verkauf oder zur Vermietung in kommerziellen Medien bewirbt (zum Beispiel auf Immobilienportalen, in Zeitungsanzeigen oder auf der eigenen Website), muss in der Anzeige bestimmte Angaben aus dem Energieausweis machen, sofern bei der Anzeigenschaltung ein Energieausweis vorliegen muss. Das regelt § 87 des Gebäudeenergiegesetzes (GEG). Für Wohngebäude sind das:",
         },
         {
           type: "ul",
@@ -74,9 +84,12 @@ export const EXPOSE_GUIDE = {
             "der Endenergiebedarf oder der Endenergieverbrauch in kWh/(m²·a)",
             "der wesentliche Energieträger der Heizung, zum Beispiel Gas, Öl oder Fernwärme",
             "das Baujahr des Wohngebäudes",
-            "das Baujahr der Wärmeerzeugung, soweit im Energieausweis angegeben",
-            "die Energieeffizienzklasse von A+ bis H",
+            "die Energieeffizienzklasse von A+ bis H (nur bei Energieausweisen, die ab dem 1. Mai 2014 ausgestellt wurden)",
           ],
+        },
+        {
+          type: "p",
+          text: "Steht im Energieausweis zusätzlich das Baujahr der Wärmeerzeugung, ist es sinnvoll, es ebenfalls zu nennen. Die Angaben gehören in jedes Exposé, das als Anzeige dient, und sollten auch im Inserat auf dem Portal stehen.",
         },
         {
           type: "p",
@@ -84,7 +97,7 @@ export const EXPOSE_GUIDE = {
         },
         {
           type: "note",
-          text: "Dieser Abschnitt ist eine Orientierung und keine Rechtsberatung. Ausnahmen gibt es zum Beispiel für Baudenkmäler. Prüfen Sie im Zweifel die aktuelle Gesetzeslage.",
+          text: "Dieser Abschnitt ist eine Orientierung und keine Rechtsberatung. Ausnahmen gibt es zum Beispiel für Baudenkmäler, und das Gesetz wird gelegentlich geändert. Prüfen Sie im Zweifel die aktuelle Gesetzeslage (Quellen unten).",
         },
       ],
     },
@@ -107,6 +120,10 @@ export const EXPOSE_GUIDE = {
             "Kontakt und nächste Schritte",
             "Rechtliche Hinweise und Provisionshinweis",
           ],
+        },
+        {
+          type: "examples",
+          caption: "So können fertige Exposés aussehen: drei von sechs Designrichtungen, mit Musterdaten.",
         },
       ],
     },
@@ -163,8 +180,23 @@ export const EXPOSE_GUIDE = {
       a: "Ein Energieausweis ist zehn Jahre gültig. Danach muss für Verkauf oder Vermietung ein neuer vorliegen.",
     },
     {
+      q: "Was kostet ein Exposé mit expose.ai?",
+      a: "Ihr erstes Exposé ist inklusive PDF kostenlos. Danach zahlen Sie pro Exposé oder wählen ein Abo mit monatlichem Kontingent. Die aktuellen Preise stehen auf der Preisseite, bezahlt wird erst beim Download.",
+    },
+    {
       q: "Kann ein Exposé automatisch erstellt werden?",
       a: "Ja. Mit expose.ai laden Sie ein PDF mit den Objektdaten hoch, die Angaben werden ausgelesen, die Lage analysiert, die Texte geschrieben und das Exposé gestaltet. Sie prüfen und passen alles an, bevor Sie es herunterladen.",
+    },
+  ],
+  /** Primary sources, shown at the bottom of the page. */
+  sources: [
+    {
+      label: "Gebäudeenergiegesetz (GEG), § 87 Pflichtangaben in Immobilienanzeigen, gesetze-im-internet.de",
+      href: "https://www.gesetze-im-internet.de/geg/__87.html",
+    },
+    {
+      label: "Gebäudeenergiegesetz (GEG), Gesamtübersicht, gesetze-im-internet.de",
+      href: "https://www.gesetze-im-internet.de/geg/",
     },
   ],
 } as const;

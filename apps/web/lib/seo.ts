@@ -47,7 +47,7 @@ export function localizedMetadata(opts: {
       locale: OG_LOCALE[opts.locale],
       alternateLocale: (opts.only ?? locales).filter((l) => l !== opts.locale).map((l) => OG_LOCALE[l]),
       type: "website",
-      images: [{ url: `/${opts.locale}/opengraph-image`, width: 1200, height: 630, alt: siteConfig.name }],
+      images: [{ url: `/${opts.locale}/opengraph-image`, width: 1200, height: 630, alt: opts.title }],
     },
     twitter: {
       card: "summary_large_image",

@@ -3,6 +3,9 @@
     "skipToContent": "Zum Inhalt springen",
     "themeToDark": "Zum dunklen Design wechseln",
     "themeToLight": "Zum hellen Design wechseln",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundText": "Diese Seite gibt es nicht (mehr). Vielleicht hilft ein Blick auf die Startseite.",
+    "notFoundHome": "Zur Startseite",
     "consent": {
       "title": "Cookies",
       "text": "Wir nutzen Google Analytics, um zu verstehen, wie die Seite genutzt wird. Es läuft nur, wenn du zustimmst.",
@@ -259,7 +262,7 @@
   "pricing": {
     "eyebrow": "Preise",
     "title": "Zahlen Sie nur, wenn Sie zufrieden sind.",
-    "subtitle": "Erstellen Sie Ihr Exposé kostenlos mit Live-Vorschau. Bezahlt wird erst beim Download.",
+    "subtitle": "Ihr erstes Exposé ist inklusive PDF kostenlos. Danach sehen Sie jedes Exposé kostenlos in der Live-Vorschau und zahlen erst beim Download.",
     "monthly": "Monatlich",
     "yearly": "Jährlich",
     "yearlyHint": "Bei jährlicher Zahlung 2 Monate gratis",
@@ -285,16 +288,19 @@
       "name": "Einzel-Exposé",
       "audience": "Für gelegentliche Vermarktung",
       "note": "netto pro Exposé",
-      "per": "1 Exposé, Bezahlung beim Download",
+      "per": "Erstes Exposé kostenlos, danach Bezahlung beim Download",
       "f1": "Speicherung bis 6 Monate Inaktivität",
       "f2": "1 Nutzer",
       "f3": "Kein Abo, keine Bindung",
       "cta": "Exposé erstellen"
     },
     "plans": {
-      "starter": { "name": "Starter" },
-      "pro": { "name": "Pro" },
-      "ultra": { "name": "Ultra" }
+      "starter": { "name": "Starter",
+      "audience": "Für Einzelmakler mit wenigen Objekten" },
+      "pro": { "name": "Pro",
+      "audience": "Für aktive Makler und kleine Büros" },
+      "ultra": { "name": "Ultra",
+      "audience": "Für Teams und Agenturen mit hohem Volumen" }
     }
   },
   "billing": {
@@ -880,7 +886,7 @@
   "landing": {
     "hero": {
       "eyebrow": "Für Immobilienmakler",
-      "title": "Aus Ihren Eckdaten wird in 10 Minuten ein Exposé, das verkauft.",
+      "title": "Aus Ihren Eckdaten wird in 10 Minuten ein Immobilien-Exposé, das verkauft.",
       "subtitle": "Immobilien-Exposé erstellen ohne Layout-Arbeit: Laden Sie einfach Ihre PDF mit den Objektdaten hoch. expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
       "ctaPrimary": "Jetzt Exposé erstellen",
       "ctaSecondary": "Beispiele ansehen",
@@ -1020,7 +1026,7 @@
     "faq": {
       "title": "Häufige Fragen",
       "items": {
-        "pay": { "q": "Muss ich vorher bezahlen?", "a": "Nein. Sie erstellen Ihr Exposé kostenlos und sehen es vollständig in der Vorschau. Bezahlt wird erst beim Download." },
+        "pay": { "q": "Muss ich vorher bezahlen?", "a": "Nein. Ihr erstes Exposé ist inklusive PDF-Download kostenlos. Danach erstellen Sie jedes Exposé kostenlos und sehen es vollständig in der Vorschau. Bezahlt wird erst beim Download." },
         "pdf": { "q": "Welche PDFs kann ich hochladen?", "a": "Jede PDF mit Objektdaten, zum Beispiel Exporte aus Ihrer Maklersoftware. Sie können die Daten auch direkt eintippen." },
         "wrong": { "q": "Was, wenn Daten falsch erkannt werden?", "a": "Alle Felder sind editierbar. Automatisch erkannte Werte sind markiert, damit Sie sie schnell prüfen können." },
         "edit": { "q": "Kann ich das Exposé nach dem Kauf noch ändern?", "a": "Bis zum Download können Sie Ihr Exposé beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist es abgeschlossen und nicht mehr änderbar. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an." },
@@ -1035,7 +1041,7 @@
       "title": "Ihr nächstes Objekt verdient ein besseres Exposé.",
       "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie das Ergebnis.",
       "cta": "Jetzt Exposé erstellen",
-      "micro": "Keine Kreditkarte nötig · Zahlen erst beim Download"
+      "micro": "Keine Kreditkarte nötig · Erstes Exposé inkl. PDF kostenlos"
     }
   },
   "showcase": {

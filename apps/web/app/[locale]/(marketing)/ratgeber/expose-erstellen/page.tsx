@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { setLocale } from "@/lib/set-locale";
+import { Link } from "@/i18n/navigation";
+import { SamplePage } from "@/components/expose/SamplePage";
+import { showcaseDesign } from "@/lib/demo/showcase-designs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { StartCta } from "@/components/marketing/StartCta";
 import { Section } from "@/components/marketing/Section";
@@ -49,6 +52,34 @@ function Block({ block }: { block: GuideBlock }) {
             </li>
           ))}
         </ol>
+      );
+    case "cta":
+      return (
+        <div className="band flex flex-col items-start gap-4 rounded-xl bg-emph p-6 text-emph-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[48ch] leading-relaxed">{block.text}</p>
+          <StartCta label={block.label} variant="secondary" className="shrink-0" />
+        </div>
+      );
+    case "examples":
+      return (
+        <figure className="flex flex-col gap-3">
+          <div className="grid grid-cols-3 gap-3">
+            {(["gallery", "heritage", "graphic"] as const).map((id) => {
+              const design = showcaseDesign(id);
+              return design ? (
+                <div key={id} className="overflow-hidden rounded-md ring-1 ring-black/10">
+                  <SamplePage layout="elegant" kind="cover" design={design} />
+                </div>
+              ) : null;
+            })}
+          </div>
+          <figcaption className="text-sm text-neutral-600">
+            {block.caption}{" "}
+            <Link href="/examples" className="font-medium underline underline-offset-2">
+              Alle Beispiele ansehen
+            </Link>
+          </figcaption>
+        </figure>
       );
     case "note":
       return (
@@ -98,6 +129,11 @@ export default async function ExposeGuidePage({ params }: { params: Promise<{ lo
                   Häufige Fragen
                 </a>
               </li>
+              <li>
+                <a href="#quellen" className="text-neutral-700 hover:text-neutral-950 hover:underline">
+                  Quellen
+                </a>
+              </li>
             </ol>
           </nav>
 
@@ -117,7 +153,12 @@ export default async function ExposeGuidePage({ params }: { params: Promise<{ lo
                 Laden Sie Ihre Objektdaten als PDF hoch. expose.ai liest die Angaben aus, analysiert die Lage, schreibt die Texte und gestaltet das Exposé in
                 Ihrem Branding. Das erste Exposé inklusive PDF ist kostenlos.
               </p>
-              <StartCta label="Jetzt Exposé erstellen" variant="secondary" />
+              <div className="flex flex-wrap items-center gap-4">
+                <StartCta label="Jetzt Exposé erstellen" variant="secondary" />
+                <Link href="/#pricing" className="text-sm underline underline-offset-2">
+                  Preise ansehen
+                </Link>
+              </div>
             </aside>
 
             <section id="faq" className="flex scroll-mt-24 flex-col gap-6">
@@ -130,6 +171,23 @@ export default async function ExposeGuidePage({ params }: { params: Promise<{ lo
                   </div>
                 ))}
               </dl>
+            </section>
+
+            <section id="quellen" className="flex scroll-mt-24 flex-col gap-4">
+              <h2 className="text-[clamp(22px,2.4vw,28px)] leading-[1.1] tracking-[-0.02em]">Quellen</h2>
+              <ul className="flex flex-col gap-2 text-neutral-700">
+                {G.sources.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2 hover:text-neutral-950">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-neutral-500">
+                Stand der Angaben: <time dateTime={G.dateModified}>11. Oktober 2026</time>. Gesetzestexte können sich ändern, bitte prüfen Sie sie vor
+                der Veröffentlichung einer Anzeige.
+              </p>
             </section>
           </div>
         </article>

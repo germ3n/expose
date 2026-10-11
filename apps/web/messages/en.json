@@ -3,6 +3,9 @@
     "skipToContent": "Skip to content",
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page does not exist (any more). The home page may help.",
+    "notFoundHome": "Back to the home page",
     "consent": {
       "title": "Cookies",
       "text": "We use Google Analytics to understand how the site is used. It only runs if you accept.",
@@ -259,7 +262,7 @@
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Only pay when you are satisfied.",
-    "subtitle": "Create your brochure for free with a live preview. You only pay at download.",
+    "subtitle": "Your first brochure, PDF included, is free. After that you see every brochure for free in the live preview and only pay at download.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "yearlyHint": "2 months free when paid yearly",
@@ -285,16 +288,19 @@
       "name": "Single brochure",
       "audience": "For occasional marketing",
       "note": "net per brochure",
-      "per": "1 brochure, pay at download",
+      "per": "First brochure free, then pay at download",
       "f1": "Stored until 6 months of inactivity",
       "f2": "1 user",
       "f3": "No plan, no commitment",
       "cta": "Create brochure"
     },
     "plans": {
-      "starter": { "name": "Starter" },
-      "pro": { "name": "Pro" },
-      "ultra": { "name": "Ultra" }
+      "starter": { "name": "Starter",
+      "audience": "For solo agents with a few listings" },
+      "pro": { "name": "Pro",
+      "audience": "For active agents and small offices" },
+      "ultra": { "name": "Ultra",
+      "audience": "For teams and agencies with high volume" }
     }
   },
   "billing": {
@@ -1020,7 +1026,7 @@
     "faq": {
       "title": "Frequently asked questions",
       "items": {
-        "pay": { "q": "Do I have to pay in advance?", "a": "No. You create your brochure for free and see it completely in the preview. You only pay at download." },
+        "pay": { "q": "Do I have to pay in advance?", "a": "No. Your first brochure is free, PDF download included. After that you create every brochure for free and see it completely in the preview. You only pay at download." },
         "pdf": { "q": "Which PDFs can I upload?", "a": "Any PDF with property data, for example exports from your broker software. You can also type in the data directly." },
         "wrong": { "q": "What if data is recognised incorrectly?", "a": "All fields are editable. Automatically detected values are marked so you can check them quickly." },
         "edit": { "q": "Can I still change the brochure after purchase?", "a": "Until download you can change your brochure as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed. Use “Duplicate” to create a copy as a new draft." },
@@ -1035,7 +1041,7 @@
       "title": "Your next property deserves a better brochure.",
       "subtitle": "Start for free now. You will see the result in a few minutes.",
       "cta": "Create brochure now",
-      "micro": "No credit card needed · Pay only at download"
+      "micro": "No credit card needed · First brochure incl. PDF free"
     }
   },
   "showcase": {

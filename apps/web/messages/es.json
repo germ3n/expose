@@ -3,6 +3,9 @@
     "skipToContent": "Saltar al contenido",
     "themeToDark": "Cambiar al modo oscuro",
     "themeToLight": "Cambiar al modo claro",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundText": "Esta página no existe (ya). Quizá le ayude la página de inicio.",
+    "notFoundHome": "Ir al inicio",
     "consent": {
       "title": "Cookies",
       "text": "Usamos Google Analytics para entender cómo se usa el sitio. Solo se activa si lo aceptas.",
@@ -259,7 +262,7 @@
   "pricing": {
     "eyebrow": "Precios",
     "title": "Pague solo si está satisfecho.",
-    "subtitle": "Cree su dosier gratis con vista previa en directo. Solo se paga al descargar.",
+    "subtitle": "Su primer dosier, con PDF incluido, es gratis. Después ve cada dosier gratis en la vista previa y solo paga al descargar.",
     "monthly": "Mensual",
     "yearly": "Anual",
     "yearlyHint": "2 meses gratis con pago anual",
@@ -285,16 +288,19 @@
       "name": "Dosier individual",
       "audience": "Para comercialización ocasional",
       "note": "neto por dosier",
-      "per": "1 dosier, pago al descargar",
+      "per": "Primer dosier gratis, después pago al descargar",
       "f1": "Almacenado hasta 6 meses de inactividad",
       "f2": "1 usuario",
       "f3": "Sin plan ni compromiso",
       "cta": "Crear dosier"
     },
     "plans": {
-      "starter": { "name": "Starter" },
-      "pro": { "name": "Pro" },
-      "ultra": { "name": "Ultra" }
+      "starter": { "name": "Starter",
+      "audience": "Para agentes individuales con pocos inmuebles" },
+      "pro": { "name": "Pro",
+      "audience": "Para agentes activos y oficinas pequeñas" },
+      "ultra": { "name": "Ultra",
+      "audience": "Para equipos y agencias con mucho volumen" }
     }
   },
   "billing": {
@@ -1020,7 +1026,7 @@
     "faq": {
       "title": "Preguntas frecuentes",
       "items": {
-        "pay": { "q": "¿Tengo que pagar por adelantado?", "a": "No. Crea su dosier gratis y lo ve completo en la vista previa. Solo se paga al descargar." },
+        "pay": { "q": "¿Tengo que pagar por adelantado?", "a": "No. Su primer dosier es gratis, con descarga del PDF incluida. Después crea cada dosier gratis y lo ve completo en la vista previa. Solo se paga al descargar." },
         "pdf": { "q": "¿Qué PDF puedo subir?", "a": "Cualquier PDF con datos del inmueble, por ejemplo exportaciones de su software inmobiliario. También puede introducir los datos directamente." },
         "wrong": { "q": "¿Y si se reconocen mal los datos?", "a": "Todos los campos son editables. Los valores detectados automáticamente están marcados para que los revise rápido." },
         "edit": { "q": "¿Puedo cambiar el dosier después de comprarlo?", "a": "Hasta la descarga puede cambiar su dosier tantas veces como quiera y verlo en el navegador con marca de agua. Tras la primera descarga queda finalizado y no se puede cambiar. Con «Duplicar» crea una copia como nuevo borrador." },
@@ -1035,7 +1041,7 @@
       "title": "Su próximo inmueble merece un mejor dosier.",
       "subtitle": "Empiece gratis ahora. En pocos minutos verá el resultado.",
       "cta": "Crear dosier ahora",
-      "micro": "Sin tarjeta de crédito · Pague solo al descargar"
+      "micro": "Sin tarjeta de crédito · Primer dosier con PDF gratis"
     }
   },
   "showcase": {
