@@ -22,11 +22,11 @@ export function Logo({ className, inverse = false }: { className?: string; inver
       aria-label="expose.ai"
       className={cn(
         "inline-flex items-center gap-2 font-heading text-xl font-semibold tracking-[-0.035em]",
-        inverse ? "text-neutral-0" : "text-neutral-950",
+        inverse ? "text-emph-foreground" : "text-neutral-950",
         className,
       )}
     >
-      <LogoMark className={inverse ? "[&_path:first-child]:fill-neutral-0" : undefined} />
+      <LogoMark className={inverse ? "[&_path:first-child]:fill-emph-foreground" : undefined} />
       <span>
         expose<span className="text-ziegel-500">.</span>ai
       </span>

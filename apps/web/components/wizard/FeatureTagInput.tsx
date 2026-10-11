@@ -47,7 +47,7 @@ export function FeatureTagInput() {
               onClick={() => toggle(k)}
               className={cn(
                 "h-8 rounded-full px-3 text-[13px] font-medium shadow-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60",
-                on ? "bg-neutral-950 text-neutral-0 shadow-none" : "bg-background text-neutral-700 hover:bg-neutral-50",
+                on ? "bg-emph text-emph-foreground shadow-none" : "bg-background text-neutral-700 hover:bg-neutral-50",
               )}
             >
               {optionLabel(tx, "features", k)}
@@ -55,7 +55,7 @@ export function FeatureTagInput() {
           );
         })}
         {customOnes.map((f) => (
-          <span key={f} className="inline-flex h-8 items-center gap-1 rounded-full bg-neutral-950 pr-1 pl-3 text-[13px] font-medium text-neutral-0">
+          <span key={f} className="inline-flex h-8 items-center gap-1 rounded-full bg-emph pr-1 pl-3 text-[13px] font-medium text-emph-foreground">
             {f}
             <button
               type="button"

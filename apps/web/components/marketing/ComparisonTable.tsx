@@ -17,7 +17,7 @@ export function ComparisonTable() {
               <th scope="col" className="p-4"><span className="sr-only">{t("criterion")}</span></th>
               <th scope="col" className="p-4 font-medium">{t("diy")}</th>
               <th scope="col" className="p-4 font-medium">{t("agency")}</th>
-              <th scope="col" className="bg-neutral-950 p-4 font-medium text-neutral-0">expose.ai</th>
+              <th scope="col" className="bg-emph p-4 font-medium text-emph-foreground">expose.ai</th>
             </tr>
           </thead>
           <tbody>
@@ -26,7 +26,7 @@ export function ComparisonTable() {
                 <th scope="row" className="p-4 font-medium">{t(`rows.${r}.label`)}</th>
                 <td className="p-4 text-neutral-600">{t(`rows.${r}.diy`)}</td>
                 <td className="p-4 text-neutral-600">{t(`rows.${r}.agency`)}</td>
-                <td className="bg-neutral-950 p-4 text-neutral-0">
+                <td className="bg-emph p-4 text-emph-foreground">
                   <span className="inline-flex items-center gap-2">
                     <Check className="size-4 text-ziegel-500" aria-hidden="true" />
                     {t(`rows.${r}.us`)}

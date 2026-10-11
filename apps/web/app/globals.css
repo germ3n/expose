@@ -50,6 +50,10 @@
   --sidebar-accent-foreground: var(--text-primary);
   --sidebar-border: var(--border-hairline);
   --sidebar-ring: var(--focus-ring);
+
+  /* "Emphasis" surface: deliberately dark blocks (bands, featured plan, pills). Stays dark in dark mode. */
+  --emph: var(--neutral-950);
+  --emph-foreground: var(--neutral-0);
 }
 
 /*
@@ -69,9 +73,9 @@
   --neutral-500: #81828d;
   --neutral-600: #a3a4ae;
   --neutral-700: #c4c5cc;
-  --neutral-800: #dedfe3;
-  --neutral-900: #ededf0;
-  --neutral-950: #f6f6f8;
+  --neutral-800: #bcbcc3;
+  --neutral-900: #d0d0d4;
+  --neutral-950: #dddddf; /* text: not pure white */
   --sand-50: #1a1815;
   --sand-100: #221f1a;
   --sand-200: #302b23;
@@ -90,6 +94,14 @@
   --color-info: #6ea0f7;
   --color-info-bg: #101c33;
   --shadow-page: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --emph: #1c1d22;
+  --emph-foreground: #dddddf;
+}
+
+/* inside an emphasis band the secondary button is the light one (it is the light one in light mode, too) */
+.dark .band {
+  --secondary: #dddddf;
+  --secondary-foreground: #1c1d22;
 }
 
 @theme inline {
@@ -99,6 +111,8 @@
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-emph: var(--emph);
+  --color-emph-foreground: var(--emph-foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);

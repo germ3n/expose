@@ -111,9 +111,9 @@ export default async function ExposeGuidePage({ params }: { params: Promise<{ lo
               </section>
             ))}
 
-            <aside className="flex flex-col items-start gap-4 rounded-2xl bg-neutral-950 p-8 text-neutral-0">
+            <aside className="band flex flex-col items-start gap-4 rounded-2xl bg-emph p-8 text-emph-foreground">
               <h2 className="text-2xl tracking-[-0.02em]">Exposé in 10 Minuten erstellen</h2>
-              <p className="max-w-[52ch] text-neutral-0/70">
+              <p className="max-w-[52ch] text-emph-foreground/70">
                 Laden Sie Ihre Objektdaten als PDF hoch. expose.ai liest die Angaben aus, analysiert die Lage, schreibt die Texte und gestaltet das Exposé in
                 Ihrem Branding. Das erste Exposé inklusive PDF ist kostenlos.
               </p>

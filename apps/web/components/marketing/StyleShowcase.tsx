@@ -22,7 +22,7 @@ export function StyleShowcase() {
   return (
     <Section id="styles" tone="dark">
       <SectionHead eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} inverse />
-      <div role="tablist" aria-label={t("title")} className="mb-10 flex w-max max-w-full flex-wrap gap-1.5 rounded-full bg-neutral-0/10 p-1">
+      <div role="tablist" aria-label={t("title")} className="mb-10 flex w-max max-w-full flex-wrap gap-1.5 rounded-full bg-emph-foreground/10 p-1">
         {SHOWCASE_DESIGNS.map((s) => (
           <button
             key={s.id}
@@ -33,7 +33,7 @@ export function StyleShowcase() {
             onClick={() => setId(s.id)}
             className={cn(
               "h-9 rounded-full px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/60",
-              id === s.id ? "bg-neutral-0 text-neutral-950" : "text-neutral-0/70 hover:text-neutral-0",
+              id === s.id ? "bg-emph-foreground text-emph" : "text-emph-foreground/70 hover:text-emph-foreground",
             )}
           >
             {td(`${s.id}.name`)}
@@ -43,7 +43,7 @@ export function StyleShowcase() {
       <div id="style-panel" role="tabpanel" aria-labelledby={`style-tab-${id}`} className="grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
         <div className="flex flex-col gap-5">
           <h3 className="text-3xl tracking-[-0.02em]">{td(`${current.id}.name`)}</h3>
-          <p className="max-w-[44ch] text-neutral-0/70">{td(`${current.id}.text`)}</p>
+          <p className="max-w-[44ch] text-emph-foreground/70">{td(`${current.id}.text`)}</p>
           <p className="text-sm text-neutral-400">{t("sampleNote")}</p>
           <div>
             <StartCta label={t("cta")} design={current.id} variant="secondary" />

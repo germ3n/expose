@@ -63,7 +63,7 @@ export function ImageManager({
             { }
             <img src={f.url} alt="" className="size-full object-cover" draggable={false} />
           </div>
-          <span className="absolute top-1.5 left-1.5 rounded bg-neutral-950 px-1.5 py-0.5 font-mono text-[10px] font-medium text-neutral-0">
+          <span className="absolute top-1.5 left-1.5 rounded bg-emph px-1.5 py-0.5 font-mono text-[10px] font-medium text-emph-foreground">
             {f.is_cover ? t("cover") : i + 1}
           </span>
           {!disabled ? (

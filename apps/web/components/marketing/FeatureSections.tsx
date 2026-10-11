@@ -94,7 +94,7 @@ export function FeatureSections() {
           <div className="flex flex-col gap-2">
             {(["c1", "c2", "c3"] as const).map((k, i) => (
               <div key={k} className="flex items-center gap-3 rounded-lg bg-background p-3 text-sm shadow-sm">
-                <span className="grid size-5 place-items-center rounded-full bg-neutral-950 text-neutral-0">
+                <span className="grid size-5 place-items-center rounded-full bg-emph text-emph-foreground">
                   <Check className="size-3" aria-hidden="true" />
                 </span>
                 {tc(`${k}`)}

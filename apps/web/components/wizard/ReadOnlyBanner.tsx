@@ -25,7 +25,7 @@ export function ReadOnlyBanner({ exposeId }: { exposeId: string }) {
     onError: (e) => toast.error(errMsg(e)),
   });
   return (
-    <div role="status" className="flex flex-wrap items-center gap-3 bg-neutral-950 px-4 py-3 text-sm text-neutral-0 sm:px-6">
+    <div role="status" className="band flex flex-wrap items-center gap-3 bg-emph px-4 py-3 text-sm text-emph-foreground sm:px-6">
       <Lock className="size-4 shrink-0" aria-hidden="true" />
       <p className="flex-1">{t("text")}</p>
       <Button variant="secondary" size="sm" onClick={() => dup.mutate()} disabled={dup.isPending}>

@@ -62,7 +62,7 @@ export function Hero() {
               <span className="block font-mono text-xs text-neutral-500">{t("pdfStatus")}</span>
             </span>
           </div>
-          <div className="absolute right-[2%] bottom-[6%] z-[5] flex items-center gap-2 rounded-full bg-neutral-950 py-2 pr-3.5 pl-2.5 text-[13px] text-neutral-0">
+          <div className="absolute right-[2%] bottom-[6%] z-[5] flex items-center gap-2 rounded-full bg-emph py-2 pr-3.5 pl-2.5 text-[13px] text-emph-foreground">
             <span className="size-2 animate-pulse rounded-full bg-ziegel-500" aria-hidden="true" />
             {t("live")}
           </div>

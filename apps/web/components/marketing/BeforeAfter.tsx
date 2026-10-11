@@ -66,7 +66,7 @@ export function BeforeAfter() {
         <span className="absolute top-4 left-4 z-[3] rounded-full bg-background/90 px-2.5 py-1.5 font-mono text-[11px] tracking-wide text-neutral-600 uppercase shadow-sm">
           {t("before")}
         </span>
-        <span className="absolute top-4 right-4 z-[3] rounded-full bg-neutral-950 px-2.5 py-1.5 font-mono text-[11px] tracking-wide text-neutral-0 uppercase">
+        <span className="absolute top-4 right-4 z-[3] rounded-full bg-emph px-2.5 py-1.5 font-mono text-[11px] tracking-wide text-emph-foreground uppercase">
           {t("after")}
         </span>
         <div className="pointer-events-none absolute inset-y-0 z-[4] w-0.5 -translate-x-1/2 bg-ziegel-500" style={{ left: "var(--pos)" }} />

@@ -362,6 +362,11 @@ class ExposeSummary(BaseModel):
     property_type: str | None = None
     marketing_type: str | None = None
     city: str | None = None
+    # For the dashboard card preview (a rendered cover page when there is no cover photo)
+    price: float | None = None
+    area_living: float | None = None
+    rooms: float | None = None
+    design: DesignSpec | None = None
 
 
 class ExposeOut(ExposeSummary):

@@ -76,7 +76,7 @@ export function DashboardFilters({
         <Button variant="outline" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           <ListFilter aria-hidden="true" />
           {t("filters")}
-          {count > 0 ? <span className="rounded-full bg-neutral-950 px-1.5 text-xs text-neutral-0">{count}</span> : null}
+          {count > 0 ? <span className="rounded-full bg-emph px-1.5 text-xs text-emph-foreground">{count}</span> : null}
         </Button>
         {count > 0 ? (
           <Button variant="ghost" onClick={() => onChange({ ...EMPTY_FILTERS, sort: value.sort })}>

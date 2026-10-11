@@ -141,6 +141,10 @@ function summary(e: Expose) {
     property_type: e.data.property_type ?? null,
     marketing_type: e.data.marketing_type ?? null,
     city: e.data.address?.city ?? null,
+    price: e.data.price ?? null,
+    area_living: e.data.area_living ?? null,
+    rooms: e.data.rooms ?? null,
+    design: e.style.design ?? null,
   };
 }
 

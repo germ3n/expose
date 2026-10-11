@@ -21,7 +21,7 @@ export function Section({
       className={cn(
         "py-20 sm:py-28 lg:py-36",
         tone === "subtle" && "bg-neutral-50",
-        tone === "dark" && "bg-neutral-950 text-neutral-0",
+        tone === "dark" && "band bg-emph text-emph-foreground",
         className,
       )}
     >
@@ -59,7 +59,7 @@ export function SectionHead({
       </h2>
       {lead ? (
         <Reveal delay={0.25}>
-          <p className={cn("max-w-[56ch] text-lg", inverse ? "text-neutral-0/70" : "text-neutral-600")}>{lead}</p>
+          <p className={cn("max-w-[56ch] text-lg", inverse ? "text-emph-foreground/70" : "text-neutral-600")}>{lead}</p>
         </Reveal>
       ) : null}
     </div>

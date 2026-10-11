@@ -34,7 +34,7 @@ export function PlanCard({
     <article
       className={cn(
         "relative flex flex-col gap-5 rounded-xl p-7",
-        featured ? "bg-neutral-950 text-neutral-0" : "bg-background shadow-sm",
+        featured ? "band bg-emph text-emph-foreground dark:ring-1 dark:ring-ziegel-500/60" : "bg-background shadow-sm",
         className,
       )}
     >
@@ -45,18 +45,18 @@ export function PlanCard({
       ) : null}
       <div className="flex flex-col gap-1">
         <h3 className="text-xl">{name}</h3>
-        {audience ? <p className={cn("text-sm", featured ? "text-neutral-0/70" : "text-muted-foreground")}>{audience}</p> : null}
+        {audience ? <p className={cn("text-sm", featured ? "text-emph-foreground/70" : "text-muted-foreground")}>{audience}</p> : null}
       </div>
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-2">
           <span className="font-heading text-5xl leading-none font-light tracking-[-0.04em] tabular-nums">{price}</span>
-          {priceNote ? <span className={cn("text-sm", featured ? "text-neutral-0/70" : "text-muted-foreground")}>{priceNote}</span> : null}
+          {priceNote ? <span className={cn("text-sm", featured ? "text-emph-foreground/70" : "text-muted-foreground")}>{priceNote}</span> : null}
         </div>
         {perExpose ? (
-          <span className={cn("text-xs", featured ? "text-neutral-0/70" : "text-muted-foreground")}>{perExpose}</span>
+          <span className={cn("text-xs", featured ? "text-emph-foreground/70" : "text-muted-foreground")}>{perExpose}</span>
         ) : null}
       </div>
-      <ul className={cn("flex flex-col gap-2.5 text-sm", featured ? "text-neutral-0/80" : "text-neutral-600")}>
+      <ul className={cn("flex flex-col gap-2.5 text-sm", featured ? "text-emph-foreground/80" : "text-neutral-600")}>
         {features.map((f) => (
           <li key={f} className="flex gap-2.5">
             <Check className="mt-0.5 size-4 shrink-0 text-ziegel-500" aria-hidden="true" />

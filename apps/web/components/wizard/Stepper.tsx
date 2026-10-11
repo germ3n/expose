@@ -41,9 +41,9 @@ export function Stepper({
                   className={cn(
                     "relative grid size-7 place-items-center rounded-full text-[13px] transition-colors",
                     isCurrent
-                      ? "bg-neutral-950 text-neutral-0 shadow-[0_0_0_2px_var(--surface-page),0_0_0_3.5px_var(--ziegel-500)]"
+                      ? "bg-emph text-emph-foreground shadow-[0_0_0_2px_var(--surface-page),0_0_0_3.5px_var(--ziegel-500)]"
                       : state === "done"
-                        ? "bg-neutral-950 text-neutral-0"
+                        ? "bg-emph text-emph-foreground"
                         : "bg-background text-neutral-950 shadow-[inset_0_0_0_1px_var(--neutral-300)]",
                   )}
                 >

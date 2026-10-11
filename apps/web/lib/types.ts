@@ -147,6 +147,11 @@ export interface ExposeSummary {
   property_type?: string | null;
   marketing_type?: MarketingType | null;
   city?: string | null;
+  /** For the dashboard card preview (rendered cover page when there is no cover photo). */
+  price?: number | null;
+  area_living?: number | null;
+  rooms?: number | null;
+  design?: DesignSpec | null;
 }
 
 export type MarketingType = "sale" | "rent";

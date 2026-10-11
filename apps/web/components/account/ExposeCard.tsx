@@ -20,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
+import { CardPreview } from "./CardPreview";
 import { DownloadButton } from "@/components/common/DownloadButton";
 import { EXPOSE_STATUS_TONE, StatusBadge } from "@/components/common/StatusBadge";
 import { cn } from "@/lib/utils";
@@ -68,11 +69,15 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
         {expose.cover_url ? (
            
           <img src={expose.cover_url} alt="" className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+        ) : expose.design ? (
+          <div className="size-full bg-sand-100">
+            <CardPreview summary={expose} />
+          </div>
         ) : (
           <div className="grid size-full place-items-center bg-sand-100 font-mono text-xs text-neutral-500">{t("noCover")}</div>
         )}
         {expose.locked ? (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-neutral-950 px-2.5 py-1 text-xs font-medium text-neutral-0">
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-emph px-2.5 py-1 text-xs font-medium text-emph-foreground">
             <Lock className="size-3" aria-hidden="true" />
             {t("locked")}
           </span>
