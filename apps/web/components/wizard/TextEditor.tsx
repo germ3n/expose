@@ -47,6 +47,19 @@ export function TextEditor({
     }
   };
 
+  // a dropped text file replaces the text; plain text dropped onto the field is handled by the browser
+  const onDrop = async (e: React.DragEvent<HTMLTextAreaElement>) => {
+    const file = e.dataTransfer.files?.[0];
+    if (!file) return;
+    e.preventDefault();
+    if (!/\.(txt|md|markdown)$/i.test(file.name) && !file.type.startsWith("text/")) {
+      toast.error(t("dropBad"));
+      return;
+    }
+    const text = (await file.text()).replace(/\r\n/g, "\n").trim().slice(0, 8000);
+    if (text) update({ texts: { [kind]: text } });
+  };
+
   const id = `text-${kind}`;
   return (
     <div className="flex flex-col gap-2">
@@ -75,9 +88,13 @@ export function TextEditor({
         disabled={readOnly}
         placeholder={t(`${kind}.placeholder`)}
         onChange={(e) => update({ texts: { [kind]: e.target.value || null } })}
+        onDragOver={(e) => {
+          if (e.dataTransfer.types.includes("Files")) e.preventDefault();
+        }}
+        onDrop={onDrop}
         className="min-h-48 leading-relaxed"
       />
-      <p className="text-xs text-muted-foreground">{disabledReason ?? t("editHint")}</p>
+      <p className="text-xs text-muted-foreground">{disabledReason ?? `${t("editHint")} ${t("drop")}`}</p>
       <ConfirmDialog
         open={confirmForce}
         onOpenChange={setConfirmForce}

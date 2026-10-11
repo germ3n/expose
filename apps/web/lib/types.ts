@@ -92,6 +92,8 @@ export interface DesignSpec {
     image: "flush" | "inset" | "offset";
     density: "airy" | "regular" | "tight";
   };
+  /** Hand edits on top of the generated design (page order, moved text blocks). */
+  arrange?: { order: string[]; offsets: Record<string, { x: number; y: number }> } | null;
 }
 
 export interface Style {

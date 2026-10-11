@@ -2239,7 +2239,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 82mm;
+  width: 90mm;
   padding: calc(var(--d-margin) + 6mm) calc(var(--d-margin) * 0.8) var(--d-margin);
   background: var(--d-dark);
   color: var(--d-on-dark);
@@ -2268,14 +2268,14 @@
   gap: calc(var(--d-u) * 1.1);
 }
 .xs-facts[data-variant="split"] .xs-photo {
-  left: 82mm;
+  left: 90mm;
   right: 0;
   top: 0;
   height: 124mm;
   border-radius: 0;
 }
 .xs-facts[data-variant="split"] .xs-main {
-  left: 82mm;
+  left: 90mm;
   right: 0;
   top: 0;
   bottom: 0;
@@ -2440,20 +2440,20 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 88mm;
+  height: 74mm;
   border-radius: 0;
 }
 .xp-page[data-image="inset"] .xs-features[data-variant="hero"] .xs-photo {
   top: var(--d-margin);
   left: var(--d-margin);
   right: var(--d-margin);
-  height: 78mm;
+  height: 66mm;
   border-radius: var(--d-radius);
 }
 .xs-features[data-variant="hero"] .xs-main {
   left: var(--d-margin);
   right: var(--d-margin);
-  top: 102mm;
+  top: 90mm;
   bottom: calc(var(--d-margin) + 8mm);
 }
 .xs-features[data-variant="split"] .xs-photo {
@@ -2619,12 +2619,6 @@
   font-size: calc(var(--d-lead) * 1.1);
   padding: calc(var(--d-u) * 0.95) 0;
 }
-.xs-features[data-few="yes"][data-variant="hero"] .xs-photo {
-  height: 118mm;
-}
-.xs-features[data-few="yes"][data-variant="hero"] .xs-main {
-  top: 132mm;
-}
 .xs-features[data-few="yes"][data-variant="statement"][data-photo="yes"] .xs-main {
   bottom: 100mm;
 }
@@ -2779,8 +2773,66 @@
 .xs-desc[data-variant="split"][data-size="lg"] .xs-lead {
   font-size: calc(var(--d-lead) * 1);
 }
-/* sparse feature pages: centre the block in its column instead of leaving a hole below it */
-.xs-features[data-variant="split"] .xs-main,
-.xs-features[data-photo="no"] .xs-main {
-  justify-content: center;
+
+/* statement quote: sizes are capped in absolute terms so a long quote never grows up into the page's top bar */
+.xs-desc[data-variant="statement"] .xs-quote p {
+  font-size: min(calc(var(--d-lead) * 1.25), 5.6mm);
+}
+.xs-quote[data-qsize="md"] p {
+  font-size: min(calc(var(--d-lead) * 1.35), 6.8mm) !important;
+}
+.xs-quote[data-qsize="lg"] p {
+  font-size: min(calc(var(--d-lead) * 1.65), 8.2mm) !important;
+}
+.xs-quote[data-qsize="xl"] p {
+  font-size: min(calc(var(--d-lead) * 2.1), 11mm) !important;
+}
+.xs-desc[data-variant="statement"] .xs-quote {
+  overflow: hidden;
+}
+
+/* chips, cards and tiles get a hairline so they read even when the panel tone is close to the paper */
+.xp-page[data-features="chips"] .xp-features li,
+.xp-page[data-facts="cards"]:is([data-kind="facts"], [data-kind="features"]) .xp-fact,
+.xs-extra .xp-fact {
+  box-shadow: inset 0 0 0 0.25mm color-mix(in srgb, var(--d-ink) 16%, transparent);
+}
+.xs-desc[data-variant="statement"] .xs-quote p {
+  font-size: min(calc(var(--d-lead) * 1.25), 5.2mm);
+}
+.xs-quote[data-qsize="md"] p {
+  font-size: min(calc(var(--d-lead) * 1.35), 6.2mm) !important;
+}
+.xs-quote[data-qsize="lg"] p {
+  font-size: min(calc(var(--d-lead) * 1.65), 7.6mm) !important;
+}
+.xs-quote[data-qsize="xl"] p {
+  font-size: min(calc(var(--d-lead) * 2.1), 10mm) !important;
+}
+
+/* hand arranging (wizard preview): movable text blocks show a dashed outline and a grab cursor */
+.xp-arranging {
+  touch-action: none;
+}
+.xp-arranging :is(.xs-title, .xp-section-title, .xs-lead, .xs-body, .xs .xp-price, .xs-stats, .xs-list, .xs-feature-list, .xs-quote p, .xs-statement blockquote, .xs-place) {
+  cursor: grab;
+  outline: 1px dashed color-mix(in srgb, #2563eb 70%, transparent);
+  outline-offset: 1.2mm;
+  user-select: none;
+}
+.xp-arranging :is(.xs-title, .xp-section-title, .xs-lead, .xs-body, .xs .xp-price, .xs-stats, .xs-list, .xs-feature-list, .xs-quote p, .xs-statement blockquote, .xs-place):hover {
+  outline-style: solid;
+  background: color-mix(in srgb, #2563eb 8%, transparent);
+}
+
+/* ---------- one page-title size ---------- */
+/* Every page heading in a generated design uses the same size (facts, description, features, location, legal,
+   floor plan, gallery, contact); the split facts page gets a wider dark column instead of a smaller title.
+   Chapter openers keep their larger display size. */
+.xp-page[data-layout="studio"] {
+  --d-pt: calc(var(--d-title) * 0.9);
+}
+.xp-page[data-layout="studio"] .xs:is(.xs-facts, .xs-desc, .xs-features) .xs-title,
+.xp-page[data-layout="studio"] .xp-section-title .xp-title {
+  font-size: var(--d-pt);
 }

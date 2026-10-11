@@ -410,6 +410,11 @@
     "viewTabs": "Ansicht",
     "tabForm": "Eingabe",
     "tabPreview": "Vorschau",
+    "arrange": {
+      "move": "Text verschieben",
+      "reset": "Verschiebungen zurücksetzen",
+      "hint": "Ziehen Sie einen Textblock auf der Seite, um ihn zu verschieben. Die Verschiebungen werden mit dem Design gespeichert."
+    },
     "livePreview": "Live-Vorschau",
     "previewWatermarked": "Vorschau mit Wasserzeichen",
     "toDashboard": "Zum Dashboard",
@@ -550,6 +555,8 @@
       "generate": "Text generieren",
       "regenerate": "Neu generieren",
       "generated": "Der Text wurde erstellt.",
+      "drop": "Legen Sie hier eine .txt- oder .md-Datei ab, um ihren Text zu übernehmen.",
+      "dropBad": "Hier können nur Textdateien (.txt, .md) abgelegt werden.",
       "editHint": "Sie können jeden Satz anpassen.",
       "needLocation": "Für die Lagebeschreibung brauchen wir zuerst die Lage-Analyse (Schritt 2).",
       "overwriteTitle": "Eigenen Text überschreiben?",
@@ -558,6 +565,27 @@
       "cancel": "Abbrechen"
     },
     "design": {
+      "arrange": {
+        "title": "Seitenreihenfolge",
+        "text": "Ziehen Sie die Seiten in die gewünschte Reihenfolge. Das Titelblatt bleibt vorn und der Kontakt hinten.",
+        "up": "Nach oben",
+        "down": "Nach unten",
+        "resetOrder": "Ursprüngliche Reihenfolge",
+        "kinds": {
+          "cover": "Titelblatt",
+          "facts": "Eckdaten",
+          "description": "Beschreibung",
+          "features": "Ausstattung",
+          "gallery": "Galerie",
+          "floorplan": "Grundriss",
+          "location": "Lage",
+          "legal": "Rechtliche Hinweise",
+          "contact": "Kontakt",
+          "statement": "Leitsatz",
+          "photo": "Foto",
+          "opener": "Kapitelauftakt"
+        }
+      },
       "tweaks": {
         "title": "Farben und Schriften",
         "text": "Passen Sie das generierte Design an. Kontrast und Schriftkombination werden automatisch geprüft, damit die Broschüre lesbar bleibt.",

@@ -159,6 +159,22 @@ class DesignPages(BaseModel):
     density: Literal["airy", "regular", "tight"] = "regular"
 
 
+class DesignOffset(BaseModel):
+    """A text block moved by hand, in millimetres from where the design placed it."""
+
+    model_config = ConfigDict(extra="forbid")
+    x: float = 0  # clamped to +-70 by design.repair
+    y: float = 0  # clamped to +-90 by design.repair
+
+
+class DesignArrange(BaseModel):
+    """Hand edits on top of a generated design: page order and moved text blocks. Never set by the generator."""
+
+    model_config = ConfigDict(extra="forbid")
+    order: list[str] = Field(default_factory=list, max_length=200)  # page ids, e.g. "facts", "photo-2"
+    offsets: dict[str, DesignOffset] = Field(default_factory=dict)  # "<page id>.<block>" -> offset; cleaned by repair
+
+
 class DesignSpec(BaseModel):
     """A generated, parametric design. Rendered by apps/web (components/expose); never picked from a preset list."""
 
@@ -177,6 +193,7 @@ class DesignSpec(BaseModel):
     gallery: Literal["grid", "stagger", "feature", "mosaic", "strip", "stack"]
     radius_mm: float = Field(ge=0, le=4)
     pages: DesignPages = Field(default_factory=DesignPages)
+    arrange: DesignArrange | None = None
 
 
 class DesignOptionsIn(BaseModel):

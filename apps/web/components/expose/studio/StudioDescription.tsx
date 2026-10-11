@@ -19,7 +19,7 @@ export function StudioDescription({ model, pageNo, total, watermark, text }: Pro
   const { lead, body } = leadAndBody(text);
   const size = text.length < 420 ? "lg" : text.length < 900 ? "md" : "sm";
   const quoteLen = (lead ?? body[0] ?? "").length;
-  const quoteSize = quoteLen < 90 ? "xl" : quoteLen < 170 ? "lg" : quoteLen < 260 ? "md" : "sm";
+  const quoteSize = quoteLen < 70 ? "xl" : quoteLen < 130 ? "lg" : quoteLen < 190 ? "md" : "sm";
   const title = (
     <div className="xs-head">
       <span className="xp-eyebrow">{model.marketingLabel}</span>

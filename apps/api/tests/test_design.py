@@ -300,3 +300,35 @@ def test_patch_repairs_hand_tweaked_design(client, user, seeded):
     got = r.json()["style"]["design"]
     assert got["type"]["heading"] == "oswald"
     assert design.dc.contrast(got["palette"]["ink"], got["palette"]["paper"]) >= 4.5
+
+
+def test_panel_tone_is_visible_against_paper():
+    """Chips, cards and tiles use the panel tone; it must never vanish into the page background."""
+    for s in _specs(200):
+        assert design.dc.contrast(s.palette.panel, s.palette.paper) >= 1.1, s.palette
+    raw = design.generate_procedural("panel-x", {}).model_dump(mode="json")
+    raw["palette"]["panel"] = raw["palette"]["paper"]
+    fixed = design.repair(raw)
+    assert design.dc.contrast(fixed.palette.panel, fixed.palette.paper) >= 1.1
+
+
+def test_arrange_is_stored_cleaned_and_reset_by_a_new_design(client, user, seeded):
+    e = create_expose(client, DE_FULL)
+    spec = client.get(f"/api/exposes/{e['id']}").json()["style"]["design"]
+    spec["arrange"] = {
+        "order": ["facts", "facts", "BAD ID", "photo-2"],
+        "offsets": {
+            "facts.title": {"x": 500, "y": -3},  # clamped
+            "facts.nope": {"x": 1, "y": 1},  # unknown block: dropped
+            "x y.title": {"x": 1, "y": 1},  # malformed page id: dropped
+            "description.lead": {"x": 0, "y": 0},  # no-op: dropped
+        },
+    }
+    r = client.patch(f"/api/exposes/{e['id']}", json={"style": {"design": spec}})
+    assert r.status_code == 200, r.text
+    arr = r.json()["style"]["design"]["arrange"]
+    assert arr["order"] == ["facts", "photo-2"]
+    assert arr["offsets"] == {"facts.title": {"x": 70.0, "y": -3.0}}
+    # a new design starts clean
+    regen = client.post(f"/api/exposes/{e['id']}/design", json={}).json()
+    assert regen["design"].get("arrange") is None

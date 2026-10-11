@@ -1,3 +1,4 @@
+import { orderPages, pageIdsOf } from "./arrange";
 import type {
   Expose,
   ExposeFile,
@@ -105,6 +106,8 @@ export interface ExposeModel {
   locationGroups: LocationGroup[];
   brand: Brand;
   pages: PageSpec[];
+  /** Stable id per page (kind, kind-2, ...): the key of hand edits in design.arrange. */
+  pageIds: string[];
 }
 
 function model_title(t: string | null | undefined): string | null {
@@ -324,6 +327,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   if (expose.location || locationText) pages.push({ kind: "location" });
   pages.push({ kind: "legal" });
   pages.push({ kind: "contact" });
+  const ordered = orderPages(pages, pageIdsOf(pages.map((p) => p.kind)), design?.arrange?.order);
 
   return {
     tx,
@@ -355,6 +359,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     location: expose.location,
     locationGroups,
     brand,
-    pages,
+    pages: ordered.items,
+    pageIds: ordered.ids,
   };
 }

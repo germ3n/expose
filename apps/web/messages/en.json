@@ -410,6 +410,11 @@
     "viewTabs": "View",
     "tabForm": "Input",
     "tabPreview": "Preview",
+    "arrange": {
+      "move": "Move text",
+      "reset": "Reset moves",
+      "hint": "Drag a text block on the page to move it. Moves are saved with the design."
+    },
     "livePreview": "Live preview",
     "previewWatermarked": "Preview with watermark",
     "toDashboard": "To dashboard",
@@ -550,6 +555,8 @@
       "generate": "Generate text",
       "regenerate": "Generate again",
       "generated": "The text has been created.",
+      "drop": "Drop a .txt or .md file here to use its text.",
+      "dropBad": "Only text files (.txt, .md) can be dropped here.",
       "editHint": "You can adjust every sentence.",
       "needLocation": "For the location description we first need the location analysis (step 2).",
       "overwriteTitle": "Overwrite your own text?",
@@ -558,6 +565,27 @@
       "cancel": "Cancel"
     },
     "design": {
+      "arrange": {
+        "title": "Page order",
+        "text": "Drag the pages into the order you want. The cover stays first and the contact page last.",
+        "up": "Move up",
+        "down": "Move down",
+        "resetOrder": "Original order",
+        "kinds": {
+          "cover": "Cover",
+          "facts": "Facts",
+          "description": "Description",
+          "features": "Amenities",
+          "gallery": "Gallery",
+          "floorplan": "Floor plan",
+          "location": "Location",
+          "legal": "Legal notes",
+          "contact": "Contact",
+          "statement": "Statement",
+          "photo": "Photo",
+          "opener": "Chapter opener"
+        }
+      },
       "tweaks": {
         "title": "Colours and typefaces",
         "text": "Adjust the generated design. Contrast and pairings are checked automatically so the brochure stays readable.",

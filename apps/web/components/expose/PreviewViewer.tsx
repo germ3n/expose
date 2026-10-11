@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Expose, Profile, RegionConfig } from "@/lib/types";
 import { buildExposeModel, type PageKind } from "@/lib/expose/model";
+import { blockOf, type BlockKey } from "@/lib/expose/arrange";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ExposeScope } from "./ExposeScope";
@@ -24,6 +25,7 @@ export function PreviewViewer({
   brand,
   layout = "single",
   focusKind,
+  onArrange,
   className,
 }: {
   expose: Expose;
@@ -32,6 +34,8 @@ export function PreviewViewer({
   layout?: "single" | "stack";
   /** Jump to the first page of this kind when it changes (e.g. location page in step 2). */
   focusKind?: PageKind;
+  /** When set, text blocks of the current page can be dragged; called with the new offset in mm. */
+  onArrange?: (pageId: string, block: BlockKey, x: number, y: number) => void;
   className?: string;
 }) {
   const t = useTranslations("preview");
@@ -52,6 +56,57 @@ export function PreviewViewer({
   }
 
   const current = Math.min(index, total - 1);
+  const drag = useRef<{
+    el: HTMLElement;
+    pid: string;
+    key: BlockKey;
+    sx: number;
+    sy: number;
+    ox: number;
+    oy: number;
+    mm: number;
+    x: number;
+    y: number;
+  } | null>(null);
+  const offsets = model.design?.arrange?.offsets;
+
+  const down = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!onArrange || !(e.target instanceof Element)) return;
+    const hit = blockOf(e.target);
+    const page = e.target.closest<HTMLElement>(".xp-page");
+    if (!hit || !page?.dataset.pid || !(hit.el instanceof HTMLElement)) return;
+    const o = offsets?.[`${page.dataset.pid}.${hit.key}`] ?? { x: 0, y: 0 };
+    drag.current = {
+      el: hit.el,
+      pid: page.dataset.pid,
+      key: hit.key,
+      sx: e.clientX,
+      sy: e.clientY,
+      ox: o.x,
+      oy: o.y,
+      mm: 210 / page.getBoundingClientRect().width,
+      x: o.x,
+      y: o.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  };
+  const move = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    d.x = Math.max(-70, Math.min(70, Math.round((d.ox + (e.clientX - d.sx) * d.mm) * 10) / 10));
+    d.y = Math.max(-90, Math.min(90, Math.round((d.oy + (e.clientY - d.sy) * d.mm) * 10) / 10));
+    d.el.style.translate = `${d.x}mm ${d.y}mm`;
+  };
+  const up = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || !onArrange) return;
+    if (Math.abs(d.x - d.ox) >= 0.2 || Math.abs(d.y - d.oy) >= 0.2) onArrange(d.pid, d.key, d.x, d.y);
+    window.setTimeout(() => {
+      d.el.style.translate = "";
+    }, 80);
+  };
   const opts = { watermark: true as const, region: expose.region };
 
   if (layout === "stack") {
@@ -76,7 +131,14 @@ export function PreviewViewer({
 
   return (
     <div className={cn("flex flex-col items-center gap-3", className)} data-app-chrome>
-      <div className="w-full" onContextMenu={(e) => e.preventDefault()}>
+      <div
+        className={cn("w-full", onArrange && "xp-arranging")}
+        onContextMenu={(e) => e.preventDefault()}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+      >
         <ExposeScope model={model} mode="screen">
           <ScaledPage>{renderPage(model, model.pages[current], current, opts)}</ScaledPage>
         </ExposeScope>

@@ -410,6 +410,11 @@
     "viewTabs": "Vista",
     "tabForm": "Datos",
     "tabPreview": "Vista previa",
+    "arrange": {
+      "move": "Mover texto",
+      "reset": "Restablecer movimientos",
+      "hint": "Arrastre un bloque de texto de la página para moverlo. Los movimientos se guardan con el diseño."
+    },
     "livePreview": "Vista previa en directo",
     "previewWatermarked": "Vista previa con marca de agua",
     "toDashboard": "Al panel",
@@ -550,6 +555,8 @@
       "generate": "Generar texto",
       "regenerate": "Generar de nuevo",
       "generated": "El texto se ha creado.",
+      "drop": "Suelte aquí un archivo .txt o .md para usar su texto.",
+      "dropBad": "Aquí solo se pueden soltar archivos de texto (.txt, .md).",
       "editHint": "Puede ajustar cada frase.",
       "needLocation": "Para la descripción de la ubicación necesitamos primero el análisis de ubicación (paso 2).",
       "overwriteTitle": "¿Sobrescribir su propio texto?",
@@ -558,6 +565,27 @@
       "cancel": "Cancelar"
     },
     "design": {
+      "arrange": {
+        "title": "Orden de las páginas",
+        "text": "Arrastre las páginas al orden deseado. La portada queda primera y el contacto última.",
+        "up": "Subir",
+        "down": "Bajar",
+        "resetOrder": "Orden original",
+        "kinds": {
+          "cover": "Portada",
+          "facts": "Datos",
+          "description": "Descripción",
+          "features": "Equipamiento",
+          "gallery": "Galería",
+          "floorplan": "Plano",
+          "location": "Ubicación",
+          "legal": "Avisos legales",
+          "contact": "Contacto",
+          "statement": "Frase destacada",
+          "photo": "Foto",
+          "opener": "Apertura de capítulo"
+        }
+      },
       "tweaks": {
         "title": "Colores y tipografías",
         "text": "Ajuste el diseño generado. El contraste y las combinaciones se comprueban automáticamente para que el folleto siga siendo legible.",

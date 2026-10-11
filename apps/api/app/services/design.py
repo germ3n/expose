@@ -517,6 +517,11 @@ def repair(raw: dict | DesignSpec) -> DesignSpec:
     else:
         pal["dark"] = _toward(pal.get("dark", "#222222"), "#000000", 4.5, "#FFFFFF")
     pal["panel"] = _mix(pal["ink"], paper, 0.9) if contrast(pal.get("panel", paper), paper) > 1.35 else pal.get("panel", paper)
+    if contrast(pal["panel"], paper) < 1.12:  # chips, cards and tiles sit on the panel tone: it must be visible
+        for k in (0.07, 0.09, 0.11, 0.14, 0.18, 0.22):
+            pal["panel"] = _mix(paper, pal["ink"], k)
+            if contrast(pal["panel"], paper) >= 1.12:
+                break
     d["palette"] = pal
 
     furniture = d.get("furniture", {})
@@ -529,7 +534,35 @@ def repair(raw: dict | DesignSpec) -> DesignSpec:
     if isinstance(pages, dict) and pages.get("compose", "classic") != "classic":
         pages["band"] = "none"  # studio pages compose their own header; a band on only some pages looks broken
     d["furniture"] = furniture
+    d["arrange"] = _clean_arrange(d.get("arrange"))
     return DesignSpec.model_validate(d)
+
+
+_PAGE_ID = re.compile(r"^[a-z]{3,12}(-\d{1,2})?$")
+_BLOCKS = {"title", "lead", "body", "price", "stats", "list", "quote", "place"}
+
+
+def _clean_arrange(raw) -> dict | None:
+    """Keep only well-formed page ids / block keys and clamp offsets; drop the whole thing when nothing is left."""
+    if not isinstance(raw, dict):
+        return None
+    order = [i for i in raw.get("order", []) if isinstance(i, str) and _PAGE_ID.match(i)]
+    order = list(dict.fromkeys(order))[:60]
+    offsets: dict = {}
+    for key, v in (raw.get("offsets") or {}).items():
+        page, _, block = str(key).partition(".")
+        if not (_PAGE_ID.match(page) and block in _BLOCKS and isinstance(v, dict)):
+            continue
+        try:
+            x = max(-70.0, min(70.0, float(v.get("x", 0))))
+            y = max(-90.0, min(90.0, float(v.get("y", 0))))
+        except (TypeError, ValueError):
+            continue
+        if abs(x) >= 0.2 or abs(y) >= 0.2:
+            offsets[key] = {"x": round(x, 1), "y": round(y, 1)}
+        if len(offsets) >= 120:
+            break
+    return {"order": order, "offsets": offsets} if (order or offsets) else None
 
 
 # ---- AI path -----------------------------------------------------------------------------------------------
