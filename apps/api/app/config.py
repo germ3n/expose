@@ -45,6 +45,8 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     anthropic_model_extract: str = "claude-opus-5-5"
     anthropic_model_text: str = "claude-opus-5-5"
+    # Model for brochure design generation (whichever provider is active). Empty = the provider's text model.
+    design_model: str = ""
 
     # --- Google ---------------------------------------------------------------
     google_maps_api_key: str = ""

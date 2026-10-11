@@ -21,12 +21,13 @@ class AiClient(ABC):
 
 
 class OpenAiClient(AiClient):
-    def __init__(self, api_key: str, model_extract: str, model_text: str):
+    def __init__(self, api_key: str, model_extract: str, model_text: str, model_design: str | None = None):
         from openai import OpenAI
 
         self.client = OpenAI(api_key=api_key, max_retries=3, timeout=90)
         self.model_extract = model_extract
         self.model_text = model_text
+        self.model_design = model_design or model_text
 
     def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
         content: list[dict] = [{"type": "text", "text": f"<document>\n{text}\n</document>"}]
@@ -54,7 +55,7 @@ class OpenAiClient(AiClient):
 
     def generate_design(self, *, system: str, user: str) -> str | None:
         resp = self.client.chat.completions.create(
-            model=self.model_text,
+            model=self.model_design,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
             response_format={"type": "json_object"},
         )

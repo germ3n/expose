@@ -44,6 +44,12 @@ variable "app_env" {
   description = "Extra non-secret env vars for api, worker and jobs (e.g. AI_PROVIDER, OPENAI_MODEL_EXTRACT, ANTHROPIC_MODEL_EXTRACT, STRIPE_PRICE_ID_EXPOSE, SMTP_HOST, SMTP_USER, MAIL_FROM)."
 }
 
+variable "design_model" {
+  type        = string
+  default     = ""
+  description = "Model for brochure design generation, e.g. \"claude-sonnet-5-5\" or an OpenAI model name. Empty = the text model of the active provider (see app_env: *_MODEL_TEXT)."
+}
+
 variable "next_public_google_maps_key" {
   type        = string
   default     = ""

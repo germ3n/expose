@@ -53,3 +53,13 @@ def test_anthropic_client_request_shape():
     assert blocks[-1] == {"type": "text", "text": "<document>\ndoc\n</document>"}
     assert c.generate_text(system="s", user="u", facts={}, kind="object", language="en") == "Hello"
     assert c.client.messages.calls[1]["model"] == "m-text"
+
+
+def test_design_model_is_separate_and_falls_back_to_the_text_model():
+    from app.integrations.anthropic_client import AnthropicAiClient
+    from app.integrations.openai_client import OpenAiClient
+
+    assert AnthropicAiClient("sk-ant-x", "m-extract", "m-text").model_design == "m-text"
+    assert AnthropicAiClient("sk-ant-x", "m-extract", "m-text", "m-design").model_design == "m-design"
+    assert OpenAiClient("sk-x", "m-extract", "m-text", "m-design").model_design == "m-design"
+    assert OpenAiClient("sk-x", "m-extract", "m-text").model_design == "m-text"
