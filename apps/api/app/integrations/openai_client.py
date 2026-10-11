@@ -13,7 +13,9 @@ class AiClient(ABC):
     def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData: ...
 
     @abstractmethod
-    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str: ...
+    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str,
+                      images: list[bytes] | None = None) -> str:
+        """`images` are JPEG photos of the property the model may look at (property description only)."""
 
     #: text kinds written by the (cheaper) short-text model
     SHORT_TEXT_KINDS = frozenset({"location", "contact"})
@@ -50,10 +52,17 @@ class OpenAiClient(AiClient):
             raise ValueError("model returned no parsable output")
         return parsed
 
-    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str:
+    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str,
+                      images: list[bytes] | None = None) -> str:
+        content: str | list[dict] = user
+        if images:
+            content = [{"type": "text", "text": user}] + [
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64.b64encode(i).decode()}"}}
+                for i in images
+            ]
         resp = self.client.chat.completions.create(
             model=self.model_short if kind in self.SHORT_TEXT_KINDS else self.model_text,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": content}],
         )
         log.info("openai text tokens=%s", getattr(resp.usage, "total_tokens", None))
         return (resp.choices[0].message.content or "").strip()
@@ -94,7 +103,9 @@ class FakeAiClient(AiClient):
             inferred_fields=["condition"],
         )
 
-    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str:
+    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str,
+                      images: list[bytes] | None = None) -> str:
+        self.last_images = list(images or [])  # lets tests see what would have been sent
         return _fake_text(kind, language, facts)
 
 

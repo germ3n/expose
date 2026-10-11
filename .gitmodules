@@ -1,0 +1,3 @@
+[submodule "claude-pentest-skills"]
+	path = claude-pentest-skills
+	url = https://github.com/frendysanusi/claude-pentest-skills.git

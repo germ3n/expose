@@ -1,8 +1,12 @@
 """Authentication: registration, login, sessions, password reset, Google linking."""
+import hashlib
+import hmac
+import ipaddress
 import logging
 from datetime import timedelta
 
 from itsdangerous import BadData, URLSafeTimedSerializer
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -10,7 +14,7 @@ from app.config import get_settings
 from app.db import utcnow
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
-from app.models import OAuthIdentity, User
+from app.models import OAuthIdentity, SignupEvent, User
 from app.repositories import users as users_repo
 from app.schemas import PlanState, RegisterIn, UserOut
 from app.security import (
@@ -20,7 +24,7 @@ from app.security import (
     token_hash,
     verify_password,
 )
-from app.services import emails
+from app.services import affiliate, emails
 
 log = logging.getLogger("accounts")
 
@@ -40,19 +44,52 @@ def create_session(db: Session, user: User, user_agent: str | None) -> str:
     return token
 
 
-def register(db: Session, body: RegisterIn, user_agent: str | None) -> tuple[User, str]:
+def ip_hash(ip: str) -> str:
+    """Keyed hash of the client address. IPv6 is cut to its /64, which is what one connection usually gets."""
+    try:
+        addr = ipaddress.ip_address(ip.split("%")[0])
+        if addr.version == 6:
+            ip = str(ipaddress.ip_network(f"{addr}/64", strict=False).network_address)
+    except ValueError:
+        pass
+    return hmac.new(get_settings().secret_key.encode(), f"signup:{ip}".encode(), hashlib.sha256).hexdigest()
+
+
+def check_signup_allowed(db: Session, ip: str | None) -> None:
+    """At most `signup_max_per_ip` new accounts per address within the last `signup_window_hours` (rolling)."""
+    s = get_settings()
+    if not ip or s.signup_max_per_ip <= 0:
+        return
+    cutoff = utcnow() - timedelta(hours=s.signup_window_hours)
+    db.execute(delete(SignupEvent).where(SignupEvent.created_at < cutoff))
+    recent = db.scalar(select(func.count()).select_from(SignupEvent).where(
+        SignupEvent.ip_hash == ip_hash(ip), SignupEvent.created_at >= cutoff)) or 0
+    if recent >= s.signup_max_per_ip:
+        db.commit()  # keep the purge
+        raise ApiError(429, "signup_limit_reached", "too many new accounts from this network, try again later")
+
+
+def _record_signup(db: Session, ip: str | None) -> None:
+    if ip and get_settings().signup_max_per_ip > 0:
+        db.add(SignupEvent(ip_hash=ip_hash(ip), created_at=utcnow()))
+
+
+def register(db: Session, body: RegisterIn, user_agent: str | None, ref: str | None = None,
+             ip: str | None = None) -> tuple[User, str]:
     email = body.email.lower()
     if users_repo.get_by_email(db, email):
         raise ApiError(409, "email_taken", fields={"email": "taken"})
+    check_signup_allowed(db, ip)
     user = User(
         email=email, password_hash=hash_password(body.password), locale=body.locale, region=body.region,
-        created_at=utcnow(),
+        created_at=utcnow(), referred_by=affiliate.referrer_id(db, ref),
     )
     try:
         users_repo.add(db, user)
     except IntegrityError as exc:
         db.rollback()
         raise ApiError(409, "email_taken", fields={"email": "taken"}) from exc
+    _record_signup(db, ip)
     token = create_session(db, user, user_agent)
     db.commit()
     try:
@@ -144,7 +181,8 @@ def reset_password(db: Session, token: str, password: str) -> None:
 
 
 def login_or_create_google(
-    db: Session, *, sub: str, email: str, email_verified: bool, locale: str, user_agent: str | None
+    db: Session, *, sub: str, email: str, email_verified: bool, locale: str, user_agent: str | None,
+    ref: str | None = None, ip: str | None = None,
 ) -> tuple[User, str]:
     """Links via verified e-mail (tech.md section 6). Unverified Google e-mails are rejected."""
     if not email_verified:
@@ -153,8 +191,11 @@ def login_or_create_google(
     ident = users_repo.get_oauth(db, "google", sub)
     user = users_repo.get(db, ident.user_id) if ident else users_repo.get_by_email(db, email)
     if user is None:
+        check_signup_allowed(db, ip)
+        _record_signup(db, ip)
         user = User(email=email, password_hash=None, locale=locale if locale in ("de", "en", "es") else "de",
-                    region="DE", email_verified_at=utcnow(), created_at=utcnow())
+                    region="DE", email_verified_at=utcnow(), created_at=utcnow(),
+                    referred_by=affiliate.referrer_id(db, ref))  # only brand-new accounts are attributed
         users_repo.add(db, user)
     if ident is None:
         db.add(OAuthIdentity(user_id=user.id, provider="google", provider_user_id=sub))

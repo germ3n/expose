@@ -26,6 +26,7 @@ import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { FileDropzone } from "@/components/common/FileDropzone";
 import { Spinner } from "@/components/common/Spinner";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
+import { AffiliateSection } from "./AffiliateSection";
 
 const optionalText = z.string().trim().max(2000);
 const schema = z.object({
@@ -57,7 +58,7 @@ function toValues(p: Profile): Values {
   };
 }
 
-/** Broker profile: contact data, brand color, logo/photo, house style, UI language and region. */
+/** Broker profile: contact data, brand color, logo/photo, house style, UI language and region, referral link. */
 export function ProfileView() {
   const t = useTranslations("profile");
   const tl = useTranslations("locales");
@@ -289,6 +290,7 @@ export function ProfileView() {
           </Button>
         </aside>
       </form>
+      <AffiliateSection />
       <section className="flex flex-col gap-3 rounded-xl border border-status-error/30 p-6">
         <h2 className="text-xl">{t("dangerZone")}</h2>
         <p className="text-sm text-muted-foreground">{t("deleteAccountText")}</p>

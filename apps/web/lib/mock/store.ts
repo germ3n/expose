@@ -10,7 +10,7 @@ export interface MockUser extends User {
 
 export interface MockJob {
   id: string;
-  kind: "pdf" | "location" | "text";
+  kind: "pdf" | "web" | "location" | "text";
   exposeId: string;
   textKind?: "object" | "location" | "contact";
   createdAt: number;

@@ -1,6 +1,9 @@
 """AI text generation (object / location) in the expose language using versioned prompts."""
+import io
 import json
+import logging
 
+from PIL import Image
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -12,7 +15,7 @@ from app.repositories import exposes as repo
 from app.repositories import users as users_repo
 from app.schemas import TextGenerateIn
 from app.services import exposes as expose_service
-from app.services import jobs, prompts, regions
+from app.services import jobs, prompts
 from app.services.units import area_unit_of, currency_of, english_variant
 
 
@@ -55,6 +58,30 @@ def build_facts(db: Session, e: Expose, kind: str) -> dict:
     return facts
 
 
+log = logging.getLogger("texts")
+PHOTO_SIDE = 1024  # px; enough for the model to see rooms and finishes, small enough to keep the request cheap
+
+
+def photos_for_prompt(db: Session, e: Expose) -> list[bytes]:
+    """The exposé's photos (cover first, then gallery order) as small JPEGs for the description prompt."""
+    limit = get_settings().text_photos_max
+    if limit <= 0:
+        return []
+    photos = sorted(repo.list_files(db, e.id, ("photo",)), key=lambda f: (not f.is_cover, f.position))
+    storage = get_integrations().storage
+    out: list[bytes] = []
+    for f in photos[:limit]:
+        try:
+            img = Image.open(io.BytesIO(storage.get(f.storage_key)))
+            img.thumbnail((PHOTO_SIDE, PHOTO_SIDE))
+            buf = io.BytesIO()
+            img.convert("RGB").save(buf, format="JPEG", quality=80)
+            out.append(buf.getvalue())
+        except Exception:  # noqa: BLE001  a missing or broken photo must not stop the text
+            log.warning("photo %s of expose %s could not be prepared for the prompt", f.id, e.id)
+    return out
+
+
 def run(db: Session, job: Job) -> None:
     kind = job.kind.removeprefix("text_")  # object | location | contact
     e = repo.get(db, job.expose_id or "")
@@ -70,8 +97,12 @@ def run(db: Session, job: Job) -> None:
         currency=facts["currency"], area_unit=facts["area_unit"],
     )
     system = prompts.render("system", **values)
-    user = prompts.render(kind, facts_json=json.dumps(facts, ensure_ascii=False, indent=2), **values)
-    text = get_integrations().ai.generate_text(system=system, user=user, facts=facts, kind=kind, language=e.language)
+    images = photos_for_prompt(db, e) if kind == "object" else []
+    photo_note = prompts.render("object_photos", count=str(len(images))) if images else ""
+    user = prompts.render(kind, facts_json=json.dumps(facts, ensure_ascii=False, indent=2), photo_note=photo_note,
+                          **values)
+    text = get_integrations().ai.generate_text(system=system, user=user, facts=facts, kind=kind, language=e.language,
+                                               images=images or None)
     if not text:
         raise ApiError(502, "ai_empty_response")
     if kind == "contact":

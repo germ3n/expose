@@ -25,6 +25,7 @@ class RegisterIn(BaseModel):
     password: str = Field(min_length=8, max_length=128)
     locale: Locale
     region: RegionCode
+    ref: str | None = Field(None, max_length=16)  # affiliate code of the account that referred this sign-up
 
 
 class LoginIn(BaseModel):
@@ -371,7 +372,7 @@ class ExposeSummary(BaseModel):
 
 class ExposeOut(ExposeSummary):
     data: ExposeData
-    field_sources: dict[str, Literal["pdf", "manual", "ai"]]
+    field_sources: dict[str, Literal["pdf", "web", "manual", "ai"]]
     missing_required: list[str]
     style: StyleModel
     texts: TextsModel
@@ -393,6 +394,11 @@ class ExposePatch(BaseModel):
     texts: TextsPatch | None = None
     hide_address: bool | None = None
     language: Locale | None = None
+
+
+class ImportUrlIn(BaseModel):
+    url: str = Field(min_length=8, max_length=2000)
+    images: bool = True  # also import the listing's photos
 
 
 class JobRef(BaseModel):
@@ -429,7 +435,7 @@ class BrandOut(BaseModel):
 
 class PreviewOut(BaseModel):
     expose: ExposeOut
-    watermark: Literal[True] = True
+    watermark: bool = True  # false once the exposé is paid for (purchased or downloaded)
     brand: BrandOut
 
 
@@ -503,3 +509,20 @@ class RegionOut(BaseModel):
 
 
 Json = dict[str, Any]
+
+
+# ---- affiliate / support ---------------------------------------------------------------------------
+class AffiliateOut(BaseModel):
+    code: str | None  # null until the user creates one
+    link: str | None
+    signups: int = 0  # accounts registered through the link
+    customers: int = 0  # of those, accounts that have paid for something
+
+
+class SupportIn(BaseModel):
+    name: str | None = Field(None, max_length=255)
+    email: EmailStr
+    topic: Literal["general", "billing", "technical", "feedback"] = "general"
+    message: str = Field(min_length=10, max_length=5000)
+    locale: Locale = "de"
+    website: str | None = Field(None, max_length=255)  # honeypot: humans leave it empty

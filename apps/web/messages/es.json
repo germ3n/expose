@@ -56,6 +56,12 @@
     "logout": "Cerrar sesión"
   },
   "errors": {
+    "import_blocked": "Este sitio web no permite el acceso automático. Guarde el anuncio como PDF y súbalo arriba.",
+    "import_failed": "No se pudo cargar la página. Compruebe el enlace.",
+    "import_empty": "No se encontraron datos del inmueble en esta página.",
+    "import_url_invalid": "Introduzca un enlace válido (https://…).",
+    "import_limit_reached": "Se ha alcanzado el límite de importaciones de este dosier.",
+    "signup_limit_reached": "Se han creado demasiadas cuentas desde esta red. Inténtelo de nuevo más tarde.",
     "unknown_error": "Algo ha salido mal. Inténtelo de nuevo.",
     "network_error": "No hay conexión con el servidor. Compruebe su conexión a internet.",
     "aborted": "Acción cancelada.",
@@ -348,6 +354,17 @@
     }
   },
   "profile": {
+    "affiliate": {
+      "title": "Enlace de recomendación",
+      "text": "Recomiende expose.ai. Con su enlace personal vemos quién ha llegado a través de usted.",
+      "create": "Crear enlace de recomendación",
+      "link": "Su enlace",
+      "code": "Su código",
+      "copy": "Copiar",
+      "copied": "Enlace copiado.",
+      "signups": "Registros",
+      "customers": "Clientes de pago"
+    },
     "title": "Perfil",
     "subtitle": "Estos datos se aplican automáticamente a cada nuevo dosier.",
     "brokerData": "Datos del agente",
@@ -424,6 +441,7 @@
     },
     "livePreview": "Vista previa en directo",
     "previewWatermarked": "Vista previa con marca de agua",
+    "previewClean": "Vista previa sin marca de agua",
     "toDashboard": "Al panel",
     "new": {
       "creating": "Creando un nuevo borrador …",
@@ -445,6 +463,8 @@
       "duplicate": "Duplicar"
     },
     "source": {
+      "web": "Web",
+      "webHint": "Tomado de su anuncio. Compruébelo.",
       "pdf": "PDF",
       "ai": "IA",
       "pdfHint": "Detectado en su PDF. Revíselo.",
@@ -485,6 +505,17 @@
       "energy": "Certificado energético"
     },
     "data": {
+      "urlTitle": "Importar desde un anuncio existente",
+      "urlText": "Pegue el enlace de su anuncio. Tomamos los datos clave y las fotos.",
+      "url": {
+        "label": "Enlace del anuncio",
+        "placeholder": "https://www.portal-ejemplo.es/anuncio/123",
+        "submit": "Importar",
+        "reading": "Leyendo el anuncio …",
+        "images": "Importar también las fotos",
+        "hint": "Solo para sus propios anuncios: necesita los derechos sobre los textos y las fotos. Algunos portales (p. ej. ImmoScout24) bloquean el acceso automático; en ese caso use la importación de PDF.",
+        "done": "El anuncio se ha importado. Compruebe los valores marcados."
+      },
       "pdfTitle": "Datos del inmueble desde PDF",
       "pdfText": "Leemos los datos principales automáticamente. También puede rellenar el formulario directamente.",
       "pdf": {
@@ -839,7 +870,8 @@
     },
     "review": {
       "previewTitle": "Su dosier",
-      "previewText": "Todas las páginas en vista previa. La vista previa siempre lleva marca de agua; el PDF tras la compra no.",
+      "previewText": "Todas las páginas en vista previa. Hasta el pago la vista previa lleva marca de agua; después ya no.",
+      "previewTextPaid": "Todas las páginas en vista previa, sin marca de agua.",
       "complete": {
         "title": "Integridad",
         "allGood": "Todos los datos obligatorios están presentes.",
@@ -861,7 +893,7 @@
         "useQuota": "Usar cupo",
         "pay": "Pagar ahora",
         "blocked": "Complete primero los datos obligatorios que faltan.",
-        "watermarkNote": "Tras el pago descargará el PDF sin marca de agua.",
+        "watermarkNote": "Tras el pago la marca de agua desaparece: en la vista previa y en el PDF.",
         "lockWarningTitle": "Después no se puede editar",
         "lockWarningText": "Con la primera descarga el dosier queda finalizado. Después no podrá modificarlo. Revise ahora todas las páginas.",
         "paid": "Pagado. Ya puede descargar el dosier.",
@@ -1055,7 +1087,29 @@
     "sampleNote": "Todos los ejemplos muestran un inmueble de muestra con datos ficticios.",
     "cta": "Empezar con este diseño"
   },
+  "support": {
+    "title": "Soporte",
+    "subtitle": "¿Preguntas, problemas o comentarios? Escríbanos. Respondemos por correo electrónico.",
+    "metaDescription": "Contacto con el soporte de expose.ai: preguntas sobre dosieres, facturación y cuestiones técnicas.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "topic": "Tema",
+    "topics": {
+      "general": "Pregunta general",
+      "billing": "Facturación",
+      "technical": "Problema técnico",
+      "feedback": "Comentarios y sugerencias"
+    },
+    "message": "Mensaje",
+    "messageHint": "Describa su consulta con el mayor detalle posible (mínimo 10 caracteres).",
+    "submit": "Enviar mensaje",
+    "sentTitle": "Mensaje enviado",
+    "sentText": "Gracias. Le responderemos por correo electrónico.",
+    "another": "Escribir otro mensaje",
+    "privacy": "Usamos sus datos solo para responder a su consulta."
+  },
   "footer": {
+    "support": "Soporte y contacto",
     "tagline": "Dosieres inmobiliarios profesionales en minutos.",
     "product": "Producto",
     "features": "Funciones",

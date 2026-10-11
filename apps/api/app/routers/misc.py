@@ -4,14 +4,26 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_db
-from app.deps import current_user
+from app.deps import current_user, optional_user
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.integrations.stripe_client import InvalidSignature
 from app.models import User
 from app.repositories import jobs as jobs_repo
-from app.schemas import ErrorResponse, InvoiceOut, JobOut, PlanOut, PlanState, RegionOut, SubscribeIn, UrlOut
-from app.services import billing, regions
+from app.schemas import (
+    AffiliateOut,
+    ErrorResponse,
+    InvoiceOut,
+    JobOut,
+    PlanOut,
+    PlanState,
+    RegionOut,
+    SubscribeIn,
+    SupportIn,
+    UrlOut,
+)
+from app.security import client_ip, rate_limiter
+from app.services import affiliate, billing, regions, support
 
 router = APIRouter()
 
@@ -32,6 +44,26 @@ def get_job(job_id: str, user: User = Depends(current_user), db: Session = Depen
     if job is None or job.user_id != user.id:
         raise ApiError(404, "job_not_found")
     return JobOut(status=job.status, error_code=job.error_code)  # type: ignore[arg-type]
+
+
+# ---- affiliate / support -----------------------------------------------------------------------------
+@router.get("/affiliate", response_model=AffiliateOut, tags=["affiliate"])
+def get_affiliate(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    return affiliate.to_out(db, user)
+
+
+@router.post("/affiliate", response_model=AffiliateOut, tags=["affiliate"])
+def create_affiliate_code(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Creates the personal affiliate code (an account keeps its first one)."""
+    return affiliate.create_code(db, user)
+
+
+@router.post("/support", status_code=204, tags=["support"], responses={429: {"model": ErrorResponse}})
+def send_support_message(body: SupportIn, request: Request, user: User | None = Depends(optional_user),
+                         db: Session = Depends(get_db)):
+    rate_limiter.check(f"support:{client_ip(request)}", get_settings().support_messages_per_hour, window=3600)
+    support.submit(db, body, user)
+    return Response(status_code=204)
 
 
 # ---- billing ---------------------------------------------------------------------------------------

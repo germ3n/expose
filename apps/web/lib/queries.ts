@@ -14,6 +14,7 @@ export const qk = {
   region: (code: RegionCode) => ["region", code] as const,
   plans: ["plans"] as const,
   invoices: ["invoices"] as const,
+  affiliate: ["affiliate"] as const,
 };
 
 /** Current user, or null when not signed in (401 is not an error here). */
@@ -63,6 +64,10 @@ export function usePlans() {
 
 export function useInvoices() {
   return useQuery({ queryKey: qk.invoices, queryFn: api.invoices });
+}
+
+export function useAffiliate() {
+  return useQuery({ queryKey: qk.affiliate, queryFn: api.affiliate });
 }
 
 /** Translate any thrown value into a user-facing message (API error code -> i18n). */

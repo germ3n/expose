@@ -15,15 +15,15 @@ from tests.conftest import (
 )
 
 
-def test_preview_always_has_watermark(client, user):
+def test_unpaid_preview_always_has_watermark(client, user):
     e = create_expose(client, DE_FULL)
     for url in (f"/api/exposes/{e['id']}/preview", f"/api/exposes/{e['id']}/preview?watermark=false",
                 f"/api/exposes/{e['id']}/preview?watermark=0&token=x"):
         r = client.get(url)
         assert r.status_code == 200 and r.json()["watermark"] is True
-    # also after purchase
+    # only payment removes it
     complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout").json()["url"])
-    assert client.get(f"/api/exposes/{e['id']}/preview").json()["watermark"] is True
+    assert client.get(f"/api/exposes/{e['id']}/preview").json()["watermark"] is False
     # the unwatermarked render data is not reachable without a valid render token
     assert client.get(f"/api/exposes/{e['id']}/render-data?token=bogus").status_code == 404
     assert client.get(f"/api/exposes/{e['id']}/render-data").status_code == 422

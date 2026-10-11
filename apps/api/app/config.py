@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     web_internal_url: str = "http://localhost:3000"  # used by the PDF renderer to open /render/{id}
     cors_origins: str = "http://localhost:3000"  # comma separated, also accepted by the CSRF origin check
     mail_from: str = ""  # defaults to noreply@APP_DOMAIN
+    support_email: str = ""  # receives the support form; defaults to support@APP_DOMAIN
+    support_messages_per_hour: int = 5  # per client IP
 
     # --- sessions / security ------------------------------------------------
     secret_key: str = "dev-insecure-change-me"
@@ -30,6 +32,9 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     password_reset_minutes: int = 60
     auth_rate_limit_per_minute: int = 10
+    # New accounts per client address in a rolling window (limits abuse of the free exposé). 0 = no limit.
+    signup_max_per_ip: int = 5
+    signup_window_hours: int = 12
     # Number of trusted proxies appended to X-Forwarded-For (0 = use the socket peer). Behind the Google
     # external HTTPS LB: 2 (client IP, LB address). Verify with a request log before relying on it.
     trusted_proxy_hops: int = 0
@@ -42,6 +47,9 @@ class Settings(BaseSettings):
     openai_model_extract: str = "cheapest-extract-model-placeholder"
     openai_model_text: str = "cheapest-text-model-placeholder"
     text_generation_max_per_expose: int = 10
+    text_photos_max: int = 8  # photos sent along with the description prompt (0 = facts only)
+    url_imports_max_per_expose: int = 5
+    url_import_max_images: int = 12
     anthropic_api_key: str = ""
     anthropic_model_extract: str = "claude-opus-5-5"
     anthropic_model_text: str = "claude-opus-5-5"
@@ -111,6 +119,10 @@ class Settings(BaseSettings):
     @property
     def sender(self) -> str:
         return self.mail_from or f"noreply@{self.app_domain}"
+
+    @property
+    def support_address(self) -> str:
+        return self.support_email or f"support@{self.app_domain}"
 
     @property
     def google_configured(self) -> bool:

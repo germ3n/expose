@@ -56,6 +56,12 @@
     "logout": "Sign out"
   },
   "errors": {
+    "import_blocked": "This website does not allow automated access. Save the listing as a PDF and upload it above.",
+    "import_failed": "The page could not be loaded. Please check the link.",
+    "import_empty": "No property data was found on this page.",
+    "import_url_invalid": "Please enter a valid link (https://…).",
+    "import_limit_reached": "The import limit for this brochure has been reached.",
+    "signup_limit_reached": "Too many accounts were created from this network. Please try again later.",
     "unknown_error": "Something went wrong. Please try again.",
     "network_error": "Cannot reach the server. Please check your internet connection.",
     "aborted": "Action cancelled.",
@@ -348,6 +354,17 @@
     }
   },
   "profile": {
+    "affiliate": {
+      "title": "Referral link",
+      "text": "Recommend expose.ai. Your personal link lets us see who came to us through you.",
+      "create": "Create referral link",
+      "link": "Your link",
+      "code": "Your code",
+      "copy": "Copy",
+      "copied": "Link copied.",
+      "signups": "Sign-ups",
+      "customers": "Paying customers"
+    },
     "title": "Profile",
     "subtitle": "These details are applied automatically to every new brochure.",
     "brokerData": "Broker details",
@@ -424,6 +441,7 @@
     },
     "livePreview": "Live preview",
     "previewWatermarked": "Preview with watermark",
+    "previewClean": "Preview without watermark",
     "toDashboard": "To dashboard",
     "new": {
       "creating": "Creating a new draft …",
@@ -445,6 +463,8 @@
       "duplicate": "Duplicate"
     },
     "source": {
+      "web": "Web",
+      "webHint": "Taken from your listing. Please check.",
       "pdf": "PDF",
       "ai": "AI",
       "pdfHint": "Detected from your PDF. Please check.",
@@ -485,6 +505,17 @@
       "energy": "Energy certificate"
     },
     "data": {
+      "urlTitle": "Import from an existing listing",
+      "urlText": "Paste the link to your listing. We take over the key data and photos.",
+      "url": {
+        "label": "Link to the listing",
+        "placeholder": "https://www.example-portal.com/listing/123",
+        "submit": "Import",
+        "reading": "Reading the listing …",
+        "images": "Also import the photos",
+        "hint": "For your own listings only: you need the rights to the texts and photos. Some portals (e.g. ImmoScout24) block automated access; use the PDF import in that case.",
+        "done": "The listing was imported. Please check the marked values."
+      },
       "pdfTitle": "Property data from PDF",
       "pdfText": "We read the key data automatically. Alternatively, fill in the form directly.",
       "pdf": {
@@ -839,7 +870,8 @@
     },
     "review": {
       "previewTitle": "Your brochure",
-      "previewText": "All pages in preview. The preview always carries a watermark; the PDF after purchase does not.",
+      "previewText": "All pages in preview. Until payment the preview carries a watermark; afterwards it does not.",
+      "previewTextPaid": "All pages in preview, without a watermark.",
       "complete": {
         "title": "Completeness",
         "allGood": "All required details are present.",
@@ -861,7 +893,7 @@
         "useQuota": "Use quota",
         "pay": "Pay now",
         "blocked": "Please complete the missing required details first.",
-        "watermarkNote": "After payment you download the PDF without a watermark.",
+        "watermarkNote": "After payment the watermark disappears: in the preview and in the PDF.",
         "lockWarningTitle": "Not editable afterwards",
         "lockWarningText": "With the first download the brochure is final. You cannot change it afterwards. Check all pages now.",
         "paid": "Paid. You can now download the brochure.",
@@ -1055,7 +1087,29 @@
     "sampleNote": "All examples show a sample property with made-up example data.",
     "cta": "Start with this design"
   },
+  "support": {
+    "title": "Support",
+    "subtitle": "Questions, problems or feedback? Write to us. We reply by email.",
+    "metaDescription": "Contact expose.ai support: questions about brochures, billing and technical issues.",
+    "name": "Name",
+    "email": "Email",
+    "topic": "Topic",
+    "topics": {
+      "general": "General question",
+      "billing": "Billing & invoices",
+      "technical": "Technical problem",
+      "feedback": "Feedback & requests"
+    },
+    "message": "Message",
+    "messageHint": "Describe your request as precisely as you can (at least 10 characters).",
+    "submit": "Send message",
+    "sentTitle": "Message sent",
+    "sentText": "Thank you. We will get back to you by email.",
+    "another": "Write another message",
+    "privacy": "We use your details only to answer your request."
+  },
   "footer": {
+    "support": "Support & contact",
     "tagline": "Professional property brochures in minutes.",
     "product": "Product",
     "features": "Features",

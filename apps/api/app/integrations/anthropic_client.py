@@ -40,12 +40,19 @@ class AnthropicAiClient(AiClient):
             raise ValueError("model returned no parsable output")
         return resp.parsed_output
 
-    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str:
+    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str,
+                      images: list[bytes] | None = None) -> str:
+        content: str | list[dict] = user
+        if images:  # photos first, then the instructions that refer to them
+            content = [
+                {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(i).decode()}}
+                for i in images
+            ] + [{"type": "text", "text": user}]
         resp = self.client.messages.create(
             model=self.model_short if kind in self.SHORT_TEXT_KINDS else self.model_text,
             max_tokens=16000,
             system=system,
-            messages=[{"role": "user", "content": user}],
+            messages=[{"role": "user", "content": content}],
         )
         log.info("anthropic text tokens in=%s out=%s", resp.usage.input_tokens, resp.usage.output_tokens)
         if resp.stop_reason == "refusal":

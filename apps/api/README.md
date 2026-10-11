@@ -38,6 +38,10 @@ Plans have no quota/price yet (TBD): `uv run python -m app.cli set-plan starter 
 | `MAIL_BACKEND=smtp`, `SMTP_*` | real mail; default prints mails to the log |
 | `TASK_QUEUE=thread\|inline\|cloud_tasks` | `cloud_tasks` needs `GCP_PROJECT`, `GCP_LOCATION`, `CLOUD_TASKS_QUEUE`, `WORKER_URL`, `TASKS_SERVICE_ACCOUNT` |
 | `SERVICE_ROLE=api\|worker\|all` | `worker`/`all` mount `/internal/*` (job runner, PDF render); production API runs as `api` |
+| `SUPPORT_EMAIL` | mailbox that receives the support form (default `support@APP_DOMAIN`); messages are also stored in `support_messages` |
+| `SIGNUP_MAX_PER_IP`, `SIGNUP_WINDOW_HOURS` | new accounts per client address in a rolling window (default 5 in 12 h, 0 = off); needs a correct `TRUSTED_PROXY_HOPS` |
+| `TEXT_PHOTOS_MAX` | photos sent with the description prompt (default 8, 0 = facts only) |
+| `URL_IMPORTS_MAX_PER_EXPOSE`, `URL_IMPORT_MAX_IMAGES` | limits of the listing-URL import (default 5 imports, 12 photos) |
 | `TRUSTED_PROXY_HOPS` | X-Forwarded-For entries (from the right) added by our load balancer; 2 behind the Google LB. Used for rate limiting |
 
 ## Tests, schema, jobs

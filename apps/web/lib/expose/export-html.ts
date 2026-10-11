@@ -34,7 +34,10 @@ async function toDataUri(url: string): Promise<string | null> {
   }
 }
 
-/** Font variables an exposé uses, e.g. "--font-onest": they are referenced as var(--font-x) in inline styles. */
+/**
+ * Font variables the exposé itself uses, e.g. "--font-onest": its pages set them as var(--font-x) in inline styles.
+ * Only the document body is scanned: the stylesheets mention every font of the app, which would embed all of them.
+ */
 function usedFontVars(html: string): Set<string> {
   return new Set([...html.matchAll(/var\((--font-[a-z0-9-]+)\)/gi)].map((m) => m[1]));
 }
@@ -51,9 +54,28 @@ function usedFamilies(css: string, vars: Set<string>): Set<string> {
   return families;
 }
 
-/** Drop @font-face blocks of families the document never uses (the app ships 60+ families). */
+/**
+ * Does this `unicode-range` cover Google's "latin" (starts at U+0) or "latin-ext" (starts at U+100) subset? The
+ * production CSS has no subset comments left and the minifier shortens U+0000-00FF to U+0-FF, so the hex ranges are
+ * parsed. Cyrillic, Greek and Vietnamese start elsewhere (U+301, U+370, U+102).
+ */
+function isLatinRange(range: string): boolean {
+  // the minifier also writes U+0000-00FF as the wildcard U+??, hence the "?" -> "0" (start of the range)
+  for (const m of range.matchAll(/U\+([0-9a-f?]+)/gi)) {
+    const start = parseInt(m[1].replace(/\?/g, "0"), 16);
+    if (start === 0 || start === 0x100) return true;
+  }
+  return false;
+}
+
+/**
+ * Drop @font-face blocks of families the document never uses (the app ships 60+ families) and the character subsets
+ * for scripts it never writes (Cyrillic, Greek, Vietnamese, ...).
+ */
 function pruneFontFaces(css: string, families: Set<string>): string {
   return css.replace(/@font-face\s*\{[^}]*\}/g, (block) => {
+    const range = block.match(/unicode-range\s*:\s*([^;}]+)/i)?.[1] ?? "";
+    if (range && !isLatinRange(range)) return "";
     const m = block.match(/font-family\s*:\s*['"]?([^;'"]+)['"]?/i);
     return !m || families.has(m[1].trim()) ? block : "";
   });
@@ -94,9 +116,15 @@ export async function buildExposeHtml(renderPath: string): Promise<string> {
   // stylesheets: inline, then keep only the font faces this document uses
   const sheets: string[] = [];
   const links = [...doc.querySelectorAll<HTMLLinkElement>("link[rel=stylesheet]")];
+  const seenHref = new Set<string>(); // the render page links some stylesheets twice: embed each file once
   await Promise.all(
     links.map(async (l, i) => {
       const href = new URL(l.getAttribute("href") ?? "", base).toString();
+      if (seenHref.has(href)) {
+        sheets[i] = "";
+        return;
+      }
+      seenHref.add(href);
       try {
         const res = await fetchWithTimeout(href);
         sheets[i] = res.ok ? await res.text() : "";
@@ -107,7 +135,7 @@ export async function buildExposeHtml(renderPath: string): Promise<string> {
   );
   const inlineStyles = [...doc.querySelectorAll("style")].map((s) => s.textContent ?? "").join("\n");
   const allCss = sheets.join("\n") + "\n" + inlineStyles;
-  const vars = usedFontVars(doc.documentElement.outerHTML + allCss);
+  const vars = usedFontVars(doc.body.outerHTML);
   const families = usedFamilies(allCss, vars);
   const styled = await Promise.all(
     sheets.map(async (css, i) => {

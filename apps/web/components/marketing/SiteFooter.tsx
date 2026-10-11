@@ -43,6 +43,7 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li><Link href="/support" className="hover:text-neutral-950">{t("support")}</Link></li>
             <li><CookieSettingsButton className="hover:text-neutral-950" /></li>
           </ul>
         </nav>

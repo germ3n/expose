@@ -13,12 +13,16 @@ import { ScaledPage } from "./ScaledPage";
 import { renderPage } from "./renderPage";
 
 /**
- * Browser view of the exposé as A4 pages. ALWAYS watermarked: there is intentionally no
- * `watermark` prop. Paid, watermark-free output only exists as the backend-rendered PDF.
+ * Browser view of the exposé as A4 pages. Watermarked until the exposé is paid for (status purchased or
+ * downloaded). There is intentionally no `watermark` prop: the state comes from the exposé itself.
  *
  *  - layout "single": one page at a time with prev/next (wizard live preview)
  *  - layout "stack":  all pages below each other (review & buy step)
  */
+export function isPaid(expose: Pick<Expose, "status">): boolean {
+  return expose.status === "purchased" || expose.status === "downloaded";
+}
+
 export function PreviewViewer({
   expose,
   region,
@@ -107,7 +111,7 @@ export function PreviewViewer({
       d.el.style.translate = "";
     }, 80);
   };
-  const opts = { watermark: true as const, region: expose.region };
+  const opts = { watermark: !isPaid(expose), region: expose.region };
 
   if (layout === "stack") {
     return (

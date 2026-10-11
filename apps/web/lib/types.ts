@@ -199,7 +199,7 @@ export interface ExposeData {
   extra?: Record<string, string | number> | null;
 }
 
-export type FieldSource = "pdf" | "manual" | "ai";
+export type FieldSource = "pdf" | "web" | "manual" | "ai";
 
 export interface ExposeFile {
   id: string;
@@ -352,3 +352,14 @@ export interface ApiErrorBody {
     fields?: Record<string, string>;
   };
 }
+
+/** Affiliate programme: personal code/link (null until created) and what it brought in. */
+export interface Affiliate {
+  code: string | null;
+  link: string | null;
+  signups: number;
+  customers: number;
+}
+
+export type SupportTopic = "general" | "billing" | "technical" | "feedback";
+export const SUPPORT_TOPICS: SupportTopic[] = ["general", "billing", "technical", "feedback"];

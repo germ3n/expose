@@ -5,6 +5,7 @@ import { FIELD_DEFS as F, fieldShown } from "@/lib/wizard/fields";
 import { useWizard } from "@/lib/wizard/context";
 import { DataFieldGroup } from "./DataFieldGroup";
 import { PdfUploader } from "./PdfUploader";
+import { UrlImporter } from "./UrlImporter";
 import { FeatureTagInput } from "./FeatureTagInput";
 import { ExtraFields } from "./ExtraFields";
 import { StepSection } from "./StepSection";
@@ -16,7 +17,7 @@ const ADDRESS = [F.street, F.number, F.zip, F.city, F.country];
 const ENERGY = [F.energy_certificate_type, F.energy_value, F.energy_carrier, F.energy_class];
 const COSTS = [F.commission, F.additional_costs, F.service_charge];
 
-/** Step 1: key data. PDF import first, then the form with source badges and missing markers. */
+/** Step 1: key data. PDF or listing-URL import first, then the form with source badges and missing markers. */
 export function StepData() {
   const t = useTranslations("wizard.data");
   const { required, optional, expose } = useWizard();
@@ -25,6 +26,9 @@ export function StepData() {
     <div className="flex flex-col gap-8">
       <StepSection title={t("pdfTitle")} description={t("pdfText")}>
         <PdfUploader />
+      </StepSection>
+      <StepSection title={t("urlTitle")} description={t("urlText")}>
+        <UrlImporter />
       </StepSection>
       <StepSection title={t("basics")}>
         <DataFieldGroup defs={BASICS} />

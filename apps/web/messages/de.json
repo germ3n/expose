@@ -56,6 +56,12 @@
     "logout": "Abmelden"
   },
   "errors": {
+    "import_blocked": "Diese Website lässt keinen automatischen Abruf zu. Speichern Sie das Inserat als PDF und laden Sie es oben hoch.",
+    "import_failed": "Die Seite konnte nicht geladen werden. Bitte prüfen Sie den Link.",
+    "import_empty": "Auf dieser Seite wurden keine Objektdaten gefunden.",
+    "import_url_invalid": "Bitte geben Sie einen gültigen Link ein (https://…).",
+    "import_limit_reached": "Das Limit für Importe dieses Exposés ist erreicht.",
+    "signup_limit_reached": "Von diesem Anschluss wurden zu viele Konten angelegt. Bitte versuchen Sie es später erneut.",
     "unknown_error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "network_error": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
     "aborted": "Vorgang abgebrochen.",
@@ -348,6 +354,17 @@
     }
   },
   "profile": {
+    "affiliate": {
+      "title": "Empfehlungslink",
+      "text": "Empfehlen Sie expose.ai weiter. Über Ihren persönlichen Link erkennen wir, wer durch Sie zu uns gekommen ist.",
+      "create": "Empfehlungslink erstellen",
+      "link": "Ihr Link",
+      "code": "Ihr Code",
+      "copy": "Kopieren",
+      "copied": "Link kopiert.",
+      "signups": "Registrierungen",
+      "customers": "Zahlende Kunden"
+    },
     "title": "Profil",
     "subtitle": "Diese Angaben werden automatisch in jedes neue Exposé übernommen.",
     "brokerData": "Maklerdaten",
@@ -424,6 +441,7 @@
     },
     "livePreview": "Live-Vorschau",
     "previewWatermarked": "Vorschau mit Wasserzeichen",
+    "previewClean": "Vorschau ohne Wasserzeichen",
     "toDashboard": "Zum Dashboard",
     "new": {
       "creating": "Neuer Entwurf wird angelegt …",
@@ -445,6 +463,8 @@
       "duplicate": "Duplizieren"
     },
     "source": {
+      "web": "Web",
+      "webHint": "Aus Ihrem Inserat übernommen. Bitte prüfen.",
       "pdf": "PDF",
       "ai": "KI",
       "pdfHint": "Aus Ihrer PDF erkannt. Bitte prüfen.",
@@ -485,6 +505,17 @@
       "energy": "Energieausweis"
     },
     "data": {
+      "urlTitle": "Aus bestehendem Inserat übernehmen",
+      "urlText": "Fügen Sie den Link zu Ihrem Inserat ein. Wir übernehmen Eckdaten und Fotos.",
+      "url": {
+        "label": "Link zum Inserat",
+        "placeholder": "https://www.beispiel-portal.de/expose/123",
+        "submit": "Importieren",
+        "reading": "Inserat wird gelesen …",
+        "images": "Fotos mit übernehmen",
+        "hint": "Nur für eigene Inserate: Sie benötigen die Rechte an Texten und Fotos. Manche Portale (z. B. ImmoScout24) sperren den automatischen Abruf; nutzen Sie dann den PDF-Import.",
+        "done": "Das Inserat wurde übernommen. Bitte prüfen Sie die markierten Werte."
+      },
       "pdfTitle": "Objektdaten aus PDF",
       "pdfText": "Wir lesen die Eckdaten automatisch aus. Alternativ füllen Sie das Formular direkt aus.",
       "pdf": {
@@ -839,7 +870,8 @@
     },
     "review": {
       "previewTitle": "Ihr Exposé",
-      "previewText": "Alle Seiten in der Vorschau. Die Vorschau trägt immer ein Wasserzeichen; das PDF nach dem Kauf nicht.",
+      "previewText": "Alle Seiten in der Vorschau. Bis zur Zahlung trägt die Vorschau ein Wasserzeichen; danach nicht mehr.",
+      "previewTextPaid": "Alle Seiten in der Vorschau, ohne Wasserzeichen.",
       "complete": {
         "title": "Vollständigkeit",
         "allGood": "Alle Pflichtangaben sind vorhanden.",
@@ -861,7 +893,7 @@
         "useQuota": "Kontingent nutzen",
         "pay": "Jetzt bezahlen",
         "blocked": "Bitte ergänzen Sie zuerst die fehlenden Pflichtangaben.",
-        "watermarkNote": "Nach der Zahlung laden Sie das PDF ohne Wasserzeichen herunter.",
+        "watermarkNote": "Nach der Zahlung verschwindet das Wasserzeichen: in der Vorschau und im PDF.",
         "lockWarningTitle": "Danach nicht mehr bearbeitbar",
         "lockWarningText": "Mit dem ersten Download ist das Exposé abgeschlossen. Danach können Sie es nicht mehr ändern. Prüfen Sie jetzt alle Seiten.",
         "paid": "Bezahlt. Sie können das Exposé jetzt herunterladen.",
@@ -1055,7 +1087,29 @@
     "sampleNote": "Alle Beispiele zeigen ein Musterobjekt mit erfundenen Beispieldaten.",
     "cta": "Mit diesem Design starten"
   },
+  "support": {
+    "title": "Support",
+    "subtitle": "Fragen, Probleme oder Feedback? Schreiben Sie uns. Wir antworten per E-Mail.",
+    "metaDescription": "Kontakt zum Support von expose.ai: Fragen zu Exposés, Abrechnung und Technik.",
+    "name": "Name",
+    "email": "E-Mail",
+    "topic": "Thema",
+    "topics": {
+      "general": "Allgemeine Frage",
+      "billing": "Abrechnung & Rechnung",
+      "technical": "Technisches Problem",
+      "feedback": "Feedback & Wünsche"
+    },
+    "message": "Nachricht",
+    "messageHint": "Beschreiben Sie Ihr Anliegen möglichst genau (mindestens 10 Zeichen).",
+    "submit": "Nachricht senden",
+    "sentTitle": "Nachricht gesendet",
+    "sentText": "Vielen Dank. Wir melden uns per E-Mail bei Ihnen.",
+    "another": "Weitere Nachricht schreiben",
+    "privacy": "Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten."
+  },
   "footer": {
+    "support": "Support & Kontakt",
     "tagline": "Professionelle Immobilien-Exposés in Minuten.",
     "product": "Produkt",
     "features": "Funktionen",

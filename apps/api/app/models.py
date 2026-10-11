@@ -24,6 +24,9 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     last_login_at: Mapped[datetime | None] = mapped_column(UTCDateTime, index=True)
     free_exposes_used: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # Affiliate programme: own code (created on request in the profile) and the account that referred this one.
+    affiliate_code: Mapped[str | None] = mapped_column(String(16), unique=True)
+    referred_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
 
 
 class OAuthIdentity(Base):
@@ -151,7 +154,7 @@ class Job(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     expose_id: Mapped[str | None] = mapped_column(ForeignKey("exposes.id", ondelete="CASCADE"), index=True)
-    kind: Mapped[str] = mapped_column(String(32))  # extract_pdf | location | text
+    kind: Mapped[str] = mapped_column(String(32))  # extract_pdf | import_url | location | text_*
     status: Mapped[str] = mapped_column(String(16), default="pending")
     payload: Mapped[dict] = mapped_column(JSON, default=dict)
     error: Mapped[str | None] = mapped_column(Text)
@@ -238,6 +241,31 @@ class AccountReminder(Base):
     ref: Mapped[str] = mapped_column(String(32))  # ISO date of last login / subscription end
     sent_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     deletion_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+
+class SupportMessage(Base):
+    """Message from the support form. Stored so nothing is lost when the notification mail fails."""
+
+    __tablename__ = "support_messages"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str | None] = mapped_column(String(255))
+    email: Mapped[str] = mapped_column(String(255))
+    topic: Mapped[str] = mapped_column(String(32), default="general")
+    message: Mapped[str] = mapped_column(Text)
+    locale: Mapped[str] = mapped_column(String(2), default="de")
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, index=True)
+
+
+class SignupEvent(Base):
+    """One row per created account, keyed by a hash of the client address (never the address itself). Kept only for
+    the sign-up window; it outlives account deletion so deleting and re-registering does not reset the limit."""
+
+    __tablename__ = "signup_events"
+    __table_args__ = (Index("ix_signup_events_ip_created", "ip_hash", "created_at"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    ip_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
 
 class RateLimitCounter(Base):

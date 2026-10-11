@@ -14,7 +14,7 @@ os.environ.update({
     "DATABASE_URL": f"sqlite:///{_TMP}/seed.db",
     "TASK_QUEUE": "inline",
     "STORAGE_LOCAL_DIR": str(_TMP / "storage"),
-    "AUTH_RATE_LIMIT_PER_MINUTE": "1000",
+    "AUTH_RATE_LIMIT_PER_MINUTE": "1000", "SIGNUP_MAX_PER_IP": "0",
     "OPENAI_API_KEY": "", "GOOGLE_MAPS_API_KEY": "", "STRIPE_SECRET_KEY": "", "GOOGLE_CLIENT_ID": "",
     "GOOGLE_CLIENT_SECRET": "", "PDF_RENDERER": "fake", "MAIL_BACKEND": "log", "ENV": "test",
     "STRIPE_WEBHOOK_SECRET": "whsec_test",

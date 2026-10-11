@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useRouter } from "@/i18n/navigation";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { qk, useErrorMessage, useFieldErrorMessage } from "@/lib/queries";
 import { safeNext } from "@/lib/safe-path";
 import { Button } from "@/components/ui/button";
@@ -23,13 +23,14 @@ const schema = z.object({
 });
 type Values = z.infer<typeof schema>;
 
-export function LoginForm({ next }: { next?: string }) {
+export function LoginForm({ next, error }: { next?: string; error?: string }) {
   const t = useTranslations("auth");
   const router = useRouter();
   const qc = useQueryClient();
   const errMsg = useErrorMessage();
   const fieldMsg = useFieldErrorMessage();
-  const [formError, setFormError] = useState<string | null>(null);
+  // `error` is set when the Google sign-in was refused (e.g. too many new accounts from one network)
+  const [formError, setFormError] = useState<string | null>(error ? errMsg(new ApiError(0, error)) : null);
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
   const { errors, isSubmitting } = form.formState;
   const target = safeNext(next);

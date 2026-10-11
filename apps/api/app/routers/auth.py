@@ -13,8 +13,8 @@ from app.errors import ApiError
 from app.models import User
 from app.repositories import billing as billing_repo
 from app.schemas import ErrorResponse, ForgotIn, LoginIn, RegisterIn, ResetIn, UserOut, VerifyEmailIn
-from app.security import auth_rate_limit
-from app.services import accounts, cleanup
+from app.security import auth_rate_limit, client_ip
+from app.services import accounts, affiliate, cleanup
 from app.services.billing import LIVE_STATUSES
 
 router = APIRouter(tags=["auth"])
@@ -36,8 +36,10 @@ def _ua(request: Request) -> str | None:
              responses={409: {"model": ErrorResponse}, 429: {"model": ErrorResponse}},
              dependencies=[Depends(auth_rate_limit("register"))])
 def register(body: RegisterIn, request: Request, response: Response, db: Session = Depends(get_db)):
-    user, token = accounts.register(db, body, _ua(request))
+    ref = body.ref or request.cookies.get(affiliate.COOKIE)
+    user, token = accounts.register(db, body, _ua(request), ref=ref, ip=client_ip(request))
     set_session_cookie(response, token)
+    response.delete_cookie(affiliate.COOKIE, path="/")
     return accounts.user_out(db, user)
 
 
@@ -153,16 +155,25 @@ async def google_callback(request: Request, mock: int = 0):
         if not info.get("sub") or not info.get("email"):
             raise ApiError(400, "oauth_failed")
     ua = request.headers.get("user-agent")
+    ref = request.cookies.get(affiliate.COOKIE)
+    ip = client_ip(request)
 
     def work() -> str:
         with get_sessionmaker()() as db:
             _, tok = accounts.login_or_create_google(
                 db, sub=info["sub"], email=info["email"], email_verified=bool(info.get("email_verified")),
-                locale=(info.get("locale") or "de")[:2], user_agent=ua,
+                locale=(info.get("locale") or "de")[:2], user_agent=ua, ref=ref, ip=ip,
             )
             return tok
 
-    token_value = await run_in_threadpool(work)
+    try:
+        token_value = await run_in_threadpool(work)
+    except ApiError as exc:
+        if exc.code != "signup_limit_reached":
+            raise
+        # a browser navigation, not an API call: show the reason on the login page instead of raw JSON
+        return RedirectResponse(f"{s.app_base_url.rstrip('/')}/login?error={exc.code}", status_code=302)
     resp = RedirectResponse(s.app_base_url.rstrip("/") + quote(next_path, safe="/?=&%#:"), status_code=302)
     set_session_cookie(resp, token_value)
+    resp.delete_cookie(affiliate.COOKIE, path="/")
     return resp

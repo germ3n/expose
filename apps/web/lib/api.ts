@@ -1,4 +1,5 @@
 import type {
+  Affiliate,
   ApiErrorBody,
   BillingInterval,
   BillingPlan,
@@ -18,6 +19,7 @@ import type {
   RegionCode,
   RegionConfig,
   Style,
+  SupportTopic,
   DesignSpec,
   User,
   UserPlan,
@@ -140,6 +142,9 @@ export const api = {
     form.append("file", file);
     return request<{ job_id: string }>(`/exposes/${id}/source-pdf`, { method: "POST", form });
   },
+  /** Read facts (and photos) from the public page of the user's own listing. */
+  importUrl: (id: string, url: string, images = true) =>
+    request<{ job_id: string }>(`/exposes/${id}/import-url`, { method: "POST", ...json({ url, images }) }),
   job: (jobId: string) => request<Job>(`/jobs/${jobId}`),
   analyzeLocation: (id: string) =>
     request<{ job_id: string }>(`/exposes/${id}/location/analyze`, { method: "POST" }),
@@ -191,6 +196,12 @@ export const api = {
   resumePlan: () => request<UserPlan>("/billing/resume", { method: "POST" }),
   portal: () => request<{ url: string }>("/billing/portal", { method: "POST" }),
   invoices: () => request<Invoice[]>("/billing/invoices"),
+
+  // ---- affiliate / support
+  affiliate: () => request<Affiliate>("/affiliate"),
+  createAffiliateCode: () => request<Affiliate>("/affiliate", { method: "POST" }),
+  support: (b: { name?: string; email: string; topic: SupportTopic; message: string; locale: Locale; website?: string }) =>
+    request<void>("/support", { method: "POST", ...json(b) }),
 
   // ---- misc
   region: (code: RegionCode) => request<RegionConfig>(`/regions/${code}`),

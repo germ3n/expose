@@ -20,10 +20,11 @@ def create_and_enqueue(db: Session, *, user_id: str, expose_id: str | None, kind
 
 
 def run_job(job_id: str) -> None:
-    from app.services import extraction, location, texts
+    from app.services import extraction, listing_import, location, texts
 
     handlers = {
         "extract_pdf": extraction.run,
+        "import_url": listing_import.run,
         "location": location.run,
         "text_object": texts.run,
         "text_location": texts.run,

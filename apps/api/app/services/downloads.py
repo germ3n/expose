@@ -1,5 +1,5 @@
 """Download: entitlement check (paid or plan quota), lock, PDF generation. The clean PDF never leaves
-this module without payment/quota; previews are always watermarked and never produce a PDF."""
+this module without payment/quota; previews of unpaid exposés are watermarked and never produce a PDF."""
 import uuid
 
 from sqlalchemy.orm import Session
@@ -16,11 +16,16 @@ from app.services import exposes as expose_service
 
 
 def preview(db: Session, user: User, e: Expose) -> PreviewOut:
-    """Always watermark=true; hide_address applied. No flag can switch the watermark off."""
+    """hide_address applied. Watermarked until the exposé is paid for; no request flag can switch it off."""
     return PreviewOut(
         expose=expose_service.to_out(db, e, public=True),
+        watermark=not is_paid(e),
         brand=expose_service.brand_out(db, user.id),
     )
+
+
+def is_paid(e: Expose) -> bool:
+    return e.status in ("purchased", "downloaded")
 
 
 def render_data(db: Session, e: Expose, token: str) -> RenderOut:
@@ -106,6 +111,6 @@ def redownload(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
 def html_export(e: Expose) -> HtmlExportOut:
     """Access for the HTML export. Same entitlement as the PDF (paid, or already downloaded), but it neither consumes
     quota nor locks the exposé: the clean document only leaves the API once it has been paid for."""
-    if e.status not in ("purchased", "downloaded"):
+    if not is_paid(e):
         raise ApiError(402, "payment_required")
     return HtmlExportOut(token=make_render_token(e.id), filename=f"expose-{e.id[:8]}.html")

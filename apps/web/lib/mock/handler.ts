@@ -29,6 +29,8 @@ import {
 
 /* ------------------------------------------------------------------ helpers */
 
+const mockAffiliate = new Map<string, string>();
+
 function json(data: unknown, status = 200, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(data), {
     status,
@@ -189,13 +191,13 @@ function applyJob(job: MockJob) {
   const rec = getStore().exposes.get(job.exposeId);
   if (!rec) return;
   const e = rec.expose;
-  if (job.kind === "pdf") {
+  if (job.kind === "pdf" || job.kind === "web") {
     for (const key of flatten(PDF_RESULT)) {
       const already = e.field_sources[key] === "manual" && isFilled(getPath(e.data, key));
       if (already) continue;
       const value = getPath(PDF_RESULT, key);
       e.data = mergeNullDeletes(e.data, nest(key, value)) as ExposeData;
-      e.field_sources[key] = "pdf";
+      e.field_sources[key] = job.kind;
     }
   } else if (job.kind === "location") {
     e.location = {
@@ -334,10 +336,23 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
   }
   if (route === "POST /auth/resend-verification") return currentUser(req) ? noContent() : fail(401, "unauthenticated");
   if (route === "POST /auth/forgot-password" || route === "POST /auth/reset-password") return noContent();
+  if (route === "POST /support") {
+    const b = await body<{ email?: string; message?: string }>(req);
+    if (!b.email || !/^\S+@\S+\.\S+$/.test(b.email)) return fail(422, "validation_error", { email: "invalid_email" });
+    if (!b.message || b.message.trim().length < 10) return fail(422, "validation_error", { message: "too_short" });
+    return noContent();
+  }
 
   // ---------- everything below needs a session
   const user = currentUser(req);
   if (!user) return fail(401, "unauthenticated");
+
+  // ---------- affiliate (the mock keeps the code in memory and has no referred accounts)
+  if (route === "GET /affiliate" || route === "POST /affiliate") {
+    if (method === "POST" && !mockAffiliate.has(user.id)) mockAffiliate.set(user.id, newId().replace(/-/g, "").slice(0, 8).toUpperCase());
+    const code = mockAffiliate.get(user.id) ?? null;
+    return json({ code, link: code ? `/?ref=${code}` : null, signups: 0, customers: 0 });
+  }
 
   // ---------- profile
   if (route === "GET /profile") return json(store.profiles.get(user.id) ?? defaultProfile(user.locale, user.region));
@@ -518,6 +533,15 @@ async function handleExpose(ctx: Ctx, method: string, id: string, rest: string):
     if (!/pdf/i.test(up.type)) return fail(415, "unsupported_file_type");
     const job = createJob({ kind: "pdf", exposeId: id, durationMs: 2200 });
     return json({ job_id: job.id }, 202);
+  }
+
+  if (method === "POST" && rest === "import-url") {
+    const locked = mutating();
+    if (locked) return locked;
+    const b = await body<{ url?: string }>(req);
+    if (!b.url || !/^https?:\/\/[^\s/]+\.[^\s/]+/.test(b.url)) return fail(422, "import_url_invalid", { url: "invalid" });
+    const job = createJob({ kind: "web", exposeId: id, durationMs: 2600 });
+    return json({ job_id: job.id });
   }
 
   if (method === "POST" && rest === "location/items") {

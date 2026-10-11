@@ -18,7 +18,9 @@ ENV API_URL=$API_URL \
     NEXT_PUBLIC_GOOGLE_MAPS_KEY=$NEXT_PUBLIC_GOOGLE_MAPS_KEY \
     NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID \
     NEXT_TELEMETRY_DISABLED=1
-RUN npm run build
+# next/font downloads every font file from Google here and bundles it into /_next/static/media, so the running
+# site serves all fonts itself and visitors never contact Google. The download can fail on a flaky network: retry.
+RUN for i in 1 2 3; do npm run build && exit 0; echo "build attempt $i failed, retrying"; sleep 5; done; exit 1
 
 FROM node:24-alpine AS runner
 WORKDIR /app

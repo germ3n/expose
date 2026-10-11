@@ -5,7 +5,9 @@ from string import Template
 from app.config import get_settings
 
 # system/object v2: premium exposé voice from brochure.md section 6 (concrete, short paragraphs, claim line)
-PROMPT_VERSIONS = {"system": "v2", "object": "v2", "location": "v1", "contact": "v1", "extract": "v1", "design": "v1"}
+# object v3: the property photos are sent along (object_photos is the paragraph that explains how to use them)
+PROMPT_VERSIONS = {"system": "v2", "object": "v3", "object_photos": "v1", "location": "v1", "contact": "v1",
+                   "extract": "v1", "extract_web": "v1", "design": "v1"}
 LANGUAGE_NAMES = {"de": "German", "en": "English", "es": "Spanish"}
 _ENGLISH = {
     "GB": "British English (UK spelling and vocabulary: colour, flat, lift, cellar, metres, to let)",
