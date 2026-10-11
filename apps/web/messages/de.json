@@ -117,6 +117,8 @@
   "download": {
     "button": "PDF herunterladen",
     "started": "Der Download wurde gestartet.",
+    "htmlButton": "Als HTML exportieren",
+    "htmlStarted": "Die HTML-Datei wurde erstellt.",
     "confirmTitle": "PDF jetzt herunterladen?",
     "confirmText": "Mit dem ersten Download ist Ihr Exposé abgeschlossen. Danach kann es nicht mehr bearbeitet werden. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neues Exposé).",
     "confirm": "Herunterladen und sperren",

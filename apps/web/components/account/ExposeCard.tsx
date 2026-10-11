@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Copy, Lock, MoreHorizontal, Trash2 } from "lucide-react";
+import { Code, Copy, Lock, MoreHorizontal, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
 import { qk, useErrorMessage } from "@/lib/queries";
+import { exportExposeHtml } from "@/lib/expose/export-html";
 import { formatDateTime } from "@/lib/format";
 import type { ExposeSummary, Locale } from "@/lib/types";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -27,6 +28,7 @@ import { cn } from "@/lib/utils";
 export function ExposeCard({ expose }: { expose: ExposeSummary }) {
   const t = useTranslations("dashboard");
   const ts = useTranslations("status");
+  const td = useTranslations("download");
   const locale = useLocale() as Locale;
   const router = useRouter();
   const qc = useQueryClient();
@@ -104,6 +106,18 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
                 <Copy aria-hidden="true" />
                 {t("duplicate")}
               </DropdownMenuItem>
+              {!isDraft ? (
+                <DropdownMenuItem
+                  onClick={() =>
+                    exportExposeHtml(expose.id, expose.title)
+                      .then(() => toast.success(td("htmlStarted")))
+                      .catch((e) => toast.error(errMsg(e)))
+                  }
+                >
+                  <Code aria-hidden="true" />
+                  {td("htmlButton")}
+                </DropdownMenuItem>
+              ) : null}
               {isDraft ? (
                 <>
                   <DropdownMenuSeparator />

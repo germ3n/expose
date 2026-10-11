@@ -658,6 +658,11 @@ async function handleExpose(ctx: Ctx, method: string, id: string, rest: string):
     return json({ url: `/${loc}/wizard/${id}?step=6&checkout=success` });
   }
 
+  if (rest === "html-export" && method === "POST") {
+    if (e.status !== "purchased" && e.status !== "downloaded") return fail(402, "payment_required");
+    return json({ token: `mock.${id}`, filename: `expose-${id.slice(0, 8)}.html` });
+  }
+
   if (rest === "download") {
     if (method === "POST") {
       if (e.status === "draft") return fail(402, "payment_required");

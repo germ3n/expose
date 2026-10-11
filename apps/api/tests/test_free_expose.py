@@ -50,3 +50,21 @@ def test_plan_quota_is_used_before_the_free_expose(client, user, free_one, db):
     assert client.get("/api/auth/me").json()["free_exposes_remaining"] == 1  # untouched
     db.expire_all()
     assert db.get(User, user["id"]).free_exposes_used == 0
+
+
+def test_html_export_requires_a_paid_exposé(client, user, free_one):
+    e = create_expose(client, DE_FULL)
+    # a draft that has not been paid for gets nothing, not even for the free exposé before it is claimed
+    r = client.post(f"/api/exposes/{e['id']}/html-export")
+    assert r.status_code == 402 and r.json()["error"]["code"] == "payment_required"
+    # claim the free exposé (status purchased): export works, does not lock and does not consume anything
+    assert client.post(f"/api/exposes/{e['id']}/checkout").json()["free"] is True
+    r = client.post(f"/api/exposes/{e['id']}/html-export")
+    assert r.status_code == 200 and r.json()["filename"].endswith(".html")
+    assert client.get(f"/api/exposes/{e['id']}").json()["status"] == "purchased"
+    # the token opens the unwatermarked render data, nothing else
+    token = r.json()["token"]
+    rd = client.get(f"/api/exposes/{e['id']}/render-data", params={"token": token})
+    assert rd.status_code == 200 and rd.json()["watermark"] is False
+    other = create_expose(client, DE_FULL)
+    assert client.get(f"/api/exposes/{other['id']}/render-data", params={"token": token}).status_code == 404

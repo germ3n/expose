@@ -117,6 +117,8 @@
   "download": {
     "button": "Download PDF",
     "started": "The download has started.",
+    "htmlButton": "Export as HTML",
+    "htmlStarted": "The HTML file has been created.",
     "confirmTitle": "Download the PDF now?",
     "confirmText": "With the first download your brochure is final. It can no longer be edited afterwards. Use “Duplicate” to create a copy as a new draft (counts as a new brochure).",
     "confirm": "Download and lock",

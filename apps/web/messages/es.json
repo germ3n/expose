@@ -117,6 +117,8 @@
   "download": {
     "button": "Descargar PDF",
     "started": "La descarga ha comenzado.",
+    "htmlButton": "Exportar como HTML",
+    "htmlStarted": "Se ha creado el archivo HTML.",
     "confirmTitle": "¿Descargar el PDF ahora?",
     "confirmText": "Con la primera descarga su dosier queda finalizado. Después ya no se puede editar. Con «Duplicar» puede crear una copia como nuevo borrador (cuenta como nuevo dosier).",
     "confirm": "Descargar y bloquear",

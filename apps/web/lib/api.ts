@@ -176,6 +176,8 @@ export const api = {
   checkout: (id: string) => request<CheckoutResult>(`/exposes/${id}/checkout`, { method: "POST", ...json({}) }),
   /** First download (locks the exposé). */
   download: (id: string) => request<Blob>(`/exposes/${id}/download`, { method: "POST", blob: true }),
+  /** Access for the HTML export (paid or downloaded exposés only); the file is built in the browser. */
+  htmlExport: (id: string) => request<{ token: string; filename: string }>(`/exposes/${id}/html-export`, { method: "POST" }),
   /** Repeated download of an already downloaded exposé. */
   redownload: (id: string) => request<Blob>(`/exposes/${id}/download`, { blob: true }),
 

@@ -17,6 +17,7 @@ import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { DownloadButton } from "@/components/common/DownloadButton";
+import { ExportHtmlButton } from "@/components/common/ExportHtmlButton";
 import { Spinner } from "@/components/common/Spinner";
 
 /** Pay (30 EUR net + VAT) or use plan quota, then download. Shows the "no edits after download" warning. */
@@ -97,6 +98,7 @@ export function PurchasePanel() {
           <AlertDescription>{t("lockedText")}</AlertDescription>
         </Alert>
         <DownloadButton exposeId={expose.id} status="downloaded" title={expose.title} size="lg" />
+        <ExportHtmlButton exposeId={expose.id} title={expose.title} size="lg" />
         <Button variant="outline" size="lg" onClick={() => duplicate.mutate()} disabled={duplicate.isPending}>
           {duplicate.isPending ? <Spinner /> : <Copy aria-hidden="true" />}
           {t("duplicate")}
@@ -114,6 +116,7 @@ export function PurchasePanel() {
         </p>
         {warning}
         <DownloadButton exposeId={expose.id} status="purchased" title={expose.title} size="lg" />
+        <ExportHtmlButton exposeId={expose.id} title={expose.title} size="lg" />
       </div>
     );
   }

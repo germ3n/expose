@@ -9,7 +9,7 @@ from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.models import Expose, ExposeFile, User
 from app.repositories import exposes as repo
-from app.schemas import PreviewOut, RenderOut
+from app.schemas import HtmlExportOut, PreviewOut, RenderOut
 from app.security import make_render_token
 from app.services import billing, regions
 from app.services import exposes as expose_service
@@ -101,3 +101,11 @@ def redownload(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
     if e.status != "downloaded":
         raise ApiError(409, "expose_not_downloaded")
     return download(db, user, e)
+
+
+def html_export(e: Expose) -> HtmlExportOut:
+    """Access for the HTML export. Same entitlement as the PDF (paid, or already downloaded), but it neither consumes
+    quota nor locks the exposé: the clean document only leaves the API once it has been paid for."""
+    if e.status not in ("purchased", "downloaded"):
+        raise ApiError(402, "payment_required")
+    return HtmlExportOut(token=make_render_token(e.id), filename=f"expose-{e.id[:8]}.html")

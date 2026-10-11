@@ -428,6 +428,13 @@ class PreviewOut(BaseModel):
     brand: BrandOut
 
 
+class HtmlExportOut(BaseModel):
+    """Short-lived access to the unwatermarked render route; the browser inlines it into one HTML file."""
+
+    token: str
+    filename: str
+
+
 class RenderOut(BaseModel):
     """Internal: unwatermarked data for the PDF renderer (render-token protected)."""
 

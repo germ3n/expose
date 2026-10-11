@@ -21,6 +21,7 @@ from app.schemas import (
     ExposeSummary,
     FileOrderIn,
     FileOut,
+    HtmlExportOut,
     JobRef,
     LocationItem,
     LocationItemIn,
@@ -214,6 +215,12 @@ def checkout(expose_id: str, user: User = Depends(current_user), db: Session = D
 def download_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     content, name = downloads.download(db, user, svc.get_owned(db, user, expose_id))
     return _pdf(content, name)
+
+
+@router.post("/exposes/{expose_id}/html-export", response_model=HtmlExportOut, responses=ERR)
+def html_export(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Token for /render/{id}?token=...; the web app turns that page into a self-contained .html file."""
+    return downloads.html_export(svc.get_owned(db, user, expose_id))
 
 
 @router.get("/exposes/{expose_id}/download", responses=PDF)
