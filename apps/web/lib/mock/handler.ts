@@ -212,13 +212,18 @@ function nest(path: string, value: unknown): unknown {
     .reduce<unknown>((acc, part) => ({ [part]: acc }), value);
 }
 
-function generateText(e: Expose, kind: "object" | "location"): string {
+function generateText(e: Expose, kind: "object" | "location" | "contact"): string {
   const d = e.data;
   const city = d.address?.city ?? "";
   const rooms = d.rooms ?? "";
   const area = d.area_living ?? "";
   const variant = Math.floor(Date.now() / 1000) % 2 === 0;
   const lang = e.language;
+  if (kind === "contact") {
+    if (lang === "en") return "I look forward to your enquiry and will gladly arrange a viewing with you.";
+    if (lang === "es") return "Espero su consulta y con gusto concertaré una visita con usted.";
+    return "Ich freue mich auf Ihre Anfrage und vereinbare gern einen Besichtigungstermin mit Ihnen.";
+  }
   if (kind === "object") {
     if (lang === "en")
       return `This bright ${rooms}-room property of ${area} sqm in ${city} impresses with a well-planned layout and high-quality fittings. ${variant ? "Large windows flood the living areas with daylight." : "The open living and dining area is the heart of the home."}\n\nA modern kitchen and a sunny balcony make this a place where you feel at home immediately.`;
@@ -549,9 +554,9 @@ async function handleExpose(ctx: Ctx, method: string, id: string, rest: string):
   if (method === "POST" && rest === "texts/generate") {
     const locked = mutating();
     if (locked) return locked;
-    const b = await body<{ kind?: "object" | "location"; force?: boolean }>(req);
+    const b = await body<{ kind?: "object" | "location" | "contact"; force?: boolean }>(req);
     if (b.kind && !b.force && e.texts[b.kind] && e.field_sources[`texts.${b.kind}`] !== "ai") return fail(409, "text_manually_edited");
-    if (b.kind !== "object" && b.kind !== "location") return fail(422, "validation_error", { kind: "invalid" });
+    if (b.kind !== "object" && b.kind !== "location" && b.kind !== "contact") return fail(422, "validation_error", { kind: "invalid" });
     const job = createJob({ kind: "text", exposeId: id, textKind: b.kind, durationMs: 1600 });
     return json({ job_id: job.id }, 202);
   }

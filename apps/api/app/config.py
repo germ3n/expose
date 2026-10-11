@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     anthropic_model_text: str = "claude-opus-5-5"
     # Model for brochure design generation (whichever provider is active). Empty = the provider's text model.
     design_model: str = ""
+    # Model for the short texts (location text, contact line). Empty = the text model, which keeps writing the
+    # property description. A cheaper model (e.g. claude-haiku-5-5) fits here: facts in, a few sentences out.
+    short_text_model: str = ""
 
     # --- Google ---------------------------------------------------------------
     google_maps_api_key: str = ""

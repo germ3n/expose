@@ -1,5 +1,5 @@
 import { orderPages, pageIdsOf, withoutHidden } from "./arrange";
-import { areaUnitOf, currencyOf, energyClassesOf } from "./units";
+import { areaUnitOf, currencyOf, energyClassesOf, englishVariantOf, formatRegionOf } from "./units";
 import { budgetOf, descriptionCapacity } from "./budget";
 import type {
   Expose,
@@ -199,7 +199,9 @@ export interface BuildOptions {
 
 export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): ExposeModel {
   const lang = expose.language;
-  const tx = exposeTranslator(lang);
+  const variant = englishVariantOf(expose.data, expose.region);
+  const fmt = formatRegionOf(expose.data, expose.region);
+  const tx = exposeTranslator(lang, variant);
   const region = opts.region ?? regionConfigFor(expose.region);
   const d = expose.data;
   const currency = currencyOf(d);
@@ -207,7 +209,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const marketing = d.marketing_type === "rent" ? "rent" : "sale";
   const style = expose.style;
 
-  const money = (v: number) => formatCurrency(v, currency, lang, expose.region);
+  const money = (v: number) => formatCurrency(v, currency, lang, fmt);
 
   /* ---- facts */
   const facts: Fact[] = [];
@@ -215,17 +217,17 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     if (value) facts.push({ key, label: tx(`labels.${key}`), value });
   };
   add("property_type", d.property_type ? optionLabel(tx, "propertyTypes", d.property_type) : null);
-  if (typeof d.area_living === "number") add("area_living", formatArea(d.area_living, areaUnit, lang, expose.region));
-  if (typeof d.rooms === "number") add("rooms", formatNumber(d.rooms, lang, expose.region, 1));
-  if (typeof d.bedrooms === "number") add("bedrooms", formatNumber(d.bedrooms, lang, expose.region, 0));
-  if (typeof d.bathrooms === "number") add("bathrooms", formatNumber(d.bathrooms, lang, expose.region, 0));
+  if (typeof d.area_living === "number") add("area_living", formatArea(d.area_living, areaUnit, lang, fmt));
+  if (typeof d.rooms === "number") add("rooms", formatNumber(d.rooms, lang, fmt, 1));
+  if (typeof d.bedrooms === "number") add("bedrooms", formatNumber(d.bedrooms, lang, fmt, 0));
+  if (typeof d.bathrooms === "number") add("bathrooms", formatNumber(d.bathrooms, lang, fmt, 0));
   if (typeof d.floor === "number") add("floor", String(d.floor));
   if (typeof d.year_built === "number") add("year_built", String(d.year_built));
-  if (typeof d.area_plot === "number") add("area_plot", formatArea(d.area_plot, areaUnit, lang, expose.region));
+  if (typeof d.area_plot === "number") add("area_plot", formatArea(d.area_plot, areaUnit, lang, fmt));
   add("condition", d.condition ? optionLabel(tx, "conditions", d.condition) : null);
   add("heating", d.heating ? optionLabel(tx, "heatingTypes", d.heating) : null);
   if (d.available_from) {
-    add("available_from", /^\d{4}-\d{2}-\d{2}/.test(d.available_from) ? formatDate(d.available_from, lang, expose.region) : d.available_from);
+    add("available_from", /^\d{4}-\d{2}-\d{2}/.test(d.available_from) ? formatDate(d.available_from, lang, fmt) : d.available_from);
   }
   if (typeof d.additional_costs === "number") add("additional_costs", money(d.additional_costs));
   if (typeof d.service_charge === "number") add("service_charge", money(d.service_charge));
@@ -263,7 +265,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     e && isFilled(e)
       ? {
           certificateType: e.certificate_type ? optionLabel(tx, "certificates", e.certificate_type) : null,
-          value: typeof e.value === "number" ? `${formatNumber(e.value, lang, expose.region, 1)} ${tx("misc.kwh")}` : null,
+          value: typeof e.value === "number" ? `${formatNumber(e.value, lang, fmt, 1)} ${tx("misc.kwh")}` : null,
           carrier: e.carrier ? optionLabel(tx, "carriers", e.carrier) : null,
           cls: e.class ?? null,
         }

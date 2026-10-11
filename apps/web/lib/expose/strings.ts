@@ -2,6 +2,7 @@ import { createTranslator } from "next-intl";
 import deMessages from "@/messages/expose/de.json";
 import enMessages from "@/messages/expose/en.json";
 import esMessages from "@/messages/expose/es.json";
+import enUsMessages from "@/messages/expose/en-US.json";
 import type { Locale } from "../types";
 
 /**
@@ -16,8 +17,25 @@ export interface Tx {
   lang: Locale;
 }
 
-export function exposeTranslator(lang: Locale): Tx {
-  const messages = MESSAGES[lang] ?? MESSAGES.de;
+function merge<T extends Record<string, unknown>>(base: T, over: Record<string, unknown>): T {
+  const out: Record<string, unknown> = { ...base };
+  for (const [k, v] of Object.entries(over)) {
+    const cur = out[k];
+    out[k] =
+      v && typeof v === "object" && cur && typeof cur === "object"
+        ? merge(cur as Record<string, unknown>, v as Record<string, unknown>)
+        : v;
+  }
+  return out as T;
+}
+
+/**
+ * Translator for the fixed exposé texts. `variant` picks American English ("US") over the British base for
+ * English exposés (vocabulary such as lift / elevator, cellar / basement, to let / for rent).
+ */
+export function exposeTranslator(lang: Locale, variant?: "GB" | "US"): Tx {
+  const base = MESSAGES[lang] ?? MESSAGES.de;
+  const messages = lang === "en" && variant === "US" ? merge(base, enUsMessages) : base;
   const t = createTranslator({ locale: lang, messages: { x: messages } as never, namespace: "x" as never }) as unknown as {
     (key: string, values?: Record<string, string | number>): string;
     has(key: string): boolean;

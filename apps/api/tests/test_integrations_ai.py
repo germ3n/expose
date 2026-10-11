@@ -63,3 +63,21 @@ def test_design_model_is_separate_and_falls_back_to_the_text_model():
     assert AnthropicAiClient("sk-ant-x", "m-extract", "m-text", "m-design").model_design == "m-design"
     assert OpenAiClient("sk-x", "m-extract", "m-text", "m-design").model_design == "m-design"
     assert OpenAiClient("sk-x", "m-extract", "m-text").model_design == "m-text"
+
+
+def test_short_texts_use_their_own_model_and_fall_back_to_the_text_model():
+    c = AnthropicAiClient("sk-ant-x", "m-extract", "m-text", None, "m-short")
+    c.client = SimpleNamespace(messages=_Messages())
+    for kind in ("contact", "location", "object"):
+        c.generate_text(system="s", user="u", facts={}, kind=kind, language="en")
+    models = [call["model"] for call in c.client.messages.calls]
+    assert models == ["m-short", "m-short", "m-text"]  # the description keeps the text model
+    plain = AnthropicAiClient("sk-ant-x", "m-extract", "m-text")
+    plain.client = SimpleNamespace(messages=_Messages())
+    plain.generate_text(system="s", user="u", facts={}, kind="contact", language="en")
+    assert plain.client.messages.calls[0]["model"] == "m-text"
+
+    from app.integrations.openai_client import OpenAiClient
+
+    assert OpenAiClient("sk-x", "e", "t", None, "s").model_short == "s"
+    assert OpenAiClient("sk-x", "e", "t").model_short == "t"

@@ -15,19 +15,24 @@ class AiClient(ABC):
     @abstractmethod
     def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str: ...
 
+    #: text kinds written by the (cheaper) short-text model
+    SHORT_TEXT_KINDS = frozenset({"location", "contact"})
+
     def generate_design(self, *, system: str, user: str) -> str | None:
         """Raw JSON text of a brochure design, or None when no model is available (fake client)."""
         return None
 
 
 class OpenAiClient(AiClient):
-    def __init__(self, api_key: str, model_extract: str, model_text: str, model_design: str | None = None):
+    def __init__(self, api_key: str, model_extract: str, model_text: str, model_design: str | None = None,
+                 model_short: str | None = None):
         from openai import OpenAI
 
         self.client = OpenAI(api_key=api_key, max_retries=3, timeout=90)
         self.model_extract = model_extract
         self.model_text = model_text
         self.model_design = model_design or model_text
+        self.model_short = model_short or model_text
 
     def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
         content: list[dict] = [{"type": "text", "text": f"<document>\n{text}\n</document>"}]
@@ -47,7 +52,7 @@ class OpenAiClient(AiClient):
 
     def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str:
         resp = self.client.chat.completions.create(
-            model=self.model_text,
+            model=self.model_short if kind in self.SHORT_TEXT_KINDS else self.model_text,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         )
         log.info("openai text tokens=%s", getattr(resp.usage, "total_tokens", None))
@@ -104,6 +109,8 @@ _L = {
                 "health": "Gesundheit", "food": "Gastronomie", "nature": "Natur"},
         "none": "Zur Lage liegen keine Daten vor.",
         "away": "{n} ({d} m)",
+        "contact": "Gern beantworte ich Ihre Fragen und vereinbare einen Besichtigungstermin.",
+        "contact_named": "Ich bin {n} und freue mich auf Ihre Anfrage; gern vereinbare ich einen Besichtigungstermin mit Ihnen.",
     },
     "en": {
         "obj": "This property ({ptype}) offers {area} and {rooms} rooms. ",
@@ -115,6 +122,8 @@ _L = {
                 "health": "Health", "food": "Dining", "nature": "Nature"},
         "none": "No location data is available.",
         "away": "{n} ({d} m)",
+        "contact": "I am happy to answer your questions and arrange a viewing.",
+        "contact_named": "I am {n} and look forward to your enquiry; I will gladly arrange a viewing with you.",
     },
     "es": {
         "obj": "Esta propiedad ({ptype}) ofrece {area} y {rooms} habitaciones. ",
@@ -126,6 +135,8 @@ _L = {
                 "health": "Salud", "food": "Gastronomía", "nature": "Naturaleza"},
         "none": "No hay datos de ubicación disponibles.",
         "away": "{n} ({d} m)",
+        "contact": "Estaré encantado de resolver sus dudas y concertar una visita.",
+        "contact_named": "Soy {n} y espero su consulta; con gusto concertaré una visita con usted.",
     },
 }
 
@@ -145,6 +156,9 @@ def _fake_text(kind: str, language: str, facts: dict) -> str:
         if d.get("features"):
             out += t["feat"].format(f=", ".join(d["features"]))
         return out.strip()
+    if kind == "contact":
+        name = (facts.get("broker") or {}).get("name")
+        return t["contact_named"].format(n=name) if name else t["contact"]
     cats = facts.get("location", {}).get("categories", [])
     if not cats:
         return t["none"]

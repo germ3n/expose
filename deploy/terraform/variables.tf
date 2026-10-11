@@ -50,6 +50,12 @@ variable "design_model" {
   description = "Model for brochure design generation, e.g. \"claude-sonnet-5-5\" or an OpenAI model name. Empty = the text model of the active provider (see app_env: *_MODEL_TEXT)."
 }
 
+variable "short_text_model" {
+  type        = string
+  default     = ""
+  description = "Model for the short texts (location text, contact line); the property description keeps using the text model. Empty = the text model. A cheaper model fits here, e.g. \"claude-haiku-5-5\"."
+}
+
 variable "next_public_google_maps_key" {
   type        = string
   default     = ""

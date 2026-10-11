@@ -26,6 +26,7 @@ from app.schemas import (
 )
 from app.schemas import LocationResult as LocationResultOut
 from app.services import billing, design, regions
+from app.services.units import country_code
 
 DEFAULT_STYLE = {
     "layout": "elegant",
@@ -221,18 +222,13 @@ def apply_values(e: Expose, values: dict[str, object], source: str, *, respect_m
 
 _EU_SCALE = ["A+", "A", "B", "C", "D", "E", "F", "G", "H"]
 _AG_SCALE = ["A", "B", "C", "D", "E", "F", "G"]
-_COUNTRY_SCALE = {"DE": _EU_SCALE, "ES": _AG_SCALE, "GB": _AG_SCALE}
-_COUNTRY_ALIAS = {
-    "germany": "DE", "deutschland": "DE", "alemania": "DE", "spain": "ES", "spanien": "ES", "españa": "ES",
-    "espana": "ES", "united kingdom": "GB", "uk": "GB", "vereinigtes königreich": "GB", "reino unido": "GB",
-    "great britain": "GB", "england": "GB",
-}
+_COUNTRY_SCALE = {"DE": _EU_SCALE, "ES": _AG_SCALE, "GB": _AG_SCALE, "CH": _AG_SCALE, "US": _AG_SCALE}
 
 
 def energy_scale(country: str | None, region: str) -> list[str]:
     """Valid energy classes: the country's scale (DE A+..H, ES/GB A..G), else the region's, else A..G."""
     c = (country or "").strip()
-    code = _COUNTRY_ALIAS.get(c.lower(), c.upper())
+    code = country_code(c) or ""
     if code in _COUNTRY_SCALE:
         return _COUNTRY_SCALE[code]
     cfg = regions.get_region(region)

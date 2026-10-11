@@ -12,7 +12,7 @@ export interface MockJob {
   id: string;
   kind: "pdf" | "location" | "text";
   exposeId: string;
-  textKind?: "object" | "location";
+  textKind?: "object" | "location" | "contact";
   createdAt: number;
   durationMs: number;
   applied: boolean;

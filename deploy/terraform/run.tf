@@ -34,6 +34,7 @@ locals {
       MAIL_BACKEND          = contains(keys(var.app_env), "SMTP_HOST") ? "smtp" : "log"
     },
     var.design_model == "" ? {} : { DESIGN_MODEL = var.design_model },
+    var.short_text_model == "" ? {} : { SHORT_TEXT_MODEL = var.short_text_model },
     var.app_env,
   )
 }

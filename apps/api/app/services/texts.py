@@ -9,9 +9,11 @@ from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.models import Expose, ExposeText, Job, User
 from app.repositories import exposes as repo
+from app.repositories import users as users_repo
 from app.schemas import TextGenerateIn
 from app.services import exposes as expose_service
 from app.services import jobs, prompts, regions
+from app.services.units import area_unit_of, currency_of, english_variant
 
 
 def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn) -> str:
@@ -27,14 +29,20 @@ def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn)
 
 
 def build_facts(db: Session, e: Expose, kind: str) -> dict:
-    cfg = regions.get_region(e.region)
     data = json.loads(json.dumps(e.data or {}))
     if e.hide_address and isinstance(data.get("address"), dict):
         data["address"].pop("street", None)
         data["address"].pop("number", None)
-    facts: dict = {"hide_address": e.hide_address, "currency": cfg.currency, "area_unit": cfg.area_unit}
+    # the exposé's own currency and unit (the account's region only decides legal rules)
+    facts: dict = {"hide_address": e.hide_address, "currency": currency_of(data), "area_unit": area_unit_of(data)}
     if kind == "object":
         facts["data"] = data
+    elif kind == "contact":
+        profile = users_repo.get_profile(db, e.user_id)
+        facts["marketing_type"] = data.get("marketing_type")
+        facts["property_type"] = data.get("property_type")
+        facts["city"] = (data.get("address") or {}).get("city")
+        facts["broker"] = {"name": profile.name if profile else None, "company": profile.company if profile else None}
     else:
         loc = expose_service.location_out(db, e, public=True)
         facts["city"] = (data.get("address") or {}).get("city")
@@ -48,24 +56,26 @@ def build_facts(db: Session, e: Expose, kind: str) -> dict:
 
 
 def run(db: Session, job: Job) -> None:
-    kind = "object" if job.kind == "text_object" else "location"
+    kind = job.kind.removeprefix("text_")  # object | location | contact
     e = repo.get(db, job.expose_id or "")
     if e is None:
         raise ApiError(404, "expose_not_found")
     if expose_service.is_locked(e):
         raise ApiError(409, "expose_locked")
-    cfg = regions.get_region(e.region)
     facts = build_facts(db, e, kind)
     values = dict(
-        language_name=prompts.LANGUAGE_NAMES[e.language], language_code=e.language,
+        language_name=prompts.language_name(e.language, english_variant(e.data or {}, e.region)),
+        language_code=e.language,
         tone=prompts.TONES.get((e.style or {}).get("layout", "elegant"), "refined"),
-        currency=cfg.currency, area_unit=cfg.area_unit,
+        currency=facts["currency"], area_unit=facts["area_unit"],
     )
     system = prompts.render("system", **values)
     user = prompts.render(kind, facts_json=json.dumps(facts, ensure_ascii=False, indent=2), **values)
     text = get_integrations().ai.generate_text(system=system, user=user, facts=facts, kind=kind, language=e.language)
     if not text:
         raise ApiError(502, "ai_empty_response")
+    if kind == "contact":
+        text = text.strip().strip('"“”').strip()[:600]
     row = repo.get_texts(db, e.id).get(kind)
     version = prompts.PROMPT_VERSIONS[kind]
     if row:

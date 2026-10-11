@@ -82,7 +82,7 @@
     "balcony": "Balcony",
     "terrace": "Terrace",
     "garden": "Garden",
-    "elevator": "Elevator",
+    "elevator": "Lift",
     "cellar": "Cellar",
     "parking": "Parking space",
     "garage": "Garage",
@@ -125,7 +125,9 @@
   "countries": {
     "DE": "Germany",
     "ES": "Spain",
-    "GB": "United Kingdom"
+    "GB": "United Kingdom",
+    "CH": "Switzerland",
+    "US": "United States"
   },
   "currencies": {
     "EUR": "Euro (€)",

@@ -400,7 +400,7 @@ class JobOut(BaseModel):
 
 
 class TextGenerateIn(BaseModel):
-    kind: Literal["object", "location"]
+    kind: Literal["object", "location", "contact"]
     force: bool = False  # overwrite a manually edited text
 
 

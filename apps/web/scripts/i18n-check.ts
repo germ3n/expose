@@ -26,4 +26,22 @@ for (const set of sets) {
     console.log(`[i18n:check] ${set.name}: ${langs.join(", ")} OK`);
   }
 }
+// the American English overlay may only override keys that exist in the British base
+const base = JSON.parse(readFileSync(join(root, "expose", "en.json"), "utf8"));
+const overlay = JSON.parse(readFileSync(join(root, "expose", "en-US.json"), "utf8"));
+const unknown: string[] = [];
+const walk = (o: Record<string, unknown>, b: Record<string, unknown> | undefined, path: string) => {
+  for (const [k, v] of Object.entries(o)) {
+    const bv = b?.[k];
+    if (bv === undefined) unknown.push(`${path}${k}`);
+    else if (v && typeof v === "object") walk(v as Record<string, unknown>, bv as Record<string, unknown>, `${path}${k}.`);
+  }
+};
+walk(overlay, base, "");
+if (unknown.length) {
+  failed = true;
+  console.error(`\n[i18n:check] en-US overlay has keys the base does not: ${unknown.join(", ")}`);
+} else {
+  console.log("[i18n:check] expose en-US overlay OK");
+}
 process.exit(failed ? 1 : 0);

@@ -41,9 +41,14 @@ def build_pdf_renderer(s: Settings) -> PdfRenderer:
 def build_ai(s: Settings) -> AiClient:
     provider = s.ai_provider.lower() or ("openai" if s.openai_api_key else "anthropic")
     if provider == "openai" and s.openai_api_key:
-        return OpenAiClient(s.openai_api_key, s.openai_model_extract, s.openai_model_text, s.design_model or None)
+        return OpenAiClient(
+            s.openai_api_key, s.openai_model_extract, s.openai_model_text, s.design_model or None, s.short_text_model or None
+        )
     if provider == "anthropic" and s.anthropic_api_key:
-        return AnthropicAiClient(s.anthropic_api_key, s.anthropic_model_extract, s.anthropic_model_text, s.design_model or None)
+        return AnthropicAiClient(
+            s.anthropic_api_key, s.anthropic_model_extract, s.anthropic_model_text, s.design_model or None,
+            s.short_text_model or None,
+        )
     return FakeAiClient()
 
 

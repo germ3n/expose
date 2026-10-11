@@ -22,7 +22,7 @@ def haversine_m(lat1: float, lng1: float, lat2: float, lng2: float) -> int:
     return round(2 * r * math.asin(math.sqrt(a)))
 
 
-COUNTRY_NAMES = {"DE": "Germany", "ES": "Spain", "GB": "United Kingdom"}
+COUNTRY_NAMES = {"DE": "Germany", "ES": "Spain", "GB": "United Kingdom", "CH": "Switzerland", "US": "United States"}
 
 
 def address_string(data: dict) -> str:

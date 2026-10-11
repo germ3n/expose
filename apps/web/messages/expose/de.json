@@ -125,7 +125,9 @@
   "countries": {
     "DE": "Deutschland",
     "ES": "Spanien",
-    "GB": "Vereinigtes Königreich"
+    "GB": "Vereinigtes Königreich",
+    "CH": "Schweiz",
+    "US": "USA"
   },
   "currencies": {
     "EUR": "Euro (€)",

@@ -26,6 +26,7 @@ Plans have no quota/price yet (TBD): `uv run python -m app.cli set-plan starter 
 | Variable | Effect |
 |---|---|
 | `OPENAI_API_KEY`, `OPENAI_MODEL_EXTRACT`, `OPENAI_MODEL_TEXT` | structured PDF extraction + text generation |
+| `SHORT_TEXT_MODEL` | model for the short texts (location text, contact line); empty = the text model |
 | `DESIGN_MODEL` | model for brochure design generation with either provider; empty = the text model |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL_EXTRACT`, `ANTHROPIC_MODEL_TEXT` | same, with Claude (default model `claude-opus-5-5`; `claude-sonnet-5-5` / `claude-haiku-5-5` are cheaper) |
 | `AI_PROVIDER=openai\|anthropic` | pick the provider; empty = whichever key is set, OpenAI first if both |

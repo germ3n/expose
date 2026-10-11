@@ -27,6 +27,7 @@ def run_job(job_id: str) -> None:
         "location": location.run,
         "text_object": texts.run,
         "text_location": texts.run,
+        "text_contact": texts.run,
     }
     with get_sessionmaker()() as db:
         job = repo.get(db, job_id)

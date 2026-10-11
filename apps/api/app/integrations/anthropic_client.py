@@ -11,12 +11,14 @@ log = logging.getLogger("anthropic")
 
 
 class AnthropicAiClient(AiClient):
-    def __init__(self, api_key: str, model_extract: str, model_text: str, model_design: str | None = None):
+    def __init__(self, api_key: str, model_extract: str, model_text: str, model_design: str | None = None,
+                 model_short: str | None = None):
         # Claude reasons before it answers, so allow more time than a plain completion.
         self.client = anthropic.Anthropic(api_key=api_key, max_retries=3, timeout=180)
         self.model_extract = model_extract
         self.model_text = model_text
         self.model_design = model_design or model_text
+        self.model_short = model_short or model_text
 
     def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
         content: list[dict] = [
@@ -40,7 +42,7 @@ class AnthropicAiClient(AiClient):
 
     def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str) -> str:
         resp = self.client.messages.create(
-            model=self.model_text,
+            model=self.model_short if kind in self.SHORT_TEXT_KINDS else self.model_text,
             max_tokens=16000,
             system=system,
             messages=[{"role": "user", "content": user}],

@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "energy": "Energy efficiency",
+    "contact": "Your agent"
+  },
+  "labels": {
+    "marketing_rent": "For rent",
+    "area_plot": "Lot size",
+    "service_charge": "Maintenance fees",
+    "commission": "Agent commission",
+    "property_type": "Property type"
+  },
+  "propertyTypes": {
+    "plot": "Lot"
+  },
+  "conditions": {
+    "refurbished": "Renovated",
+    "well_kept": "Well maintained"
+  },
+  "features": {
+    "elevator": "Elevator",
+    "cellar": "Basement",
+    "fitted_kitchen": "Built-in kitchen",
+    "parquet": "Hardwood floors",
+    "floor_heating": "Radiant floor heating",
+    "guest_toilet": "Powder room",
+    "barrier_free": "Wheelchair accessible"
+  },
+  "categories": {
+    "transit": "Public transit"
+  }
+}
