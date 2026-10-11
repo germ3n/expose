@@ -55,14 +55,21 @@ export function lengthClass(title: string): "s" | "m" | "l" | "xl" {
   return n <= 26 ? "s" : n <= 46 ? "m" : n <= 74 ? "l" : "xl";
 }
 
+/** The overlay page family is a photo with panels on it: without any photo the page is type-led instead. */
+export function noPhotoCompose<T extends string>(model: ExposeModel, compose: T): T | "statement" {
+  return compose === "overlay" && model.photoUrls.length === 0 ? "statement" : compose;
+}
+
 /** The design as this page sees it: the document's, with the page's own page family / list style applied. */
 export function pageDesign(model: ExposeModel, pageNo: number): DesignSpec {
   const d = model.design!;
   const layout = d.arrange?.layouts?.[model.pageIds[pageNo - 1] ?? ""];
-  if (!layout || (!layout.compose && !layout.style)) return d;
   const kind = model.pages[pageNo - 1]?.kind;
-  const pages = { ...d.pages };
-  if (layout.compose) pages.compose = layout.compose;
+  const base = noPhotoCompose(model, layout?.compose ?? d.pages.compose);
+  if (!layout || (!layout.compose && !layout.style)) {
+    return base === d.pages.compose ? d : { ...d, pages: { ...d.pages, compose: base } };
+  }
+  const pages = { ...d.pages, compose: base };
   if (layout.style) {
     if (kind === "facts" && (["list", "cards", "columns"] as string[]).includes(layout.style)) pages.facts = layout.style as typeof pages.facts;
     if (kind === "features" && (["list", "chips", "columns"] as string[]).includes(layout.style)) pages.features = layout.style as typeof pages.features;

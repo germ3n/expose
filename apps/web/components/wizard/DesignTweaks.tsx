@@ -26,7 +26,7 @@ const CHOICES = [
   ["frame", "frame_density", "frame", "density", ["airy", "regular", "tight"]],
   ["frame", "frame_image", "frame", "image", ["flush", "inset"]],
   ["frame", "frame_background", "frame", "background", ["paper", "panel"]],
-  ["families", "pages_compose", "pages", "compose", ["hero", "split", "statement"]],
+  ["families", "pages_compose", "pages", "compose", ["hero", "split", "statement", "overlay"]],
   ["families", "pages_rhythm", "pages", "rhythm", ["dense", "paced", "editorial"]],
   ["families", "pages_facts", "pages", "facts", ["list", "cards", "columns"]],
   ["families", "pages_features", "pages", "features", ["list", "chips", "columns"]],

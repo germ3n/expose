@@ -42,7 +42,7 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: "common" });
 
   return (
-    <html lang={locale} className={fontVariables}>
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body className="min-h-dvh bg-background font-sans text-foreground">
         <a
           href="#main"

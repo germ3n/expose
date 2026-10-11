@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { useMe } from "@/lib/queries";
 import { Logo } from "./Logo";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 import { LinkButton } from "./LinkButton";
 import { Button } from "@/components/ui/button";
 import {
@@ -68,6 +69,7 @@ export function AppHeader() {
             {t("createExpose")}
           </LinkButton>
           <LocaleSwitcher />
+          <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger
               render={

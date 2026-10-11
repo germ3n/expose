@@ -77,7 +77,7 @@ export function orderCss(pageId: string, order: string[] | undefined): string {
     .join("\n");
 }
 
-const COMPOSES = ["hero", "split", "statement"] as const;
+const COMPOSES = ["hero", "split", "statement", "overlay"] as const;
 const STYLES: Record<string, readonly string[]> = {
   facts: ["list", "cards", "columns"],
   features: ["list", "chips", "columns"],
@@ -85,9 +85,10 @@ const STYLES: Record<string, readonly string[]> = {
 };
 const PHOTO_PAGES = new Set(["facts", "description", "features"]);
 
-/** Which page families a page may use: all in a split document, otherwise hero/statement (the title size stays right). */
+/** Which page families a page may use: all in a split or overlay document, otherwise hero/statement (the title size stays right). */
 export function allowedComposes(docCompose: string): readonly string[] {
-  return docCompose === "split" ? COMPOSES : ["hero", "statement"];
+  // split and overlay documents have the smaller page titles, so every family fits them
+  return docCompose === "split" || docCompose === "overlay" ? COMPOSES : ["hero", "statement"];
 }
 
 /**

@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { useMe } from "@/lib/queries";
 import { Logo } from "@/components/common/Logo";
 import { LocaleSwitcher } from "@/components/common/LocaleSwitcher";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -56,6 +57,7 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <LocaleSwitcher className="hidden sm:inline-flex" />
+          <ThemeToggle />
           <Link
             href={signedIn ? "/dashboard" : "/login"}
             className="hidden rounded-md px-3 py-1.5 text-sm font-medium hover:bg-neutral-50 sm:block"

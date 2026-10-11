@@ -93,7 +93,7 @@ export function designCssVars(d: DesignSpec): CSSProperties {
     "--d-h2": `${(pt * lerp(1.2, 1.45, t)).toFixed(2)}pt`,
     "--d-stat": `${(pt * lerp(1.9, 2.7, t)).toFixed(2)}pt`,
     // the split page family has a ~100 mm text column: its titles are a little smaller, on every page alike
-    "--d-title": `${(pt * lerp(2.35, 3.35, t) * (d.pages.compose === "split" ? 0.82 : 1)).toFixed(2)}pt`,
+    "--d-title": `${(pt * lerp(2.35, 3.35, t) * (d.pages.compose === "split" || d.pages.compose === "overlay" ? 0.82 : 1)).toFixed(2)}pt`,
     "--d-price": `${(pt * lerp(2.7, 4.0, t)).toFixed(2)}pt`,
     "--d-cover": `${(pt * lerp(4.4, 6.6, t)).toFixed(2)}pt`,
     "--d-weight": String(d.type.weight),

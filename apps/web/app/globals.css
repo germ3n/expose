@@ -52,6 +52,46 @@
   --sidebar-ring: var(--focus-ring);
 }
 
+/*
+ * Dark mode: next-themes puts `.dark` on <html>. The neutral scale is mirrored (0 = page background, 950 = text), so every
+ * component that uses neutral-* or the semantic variables follows without per-component dark: classes. The brand accent
+ * (ziegel) stays; its light tints become dark tints. The exposé pages themselves are never themed (own colours).
+ */
+.dark {
+  color-scheme: dark;
+  --neutral-0: #0f1012;
+  --neutral-25: #131417;
+  --neutral-50: #17181b;
+  --neutral-100: #1e1f23;
+  --neutral-200: #2a2b31;
+  --neutral-300: #3c3d45;
+  --neutral-400: #5e5f69;
+  --neutral-500: #81828d;
+  --neutral-600: #a3a4ae;
+  --neutral-700: #c4c5cc;
+  --neutral-800: #dedfe3;
+  --neutral-900: #ededf0;
+  --neutral-950: #f6f6f8;
+  --sand-50: #1a1815;
+  --sand-100: #221f1a;
+  --sand-200: #302b23;
+  --sand-300: #4a4234;
+  --sand-400: #7c6d52;
+  --ziegel-50: #2a130c;
+  --ziegel-100: #3a1a10;
+  --ziegel-200: #5c2616;
+  --text-accent: var(--ziegel-400);
+  --color-success: #3ccb7f;
+  --color-success-bg: #10261a;
+  --color-warning: #f59e0b;
+  --color-warning-bg: #2b1f0c;
+  --color-error: #f87171;
+  --color-error-bg: #2d1414;
+  --color-info: #6ea0f7;
+  --color-info-bg: #101c33;
+  --shadow-page: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+}
+
 @theme inline {
   --font-sans: var(--font-text);
   --font-heading: var(--font-display);

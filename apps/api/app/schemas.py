@@ -138,7 +138,7 @@ class DesignPages(BaseModel):
     model_config = ConfigDict(extra="forbid")
     # photo-led pages (facts / description / features): hero = photo band under the title, split = photo column,
     # statement = type-led with a large lead
-    compose: Literal["hero", "split", "statement"] = "hero"
+    compose: Literal["hero", "split", "statement", "overlay"] = "hero"
     rhythm: Literal["dense", "paced", "editorial"] = "dense"  # extra statement / photo / opener pages
     facts: Literal["list", "cards", "columns"] = "list"
     features: Literal["list", "chips", "columns"] = "list"
@@ -157,7 +157,7 @@ class DesignLayout(BaseModel):
     """A hand- or auto-made change to one page's layout, always within the document's own design vocabulary."""
 
     model_config = ConfigDict(extra="forbid")
-    compose: Literal["hero", "split", "statement"] | None = None  # page family of this page only
+    compose: Literal["hero", "split", "statement", "overlay"] | None = None  # page family of this page only
     style: Literal["list", "cards", "columns", "chips", "grid", "mosaic", "strip"] | None = None  # facts/features/gallery
     order: list[str] = Field(default_factory=list, max_length=12)  # block keys, top to bottom
 

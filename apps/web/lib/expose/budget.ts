@@ -9,6 +9,10 @@ const PT_MM = 0.3528;
 const GAPS = { airy: 6.5, regular: 5, tight: 3.8 } as const;
 const MIN_COL = { text: 66, fact: 46, feature: 48 };
 
+/** Overlay page family: the photo strip right of the text panel and the free height below the text (slanted edge). */
+export const OVERLAY_RIGHT_MM = 80;
+export const OVERLAY_BOTTOM_MM = 76;
+
 export interface Budget {
   /** Height of the body area (between running head and foot), mm. */
   body: number;
@@ -25,10 +29,12 @@ export function budgetOf(d: DesignSpec): Budget {
   const m = d.frame.margin_mm;
   const gap = GAPS[d.frame.density];
   const compose = d.pages.compose;
-  const width = compose === "split" ? 210 - 2 * m - 66 - gap : 210 - 2 * m;
+  // overlay: the text sits on the left panel (OVERLAY_RIGHT_MM of the page stay photo) and ends above its slanted edge
+  const width = compose === "split" ? 210 - 2 * m - 66 - gap : compose === "overlay" ? 210 - m - OVERLAY_RIGHT_MM : 210 - 2 * m;
   const photo = compose === "hero" ? (d.frame.image === "inset" ? 64 : 70) + gap : compose === "statement" ? 56 + gap : 0;
-  const titlePt = d.type.body_pt * (2.35 + ((d.type.scale - 1.16) / 0.32) * 1.0) * (compose === "split" ? 0.82 : 1);
-  return { body: 297 - 2 * m - 26, width, gap, title: 6 + titlePt * PT_MM * 1.08 + gap, photo };
+  const titlePt = d.type.body_pt * (2.35 + ((d.type.scale - 1.16) / 0.32) * 1.0) * (compose === "split" || compose === "overlay" ? 0.82 : 1);
+  const body = compose === "overlay" ? 297 - m - OVERLAY_BOTTOM_MM - 26 : 297 - 2 * m - 26;
+  return { body, width, gap, title: 6 + titlePt * PT_MM * 1.08 + gap, photo };
 }
 
 const cols = (width: number, gap: number, min: number) => Math.max(1, Math.floor((width + gap) / (min + gap)));

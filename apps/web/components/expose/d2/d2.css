@@ -319,6 +319,64 @@
   max-height: 135mm;
 }
 
+/* overlay: the photo is the page; the text sits on a light angled panel, a dark triangle carries the page number.
+   Sizes mirror OVERLAY_RIGHT_MM / OVERLAY_BOTTOM_MM in lib/expose/budget.ts (text column and free height). */
+.x2-bg,
+.x2-shape {
+  display: none;
+}
+.x2-page[data-compose="overlay"] .x2-bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 0;
+}
+.x2-page[data-compose="overlay"] .x2-shape {
+  display: block;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+.x2-page[data-compose="overlay"] .x2-shape-a {
+  top: 0;
+  left: 0;
+  width: 136mm;
+  height: 297mm;
+  background: color-mix(in srgb, var(--d-surface) 91%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+}
+.x2-page[data-compose="overlay"] .x2-shape-b {
+  right: 20mm;
+  bottom: 0;
+  width: 86mm;
+  height: 187mm;
+  background: color-mix(in srgb, var(--d-dark) 84%, transparent);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.x2-page[data-compose="overlay"] {
+  padding-right: 80mm;
+  padding-bottom: 76mm;
+}
+.x2-page[data-compose="overlay"] .x2-device {
+  display: none;
+}
+.x2-page[data-compose="overlay"] .x2-head span:last-child {
+  display: none;
+}
+.x2-page[data-compose="overlay"] .x2-foot {
+  position: absolute;
+  right: var(--d-m);
+  bottom: var(--d-m);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--d-on-dark);
+}
+.x2-page[data-compose="overlay"] .x2-foot span:first-child {
+  display: none;
+}
+
 /* ---------- text ---------- */
 .x2-lead {
   font-family: var(--x-font-heading);

@@ -3,6 +3,7 @@ import type { ExposeModel, PageKind } from "@/lib/expose/model";
 import { designDataAttrs } from "@/lib/expose/design";
 import { offsetCss, orderCss } from "@/lib/expose/arrange";
 import { Watermark } from "../Watermark";
+import { pageDesign } from "./helpers";
 
 /**
  * One A4 page of a generated design: running head, body (flex column), running foot and the repeating device.
@@ -17,6 +18,7 @@ export function Frame({
   label,
   tone,
   side,
+  backdrop,
   chrome = true,
   raw,
   extra,
@@ -33,6 +35,8 @@ export function Frame({
   tone?: "dark";
   /** Photo column for the split page family. */
   side?: ReactNode;
+  /** Full-bleed photo and panels behind the page (overlay page family). */
+  backdrop?: ReactNode;
   /** false: no running head / foot / device (the cover). */
   chrome?: boolean;
   /** Children are placed directly on the page instead of in the body (full-bleed pages). */
@@ -50,18 +54,19 @@ export function Frame({
     kind === "facts" ? "data-facts" : kind === "features" ? "data-features" : kind === "gallery" ? "data-gallery" : null;
   const attrs: Record<string, string | undefined> = {
     ...designDataAttrs(d),
+    "data-compose": pageDesign(model, pageNo).pages.compose,
     "data-kind": kind,
     "data-pid": pageId,
     "data-page": String(pageNo),
     "data-tone": tone,
     "data-side": side ? "yes" : undefined,
-    ...(layout?.compose ? { "data-compose": layout.compose } : {}),
     ...(styleAttr && layout?.style ? { [styleAttr]: layout.style } : {}),
     ...extra,
   };
   return (
     <section className="x2-page" {...attrs} style={{ "--x-layout": "d2" } as CSSProperties}>
       {moved ? <style>{moved}</style> : null}
+      {backdrop}
       {chrome ? <div className="x2-device" aria-hidden="true" /> : null}
       {side}
       {chrome ? (

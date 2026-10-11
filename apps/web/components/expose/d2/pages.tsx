@@ -86,7 +86,7 @@ export function Facts({ model, pageNo, total, watermark }: Common) {
   const pd = pageDesign(model, pageNo);
   const b = budgetOf(pd);
   const need = factsNeed(pd, b, { facts: rest.length, stats: stats.length, price: !!model.price });
-  const photo = need + b.photo > b.body ? null : pickPhoto(model, pageNo);
+  const photo = pd.pages.compose !== "overlay" && need + b.photo > b.body ? null : pickPhoto(model, pageNo);
   return (
     <ContentPage
       model={model}
@@ -128,7 +128,8 @@ export function Description({ model, pageNo, total, watermark, text, part }: Com
   const { lead, body } = leadAndBody(text);
   const pd = pageDesign(model, pageNo);
   const b = budgetOf(pd);
-  const photoOk = part === 0 && text.length <= descriptionCapacity(pd, b, true);
+  // overlay pages always carry their photo: it is the page background, not a block that competes for room
+  const photoOk = pd.pages.compose === "overlay" || (part === 0 && text.length <= descriptionCapacity(pd, b, true));
   return (
     <ContentPage
       model={model}
@@ -163,7 +164,7 @@ export function Features({ model, pageNo, total, watermark }: Common) {
   const pd = pageDesign(model, pageNo);
   const b = budgetOf(pd);
   const need = featuresNeed(pd, b, model.features, model.extra.length);
-  const photo = need + b.photo > b.body ? null : pickPhoto(model, pageNo + 2);
+  const photo = pd.pages.compose !== "overlay" && need + b.photo > b.body ? null : pickPhoto(model, pageNo + 2);
   return (
     <ContentPage
       model={model}

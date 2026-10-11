@@ -380,7 +380,7 @@ def _upgrade_v1(d: dict) -> dict:
         },
         "cover": {"variant": cover, "tone": cov.get("tone", "dark"), "align": cov.get("align", "left")},
         "pages": {
-            "compose": pg.get("compose") if pg.get("compose") in ("hero", "split", "statement") else "hero",
+            "compose": pg.get("compose") if pg.get("compose") in ("hero", "split", "statement", "overlay") else "hero",
             "rhythm": pg.get("rhythm", "dense"),
             "facts": {"cards": "cards", "columns": "columns"}.get(d.get("facts"), "list"),
             "features": {"chips": "chips", "columns": "columns"}.get(pg.get("features"), "list"),
@@ -462,7 +462,7 @@ _BLOCK = re.compile(r"^[a-z0-9]{2,14}$")
 
 _ALWAYS_SHOWN = {"cover", "contact", "legal"}  # the cover, the contact page and the legal notes cannot be hidden
 _STYLES = {"list", "cards", "columns", "chips", "grid", "mosaic", "strip"}
-_COMPOSES = {"hero", "split", "statement"}
+_COMPOSES = {"hero", "split", "statement", "overlay"}
 
 
 def _clean_arrange(raw: Any) -> dict | None:

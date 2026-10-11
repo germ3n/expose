@@ -1,6 +1,8 @@
 {
   "common": {
     "skipToContent": "Skip to content",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode",
     "consent": {
       "title": "Cookies",
       "text": "We use Google Analytics to understand how the site is used. It only runs if you accept.",
@@ -726,7 +728,8 @@
           "pages_compose": {
             "hero": "Photo band",
             "split": "Photo column",
-            "statement": "Type-led"
+            "statement": "Type-led",
+            "overlay": "Photo with panels"
           },
           "pages_rhythm": {
             "dense": "Dense",

@@ -129,7 +129,7 @@ export const AUTH_CARDS: AuthCard[] = [
     },
   },
   {
-    design: "botanic",
+    design: "slate",
     kind: "facts",
     photos: [],
     data: {

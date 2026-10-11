@@ -27,7 +27,7 @@ def test_designs_are_unique_not_presets():
     assert len({design.fingerprint(s) for s in specs}) >= 396
     assert {s.frame.device for s in specs} == {"none", "bar", "edge", "corner", "frame", "dots"}
     assert {s.cover.variant for s in specs} == {"bleed", "split", "band", "frame", "type"}
-    assert {s.pages.compose for s in specs} == {"hero", "split", "statement"}
+    assert {s.pages.compose for s in specs} == {"hero", "split", "statement", "overlay"}
     assert {s.pages.rhythm for s in specs} == {"dense", "paced", "editorial"}
     assert {s.frame.title for s in specs} == {"plain", "rule", "tag", "number", "bar"}
     assert {s.pages.facts for s in specs} == {"list", "cards", "columns"}
@@ -381,3 +381,12 @@ def test_twelve_options_are_distinct_and_cheap(client, user, seeded):
     assert len({o["cover"]["variant"] for o in opts}) >= 4
     assert time.time() - t0 < 2.0
     assert client.post(f"/api/exposes/{e['id']}/design/options", json={"count": 13}).status_code == 422
+
+
+def test_overlay_page_family_survives_repair():
+    spec = design.generate_procedural("overlay-check", BRIEFS[0]).model_dump(mode="json")
+    spec["pages"]["compose"] = "overlay"
+    spec["arrange"] = {"layouts": {"facts": {"compose": "overlay", "style": "list", "order": []}}}
+    got = design.repair(spec).model_dump(mode="json")
+    assert got["pages"]["compose"] == "overlay"
+    assert got["arrange"]["layouts"]["facts"]["compose"] == "overlay"

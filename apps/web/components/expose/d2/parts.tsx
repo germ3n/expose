@@ -74,6 +74,17 @@ export function ContentPage({
       watermark={watermark}
       label={label}
       side={compose === "split" && photo ? <Ph src={photo} className="x2-side" /> : null}
+      backdrop={
+        compose === "overlay" ? (
+          <>
+            <div className="x2-photo x2-bg" aria-hidden="true">
+              <Photo src={photo} />
+            </div>
+            <div className="x2-shape x2-shape-a" aria-hidden="true" />
+            <div className="x2-shape x2-shape-b" aria-hidden="true" />
+          </>
+        ) : null
+      }
     >
       <TitleBlock eyebrow={eyebrow} title={title} no={no} />
       {compose === "hero" && photo ? <Ph src={photo} className="x2-band" /> : null}

@@ -228,7 +228,7 @@ puts its title in the same place at the same size.
 | frame | `radius_mm` 0-4 | one corner radius everywhere |
 | cover | `variant` | bleed (full photo, text on a scrim), split (panel left, photo right), band (photo above, panel below), frame (framed photo on paper), type (large type, photo block) |
 | cover | `tone` dark/paper/accent/panel, `align` left/center | |
-| pages | `compose` | hero (photo band under the title), split (photo column beside the text), statement (type-led, large lead): the page family of facts, description and features |
+| pages | `compose` | hero (photo band under the title), split (photo column beside the text), statement (type-led, large lead), overlay (full-bleed photo with angled translucent panels carrying the text; suits angular, graphic or corporate designs): the page family of facts, description and features |
 | pages | `rhythm` | dense, paced, editorial: paced adds a statement page and full-bleed photo pages, editorial also adds chapter openers |
 | pages | `facts` | list, cards, columns |
 | pages | `features` | list, chips, columns |
@@ -265,7 +265,7 @@ the palette, so that everything belongs together. You may bend a family, but not
 
 Coupling rules the app also enforces when it scores a design:
 - the cover agrees with the device (a frame device wants a frame cover; no device wants bleed, frame or band);
-- the page-title style follows the page family (statement: number or tag; split: bar or number; hero: rule or number);
+- the page-title style follows the page family (statement: number or tag; split or overlay: bar or number; hero: rule or number);
 - one corner radius, one divider style and one device everywhere.
 
 ### How to compose a design

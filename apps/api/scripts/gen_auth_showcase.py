@@ -10,18 +10,43 @@ from pathlib import Path
 
 from app.services import design
 
-FAMILIES = ["nocturne", "gallery", "heritage", "graphic", "coastal", "swiss", "editorial", "botanic"]
+# family -> (target accent hue in degrees, page family the design must use or None). The hues are spread over the
+# whole colour wheel so the cards do not look alike; two cards use the photo-with-panels page family.
+CARDS = {
+    "nocturne": (45, None),
+    "gallery": (135, None),
+    "heritage": (355, None),
+    "graphic": (280, "overlay"),
+    "coastal": (190, None),
+    "swiss": (20, "overlay"),
+    "editorial": (320, None),
+    "slate": (225, None),
+}
+FAMILIES = list(CARDS)
 BRIEF = {"property_type": "apartment", "price": 780000, "marketing": "sale"}
 OUT = Path(__file__).resolve().parents[2] / "web" / "lib" / "demo" / "auth-designs.ts"
 
 
+def _hue_gap(a: float, b: float) -> float:
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
+
+
 def find(family: str) -> dict:
-    for n in range(1, 2000):
+    """The seed of this family whose accent colour is closest to the card's target hue (first seed wins ties)."""
+    target, compose = CARDS[family]
+    best, best_gap = None, 1e9
+    for n in range(1, 1500):
         seed = f"auth-{family}-{n}"
         spec = design.generate_procedural(seed, BRIEF)
-        if spec.concept == family:
-            return spec.model_dump(mode="json")
-    raise SystemExit(f"no seed found for {family}")
+        if spec.concept != family or (compose and spec.pages.compose != compose):
+            continue
+        gap = _hue_gap(design._hue(spec.palette.accent), target)
+        if gap < best_gap:
+            best, best_gap = spec, gap
+    if best is None:
+        raise SystemExit(f"no seed found for {family}")
+    return best.model_dump(mode="json")
 
 
 def main() -> None:
@@ -39,7 +64,8 @@ def main() -> None:
     OUT.write_text("\n".join(lines))
     for f in FAMILIES:
         d = designs[f]
-        print(f, d["seed"], d["type"]["heading"], d["palette"]["dark"], d["cover"]["variant"])
+        print(f, d["seed"], d["type"]["heading"], "accent", d["palette"]["accent"], "dark", d["palette"]["dark"],
+              d["cover"]["variant"], d["pages"]["compose"])
     print("wrote", OUT)
 
 

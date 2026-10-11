@@ -44,7 +44,7 @@ export interface Palette {
 
 /** Layout change of one page, within the document's own design vocabulary. */
 export interface PageLayout {
-  compose?: "hero" | "split" | "statement" | null;
+  compose?: "hero" | "split" | "statement" | "overlay" | null;
   style?: "list" | "cards" | "columns" | "chips" | "grid" | "mosaic" | "strip" | null;
   /** Block keys, top to bottom. */
   order?: string[];
@@ -97,7 +97,7 @@ export interface DesignSpec {
     mark: boolean;
   };
   pages: {
-    compose: "hero" | "split" | "statement";
+    compose: "hero" | "split" | "statement" | "overlay";
     rhythm: "dense" | "paced" | "editorial";
     facts: "list" | "cards" | "columns";
     features: "list" | "chips" | "columns";

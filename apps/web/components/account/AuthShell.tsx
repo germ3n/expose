@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { LocaleSwitcher } from "@/components/common/LocaleSwitcher";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { AuthShowcase } from "./AuthShowcase";
 
 /** Two-column frame for login/register: form on the left, product promise on the right. */
@@ -14,7 +15,10 @@ export async function AuthShell({ children }: { children: ReactNode }) {
       <div className="flex flex-col px-5 py-6 sm:px-10">
         <div className="flex items-center justify-between">
           <Logo />
-          <LocaleSwitcher />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <LocaleSwitcher />
+          </div>
         </div>
         <main id="main" className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 py-10">
           {children}
