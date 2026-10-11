@@ -32,6 +32,12 @@
   page-break-after: always;
   break-after: page;
 }
+/* no page break after the last page (it printed as a blank trailing page), and none on screen */
+.x2-page:last-child,
+.xp-doc[data-mode="screen"] .x2-page {
+  page-break-after: auto;
+  break-after: auto;
+}
 .x2-page *,
 .x2-page *::before,
 .x2-page *::after {

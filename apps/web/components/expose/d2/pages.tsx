@@ -69,9 +69,11 @@ export function Cover({ model, pageNo, total, watermark }: Common) {
             ) : null}
           </div>
         </div>
-        <div className="x2-c-mark" data-b="mark">
-          <BrokerMark brand={model.brand} />
-        </div>
+        {d.cover.mark !== false && (model.brand.logoUrl || model.brand.company || model.brand.name) ? (
+          <div className="x2-c-mark" data-b="mark">
+            <BrokerMark brand={model.brand} />
+          </div>
+        ) : null}
       </div>
     </Frame>
   );

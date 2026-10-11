@@ -129,6 +129,7 @@ class DesignCover(BaseModel):
     variant: Literal["bleed", "split", "band", "frame", "type"] = "bleed"
     tone: Literal["dark", "paper", "accent", "panel"] = "dark"
     align: Literal["left", "center"] = "left"
+    mark: bool = True  # show the broker's logo / name on the cover
 
 
 class DesignPages(BaseModel):

@@ -93,6 +93,8 @@ export interface DesignSpec {
     variant: "bleed" | "split" | "band" | "frame" | "type";
     tone: "dark" | "paper" | "accent" | "panel";
     align: "left" | "center";
+    /** Show the broker's logo / name on the cover. */
+    mark: boolean;
   };
   pages: {
     compose: "hero" | "split" | "statement";

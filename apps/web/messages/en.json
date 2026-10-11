@@ -666,6 +666,7 @@
           "pages_facts": "Facts",
           "pages_features": "Amenities",
           "pages_gallery": "Gallery",
+          "cover_mark": "Show logo / company name on the cover",
           "cover_variant": "Cover layout",
           "cover_tone": "Cover colour",
           "cover_align": "Alignment"

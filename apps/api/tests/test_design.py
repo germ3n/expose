@@ -357,3 +357,12 @@ def test_hidden_pages_and_page_layouts_are_cleaned():
     assert set(arr.layouts) == {"facts", "gallery"}
     assert arr.layouts["facts"].order == ["stats", "price"] and arr.layouts["facts"].compose == "split"
     assert arr.layouts["gallery"].compose is None and arr.layouts["gallery"].style == "mosaic"
+
+
+def test_cover_mark_is_a_choice_that_defaults_to_shown():
+    raw = design.generate_procedural("mark").model_dump(mode="json")
+    assert raw["cover"]["mark"] is True
+    raw["cover"]["mark"] = False
+    assert design.repair(raw).cover.mark is False
+    del raw["cover"]["mark"]  # stored designs from before the option
+    assert design.repair(raw).cover.mark is True

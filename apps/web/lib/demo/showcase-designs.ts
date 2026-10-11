@@ -53,7 +53,8 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "cover": {
         "variant": "frame",
         "tone": "paper",
-        "align": "left"
+        "align": "left",
+        "mark": true
       },
       "pages": {
         "compose": "hero",
@@ -106,7 +107,8 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "cover": {
         "variant": "bleed",
         "tone": "dark",
-        "align": "left"
+        "align": "left",
+        "mark": true
       },
       "pages": {
         "compose": "hero",
@@ -159,7 +161,8 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "cover": {
         "variant": "band",
         "tone": "dark",
-        "align": "left"
+        "align": "left",
+        "mark": true
       },
       "pages": {
         "compose": "statement",
@@ -212,7 +215,8 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "cover": {
         "variant": "frame",
         "tone": "paper",
-        "align": "left"
+        "align": "left",
+        "mark": true
       },
       "pages": {
         "compose": "statement",
@@ -265,7 +269,8 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "cover": {
         "variant": "bleed",
         "tone": "dark",
-        "align": "left"
+        "align": "left",
+        "mark": true
       },
       "pages": {
         "compose": "hero",
@@ -318,7 +323,8 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "cover": {
         "variant": "bleed",
         "tone": "dark",
-        "align": "left"
+        "align": "left",
+        "mark": true
       },
       "pages": {
         "compose": "split",

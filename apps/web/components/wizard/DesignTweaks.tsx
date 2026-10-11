@@ -282,6 +282,16 @@ export function DesignTweaks({
               ) : null}
             </div>
           ) : null}
+          {g === "cover" ? (
+            <label className="flex items-center gap-3 text-[13px] font-medium">
+              <Switch
+                checked={design.cover.mark !== false}
+                disabled={disabled}
+                onCheckedChange={(v) => onChange({ ...design, cover: { ...design.cover, mark: v } })}
+              />
+              {t("fields.cover_mark")}
+            </label>
+          ) : null}
           <div className="grid gap-4 sm:grid-cols-2">
             {CHOICES.filter((c) => c[0] === g).map(([, id, path, key, values]) => (
               <Choice

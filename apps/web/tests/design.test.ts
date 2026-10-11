@@ -14,7 +14,7 @@ const spec: DesignSpec = {
   palette: { ink: "#222B2B", paper: "#FFFFFF", panel: "#E8ECEC", accent: "#2F6F73", dark: "#1F3A3D" },
   type: { heading: "fira-condensed", body: "inter", scale: 1.3, weight: 500, case: "upper", tracking: 0.04, body_pt: 9.5, leading: 1.5, italic: false },
   frame: { margin_mm: 16, head: "rule", foot: "number", title: "number", device: "bar", device_tone: "accent", device_size: 0.6, background: "paper", density: "regular", image: "flush", radius_mm: 0 },
-  cover: { variant: "split", tone: "dark", align: "left" },
+  cover: { variant: "split", tone: "dark", align: "left", mark: true },
   pages: { compose: "hero", rhythm: "dense", facts: "list", features: "list", gallery: "grid" },
 };
 
