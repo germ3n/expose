@@ -10,10 +10,10 @@ export function absoluteUrl(locale: Locale, path = ""): string {
 }
 
 /** hreflang alternates for a locale-less path (relative; resolved against metadataBase). */
-export function languageAlternates(path = ""): Record<string, string> {
+export function languageAlternates(path = "", only: readonly Locale[] = locales): Record<string, string> {
   const languages: Record<string, string> = {};
-  for (const l of locales) languages[l] = `/${l}${path}`;
-  languages["x-default"] = `/de${path}`;
+  for (const l of only) languages[l] = `/${l}${path}`;
+  languages["x-default"] = `/${only.includes("de") ? "de" : only[0]}${path}`;
   return languages;
 }
 
@@ -30,20 +30,22 @@ export function localizedMetadata(opts: {
   description: string;
   noindex?: boolean;
   absoluteTitle?: boolean;
+  /** Locales this page exists in (default: all). The others are left out of hreflang and og:locale:alternate. */
+  only?: readonly Locale[];
 }): Metadata {
   const path = opts.path ?? "";
   return {
     metadataBase: new URL(siteConfig.domain),
     title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
-    alternates: { canonical: `/${opts.locale}${path}`, languages: languageAlternates(path) },
+    alternates: { canonical: `/${opts.locale}${path}`, languages: languageAlternates(path, opts.only) },
     openGraph: {
       title: opts.title,
       description: opts.description,
       url: `/${opts.locale}${path}`,
       siteName: siteConfig.name,
       locale: OG_LOCALE[opts.locale],
-      alternateLocale: locales.filter((l) => l !== opts.locale).map((l) => OG_LOCALE[l]),
+      alternateLocale: (opts.only ?? locales).filter((l) => l !== opts.locale).map((l) => OG_LOCALE[l]),
       type: "website",
       images: [{ url: `/${opts.locale}/opengraph-image`, width: 1200, height: 630, alt: siteConfig.name }],
     },

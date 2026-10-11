@@ -85,3 +85,22 @@ export function breadcrumbs(locale: Locale, trail: { name: string; path: string 
     })),
   };
 }
+
+/** Guide article: publisher is the organization from siteGraph(). */
+export function article(
+  locale: Locale,
+  a: { path: string; title: string; description: string; datePublished: string; dateModified: string },
+): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    inLanguage: locale,
+    mainEntityOfPage: absoluteUrl(locale, a.path),
+    datePublished: a.datePublished,
+    dateModified: a.dateModified,
+    author: { "@id": `${site()}/#organization` },
+    publisher: { "@id": `${site()}/#organization` },
+  };
+}

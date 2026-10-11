@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CookieSettingsButton } from "@/components/common/Analytics";
 import { Logo } from "@/components/common/Logo";
@@ -11,6 +11,7 @@ export function SiteFooter() {
   const t = useTranslations("footer");
   const tn = useTranslations("nav");
   const tl = useTranslations("legal");
+  const locale = useLocale();
   return (
     <footer className="border-t border-border py-14 text-sm text-neutral-600">
       <div className="mx-auto grid w-full max-w-[var(--container-max)] gap-10 px-5 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
@@ -26,6 +27,10 @@ export function SiteFooter() {
             <li><Link href="/examples" className="hover:text-neutral-950">{tn("examples")}</Link></li>
             <li><Link href="/#pricing" className="hover:text-neutral-950">{tn("pricing")}</Link></li>
             <li><Link href="/#faq" className="hover:text-neutral-950">{tn("faq")}</Link></li>
+            {/* the guide exists in German only */}
+            {locale === "de" ? (
+              <li><Link href="/ratgeber/expose-erstellen" className="hover:text-neutral-950">Ratgeber: Exposé erstellen</Link></li>
+            ) : null}
           </ul>
         </nav>
         <nav aria-label={t("legal")}>
