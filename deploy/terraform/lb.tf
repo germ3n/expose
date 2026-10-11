@@ -74,8 +74,15 @@ resource "google_compute_backend_service" "backend" {
 }
 
 resource "google_compute_url_map" "https" {
-  name            = "expose-https"
-  default_service = google_compute_backend_service.backend["web"].id
+  name = "expose-https"
+
+  # Requests that do not carry our hostname (internet scanners probing the bare IP, WebSocket probes, ...) are
+  # redirected to the domain instead of reaching Cloud Run, where they would hold a request slot until the timeout.
+  default_url_redirect {
+    host_redirect  = var.domain
+    https_redirect = true
+    strip_query    = true
+  }
 
   host_rule {
     hosts        = [var.domain]
