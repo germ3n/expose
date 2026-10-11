@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { Logo } from "@/components/common/Logo";
+import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("common");
-  return { title: t("notFoundTitle"), robots: { index: false } };
-}
+export const metadata: Metadata = { title: "404 · expose.ai", robots: { index: false } };
 
-/** 404 inside a locale: translated, with a way back (the default Next page is English). */
-export default async function NotFound() {
-  const t = await getTranslations("common");
+/**
+ * 404 inside a locale segment. Deliberately static and language-neutral: this page also renders for paths whose
+ * first segment is no locale at all (/llms.txt, /foo.bar), where there is no request locale to translate with, and a
+ * translation lookup there turned the 404 into a 500.
+ */
+export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-5 text-center">
-      <Logo />
-      <h1 className="text-3xl tracking-[-0.02em]">{t("notFoundTitle")}</h1>
-      <p className="text-muted-foreground">{t("notFoundText")}</p>
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-5 px-5 text-center">
+      <p className="font-mono text-sm text-muted-foreground">404</p>
+      <h1 className="text-3xl tracking-[-0.02em]">Seite nicht gefunden</h1>
+      <p className="text-muted-foreground">Page not found · Página no encontrada</p>
       <Link href="/" className={cn(buttonVariants({ size: "lg" }))}>
-        {t("notFoundHome")}
+        expose.ai
       </Link>
     </main>
   );

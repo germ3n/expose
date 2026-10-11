@@ -3,9 +3,6 @@
     "skipToContent": "Saltar al contenido",
     "themeToDark": "Cambiar al modo oscuro",
     "themeToLight": "Cambiar al modo claro",
-    "notFoundTitle": "Página no encontrada",
-    "notFoundText": "Esta página no existe (ya). Quizá le ayude la página de inicio.",
-    "notFoundHome": "Ir al inicio",
     "consent": {
       "title": "Cookies",
       "text": "Usamos Google Analytics para entender cómo se usa el sitio. Solo se activa si lo aceptas.",
