@@ -60,3 +60,16 @@ describe("hiding and re-laying out pages", () => {
     expect(loc.order).toHaveLength(3);
   });
 });
+
+describe("blocks of a page", () => {
+  it("lists the photo as a block only where the page family places it among the content", async () => {
+    const { blocksOf } = await import("@/components/expose/d2/helpers");
+    const { buildExposeModel } = await import("@/lib/expose/model");
+    const { sampleExpose, DEMO_BRAND } = await import("@/lib/demo/sample");
+    const m = buildExposeModel(sampleExpose({ language: "de" }), { brand: DEMO_BRAND });
+    expect(blocksOf(m, "facts", undefined, "hero")[0]).toBe("photo"); // the band sits under the title
+    expect(blocksOf(m, "facts", undefined, "statement").at(-1)).toBe("photo"); // it closes the page
+    expect(blocksOf(m, "facts", undefined, "split")).not.toContain("photo"); // it has its own column
+    expect(blocksOf(m, "legal", undefined, "hero")).not.toContain("photo");
+  });
+});

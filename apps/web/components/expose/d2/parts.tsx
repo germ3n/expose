@@ -77,7 +77,9 @@ export function ContentPage({
     >
       <TitleBlock eyebrow={eyebrow} title={title} no={no} />
       {compose === "hero" && photo ? <Ph src={photo} className="x2-band" /> : null}
-      <div className="x2-content" data-fill={fill}>{children}</div>
+      <div className="x2-content x2-flow" data-fill={fill}>
+        {children}
+      </div>
       {compose === "statement" && photo ? <Ph src={photo} className="x2-foot-photo" /> : null}
     </Frame>
   );

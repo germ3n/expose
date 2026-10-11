@@ -70,17 +70,23 @@ export function pageDesign(model: ExposeModel, pageNo: number): DesignSpec {
   return { ...d, pages };
 }
 
-/** The reorderable blocks a page of this kind really has (keys match `data-b`). */
-export function blocksOf(model: ExposeModel, kind: string, text?: string): string[] {
+/**
+ * The reorderable blocks a page of this kind really has (keys match `data-b`), in their default order.
+ * `compose` is the page family in effect: the photo is a block of the page only in the band (hero) and closing
+ * (statement) families; the split family has its own photo column.
+ */
+export function blocksOf(model: ExposeModel, kind: string, text?: string, compose?: string): string[] {
+  const photo = model.photoUrls.length > 0 && (compose === "hero" || compose === "statement");
+  const withPhoto = (blocks: string[]) => (!photo ? blocks : compose === "hero" ? ["photo", ...blocks] : [...blocks, "photo"]);
   switch (kind) {
     case "facts": {
       const { stats, rest } = pickStats(model);
-      return [model.price ? "price" : "", stats.length ? "stats" : "", rest.length ? "facts" : ""].filter(Boolean);
+      return withPhoto([model.price ? "price" : "", stats.length ? "stats" : "", rest.length ? "facts" : ""].filter(Boolean));
     }
     case "description":
-      return [text && leadAndBody(text).lead ? "lead" : "", "body"].filter(Boolean);
+      return withPhoto([text && leadAndBody(text).lead ? "lead" : "", "body"].filter(Boolean));
     case "features":
-      return [model.features.length ? "features" : "", model.extra.length ? "details" : ""].filter(Boolean);
+      return withPhoto([model.features.length ? "features" : "", model.extra.length ? "details" : ""].filter(Boolean));
     case "location":
       return [model.location ? "map" : "", model.locationText ? "body" : "", model.locationGroups.length ? "groups" : ""].filter(Boolean);
     case "legal":

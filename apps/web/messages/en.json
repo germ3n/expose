@@ -590,6 +590,7 @@
         "layout": "Page layout",
         "layoutDefault": "Document default",
         "blocks": {
+          "photo": "Photo",
           "price": "Price",
           "stats": "Key figures",
           "facts": "Facts",

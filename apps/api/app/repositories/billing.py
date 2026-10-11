@@ -37,7 +37,7 @@ def active_subscription(db: Session, user_id: str) -> Subscription | None:
     return db.scalar(
         select(Subscription)
         .where(Subscription.user_id == user_id, Subscription.status.in_(ACTIVE))
-        .order_by(Subscription.current_period_end.desc())
+        .order_by(Subscription.current_period_end.desc(), Subscription.stripe_subscription_id.desc())  # stable on ties
     )
 
 

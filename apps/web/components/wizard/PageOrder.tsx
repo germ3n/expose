@@ -61,7 +61,8 @@ export function PageOrder() {
   };
   const blocksFor = (i: number) => {
     const spec = model.pages[i];
-    return blocksOf(model, spec.kind, spec.kind === "description" ? spec.text : undefined);
+    const compose = arrange.layouts?.[ids[i]]?.compose ?? design.pages.compose;
+    return blocksOf(model, spec.kind, spec.kind === "description" ? spec.text : undefined, compose);
   };
   const orderedBlocks = (i: number) => {
     const blocks = blocksFor(i);

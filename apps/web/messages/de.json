@@ -590,6 +590,7 @@
         "layout": "Seitenlayout",
         "layoutDefault": "Wie das Dokument",
         "blocks": {
+          "photo": "Foto",
           "price": "Preis",
           "stats": "Kennzahlen",
           "facts": "Eckdaten",

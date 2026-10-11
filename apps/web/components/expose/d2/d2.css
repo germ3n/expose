@@ -1159,3 +1159,8 @@
 .x2-page[data-kind="legal"] .x2-body {
   gap: calc(var(--d-gap) * 1.2);
 }
+
+/* the blocks of a content page are flex items of the body itself, so a block order can place the photo among them */
+.x2-content.x2-flow {
+  display: contents;
+}

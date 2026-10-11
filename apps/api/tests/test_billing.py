@@ -239,6 +239,14 @@ def _spy(monkeypatch):
     return calls
 
 
+def _live_sub_id(user_id):
+    """The Stripe id of the user's subscription (the fake checkout generates it)."""
+    from app.models import Subscription
+
+    with get_sessionmaker()() as s:
+        return s.query(Subscription).filter_by(user_id=user_id).one().stripe_subscription_id
+
+
 def _change(client, plan, interval="month"):
     return client.post("/api/billing/change-plan", json={"plan": plan, "interval": interval})
 
@@ -274,11 +282,14 @@ def test_downgrade_waits_for_renewal_and_keeps_allowance(client, user, monkeypat
     assert r.json()["pending"] == {"name": "starter", "interval": "month"} and calls == ["schedule_subscription_change"]
     assert client.get("/api/auth/me").json()["plan"]["pending"]["name"] == "starter"
     # a plain renewal of the current plan leaves the pending change alone
+    # (events must carry the id of the subscription that exists; a made-up id creates a second row whose
+    # period end can tie with the real one and make the test order-dependent)
+    sid = _live_sub_id(user["id"])
     now = int(time.time())
-    post_event(client, _sub_event(user["id"], plan="pro", event_id="evt_same", start=now, end=now + 30 * 86400))
+    post_event(client, _sub_event(user["id"], plan="pro", sub_id=sid, event_id="evt_same", start=now, end=now + 30 * 86400))
     assert client.get("/api/auth/me").json()["plan"]["pending"] is not None
     # at the renewal Stripe switches the price: the new plan takes over and the allowance resets
-    post_event(client, _sub_event(user["id"], plan="starter", event_id="evt_renew", start=now + 100, end=now + 30 * 86400 + 100))
+    post_event(client, _sub_event(user["id"], plan="starter", sub_id=sid, event_id="evt_renew", start=now + 100, end=now + 30 * 86400 + 100))
     plan = client.get("/api/auth/me").json()["plan"]
     assert plan["name"] == "starter" and plan["quota_total"] == 2 and plan["quota_used"] == 0 and plan["pending"] is None
 
