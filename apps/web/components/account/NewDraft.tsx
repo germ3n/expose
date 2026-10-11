@@ -98,12 +98,10 @@ export function NewDraft({ style, design }: { style?: string; design?: string })
             setCreated(next);
             qc.setQueryData(qk.expose(created.id), next);
           }}
+          actions={
+            <Button onClick={() => router.replace(`/wizard/${created.id}/1`)}>{t("pickContinue")}</Button>
+          }
         />
-        <div>
-          <Button size="lg" onClick={() => router.replace(`/wizard/${created.id}/1`)}>
-            {t("pickContinue")}
-          </Button>
-        </div>
       </div>
     );
   }

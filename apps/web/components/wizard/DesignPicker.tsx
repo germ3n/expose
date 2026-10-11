@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Check, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
@@ -12,11 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/common/Spinner";
 import { cn } from "@/lib/utils";
 
-const OTHERS = 11;
+const OTHERS = 9;
 
 /**
- * Twelve designs to choose from: the exposé's current design plus eleven fresh procedural suggestions
- * (generating them takes about 50 ms). "New suggestions" replaces the eleven; the pick is stored immediately.
+ * Ten designs to choose from: the exposé's current design plus nine fresh procedural suggestions
+ * (generating them takes about 50 ms). "New suggestions" replaces the nine; the pick is stored immediately.
  */
 export function DesignPicker({
   expose,
@@ -24,12 +24,15 @@ export function DesignPicker({
   current,
   disabled,
   onSelected,
+  actions,
 }: {
   expose: Expose;
   brand?: Profile | null;
   current: DesignSpec | null;
   disabled?: boolean;
   onSelected?: (style: Style) => void;
+  /** Extra buttons shown on the same line as "New suggestions" (e.g. the wizard's continue button). */
+  actions?: ReactNode;
 }) {
   const t = useTranslations("wizard.design");
   const errMsg = useErrorMessage();
@@ -86,7 +89,7 @@ export function DesignPicker({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3" role="radiogroup" aria-label={t("pickerLabel")}>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="radiogroup" aria-label={t("pickerLabel")}>
         {cards.map((d) => {
           const isSelected = d.seed === selected?.seed;
           return (
@@ -136,11 +139,12 @@ export function DesignPicker({
             ))
           : null}
       </div>
-      <div>
+      <div className="flex flex-wrap items-center gap-3">
         <Button variant="outline" onClick={more} disabled={loading || disabled}>
           {loading ? <Spinner /> : <RefreshCw aria-hidden="true" />}
           {t("pickerMore")}
         </Button>
+        {actions}
       </div>
     </div>
   );
