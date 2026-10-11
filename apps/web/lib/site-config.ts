@@ -5,8 +5,8 @@
  */
 export const siteConfig = {
   name: "expose.ai",
-  /** Placeholder domain, see todo.md (APP_DOMAIN). */
-  domain: process.env.NEXT_PUBLIC_APP_URL ?? "https://example-expose.tld",
+  /** Public origin; set NEXT_PUBLIC_APP_URL at build time (deploy.sh passes the Terraform `domain`). */
+  domain: process.env.NEXT_PUBLIC_APP_URL ?? "https://expose-ai.app",
   showTrustBar: false,
   showTestimonials: false,
   showAnnouncement: false,

@@ -97,7 +97,7 @@ def test_google_mock_login_and_open_redirect_guard(client):
     r = client.get("/api/auth/google/callback?mock=1", follow_redirects=False)
     assert r.status_code == 302 and r.headers["location"].endswith("/de/dashboard")
     me = client.get("/api/auth/me").json()
-    assert me["email"] == "mock.google.user@example-expose.tld" and me["has_password"] is False
+    assert me["email"] == "mock.google.user@expose-ai.app" and me["has_password"] is False
 
     client.post("/api/auth/logout")
     client.get("/api/auth/google/start?next=//evil.example", follow_redirects=False)

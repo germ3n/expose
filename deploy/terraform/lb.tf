@@ -115,7 +115,7 @@ resource "google_compute_url_map" "https" {
       name = "www"
       default_url_redirect {
         host_redirect          = var.domain
-        https_redirect         = true
+        https_redirect         = false # the request already arrived over https
         redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
         strip_query            = false
       }
@@ -165,7 +165,9 @@ resource "google_compute_global_forwarding_rule" "https" {
 # http -> https
 resource "google_compute_url_map" "redirect" {
   name = "expose-http-redirect"
+  # straight to the canonical host, so http://www.<domain> needs one hop, not two
   default_url_redirect {
+    host_redirect          = var.domain
     https_redirect         = true
     redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
     strip_query            = false

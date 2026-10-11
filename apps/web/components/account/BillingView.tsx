@@ -177,7 +177,6 @@ export function BillingView() {
                 <PlanCard
                   key={p.name}
                   name={tp(`plans.${p.name}.name`)}
-                  audience={tp(`plans.${p.name}.audience`)}
                   price={price?.amount != null ? formatCurrency(price.amount / 100, price.currency, locale) : tp("tbd")}
                   priceNote={interval === "month" ? tp("perMonth") : tp("perYear")}
                   features={[

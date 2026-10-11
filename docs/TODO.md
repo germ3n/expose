@@ -13,7 +13,7 @@ Entscheidungen stehen in `tech.md` §16. Hier nur, was noch offen oder zu bauen 
 - [ ] **Rechtstexte** (Impressum, Datenschutz, AGB, Widerruf; Sprachfassungen DE/EN/ES).
 - [ ] **Firmendaten** für Rechnung, Impressum und Stripe (Name, Anschrift, USt-IdNr.).
 - [ ] **Mail-Dienst** und Absenderadresse. Wird spätestens für Bestätigung, Passwort-Reset und die Lösch-Erinnerungen gebraucht.
-- [ ] **Domain** (Platzhalter `example-expose.tld`, Konfiguration `APP_DOMAIN`): betrifft Google-OAuth-Redirect, Stripe-Webhook, E-Mail-Absender, Maps-Key, Cookies.
+- [ ] **Domain** (vorgesehen: `expose-ai.app`; bis dahin läuft die Seite auf `homepage.gs`; Konfiguration `APP_DOMAIN` bzw. Terraform `domain`): betrifft Google-OAuth-Redirect, Stripe-Webhook, E-Mail-Absender, Maps-Key, Cookies.
 - [ ] **Landingpage-Platzhalter** in `LANDINGPAGE.md` (Zielgruppen der Pläne).
 
 ## C. Infrastruktur

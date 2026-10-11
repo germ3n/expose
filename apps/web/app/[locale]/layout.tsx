@@ -17,7 +17,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) return {};
+  // unknown "locale" segments (e.g. /llms.txt) render the 404 page: keep the site base so no localhost URLs leak
+  if (!hasLocale(routing.locales, locale)) return { metadataBase: new URL(siteConfig.domain), robots: { index: false } };
   const t = await getTranslations({ locale, namespace: "meta" });
   // Site-wide defaults only. Canonical/hreflang/OG per page come from localizedMetadata() in each page,
   // so a page without its own metadata never canonicalizes to the home page.

@@ -7,6 +7,8 @@ export const routing = defineRouting({
   locales,
   defaultLocale: "de",
   localePrefix: "always",
+  // hreflang lives in the HTML and the sitemap (x-default = /de); the Link header would point x-default at "/"
+  alternateLinks: false,
 });
 
 export function isLocale(value: string | undefined | null): value is Locale {

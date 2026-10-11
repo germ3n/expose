@@ -11,7 +11,7 @@ from app.db import get_sessionmaker  # noqa: E402
 from app.models import Plan, Subscription, User, utcnow  # noqa: E402
 from app.security import hash_password  # noqa: E402
 
-EMAIL, PASSWORD = "demo@example-expose.tld", "demo1234"
+EMAIL, PASSWORD = "demo@expose-ai.app", "demo1234"
 DEMO_PLANS = {"starter": (5, 1900), "pro": (20, 4900), "ultra": (60, 9900)}  # demo values only, real prices are TBD
 
 with get_sessionmaker()() as db:

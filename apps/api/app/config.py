@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     db_pool_size: int = 5
 
     # --- domain / URLs -------------------------------------------------
-    app_domain: str = "example-expose.tld"
+    app_domain: str = "expose-ai.app"
     app_base_url: str = "http://localhost:3000"  # public URL of the web app (redirects, mail links)
     api_public_url: str = "http://localhost:8000"  # public URL of this API (OAuth callback)
     web_internal_url: str = "http://localhost:3000"  # used by the PDF renderer to open /render/{id}

@@ -8,9 +8,11 @@ const PATHS = ["", "/examples"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.domain.replace(/\/$/, "");
+  const lastModified = new Date(); // the sitemap is prerendered at build, so this is the deploy date
   return locales.flatMap((locale) =>
     PATHS.map((path) => ({
       url: absoluteUrl(locale, path),
+      lastModified,
       alternates: {
         languages: Object.fromEntries(Object.entries(languageAlternates(path)).map(([l, p]) => [l, `${base}${p}`])),
       },

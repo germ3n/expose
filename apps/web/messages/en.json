@@ -22,7 +22,7 @@
     "profileTitle": "Profile",
     "billingTitle": "Plan and invoices",
     "examplesTitle": "Example brochures",
-    "examplesDescription": "Four styles at a glance: minimal, elegant, premium and modern. Shown with sample data."
+    "examplesDescription": "Six design directions at a glance, from minimal to bold. Shown with sample data."
   },
   "locales": {
     "label": "Choose language",
@@ -288,9 +288,9 @@
       "cta": "Create brochure"
     },
     "plans": {
-      "starter": { "name": "Starter", "audience": "Target group to follow" },
-      "pro": { "name": "Pro", "audience": "Target group to follow" },
-      "ultra": { "name": "Ultra", "audience": "Target group to follow" }
+      "starter": { "name": "Starter" },
+      "pro": { "name": "Pro" },
+      "ultra": { "name": "Ultra" }
     }
   },
   "billing": {
@@ -879,7 +879,7 @@
       "subtitle": "Simply upload your PDF with the property data. expose.ai reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding. You see every step live.",
       "ctaPrimary": "Create brochure now",
       "ctaSecondary": "View examples",
-      "micro1": "Start for free",
+      "micro1": "First brochure incl. PDF free",
       "micro2": "No credit card needed",
       "micro3": "You only pay when you like the result",
       "stageLabel": "A data PDF becomes a designed brochure",

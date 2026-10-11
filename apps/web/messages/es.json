@@ -22,7 +22,7 @@
     "profileTitle": "Perfil",
     "billingTitle": "Plan y facturas",
     "examplesTitle": "Dosieres de ejemplo",
-    "examplesDescription": "Cuatro estilos de un vistazo: minimalista, elegante, premium y moderno. Con datos de ejemplo."
+    "examplesDescription": "Seis estilos de diseño de un vistazo, de minimalista a atrevido. Con datos de ejemplo."
   },
   "locales": {
     "label": "Elegir idioma",
@@ -288,9 +288,9 @@
       "cta": "Crear dosier"
     },
     "plans": {
-      "starter": { "name": "Starter", "audience": "Público objetivo por definir" },
-      "pro": { "name": "Pro", "audience": "Público objetivo por definir" },
-      "ultra": { "name": "Ultra", "audience": "Público objetivo por definir" }
+      "starter": { "name": "Starter" },
+      "pro": { "name": "Pro" },
+      "ultra": { "name": "Ultra" }
     }
   },
   "billing": {
@@ -879,7 +879,7 @@
       "subtitle": "Suba simplemente su PDF con los datos del inmueble. expose.ai lo lee todo, analiza la ubicación, redacta los textos y diseña un dosier de alta calidad con su imagen de marca. Verá cada paso en directo.",
       "ctaPrimary": "Crear dosier ahora",
       "ctaSecondary": "Ver ejemplos",
-      "micro1": "Empiece gratis",
+      "micro1": "Primer dosier con PDF gratis",
       "micro2": "Sin tarjeta de crédito",
       "micro3": "Solo paga cuando le guste el resultado",
       "stageLabel": "Un PDF de datos se convierte en un dosier diseñado",

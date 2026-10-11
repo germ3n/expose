@@ -142,7 +142,7 @@ async def google_callback(request: Request, mock: int = 0):
     s = get_settings()
     next_path = _safe_next(request.session.pop("next", "/"))
     if not s.google_configured:
-        info = {"sub": "mock-google-user", "email": "mock.google.user@example-expose.tld", "email_verified": True,
+        info = {"sub": "mock-google-user", "email": "mock.google.user@expose-ai.app", "email_verified": True,
                 "locale": "de"}
     else:
         try:

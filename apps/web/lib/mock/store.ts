@@ -35,7 +35,7 @@ export interface MockStore {
 const KEY = "__exposeMockStore__";
 type G = typeof globalThis & { [KEY]?: MockStore };
 
-export const DEMO_EMAIL = "demo@example-expose.tld";
+export const DEMO_EMAIL = "demo@expose-ai.app";
 export const DEMO_PASSWORD = "demo1234";
 
 export function newId(): string {
@@ -113,8 +113,8 @@ function seed(store: MockStore) {
     company: "Muster Immobilien",
     name: "Alex Beispiel",
     phone: "+49 89 000000",
-    email_public: "kontakt@example-expose.tld",
-    website: "www.example-expose.tld",
+    email_public: "kontakt@expose-ai.app",
+    website: "www.expose-ai.app",
     address: "Musterstraße 1, 80331 München",
   });
   const mk = (status: Expose["status"], layout: Expose["style"]["layout"], title: string, daysAgo: number) => {

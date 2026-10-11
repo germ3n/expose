@@ -18,10 +18,14 @@ export default function robots(): MetadataRoute.Robots {
           "/*/billing",
           "/*/account",
           "/*/start",
+          "/*/login",
+          "/*/register",
+          "/*/forgot-password",
+          "/*/reset-password",
+          "/*/verify-email",
         ],
       },
     ],
     sitemap: `${base}/sitemap.xml`,
-    host: base,
   };
 }

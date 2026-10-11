@@ -11,7 +11,13 @@ export function siteGraph(locale: Locale, description: string): Json {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", "@id": `${site()}/#organization`, name: siteConfig.name, url: site() },
+      {
+        "@type": "Organization",
+        "@id": `${site()}/#organization`,
+        name: siteConfig.name,
+        alternateName: [new URL(site()).host],
+        url: site(),
+      },
       {
         "@type": "WebSite",
         "@id": `${site()}/#website`,
@@ -30,23 +36,26 @@ export function softwareApplication(locale: Locale, name: string, description: s
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": `${site()}/#app`,
     name,
     description,
     url: absoluteUrl(locale),
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     inLanguage: locale,
+    publisher: { "@id": `${site()}/#organization` },
     offers: {
       "@type": "Offer",
       price: String(siteConfig.singlePriceNet),
       priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: String(siteConfig.singlePriceNet),
         priceCurrency: "EUR",
         valueAddedTaxIncluded: false,
       },
-      url: absoluteUrl(locale, "/#pricing"),
+      url: `${absoluteUrl(locale)}#pricing`,
     },
   };
 }

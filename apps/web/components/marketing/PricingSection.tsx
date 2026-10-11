@@ -53,7 +53,6 @@ export function PricingSection() {
             <PlanCard
               key={p}
               name={t(`plans.${p}.name`)}
-              audience={t(`plans.${p}.audience`)}
               price={amount != null ? formatCurrency(amount, price!.currency, locale) : t("tbd")}
               priceNote={interval === "month" ? t("perMonth") : t("perYear")}
               perExpose={perBrochure ? t("perExpose", { price: perBrochure }) : t("perExposeTbd")}

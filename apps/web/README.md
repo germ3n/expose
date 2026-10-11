@@ -5,7 +5,7 @@ Next.js 16 (App Router), Tailwind 4, shadcn/ui, next-intl (de/en/es).
 ```bash
 npm install
 npm run dev            # real backend: /api proxied to API_URL (default http://localhost:8000)
-npm run dev:mock       # in-process mock API, demo login demo@example-expose.tld / demo1234
+npm run dev:mock       # in-process mock API, demo login demo@expose-ai.app / demo1234
 npm run check          # typecheck + lint + i18n:check + vitest
 npm run build
 ```
@@ -17,7 +17,7 @@ See `COMPONENTS.md` (component register, mandatory) and `.env.example`.
 ```bash
 docker build -t expose-web \
   --build-arg API_URL=https://api.internal.example \
-  --build-arg NEXT_PUBLIC_APP_URL=https://example-expose.tld \
+  --build-arg NEXT_PUBLIC_APP_URL=https://expose-ai.app \
   --build-arg NEXT_PUBLIC_GOOGLE_MAPS_KEY=... .
 docker run -p 3000:3000 expose-web   # honors PORT (Cloud Run)
 ```

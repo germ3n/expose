@@ -307,7 +307,7 @@ Ein Makler kann also die Oberfläche auf Deutsch nutzen und ein Exposé auf Engl
 - **OpenAI-Modell:** zunächst das günstigste verfügbare Modell. Das Modell ist per Konfiguration austauschbar und wird später geändert.
 - **Steuer:** **Stripe Tax**, 19 % Umsatzsteuer werden abgeführt.
 - **Rechtstexte, Firmendaten, Mail-Dienst:** vorerst übersprungen (Platzhalter), später nachtragen.
-- **Domain:** noch nicht vorhanden, überall Platzhalter `example-expose.tld` (Konfiguration `APP_DOMAIN`).
+- **Domain:** vorgesehen ist `expose-ai.app`, bis dahin `homepage.gs` (Konfiguration `APP_DOMAIN` bzw. Terraform `domain`).
 - **Aufbewahrung:** Abonnenten: nach Abo-Ende 1 Monat bis zur Löschung. Einzelkäufer: nach 6 Monaten Inaktivität Erinnerung, 1 Monat später Löschung. Beide mit E-Mail-Erinnerung, siehe §13.
 
 Offene Punkte stehen in **`todo.md`**.

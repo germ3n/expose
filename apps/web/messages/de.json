@@ -22,7 +22,7 @@
     "profileTitle": "Profil",
     "billingTitle": "Abo und Rechnungen",
     "examplesTitle": "Beispiel-Exposés",
-    "examplesDescription": "Vier Stilrichtungen im Überblick: minimalistisch, elegant, hochwertig und modern. Mit Musterdaten dargestellt."
+    "examplesDescription": "Sechs Designrichtungen im Überblick, von minimalistisch bis markant. Mit Musterdaten dargestellt."
   },
   "locales": {
     "label": "Sprache wählen",
@@ -288,9 +288,9 @@
       "cta": "Exposé erstellen"
     },
     "plans": {
-      "starter": { "name": "Starter", "audience": "Zielgruppe folgt" },
-      "pro": { "name": "Pro", "audience": "Zielgruppe folgt" },
-      "ultra": { "name": "Ultra", "audience": "Zielgruppe folgt" }
+      "starter": { "name": "Starter" },
+      "pro": { "name": "Pro" },
+      "ultra": { "name": "Ultra" }
     }
   },
   "billing": {
@@ -876,10 +876,10 @@
     "hero": {
       "eyebrow": "Für Immobilienmakler",
       "title": "Aus Ihren Eckdaten wird in 10 Minuten ein Exposé, das verkauft.",
-      "subtitle": "Laden Sie einfach Ihre PDF mit den Objektdaten hoch. expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
+      "subtitle": "Immobilien-Exposé erstellen ohne Layout-Arbeit: Laden Sie einfach Ihre PDF mit den Objektdaten hoch. expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
       "ctaPrimary": "Jetzt Exposé erstellen",
       "ctaSecondary": "Beispiele ansehen",
-      "micro1": "Kostenlos starten",
+      "micro1": "Erstes Exposé inkl. PDF kostenlos",
       "micro2": "Keine Kreditkarte nötig",
       "micro3": "Sie zahlen erst, wenn Ihnen das Ergebnis gefällt",
       "stageLabel": "Aus einer Daten-PDF wird ein gestaltetes Exposé",
