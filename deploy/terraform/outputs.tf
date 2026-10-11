@@ -18,3 +18,8 @@ output "stripe_webhook_url" {
 output "google_oauth_redirect_uri" {
   value = "${local.public_url}/api/auth/google/callback"
 }
+
+output "www_dns" {
+  value       = local.www_enabled ? "Create an A record for ${local.www_host} pointing at ${google_compute_global_address.lb.address}; its certificate activates afterwards (up to an hour). It redirects to https://${var.domain}." : "www is not enabled"
+  description = "DNS record needed for the www redirect."
+}

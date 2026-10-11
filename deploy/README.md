@@ -23,6 +23,8 @@ Cloud Tasks service accounts may call it. Chromium opens `https://<domain>/rende
    images (linux/amd64), runs the migration job, then applies everything else.
 4. Point an `A` record for the domain at `terraform output lb_ip`. The managed certificate becomes active
    within about an hour of DNS resolving.
+   www: `www.<domain>` is served too (its own certificate, permanent redirect to `<domain>`). Create a second A record
+   for `www` pointing at the same IP (`terraform output www_dns`), or set `www_redirect = false`.
 5. Configure the outputs `stripe_webhook_url` (Stripe dashboard) and `google_oauth_redirect_uri` (Google OAuth client).
 6. Plans are seeded with TBD values: set them with the CLI inside a job or from a workstation connected via the
    Cloud SQL Auth Proxy (`python -m app.cli set-plan …`).

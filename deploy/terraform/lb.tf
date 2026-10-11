@@ -1,4 +1,9 @@
 # Global external Application Load Balancer:  /api/* -> api,  everything else -> web.
+locals {
+  www_host    = "www.${var.domain}"
+  www_enabled = var.www_redirect && !startswith(var.domain, "www.")
+}
+
 resource "google_compute_global_address" "lb" {
   name       = "expose-lb-ip"
   depends_on = [google_project_service.apis]
@@ -88,12 +93,32 @@ resource "google_compute_url_map" "https" {
     hosts        = [var.domain]
     path_matcher = "site"
   }
+  # www.<domain> -> <domain> (same path and query), so there is one canonical address
+  dynamic "host_rule" {
+    for_each = local.www_enabled ? [1] : []
+    content {
+      hosts        = [local.www_host]
+      path_matcher = "www"
+    }
+  }
   path_matcher {
     name            = "site"
     default_service = google_compute_backend_service.backend["web"].id
     path_rule {
       paths   = ["/api", "/api/*"]
       service = google_compute_backend_service.backend["api"].id
+    }
+  }
+  dynamic "path_matcher" {
+    for_each = local.www_enabled ? [1] : []
+    content {
+      name = "www"
+      default_url_redirect {
+        host_redirect          = var.domain
+        https_redirect         = true
+        redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
+        strip_query            = false
+      }
     }
   }
 }
@@ -108,10 +133,25 @@ resource "google_compute_managed_ssl_certificate" "cert" {
   }
 }
 
+# A separate certificate for www, so the existing one (and the site) is untouched while this one provisions.
+resource "google_compute_managed_ssl_certificate" "www" {
+  count = local.www_enabled ? 1 : 0
+  name  = "expose-cert-www"
+  managed {
+    domains = [local.www_host]
+  }
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
 resource "google_compute_target_https_proxy" "https" {
-  name             = "expose-https-proxy"
-  url_map          = google_compute_url_map.https.id
-  ssl_certificates = [google_compute_managed_ssl_certificate.cert.id]
+  name    = "expose-https-proxy"
+  url_map = google_compute_url_map.https.id
+  ssl_certificates = concat(
+    [google_compute_managed_ssl_certificate.cert.id],
+    google_compute_managed_ssl_certificate.www[*].id,
+  )
 }
 
 resource "google_compute_global_forwarding_rule" "https" {

@@ -14,6 +14,12 @@ variable "domain" {
   description = "Public domain served by the load balancer, e.g. expose.example.com (no scheme)"
 }
 
+variable "www_redirect" {
+  type        = bool
+  default     = true
+  description = "Also answer on www.<domain> (own managed certificate, permanent redirect to <domain>). Needs a DNS A record for www pointing at the load balancer IP. Ignored when domain already starts with www."
+}
+
 variable "image_tag" {
   type        = string
   default     = "latest"
