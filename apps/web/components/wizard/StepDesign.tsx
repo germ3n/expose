@@ -17,6 +17,7 @@ import { StyleCard } from "./StyleCard";
 import { PalettePicker } from "./PalettePicker";
 import { FontPairPicker } from "./FontPairPicker";
 import { BrandingForm } from "./BrandingForm";
+import { DesignTweaks } from "./DesignTweaks";
 
 /** Step 5: layout style (with suggestion), colors, fonts, branding, save as house style. */
 export function StepDesign() {
@@ -75,6 +76,12 @@ export function StepDesign() {
           </div>
         ) : null}
       </StepSection>
+
+      {design ? (
+        <StepSection title={t("tweaks.title")} description={t("tweaks.text")}>
+          <DesignTweaks design={design} disabled={readOnly} onChange={(next) => update({ style: { design: next } })} />
+        </StepSection>
+      ) : null}
 
       {/* Legacy preset pickers: only for exposés that predate generated designs. */}
       {!design ? (

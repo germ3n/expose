@@ -558,6 +558,21 @@
       "cancel": "Abbrechen"
     },
     "design": {
+      "tweaks": {
+        "title": "Farben und Schriften",
+        "text": "Passen Sie das generierte Design an. Kontrast und Schriftkombination werden automatisch geprüft, damit die Broschüre lesbar bleibt.",
+        "colors": {
+          "accent": "Akzent",
+          "ink": "Text",
+          "paper": "Hintergrund",
+          "panel": "Flächentönung",
+          "dark": "Dunkle Fläche"
+        },
+        "heading": "Schrift für Überschriften",
+        "body": "Schrift für Fließtext",
+        "bodyHint": "Angezeigt werden nur Schriften, die zur Überschrift passen.",
+        "reset": "Zurück zum generierten Design"
+      },
       "designTitle": "Ihr Design",
       "designText": "Jedes Exposé bekommt ein eigenes, generiertes Design für das gesamte Dokument. Wählen Sie eines aus oder lassen Sie sich neue Vorschläge zeigen.",
       "designNew": "Mit KI gestalten lassen",

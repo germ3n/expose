@@ -33,7 +33,7 @@ def test_designs_are_unique_not_presets():
     assert len({s.type.heading for s in specs}) >= 40
     assert len({s.type.body for s in specs}) >= 25
     # whole-document composition varies too, not just the cover
-    assert {s.pages.band for s in specs} == {"none", "photo", "color", "tint"}
+    assert {s.pages.band for s in specs} == {"none"}  # studio pages carry their own header
     assert {s.pages.text for s in specs} == {"plain", "lead", "quote", "sidebar"}
     assert {s.pages.contact for s in specs} == {"minimal", "panel", "split"}
     assert {s.facts for s in specs} == {"table", "columns", "cards", "ledger", "zebra"}
@@ -276,3 +276,27 @@ def test_options_span_several_directions(client, user, seeded):
     opts = client.post(f"/api/exposes/{e['id']}/design/options", json={}).json()
     assert len({o["concept"] for o in opts}) >= 4  # six suggestions are not six variations of one idea
     assert len({o["pages"]["compose"] for o in opts}) >= 2
+
+
+def test_band_only_with_classic_pages():
+    """A header band on only some pages looked broken: studio compositions never use one."""
+    for i in range(40):
+        spec = design.generate_procedural(f"band-{i}", {})
+        if spec.pages.compose != "classic":
+            assert spec.pages.band == "none"
+    raw = design.generate_procedural("band-x", {}).model_dump(mode="json")
+    raw["pages"].update(compose="hero", band="color")
+    assert design.repair(raw).pages.band == "none"
+
+
+def test_patch_repairs_hand_tweaked_design(client, user, seeded):
+    """Colour/font edits from the wizard go through repair (contrast, pairing) before they are stored."""
+    e = create_expose(client, DE_FULL)
+    spec = client.get(f"/api/exposes/{e['id']}").json()["style"]["design"]
+    spec["palette"]["ink"] = spec["palette"]["paper"]  # unreadable on purpose
+    spec["type"]["heading"] = "oswald"
+    r = client.patch(f"/api/exposes/{e['id']}", json={"style": {"design": spec}})
+    assert r.status_code == 200, r.text
+    got = r.json()["style"]["design"]
+    assert got["type"]["heading"] == "oswald"
+    assert design.dc.contrast(got["palette"]["ink"], got["palette"]["paper"]) >= 4.5

@@ -7,6 +7,7 @@ Writes apps/web/lib/expose/font-catalog.ts (id -> CSS variable / family) and app
 """
 from pathlib import Path
 
+from app.services.design import pair_ok
 from app.services.design_fonts import FONT_LIST
 
 WEB = Path(__file__).resolve().parents[2] / "web" / "lib"
@@ -27,6 +28,9 @@ def main() -> None:
         "  cssVar: string;",
         "  fallback: \"serif\" | \"sans-serif\";",
         "  italic: boolean;",
+        "  /** usable as body text */",
+        "  body: boolean;",
+        '  role: "condensed" | "geometric" | "grotesk" | "serif_display" | "serif_text";',
         "}",
         "",
         "export const FONT_CATALOG: Record<string, CatalogFont> = {",
@@ -34,7 +38,17 @@ def main() -> None:
     for f in FONT_LIST:
         fb = "serif" if f.role.startswith("serif") else "sans-serif"
         key = f'"{f.id}"' if "-" in f.id else f.id
-        cat.append(f'  {key}: {{ family: "{f.google}", cssVar: "--font-d-{f.id}", fallback: "{fb}", italic: {str(f.italic).lower()} }},')
+        cat.append(f'  {key}: {{ family: "{f.google}", cssVar: "--font-d-{f.id}", fallback: "{fb}", italic: {str(f.italic).lower()}, body: {str(f.body).lower()}, role: "{f.role}" }},')
+    cat += [
+        "};",
+        "",
+        "/** Body faces that pair with each heading face (the same rule the API enforces). */",
+        "export const FONT_PAIRINGS: Record<string, string[]> = {",
+    ]
+    for h in FONT_LIST:
+        ok = [b.id for b in FONT_LIST if b.body and pair_ok(h.id, b.id)]
+        key = f'"{h.id}"' if "-" in h.id else h.id
+        cat.append(f"  {key}: [" + ", ".join(f'"{i}"' for i in ok) + "],")
     cat += [
         "};",
         "",

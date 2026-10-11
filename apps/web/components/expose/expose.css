@@ -2739,3 +2739,48 @@
   hyphens: manual;
   overflow-wrap: break-word;
 }
+
+/* ---------- consistency + positioning pass ---------- */
+/* edge devices sit above photos so the same bar/stripe/corner runs through every page of the document */
+.xp-page:is([data-shape="slab"], [data-shape="band"], [data-shape="stripe"], [data-shape="corner"], [data-shape="arc"]) .xd-shape {
+  z-index: 2;
+}
+/* a dark statement page would hide a dark device: draw it in the accent there */
+.xp-page[data-kind="statement"] .xd-shape {
+  background: var(--d-accent);
+}
+/* narrow facts cells: label above value, never broken inside a word */
+.xs-facts[data-variant="split"] .xs-list .xp-fact {
+  display: block;
+  padding: calc(var(--d-u) * 0.6) 0;
+}
+.xs-facts[data-variant="split"] .xs-list .xp-fact-value {
+  display: block;
+  margin-top: 0.8mm;
+  text-align: left;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  font-size: calc(var(--d-body) * 1.2);
+}
+.xs-list .xp-fact-value {
+  overflow-wrap: break-word;
+}
+/* the dark column is only ~55mm of text: keep the title in whole words */
+.xs-facts[data-variant="split"] .xs-title {
+  font-size: calc(var(--d-title) * 0.66);
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+.xs-desc[data-variant="split"] .xs-lead {
+  font-size: calc(var(--d-lead) * 0.86);
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+.xs-desc[data-variant="split"][data-size="lg"] .xs-lead {
+  font-size: calc(var(--d-lead) * 1);
+}
+/* sparse feature pages: centre the block in its column instead of leaving a hole below it */
+.xs-features[data-variant="split"] .xs-main,
+.xs-features[data-photo="no"] .xs-main {
+  justify-content: center;
+}

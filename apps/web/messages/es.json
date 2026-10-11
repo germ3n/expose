@@ -558,6 +558,21 @@
       "cancel": "Cancelar"
     },
     "design": {
+      "tweaks": {
+        "title": "Colores y tipografías",
+        "text": "Ajuste el diseño generado. El contraste y las combinaciones se comprueban automáticamente para que el folleto siga siendo legible.",
+        "colors": {
+          "accent": "Acento",
+          "ink": "Texto",
+          "paper": "Fondo",
+          "panel": "Tono de panel",
+          "dark": "Superficie oscura"
+        },
+        "heading": "Tipografía de títulos",
+        "body": "Tipografía del texto",
+        "bodyHint": "Solo se muestran las tipografías que combinan con la de los títulos.",
+        "reset": "Volver al diseño generado"
+      },
       "designTitle": "Su diseño",
       "designText": "Cada dosier recibe su propio diseño generado para todo el documento. Elija uno o pida nuevas propuestas.",
       "designNew": "Componer uno con IA",

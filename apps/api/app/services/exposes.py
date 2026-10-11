@@ -238,7 +238,10 @@ def patch(db: Session, user: User, e: Expose, body: ExposePatch) -> Expose:
         cur = copy.deepcopy(e.style or DEFAULT_STYLE)
         part = body.style.model_dump(exclude_none=True)
         cur["palette"] = {**cur.get("palette", {}), **part.pop("palette", {})}
+        picked = part.pop("design", None)
         e.style = {**cur, **part}
+        if picked is not None:  # a hand-tweaked design is repaired like any other: always legible, fonts on-system
+            e.style["design"] = design.repair(picked).model_dump(mode="json")
     if "hide_address" in sent and body.hide_address is not None:
         e.hide_address = body.hide_address
     if "language" in sent and body.language is not None:

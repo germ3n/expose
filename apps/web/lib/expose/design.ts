@@ -90,7 +90,7 @@ export function designCssVars(d: DesignSpec): CSSProperties {
 
 /** Page-level options with defaults, so designs generated before they existed still render. */
 export function pagesOf(d: DesignSpec): NonNullable<DesignSpec["pages"]> {
-  return {
+  const pg: NonNullable<DesignSpec["pages"]> = {
     compose: "classic",
     rhythm: "dense",
     band: "none",
@@ -103,6 +103,8 @@ export function pagesOf(d: DesignSpec): NonNullable<DesignSpec["pages"]> {
     density: "regular",
     ...(d.pages ?? {}),
   };
+  // studio compositions carry their own header; a band on only the classic pages made some pages bare
+  return pg.compose === "classic" ? pg : { ...pg, band: "none" };
 }
 
 /** data-* attributes on every `.xp-page`; the stylesheet keys its variants on these. */

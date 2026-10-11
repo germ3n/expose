@@ -30,7 +30,7 @@ export function StatementPage({ model, pageNo, total, watermark, text }: Common 
 /** Full-bleed photograph with a quiet caption: a breather between text pages. */
 export function PhotoPage({ model, pageNo, total, watermark, url, caption }: Common & { url: string; caption: string | null }) {
   return (
-    <ExposePage model={model} kind="photo" pageNo={pageNo} total={total} watermark={watermark} bare>
+    <ExposePage model={model} kind="photo" pageNo={pageNo} total={total} watermark={watermark} bare shape>
       <div className="xs xs-photopage">
         <div className="xs-photo">
           <Photo src={url} />
@@ -47,7 +47,7 @@ export function OpenerPage({
   model, pageNo, total, watermark, title, number, url, text,
 }: Common & { title: string; number: string; url: string | null; text: string | null }) {
   return (
-    <ExposePage model={model} kind="opener" pageNo={pageNo} total={total} watermark={watermark} bare>
+    <ExposePage model={model} kind="opener" pageNo={pageNo} total={total} watermark={watermark} bare shape>
       <div className="xs xs-opener">
         <div className="xs-photo">
           <Photo src={url} />

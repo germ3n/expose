@@ -526,6 +526,8 @@ def repair(raw: dict | DesignSpec) -> DesignSpec:
     pages = d.get("pages")
     if isinstance(pages, dict) and pages.get("band") == "photo" and shape.get("device") in ("diagonal", "overlap", "circle"):
         pages["band"] = "tint"  # a photo band would collide with a top-right device
+    if isinstance(pages, dict) and pages.get("compose", "classic") != "classic":
+        pages["band"] = "none"  # studio pages compose their own header; a band on only some pages looks broken
     d["furniture"] = furniture
     return DesignSpec.model_validate(d)
 

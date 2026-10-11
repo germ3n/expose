@@ -558,6 +558,21 @@
       "cancel": "Cancel"
     },
     "design": {
+      "tweaks": {
+        "title": "Colours and typefaces",
+        "text": "Adjust the generated design. Contrast and pairings are checked automatically so the brochure stays readable.",
+        "colors": {
+          "accent": "Accent",
+          "ink": "Text",
+          "paper": "Background",
+          "panel": "Panel tint",
+          "dark": "Dark surface"
+        },
+        "heading": "Heading typeface",
+        "body": "Body typeface",
+        "bodyHint": "Only typefaces that pair well with the heading are shown.",
+        "reset": "Back to generated"
+      },
       "designTitle": "Your design",
       "designText": "Every brochure gets its own generated design for the whole document. Pick one of these, or ask for new suggestions.",
       "designNew": "Compose one with AI",
