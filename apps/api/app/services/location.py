@@ -1,5 +1,6 @@
 """Surroundings analysis via Google Maps (max 2 per expose)."""
 import math
+import uuid
 
 from sqlalchemy.orm import Session
 
@@ -57,20 +58,60 @@ def run(db: Session, job: Job) -> None:
     if coords is None:
         raise ApiError(422, "address_not_found")
     lat, lng = coords
+    previous = repo.get_location_items(db, e.id, include_removed=True)
+    removed = {r.place_id for r in previous if r.distance_m < 0 and r.place_id}
     rows: list[LocationResult] = []
     for cat in CATEGORIES:
         places = maps.nearby(lat, lng, cat, e.language, e.region, s.location_radius_m, 20)
         scored = sorted(((haversine_m(lat, lng, p.lat, p.lng), p) for p in places), key=lambda t: t[0])
         seen: set[str] = set()
         for dist, p in scored:
-            if p.name in seen:
+            if p.name in seen or (p.place_id and p.place_id in removed):
                 continue
             seen.add(p.name)
             rows.append(LocationResult(expose_id=e.id, category=cat, name=p.name, distance_m=dist, lat=p.lat,
                                        lng=p.lng, place_id=p.place_id))
             if len(seen) >= s.location_results_per_category:
                 break
+    # hand edits survive a re-analysis: added places stay, removed ones stay removed
+    for r in previous:
+        if r.distance_m < 0 or (r.place_id or "").startswith("custom:"):
+            rows.append(LocationResult(expose_id=e.id, category=r.category, name=r.name, distance_m=r.distance_m,
+                                       lat=r.lat, lng=r.lng, place_id=r.place_id))
     e.lat, e.lng = lat, lng
     e.updated_at = utcnow()
     repo.replace_location_items(db, e.id, rows)
+    db.commit()
+
+
+MAX_CUSTOM_PLACES = 30
+
+
+def add_item(db: Session, e: Expose, category: str, name: str, distance_m: int) -> LocationResult:
+    """A place added by hand (no coordinates, so no map pin)."""
+    expose_service.ensure_editable(e)
+    if e.lat is None or e.lng is None:
+        raise ApiError(409, "location_not_analyzed")
+    custom = [r for r in repo.get_location_items(db, e.id) if (r.place_id or "").startswith("custom:")]
+    if len(custom) >= MAX_CUSTOM_PLACES:
+        raise ApiError(422, "validation_error", fields={"name": "too_many"})
+    row = LocationResult(expose_id=e.id, category=category, name=name.strip(), distance_m=distance_m, lat=None,
+                         lng=None, place_id=f"custom:{uuid.uuid4()}")
+    db.add(row)
+    e.updated_at = utcnow()
+    db.commit()
+    return row
+
+
+def remove_item(db: Session, e: Expose, item_id: str) -> None:
+    """Remove a place. Analysed places become tombstones, added ones are deleted."""
+    expose_service.ensure_editable(e)
+    row = next((r for r in repo.get_location_items(db, e.id) if r.id == item_id), None)
+    if row is None:
+        raise ApiError(404, "location_item_not_found")
+    if row.place_id and not row.place_id.startswith("custom:"):
+        row.distance_m = -1
+    else:
+        db.delete(row)
+    e.updated_at = utcnow()
     db.commit()

@@ -1,4 +1,4 @@
-import type { DesignSpec } from "../types";
+import type { DesignSpec, PageLayout } from "../types";
 
 /** Every block of a generated page that can be moved by hand is marked `data-b="<key>"`. */
 export const BLOCK_ATTR = "data-b";
@@ -52,4 +52,76 @@ export function offsetCss(pageId: string, offsets: Offsets | undefined): string 
     rules.push(`.x2-page[data-pid="${pageId}"] [data-b="${block}"]{translate:${o.x}mm ${o.y}mm}`);
   }
   return rules.join("\n");
+}
+
+/** Pages that always stay in the brochure (the cover, the contact page and the legal notes). */
+const ALWAYS_SHOWN = new Set(["cover", "contact", "legal"]);
+
+export function canHide(kind: string): boolean {
+  return !ALWAYS_SHOWN.has(kind);
+}
+
+/** Drop the pages the user hid (never the always-shown ones). Items and ids stay parallel. */
+export function withoutHidden<T extends { kind: string }>(items: T[], ids: string[], hidden: string[] | undefined) {
+  if (!hidden || hidden.length === 0) return { items, ids };
+  const keep = ids.map((id, i) => !hidden.includes(id) || !canHide(items[i].kind));
+  return { items: items.filter((_, i) => keep[i]), ids: ids.filter((_, i) => keep[i]) };
+}
+
+/** CSS `order` for the blocks of one page, so they stack in the chosen sequence (the title stays first). */
+export function orderCss(pageId: string, order: string[] | undefined): string {
+  if (!order || order.length === 0) return "";
+  return order
+    .filter((b) => /^[a-z0-9]{2,14}$/.test(b))
+    .map((b, i) => `.x2-page[data-pid="${pageId}"] [data-b="${b}"]{order:${i + 1}}`)
+    .join("\n");
+}
+
+const COMPOSES = ["hero", "split", "statement"] as const;
+const STYLES: Record<string, readonly string[]> = {
+  facts: ["list", "cards", "columns"],
+  features: ["list", "chips", "columns"],
+  gallery: ["grid", "mosaic", "strip"],
+};
+const PHOTO_PAGES = new Set(["facts", "description", "features"]);
+
+/** Which page families a page may use: all in a split document, otherwise hero/statement (the title size stays right). */
+export function allowedComposes(docCompose: string): readonly string[] {
+  return docCompose === "split" ? COMPOSES : ["hero", "statement"];
+}
+
+/**
+ * A different arrangement for one page that still belongs to the document: another page family (within what the
+ * document's title sizing allows), another list style from the design's own vocabulary and another block order.
+ * Never returns the current arrangement.
+ */
+export function suggestLayout(
+  kind: string,
+  docCompose: string,
+  blocks: string[],
+  current: PageLayout | undefined,
+  rand: () => number = Math.random,
+): PageLayout {
+  const pick = <T,>(list: readonly T[]) => list[Math.floor(rand() * list.length)];
+  const shuffle = <T,>(list: T[]) => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const same = (a: PageLayout, b: PageLayout | undefined) =>
+    (a.compose ?? null) === (b?.compose ?? null) &&
+    (a.style ?? null) === (b?.style ?? null) &&
+    JSON.stringify(a.order ?? []) === JSON.stringify(b?.order ?? []);
+  for (let tries = 0; tries < 24; tries++) {
+    const next: PageLayout = {
+      compose: PHOTO_PAGES.has(kind) ? (pick(allowedComposes(docCompose)) as PageLayout["compose"]) : null,
+      style: STYLES[kind] ? (pick(STYLES[kind]) as PageLayout["style"]) : null,
+      order: blocks.length > 1 ? shuffle(blocks) : [],
+    };
+    if (!same(next, current)) return next;
+  }
+  return { compose: null, style: null, order: [] };
 }

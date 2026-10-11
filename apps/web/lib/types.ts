@@ -42,6 +42,22 @@ export interface Palette {
   text: string;
 }
 
+/** Layout change of one page, within the document's own design vocabulary. */
+export interface PageLayout {
+  compose?: "hero" | "split" | "statement" | null;
+  style?: "list" | "cards" | "columns" | "chips" | "grid" | "mosaic" | "strip" | null;
+  /** Block keys, top to bottom. */
+  order?: string[];
+}
+
+export interface DesignArrange {
+  order: string[];
+  offsets: Record<string, { x: number; y: number }>;
+  /** Page ids left out of the brochure. */
+  hidden?: string[];
+  layouts?: Record<string, PageLayout>;
+}
+
 /** A generated, parametric design (API: DesignSpec, version 2). When present the exposé renders from it, not from layout/palette/fonts. */
 export interface DesignSpec {
   version: 2;
@@ -86,7 +102,7 @@ export interface DesignSpec {
     gallery: "grid" | "mosaic" | "strip";
   };
   /** Hand edits on top of the generated design (page order, moved text blocks). */
-  arrange?: { order: string[]; offsets: Record<string, { x: number; y: number }> } | null;
+  arrange?: DesignArrange | null;
 }
 
 export interface Style {
@@ -206,6 +222,10 @@ export const LOCATION_CATEGORY_KEYS: LocationCategoryKey[] = [
 ];
 
 export interface LocationItem {
+  /** Row id (remove by it). Demo data has none. */
+  id?: string;
+  /** Added by hand instead of found by the analysis; has no map pin. */
+  custom?: boolean;
   name: string;
   distance_m: number;
   /** null when the address is hidden (backend strips coordinates of facilities). */

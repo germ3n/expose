@@ -152,12 +152,23 @@ class DesignOffset(BaseModel):
     y: float = 0  # clamped to +-90 by design.repair
 
 
+class DesignLayout(BaseModel):
+    """A hand- or auto-made change to one page's layout, always within the document's own design vocabulary."""
+
+    model_config = ConfigDict(extra="forbid")
+    compose: Literal["hero", "split", "statement"] | None = None  # page family of this page only
+    style: Literal["list", "cards", "columns", "chips", "grid", "mosaic", "strip"] | None = None  # facts/features/gallery
+    order: list[str] = Field(default_factory=list, max_length=12)  # block keys, top to bottom
+
+
 class DesignArrange(BaseModel):
     """Hand edits on top of a generated design: page order and moved text blocks. Never set by the generator."""
 
     model_config = ConfigDict(extra="forbid")
     order: list[str] = Field(default_factory=list, max_length=200)  # page ids, e.g. "facts", "photo-2"
     offsets: dict[str, DesignOffset] = Field(default_factory=dict)  # "<page id>.<block>" -> offset; cleaned by repair
+    hidden: list[str] = Field(default_factory=list, max_length=200)  # page ids left out of the brochure
+    layouts: dict[str, DesignLayout] = Field(default_factory=dict)  # page id -> layout of that page
 
 
 class DesignSpec(BaseModel):
@@ -308,10 +319,19 @@ class FileOut(BaseModel):
 
 
 class LocationItem(BaseModel):
+    id: str = ""
     name: str
     distance_m: int
     lat: float | None
     lng: float | None
+    custom: bool = False  # added by hand (not from the analysis)
+
+
+class LocationItemIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    category: Literal["shopping", "transit", "sport", "education", "health", "food", "nature"]
+    name: str = Field(min_length=1, max_length=120)
+    distance_m: int = Field(ge=0, le=50000)
 
 
 class LocationCategory(BaseModel):

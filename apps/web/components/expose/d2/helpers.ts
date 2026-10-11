@@ -1,4 +1,5 @@
 import type { ExposeModel, Fact } from "@/lib/expose/model";
+import type { DesignSpec } from "@/lib/types";
 
 /** Photo from the exposé's pool; `offset` rotates so neighbouring pages do not repeat the same picture. */
 export function pickPhoto(model: ExposeModel, offset: number): string | null {
@@ -52,4 +53,39 @@ export function chapterNumber(model: ExposeModel, pageNo: number): string | null
 export function lengthClass(title: string): "s" | "m" | "l" | "xl" {
   const n = title.length;
   return n <= 26 ? "s" : n <= 46 ? "m" : n <= 74 ? "l" : "xl";
+}
+
+/** The design as this page sees it: the document's, with the page's own page family / list style applied. */
+export function pageDesign(model: ExposeModel, pageNo: number): DesignSpec {
+  const d = model.design!;
+  const layout = d.arrange?.layouts?.[model.pageIds[pageNo - 1] ?? ""];
+  if (!layout || (!layout.compose && !layout.style)) return d;
+  const kind = model.pages[pageNo - 1]?.kind;
+  const pages = { ...d.pages };
+  if (layout.compose) pages.compose = layout.compose;
+  if (layout.style) {
+    if (kind === "facts" && (["list", "cards", "columns"] as string[]).includes(layout.style)) pages.facts = layout.style as typeof pages.facts;
+    if (kind === "features" && (["list", "chips", "columns"] as string[]).includes(layout.style)) pages.features = layout.style as typeof pages.features;
+  }
+  return { ...d, pages };
+}
+
+/** The reorderable blocks a page of this kind really has (keys match `data-b`). */
+export function blocksOf(model: ExposeModel, kind: string, text?: string): string[] {
+  switch (kind) {
+    case "facts": {
+      const { stats, rest } = pickStats(model);
+      return [model.price ? "price" : "", stats.length ? "stats" : "", rest.length ? "facts" : ""].filter(Boolean);
+    }
+    case "description":
+      return [text && leadAndBody(text).lead ? "lead" : "", "body"].filter(Boolean);
+    case "features":
+      return [model.features.length ? "features" : "", model.extra.length ? "details" : ""].filter(Boolean);
+    case "location":
+      return [model.location ? "map" : "", model.locationText ? "body" : "", model.locationGroups.length ? "groups" : ""].filter(Boolean);
+    case "legal":
+      return [model.energy ? "energy" : "", model.commission ? "commission" : "", model.legalNote ? "legal" : "", model.brand.imprint ? "imprint" : ""].filter(Boolean);
+    default:
+      return [];
+  }
 }

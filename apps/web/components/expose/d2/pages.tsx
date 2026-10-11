@@ -9,7 +9,7 @@ import { EnergyScale } from "../EnergyScale";
 import { ExposeMap } from "../ExposeMap";
 import { Frame } from "./Frame";
 import { ContentPage, FactList, Ph, Stats } from "./parts";
-import { leadAndBody, lengthClass, pickPhoto, pickStats } from "./helpers";
+import { leadAndBody, lengthClass, pageDesign, pickPhoto, pickStats } from "./helpers";
 import { budgetOf, descriptionCapacity, factsNeed, featuresNeed } from "@/lib/expose/budget";
 
 interface Common {
@@ -81,8 +81,9 @@ export function Cover({ model, pageNo, total, watermark }: Common) {
 export function Facts({ model, pageNo, total, watermark }: Common) {
   const { tx } = model;
   const { stats, rest } = pickStats(model);
-  const b = budgetOf(model.design!);
-  const need = factsNeed(model.design!, b, { facts: rest.length, stats: stats.length, price: !!model.price });
+  const pd = pageDesign(model, pageNo);
+  const b = budgetOf(pd);
+  const need = factsNeed(pd, b, { facts: rest.length, stats: stats.length, price: !!model.price });
   const photo = need + b.photo > b.body ? null : pickPhoto(model, pageNo);
   return (
     <ContentPage
@@ -123,8 +124,9 @@ void PriceBlock;
 export function Description({ model, pageNo, total, watermark, text, part }: Common & { text: string; part: number }) {
   const { tx } = model;
   const { lead, body } = leadAndBody(text);
-  const b = budgetOf(model.design!);
-  const photoOk = part === 0 && text.length <= descriptionCapacity(model.design!, b, true);
+  const pd = pageDesign(model, pageNo);
+  const b = budgetOf(pd);
+  const photoOk = part === 0 && text.length <= descriptionCapacity(pd, b, true);
   return (
     <ContentPage
       model={model}
@@ -137,7 +139,7 @@ export function Description({ model, pageNo, total, watermark, text, part }: Com
       title={tx("sections.description")}
       photo={photoOk ? pickPhoto(model, pageNo + 1) : null}
       chapter={part === 0}
-      fill={part === 0 && text.length < descriptionCapacity(model.design!, b, photoOk) * 0.4 ? "sparse" : undefined}
+      fill={part === 0 && text.length < descriptionCapacity(pd, b, photoOk) * 0.4 ? "sparse" : undefined}
     >
       {lead ? (
         <p className="x2-lead" data-b="lead">
@@ -156,8 +158,9 @@ export function Description({ model, pageNo, total, watermark, text, part }: Com
 /* ---------- features ---------- */
 export function Features({ model, pageNo, total, watermark }: Common) {
   const { tx } = model;
-  const b = budgetOf(model.design!);
-  const need = featuresNeed(model.design!, b, model.features, model.extra.length);
+  const pd = pageDesign(model, pageNo);
+  const b = budgetOf(pd);
+  const need = featuresNeed(pd, b, model.features, model.extra.length);
   const photo = need + b.photo > b.body ? null : pickPhoto(model, pageNo + 2);
   return (
     <ContentPage

@@ -22,6 +22,8 @@ from app.schemas import (
     FileOrderIn,
     FileOut,
     JobRef,
+    LocationItem,
+    LocationItemIn,
     PreviewOut,
     RenderOut,
     StyleModel,
@@ -84,6 +86,20 @@ def upload_source_pdf(expose_id: str, file: UploadFile = FileUpload, user: User 
     svc.ensure_editable(e)
     data = read_upload(file, get_settings().max_upload_mb * 1024 * 1024)
     return JobRef(job_id=extraction.upload_source_pdf(db, user, e, data, file.filename))
+
+
+@router.post("/exposes/{expose_id}/location/items", status_code=201, response_model=LocationItem, responses=ERR)
+def add_location_item(expose_id: str, body: LocationItemIn, user: User = Depends(current_user),
+                      db: Session = Depends(get_db)):
+    row = location.add_item(db, svc.get_owned(db, user, expose_id), body.category, body.name, body.distance_m)
+    return LocationItem(id=row.id, name=row.name, distance_m=row.distance_m, lat=None, lng=None, custom=True)
+
+
+@router.delete("/exposes/{expose_id}/location/items/{item_id}", status_code=204, responses=ERR)
+def remove_location_item(expose_id: str, item_id: str, user: User = Depends(current_user),
+                         db: Session = Depends(get_db)) -> Response:
+    location.remove_item(db, svc.get_owned(db, user, expose_id), item_id)
+    return Response(status_code=204)
 
 
 @router.post("/exposes/{expose_id}/location/analyze", response_model=JobRef,

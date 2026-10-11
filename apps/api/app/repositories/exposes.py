@@ -34,8 +34,12 @@ def get_texts(db: Session, expose_id: str) -> dict[str, ExposeText]:
     return {t.kind: t for t in db.scalars(select(ExposeText).where(ExposeText.expose_id == expose_id))}
 
 
-def get_location_items(db: Session, expose_id: str) -> list[LocationResult]:
-    return list(db.scalars(select(LocationResult).where(LocationResult.expose_id == expose_id)))
+def get_location_items(db: Session, expose_id: str, *, include_removed: bool = False) -> list[LocationResult]:
+    """Places of the analysis. Removed ones stay as tombstones (distance -1) so a re-analysis does not bring them back."""
+    q = select(LocationResult).where(LocationResult.expose_id == expose_id)
+    if not include_removed:
+        q = q.where(LocationResult.distance_m >= 0)
+    return list(db.scalars(q))
 
 
 def replace_location_items(db: Session, expose_id: str, items: list[LocationResult]) -> None:

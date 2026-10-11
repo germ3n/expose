@@ -339,3 +339,21 @@ def test_stored_v1_design_is_served_as_v2(client, user, db):
     got = client.get(f"/api/exposes/{e['id']}").json()["style"]["design"]
     assert got["version"] == 2 and got["type"]["heading"] == "oswald" and got["frame"]["device"] == "edge"
     assert got["cover"]["variant"] == "type" and got["pages"]["compose"] == "split"
+
+
+def test_hidden_pages_and_page_layouts_are_cleaned():
+    raw = design.generate_procedural("lay").model_dump(mode="json")
+    raw["arrange"] = {
+        "hidden": ["statement", "cover", "contact", "legal", "photo-2", "BAD ID", "statement"],
+        "layouts": {
+            "facts": {"compose": "split", "style": "cards", "order": ["stats", "price", "price", "BAD KEY"]},
+            "gallery": {"compose": "diagonal", "style": "mosaic", "order": []},  # unknown compose dropped
+            "legal": {"compose": None, "style": None, "order": []},  # empty: dropped
+            "x y": {"compose": "hero"},  # malformed id: dropped
+        },
+    }
+    arr = design.repair(raw).arrange
+    assert arr.hidden == ["statement", "photo-2"]  # cover, contact and legal can never be hidden
+    assert set(arr.layouts) == {"facts", "gallery"}
+    assert arr.layouts["facts"].order == ["stats", "price"] and arr.layouts["facts"].compose == "split"
+    assert arr.layouts["gallery"].compose is None and arr.layouts["gallery"].style == "mosaic"

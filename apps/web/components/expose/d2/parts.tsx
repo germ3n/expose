@@ -3,7 +3,7 @@ import type { ExposeModel, Fact } from "@/lib/expose/model";
 import { Heading } from "../Heading";
 import { Photo } from "../Photo";
 import { Frame } from "./Frame";
-import { chapterNumber } from "./helpers";
+import { chapterNumber, pageDesign } from "./helpers";
 
 interface Common {
   model: ExposeModel;
@@ -62,7 +62,7 @@ export function ContentPage({
   fill?: "sparse";
   children: ReactNode;
 }) {
-  const d = model.design!;
+  const d = pageDesign(model, pageNo);
   const compose = d.pages.compose;
   const no = chapter && d.frame.title === "number" ? chapterNumber(model, pageNo) : null;
   return (

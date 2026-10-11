@@ -145,7 +145,7 @@ def duplicate(db: Session, user: User, src: Expose) -> Expose:
                           original_name=f.original_name, size=f.size, position=f.position, is_cover=f.is_cover))
     for t in repo.get_texts(db, src.id).values():
         db.add(ExposeText(expose_id=e.id, kind=t.kind, text=t.text, is_manual_edit=t.is_manual_edit, version=1))
-    for it in repo.get_location_items(db, src.id):
+    for it in repo.get_location_items(db, src.id, include_removed=True):
         db.add(LocationResult(expose_id=e.id, category=it.category, name=it.name, distance_m=it.distance_m,
                               lat=it.lat, lng=it.lng, place_id=it.place_id))
     db.commit()
@@ -299,14 +299,14 @@ def summary(db: Session, e: Expose) -> ExposeSummary:
 
 def location_out(db: Session, e: Expose, *, public: bool = False) -> LocationResultOut | None:
     items = repo.get_location_items(db, e.id)
-    if e.lat is None or e.lng is None or not items:
+    if e.lat is None or e.lng is None or not (items or repo.get_location_items(db, e.id, include_removed=True)):
         return None
     hide = public and e.hide_address
     by_cat: dict[str, list[LocationItem]] = {}
     for it in sorted(items, key=lambda i: i.distance_m):
         by_cat.setdefault(it.category, []).append(
-            LocationItem(name=it.name, distance_m=it.distance_m, lat=None if hide else it.lat,
-                         lng=None if hide else it.lng)
+            LocationItem(id=it.id, name=it.name, distance_m=it.distance_m, lat=None if hide else it.lat,
+                         lng=None if hide else it.lng, custom=(it.place_id or "").startswith("custom:"))
         )
     cats = [LocationCategory(key=k, items=by_cat[k]) for k in CATEGORY_ORDER if k in by_cat]  # type: ignore[arg-type]
     lat, lng = (round(e.lat, 2), round(e.lng, 2)) if hide else (e.lat, e.lng)  # ~1 km precision when hidden

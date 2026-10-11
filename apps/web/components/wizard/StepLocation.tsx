@@ -36,6 +36,20 @@ export function StepLocation() {
   const left = expose.location_analyses_left;
   const canAnalyze = hasAddress && left > 0 && !readOnly && !busy;
 
+  const [editing, setEditing] = useState(false);
+  const edit = async (fn: () => Promise<unknown>) => {
+    setEditing(true);
+    try {
+      await flush();
+      await fn();
+      await refresh();
+    } catch (e) {
+      toast.error(errMsg(e));
+    } finally {
+      setEditing(false);
+    }
+  };
+
   const analyze = async () => {
     setError(null);
     setBusy(true);
@@ -88,8 +102,17 @@ export function StepLocation() {
 
       {expose.location ? (
         <StepSection title={t("resultTitle")}>
+          <p className="text-sm text-muted-foreground">{t("editHint")}</p>
           <MapPanel location={expose.location} hideAddress={expose.hide_address} region={expose.region} highlight={highlight} />
-          <LocationList location={expose.location} highlight={highlight} onHighlight={setHighlight} />
+          <LocationList
+            location={expose.location}
+            highlight={highlight}
+            onHighlight={setHighlight}
+            editable={!readOnly}
+            busy={editing}
+            onRemove={(id) => edit(() => api.removeLocationItem(expose.id, id))}
+            onAdd={(item) => edit(() => api.addLocationItem(expose.id, item))}
+          />
         </StepSection>
       ) : null}
     </div>

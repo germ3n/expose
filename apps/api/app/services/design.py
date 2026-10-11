@@ -460,12 +460,20 @@ _PAGE_ID = re.compile(r"^[a-z]{3,12}(-\d{1,2})?$")
 _BLOCK = re.compile(r"^[a-z0-9]{2,14}$")
 
 
+_ALWAYS_SHOWN = {"cover", "contact", "legal"}  # the cover, the contact page and the legal notes cannot be hidden
+_STYLES = {"list", "cards", "columns", "chips", "grid", "mosaic", "strip"}
+_COMPOSES = {"hero", "split", "statement"}
+
+
 def _clean_arrange(raw: Any) -> dict | None:
-    """Keep only well-formed page ids / block keys and clamp offsets; drop the whole thing when nothing is left."""
+    """Keep only well-formed ids / keys and clamp offsets; drop the whole thing when nothing is left."""
     if not isinstance(raw, dict):
         return None
     order = [i for i in raw.get("order", []) if isinstance(i, str) and _PAGE_ID.match(i)]
     order = list(dict.fromkeys(order))[:60]
+    hidden = [i for i in raw.get("hidden", []) if isinstance(i, str) and _PAGE_ID.match(i)
+              and i.split("-")[0] not in _ALWAYS_SHOWN]
+    hidden = list(dict.fromkeys(hidden))[:60]
     offsets: dict = {}
     for key, v in (raw.get("offsets") or {}).items():
         page, _, block = str(key).partition(".")
@@ -480,7 +488,21 @@ def _clean_arrange(raw: Any) -> dict | None:
             offsets[key] = {"x": round(x, 1), "y": round(y, 1)}
         if len(offsets) >= 160:
             break
-    return {"order": order, "offsets": offsets} if (order or offsets) else None
+    layouts: dict = {}
+    for page, lay in (raw.get("layouts") or {}).items():
+        if not (isinstance(page, str) and _PAGE_ID.match(page) and isinstance(lay, dict)):
+            continue
+        compose = lay.get("compose") if lay.get("compose") in _COMPOSES else None
+        style = lay.get("style") if lay.get("style") in _STYLES else None
+        blocks = [b for b in lay.get("order", []) if isinstance(b, str) and _BLOCK.match(b)]
+        blocks = list(dict.fromkeys(blocks))[:12]
+        if compose or style or blocks:
+            layouts[page] = {"compose": compose, "style": style, "order": blocks}
+        if len(layouts) >= 60:
+            break
+    if not (order or offsets or hidden or layouts):
+        return None
+    return {"order": order, "offsets": offsets, "hidden": hidden, "layouts": layouts}
 
 
 def coerce(raw: Any) -> dict | None:

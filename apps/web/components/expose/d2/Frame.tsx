@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { ExposeModel, PageKind } from "@/lib/expose/model";
 import { designDataAttrs } from "@/lib/expose/design";
-import { offsetCss } from "@/lib/expose/arrange";
+import { offsetCss, orderCss } from "@/lib/expose/arrange";
 import { Watermark } from "../Watermark";
 
 /**
@@ -43,7 +43,11 @@ export function Frame({
   const d = model.design!;
   const { tx, brand } = model;
   const pageId = model.pageIds[pageNo - 1] ?? kind;
-  const moved = offsetCss(pageId, d.arrange?.offsets);
+  const layout = d.arrange?.layouts?.[pageId];
+  const moved = [offsetCss(pageId, d.arrange?.offsets), orderCss(pageId, layout?.order)].filter(Boolean).join("\n");
+  // a per-page layout stays within the design's vocabulary: only the page family and the list style change
+  const styleAttr =
+    kind === "facts" ? "data-facts" : kind === "features" ? "data-features" : kind === "gallery" ? "data-gallery" : null;
   const attrs: Record<string, string | undefined> = {
     ...designDataAttrs(d),
     "data-kind": kind,
@@ -51,6 +55,8 @@ export function Frame({
     "data-page": String(pageNo),
     "data-tone": tone,
     "data-side": side ? "yes" : undefined,
+    ...(layout?.compose ? { "data-compose": layout.compose } : {}),
+    ...(styleAttr && layout?.style ? { [styleAttr]: layout.style } : {}),
     ...extra,
   };
   return (

@@ -194,7 +194,10 @@ function applyJob(job: MockJob) {
       e.field_sources[key] = "pdf";
     }
   } else if (job.kind === "location") {
-    e.location = DEMO_LOCATION;
+    e.location = {
+      ...DEMO_LOCATION,
+      categories: DEMO_LOCATION.categories.map((c) => ({ ...c, items: c.items.map((i, n) => ({ ...i, id: `demo-${c.key}-${n}` })) })),
+    };
   } else if (job.kind === "text" && job.textKind) {
     e.texts[job.textKind] = generateText(e, job.textKind);
     e.field_sources[`texts.${job.textKind}`] = "ai";
@@ -506,6 +509,31 @@ async function handleExpose(ctx: Ctx, method: string, id: string, rest: string):
     if (!/pdf/i.test(up.type)) return fail(415, "unsupported_file_type");
     const job = createJob({ kind: "pdf", exposeId: id, durationMs: 2200 });
     return json({ job_id: job.id }, 202);
+  }
+
+  if (method === "POST" && rest === "location/items") {
+    const locked = mutating();
+    if (locked) return locked;
+    const b = await body<{ category?: string; name?: string; distance_m?: number }>(req);
+    if (!e.location) return fail(409, "location_not_analyzed");
+    if (!b.name || typeof b.distance_m !== "number") return fail(422, "validation_error", { name: "required" });
+    e.location = structuredClone(e.location);
+    const item = { id: `custom-${Date.now()}`, name: b.name, distance_m: b.distance_m, lat: null, lng: null, custom: true };
+    const cat = e.location.categories.find((c) => c.key === b.category);
+    if (cat) cat.items.push(item);
+    else e.location.categories.push({ key: b.category as never, items: [item] });
+    e.location.categories.forEach((c) => c.items.sort((x, y) => x.distance_m - y.distance_m));
+    return json(item, 201);
+  }
+
+  const del = rest.match(/^location\/items\/(.+)$/);
+  if (method === "DELETE" && del) {
+    const locked = mutating();
+    if (locked) return locked;
+    if (!e.location) return fail(404, "location_item_not_found");
+    e.location = structuredClone(e.location);
+    e.location.categories.forEach((c) => (c.items = c.items.filter((i) => i.id !== del[1])));
+    return new Response(null, { status: 204 });
   }
 
   if (method === "POST" && rest === "location/analyze") {

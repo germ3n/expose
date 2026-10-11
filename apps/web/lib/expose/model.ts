@@ -1,4 +1,4 @@
-import { orderPages, pageIdsOf } from "./arrange";
+import { orderPages, pageIdsOf, withoutHidden } from "./arrange";
 import { areaUnitOf, currencyOf, energyClassesOf } from "./units";
 import { budgetOf, descriptionCapacity } from "./budget";
 import type {
@@ -348,7 +348,8 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   if (expose.location || locationText) pages.push({ kind: "location" });
   pages.push({ kind: "legal" });
   pages.push({ kind: "contact" });
-  const ordered = orderPages(pages, pageIdsOf(pages.map((p) => p.kind)), design?.arrange?.order);
+  const sorted = orderPages(pages, pageIdsOf(pages.map((p) => p.kind)), design?.arrange?.order);
+  const ordered = withoutHidden(sorted.items, sorted.ids, design?.arrange?.hidden);
 
   return {
     tx,

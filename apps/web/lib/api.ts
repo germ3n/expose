@@ -10,6 +10,8 @@ import type {
   Invoice,
   Job,
   Locale,
+  LocationCategoryKey,
+  LocationItem,
   PlanName,
   PreviewResponse,
   Profile,
@@ -141,6 +143,10 @@ export const api = {
   job: (jobId: string) => request<Job>(`/jobs/${jobId}`),
   analyzeLocation: (id: string) =>
     request<{ job_id: string }>(`/exposes/${id}/location/analyze`, { method: "POST" }),
+  addLocationItem: (id: string, item: { category: LocationCategoryKey; name: string; distance_m: number }) =>
+    request<LocationItem>(`/exposes/${id}/location/items`, { method: "POST", ...json(item) }),
+  removeLocationItem: (id: string, itemId: string) =>
+    request<void>(`/exposes/${id}/location/items/${itemId}`, { method: "DELETE" }),
   generateText: (id: string, kind: "object" | "location", force = false) =>
     request<{ job_id: string }>(`/exposes/${id}/texts/generate`, { method: "POST", ...json({ kind, force }) }),
   deleteAccount: () => request<void>("/account", { method: "DELETE" }),
