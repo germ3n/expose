@@ -219,10 +219,33 @@ def apply_values(e: Expose, values: dict[str, object], source: str, *, respect_m
     return changed
 
 
-def validate_region_rules(data_flat: dict[str, object], region: str) -> None:
+_EU_SCALE = ["A+", "A", "B", "C", "D", "E", "F", "G", "H"]
+_AG_SCALE = ["A", "B", "C", "D", "E", "F", "G"]
+_COUNTRY_SCALE = {"DE": _EU_SCALE, "ES": _AG_SCALE, "GB": _AG_SCALE}
+_COUNTRY_ALIAS = {
+    "germany": "DE", "deutschland": "DE", "alemania": "DE", "spain": "ES", "spanien": "ES", "españa": "ES",
+    "espana": "ES", "united kingdom": "GB", "uk": "GB", "vereinigtes königreich": "GB", "reino unido": "GB",
+    "great britain": "GB", "england": "GB",
+}
+
+
+def energy_scale(country: str | None, region: str) -> list[str]:
+    """Valid energy classes: the country's scale (DE A+..H, ES/GB A..G), else the region's, else A..G."""
+    c = (country or "").strip()
+    code = _COUNTRY_ALIAS.get(c.lower(), c.upper())
+    if code in _COUNTRY_SCALE:
+        return _COUNTRY_SCALE[code]
     cfg = regions.get_region(region)
+    return list(cfg.energy_classes) or _AG_SCALE
+
+
+def validate_region_rules(data_flat: dict[str, object], region: str, current: dict | None = None) -> None:
+    regions.get_region(region)  # unknown regions are rejected here
     cls = data_flat.get("energy.class")
-    if cls and cfg.energy_classes and cls not in cfg.energy_classes:
+    country = data_flat.get("address.country")
+    if country is None:
+        country = ((current or {}).get("address") or {}).get("country")
+    if cls and cls not in energy_scale(str(country) if country else None, region):
         raise ApiError(422, "validation_error", fields={"data.energy.class": "invalid_choice"})
 
 
@@ -232,7 +255,7 @@ def patch(db: Session, user: User, e: Expose, body: ExposePatch) -> Expose:
     if "data" in sent and body.data is not None:
         raw = body.data.model_dump(by_alias=True, exclude_unset=True)
         flat = flatten_patch(raw)
-        validate_region_rules(flat, e.region)
+        validate_region_rules(flat, e.region, e.data)
         apply_values(e, flat, "manual", respect_manual=False)
     if "style" in sent and body.style is not None:
         cur = copy.deepcopy(e.style or DEFAULT_STYLE)

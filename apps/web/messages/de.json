@@ -445,6 +445,8 @@
       "missing": "Pflichtangabe fehlt"
     },
     "fields": {
+      "currency": "Währung",
+      "area_unit": "Flächeneinheit",
       "choose": "Auswählen",
       "title": "Titel des Exposés",
       "property_type": "Objektart",

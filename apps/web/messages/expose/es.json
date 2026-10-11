@@ -121,5 +121,20 @@
     "no_data": "Aún sin datos",
     "objectNumber": "Dossier del inmueble",
     "location_distances": "Distancias"
+  },
+  "countries": {
+    "DE": "Alemania",
+    "ES": "España",
+    "GB": "Reino Unido"
+  },
+  "currencies": {
+    "EUR": "Euro (€)",
+    "GBP": "Libra esterlina (£)",
+    "USD": "Dólar estadounidense ($)",
+    "CHF": "Franco suizo (CHF)"
+  },
+  "areaUnits": {
+    "sqm": "Metros cuadrados (m²)",
+    "sqft": "Pies cuadrados (sq ft)"
   }
 }

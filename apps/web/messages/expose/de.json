@@ -121,5 +121,20 @@
     "no_data": "Noch keine Angaben",
     "objectNumber": "Exposé",
     "location_distances": "Entfernungen"
+  },
+  "countries": {
+    "DE": "Deutschland",
+    "ES": "Spanien",
+    "GB": "Vereinigtes Königreich"
+  },
+  "currencies": {
+    "EUR": "Euro (€)",
+    "GBP": "Pfund Sterling (£)",
+    "USD": "US-Dollar ($)",
+    "CHF": "Schweizer Franken (CHF)"
+  },
+  "areaUnits": {
+    "sqm": "Quadratmeter (m²)",
+    "sqft": "Quadratfuß (sq ft)"
   }
 }

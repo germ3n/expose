@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -28,6 +28,7 @@ import {
   HEATING_TYPES,
   PROPERTY_TYPES,
 } from "@/lib/expose/strings";
+import { energyClassesOf, AREA_LABEL, AREA_UNITS, COUNTRIES, CURRENCIES, areaUnitOf, convertArea, currencyOf, CURRENCY_SYMBOL, type AreaUnit } from "@/lib/expose/units";
 import { cn } from "@/lib/utils";
 import { FieldWithSourceBadge } from "./FieldWithSourceBadge";
 
@@ -38,6 +39,9 @@ const OPTION_CODES: Record<string, readonly string[]> = {
   carriers: ENERGY_CARRIERS,
   certificates: CERTIFICATE_TYPES,
   marketing: ["sale", "rent"],
+  countries: COUNTRIES,
+  currencies: CURRENCIES,
+  areaUnits: AREA_UNITS,
 };
 
 /**
@@ -86,26 +90,42 @@ export function DataFieldGroup({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [version]);
 
+  // the latest data, for the unit conversion below (the watcher outlives renders)
+  const dataRef = useRef(expose.data);
+  useEffect(() => {
+    dataRef.current = expose.data;
+  }, [expose.data]);
+
   useEffect(() => {
     const sub = form.watch((values, { name }) => {
       if (!name) return;
       const def = defs.find((d) => d.name === name);
       if (!def) return;
       const patch = inputToPatch(def, values[name] ?? "");
-      if (patch) update({ data: patch });
+      if (!patch) return;
+      // changing the area unit converts the entered areas, so the property keeps its size
+      if (def.name === "area_unit") {
+        const data = dataRef.current;
+        const from = areaUnitOf(data);
+        const to: AreaUnit = values[name] === "sqft" ? "sqft" : "sqm";
+        const conv = (v: number | null | undefined) => (typeof v === "number" ? convertArea(v, from, to) : v);
+        update({ data: { ...patch, area_living: conv(data.area_living), area_plot: conv(data.area_plot) } });
+        return;
+      }
+      update({ data: patch });
     });
     return () => sub.unsubscribe();
   }, [form, defs, update]);
 
-  const currency = region?.currency ?? "EUR";
-  const areaUnit = /ft/i.test(region?.area_unit ?? "") ? "sq ft" : "m²";
+  const currency = CURRENCY_SYMBOL[currencyOf(expose.data)];
+  const areaUnit = AREA_LABEL[areaUnitOf(expose.data)];
   const unitFor = (d: FieldDef) =>
     d.unit === "currency" ? currency : d.unit === "area" ? areaUnit : d.unit === "kwh" ? "kWh/m²a" : undefined;
 
   const optionsFor = (d: FieldDef, current: string): SelectOption[] => {
     let opts: SelectOption[];
     if (d.options === "energyClasses") {
-      opts = (region?.energy_classes ?? []).map((c) => ({ value: c, label: c }));
+      opts = energyClassesOf(expose.data, region?.energy_classes).map((c) => ({ value: c, label: c }));
     } else if (d.options === "marketing") {
       opts = (OPTION_CODES.marketing as string[]).map((c) => ({ value: c, label: tx(`labels.marketing_${c}`) }));
     } else {

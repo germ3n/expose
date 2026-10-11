@@ -21,11 +21,15 @@ def haversine_m(lat1: float, lng1: float, lat2: float, lng2: float) -> int:
     return round(2 * r * math.asin(math.sqrt(a)))
 
 
+COUNTRY_NAMES = {"DE": "Germany", "ES": "Spain", "GB": "United Kingdom"}
+
+
 def address_string(data: dict) -> str:
     a = data.get("address") or {}
     street = " ".join(x for x in [a.get("street"), a.get("number")] if x)
     city = " ".join(x for x in [a.get("zip"), a.get("city")] if x)
-    return ", ".join(x for x in [street, city, a.get("country")] if x)
+    country = a.get("country")
+    return ", ".join(x for x in [street, city, COUNTRY_NAMES.get(country, country)] if x)
 
 
 def request_analysis(db: Session, user: User, e: Expose) -> str:

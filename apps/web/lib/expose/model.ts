@@ -1,4 +1,5 @@
 import { orderPages, pageIdsOf } from "./arrange";
+import { areaUnitOf, currencyOf, energyClassesOf } from "./units";
 import { budgetOf, descriptionCapacity } from "./budget";
 import type {
   Expose,
@@ -199,7 +200,8 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const tx = exposeTranslator(lang);
   const region = opts.region ?? regionConfigFor(expose.region);
   const d = expose.data;
-  const currency = region.currency;
+  const currency = currencyOf(d);
+  const areaUnit = areaUnitOf(d);
   const marketing = d.marketing_type === "rent" ? "rent" : "sale";
   const style = expose.style;
 
@@ -211,13 +213,13 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     if (value) facts.push({ key, label: tx(`labels.${key}`), value });
   };
   add("property_type", d.property_type ? optionLabel(tx, "propertyTypes", d.property_type) : null);
-  if (typeof d.area_living === "number") add("area_living", formatArea(d.area_living, region.area_unit, lang, expose.region));
+  if (typeof d.area_living === "number") add("area_living", formatArea(d.area_living, areaUnit, lang, expose.region));
   if (typeof d.rooms === "number") add("rooms", formatNumber(d.rooms, lang, expose.region, 1));
   if (typeof d.bedrooms === "number") add("bedrooms", formatNumber(d.bedrooms, lang, expose.region, 0));
   if (typeof d.bathrooms === "number") add("bathrooms", formatNumber(d.bathrooms, lang, expose.region, 0));
   if (typeof d.floor === "number") add("floor", String(d.floor));
   if (typeof d.year_built === "number") add("year_built", String(d.year_built));
-  if (typeof d.area_plot === "number") add("area_plot", formatArea(d.area_plot, region.area_unit, lang, expose.region));
+  if (typeof d.area_plot === "number") add("area_plot", formatArea(d.area_plot, areaUnit, lang, expose.region));
   add("condition", d.condition ? optionLabel(tx, "conditions", d.condition) : null);
   add("heating", d.heating ? optionLabel(tx, "heatingTypes", d.heating) : null);
   if (d.available_from) {
@@ -370,7 +372,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     features,
     extra,
     energy,
-    energyClasses: region.energy_classes,
+    energyClasses: energyClassesOf(d, region.energy_classes),
     commission: d.commission?.trim() || null,
     legalNote: region.legal_notes?.[lang] ?? null,
     objectText,

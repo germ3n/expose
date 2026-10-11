@@ -445,6 +445,8 @@
       "missing": "Required detail missing"
     },
     "fields": {
+      "currency": "Currency",
+      "area_unit": "Area unit",
       "choose": "Select",
       "title": "Brochure title",
       "property_type": "Property type",

@@ -445,6 +445,8 @@
       "missing": "Falta un dato obligatorio"
     },
     "fields": {
+      "currency": "Moneda",
+      "area_unit": "Unidad de superficie",
       "choose": "Seleccionar",
       "title": "Título del dosier",
       "property_type": "Tipo de inmueble",

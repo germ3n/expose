@@ -155,6 +155,10 @@ export interface ExposeData {
   price?: number | null;
   area_living?: number | null;
   area_plot?: number | null;
+  /** Currency of the price fields (unset: EUR, or the country's currency). */
+  currency?: "EUR" | "GBP" | "USD" | "CHF" | null;
+  /** Unit of the area fields (unset: square metres). */
+  area_unit?: "sqm" | "sqft" | null;
   rooms?: number | null;
   bedrooms?: number | null;
   bathrooms?: number | null;

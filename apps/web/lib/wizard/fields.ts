@@ -1,6 +1,7 @@
 import type { DeepPartialNullable, ExposeData } from "../types";
 import { getByPath } from "../expose/fields";
 import { numberToInput, parseNumber } from "../numbers";
+import { normalizeCountry } from "../expose/units";
 
 export type FieldKind = "text" | "number" | "int" | "select" | "date" | "textarea";
 
@@ -22,6 +23,8 @@ export const FIELD_DEFS: Record<string, FieldDef> = {
   property_type: { name: "property_type", path: "property_type", kind: "select", options: "propertyTypes" },
   marketing_type: { name: "marketing_type", path: "marketing_type", kind: "select", options: "marketing" },
   price: { name: "price", path: "price", kind: "number", unit: "currency" },
+  currency: { name: "currency", path: "currency", kind: "select", options: "currencies" },
+  area_unit: { name: "area_unit", path: "area_unit", kind: "select", options: "areaUnits" },
   area_living: { name: "area_living", path: "area_living", kind: "number", unit: "area" },
   area_plot: { name: "area_plot", path: "area_plot", kind: "number", unit: "area" },
   rooms: { name: "rooms", path: "rooms", kind: "number" },
@@ -39,7 +42,7 @@ export const FIELD_DEFS: Record<string, FieldDef> = {
   number: { name: "number", path: "address.number", kind: "text" },
   zip: { name: "zip", path: "address.zip", kind: "text", autoComplete: "postal-code" },
   city: { name: "city", path: "address.city", kind: "text", autoComplete: "address-level2" },
-  country: { name: "country", path: "address.country", kind: "text", autoComplete: "country-name" },
+  country: { name: "country", path: "address.country", kind: "select", options: "countries", autoComplete: "country-name" },
   energy_certificate_type: { name: "energy_certificate_type", path: "energy.certificate_type", kind: "select", options: "certificates" },
   energy_value: { name: "energy_value", path: "energy.value", kind: "number", unit: "kwh" },
   energy_carrier: { name: "energy_carrier", path: "energy.carrier", kind: "select", options: "carriers" },
@@ -51,6 +54,7 @@ export function fieldToInput(def: FieldDef, data: ExposeData): string {
   const v = getByPath(data, def.path);
   if (v === null || v === undefined) return "";
   if (def.kind === "number" || def.kind === "int") return numberToInput(v as number);
+  if (def.path === "address.country") return normalizeCountry(String(v));
   return String(v);
 }
 
@@ -98,6 +102,8 @@ export const ALWAYS_VISIBLE = new Set([
   "property_type",
   "marketing_type",
   "price",
+  "currency",
+  "area_unit",
   "area_living",
   "rooms",
   "address.street",

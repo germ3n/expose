@@ -56,7 +56,7 @@ export function formatDateTime(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlTag(locale), { dateStyle: "medium", timeStyle: "short" }).format(d);
 }
 
-/** Area with the unit of the region ("m²" or "sq ft"). */
+/** Area with its unit ("m²" or "sq ft"); `areaUnit` is "sqm" / "sqft". */
 export function formatArea(value: number, areaUnit: string | undefined, locale: Locale, region?: RegionCode): string {
   const unit = /ft/i.test(areaUnit ?? "") ? "sq ft" : "m²";
   return `${formatNumber(value, locale, region, 1)} ${unit}`;

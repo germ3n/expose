@@ -9,8 +9,8 @@ import { FeatureTagInput } from "./FeatureTagInput";
 import { ExtraFields } from "./ExtraFields";
 import { StepSection } from "./StepSection";
 
-const BASICS = [F.title, F.property_type, F.marketing_type, F.price];
-const SIZES = [F.area_living, F.area_plot, F.rooms, F.bedrooms, F.bathrooms, F.floor, F.year_built];
+const BASICS = [F.title, F.property_type, F.marketing_type, F.price, F.currency];
+const SIZES = [F.area_living, F.area_unit, F.area_plot, F.rooms, F.bedrooms, F.bathrooms, F.floor, F.year_built];
 const CONDITION = [F.condition, F.heating, F.available_from];
 const ADDRESS = [F.street, F.number, F.zip, F.city, F.country];
 const ENERGY = [F.energy_certificate_type, F.energy_value, F.energy_carrier, F.energy_class];

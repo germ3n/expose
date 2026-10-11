@@ -121,5 +121,20 @@
     "no_data": "No details yet",
     "objectNumber": "Property brochure",
     "location_distances": "Distances"
+  },
+  "countries": {
+    "DE": "Germany",
+    "ES": "Spain",
+    "GB": "United Kingdom"
+  },
+  "currencies": {
+    "EUR": "Euro (€)",
+    "GBP": "Pound sterling (£)",
+    "USD": "US dollar ($)",
+    "CHF": "Swiss franc (CHF)"
+  },
+  "areaUnits": {
+    "sqm": "Square metres (m²)",
+    "sqft": "Square feet (sq ft)"
   }
 }

@@ -267,6 +267,8 @@ class ExposeData(BaseModel):
     property_type: str | None = Field(None, max_length=64)
     marketing_type: Literal["sale", "rent"] | None = None
     price: float | None = Field(None, ge=0, le=1e12)
+    currency: Literal["EUR", "GBP", "USD", "CHF"] | None = None  # unset: EUR (or the country's currency)
+    area_unit: Literal["sqm", "sqft"] | None = None  # unset: square metres; area values are in this unit
     area_living: float | None = Field(None, ge=0, le=1e7)
     area_plot: float | None = Field(None, ge=0, le=1e9)
     rooms: float | None = Field(None, ge=0, le=1000)
