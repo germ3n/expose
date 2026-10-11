@@ -1,17 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EASE_OUT } from "@/lib/motion";
 
-const IMAGES = [
-  "/brochures/rathaus-cover.webp",
-  "/brochures/villa-cover.webp",
-  "/brochures/rathaus-highlights.webp",
-  "/brochures/villa-entrance.webp",
-  "/brochures/villa-keyfacts.webp",
-];
 const VISIBLE = 3;
 const INTERVAL_MS = 3500;
 
@@ -23,23 +15,23 @@ const POSE = [
 ];
 
 /**
- * Stack of real brochure pages. Every few seconds the front card fades out to the left, the next
+ * Stack of brochure pages (`render(i)` draws card i; only the three visible ones are rendered). Every few seconds the front card fades out to the left, the next
  * one comes forward and the exited card goes to the back (endless loop). Pauses on hover and when
  * the user prefers reduced motion.
  */
-export function BrochureStack({ images = IMAGES }: { images?: string[] }) {
-  const [order, setOrder] = useState(() => images.map((_, i) => i));
+export function BrochureStack({ count, render }: { count: number; render: (index: number) => ReactNode }) {
+  const [order, setOrder] = useState(() => Array.from({ length: count }, (_, i) => i));
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    if (paused || reduced || images.length <= VISIBLE) return;
+    if (paused || reduced || count <= VISIBLE) return;
     const id = window.setInterval(() => {
       if (document.visibilityState === "hidden") return;
       setOrder((o) => [...o.slice(1), o[0]]);
     }, INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [paused, reduced, images.length]);
+  }, [paused, reduced, count]);
 
   const visible = order.slice(0, VISIBLE);
   return (
@@ -60,14 +52,7 @@ export function BrochureStack({ images = IMAGES }: { images?: string[] }) {
             exit={{ x: -160, rotate: -8, opacity: 0, transition: { duration: 0.6, ease: EASE_OUT } }}
             transition={{ duration: 0.7, ease: EASE_OUT }}
           >
-            <Image
-              src={images[imgIdx]}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 340px, 0px"
-              className="object-cover"
-              priority={imgIdx === 0}
-            />
+            {render(imgIdx)}
           </motion.div>
         ))}
       </AnimatePresence>

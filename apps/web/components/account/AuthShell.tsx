@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { LocaleSwitcher } from "@/components/common/LocaleSwitcher";
-import { BrochureStack } from "./BrochureStack";
+import { AuthShowcase } from "./AuthShowcase";
 
 /** Two-column frame for login/register: form on the left, product promise on the right. */
 export async function AuthShell({ children }: { children: ReactNode }) {
@@ -31,7 +31,7 @@ export async function AuthShell({ children }: { children: ReactNode }) {
             </li>
           ))}
         </ul>
-        <BrochureStack />
+        <AuthShowcase />
       </aside>
     </div>
   );
