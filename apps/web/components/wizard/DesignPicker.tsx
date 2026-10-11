@@ -12,11 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/common/Spinner";
 import { cn } from "@/lib/utils";
 
-const OTHERS = 9;
+const OTHERS = 8;
 
 /**
- * Ten designs to choose from: the exposé's current design plus nine fresh procedural suggestions
- * (generating them takes about 50 ms). "New suggestions" replaces the nine; the pick is stored immediately.
+ * Nine designs to choose from: the exposé's current design plus eight fresh procedural suggestions
+ * (generating them takes about 50 ms). "New suggestions" replaces the eight; the pick is stored immediately.
  */
 export function DesignPicker({
   expose,
@@ -89,7 +89,7 @@ export function DesignPicker({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="radiogroup" aria-label={t("pickerLabel")}>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t("pickerLabel")}>
         {cards.map((d) => {
           const isSelected = d.seed === selected?.seed;
           return (
