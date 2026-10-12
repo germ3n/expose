@@ -1,4 +1,4 @@
-# Attack Summary — homepage.gs (expose.ai)
+# Attack Summary — homepage.gs (exposé-ai.app)
 
 **Engagement:** homepage.gs · **Date:** 2026-10-12 · **Scope:** `homepage.gs` + `*.homepage.gs` (authorized)
 **Phases run:** recon → full unauthenticated hunt → full authenticated hunt (two test accounts, cross-user IDOR)

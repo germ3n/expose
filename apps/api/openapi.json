@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "exposé.ai API",
+    "title": "exposé-ai.app API",
     "version": "0.1.0"
   },
   "paths": {
@@ -318,6 +318,36 @@
         }
       }
     },
+    "/api/account/export": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Export Account",
+        "description": "GDPR access and portability: everything stored about the account as a JSON download.",
+        "operationId": "export_account",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/account": {
       "delete": {
         "tags": [
@@ -360,6 +390,22 @@
               "default": "/",
               "title": "Next"
             }
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ref"
+            }
           }
         ],
         "responses": {
@@ -400,6 +446,130 @@
               "type": "integer",
               "default": 0,
               "title": "Mock"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/apple/start": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Apple Start",
+        "operationId": "apple_start",
+        "parameters": [
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "/",
+              "title": "Next"
+            }
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ref"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/apple/callback": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Apple Callback",
+        "operationId": "apple_callback",
+        "parameters": [
+          {
+            "name": "mock",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Mock"
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Error"
             }
           }
         ],
@@ -1520,6 +1690,28 @@
         }
       }
     },
+    "/api/design/palettes": {
+      "get": {
+        "tags": [
+          "exposes"
+        ],
+        "summary": "Design Palettes",
+        "description": "Ready-made colour palettes and the broker's own colours, for the first step of a new exposé.",
+        "operationId": "design_palettes",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesignPalettesOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/exposes/{expose_id}/design/select": {
       "post": {
         "tags": [
@@ -1701,6 +1893,139 @@
                     "$ref": "#/components/schemas/FileOut"
                   },
                   "title": "Response Reorder Expose Files"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exposes/{expose_id}/footer-logo": {
+      "put": {
+        "tags": [
+          "exposes"
+        ],
+        "summary": "Set Footer Logo",
+        "description": "A logo of this exposé for the page footers (the cover keeps the profile logo).",
+        "operationId": "set_footer_logo",
+        "parameters": [
+          {
+            "name": "expose_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Expose Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_set_footer_logo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposeOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "exposes"
+        ],
+        "summary": "Remove Footer Logo",
+        "operationId": "remove_footer_logo",
+        "parameters": [
+          {
+            "name": "expose_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Expose Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposeOut"
                 }
               }
             }
@@ -2985,6 +3310,20 @@
         ],
         "title": "AffiliateOut"
       },
+      "Body_set_footer_logo": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_set_footer_logo"
+      },
       "Body_upload_expose_file": {
         "properties": {
           "file": {
@@ -3235,6 +3574,13 @@
             },
             "type": "object",
             "title": "Layouts"
+          },
+          "styles": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DesignElementStyle"
+            },
+            "type": "object",
+            "title": "Styles"
           }
         },
         "additionalProperties": false,
@@ -3285,6 +3631,102 @@
         "additionalProperties": false,
         "type": "object",
         "title": "DesignCover"
+      },
+      "DesignElementStyle": {
+        "properties": {
+          "size": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "align": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Align"
+          },
+          "case": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "upper"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case"
+          },
+          "bg": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bg"
+          },
+          "radius": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Radius"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DesignElementStyle",
+        "description": "Hand-set properties of ONE element (a block of one page). Unset = what the design gives it."
       },
       "DesignFrame": {
         "properties": {
@@ -3491,6 +3933,23 @@
             "minimum": 1.0,
             "title": "Count",
             "default": 6
+          },
+          "palette": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DesignPalette"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "round": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Round",
+            "default": 0
           }
         },
         "additionalProperties": false,
@@ -3594,6 +4053,32 @@
           "dark"
         ],
         "title": "DesignPalette"
+      },
+      "DesignPalettesOut": {
+        "properties": {
+          "own": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DesignPalette"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "palettes": {
+            "items": {
+              "$ref": "#/components/schemas/NamedPalette"
+            },
+            "type": "array",
+            "title": "Palettes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "palettes"
+        ],
+        "title": "DesignPalettesOut"
       },
       "DesignSpec": {
         "properties": {
@@ -4352,6 +4837,17 @@
             "type": "array",
             "title": "Files"
           },
+          "footer_logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Footer Logo Url"
+          },
           "location": {
             "anyOf": [
               {
@@ -4691,6 +5187,18 @@
             "type": "string",
             "format": "email",
             "title": "Email"
+          },
+          "captcha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha"
           }
         },
         "type": "object",
@@ -5048,6 +5556,28 @@
           "amount"
         ],
         "title": "Money"
+      },
+      "NamedPalette": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "night": {
+            "type": "boolean",
+            "title": "Night",
+            "default": false
+          },
+          "palette": {
+            "$ref": "#/components/schemas/DesignPalette"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "palette"
+        ],
+        "title": "NamedPalette"
       },
       "PaletteModel": {
         "properties": {
@@ -5753,6 +6283,18 @@
               }
             ],
             "title": "Ref"
+          },
+          "captcha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha"
           }
         },
         "type": "object",
@@ -5960,6 +6502,7 @@
               "general",
               "billing",
               "technical",
+              "privacy",
               "feedback"
             ],
             "title": "Topic",
@@ -5992,6 +6535,18 @@
               }
             ],
             "title": "Website"
+          },
+          "captcha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha"
           }
         },
         "type": "object",

@@ -1,4 +1,4 @@
-# Tech: expose.ai – Architektur & Stack
+# Tech: exposé-ai.app – Architektur & Stack
 
 Dieses Dokument beschreibt den technischen Aufbau. Produkt und Fluss stehen in `BRIEF.md`, Design in `DESIGN.md` und `brand/tokens.css`.
 
@@ -302,7 +302,7 @@ Ein Makler kann also die Oberfläche auf Deutsch nutzen und ein Exposé auf Engl
 - **Exposé duplizieren:** ja. Ein Duplikat zählt als **neues Exposé** (neuer Kauf bzw. Abo-Kontingent), siehe §12.
 - **Jahreszahlung:** Rabatt von **2 Monatspreisen** (Jahrespreis = 10 × Monatspreis, also zwei Monate gratis). In Stripe pro Plan ein zweiter Price mit Intervall `year`. Preise `TBD`.
 - **Region:** Pflichtangaben und Hinweise im Exposé richten sich nach der **Region des Nutzers**, siehe §15. Startregionen: **DE, ES, GB, US, AU**.
-- **Abrechnung:** alle Preise von expose.ai (30 €, Abos) bleiben in **Euro**, in allen Regionen. Die Steuerbehandlung außerhalb Deutschlands wird später geklärt.
+- **Abrechnung:** alle Preise von exposé-ai.app (30 €, Abos) bleiben in **Euro**, in allen Regionen. Die Steuerbehandlung außerhalb Deutschlands wird später geklärt.
 - **Sprachen:** Deutsch, Englisch, Spanisch (erweiterbar), siehe §15.
 - **OpenAI-Modell:** zunächst das günstigste verfügbare Modell. Das Modell ist per Konfiguration austauschbar und wird später geändert.
 - **Steuer:** **Stripe Tax**, 19 % Umsatzsteuer werden abgeführt.

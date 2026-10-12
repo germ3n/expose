@@ -1,7 +1,7 @@
 [project]
 name = "expose-api"
 version = "0.1.0"
-description = "expose.ai backend (FastAPI)"
+description = "exposé-ai.app backend (FastAPI)"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115",

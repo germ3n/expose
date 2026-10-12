@@ -6,7 +6,7 @@
 export const siteConfig = {
   /** Brand name shown everywhere (logo, titles, texts, structured data). Change it here or set NEXT_PUBLIC_APP_NAME
    *  at build time. A "." in the name is drawn in the accent colour in the logo. The domain is separate (`domain`). */
-  name: process.env.NEXT_PUBLIC_APP_NAME || "exposé.ai",
+  name: process.env.NEXT_PUBLIC_APP_NAME || "exposé-ai.app",
   /** Public origin; set NEXT_PUBLIC_APP_URL at build time (deploy.sh passes the Terraform `domain`). */
   domain: process.env.NEXT_PUBLIC_APP_URL ?? "https://expose-ai.app",
   showTrustBar: false,

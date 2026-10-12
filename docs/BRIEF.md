@@ -1,15 +1,15 @@
-# Brief: expose.ai – Exposé-Builder für Immobilienmakler
+# Brief: exposé-ai.app – Exposé-Builder für Immobilienmakler
 
 ## 1. Produktidee
 
-expose.ai ist eine Plattform, auf der Immobilienmakler in wenigen Minuten ein professionelles, gestaltetes Immobilien-Exposé als PDF (DIN A4) erstellen.
+exposé-ai.app ist eine Plattform, auf der Immobilienmakler in wenigen Minuten ein professionelles, gestaltetes Immobilien-Exposé als PDF (DIN A4) erstellen.
 
 Der Makler lädt eine einfache PDF mit den Eckdaten des Objekts hoch. Das Tool liest die Daten aus, füllt ein Formular vor, analysiert die Lage anhand der Adresse, formuliert Objekt- und Lagebeschreibung und erzeugt daraus ein hochwertig gestaltetes Exposé. Der Makler sieht während des gesamten Prozesses eine Live-Vorschau und bezahlt erst, wenn er das fertige Exposé herunterladen möchte.
 
 ## 2. Zielgruppe
 
 - Immobilienmakler (Einzelmakler und Maklerbüros)
-- Start-Markt: Deutschland. Pflichtangaben und rechtliche Hinweise im Exposé richten sich nach der **Region des Nutzers** (Land, im Profil gewählt), nicht nach der Sprache. Startregionen: **Deutschland, Spanien, England, USA und Australien**. Weitere kommen über Konfiguration dazu. Die Preise von expose.ai (30 €, Abos) sind in allen Regionen in Euro.
+- Start-Markt: Deutschland. Pflichtangaben und rechtliche Hinweise im Exposé richten sich nach der **Region des Nutzers** (Land, im Profil gewählt), nicht nach der Sprache. Startregionen: **Deutschland, Spanien, England, USA und Australien**. Weitere kommen über Konfiguration dazu. Die Preise von exposé-ai.app (30 €, Abos) sind in allen Regionen in Euro.
 - Sprachen: **Deutsch, Englisch und Spanisch** (weitere Sprachen später). Das gilt für die Oberfläche **und** für das Exposé. Die Sprache des Exposés wird pro Exposé gewählt und kann von der Oberflächensprache abweichen.
 
 ## 3. Geschäftsmodell

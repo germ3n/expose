@@ -1,4 +1,4 @@
-# Landingpage: expose.ai
+# Landingpage: exposé-ai.app
 
 Aufbau, Inhalte und Texte der Startseite. Die Seite ist als **Verkaufs-Funnel** aufgebaut: Jede Sektion hat genau eine Aufgabe und führt den Besucher einen Schritt näher an den Klick auf **„Jetzt Exposé erstellen“**.
 
@@ -11,7 +11,7 @@ Aufbau, Inhalte und Texte der Startseite. Die Seite ist als **Verkaufs-Funnel** 
 
 - **`[PLATZHALTER: …]`** = Inhalt fehlt noch und muss vor dem Livegang durch echte Daten ersetzt werden.
 - **Ansprache:** „Sie“. Die Maklerbranche ist eher konservativ, „Sie“ wirkt professioneller und vertrauenswürdiger.
-- **Produktname:** „expose.ai“ ist Arbeitstitel → `[PLATZHALTER: finaler Produktname]`.
+- **Produktname:** „exposé-ai.app“ ist Arbeitstitel → `[PLATZHALTER: finaler Produktname]`.
 - Jede Sektion nennt ihr **Ziel im Funnel** und die eingesetzten **Psychologie-Hebel**, damit beim Umsetzen klar ist, *warum* sie so gebaut ist.
 
 ### Wichtige Grenze: Nur echte Zahlen
@@ -71,7 +71,7 @@ Optional ganz oben ein schmaler Ankündigungsbalken:
 > - Ihr nächstes Exposé ist fertig, bevor Ihr Kaffee kalt wird.
 
 **Subline:**
-> Laden Sie einfach Ihre PDF mit den Objektdaten hoch. expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.
+> Laden Sie einfach Ihre PDF mit den Objektdaten hoch. exposé-ai.app liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.
 
 **Buttons:**
 - **Primär:** `Jetzt Exposé erstellen`
@@ -104,7 +104,7 @@ Animierte Transformation. Links eine schlichte, graue Daten-PDF, ein Pfeil, rech
 | erstellte Exposés | Makler vertrauen uns | Ø Zeitersparnis pro Exposé |
 
 **Variante B – Logos:**
-> Makler aus ganz Deutschland vertrauen expose.ai
+> Makler aus ganz Deutschland vertrauen exposé-ai.app
 > `[PLATZHALTER: 5–10 Logos von Maklerbüros (mit deren Erlaubnis)]`
 
 **Variante C – vor dem Launch, ohne Kunden:**
@@ -283,7 +283,7 @@ Aufbau im Gumloop-Stil: Text links, Produkt-Ausschnitt rechts, von Block zu Bloc
 **Headline:**
 > Was kostet Sie ein Exposé heute?
 
-| | Selbst gemacht | Agentur / Grafiker | **expose.ai** |
+| | Selbst gemacht | Agentur / Grafiker | **exposé-ai.app** |
 |---|---|---|---|
 | Zeitaufwand | `[PLATZHALTER: z. B. 3–4 Std.]` | `[PLATZHALTER: z. B. 2–5 Tage]` | **`[PLATZHALTER: z. B. ~10 Min.]`** |
 | Kosten | Ihre Arbeitszeit | `[PLATZHALTER: marktüblicher Preis]` | **ab 30 €** |

@@ -1,4 +1,4 @@
-# expose.ai web
+# exposé-ai.app web
 
 Next.js 16 (App Router), Tailwind 4, shadcn/ui, next-intl (de/en/es).
 

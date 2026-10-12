@@ -49,7 +49,7 @@ _NOT_PHOTOS = re.compile(r"logo|icon|sprite|avatar|placeholder|badge|flag|pixel|
 
 def user_agent() -> str:
     s = get_settings()
-    return f"expose.ai-importer/1.0 (+https://{s.app_domain}; listing import requested by the listing's owner)"
+    return f"expose-ai-importer/1.0 (+https://{s.app_domain}; listing import requested by the listing's owner)"
 
 
 # ---- safe fetching -------------------------------------------------------------------------------------

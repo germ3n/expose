@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     db_pool_size: int = 5
 
     # --- domain / URLs -------------------------------------------------
-    app_name: str = "exposé.ai"  # brand name in mails, invoices and the API docs (web: NEXT_PUBLIC_APP_NAME)
+    app_name: str = "exposé-ai.app"  # brand name in mails, invoices and the API docs (web: NEXT_PUBLIC_APP_NAME)
     app_domain: str = "expose-ai.app"
     app_base_url: str = "http://localhost:3000"  # public URL of the web app (redirects, mail links)
     api_public_url: str = "http://localhost:8000"  # public URL of this API (OAuth callback)

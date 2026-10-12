@@ -1,4 +1,4 @@
-# Design: expose.ai
+# Design: exposé-ai.app
 
 Designsprache der Plattform (App-Oberfläche, Wizard, Konto, Landingpage).
 Referenz: **gumloop.com** – analysiert am 07.10.2026 anhand von Screenshots (Desktop 1440 px, Mobile 390 px) und den ausgelesenen CSS-Werten der Seite.
@@ -7,7 +7,7 @@ Referenz: **gumloop.com** – analysiert am 07.10.2026 anhand von Screenshots (D
 
 ## 0. Verbindliche Marke & Tokens
 
-Dieses Dokument ist die **Stil-Analyse der Referenz**. Verbindlich für expose.ai sind:
+Dieses Dokument ist die **Stil-Analyse der Referenz**. Verbindlich für exposé-ai.app sind:
 
 | Datei | Inhalt |
 |---|---|
@@ -82,7 +82,7 @@ Gumloop nutzt eine verspielte, gesättigte Palette ausschließlich für Icons, S
 
 Statusfarben folgen demselben Prinzip: kleiner Punkt (8 px) + Text, z. B. Grün „Healthy“, Orange „At risk“, Rot „Failing“.
 
-### Übertragung auf expose.ai
+### Übertragung auf exposé-ai.app
 
 - Die UI bleibt **strikt monochrom** (Ink + Grautöne).
 - Farbe entsteht durch die **Live-Vorschau des Exposés** und die Fotos der Immobilie – genau wie Gumloop seine Produkt-Screens als Farbträger nutzt.
@@ -103,7 +103,7 @@ Statusfarben folgen demselben Prinzip: kleiner Punkt (8 px) + Text, z. B. Grün 
 
 Gellix ist eine kommerzielle Schrift (Lizenz nötig). Geist Sans und Geist Mono sind frei verfügbar (OFL).
 
-### Schriften für expose.ai (festgelegt)
+### Schriften für exposé-ai.app (festgelegt)
 
 | Rolle | Schrift | Lizenz |
 |---|---|---|
@@ -273,9 +273,9 @@ Immer **genau ein Primär-Button** pro Bereich, sekundär direkt daneben.
 
 ---
 
-## 9. Übertragung auf den expose.ai-Wizard
+## 9. Übertragung auf den exposé-ai.app-Wizard
 
-| Gumloop-Muster | Anwendung bei expose.ai |
+| Gumloop-Muster | Anwendung bei exposé-ai.app |
 |---|---|
 | Produkt-Bühne (`wash`-Fläche mit schwebenden Fenstern) | **Live-Vorschau-Bereich:** graue Bühne, darauf die A4-Seiten des Exposés als weiße „Blätter“ mit ultraleichtem Schatten |
 | Sticky Navigation mit Haarlinie | **Wizard-Kopfzeile:** Schrittleiste (1–6) sticky oben, weiß, Haarlinie unten |
