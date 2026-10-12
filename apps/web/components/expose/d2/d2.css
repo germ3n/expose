@@ -1289,15 +1289,19 @@
   font-size: min(var(--d-price), calc(100cqi / (var(--n, 8) * 0.58)));
 }
 
-/* Logos are usually dark on transparent: on the dark pages they get a light plate, like the mark on the cover. */
-.x2-page[data-tone="dark"] .xp-logo-sm,
-.x2-page[data-tone="dark"] .x2-foot-logo,
-.x2-page[data-kind="photo"] .x2-foot-logo,
-.x2-page[data-kind="opener"] .x2-foot-logo {
-  box-sizing: content-box;
-  background: var(--d-paper);
-  padding: 1.2mm 1.8mm;
-  border-radius: min(var(--d-radius), 1mm);
+/* Logos are usually dark on transparent. Every logo therefore sits on a light plate (--d-logo-plate, computed in
+   lib/expose/design.ts: the lightest colour of the palette if that is light, else white). On light pages the plate
+   has the page's own colour and is not seen; on dark pages, photos and in dark palettes it keeps the logo
+   readable. Drawn as background plus spread shadow, so it does not shift the logo. */
+.x2-page .xp-logo-sm,
+.x2-page .x2-foot-logo {
+  background: var(--d-logo-plate);
+  box-shadow: 0 0 0 1.4mm var(--d-logo-plate);
+  border-radius: 0.4mm;
+}
+/* the boxed mark on the cover is that plate already */
+.x2-c-mark:has(img) {
+  background: var(--d-logo-plate);
 }
 /* the contact page shows the logo itself: no second one in its footer */
 .x2-page[data-kind="contact"] .x2-foot-logo {
@@ -1313,15 +1317,6 @@
 }
 .x2-cover[data-variant="split"] .x2-c-price {
   font-size: min(calc(var(--d-price) * 0.8), calc(100cqi / (var(--n, 8) * 0.58)));
-}
-
-/* ... and on covers whose mark sits directly on a dark or accent colour field (no box of its own) */
-.x2-cover[data-variant="type"]:is([data-tone="dark"], [data-tone="accent"]) .x2-c-mark .xp-logo-sm,
-.x2-cover[data-variant="frame"]:is([data-tone="dark"], [data-tone="accent"]) .x2-c-mark .xp-logo-sm {
-  box-sizing: content-box;
-  background: var(--d-paper);
-  padding: 1.4mm 2mm;
-  border-radius: min(var(--d-radius), 1mm);
 }
 
 /* a long company name as the cover mark (no logo) wraps inside the page instead of running off it */

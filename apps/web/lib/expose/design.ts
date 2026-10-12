@@ -86,7 +86,12 @@ export function designCssVars(d: DesignSpec): CSSProperties {
   const muted = readableOnAll(mix(ink, surface, 0.7), [surface, card], 4.5);
   const onDark = ensureContrast(readableOn(d.palette.dark, d.palette.paper, d.palette.ink), d.palette.dark, 6);
   const mutedOnDark = readableOnAll(mix(onDark, d.palette.dark, 0.84), [d.palette.dark, mix(onDark, d.palette.dark, 0.09)], 4.5);
+  // the plate behind a logo: the palette's lightest colour when that is really light (a dark palette has light
+  // ink), otherwise plain white
+  const lum = (c: string) => contrastRatio(c, "#000000") * 0.05 - 0.05;
+  const lightest = [d.palette.paper, d.palette.panel, d.palette.ink].sort((x, y) => lum(y) - lum(x))[0];
   const vars: Record<string, string> = {
+    "--d-logo-plate": lum(lightest) >= 0.8 ? lightest : "#ffffff",
     "--d-ink": ink,
     "--d-paper": d.palette.paper,
     "--d-panel": d.palette.panel,
