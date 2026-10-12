@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Bot check for the public forms with Cloudflare Turnstile. Build-time site key; without it there is no widget and
@@ -11,7 +11,7 @@ export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? 
 
 type Turnstile = {
   render(el: HTMLElement, options: Record<string, unknown>): string;
-  execute(id: string): void;
+  execute(container: HTMLElement): void;
   reset(id: string): void;
   remove(id: string): void;
 };
@@ -21,7 +21,7 @@ declare global {
   }
 }
 
-const MAX_WAIT_MS = 60_000;
+const MAX_WAIT_MS = 120_000; // a visitor may have to solve an interactive challenge
 let script: Promise<Turnstile> | null = null;
 
 function load(): Promise<Turnstile> {
@@ -40,29 +40,34 @@ function load(): Promise<Turnstile> {
 }
 
 /**
- * `container` goes on an empty element inside the form (the widget only becomes visible when Cloudflare wants an
- * interaction). `getToken()` runs the check and resolves with a fresh one-time token for this submit, or with
- * undefined when Turnstile is switched off or could not run; the API then answers `captcha_required`.
+ * `container` is a ref callback for an empty element inside the form (the widget only becomes visible when
+ * Cloudflare wants an interaction). `getToken()` runs the check and resolves with a fresh one-time token for this
+ * submit, or with undefined when Turnstile is switched off or could not run; the API then answers
+ * `captcha_required`.
  */
 export function useCaptcha(action: string): {
-  container: RefObject<HTMLDivElement | null>;
+  container: (el: HTMLDivElement | null) => void;
   getToken: () => Promise<string | undefined>;
 } {
-  const container = useRef<HTMLDivElement>(null);
-  const widget = useRef<Promise<string | null> | null>(null);
+  // state, not a ref: when the form leaves and comes back (support form, "send another"), the widget must be
+  // rendered again into the new element
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const widget = useRef<Promise<{ id: string; el: HTMLDivElement } | null> | null>(null);
+  const ran = useRef(false);
   const waiting = useRef<((token?: string) => void) | null>(null);
 
   useEffect(() => {
-    if (!TURNSTILE_SITE_KEY) return;
+    if (!TURNSTILE_SITE_KEY || !el) return;
     let cancelled = false;
+    ran.current = false;
     const settle = (token?: string) => {
       waiting.current?.(token);
       waiting.current = null;
     };
     const rendered = load()
       .then((ts) => {
-        if (cancelled || !container.current) return null;
-        return ts.render(container.current, {
+        if (cancelled) return null;
+        const id = ts.render(el, {
           sitekey: TURNSTILE_SITE_KEY,
           action,
           execution: "execute",
@@ -74,22 +79,23 @@ export function useCaptcha(action: string): {
           },
           "timeout-callback": () => settle(),
         });
+        return { id, el };
       })
       .catch(() => null);
     widget.current = rendered;
     return () => {
       cancelled = true;
       settle();
-      void rendered.then((id) => {
-        if (id) window.turnstile?.remove(id);
+      void rendered.then((w) => {
+        if (w) window.turnstile?.remove(w.id);
       });
     };
-  }, [action]);
+  }, [action, el]);
 
   const getToken = useCallback(async (): Promise<string | undefined> => {
-    const id = await widget.current;
+    const w = await widget.current;
     const ts = window.turnstile;
-    if (!id || !ts) return undefined;
+    if (!w || !ts) return undefined;
     return new Promise((resolve) => {
       const timer = setTimeout(() => {
         waiting.current = null;
@@ -99,10 +105,11 @@ export function useCaptcha(action: string): {
         clearTimeout(timer);
         resolve(token);
       };
-      ts.reset(id);
-      ts.execute(id);
+      if (ran.current) ts.reset(w.id); // a token is single-use: every further submit needs a new run
+      ran.current = true;
+      ts.execute(w.el);
     });
   }, []);
 
-  return { container, getToken };
+  return { container: setEl, getToken };
 }

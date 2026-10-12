@@ -1,12 +1,11 @@
 "use client";
 
-import type { RefObject } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { TURNSTILE_SITE_KEY } from "@/lib/captcha";
 
 /** Mount point of the Turnstile widget (see `useCaptcha`) plus the note that the form is protected. */
-export function CaptchaWidget({ container }: { container: RefObject<HTMLDivElement | null> }) {
+export function CaptchaWidget({ container }: { container: (el: HTMLDivElement | null) => void }) {
   const t = useTranslations("common.captcha");
   if (!TURNSTILE_SITE_KEY) return null;
   return (
