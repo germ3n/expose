@@ -5,23 +5,23 @@ Tick an item when it is done and verified on the live site.
 
 ## 1. Blockers (do not open to the public before these)
 
-- [ ] **Legal pages are placeholders.** Impressum, Datenschutz, AGB and Widerruf render a placeholder notice
+- [ ] **Legal pages are placeholders.** (open, the main remaining blocker) Impressum, Datenschutz, AGB and Widerruf render a placeholder notice
       (`apps/web/app/[locale]/(marketing)/legal/[doc]/page.tsx`, texts in `messages/*.json` under `legal`).
       A missing Impressum alone is grounds for an Abmahnung in Germany, and payments need terms and a privacy policy.
       Needs real texts from a lawyer or a generator, plus the company data.
-- [ ] **Prices and plan quotas.** Plans are seeded with no price and no quota (`plans.price_month_cents`,
-      `plans.monthly_quota` = NULL means "TBD"). Set them (`python -m app.cli set-plan ...`), create the Stripe
-      prices and store `stripe_price_id_month` / `stripe_price_id_year`. Check the pricing section shows no "TBD".
-- [ ] **Consent gaps.**
-  - The landing page loads a Google Static Maps image for every visitor without consent (the visitor's IP goes to
-    Google). Fix: self-host a pre-rendered map image.
-  - Google Maps JavaScript in the wizard's location step (signed-in users): gate behind consent, or name it in the
-    privacy policy with a legal basis.
-  - The affiliate `ref` cookie (30 days, set on `/?ref=CODE`) is a tracking cookie: add it to the cookie banner
-    or decide on a legal basis, and list it in the privacy policy.
-  - The privacy policy must list every cookie and service: `session`, `oauth_state`, `NEXT_LOCALE`, `ref`,
-    theme and consent choice in localStorage, Google Analytics, Google Maps, Google sign-in, Stripe, the AI provider
-    (property data and photos are sent to it), the support form, hashed IPs for the sign-up limit.
+- [x] **Prices and plan quotas.** Stripe prices are set up and checkout works (confirmed by the owner, 2026-10-12).
+- [x] **Consent gaps** (code done 2026-10-12, verified locally in a browser; not yet on the live site).
+  - Marketing pages, thumbnails and the dashboard never contact Google: sample exposés show the built-in stylized map.
+  - Wizard: the Google map (interactive map in the location step, map image in the live preview and in the HTML
+    export) loads only after the user clicks "Load Google map"; it can be switched off again there. The PDF always
+    has the real map (rendered on our server).
+  - Affiliate code: kept in memory for the visit and sent with the sign-up; the `ref` cookie is set only after the
+    visitor accepts the cookie banner (the banner text names it), and removed on decline.
+- [ ] **Privacy policy must list every cookie and service** (part of the legal texts): `session`, `oauth_state`,
+      `NEXT_LOCALE`, `ref` (with consent), theme / analytics choice / map choice in localStorage, Google Analytics
+      (with consent), Google Maps (with consent in the browser; always on our server for the PDF and the location
+      analysis), Google sign-in, Stripe, the AI provider (property data and photos are sent to it), the support
+      form, hashed IPs for the sign-up limit.
 
 ## 2. Deploy steps still open
 
@@ -29,9 +29,8 @@ Tick an item when it is done and verified on the live site.
 - [ ] Run the database migration: `alembic upgrade head` (revision `0006`: affiliate columns, `support_messages`,
       `signup_events`).
 - [ ] `terraform apply` for the load balancer redirect change (`deploy/terraform/lb.tf`).
-- [ ] Mail: `MAIL_BACKEND=smtp` with working SMTP, and a mailbox at `support@<domain>` (or set `SUPPORT_EMAIL`).
-      Verification mails and the support form depend on it; sign-up is unusable without verification mails now that
-      the API refuses unconfirmed accounts.
+- [x] Mail: verification mails arrive (confirmed by the owner, 2026-10-12). Not yet checked: that the support
+      form's mail reaches a mailbox at `support@<domain>` (or set `SUPPORT_EMAIL`).
 
 ## 3. Verify right after deploying
 
@@ -49,6 +48,7 @@ These depend on production settings. If one is wrong, it fails for everyone.
       was fetched so far; ImmoScout24 blocks automated access by design).
 - [ ] Google sign-in with a brand-new Google account, with and without a referral link.
 - [ ] Web Docker build succeeds (the retry loop around `npm run build` has not been run yet).
+- [ ] The cookie banner (and with it the `ref` cookie) only exists when `NEXT_PUBLIC_GA_ID` is set at build time.
 - [ ] Re-run the pentest checks for HP-02 (missing Origin) and HP-06 (text generation rate limit), see
       `docs/ATTACK.md`.
 - [ ] Rate limits ran on SQLite in tests only; watch the first real 429s on MySQL.

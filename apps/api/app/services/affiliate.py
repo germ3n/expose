@@ -11,7 +11,9 @@ from app.config import get_settings
 from app.models import Invoice, Order, User
 from app.schemas import AffiliateOut
 
-COOKIE = "ref"  # set by the web app when a visitor arrives through /?ref=CODE
+# Set by the web app for a visitor who arrived through /?ref=CODE and accepted the cookie banner. Without consent
+# the code is sent with the sign-up itself (register body, or the `ref` parameter of the Google start URL).
+COOKIE = "ref"
 COOKIE_DAYS = 30
 _ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O, 1/I/L
 _CODE = re.compile(r"^[A-Z0-9]{6,16}$")

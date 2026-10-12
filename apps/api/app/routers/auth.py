@@ -130,9 +130,11 @@ def _safe_next(value: str | None) -> str:
 
 
 @router.get("/auth/google/start", status_code=302)
-async def google_start(request: Request, next: str = "/"):
+async def google_start(request: Request, next: str = "/", ref: str | None = None):
     s = get_settings()
     request.session["next"] = _safe_next(next)
+    # affiliate code of this visit: travels in the short-lived OAuth state cookie, so it needs no cookie of its own
+    request.session["ref"] = affiliate.normalize(ref)
     callback = f"{s.api_public_url.rstrip('/')}/api/auth/google/callback"
     if not s.google_configured:
         return RedirectResponse(callback + "?mock=1", status_code=302)
@@ -155,7 +157,7 @@ async def google_callback(request: Request, mock: int = 0):
         if not info.get("sub") or not info.get("email"):
             raise ApiError(400, "oauth_failed")
     ua = request.headers.get("user-agent")
-    ref = request.cookies.get(affiliate.COOKIE)
+    ref = request.session.pop("ref", None) or request.cookies.get(affiliate.COOKIE)
     ip = client_ip(request)
 
     def work() -> str:

@@ -5,7 +5,7 @@
     "themeToLight": "Cambiar al modo claro",
     "consent": {
       "title": "Cookies",
-      "text": "Usamos Google Analytics para entender cómo se usa el sitio. Solo se activa si lo aceptas.",
+      "text": "Con su consentimiento usamos Google Analytics para entender cómo se utiliza el sitio y recordamos durante 30 días el enlace de recomendación por el que ha llegado.",
       "privacy": "Política de privacidad",
       "accept": "Aceptar",
       "decline": "Rechazar",
@@ -574,6 +574,9 @@
       "nothingFound": "No se han encontrado instalaciones cercanas.",
       "mapLabel": "Mapa con el inmueble y las instalaciones",
       "mapCredit": "Datos del mapa © Google",
+      "mapConsentButton": "Cargar mapa de Google",
+      "mapConsentText": "El mapa interactivo procede de Google. Al cargarlo, su dirección IP se transmite a Google. El PDF siempre incluye el mapa.",
+      "mapConsentRevoke": "Volver a desactivar el mapa de Google en este navegador",
       "approx": "Ubicación aproximada"
     },
     "images": {

@@ -5,7 +5,7 @@
     "themeToLight": "Switch to light mode",
     "consent": {
       "title": "Cookies",
-      "text": "We use Google Analytics to understand how the site is used. It only runs if you accept.",
+      "text": "With your consent we use Google Analytics to understand how the site is used, and remember for 30 days a referral link you arrived through.",
       "privacy": "Privacy policy",
       "accept": "Accept",
       "decline": "Decline",
@@ -574,6 +574,9 @@
       "nothingFound": "No facilities were found nearby.",
       "mapLabel": "Map with property and facilities",
       "mapCredit": "Map data © Google",
+      "mapConsentButton": "Load Google map",
+      "mapConsentText": "The interactive map comes from Google. Loading it sends your IP address to Google. The PDF always contains the map.",
+      "mapConsentRevoke": "Switch the Google map off again in this browser",
       "approx": "Approximate location"
     },
     "images": {

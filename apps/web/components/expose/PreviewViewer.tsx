@@ -8,7 +8,9 @@ import { buildExposeModel, type PageKind } from "@/lib/expose/model";
 import { blockOf } from "@/lib/expose/arrange";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useMapsConsent } from "@/lib/maps-consent";
 import { ExposeScope } from "./ExposeScope";
+import { ExternalMaps } from "./ExternalMaps";
 import { ScaledPage } from "./ScaledPage";
 import { renderPage } from "./renderPage";
 
@@ -112,23 +114,26 @@ export function PreviewViewer({
     }, 80);
   };
   const opts = { watermark: !isPaid(expose), region: expose.region };
+  const maps = useMapsConsent(); // the real map image comes from Google: only after the user allowed it
 
   if (layout === "stack") {
     return (
       <ExposeScope model={model} mode="screen" className={cn("flex flex-col gap-6", className)} appChrome>
-        {model.pages.map((spec, i) => (
-          <figure
-            key={i}
-            className="m-0"
-            aria-label={t("pageOf", { n: i + 1, total })}
-            onContextMenu={(e) => e.preventDefault()}
-          >
-            <ScaledPage>{renderPage(model, spec, i, opts)}</ScaledPage>
-            <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
-              {t("pageOf", { n: i + 1, total })}
-            </figcaption>
-          </figure>
-        ))}
+        <ExternalMaps allowed={maps}>
+          {model.pages.map((spec, i) => (
+            <figure
+              key={i}
+              className="m-0"
+              aria-label={t("pageOf", { n: i + 1, total })}
+              onContextMenu={(e) => e.preventDefault()}
+            >
+              <ScaledPage>{renderPage(model, spec, i, opts)}</ScaledPage>
+              <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
+                {t("pageOf", { n: i + 1, total })}
+              </figcaption>
+            </figure>
+          ))}
+        </ExternalMaps>
       </ExposeScope>
     );
   }
@@ -144,7 +149,9 @@ export function PreviewViewer({
         onPointerCancel={up}
       >
         <ExposeScope model={model} mode="screen">
-          <ScaledPage>{renderPage(model, model.pages[current], current, opts)}</ScaledPage>
+          <ExternalMaps allowed={maps}>
+            <ScaledPage>{renderPage(model, model.pages[current], current, opts)}</ScaledPage>
+          </ExternalMaps>
         </ExposeScope>
       </div>
       <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">

@@ -10,6 +10,7 @@ import { Providers } from "@/components/common/Providers";
 import { Analytics } from "@/components/common/Analytics";
 import { siteConfig } from "@/lib/site-config";
 import "../globals.css";
+import { ReferralCapture } from "@/components/common/ReferralCapture";
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
@@ -63,6 +64,7 @@ export default async function LocaleLayout({
             <MotionProvider>{children}</MotionProvider>
           </Providers>
           <Analytics />
+          <ReferralCapture />
         </NextIntlClientProvider>
       </body>
     </html>

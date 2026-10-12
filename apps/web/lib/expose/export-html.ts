@@ -1,4 +1,5 @@
 import { api, saveBlob } from "@/lib/api";
+import { mapsAllowed } from "../maps-consent";
 
 /**
  * Export an exposé as ONE self-contained .html file: the same document the PDF is made from (the /render route,
@@ -177,7 +178,7 @@ export async function buildExposeHtml(renderPath: string): Promise<string> {
 /** Entitlement check at the API, build the file in the browser, save it. */
 export async function exportExposeHtml(exposeId: string, title?: string | null): Promise<void> {
   const access = await api.htmlExport(exposeId);
-  const html = await buildExposeHtml(`/render/${encodeURIComponent(exposeId)}?token=${encodeURIComponent(access.token)}`);
+  const html = await buildExposeHtml(`/render/${encodeURIComponent(exposeId)}?token=${encodeURIComponent(access.token)}${mapsAllowed() ? "" : "&maps=0"}`);
   const stem = (title ?? "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
   saveBlob(new Blob([html], { type: "text/html;charset=utf-8" }), stem ? `${stem}.html` : access.filename);
 }

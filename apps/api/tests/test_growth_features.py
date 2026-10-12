@@ -226,3 +226,14 @@ def test_signups_per_address_are_limited_in_a_rolling_window(client, db, monkeyp
     assert _signup(client, 8).status_code == 201
     assert _signup(client, 9).status_code == 429
     get_settings.cache_clear()
+
+
+def test_google_signup_takes_the_affiliate_code_from_the_start_url(client, db):
+    register(client, email="partner@example.com")
+    code = client.post("/api/affiliate").json()["code"]
+    client.post("/api/auth/logout")
+    client.get(f"/api/auth/google/start?next=/de/dashboard&ref={code.lower()}", follow_redirects=False)
+    assert "ref" not in client.cookies  # nothing but the short-lived OAuth state cookie is set
+    assert client.get("/api/auth/google/callback?mock=1", follow_redirects=False).status_code == 302
+    partner = db.query(User).filter_by(email="partner@example.com").one()
+    assert [u.email for u in db.query(User).filter_by(referred_by=partner.id)] == ["mock.google.user@expose-ai.app"]

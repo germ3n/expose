@@ -105,7 +105,7 @@ const json = (body: unknown) => ({ body });
 export const api = {
   // ---- auth
   me: () => request<User>("/auth/me"),
-  register: (b: { email: string; password: string; locale: Locale; region: RegionCode }) =>
+  register: (b: { email: string; password: string; locale: Locale; region: RegionCode; ref?: string }) =>
     request<User>("/auth/register", { method: "POST", ...json(b) }),
   login: (b: { email: string; password: string }) =>
     request<User>("/auth/login", { method: "POST", ...json(b) }),
@@ -117,7 +117,8 @@ export const api = {
   resendVerification: () => request<void>("/auth/resend-verification", { method: "POST" }),
   resetPassword: (b: { token: string; password: string }) =>
     request<void>("/auth/reset-password", { method: "POST", ...json(b) }),
-  googleStartUrl: (next: string) => `${API_BASE}/auth/google/start?next=${encodeURIComponent(next)}`,
+  googleStartUrl: (next: string, ref?: string | null) =>
+    `${API_BASE}/auth/google/start?next=${encodeURIComponent(next)}${ref ? `&ref=${encodeURIComponent(ref)}` : ""}`,
 
   // ---- profile
   profile: () => request<Profile>("/profile"),

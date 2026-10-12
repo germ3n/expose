@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { api } from "@/lib/api";
+import { getReferral } from "@/lib/referral";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +13,10 @@ export function GoogleButton({ next }: { next: string }) {
   return (
     <a
       href={api.googleStartUrl(`/${locale}${next}`)}
+      // the affiliate code is only known in the browser (see lib/referral.ts): add it when the click happens
+      onClick={(e) => {
+        e.currentTarget.href = api.googleStartUrl(`/${locale}${next}`, getReferral());
+      }}
       className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}
     >
       <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">

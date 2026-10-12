@@ -5,7 +5,7 @@
     "themeToLight": "Zum hellen Design wechseln",
     "consent": {
       "title": "Cookies",
-      "text": "Wir nutzen Google Analytics, um zu verstehen, wie die Seite genutzt wird. Es läuft nur, wenn du zustimmst.",
+      "text": "Mit Ihrer Zustimmung nutzen wir Google Analytics, um zu verstehen, wie die Seite genutzt wird, und merken uns 30 Tage lang einen Empfehlungslink, über den Sie gekommen sind.",
       "privacy": "Datenschutzerklärung",
       "accept": "Akzeptieren",
       "decline": "Ablehnen",
@@ -574,6 +574,9 @@
       "nothingFound": "In der Umgebung wurden keine Einrichtungen gefunden.",
       "mapLabel": "Karte mit Objekt und Einrichtungen",
       "mapCredit": "Kartendaten © Google",
+      "mapConsentButton": "Google-Karte laden",
+      "mapConsentText": "Die interaktive Karte kommt von Google. Beim Laden wird Ihre IP-Adresse an Google übertragen. Im PDF ist die Karte immer enthalten.",
+      "mapConsentRevoke": "Google-Karte in diesem Browser wieder deaktivieren",
       "approx": "Ungefähre Lage"
     },
     "images": {

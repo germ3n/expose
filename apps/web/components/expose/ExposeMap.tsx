@@ -5,13 +5,14 @@ import type { LocationResult } from "@/lib/types";
 import { CATEGORY_COLOR_VAR } from "@/lib/categories";
 import { fitView, locationPoints, seeded, staticMapUrl, toPixel } from "@/lib/expose/map";
 import { googleMapsKey } from "@/lib/site-config";
+import { useExternalMaps } from "./ExternalMaps";
 
 const W = 640;
 const H = 360;
 
 /**
- * Map for the exposé: Google Static Map (when NEXT_PUBLIC_GOOGLE_MAPS_KEY is set) or a
- * clean stylized placeholder, with colored pins per category drawn on top.
+ * Map for the exposé: Google Static Map (when NEXT_PUBLIC_GOOGLE_MAPS_KEY is set AND an <ExternalMaps allowed>
+ * ancestor permits contacting Google) or a clean stylized placeholder, with colored pins per category on top.
  * With `hideAddress` the exact property pin is replaced by an approximate area.
  */
 export function ExposeMap({
@@ -32,7 +33,8 @@ export function ExposeMap({
 }) {
   const [imgFailed, setImgFailed] = useState(false);
   const view = useMemo(() => fitView(locationPoints(location), W, H), [location]);
-  const useGoogle = !!googleMapsKey && !imgFailed;
+  const external = useExternalMaps();
+  const useGoogle = external && !!googleMapsKey && !imgFailed;
   const src = useGoogle ? staticMapUrl({ key: googleMapsKey, view, language, region }) : null;
 
   const home = toPixel(view, { lat: location.lat, lng: location.lng });

@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useRouter } from "@/i18n/navigation";
+import { getReferral } from "@/lib/referral";
 import { api, isApiError } from "@/lib/api";
 import { qk, useErrorMessage, useFieldErrorMessage } from "@/lib/queries";
 import { guessRegion } from "@/lib/region-guess";
@@ -56,7 +57,7 @@ export function RegisterForm({ next }: { next?: string }) {
   const onSubmit = form.handleSubmit(async (values) => {
     setFormError(null);
     try {
-      const user = await api.register(values);
+      const user = await api.register({ ...values, ref: getReferral() ?? undefined });
       qc.setQueryData(qk.me, user);
       router.replace(target, { locale: values.locale });
     } catch (e) {

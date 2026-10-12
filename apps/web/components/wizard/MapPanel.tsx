@@ -6,13 +6,15 @@ import type { LocationResult } from "@/lib/types";
 import { CATEGORY_TOKEN } from "@/lib/categories";
 import { googleMapsKey } from "@/lib/site-config";
 import { loadGoogleMaps } from "@/lib/maps";
+import { setMapsConsent, useMapsConsent } from "@/lib/maps-consent";
+import { Button } from "@/components/ui/button";
 import { ExposeMap } from "@/components/expose/ExposeMap";
 import "@/components/expose/expose.css";
 
 /**
- * Map for the location step. With NEXT_PUBLIC_GOOGLE_MAPS_KEY: interactive Google map with
- * a pin per facility (category colors from the brand tokens). Without a key: the same clean
- * placeholder map as in the exposé. `highlight` (category-index) enlarges a pin.
+ * Map for the location step. With NEXT_PUBLIC_GOOGLE_MAPS_KEY and the user's consent: interactive Google map
+ * with a pin per facility (category colors from the brand tokens). Otherwise the same clean placeholder map as in
+ * the exposé, with a button to load the Google map. `highlight` (category-index) enlarges a pin.
  */
 export function MapPanel({
   location,
@@ -30,7 +32,8 @@ export function MapPanel({
   const ref = useRef<HTMLDivElement>(null);
   const markers = useRef<Map<string, google.maps.Marker>>(new Map());
   const [failed, setFailed] = useState(false);
-  const useGoogle = !!googleMapsKey && !failed;
+  const consent = useMapsConsent();
+  const useGoogle = !!googleMapsKey && consent && !failed;
 
   useEffect(() => {
     if (!useGoogle || !ref.current) return;
@@ -124,36 +127,50 @@ export function MapPanel({
   }, [highlight]);
 
   return (
-    <div
-      className="relative aspect-[16/10] overflow-hidden rounded-xl bg-neutral-100 shadow-sm"
-      role="img"
-      aria-label={t("mapLabel")}
-    >
-      {useGoogle ? (
-        <div ref={ref} className="absolute inset-0" />
-      ) : (
-        <div
-          className="absolute inset-0"
-          style={
-            {
-              "--x-surface": "var(--surface-page)",
-              "--x-primary": "var(--neutral-950)",
-              "--x-accent": "var(--ziegel-500)",
-              "--x-ink": "var(--text-primary)",
-              "--x-on-primary": "var(--neutral-0)",
-            } as React.CSSProperties
-          }
-        >
-          <ExposeMap
-            location={location}
-            hideAddress={hideAddress}
-            language={locale}
-            region={region}
-            credit={t("mapCredit")}
-            approxLabel={t("approx")}
-          />
+    <div className="flex flex-col gap-2">
+      <div
+        className="relative aspect-[16/10] overflow-hidden rounded-xl bg-neutral-100 shadow-sm"
+        role="img"
+        aria-label={t("mapLabel")}
+      >
+        {useGoogle ? (
+          <div ref={ref} className="absolute inset-0" />
+        ) : (
+          <div
+            className="absolute inset-0"
+            style={
+              {
+                "--x-surface": "var(--surface-page)",
+                "--x-primary": "var(--neutral-950)",
+                "--x-accent": "var(--ziegel-500)",
+                "--x-ink": "var(--text-primary)",
+                "--x-on-primary": "var(--neutral-0)",
+              } as React.CSSProperties
+            }
+          >
+            <ExposeMap
+              location={location}
+              hideAddress={hideAddress}
+              language={locale}
+              region={region}
+              credit={t("mapCredit")}
+              approxLabel={t("approx")}
+            />
+          </div>
+        )}
+      </div>
+      {googleMapsKey && !consent ? (
+        <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+          <Button type="button" variant="outline" size="sm" onClick={() => setMapsConsent(true)}>
+            {t("mapConsentButton")}
+          </Button>
+          <span className="min-w-0 flex-1">{t("mapConsentText")}</span>
         </div>
-      )}
+      ) : googleMapsKey && consent ? (
+        <button type="button" className="w-fit text-xs text-muted-foreground underline underline-offset-2" onClick={() => setMapsConsent(false)}>
+          {t("mapConsentRevoke")}
+        </button>
+      ) : null}
     </div>
   );
 }
