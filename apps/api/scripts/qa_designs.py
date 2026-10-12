@@ -91,7 +91,7 @@ async def main() -> None:
     designs = make_designs(args.count, args.seed)
     jobs: asyncio.Queue = asyncio.Queue()
     async with async_playwright() as p:
-        browser = await p.chromium.launch(args=["--font-render-hinting=none"])
+        browser = await p.chromium.launch()
         probe = await browser.new_page()
         await probe.goto(f"{args.base}/qa", wait_until="networkidle")
         await probe.wait_for_selector("body[data-ready='1']", state="attached", timeout=60_000)

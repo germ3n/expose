@@ -25,9 +25,7 @@ class PlaywrightPdfRenderer(PdfRenderer):
 
         url = f"{self.web_url}/render/{expose_id}?token={token}"
         with sync_playwright() as p:
-            # Without this, Chromium on Linux hints glyphs to whole pixels and the letters of small text land
-            # unevenly spaced in the PDF ("p ro Mo n at"). Unhinted glyphs keep the font's own spacing.
-            browser = p.chromium.launch(args=["--font-render-hinting=none"])
+            browser = p.chromium.launch()
             try:
                 page = browser.new_page()
                 page.goto(url, wait_until="networkidle", timeout=60_000)
