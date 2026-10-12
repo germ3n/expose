@@ -3,7 +3,12 @@
     "skipToContent": "Skip to content",
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode",
+    "captcha": {
+      "notice": "This form is protected against bots by Cloudflare Turnstile.",
+      "privacy": "Privacy policy"
+    },
     "consent": {
+      "botCheck": "Always active, because it protects the service: sign-up, password reset and the contact form are checked for bots by Cloudflare Turnstile.",
       "title": "Cookies",
       "text": "You decide what we may use. Nothing below is active without your consent, and you can change it at any time in the footer.",
       "analytics": "Analytics",
@@ -63,6 +68,8 @@
     "logout": "Sign out"
   },
   "errors": {
+    "captcha_required": "The bot check could not run. Please reload the page and try again; a content blocker may be stopping it.",
+    "captcha_failed": "The bot check did not pass. Please try again.",
     "expose_rate_limited": "Too many new brochures in a short time. Please try again later.",
     "ai_rate_limited": "Too many AI requests in a short time. Please try again later.",
     "email_not_verified": "Please confirm your email address first.",

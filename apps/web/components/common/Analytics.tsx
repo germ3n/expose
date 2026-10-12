@@ -16,6 +16,7 @@ import {
   useConsentBannerOpen,
   useReferralConsent,
 } from "@/lib/analytics";
+import { TURNSTILE_SITE_KEY } from "@/lib/captcha";
 import { useMapsConsent } from "@/lib/maps-consent";
 
 const CHOICES = ["analytics", "referral", "maps"] as const;
@@ -83,6 +84,7 @@ function ConsentBanner() {
           </li>
         ))}
       </ul>
+      {TURNSTILE_SITE_KEY ? <p className="text-xs text-muted-foreground">{t("botCheck")}</p> : null}
       <div className="flex flex-wrap gap-2 sm:justify-end">
         <Button variant="outline" onClick={() => saveConsent(NONE)}>
           {t("declineAll")}

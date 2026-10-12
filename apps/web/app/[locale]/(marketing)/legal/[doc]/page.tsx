@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 const MD: Components = {
   h2: (p) => <h2 className="mt-10 text-2xl tracking-[-0.02em] text-neutral-950" {...p} />,
+  h3: (p) => <h3 className="mt-8 text-lg text-neutral-950" {...p} />,
   // single line breaks are kept: address blocks are written one line per row
   p: (p) => <p className="mt-4 whitespace-pre-line" {...p} />,
   ul: (p) => <ul className="mt-4 flex list-disc flex-col gap-2 pl-5" {...p} />,

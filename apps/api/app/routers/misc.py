@@ -23,7 +23,7 @@ from app.schemas import (
     UrlOut,
 )
 from app.security import client_ip, rate_limiter
-from app.services import affiliate, billing, regions, support
+from app.services import affiliate, billing, captcha, regions, support
 
 router = APIRouter()
 
@@ -62,6 +62,8 @@ def create_affiliate_code(user: User = Depends(verified_user), db: Session = Dep
 def send_support_message(body: SupportIn, request: Request, user: User | None = Depends(optional_user),
                          db: Session = Depends(get_db)):
     rate_limiter.check(f"support:{client_ip(request)}", get_settings().support_messages_per_hour, window=3600)
+    if not body.website:  # the honeypot already marks a bot; its message is dropped anyway
+        captcha.verify(body.captcha, client_ip(request))
     support.submit(db, body, user)
     return Response(status_code=204)
 

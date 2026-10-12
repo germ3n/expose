@@ -26,6 +26,7 @@ class RegisterIn(BaseModel):
     locale: Locale
     region: RegionCode
     ref: str | None = Field(None, max_length=16)  # affiliate code of the account that referred this sign-up
+    captcha: str | None = Field(None, max_length=4096)  # Turnstile token (services/captcha.py)
 
 
 class LoginIn(BaseModel):
@@ -35,6 +36,7 @@ class LoginIn(BaseModel):
 
 class ForgotIn(BaseModel):
     email: EmailStr
+    captcha: str | None = Field(None, max_length=4096)  # Turnstile token (services/captcha.py)
 
 
 class VerifyEmailIn(BaseModel):
@@ -526,3 +528,4 @@ class SupportIn(BaseModel):
     message: str = Field(min_length=10, max_length=5000)
     locale: Locale = "de"
     website: str | None = Field(None, max_length=255)  # honeypot: humans leave it empty
+    captcha: str | None = Field(None, max_length=4096)  # Turnstile token (services/captcha.py)

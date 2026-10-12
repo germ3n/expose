@@ -7,12 +7,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api";
+import { useCaptcha } from "@/lib/captcha";
 import { useErrorMessage, useFieldErrorMessage } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormField } from "@/components/common/FormField";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { Spinner } from "@/components/common/Spinner";
+import { CaptchaWidget } from "@/components/common/CaptchaWidget";
 
 const schema = z.object({ email: z.email({ error: "invalid_email" }) });
 type Values = z.infer<typeof schema>;
@@ -24,13 +26,14 @@ export function ForgotPasswordForm() {
   const fieldMsg = useFieldErrorMessage();
   const [sent, setSent] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const captcha = useCaptcha("forgot");
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: "" } });
   const { errors, isSubmitting } = form.formState;
 
   const onSubmit = form.handleSubmit(async ({ email }) => {
     setFormError(null);
     try {
-      await api.forgotPassword(email);
+      await api.forgotPassword(email, await captcha.getToken());
       setSent(true);
     } catch (e) {
       setFormError(errMsg(e));
@@ -53,6 +56,7 @@ export function ForgotPasswordForm() {
           <FormField label={ta("email")} htmlFor="email" error={fieldMsg(errors.email?.message)}>
             <Input id="email" type="email" autoComplete="email" aria-invalid={!!errors.email} {...form.register("email")} />
           </FormField>
+          <CaptchaWidget container={captcha.container} />
           <Button type="submit" size="lg" disabled={isSubmitting}>
             {isSubmitting ? <Spinner /> : null}
             {t("submit")}

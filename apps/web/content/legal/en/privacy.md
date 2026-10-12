@@ -24,6 +24,16 @@ When you visit the website, our hosting provider processes technically necessary
 - Retention: server logs are deleted after [30 days].
 - Recipient: Google Cloud EMEA Limited, Ireland (Google Cloud Platform: servers, database, file storage, load balancer). The server location is Frankfurt am Main (region `europe-west3`).
 
+<!-- if:turnstile -->
+### Protecting the forms against bots (Cloudflare Turnstile)
+
+Sign-up, password reset and the contact form are protected against automated requests (bots) by Cloudflare Turnstile. Turnstile is loaded only on the pages with these forms. When you submit, the service checks whether the request comes from a human. For this, Cloudflare processes your IP address, the browser identifier (user agent), technical characteristics of the encrypted connection (TLS fingerprint), and the key and address of our website, and reads information from your browser to do so. Cloudflare's persistent clearance cookie (`cf_clearance`, "pre-clearance") is switched off on our site. We receive only the result of the check from Cloudflare.
+
+- Legal basis: Art. 6(1)(f) GDPR (protecting the service against abuse and spam); § 25(2) no. 2 TDDDG (strictly necessary for the service you requested). No consent is requested for this; the cookie notice points it out.
+- Provider: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. For bot detection, Cloudflare processes the data on our behalf under its Data Processing Addendum. Where Cloudflare uses the same data to improve its bot detection, Cloudflare is itself the controller. Section 15 applies to the transfer to the USA.
+- Retention at Cloudflare: only as long as needed for these purposes; Cloudflare does not state a fixed period.
+<!-- endif -->
+
 ## 4. Registration and account
 
 For an account we process: e-mail address, password (as a hash only), chosen language and region, and the times of registration, e-mail confirmation and last sign-in. For signed-in sessions we store a session identifier, its expiry time and the browser identifier.

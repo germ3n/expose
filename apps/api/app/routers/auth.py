@@ -14,7 +14,7 @@ from app.models import User
 from app.repositories import billing as billing_repo
 from app.schemas import ErrorResponse, ForgotIn, LoginIn, RegisterIn, ResetIn, UserOut, VerifyEmailIn
 from app.security import auth_rate_limit, client_ip, rate_limiter
-from app.services import accounts, affiliate, cleanup, data_export
+from app.services import accounts, affiliate, captcha, cleanup, data_export
 from app.services.billing import LIVE_STATUSES
 
 router = APIRouter(tags=["auth"])
@@ -36,6 +36,7 @@ def _ua(request: Request) -> str | None:
              responses={409: {"model": ErrorResponse}, 429: {"model": ErrorResponse}},
              dependencies=[Depends(auth_rate_limit("register"))])
 def register(body: RegisterIn, request: Request, response: Response, db: Session = Depends(get_db)):
+    captcha.verify(body.captcha, client_ip(request))
     ref = body.ref or request.cookies.get(affiliate.COOKIE)
     user, token = accounts.register(db, body, _ua(request), ref=ref, ip=client_ip(request))
     set_session_cookie(response, token)
@@ -79,7 +80,8 @@ def resend_verification(user: User = Depends(current_user)):
 
 
 @router.post("/auth/forgot-password", status_code=204, dependencies=[Depends(auth_rate_limit("forgot"))])
-def forgot_password(body: ForgotIn, db: Session = Depends(get_db)):
+def forgot_password(body: ForgotIn, request: Request, db: Session = Depends(get_db)):
+    captcha.verify(body.captcha, client_ip(request))
     accounts.forgot_password(db, body.email)
     return Response(status_code=204)
 

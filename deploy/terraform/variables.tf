@@ -33,12 +33,12 @@ variable "app_secrets" {
   description = <<-E
     Third-party secrets stored in Secret Manager and injected as env vars. Supported keys:
     OPENAI_API_KEY, ANTHROPIC_API_KEY, GOOGLE_MAPS_API_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
-    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD, TELEGRAM_BOT_TOKEN. Unset keys keep the app on its fakes.
+    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD, TELEGRAM_BOT_TOKEN, TURNSTILE_SECRET_KEY. Unset keys keep the app on its fakes.
   E
   validation {
     condition = alltrue([for k in nonsensitive(keys(var.app_secrets)) : contains([
       "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_MAPS_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET",
-      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD", "TELEGRAM_BOT_TOKEN",
+      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD", "TELEGRAM_BOT_TOKEN", "TURNSTILE_SECRET_KEY",
     ], k)])
     error_message = "app_secrets contains an unsupported key."
   }
@@ -72,6 +72,12 @@ variable "next_public_ga_id" {
   type        = string
   default     = ""
   description = "Google Analytics 4 measurement id (G-XXXXXXXXXX); only used by deploy.sh as a web build arg. Empty = no analytics (the cookie banner is shown either way)."
+}
+
+variable "next_public_turnstile_site_key" {
+  type        = string
+  default     = ""
+  description = "Cloudflare Turnstile site key; only used by deploy.sh as a web build arg. Set it together with app_secrets.TURNSTILE_SECRET_KEY: the site key shows the widget, the secret makes the API enforce it. Both empty = no bot check."
 }
 
 variable "db_tier" {

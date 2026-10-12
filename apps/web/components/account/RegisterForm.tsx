@@ -11,6 +11,7 @@ import { getReferral } from "@/lib/referral";
 import { api, isApiError } from "@/lib/api";
 import { qk, useErrorMessage, useFieldErrorMessage } from "@/lib/queries";
 import { guessRegion } from "@/lib/region-guess";
+import { useCaptcha } from "@/lib/captcha";
 import { safeNext } from "@/lib/safe-path";
 import { REGION_CODES, type Locale, type RegionCode } from "@/lib/types";
 import { locales } from "@/i18n/routing";
@@ -20,6 +21,7 @@ import { FormField } from "@/components/common/FormField";
 import { SelectField } from "@/components/common/SelectField";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { Spinner } from "@/components/common/Spinner";
+import { CaptchaWidget } from "@/components/common/CaptchaWidget";
 import { GoogleButton } from "./GoogleButton";
 
 const schema = z.object({
@@ -41,6 +43,7 @@ export function RegisterForm({ next }: { next?: string }) {
   const errMsg = useErrorMessage();
   const fieldMsg = useFieldErrorMessage();
   const [formError, setFormError] = useState<string | null>(null);
+  const captcha = useCaptcha("register");
 
   const form = useForm<Values>({
     resolver: zodResolver(schema),
@@ -57,7 +60,7 @@ export function RegisterForm({ next }: { next?: string }) {
   const onSubmit = form.handleSubmit(async (values) => {
     setFormError(null);
     try {
-      const user = await api.register({ ...values, ref: getReferral() ?? undefined });
+      const user = await api.register({ ...values, ref: getReferral() ?? undefined, captcha: await captcha.getToken() });
       qc.setQueryData(qk.me, user);
       router.replace(target, { locale: values.locale });
     } catch (e) {
@@ -125,6 +128,7 @@ export function RegisterForm({ next }: { next?: string }) {
             />
           </FormField>
         </div>
+        <CaptchaWidget container={captcha.container} />
         <Button type="submit" size="lg" disabled={isSubmitting}>
           {isSubmitting ? <Spinner /> : null}
           {t("register.submit")}

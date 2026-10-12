@@ -13,12 +13,15 @@ ARG API_URL=http://localhost:8000
 ARG NEXT_PUBLIC_APP_URL=https://expose-ai.app
 ARG NEXT_PUBLIC_GOOGLE_MAPS_KEY=
 ARG NEXT_PUBLIC_GA_ID=
+# Cloudflare Turnstile site key; empty = no bot check on the forms
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 # brand name; empty = the default in lib/site-config.ts
 ARG NEXT_PUBLIC_APP_NAME=
 ENV API_URL=$API_URL \
     NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL \
     NEXT_PUBLIC_GOOGLE_MAPS_KEY=$NEXT_PUBLIC_GOOGLE_MAPS_KEY \
     NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID \
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY \
     NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME \
     NEXT_TELEMETRY_DISABLED=1
 # next/font downloads every font file from Google here and bundles it into /_next/static/media, so the running

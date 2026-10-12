@@ -136,13 +136,13 @@ const json = (body: unknown) => ({ body });
 export const api = {
   // ---- auth
   me: () => request<User>("/auth/me"),
-  register: (b: { email: string; password: string; locale: Locale; region: RegionCode; ref?: string }) =>
+  register: (b: { email: string; password: string; locale: Locale; region: RegionCode; ref?: string; captcha?: string }) =>
     request<User>("/auth/register", { method: "POST", ...json(b) }),
   login: (b: { email: string; password: string }) =>
     request<User>("/auth/login", { method: "POST", ...json(b) }),
   logout: () => request<void>("/auth/logout", { method: "POST" }),
-  forgotPassword: (email: string) =>
-    request<void>("/auth/forgot-password", { method: "POST", ...json({ email }) }),
+  forgotPassword: (email: string, captcha?: string) =>
+    request<void>("/auth/forgot-password", { method: "POST", ...json({ email, captcha }) }),
   verifyEmail: (token: string) =>
     request<void>("/auth/verify-email", { method: "POST", ...json({ token }) }),
   resendVerification: () => request<void>("/auth/resend-verification", { method: "POST" }),
@@ -233,7 +233,7 @@ export const api = {
   // ---- affiliate / support
   affiliate: () => request<Affiliate>("/affiliate"),
   createAffiliateCode: () => request<Affiliate>("/affiliate", { method: "POST" }),
-  support: (b: { name?: string; email: string; topic: SupportTopic; message: string; locale: Locale; website?: string }) =>
+  support: (b: { name?: string; email: string; topic: SupportTopic; message: string; locale: Locale; website?: string; captcha?: string }) =>
     request<void>("/support", { method: "POST", ...json(b) }),
 
   // ---- misc

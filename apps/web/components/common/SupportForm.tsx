@@ -16,6 +16,8 @@ import { FormField } from "./FormField";
 import { SelectField } from "./SelectField";
 import { ErrorBanner } from "./ErrorBanner";
 import { Spinner } from "./Spinner";
+import { useCaptcha } from "@/lib/captcha";
+import { CaptchaWidget } from "./CaptchaWidget";
 
 const schema = z.object({
   name: z.string().trim().max(255),
@@ -35,6 +37,7 @@ export function SupportForm() {
   const me = useMe();
   const [sent, setSent] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const captcha = useCaptcha("support");
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { name: "", email: "", topic: "general", message: "", website: "" },
@@ -49,7 +52,15 @@ export function SupportForm() {
   const onSubmit = form.handleSubmit(async (v) => {
     setFormError(null);
     try {
-      await api.support({ name: v.name || undefined, email: v.email, topic: v.topic, message: v.message, locale, website: v.website || undefined });
+      await api.support({
+        name: v.name || undefined,
+        email: v.email,
+        topic: v.topic,
+        message: v.message,
+        locale,
+        website: v.website || undefined,
+        captcha: await captcha.getToken(),
+      });
       setSent(true);
       form.reset({ name: v.name, email: v.email, topic: "general", message: "", website: "" });
     } catch (e) {
@@ -106,6 +117,7 @@ export function SupportForm() {
         </label>
       </div>
       <p className="text-xs text-muted-foreground">{t("privacy")}</p>
+      <CaptchaWidget container={captcha.container} />
       <div>
         <Button type="submit" size="lg" disabled={isSubmitting}>
           {isSubmitting ? <Spinner /> : null}

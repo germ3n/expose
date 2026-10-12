@@ -102,6 +102,8 @@ class Settings(BaseSettings):
     # Operator notifications (sign-ups, payments) to one Telegram chat; without both values they are only logged.
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
+    # Cloudflare Turnstile on sign-up, password reset and the support form. Empty = no bot check.
+    turnstile_secret_key: str = ""
     telegram_show_email: bool = False  # False: addresses are shortened (a***@example.com) in the messages
     task_queue: str = "thread"  # thread | inline | cloud_tasks
 

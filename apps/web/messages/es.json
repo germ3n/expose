@@ -3,7 +3,12 @@
     "skipToContent": "Saltar al contenido",
     "themeToDark": "Cambiar al modo oscuro",
     "themeToLight": "Cambiar al modo claro",
+    "captcha": {
+      "notice": "Este formulario está protegido contra bots por Cloudflare Turnstile.",
+      "privacy": "Política de privacidad"
+    },
     "consent": {
+      "botCheck": "Siempre activo, porque protege el servicio: el registro, el restablecimiento de contraseña y el formulario de contacto son comprobados por Cloudflare Turnstile para detectar bots.",
       "title": "Cookies",
       "text": "Usted decide qué podemos utilizar. Nada de lo siguiente está activo sin su consentimiento, y puede cambiarlo en cualquier momento en el pie de página.",
       "analytics": "Analítica",
@@ -63,6 +68,8 @@
     "logout": "Cerrar sesión"
   },
   "errors": {
+    "captcha_required": "No se ha podido ejecutar la comprobación antibots. Recargue la página e inténtelo de nuevo; es posible que un bloqueador de contenido la esté impidiendo.",
+    "captcha_failed": "No se ha superado la comprobación antibots. Inténtelo de nuevo.",
     "expose_rate_limited": "Demasiados dosieres nuevos en poco tiempo. Inténtelo de nuevo más tarde.",
     "ai_rate_limited": "Demasiadas solicitudes de IA en poco tiempo. Inténtelo de nuevo más tarde.",
     "email_not_verified": "Confirme primero su dirección de correo electrónico.",

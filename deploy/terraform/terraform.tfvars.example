@@ -13,6 +13,7 @@ app_secrets = {
   # GOOGLE_CLIENT_SECRET  = "..."
   # SMTP_PASSWORD         = "..."
   # TELEGRAM_BOT_TOKEN    = "123456:ABC..."   # operator notifications; also set TELEGRAM_CHAT_ID in app_env
+  # TURNSTILE_SECRET_KEY  = "0x4AAAA..."      # enforces the bot check; needs next_public_turnstile_site_key below
 }
 
 app_env = {
@@ -35,4 +36,5 @@ app_env = {
 
 # enable_cloud_armor = false   # only if the project has no "Security policy rules" quota yet (see DEPLOY.md)
 # next_public_ga_id = "G-XXXXXXXXXX"   # Google Analytics 4, build arg for the web image; loads only after cookie consent
+# next_public_turnstile_site_key = "0x4AAAA..."   # Cloudflare Turnstile (bot check on sign-up, password reset, contact form); also set TURNSTILE_SECRET_KEY in app_secrets
 # next_public_google_maps_key = "..."   # build arg for the web image (public key, restrict by referrer)
