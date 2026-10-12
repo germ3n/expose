@@ -113,3 +113,18 @@ def test_short_texts_use_their_own_model_and_fall_back_to_the_text_model():
 
     assert OpenAiClient("sk-x", "e", "t", None, "s").model_short == "s"
     assert OpenAiClient("sk-x", "e", "t").model_short == "t"
+
+
+def test_invalid_extracted_values_are_dropped_one_by_one():
+    """A too long `extra` label (common on listing pages) used to crash the whole import."""
+    from app.extraction_schema import ExtraItem
+    from app.services.extraction import extracted_to_flat
+
+    x = ExtractedData(
+        title="Loft", year_built=99999, features=["ok", "x" * 200, "also ok", "y" * 200],
+        extra=[ExtraItem(label="L" * 80, value="too long a label"), ExtraItem(label="Stellplatz", value="1")],
+    )
+    flat, _ = extracted_to_flat(x, "DE")
+    assert flat["title"] == "Loft" and "year_built" not in flat
+    assert flat["features"] == ["ok", "also ok"]
+    assert flat["extra"] == {"Stellplatz": "1"}

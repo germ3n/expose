@@ -59,6 +59,24 @@ def pdf_page_images(data: bytes, max_pages: int = 4) -> list[bytes]:
     return out
 
 
+def _drop(raw: dict, loc: tuple) -> bool:
+    """Removes the value a validation error points at. The location can go deeper than the data (a too long key
+    of `extra` is reported as ("extra", key, "[key]")): then the innermost existing value is removed."""
+    node: dict | list = raw
+    for i, part in enumerate(loc):
+        if isinstance(node, dict):
+            exists = part in node
+        else:
+            exists = isinstance(part, int) and 0 <= part < len(node)
+        if not exists:
+            return False
+        if i == len(loc) - 1 or not isinstance(node[part], dict | list):
+            del node[part]
+            return True
+        node = node[part]
+    return False
+
+
 def extracted_to_flat(x: ExtractedData, region: str) -> tuple[dict, set[str]]:
     """Converts the model output to validated flat dotted values. Invalid fields are dropped, not stored."""
     raw = x.model_dump(exclude={"inferred_fields", "extra"}, exclude_none=True)
@@ -77,15 +95,9 @@ def extracted_to_flat(x: ExtractedData, region: str) -> tuple[dict, set[str]]:
             ExposeData.model_validate(raw)
             break
         except ValidationError as exc:
-            for err in exc.errors():
-                loc = list(err["loc"])
-                node = raw
-                try:
-                    for p in loc[:-1]:
-                        node = node[p]
-                    node.pop(loc[-1], None)
-                except (KeyError, TypeError):
-                    raw = {}
+            # last error first: removing a list item must not shift the items earlier errors point at
+            if not all([_drop(raw, err["loc"]) for err in reversed(exc.errors())]):
+                raw = {}
     model = ExposeData.model_validate(raw)
     flat = expose_service.flatten_patch(model.model_dump(by_alias=True, exclude_none=True))
     inferred = {f.replace("energy_class", "class") for f in x.inferred_fields}
