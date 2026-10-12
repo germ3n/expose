@@ -150,7 +150,7 @@ Beyond that, we pass on data only where we are legally obliged to or where it is
 
 You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). You can withdraw consent at any time with effect for the future (Art. 7(3)).
 
-Write to us at [PRIVACY E-MAIL]. We reply within one month. We provide access and data export on request.
+Write to us at [PRIVACY E-MAIL]. We reply within one month. You can download a copy of your stored data yourself at any time as a JSON file in your profile under “Your data”; we provide uploaded files on request.
 
 ## 18. Right to lodge a complaint
 

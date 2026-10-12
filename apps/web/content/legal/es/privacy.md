@@ -150,7 +150,7 @@ Aparte de ello, solo comunicamos datos cuando estamos legalmente obligados o cua
 
 Tiene derecho de acceso (art. 15 RGPD), rectificación (art. 16), supresión (art. 17), limitación del tratamiento (art. 18), portabilidad de los datos (art. 20) y oposición a los tratamientos basados en intereses legítimos (art. 21). Puede retirar un consentimiento en cualquier momento con efectos para el futuro (art. 7, apdo. 3).
 
-Escríbanos a [CORREO DE PRIVACIDAD]. Respondemos en el plazo de un mes. Facilitamos el acceso y la exportación de datos previa solicitud.
+Escríbanos a [CORREO DE PRIVACIDAD]. Respondemos en el plazo de un mes. Puede descargar usted mismo en cualquier momento una copia de sus datos guardados en un archivo JSON, en su perfil, en «Sus datos»; los archivos subidos los facilitamos previa solicitud.
 
 ## 18. Derecho a presentar una reclamación
 

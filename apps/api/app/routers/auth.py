@@ -3,7 +3,7 @@ from urllib.parse import quote
 from authlib.integrations.starlette_client import OAuth
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -13,8 +13,8 @@ from app.errors import ApiError
 from app.models import User
 from app.repositories import billing as billing_repo
 from app.schemas import ErrorResponse, ForgotIn, LoginIn, RegisterIn, ResetIn, UserOut, VerifyEmailIn
-from app.security import auth_rate_limit, client_ip
-from app.services import accounts, affiliate, cleanup
+from app.security import auth_rate_limit, client_ip, rate_limiter
+from app.services import accounts, affiliate, cleanup, data_export
 from app.services.billing import LIVE_STATUSES
 
 router = APIRouter(tags=["auth"])
@@ -89,6 +89,16 @@ def forgot_password(body: ForgotIn, db: Session = Depends(get_db)):
 def reset_password(body: ResetIn, db: Session = Depends(get_db)):
     accounts.reset_password(db, body.token, body.password)
     return Response(status_code=204)
+
+
+@router.get("/account/export", responses={429: {"model": ErrorResponse}})
+def export_account(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """GDPR access and portability: everything stored about the account as a JSON download."""
+    rate_limiter.check(f"export:{user.id}", 10, window=3600)
+    return JSONResponse(
+        data_export.export(db, user),
+        headers={"Content-Disposition": 'attachment; filename="account-data.json"', "Cache-Control": "no-store"},
+    )
 
 
 @router.delete("/account", status_code=204, responses={409: {"model": ErrorResponse}})

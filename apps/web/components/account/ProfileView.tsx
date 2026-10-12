@@ -8,7 +8,7 @@ import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { api } from "@/lib/api";
+import { api, saveBlob } from "@/lib/api";
 import { qk, useErrorMessage, useFieldErrorMessage, useProfile } from "@/lib/queries";
 import { isHexColor } from "@/lib/expose/palette";
 import { getFontPair } from "@/lib/expose/font-pairs";
@@ -72,6 +72,7 @@ export function ProfileView() {
   const fieldMsg = useFieldErrorMessage();
   const profile = useProfile();
   const [saving, setSaving] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [uploading, setUploading] = useState<"logo" | "photo" | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
@@ -126,6 +127,17 @@ export function ProfileView() {
       toast.error(errMsg(e));
     } finally {
       setUploading(null);
+    }
+  };
+
+  const exportData = async () => {
+    setExporting(true);
+    try {
+      saveBlob(await api.exportAccount(), "account-data.json");
+    } catch (e) {
+      toast.error(errMsg(e));
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -291,6 +303,16 @@ export function ProfileView() {
         </aside>
       </form>
       <AffiliateSection />
+      <section className="flex flex-col gap-3 rounded-xl border border-border p-6">
+        <h2 className="text-xl">{t("exportData")}</h2>
+        <p className="text-sm text-muted-foreground">{t("exportDataText")}</p>
+        <div>
+          <Button type="button" variant="outline" onClick={exportData} disabled={exporting}>
+            {exporting ? <Spinner /> : null}
+            {t("exportDataButton")}
+          </Button>
+        </div>
+      </section>
       <section className="flex flex-col gap-3 rounded-xl border border-status-error/30 p-6">
         <h2 className="text-xl">{t("dangerZone")}</h2>
         <p className="text-sm text-muted-foreground">{t("deleteAccountText")}</p>

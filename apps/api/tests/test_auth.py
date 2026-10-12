@@ -245,7 +245,7 @@ def test_every_signed_in_route_requires_a_confirmed_email():
     from app.deps import current_user, verified_user
     from app.routers import auth, exposes, misc, profile
 
-    allowed = {"/auth/me", "/auth/resend-verification", "/account"}
+    allowed = {"/auth/me", "/auth/resend-verification", "/account", "/account/export"}
 
     def calls(dep) -> set:
         out = {dep.call}

@@ -156,6 +156,7 @@ export const api = {
   generateText: (id: string, kind: "object" | "location" | "contact", force = false) =>
     request<{ job_id: string }>(`/exposes/${id}/texts/generate`, { method: "POST", ...json({ kind, force }) }),
   deleteAccount: () => request<void>("/account", { method: "DELETE" }),
+  exportAccount: () => request<Blob>("/account/export", { blob: true }),
   uploadFile: (id: string, file: File, kind: "photo" | "floorplan") => {
     const form = new FormData();
     form.append("file", file);

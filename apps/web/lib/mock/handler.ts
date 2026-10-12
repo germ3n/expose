@@ -322,6 +322,10 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
       headers: { Location: next.startsWith("/") ? next : "/", "Set-Cookie": sessionCookie(demo.id) },
     });
   }
+  if (route === "GET /account/export") {
+    const u = currentUser(req);
+    return json({ exported_at: new Date().toISOString(), account: u ?? null, exposes: [] });
+  }
   if (route === "DELETE /account") {
     const u = currentUser(req);
     if (u) store.users.delete(u.id);

@@ -150,7 +150,7 @@ Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichte
 
 Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen, die auf berechtigten Interessen beruhen (Art. 21). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3).
 
-Schreiben Sie uns dazu an [DATENSCHUTZ-E-MAIL]. Wir antworten innerhalb eines Monats. Auskunft und Datenexport stellen wir auf Anfrage bereit.
+Schreiben Sie uns dazu an [DATENSCHUTZ-E-MAIL]. Wir antworten innerhalb eines Monats. Eine Kopie Ihrer gespeicherten Daten können Sie jederzeit selbst im Profil unter „Ihre Daten“ als JSON-Datei herunterladen; hochgeladene Dateien stellen wir auf Anfrage bereit.
 
 ## 18. Beschwerderecht
 
