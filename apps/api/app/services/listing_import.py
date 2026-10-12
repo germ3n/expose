@@ -239,6 +239,7 @@ def request_import(db: Session, user: User, e: Expose, url: str, images: bool) -
     url = check_url(url)
     if repo.count_jobs(db, e.id, "import_url") >= get_settings().url_imports_max_per_expose:
         raise ApiError(429, "import_limit_reached")
+    jobs.check_ai_budget(db, user.id)
     return jobs.create_and_enqueue(db, user_id=user.id, expose_id=e.id, kind="import_url",
                                    payload={"url": url, "images": images}).id
 

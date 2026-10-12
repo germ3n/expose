@@ -28,6 +28,7 @@ def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn)
         raise ApiError(422, "location_required")
     if repo.count_jobs(db, e.id, f"text_{body.kind}") >= get_settings().text_generation_max_per_expose:
         raise ApiError(429, "text_generation_limit_reached")
+    jobs.check_ai_budget(db, user.id)
     return jobs.create_and_enqueue(db, user_id=user.id, expose_id=e.id, kind=f"text_{body.kind}").id
 
 

@@ -42,6 +42,8 @@ Plans have no quota/price yet (TBD): `uv run python -m app.cli set-plan starter 
 | `REQUIRE_EMAIL_VERIFICATION` | default on: the API answers 403 `email_not_verified` for unconfirmed accounts (all routes except me, logout, verify/resend, delete account, support). Dev: the link is printed in the log |
 | `SUPPORT_EMAIL` | mailbox that receives the support form (default `support@APP_DOMAIN`); messages are also stored in `support_messages` |
 | `SIGNUP_MAX_PER_IP`, `SIGNUP_WINDOW_HOURS` | new accounts per client address in a rolling window (default 5 in 12 h, 0 = off); needs a correct `TRUSTED_PROXY_HOPS` |
+| `AI_JOBS_MAX_CONCURRENT`, `AI_JOBS_PER_HOUR`, `AI_JOBS_PER_DAY` | per account, across all exposés: jobs that call the AI model (texts, PDF extraction, listing import). Default 3 at once, 6 per minute, 30 per hour, 120 per day (rolling; `AI_JOBS_PER_MINUTE`); 0 = off. Over the limit: 429 `ai_rate_limited` |
+| `EXPOSES_PER_HOUR`, `EXPOSES_PER_DAY` | new exposés per account, duplicates included (default 20 / 60, 0 = off). Over the limit: 429 `expose_rate_limited` |
 | `TEXT_PHOTOS_MAX` | photos sent with the description prompt (default 8, 0 = facts only) |
 | `URL_IMPORTS_MAX_PER_EXPOSE`, `URL_IMPORT_MAX_IMAGES` | limits of the listing-URL import (default 5 imports, 12 photos) |
 | `TRUSTED_PROXY_HOPS` | X-Forwarded-For entries (from the right) added by our load balancer; 2 behind the Google LB. Used for rate limiting |

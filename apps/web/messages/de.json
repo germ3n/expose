@@ -56,6 +56,8 @@
     "logout": "Abmelden"
   },
   "errors": {
+    "expose_rate_limited": "Zu viele neue Exposés in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "ai_rate_limited": "Zu viele KI-Anfragen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "email_not_verified": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
     "import_blocked": "Diese Website lässt keinen automatischen Abruf zu. Speichern Sie das Inserat als PDF und laden Sie es oben hoch.",
     "import_failed": "Die Seite konnte nicht geladen werden. Bitte prüfen Sie den Link.",

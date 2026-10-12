@@ -70,7 +70,7 @@ def check_render_token(expose_id: str, token: str | None) -> bool:
 class RateLimiter:
     def check(self, key: str, limit: int, window: float = 60.0) -> None:
         key = key[:128]
-        ws = int(time.time() // window)
+        ws = int(time.time() // window) * int(window)  # unix time the window began, so windows of any length age alike
         count = 0
         for attempt in range(4):
             try:
@@ -101,8 +101,9 @@ class RateLimiter:
             db.commit()
         return count or 0
 
-    def purge_expired(self, window: float = 60.0, keep_windows: int = 10) -> int:
-        cutoff = int(time.time() // window) - keep_windows
+    def purge_expired(self, max_age_seconds: int = 2 * 86400) -> int:
+        """Deletes counters whose window began more than `max_age_seconds` ago (the longest window in use is a day)."""
+        cutoff = int(time.time()) - max_age_seconds
         with get_sessionmaker()() as db:
             n = db.execute(delete(RateLimitCounter).where(RateLimitCounter.window_start < cutoff)).rowcount
             db.commit()
@@ -139,29 +140,28 @@ def auth_rate_limit(name: str):
 
 # ---- CSRF: SameSite=Lax cookie + Origin / Fetch-Metadata validation on unsafe methods ------------
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+# Not called by browsers and authenticated by other means: Stripe signs its webhook, /internal/* is the job runner
+# and PDF renderer behind OIDC (Cloud Tasks / the worker). Neither sends an Origin header.
 CSRF_EXEMPT_PATHS = {"/api/webhooks/stripe"}
+CSRF_EXEMPT_PREFIXES = ("/internal/",)
 
 
 class CsrfOriginMiddleware(BaseHTTPMiddleware):
-    """Browsers always send Origin on cross-site unsafe requests. Reject if it is not one of ours.
-
-    Requests without Origin/Sec-Fetch-Site (non-browser clients) cannot carry a victim's cookie
-    in a CSRF attack and are allowed.
+    """Every state-changing request must prove where it comes from: an `Origin` header naming one of our origins,
+    or (no Origin) `Sec-Fetch-Site: same-origin`. A request that carries neither is refused instead of trusted, so
+    the check does not rest on the SameSite cookie attribute alone. Browsers send Origin on every non-GET fetch and
+    form post; other clients have to set it.
     """
 
     async def dispatch(self, request: Request, call_next):
-        if request.method not in SAFE_METHODS and request.url.path not in CSRF_EXEMPT_PATHS:
+        path = request.url.path
+        if (request.method not in SAFE_METHODS and path not in CSRF_EXEMPT_PATHS
+                and not path.startswith(CSRF_EXEMPT_PREFIXES)):
             origin = request.headers.get("origin")
-            allowed = get_settings().cors_origin_list
             if origin:
                 parsed = urlparse(origin)
-                norm = f"{parsed.scheme}://{parsed.netloc}"
-                if origin != "null" and norm in allowed:
-                    pass
-                else:
+                if origin == "null" or f"{parsed.scheme}://{parsed.netloc}" not in get_settings().cors_origin_list:
                     return JSONResponse(error_body("csrf_origin_mismatch", "origin not allowed"), status_code=403)
-            else:
-                site = request.headers.get("sec-fetch-site")
-                if site and site not in ("same-origin", "none"):
-                    return JSONResponse(error_body("csrf_origin_mismatch", "cross-site request"), status_code=403)
+            elif request.headers.get("sec-fetch-site") != "same-origin":
+                return JSONResponse(error_body("csrf_origin_mismatch", "origin header required"), status_code=403)
         return await call_next(request)

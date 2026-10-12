@@ -25,6 +25,7 @@ MAX_TEXT_CHARS = 60_000
 def upload_source_pdf(db: Session, user: User, e: Expose, data: bytes, name: str | None) -> str:
     expose_service.ensure_editable(e)
     files_service.check_pdf(data)
+    jobs.check_ai_budget(db, user.id)
     storage = get_integrations().storage
     for old in repo.list_files(db, e.id, ("source_pdf",)):
         storage.delete(old.storage_key)

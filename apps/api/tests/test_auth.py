@@ -85,10 +85,41 @@ def test_csrf_origin_check(client):
     register(client)
     r = client.post("/api/exposes", json={}, headers={"Origin": "https://evil.example"})
     assert r.status_code == 403 and r.json()["error"]["code"] == "csrf_origin_mismatch"
+    assert client.post("/api/exposes", json={}, headers={"Origin": "null"}).status_code == 403
     r = client.post("/api/exposes", json={}, headers={"Origin": "http://localhost:3000"})
     assert r.status_code == 201
-    r = client.post("/api/exposes", json={}, headers={"Sec-Fetch-Site": "cross-site"})
-    assert r.status_code == 403
+
+
+def test_csrf_missing_origin_is_refused():
+    """HP-02: a state-changing request that says nothing about its origin is not trusted."""
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+    from tests.conftest import confirm_email
+
+    body = {"email": "anna@example.com", "password": "correct-horse-1", "locale": "de", "region": "DE"}
+    ours = {"Origin": "http://localhost:3000"}
+    with TestClient(app) as bare:  # no default Origin header
+        r = bare.post("/api/auth/register", json=body)  # unauthenticated endpoints too (login CSRF)
+        assert r.status_code == 403 and r.json()["error"]["code"] == "csrf_origin_mismatch"
+        assert bare.post("/api/auth/register", json=body, headers=ours).status_code == 201
+        confirm_email("anna@example.com")
+        eid = bare.post("/api/exposes", json={}, headers=ours).json()["id"]
+
+        # the session cookie is there, the origin is not
+        for method, path in (("post", "/api/exposes"), ("patch", f"/api/exposes/{eid}"), ("delete", f"/api/exposes/{eid}"),
+                             ("post", "/api/auth/logout"), ("delete", "/api/account")):
+            assert getattr(bare, method)(path).status_code == 403, path
+        for site in ("cross-site", "same-site", "none"):
+            assert bare.post("/api/exposes", json={}, headers={"Sec-Fetch-Site": site}).status_code == 403, site
+        assert bare.get(f"/api/exposes/{eid}").status_code == 200  # nothing was deleted, reads are unaffected
+
+        # accepted proofs: our Origin, or (no Origin) a same-origin fetch
+        assert bare.patch(f"/api/exposes/{eid}", json={"data": {"rooms": 3}}, headers=ours).status_code == 200
+        assert bare.post("/api/exposes", json={}, headers={"Sec-Fetch-Site": "same-origin"}).status_code == 201
+        # Stripe cannot send an Origin: its webhook is exempt and checked by signature instead
+        r = bare.post("/api/webhooks/stripe", content=b"{}", headers={"Stripe-Signature": "t=1,v1=bad"})
+        assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_signature"
 
 
 def test_google_mock_login_and_open_redirect_guard(client):

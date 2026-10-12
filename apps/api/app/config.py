@@ -49,6 +49,15 @@ class Settings(BaseSettings):
     openai_model_extract: str = "cheapest-extract-model-placeholder"
     openai_model_text: str = "cheapest-text-model-placeholder"
     text_generation_max_per_expose: int = 10
+    # New exposés per account (created or duplicated), fixed windows. 0 = no limit.
+    exposes_per_hour: int = 20
+    exposes_per_day: int = 60
+    # Per account, across all its exposés: jobs that call the AI model (texts, PDF extraction, listing import).
+    # 0 switches a limit off.
+    ai_jobs_max_concurrent: int = 3  # the wizard has three text buttons; more at once is not a person clicking
+    ai_jobs_per_minute: int = 6
+    ai_jobs_per_hour: int = 30
+    ai_jobs_per_day: int = 120
     text_photos_max: int = 8  # photos sent along with the description prompt (0 = facts only)
     url_imports_max_per_expose: int = 5
     url_import_max_images: int = 12

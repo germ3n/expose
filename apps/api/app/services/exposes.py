@@ -24,6 +24,7 @@ from app.schemas import (
     StyleModel,
     TextsModel,
 )
+from app.security import rate_limiter
 from app.schemas import LocationResult as LocationResultOut
 from app.services import billing, design, regions
 from app.services.units import country_code
@@ -60,7 +61,20 @@ def ensure_editable(e: Expose) -> None:
 
 
 # ---- create / duplicate / delete ---------------------------------------------------------------------
+def check_create_rate(user: User) -> None:
+    """Counted per account in the shared rate-limit table, so deleting exposés does not win the slots back."""
+    s = get_settings()
+    try:
+        if s.exposes_per_hour > 0:
+            rate_limiter.check(f"expose_create_h:{user.id}", s.exposes_per_hour, window=3600)
+        if s.exposes_per_day > 0:
+            rate_limiter.check(f"expose_create_d:{user.id}", s.exposes_per_day, window=86400)
+    except ApiError as exc:
+        raise ApiError(429, "expose_rate_limited", "too many new exposés, try again later") from exc
+
+
 def create(db: Session, user: User, language: str | None) -> Expose:
+    check_create_rate(user)
     hs = users_repo.get_house_style(db, user.id)
     style = (
         {"layout": hs.layout_style, "palette": hs.palette, "fonts": hs.font_pair} if hs else copy.deepcopy(DEFAULT_STYLE)
@@ -131,6 +145,7 @@ def regenerate_design(db: Session, user: User, e: Expose, *, seed: str | None = 
 
 
 def duplicate(db: Session, user: User, src: Expose) -> Expose:
+    check_create_rate(user)
     storage = get_integrations().storage
     e = Expose(user_id=user.id, language=src.language, region=src.region, status="draft",
                title=src.title, data=copy.deepcopy(src.data), field_sources=copy.deepcopy(src.field_sources),

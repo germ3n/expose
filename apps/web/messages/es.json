@@ -56,6 +56,8 @@
     "logout": "Cerrar sesión"
   },
   "errors": {
+    "expose_rate_limited": "Demasiados dosieres nuevos en poco tiempo. Inténtelo de nuevo más tarde.",
+    "ai_rate_limited": "Demasiadas solicitudes de IA en poco tiempo. Inténtelo de nuevo más tarde.",
     "email_not_verified": "Confirme primero su dirección de correo electrónico.",
     "import_blocked": "Este sitio web no permite el acceso automático. Guarde el anuncio como PDF y súbalo arriba.",
     "import_failed": "No se pudo cargar la página. Compruebe el enlace.",

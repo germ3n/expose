@@ -14,7 +14,8 @@ os.environ.update({
     "DATABASE_URL": f"sqlite:///{_TMP}/seed.db",
     "TASK_QUEUE": "inline",
     "STORAGE_LOCAL_DIR": str(_TMP / "storage"),
-    "AUTH_RATE_LIMIT_PER_MINUTE": "1000", "SIGNUP_MAX_PER_IP": "0",
+    "AUTH_RATE_LIMIT_PER_MINUTE": "1000", "SIGNUP_MAX_PER_IP": "0", "EXPOSES_PER_HOUR": "0", "EXPOSES_PER_DAY": "0",
+    "AI_JOBS_MAX_CONCURRENT": "0", "AI_JOBS_PER_MINUTE": "0", "AI_JOBS_PER_HOUR": "0", "AI_JOBS_PER_DAY": "0",  # test_ai_limits.py opts in
     "OPENAI_API_KEY": "", "GOOGLE_MAPS_API_KEY": "", "STRIPE_SECRET_KEY": "", "GOOGLE_CLIENT_ID": "",
     "GOOGLE_CLIENT_SECRET": "", "PDF_RENDERER": "fake", "MAIL_BACKEND": "log", "ENV": "test",
     "STRIPE_WEBHOOK_SECRET": "whsec_test",
@@ -53,7 +54,8 @@ def fresh_env(tmp_path):
 
 @pytest.fixture
 def client():
-    with TestClient(app) as c:
+    # like a browser on the web app: state-changing requests without an Origin are refused (CSRF check)
+    with TestClient(app, headers={"Origin": "http://localhost:3000"}) as c:
         yield c
 
 

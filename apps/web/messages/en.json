@@ -56,6 +56,8 @@
     "logout": "Sign out"
   },
   "errors": {
+    "expose_rate_limited": "Too many new brochures in a short time. Please try again later.",
+    "ai_rate_limited": "Too many AI requests in a short time. Please try again later.",
     "email_not_verified": "Please confirm your email address first.",
     "import_blocked": "This website does not allow automated access. Save the listing as a PDF and upload it above.",
     "import_failed": "The page could not be loaded. Please check the link.",

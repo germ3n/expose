@@ -273,5 +273,5 @@ class RateLimitCounter(Base):
 
     __tablename__ = "rate_limit_counters"
     key: Mapped[str] = mapped_column(String(128), primary_key=True)
-    window_start: Mapped[int] = mapped_column(Integer, primary_key=True)  # unix time // window
+    window_start: Mapped[int] = mapped_column(Integer, primary_key=True)  # unix time the window began
     count: Mapped[int] = mapped_column(Integer, default=0)

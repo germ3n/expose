@@ -189,7 +189,7 @@ def test_db_rate_limiter_counts_per_key_and_purges():
         rate_limiter.check("k1", 3)
     rate_limiter.check("k2", 3)  # independent key
     assert rate_limiter.purge_expired() == 0
-    assert rate_limiter.purge_expired(keep_windows=-10) == 2  # everything is older than the cutoff
+    assert rate_limiter.purge_expired(max_age_seconds=-600) == 2  # everything is older than the cutoff
 
 
 def test_client_ip_uses_trusted_hops(monkeypatch):
