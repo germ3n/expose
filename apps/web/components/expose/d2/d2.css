@@ -524,6 +524,11 @@
 .x2-page[data-facts="columns"] .x2-facts {
   row-gap: calc(var(--d-gap) * 0.9);
 }
+/* Column facts carry their own accent rule on top. Directly under the key figures that rule would sit right below
+   the figures' closing line (two lines stacked), so the figures give theirs up. */
+.x2-page[data-facts="columns"] .x2-stats:has(+ .x2-facts) {
+  border-bottom: 0;
+}
 .x2-page[data-facts="columns"] .x2-fact {
   display: block;
   padding: 2.4mm 0 0;

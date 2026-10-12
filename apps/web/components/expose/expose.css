@@ -14,6 +14,8 @@
   font-family: var(--x-font-body);
   color: var(--x-ink);
   -webkit-font-smoothing: antialiased;
+  /* exact glyph positions at every size: the pages are scaled in the preview and printed to PDF */
+  text-rendering: geometricPrecision;
 }
 
 .xp-doc *,
