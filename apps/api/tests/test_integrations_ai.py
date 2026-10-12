@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 from app.config import Settings
 from app.extraction_schema import ExtractedData
-from app.integrations.anthropic_client import AnthropicAiClient
+from app.integrations.anthropic_client import AnthropicAiClient, _wire_model
 from app.integrations.openai_client import FakeAiClient, OpenAiClient
 from app.integrations.registry import build_ai
 
@@ -25,14 +25,43 @@ def test_provider_selection():
     assert isinstance(build_ai(_settings(openai_api_key="sk-x", ai_provider="anthropic")), FakeAiClient)
 
 
+def _blank(model) -> dict:
+    """An answer in the wire schema with nothing stated."""
+    out = {}
+    for name, info in model.model_fields.items():
+        tp = info.annotation
+        out[name] = "" if tp is str else [] if getattr(tp, "__origin__", None) is list else _blank(tp)
+    return out
+
+
+_WIRE = _wire_model(ExtractedData)
+_WIRE_ANSWER = {
+    **_blank(_WIRE), "title": "Loft", "price": "450000", "rooms": "3.5", "bedrooms": "2.0", "floor": "third",
+    "features": ["Balkon", " "], "extra": [{"label": "Stellplatz", "value": "1"}], "inferred_fields": ["rooms"],
+    "address": {**_blank(_WIRE.model_fields["address"].annotation), "city": "Berlin"},
+}
+
+
+def test_anthropic_schema_has_no_nullable_or_optional_fields():
+    """Claude rejects schemas with more than 16 nullable parameters (and limits optional ones)."""
+    import json
+
+    schema = _WIRE.model_json_schema()
+    assert "anyOf" not in json.dumps(schema) and '"null"' not in json.dumps(schema)
+    for obj in [schema, *schema["$defs"].values()]:
+        assert sorted(obj["required"]) == sorted(obj["properties"])
+    assert set(schema["properties"]) == set(ExtractedData.model_fields)
+
+
 class _Messages:
     def __init__(self):
         self.calls = []
 
     def parse(self, **kw):
         self.calls.append(kw)
+        wire = kw["output_format"].model_validate(_WIRE_ANSWER)
         return SimpleNamespace(usage=SimpleNamespace(input_tokens=1, output_tokens=2), stop_reason="end_turn",
-                               parsed_output=ExtractedData(title="Loft"))
+                               parsed_output=wire)
 
     def create(self, **kw):
         self.calls.append(kw)
@@ -45,9 +74,12 @@ def test_anthropic_client_request_shape():
     c = AnthropicAiClient("sk-ant-x", "m-extract", "m-text")
     c.client = SimpleNamespace(messages=_Messages())
     out = c.extract(system="sys", text="doc", images=[b"\x89PNG"])
-    assert out.title == "Loft"
+    assert out.title == "Loft" and out.price == 450000.0 and out.rooms == 3.5 and out.bedrooms == 2
+    assert out.floor is None  # not a number: dropped instead of failing the whole extraction
+    assert out.heating is None and out.energy is None and out.address.city == "Berlin" and out.address.street is None
+    assert out.features == ["Balkon"] and out.extra[0].label == "Stellplatz" and out.inferred_fields == ["rooms"]
     call = c.client.messages.calls[0]
-    assert call["model"] == "m-extract" and call["system"] == "sys" and call["output_format"] is ExtractedData
+    assert call["model"] == "m-extract" and call["system"].startswith("sys\n\n") and call["output_format"] is _WIRE
     blocks = call["messages"][0]["content"]
     assert blocks[0]["type"] == "image" and blocks[0]["source"]["media_type"] == "image/png"
     assert blocks[-1] == {"type": "text", "text": "<document>\ndoc\n</document>"}
