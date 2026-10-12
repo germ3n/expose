@@ -61,7 +61,7 @@
   --d-surface: var(--d-dark);
   --d-ink: var(--d-on-dark);
   --d-card: color-mix(in srgb, var(--d-on-dark) 9%, var(--d-dark));
-  --d-muted: color-mix(in srgb, var(--d-on-dark) 68%, var(--d-dark));
+  --d-muted: var(--d-muted-on-dark); /* computed in lib/expose/design.ts: readable on the dark tone and its cards */
   --d-line: color-mix(in srgb, var(--d-on-dark) 22%, var(--d-dark));
   --d-device: var(--d-hi);
   --d-accent: var(--d-hi);
@@ -393,13 +393,13 @@
   font-family: var(--x-font-heading);
   font-weight: var(--d-weight);
   font-style: var(--d-hstyle);
-  font-size: var(--d-lead);
+  font-size: calc(var(--d-lead) * var(--lead-k, 1));
   line-height: 1.3;
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
 .x2-page[data-compose="statement"] .x2-lead {
-  font-size: calc(var(--d-lead) * 1.3);
+  font-size: calc(var(--d-lead) * 1.3 * var(--lead-k, 1));
 }
 .x2-text {
   column-width: 66mm;
@@ -467,6 +467,8 @@
   overflow-wrap: anywhere;
 }
 .x2-stat span {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   display: block;
   margin-top: 1.4mm;
   font-size: 7pt;
@@ -492,6 +494,9 @@
   min-width: 0;
 }
 .x2-fact dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   font-size: 7.2pt;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -547,6 +552,9 @@
   flex: none;
 }
 .x2-features li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   display: flex;
   align-items: baseline;
   gap: 3mm;
@@ -746,7 +754,7 @@
 }
 /* energy scale: light tints with ink labels, the object's class filled with the accent */
 .x2-page .xp-energy-scale div {
-  background: color-mix(in srgb, var(--d-accent) calc(var(--p, 50%) * 0.35), var(--d-surface));
+  background: color-mix(in srgb, var(--d-accent) calc(var(--p, 50%) * 0.22), var(--d-surface)); /* light enough for the ink on any palette */
   color: var(--d-ink);
 }
 .x2-page .xp-energy-scale div[data-active="true"] {
@@ -961,6 +969,9 @@
 .x2-cover[data-len="xl"] .x2-c-title {
   font-size: calc(var(--d-cover) * 0.52);
 }
+.x2-cover[data-len="xxl"] .x2-c-title {
+  font-size: calc(var(--d-cover) * 0.43);
+}
 .x2-c-rule {
   width: 18mm;
   height: 0.8mm;
@@ -1075,6 +1086,9 @@
 .x2-cover[data-variant="split"][data-len="xl"] .x2-c-title {
   font-size: calc(var(--d-cover) * 0.42);
 }
+.x2-cover[data-variant="split"][data-len="xxl"] .x2-c-title {
+  font-size: calc(var(--d-cover) * 0.34);
+}
 .x2-cover[data-variant="split"] .x2-c-price {
   font-size: calc(var(--d-price) * 0.8);
 }
@@ -1108,17 +1122,20 @@
 .x2-cover[data-variant="band"][data-len="xl"] .x2-c-title {
   font-size: calc(var(--d-cover) * 0.44);
 }
+.x2-cover[data-variant="band"][data-len="xxl"] .x2-c-title {
+  font-size: calc(var(--d-cover) * 0.36);
+}
 
 /* frame: framed photo on the page colour, title below */
 .x2-cover[data-variant="frame"] .x2-c-photo {
   top: var(--d-m);
   left: var(--d-m);
   right: var(--d-m);
-  height: 56%;
+  height: 53%;
   border-radius: var(--d-radius);
 }
 .x2-cover[data-variant="frame"] .x2-c-text {
-  top: calc(56% + var(--d-m) * 1.6);
+  top: calc(53% + var(--d-m) * 1.6);
   left: var(--d-m);
   right: var(--d-m);
   bottom: var(--d-m);
@@ -1135,6 +1152,9 @@
 }
 .x2-cover[data-variant="frame"][data-len="xl"] .x2-c-title {
   font-size: calc(var(--d-cover) * 0.4);
+}
+.x2-cover[data-variant="frame"][data-len="xxl"] .x2-c-title {
+  font-size: calc(var(--d-cover) * 0.27);
 }
 .x2-cover[data-variant="frame"] .x2-c-mark {
   top: auto;
@@ -1180,6 +1200,9 @@
 .x2-cover[data-variant="type"][data-len="xl"] .x2-c-title {
   font-size: calc(var(--d-cover) * 0.5);
 }
+.x2-cover[data-variant="type"][data-len="xxl"] .x2-c-title {
+  font-size: calc(var(--d-cover) * 0.41);
+}
 .x2-cover[data-variant="type"] .x2-c-bottom {
   display: flex;
   flex-direction: column;
@@ -1211,7 +1234,7 @@
 
 /* ---------- sparse pages: little content gets larger type instead of a hole ---------- */
 .x2-content[data-fill="sparse"] .x2-lead {
-  font-size: calc(var(--d-lead) * 1.4);
+  font-size: calc(var(--d-lead) * 1.4 * var(--lead-k, 1));
 }
 .x2-content[data-fill="sparse"] .x2-text {
   column-width: 100mm;
@@ -1256,4 +1279,57 @@
 .xp-editing [data-b][data-picked] {
   outline: 0.7mm solid var(--ziegel-500, #e9562c);
   outline-offset: 0.8mm;
+}
+
+/* The price never runs wider than its column: it shrinks to fit (--n = characters, weighted by the face's width). */
+.x2-price {
+  container-type: inline-size;
+}
+.x2-price-value {
+  font-size: min(var(--d-price), calc(100cqi / (var(--n, 8) * 0.58)));
+}
+
+/* Logos are usually dark on transparent: on the dark pages they get a light plate, like the mark on the cover. */
+.x2-page[data-tone="dark"] .xp-logo-sm,
+.x2-page[data-tone="dark"] .x2-foot-logo,
+.x2-page[data-kind="photo"] .x2-foot-logo,
+.x2-page[data-kind="opener"] .x2-foot-logo {
+  box-sizing: content-box;
+  background: var(--d-paper);
+  padding: 1.2mm 1.8mm;
+  border-radius: min(var(--d-radius), 1mm);
+}
+/* the contact page shows the logo itself: no second one in its footer */
+.x2-page[data-kind="contact"] .x2-foot-logo {
+  visibility: hidden;
+}
+
+/* the cover price fits its column the same way */
+.x2-c-bottom {
+  container-type: inline-size;
+}
+.x2-c-price {
+  font-size: min(var(--d-price), calc(100cqi / (var(--n, 8) * 0.58)));
+}
+.x2-cover[data-variant="split"] .x2-c-price {
+  font-size: min(calc(var(--d-price) * 0.8), calc(100cqi / (var(--n, 8) * 0.58)));
+}
+
+/* ... and on covers whose mark sits directly on a dark or accent colour field (no box of its own) */
+.x2-cover[data-variant="type"]:is([data-tone="dark"], [data-tone="accent"]) .x2-c-mark .xp-logo-sm,
+.x2-cover[data-variant="frame"]:is([data-tone="dark"], [data-tone="accent"]) .x2-c-mark .xp-logo-sm {
+  box-sizing: content-box;
+  background: var(--d-paper);
+  padding: 1.4mm 2mm;
+  border-radius: min(var(--d-radius), 1mm);
+}
+
+/* a long company name as the cover mark (no logo) wraps inside the page instead of running off it */
+.x2-c-mark {
+  max-width: calc(100% - var(--d-m) * 2);
+  overflow-wrap: anywhere;
+}
+.x2-cover[data-variant="frame"] .x2-c-mark {
+  max-width: 46mm; /* the room the cover text leaves free at the lower right */
+  text-align: right;
 }

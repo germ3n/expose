@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { ExposeFile } from "@/lib/types";
 import type { ExposeModel } from "@/lib/expose/model";
 import { CATEGORY_COLOR_VAR } from "@/lib/categories";
@@ -10,7 +11,7 @@ import { ExposeMap } from "../ExposeMap";
 import { Frame } from "./Frame";
 import { ContentPage, FactList, Ph, Stats } from "./parts";
 import { leadAndBody, lengthClass, pageDesign, pickPhoto, pickStats } from "./helpers";
-import { budgetOf, descriptionCapacity, factsNeed, featuresNeed } from "@/lib/expose/budget";
+import { budgetOf, descriptionCapacity, factsNeed, featuresNeed, headingWidth, leadScale, mapHeight, sparseFeatures } from "@/lib/expose/budget";
 
 interface Common {
   model: ExposeModel;
@@ -36,7 +37,7 @@ export function Cover({ model, pageNo, total, watermark }: Common) {
       raw
       extra={{ "data-variant": d.cover.variant }}
     >
-      <div className="x2-cover" data-variant={d.cover.variant} data-align={d.cover.align} data-len={lengthClass(title)}>
+      <div className="x2-cover" data-variant={d.cover.variant} data-tone={d.cover.tone} data-align={d.cover.align} data-len={lengthClass(title, headingWidth(d))}>
         <div className="x2-c-photo" data-b="photo">
           <Photo src={photo2} />
         </div>
@@ -53,7 +54,7 @@ export function Cover({ model, pageNo, total, watermark }: Common) {
           <div className="x2-c-bottom">
             <div className="x2-c-rule" />
             {model.price ? (
-              <div className="x2-c-price" data-b="price">
+              <div className="x2-c-price" data-b="price" style={{ "--n": (model.price.length * headingWidth(d)).toFixed(1) } as CSSProperties}>
                 {model.price}
               </div>
             ) : null}
@@ -115,7 +116,9 @@ function PriceBlockX2({ model }: { model: ExposeModel }) {
   return (
     <div className="x2-price">
       <span className="x2-price-label">{model.priceLabel}</span>
-      <span className="x2-price-value">{model.price}</span>
+      <span className="x2-price-value" style={{ "--n": ((model.price ?? "").length * headingWidth(model.design!)).toFixed(1) } as CSSProperties}>
+        {model.price}
+      </span>
       {model.priceSuffix ? <span className="x2-price-suffix">{model.priceSuffix}</span> : null}
     </div>
   );
@@ -129,7 +132,8 @@ export function Description({ model, pageNo, total, watermark, text, part }: Com
   const pd = pageDesign(model, pageNo);
   const b = budgetOf(pd);
   // overlay pages always carry their photo: it is the page background, not a block that competes for room
-  const photoOk = pd.pages.compose === "overlay" || (part === 0 && text.length <= descriptionCapacity(pd, b, true));
+  const leadChars = lead?.length ?? 0;
+  const photoOk = pd.pages.compose === "overlay" || (part === 0 && text.length <= descriptionCapacity(pd, b, true, leadChars));
   return (
     <ContentPage
       model={model}
@@ -142,10 +146,10 @@ export function Description({ model, pageNo, total, watermark, text, part }: Com
       title={tx("sections.description")}
       photo={photoOk ? pickPhoto(model, pageNo + 1) : null}
       chapter={part === 0}
-      fill={part === 0 && text.length < descriptionCapacity(pd, b, photoOk) * 0.4 ? "sparse" : undefined}
+      fill={part === 0 && text.length < descriptionCapacity(pd, b, photoOk, leadChars) * 0.4 ? "sparse" : undefined}
     >
       {lead ? (
-        <p className="x2-lead" data-b="lead">
+        <p className="x2-lead" data-b="lead" style={{ "--lead-k": leadScale(pd, leadChars).toFixed(3) } as CSSProperties}>
           {lead}
         </p>
       ) : null}
@@ -159,11 +163,16 @@ export function Description({ model, pageNo, total, watermark, text, part }: Com
 }
 
 /* ---------- features ---------- */
-export function Features({ model, pageNo, total, watermark }: Common) {
+export function Features({
+  model, pageNo, total, watermark, features: fr, extra: xr,
+}: Common & { features?: [number, number]; extra?: [number, number] }) {
   const { tx } = model;
   const pd = pageDesign(model, pageNo);
   const b = budgetOf(pd);
-  const need = featuresNeed(pd, b, model.features, model.extra.length);
+  // long lists run over several pages: this page shows its share
+  const features = fr ? model.features.slice(fr[0], fr[1]) : model.features;
+  const extra = xr ? model.extra.slice(xr[0], xr[1]) : model.extra;
+  const need = featuresNeed(pd, b, features, extra);
   const photo = pd.pages.compose !== "overlay" && need + b.photo > b.body ? null : pickPhoto(model, pageNo + 2);
   return (
     <ContentPage
@@ -177,19 +186,19 @@ export function Features({ model, pageNo, total, watermark }: Common) {
       title={tx("sections.features")}
       photo={photo}
       chapter
-      fill={model.features.length <= 8 && model.extra.length <= 2 ? "sparse" : undefined}
+      fill={sparseFeatures(features.length, extra.length) ? "sparse" : undefined}
     >
-      {model.features.length > 0 ? (
+      {features.length > 0 ? (
         <ul className="x2-features" data-b="features">
-          {model.features.map((f, i) => (
+          {features.map((f, i) => (
             <li key={`${f}-${i}`}>{f}</li>
           ))}
         </ul>
       ) : null}
-      {model.extra.length > 0 ? (
+      {extra.length > 0 ? (
         <div className="x2-extra" data-b="details">
           <h3 className="x2-h3">{tx("sections.details")}</h3>
-          <FactList facts={model.extra} b="extras" />
+          <FactList facts={extra} b="extras" />
         </div>
       ) : null}
     </ContentPage>
@@ -239,25 +248,20 @@ export function Floorplan({ model, pageNo, total, watermark, file }: Common & { 
 }
 
 /* ---------- location ---------- */
-/** Map height: the map gives way to long texts and many nearby places so the page never overflows. */
-function mapHeight(model: ExposeModel): number {
-  const text = model.locationText?.length ?? 0;
-  const groups = model.locationGroups.length;
-  let h = 76;
-  if (text > 450) h -= 10;
-  if (text > 800) h -= 10;
-  if (groups > 4) h -= 8;
-  if (groups > 6) h -= 6;
-  return Math.max(42, h);
-}
-export function Location({ model, pageNo, total, watermark, region }: Common & { region?: string }) {
-  const { tx, location } = model;
+export function Location({
+  model, pageNo, total, watermark, region, text, part = 0,
+}: Common & { region?: string; text?: string | null; part?: number }) {
+  const { tx } = model;
   const place = model.hideAddress ? model.cityLine : model.addressLine;
+  // `text` undefined: the whole location text (no pagination); a continuation page carries text only
+  const shown = text === undefined ? model.locationText : text;
+  const location = part === 0 ? model.location : null;
+  const groups = part === 0 ? model.locationGroups : [];
   return (
     <Frame model={model} kind="location" pageNo={pageNo} total={total} watermark={watermark} label={tx("sections.location")}>
       <TitleOnly model={model} pageNo={pageNo} eyebrow={place || model.title || model.marketingLabel} title={tx("sections.location")} />
       {location ? (
-        <div className="x2-map" data-b="map" style={{ minHeight: `${mapHeight(model)}mm` }}>
+        <div className="x2-map" data-b="map" style={{ minHeight: `${mapHeight(shown?.length ?? 0, groups.length)}mm` }}>
           <div className="xp-map">
             <ExposeMap
               location={location}
@@ -270,14 +274,14 @@ export function Location({ model, pageNo, total, watermark, region }: Common & {
           </div>
         </div>
       ) : null}
-      {model.locationText ? (
+      {shown ? (
         <p className="x2-text" data-b="body" style={{ columnWidth: "78mm" }}>
-          {model.locationText}
+          {shown}
         </p>
       ) : null}
-      {model.locationGroups.length > 0 ? (
+      {groups.length > 0 ? (
         <div className="x2-groups" data-b="groups">
-          {model.locationGroups.map((g) => (
+          {groups.map((g) => (
             <div key={g.key} className="x2-group">
               <Heading as="h3">
                 <span className="xp-dot" style={{ background: CATEGORY_COLOR_VAR[g.key] }} />
@@ -381,7 +385,12 @@ export function Contact({ model, pageNo, total, watermark }: Common) {
             {brand.name && brand.company ? <p style={{ color: "var(--d-muted)", marginTop: "1.5mm" }}>{brand.company}</p> : null}
           </div>
         </div>
-        <p className="x2-lead" data-b="lead" style={{ maxWidth: "130mm" }}>
+        {/* a long personal line is set smaller so the contact details below keep their place */}
+        <p
+          className="x2-lead"
+          data-b="lead"
+          style={{ maxWidth: "130mm", fontSize: (model.contactText?.length ?? 0) > 220 ? "calc(var(--d-lead) * 0.8)" : undefined }}
+        >
           {model.contactText ?? tx("misc.contact_intro")}
         </p>
         <dl className="x2-contact-list" data-b="contact">

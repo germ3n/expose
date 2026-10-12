@@ -17,7 +17,7 @@ export function renderPage2(
     case "description":
       return <Description key={index} {...common} text={spec.text} part={spec.part} />;
     case "features":
-      return <Features key={index} {...common} />;
+      return <Features key={index} {...common} features={spec.features} extra={spec.extra} />;
     case "statement":
       return <Statement key={index} {...common} text={spec.text} />;
     case "photo":
@@ -29,7 +29,7 @@ export function renderPage2(
     case "floorplan":
       return <Floorplan key={index} {...common} file={spec.file} />;
     case "location":
-      return <Location key={index} {...common} region={opts.region} />;
+      return <Location key={index} {...common} region={opts.region} text={spec.text} part={spec.part} />;
     case "legal":
       return <Legal key={index} {...common} />;
     case "contact":

@@ -47,11 +47,23 @@ function ensureContrast(color: string, bg: string, min: number): string {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** `t` parts of `a`, the rest `b` (what CSS color-mix does), as a hex colour. */
+function mix(a: string, b: string, t: number): string {
+  const [ar, ag, ab] = hexToRgb(a);
+  const [br, bg, bb] = hexToRgb(b);
+  return rgbToHex(lerp(br, ar, t), lerp(bg, ag, t), lerp(bb, ab, t));
+}
+
+/** `color` readable (at least `min`) on every one of the backgrounds it is used on. */
+const readableOnAll = (color: string, bgs: string[], min: number) => bgs.reduce((c, bg) => ensureContrast(c, bg, min), color);
+
 /** Colours of the cover (surface and text on it). */
 export function coverColors(d: DesignSpec) {
   const p = d.palette;
   const bg = { dark: p.dark, paper: p.paper, accent: p.accent, panel: p.panel }[d.cover.tone];
-  return { bg, fg: readableOn(bg, p.paper, p.ink) };
+  // 6:1 and not just "the better of two": the small cover lines are set at reduced opacity, and a client's own
+  // palette may offer no colour that reads on this tone
+  return { bg, fg: ensureContrast(readableOn(bg, p.paper, p.ink), bg, 6) };
 }
 
 /**
@@ -66,18 +78,27 @@ export function designCssVars(d: DesignSpec): CSSProperties {
   const cover = coverColors(d);
   const f = d.frame;
   const panelBg = f.background === "panel";
+  // Text colours are derived, never taken raw: whatever palette a client enters, running text, small labels and
+  // text on the dark and accent surfaces stay readable on the surfaces they actually sit on.
+  const surface = panelBg ? d.palette.panel : d.palette.paper;
+  const card = panelBg ? d.palette.paper : d.palette.panel;
+  const ink = readableOnAll(d.palette.ink, [surface, card], 6);
+  const muted = readableOnAll(mix(ink, surface, 0.7), [surface, card], 4.5);
+  const onDark = ensureContrast(readableOn(d.palette.dark, d.palette.paper, d.palette.ink), d.palette.dark, 6);
+  const mutedOnDark = readableOnAll(mix(onDark, d.palette.dark, 0.84), [d.palette.dark, mix(onDark, d.palette.dark, 0.09)], 4.5);
   const vars: Record<string, string> = {
-    "--d-ink": d.palette.ink,
+    "--d-ink": ink,
     "--d-paper": d.palette.paper,
     "--d-panel": d.palette.panel,
     "--d-accent": d.palette.accent,
     "--d-dark": d.palette.dark,
-    "--d-on-accent": readableOn(d.palette.accent, d.palette.paper, d.palette.ink),
-    "--d-on-dark": readableOn(d.palette.dark, d.palette.paper, d.palette.ink),
-    "--d-surface": panelBg ? d.palette.panel : d.palette.paper,
-    "--d-card": panelBg ? d.palette.paper : d.palette.panel,
-    "--d-muted": `color-mix(in srgb, ${d.palette.ink} 70%, ${panelBg ? d.palette.panel : d.palette.paper})`,
-    "--d-line": `color-mix(in srgb, ${d.palette.ink} 16%, ${panelBg ? d.palette.panel : d.palette.paper})`,
+    "--d-on-accent": ensureContrast(readableOn(d.palette.accent, d.palette.paper, d.palette.ink), d.palette.accent, 4.5),
+    "--d-on-dark": onDark,
+    "--d-surface": surface,
+    "--d-card": card,
+    "--d-muted": muted,
+    "--d-muted-on-dark": mutedOnDark,
+    "--d-line": `color-mix(in srgb, ${ink} 16%, ${surface})`,
     "--d-device": { accent: d.palette.accent, dark: d.palette.dark, panel: d.palette.panel }[f.device_tone],
     "--d-hi": highlightOn(d.palette.accent, d.palette.dark, d.palette.paper),
     "--d-accent-text": ensureContrast(d.palette.accent, panelBg ? d.palette.panel : d.palette.paper, 4.6),

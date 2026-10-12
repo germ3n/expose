@@ -1,6 +1,7 @@
 import { orderPages, pageIdsOf, withoutHidden } from "./arrange";
 import { areaUnitOf, currencyOf, energyClassesOf, englishVariantOf, formatRegionOf } from "./units";
-import { budgetOf, descriptionCapacity } from "./budget";
+import { budgetOf, descriptionCapacity, locationCapacity, splitFeatures } from "./budget";
+import { leadAndBody } from "./text";
 import type {
   Expose,
   ExposeFile,
@@ -55,10 +56,13 @@ export type PageSpec =
   | { kind: "cover" }
   | { kind: "facts" }
   | { kind: "description"; text: string; part: number; parts: number }
-  | { kind: "features" }
+  /* `features` / `extra`: index ranges [from, to) of model.features / model.extra shown on this page (long lists
+     continue on further pages); absent = everything (legacy layouts) */
+  | { kind: "features"; features?: [number, number]; extra?: [number, number] }
   | { kind: "gallery"; files: ExposeFile[]; part: number }
   | { kind: "floorplan"; file: ExposeFile; part: number }
-  | { kind: "location" }
+  /* `text`: the part of the location text on this page; `part` > 0 is a continuation page with text only */
+  | { kind: "location"; text?: string | null; part?: number }
   | { kind: "legal" }
   | { kind: "contact" }
   /* rhythm pages (generated designs only) */
@@ -179,8 +183,9 @@ const TEXT_CHARS_PER_PAGE = 1900;
 function paginate(text: string, design: DesignSpec | null, hasPhoto: boolean): string[] {
   if (!design) return splitText(text, TEXT_CHARS_PER_PAGE);
   const b = budgetOf(design);
-  const first = descriptionCapacity(design, b, hasPhoto);
-  const rest = descriptionCapacity(design, b, false);
+  const lead = leadAndBody(text).lead?.length ?? 0;
+  const first = descriptionCapacity(design, b, hasPhoto, lead);
+  const rest = descriptionCapacity(design, b, false, 0);
   const head = splitText(text, first);
   if (head.length <= 1) return head;
   // the first page keeps its photo, so the remainder is re-split at the roomier size
@@ -330,7 +335,8 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const pages: PageSpec[] = [{ kind: "cover" }];
   const statementText = objectText ? statementSentence(objectText, 170) : null;
   if (rhythm === "editorial" && statementText) pages.push({ kind: "statement", text: statementText });
-  pages.push({ kind: "facts" });
+  // a facts page with neither a price nor a single fact would be an empty sheet
+  if (price || facts.length > 0) pages.push({ kind: "facts" });
   if (objectText) {
     const parts = paginate(objectText, design, photoUrls.length > 0);
     parts.forEach((text, i) => pages.push({ kind: "description", text, part: i, parts: parts.length }));
@@ -339,7 +345,10 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   if (rhythm !== "dense" && photoUrls.length >= 3) {
     pages.push({ kind: "photo", url: photoUrls[1], caption: placeLine });
   }
-  if (features.length > 0 || extra.length > 0) pages.push({ kind: "features" });
+  if (features.length > 0 || extra.length > 0) {
+    if (design) for (const part of splitFeatures(design, features, extra)) pages.push({ kind: "features", ...part });
+    else pages.push({ kind: "features" });
+  }
   if (rhythm === "editorial" && galleryPhotos.length > 0 && photoUrls.length > 0) {
     pages.push({ kind: "opener", title: tx("sections.gallery"), number: "01", url: photoUrls[Math.min(2, photoUrls.length - 1)] ?? null, text: model_title(d.title) });
   }
@@ -353,7 +362,32 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   if (rhythm === "editorial" && (expose.location || locationText) && photoUrls.length > 0) {
     pages.push({ kind: "opener", title: tx("sections.location"), number: "02", url: photoUrls[photoUrls.length - 1] ?? null, text: placeLine });
   }
-  if (expose.location || locationText) pages.push({ kind: "location" });
+  if (expose.location || locationText) {
+    if (design && locationText) {
+      // a long location text continues on text-only pages instead of running off the page
+      const cap = locationCapacity(design, !!expose.location, locationText.length, locationGroups.map((g) => g.items.length));
+      const head = cap.first >= locationText.length ? [locationText] : splitText(locationText, Math.max(200, cap.first));
+      let first = cap.first < 200 && head.length > 1 ? null : head[0];
+      let tail = first === null ? locationText : head.slice(1).join("\n\n");
+      if (first && tail && tail.length < 350) {
+        // a few leftover lines alone on a page: share the text evenly over the two pages instead
+        const halves = splitText(locationText, Math.ceil((locationText.length / 2) * 1.15));
+        // (or, when half the text does not fit next to the map, at least a real paragraph's worth moves over)
+        const shared = halves.length === 2 && halves[0].length <= cap.first ? halves : splitText(locationText, Math.max(200, locationText.length - 500));
+        if (shared.length === 2) [first, tail] = shared;
+      }
+      pages.push({ kind: "location", text: first, part: 0 });
+      if (tail) {
+        let more = splitText(tail, cap.rest);
+        if (more.length > 1 && more[more.length - 1].length < 350) {
+          // the same for a short last continuation page: even pages instead of full ones and a stub
+          const even = splitText(tail, Math.ceil((tail.length / more.length) * 1.12));
+          if (even.length <= more.length) more = even;
+        }
+        more.forEach((text, i) => pages.push({ kind: "location", text, part: i + 1 }));
+      }
+    } else pages.push({ kind: "location" });
+  }
   pages.push({ kind: "legal" });
   pages.push({ kind: "contact" });
   const sorted = orderPages(pages, pageIdsOf(pages.map((p) => p.kind)), design?.arrange?.order);

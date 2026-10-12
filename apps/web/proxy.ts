@@ -23,6 +23,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except API, internal render route, Next internals and static files.
-  matcher: ["/((?!api|render|_next|_vercel|.*\\..*).*)"],
+  // Everything except API, internal render route, the design QA harness, Next internals and static files.
+  matcher: ["/((?!api|render|qa|_next|_vercel|.*\\..*).*)"],
 };

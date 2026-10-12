@@ -38,7 +38,7 @@ export function ExposeScope({
     ...(model.design ? designCssVars(model.design) : {}),
   } as CSSProperties;
   return (
-    <div className={`xp-doc  ${className ?? ""}`} data-mode={mode} style={style} {...(appChrome ? { "data-app-chrome": "" } : {})}>
+    <div className={`xp-doc  ${className ?? ""}`} lang={model.tx.lang} data-mode={mode} style={style} {...(appChrome ? { "data-app-chrome": "" } : {})}>
       {children}
     </div>
   );

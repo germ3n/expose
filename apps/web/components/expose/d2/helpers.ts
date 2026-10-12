@@ -1,4 +1,5 @@
 import type { ExposeModel, Fact } from "@/lib/expose/model";
+import { leadAndBody } from "@/lib/expose/text";
 import type { DesignSpec } from "@/lib/types";
 
 /** Photo from the exposé's pool; `offset` rotates so neighbouring pages do not repeat the same picture. */
@@ -21,18 +22,6 @@ export function pickStats(model: ExposeModel): { stats: Fact[]; rest: Fact[] } {
   return { stats, rest: model.facts.filter((f) => !used.has(f.key)) };
 }
 
-/** Lead + body split of a description. A single long paragraph is split after its first sentence. */
-export function leadAndBody(text: string): { lead: string | null; body: string[] } {
-  const paragraphs = text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
-  if (paragraphs.length === 0) return { lead: null, body: [] };
-  if (paragraphs.length === 1) {
-    const m = paragraphs[0].match(/^([^]+?[.!?])\s+([^]+)$/);
-    if (m && m[1].length < 240) return { lead: m[1], body: [m[2]] };
-    return { lead: null, body: paragraphs };
-  }
-  if (paragraphs[0].length < 240) return { lead: paragraphs[0], body: paragraphs.slice(1) };
-  return { lead: null, body: paragraphs };
-}
 
 /** Chapter number ("01", "02", ...) of the first facts / description / features / gallery / location page. */
 export function chapterNumber(model: ExposeModel, pageNo: number): string | null {
@@ -50,9 +39,10 @@ export function chapterNumber(model: ExposeModel, pageNo: number): string | null
 }
 
 /** Title-length class of the cover title (smaller type for longer titles). */
-export function lengthClass(title: string): "s" | "m" | "l" | "xl" {
-  const n = title.length;
-  return n <= 26 ? "s" : n <= 46 ? "m" : n <= 74 ? "l" : "xl";
+export function lengthClass(title: string, width = 1): "s" | "m" | "l" | "xl" | "xxl" {
+  // `width`: how much wider than usual the heading face runs (capitals, wide faces); see budget.headingWidth
+  const n = title.length * width;
+  return n <= 26 ? "s" : n <= 46 ? "m" : n <= 74 ? "l" : n <= 112 ? "xl" : "xxl";
 }
 
 /** The overlay page family is a photo with panels on it: without any photo the page is type-led instead. */
@@ -102,3 +92,5 @@ export function blocksOf(model: ExposeModel, kind: string, text?: string, compos
       return [];
   }
 }
+
+export { leadAndBody };
