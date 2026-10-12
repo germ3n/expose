@@ -2,8 +2,8 @@ import { useSyncExternalStore } from "react";
 
 /**
  * Consent to load maps from Google in the visitor's browser (interactive map in the location step, map image in the
- * live preview and the HTML export). Asked where the map appears ("two clicks"), not in the cookie banner. Without it
- * the built-in stylized map is shown and nothing is requested from Google. The PDF is not affected: it is rendered on
+ * live preview and the HTML export). Asked in the cookie banner and again where the map appears ("two clicks"). Without
+ * it the built-in stylized map is shown and nothing is requested from Google. The PDF is not affected: it is rendered on
  * our server.
  */
 const KEY = "xp-maps-consent";

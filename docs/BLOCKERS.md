@@ -48,7 +48,8 @@ These depend on production settings. If one is wrong, it fails for everyone.
       was fetched so far; ImmoScout24 blocks automated access by design).
 - [ ] Google sign-in with a brand-new Google account, with and without a referral link.
 - [ ] Web Docker build succeeds (the retry loop around `npm run build` has not been run yet).
-- [ ] The cookie banner (and with it the `ref` cookie) only exists when `NEXT_PUBLIC_GA_ID` is set at build time.
+- [ ] The cookie banner now shows without `NEXT_PUBLIC_GA_ID` too, with separate switches for analytics, the `ref`
+      cookie and Google Maps. Not yet clicked through in a browser.
 - [ ] Re-run the pentest checks for HP-02 (missing Origin) and HP-06 (text generation rate limit), see
       `docs/ATTACK.md`.
 - [ ] Rate limits ran on SQLite in tests only; watch the first real 429s on MySQL.

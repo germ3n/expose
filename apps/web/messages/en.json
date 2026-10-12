@@ -5,10 +5,17 @@
     "themeToLight": "Switch to light mode",
     "consent": {
       "title": "Cookies",
-      "text": "With your consent we use Google Analytics to understand how the site is used, and remember for 30 days a referral link you arrived through.",
+      "text": "You decide what we may use. Nothing below is active without your consent, and you can change it at any time in the footer.",
+      "analytics": "Analytics",
+      "analyticsHint": "Google Analytics, to understand how the site is used. Sets cookies and sends usage data to Google.",
+      "referral": "Referral link",
+      "referralHint": "Remembers for 30 days in a cookie the referral link you arrived through.",
+      "maps": "Google Maps",
+      "mapsHint": "Loads the interactive map and map images from Google. This sends your IP address to Google.",
       "privacy": "Privacy policy",
-      "accept": "Accept",
-      "decline": "Decline",
+      "acceptAll": "Accept all",
+      "declineAll": "Decline all",
+      "save": "Save selection",
       "settings": "Cookie settings"
     }
   },

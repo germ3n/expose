@@ -1,22 +1,34 @@
 import { useSyncExternalStore } from "react";
 
-/** Google Analytics 4 measurement id (build-time). Without it there is no tracking and no consent banner. */
+import { setMapsConsent } from "./maps-consent";
+
+/** Google Analytics 4 measurement id (build-time). Without it nothing is tracked; the consent banner is shown anyway. */
 const RAW_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 export const GA_ID = /^G-[A-Z0-9]+$/.test(RAW_ID) ? RAW_ID : "";
 
 export type Consent = "granted" | "denied" | null;
+/** What the banner asks for, one switch each. */
+export type ConsentChoice = { analytics: boolean; referral: boolean; maps: boolean };
 
 const KEY = "xp-analytics-consent";
+const REFERRAL_KEY = "xp-referral-consent";
 const EVENT = "xp-consent-change";
+/** Set by the footer link: shows the banner again without touching the stored choice. */
+let reopened = false;
 
-function read(): Consent {
+function stored(key: string): Consent {
   try {
-    const v = window.localStorage.getItem(KEY);
+    const v = window.localStorage.getItem(key);
     return v === "granted" || v === "denied" ? v : null;
   } catch {
     return null;
   }
 }
+
+const read = () => stored(KEY);
+/** Choices made before the referral switch existed covered both. */
+const readReferral = () => stored(REFERRAL_KEY) ?? read();
+const bannerOpen = () => reopened || read() === null;
 
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
@@ -27,19 +39,36 @@ function subscribe(cb: () => void) {
   };
 }
 
-/** null = not decided yet (also on the server). */
+/** Analytics. null = not decided yet (also on the server). */
 export function useConsent(): Consent {
   return useSyncExternalStore(subscribe, read, () => null);
 }
 
-export function setConsent(value: Consent) {
+/** The 30-day `ref` cookie. null = not decided yet (also on the server). */
+export function useReferralConsent(): Consent {
+  return useSyncExternalStore(subscribe, readReferral, () => null);
+}
+
+/** True until the visitor decided, and again after `reopenConsent`. */
+export function useConsentBannerOpen(): boolean {
+  return useSyncExternalStore(subscribe, bannerOpen, () => true);
+}
+
+export function reopenConsent() {
+  reopened = true;
+  window.dispatchEvent(new Event(EVENT));
+}
+
+export function saveConsent(choice: ConsentChoice) {
   try {
-    if (value) window.localStorage.setItem(KEY, value);
-    else window.localStorage.removeItem(KEY);
+    window.localStorage.setItem(KEY, choice.analytics ? "granted" : "denied");
+    window.localStorage.setItem(REFERRAL_KEY, choice.referral ? "granted" : "denied");
   } catch {
     /* storage blocked: the choice only lasts for this page view */
   }
-  if (value !== "granted") revokeAnalytics();
+  if (!choice.analytics) revokeAnalytics();
+  reopened = false;
+  setMapsConsent(choice.maps);
   window.dispatchEvent(new Event(EVENT));
 }
 

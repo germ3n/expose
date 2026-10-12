@@ -71,7 +71,7 @@ variable "next_public_google_maps_key" {
 variable "next_public_ga_id" {
   type        = string
   default     = ""
-  description = "Google Analytics 4 measurement id (G-XXXXXXXXXX); only used by deploy.sh as a web build arg. Empty = no analytics and no cookie banner."
+  description = "Google Analytics 4 measurement id (G-XXXXXXXXXX); only used by deploy.sh as a web build arg. Empty = no analytics (the cookie banner is shown either way)."
 }
 
 variable "db_tier" {

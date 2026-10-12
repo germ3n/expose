@@ -5,10 +5,17 @@
     "themeToLight": "Zum hellen Design wechseln",
     "consent": {
       "title": "Cookies",
-      "text": "Mit Ihrer Zustimmung nutzen wir Google Analytics, um zu verstehen, wie die Seite genutzt wird, und merken uns 30 Tage lang einen Empfehlungslink, über den Sie gekommen sind.",
+      "text": "Sie entscheiden, was wir verwenden dürfen. Ohne Ihre Zustimmung ist nichts davon aktiv, und Sie können die Auswahl jederzeit im Seitenfuß ändern.",
+      "analytics": "Analyse",
+      "analyticsHint": "Google Analytics, um zu verstehen, wie die Seite genutzt wird. Setzt Cookies und überträgt Nutzungsdaten an Google.",
+      "referral": "Empfehlungslink",
+      "referralHint": "Merkt sich 30 Tage lang in einem Cookie den Empfehlungslink, über den Sie gekommen sind.",
+      "maps": "Google Maps",
+      "mapsHint": "Lädt die interaktive Karte und Kartenbilder von Google. Dabei wird Ihre IP-Adresse an Google übertragen.",
       "privacy": "Datenschutzerklärung",
-      "accept": "Akzeptieren",
-      "decline": "Ablehnen",
+      "acceptAll": "Alle akzeptieren",
+      "declineAll": "Alle ablehnen",
+      "save": "Auswahl speichern",
       "settings": "Cookie-Einstellungen"
     }
   },

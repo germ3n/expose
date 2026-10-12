@@ -141,8 +141,8 @@ Migrating later is safe and easy, so skip it for the first test deploy. In the m
 Google Analytics 4 support is in. It only loads after the visitor accepts a cookie banner. I haven't tried it in a browser, so it hasn't been seen running. The type check, lint, i18n check and tests pass, and terraform validate passes.
 
 How it works
-- Set your measurement ID (G-XXXXXXXXXX, from GA, Admin, then Data streams). Without one there is no tracking and no banner, so nothing changes in dev.
-- With an ID set, visitors see an Accept / Decline banner in German, English and Spanish. The choice is remembered in the browser. The GA script loads only after Accept.
+- Set your measurement ID (G-XXXXXXXXXX, from GA, Admin, then Data streams). Without one there is no tracking; the consent banner is shown either way.
+- With an ID set, the banner's analytics switch takes effect (the banner itself always shows, in German, English and Spanish, with one switch each for analytics, the referral cookie and Google Maps). The choice is remembered in the browser. The GA script loads only after the visitor allowed analytics.
 - Declining after accepting stops measurement and clears the _ga cookies.
 - A new "Cookie settings" link in the footer's legal list lets visitors change their choice.
 - The PDF render route sits outside this layout, so the Chromium renderer never loads analytics.
