@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useLocale } from "next-intl";
 import { UploadCloud } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Spinner } from "./Spinner";
@@ -11,6 +12,7 @@ export function FileDropzone({
   accept,
   multiple,
   busy,
+  progress,
   disabled,
   label,
   hint,
@@ -21,6 +23,8 @@ export function FileDropzone({
   accept?: string;
   multiple?: boolean;
   busy?: boolean;
+  /** Sent fraction (0..1) of the running upload; shown as a percentage and a bar while `busy`. */
+  progress?: number | null;
   disabled?: boolean;
   label: string;
   hint?: string;
@@ -29,7 +33,9 @@ export function FileDropzone({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
+  const locale = useLocale();
   const inactive = busy || disabled;
+  const sent = busy && typeof progress === "number" ? Math.min(Math.max(progress, 0), 1) : null;
 
   const take = (list: FileList | null) => {
     if (!list || list.length === 0) return;
@@ -65,8 +71,26 @@ export function FileDropzone({
         )}
       >
         {busy ? <Spinner className="size-6" /> : <UploadCloud className="size-6" aria-hidden="true" />}
-        <span className="font-medium text-foreground">{label}</span>
+        <span className="font-medium text-foreground">
+          {label}
+          {sent !== null ? (
+            <span className="ml-2 tabular-nums">
+              {new Intl.NumberFormat(locale, { style: "percent" }).format(sent)}
+            </span>
+          ) : null}
+        </span>
         {hint ? <span className="text-xs">{hint}</span> : null}
+        {sent !== null ? (
+          <span
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(sent * 100)}
+            className="mt-1 block h-1 w-full max-w-xs overflow-hidden rounded-full bg-neutral-200"
+          >
+            <span className="block h-full rounded-full bg-neutral-950 transition-[width]" style={{ width: `${sent * 100}%` }} />
+          </span>
+        ) : null}
       </button>
       <input
         ref={inputRef}

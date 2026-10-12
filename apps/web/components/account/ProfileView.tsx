@@ -73,6 +73,7 @@ export function ProfileView() {
   const profile = useProfile();
   const [saving, setSaving] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [uploading, setUploading] = useState<"logo" | "photo" | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
@@ -118,9 +119,10 @@ export function ProfileView() {
   });
 
   const upload = async (kind: "logo" | "photo", files: File[]) => {
+    setProgress(0);
     setUploading(kind);
     try {
-      const saved = await api.uploadProfileFile(kind, files[0]);
+      const saved = await api.uploadProfileFile(kind, files[0], setProgress);
       qc.setQueryData(qk.profile, saved);
       toast.success(t("uploaded"));
     } catch (e) {
@@ -234,6 +236,7 @@ export function ProfileView() {
                       compact
                       accept="image/*"
                       busy={uploading === kind}
+                      progress={progress}
                       label={url ? t("replace") : t("upload")}
                       hint={t("imageHint")}
                       onFiles={(files) => upload(kind, files)}

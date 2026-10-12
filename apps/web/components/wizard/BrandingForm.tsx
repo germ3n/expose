@@ -25,6 +25,7 @@ export function BrandingForm({ profile, disabled }: { profile: Profile; disabled
     Object.fromEntries(KEYS.map((k) => [k, profile[k] ?? ""])) as Record<Key, string>,
   );
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
@@ -43,9 +44,10 @@ export function BrandingForm({ profile, disabled }: { profile: Profile; disabled
   };
 
   const upload = async (files: File[]) => {
+    setProgress(0);
     setBusy(true);
     try {
-      qc.setQueryData(qk.profile, await api.uploadProfileFile("logo", files[0]));
+      qc.setQueryData(qk.profile, await api.uploadProfileFile("logo", files[0], setProgress));
     } catch (e) {
       toast.error(errMsg(e));
     } finally {
@@ -64,7 +66,7 @@ export function BrandingForm({ profile, disabled }: { profile: Profile; disabled
               <img src={profile.logo_url} alt={tp("logoAlt")} className="max-h-full max-w-full object-contain" />
             </div>
           ) : null}
-          <FileDropzone compact accept="image/*" busy={busy} disabled={disabled} label={profile.logo_url ? tp("replace") : tp("upload")} onFiles={upload} />
+          <FileDropzone compact accept="image/*" busy={busy} progress={progress} disabled={disabled} label={profile.logo_url ? tp("replace") : tp("upload")} onFiles={upload} />
         </div>
         <div className="grid content-start gap-3">
           {KEYS.map((k) => (

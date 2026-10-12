@@ -18,6 +18,7 @@ export function PdfUploader() {
   const { expose, readOnly, flush, refresh } = useWizard();
   const [phase, setPhase] = useState<"idle" | "uploading" | "reading" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<number | null>(null);
   const found = Object.values(expose.field_sources).filter((s) => s === "pdf").length;
 
   const onFiles = async (files: File[]) => {
@@ -26,8 +27,9 @@ export function PdfUploader() {
     setError(null);
     try {
       setPhase("uploading");
+      setProgress(0);
       await flush();
-      const { job_id } = await api.uploadSourcePdf(expose.id, file);
+      const { job_id } = await api.uploadSourcePdf(expose.id, file, setProgress);
       setPhase("reading");
       await waitForJob(job_id);
       await refresh();
@@ -44,6 +46,7 @@ export function PdfUploader() {
       <FileDropzone
         accept="application/pdf,.pdf"
         busy={phase === "uploading" || phase === "reading"}
+        progress={phase === "uploading" ? progress : null}
         disabled={readOnly}
         label={phase === "reading" ? t("reading") : phase === "uploading" ? t("uploading") : t("label")}
         hint={t("hint")}

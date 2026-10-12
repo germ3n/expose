@@ -100,6 +100,37 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
   return (await res.json()) as T;
 }
 
+/** Called while a file is being sent, with the sent fraction (0..1). */
+export type UploadProgress = (fraction: number) => void;
+
+/** POST a form like `request`, but through XMLHttpRequest: fetch cannot report how much has been sent. */
+function upload<T>(path: string, form: FormData, onProgress?: UploadProgress): Promise<T> {
+  if (!onProgress) return request<T>(path, { method: "POST", form });
+  return new Promise<T>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API_BASE}${path}`);
+    xhr.withCredentials = true;
+    xhr.setRequestHeader("Accept", "application/json");
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable && e.total > 0) onProgress(e.loaded / e.total);
+    };
+    xhr.onerror = xhr.ontimeout = () => reject(new ApiError(0, "network_error"));
+    xhr.onload = () => {
+      if (xhr.status >= 400) {
+        void parseError(new Response(xhr.responseText, { status: xhr.status })).then(reject);
+        return;
+      }
+      onProgress(1);
+      try {
+        resolve((xhr.status === 204 ? undefined : JSON.parse(xhr.responseText)) as T);
+      } catch {
+        reject(new ApiError(xhr.status, "unknown_error"));
+      }
+    };
+    xhr.send(form);
+  });
+}
+
 const json = (body: unknown) => ({ body });
 
 export const api = {
@@ -123,10 +154,10 @@ export const api = {
   // ---- profile
   profile: () => request<Profile>("/profile"),
   updateProfile: (b: Partial<Profile>) => request<Profile>("/profile", { method: "PATCH", ...json(b) }),
-  uploadProfileFile: (kind: "logo" | "photo", file: File) => {
+  uploadProfileFile: (kind: "logo" | "photo", file: File, onProgress?: UploadProgress) => {
     const form = new FormData();
     form.append("file", file);
-    return request<Profile>(`/profile/${kind}`, { method: "POST", form });
+    return upload<Profile>(`/profile/${kind}`, form, onProgress);
   },
 
   // ---- exposes
@@ -138,10 +169,10 @@ export const api = {
     request<Expose>(`/exposes/${id}`, { method: "PATCH", ...json(patch) }),
   deleteExpose: (id: string) => request<void>(`/exposes/${id}`, { method: "DELETE" }),
   duplicateExpose: (id: string) => request<Expose>(`/exposes/${id}/duplicate`, { method: "POST" }),
-  uploadSourcePdf: (id: string, file: File) => {
+  uploadSourcePdf: (id: string, file: File, onProgress?: UploadProgress) => {
     const form = new FormData();
     form.append("file", file);
-    return request<{ job_id: string }>(`/exposes/${id}/source-pdf`, { method: "POST", form });
+    return upload<{ job_id: string }>(`/exposes/${id}/source-pdf`, form, onProgress);
   },
   /** Read facts (and photos) from the public page of the user's own listing. */
   importUrl: (id: string, url: string, images = true) =>
@@ -157,11 +188,11 @@ export const api = {
     request<{ job_id: string }>(`/exposes/${id}/texts/generate`, { method: "POST", ...json({ kind, force }) }),
   deleteAccount: () => request<void>("/account", { method: "DELETE" }),
   exportAccount: () => request<Blob>("/account/export", { blob: true }),
-  uploadFile: (id: string, file: File, kind: "photo" | "floorplan") => {
+  uploadFile: (id: string, file: File, kind: "photo" | "floorplan", onProgress?: UploadProgress) => {
     const form = new FormData();
     form.append("file", file);
     form.append("kind", kind);
-    return request<ExposeFile>(`/exposes/${id}/files`, { method: "POST", form });
+    return upload<ExposeFile>(`/exposes/${id}/files`, form, onProgress);
   },
   reorderFiles: (id: string, order: string[], coverId: string | null) =>
     request<ExposeFile[]>(`/exposes/${id}/files`, {

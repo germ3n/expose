@@ -17,22 +17,29 @@ export function StepImages() {
   const errMsg = useErrorMessage();
   const { expose, readOnly, flush, setFiles } = useWizard();
   const [busy, setBusy] = useState<"photo" | "floorplan" | null>(null);
+  const [progress, setProgress] = useState(0);
 
   const photos = expose.files.filter((f) => f.kind === "photo").sort((a, b) => a.position - b.position);
   const plans = expose.files.filter((f) => f.kind === "floorplan").sort((a, b) => a.position - b.position);
 
   const upload = async (kind: "photo" | "floorplan", list: File[]) => {
+    setProgress(0);
     setBusy(kind);
     await flush();
     let current = expose.files;
+    // one percentage for the whole batch, by bytes
+    const total = list.reduce((sum, f) => sum + f.size, 0) || 1;
+    let done = 0;
     for (const file of list) {
       try {
-        const created = await api.uploadFile(expose.id, file, kind);
+        const created = await api.uploadFile(expose.id, file, kind, (p) => setProgress((done + p * file.size) / total));
         current = [...current, created];
         setFiles(current);
       } catch (e) {
         toast.error(`${file.name}: ${errMsg(e)}`);
       }
+      done += file.size;
+      setProgress(done / total);
     }
     setBusy(null);
   };
@@ -85,6 +92,7 @@ export function StepImages() {
             multiple
             accept="image/*"
             busy={busy === "photo"}
+            progress={progress}
             label={t("uploadPhotos")}
             hint={t("hint")}
             onFiles={(f) => upload("photo", f)}
@@ -108,6 +116,7 @@ export function StepImages() {
             multiple
             accept="image/*"
             busy={busy === "floorplan"}
+            progress={progress}
             label={t("uploadPlans")}
             hint={t("hint")}
             onFiles={(f) => upload("floorplan", f)}
