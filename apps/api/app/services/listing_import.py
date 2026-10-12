@@ -30,6 +30,7 @@ from app.repositories import users as users_repo
 from app.services import exposes as expose_service
 from app.services import extraction, jobs, prompts, regions
 from app.services import files as files_service
+from app.services.redact import redact
 
 log = logging.getLogger("listing_import")
 
@@ -284,7 +285,7 @@ def run(db: Session, job: Job) -> None:
     text, image_urls = read_page(body.decode("utf-8", errors="replace"), final_url)
     cfg = regions.get_region(e.region)
     system = prompts.render("extract_web", currency=cfg.currency, area_unit=cfg.area_unit)
-    result = get_integrations().ai.extract(system=system, text=text)
+    result = get_integrations().ai.extract(system=system, text=redact(text))
     flat, inferred = extraction.extracted_to_flat(result, e.region)
     if not flat:
         raise ApiError(422, "import_empty")

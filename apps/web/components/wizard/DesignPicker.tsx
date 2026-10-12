@@ -1,83 +1,83 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Check, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { useErrorMessage } from "@/lib/queries";
-import type { DesignSpec, Expose, Profile, Style } from "@/lib/types";
+import { useIsDesktop } from "@/lib/use-media";
+import type { DesignPalette, DesignSpec, Expose, Profile, Style } from "@/lib/types";
 import { DesignThumb } from "@/components/expose/DesignThumb";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/common/Spinner";
 import { cn } from "@/lib/utils";
+import { SelectedMark, cardBorder } from "./SelectedMark";
 
-const OTHERS = 8;
+const COUNT = 6;
+const samePalette = (a: DesignPalette, b: DesignPalette) => JSON.stringify(a).toLowerCase() === JSON.stringify(b).toLowerCase();
+
+function Pages({ design, expose, brand, busy }: { design: DesignSpec; expose: Expose; brand?: Profile | null; busy: boolean }) {
+  return (
+    <div className="relative grid grid-cols-2 gap-1.5">
+      <DesignThumb design={design} kind="cover" expose={expose} brand={brand} />
+      <DesignThumb design={design} kind="facts" expose={expose} brand={brand} />
+      {busy ? (
+        <span className="absolute inset-0 grid place-items-center rounded bg-background/70">
+          <Spinner />
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+function Caption({ design }: { design: DesignSpec }) {
+  const p = design.palette;
+  return (
+    <span className="flex min-w-0 items-center gap-1.5 px-1 pb-0.5 text-xs">
+      <span className="flex shrink-0 overflow-hidden rounded-sm" aria-hidden="true">
+        {[p.dark, p.accent, p.panel, p.paper].map((c, i) => (
+          <span key={i} className="h-3.5 w-3.5 border-y border-black/5" style={{ background: c }} />
+        ))}
+      </span>
+      <span className="truncate font-medium">{design.name}</span>
+    </span>
+  );
+}
 
 /**
- * Nine designs to choose from: the exposé's current design plus eight fresh procedural suggestions
- * (generating them takes about 50 ms). "New suggestions" replaces the eight; the pick is stored immediately.
+ * The designs to choose from, all in the client's palette and each with a different cover and page structure.
+ * Desktop: a grid, a click selects. Phone: one design per slide with a "Use this design" button, so swiping
+ * through them never changes the exposé by accident. The pick is stored immediately.
  */
 export function DesignPicker({
   expose,
   brand,
+  palette,
   current,
-  disabled,
   onSelected,
-  actions,
 }: {
   expose: Expose;
   brand?: Profile | null;
+  palette: DesignPalette;
   current: DesignSpec | null;
-  disabled?: boolean;
-  onSelected?: (style: Style) => void;
-  /** Extra buttons shown on the same line as "New suggestions" (e.g. the wizard's continue button). */
-  actions?: ReactNode;
+  onSelected: (style: Style) => void;
 }) {
-  const t = useTranslations("wizard.design");
+  const t = useTranslations("wizard.new");
   const errMsg = useErrorMessage();
-  // The cards on screen are a stable list: picking one only moves the highlight, it never reshuffles or drops cards.
-  const [shown, setShown] = useState<DesignSpec[]>(current ? [current] : []);
+  const desktop = useIsDesktop();
+  const [options, setOptions] = useState<DesignSpec[] | null>(null);
   const [selected, setSelected] = useState<DesignSpec | null>(current);
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
-  const [round, setRound] = useState(0);
-  // the design that stays as first card when new suggestions replace the others
-  const [keep, setKeep] = useState<DesignSpec | null>(current);
+  const [slide, setSlide] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const key = JSON.stringify(palette);
 
-  // one request per "round"; the first round runs on mount, "New suggestions" starts the next
-  useEffect(() => {
-    let active = true;
-    api
-      .designOptions(expose.id, OTHERS)
-      .then((opts) => {
-        if (!active) return;
-        // keep the selected design as the first card and fill the rest with the fresh suggestions
-        const fresh = opts.filter((o) => o.seed !== keep?.seed);
-        setShown((keep ? [keep, ...fresh] : fresh).slice(0, OTHERS + 1));
-      })
-      .catch((e) => active && toast.error(errMsg(e)))
-      .finally(() => active && setLoading(false));
-    return () => {
-      active = false;
-    };
-    // errMsg is stable enough; the options only depend on the exposé id and the round
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expose.id, round]);
-
-  const more = () => {
-    setLoading(true);
-    setKeep(selected);
-    setRound((r) => r + 1);
-  };
-
-  const choose = async (spec: DesignSpec) => {
-    if (disabled || saving || spec.seed === selected?.seed) return;
+  const store = async (spec: DesignSpec) => {
     setSaving(spec.seed);
     try {
       const style = await api.selectDesign(expose.id, spec);
       setSelected(style.design ?? spec);
-      onSelected?.(style);
+      onSelected(style);
     } catch (e) {
       toast.error(errMsg(e));
     } finally {
@@ -85,12 +85,44 @@ export function DesignPicker({
     }
   };
 
-  const cards = shown;
+  useEffect(() => {
+    let active = true;
+    api
+      .designOptions(expose.id, COUNT, palette)
+      .then((opts) => {
+        if (!active) return;
+        setOptions(opts);
+        // the colours were changed after a design had been picked: keep the pick, in the new colours
+        const again = opts.find((o) => o.seed === selected?.seed);
+        if (again && selected && !samePalette(again.palette, selected.palette)) void store(again);
+      })
+      .catch((e) => active && toast.error(errMsg(e)));
+    return () => {
+      active = false;
+    };
+    // the options depend on the exposé and the palette only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expose.id, key]);
 
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t("pickerLabel")}>
-        {cards.map((d) => {
+  const choose = (spec: DesignSpec) => {
+    if (saving || spec.seed === selected?.seed) return;
+    void store(spec);
+  };
+
+  if (!options) {
+    return (
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+        {Array.from({ length: desktop ? COUNT : 1 }).map((_, i) => (
+          <div key={i} className="aspect-[3/2.3] animate-pulse rounded-xl bg-neutral-100" />
+        ))}
+      </div>
+    );
+  }
+
+  if (desktop) {
+    return (
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3" role="radiogroup" aria-label={t("layoutTitle")}>
+        {options.map((d) => {
           const isSelected = d.seed === selected?.seed;
           return (
             <button
@@ -98,53 +130,75 @@ export function DesignPicker({
               type="button"
               role="radio"
               aria-checked={isSelected}
-              disabled={disabled || !!saving}
-              onClick={() => void choose(d)}
+              aria-label={d.name}
+              disabled={!!saving}
+              onClick={() => choose(d)}
               className={cn(
-                "group flex flex-col gap-2 rounded-xl border bg-background p-2 text-left transition-shadow focus-visible:ring-2 focus-visible:ring-ring",
-                isSelected ? "border-foreground shadow-md" : "border-border hover:shadow-md",
+                "relative flex flex-col gap-2 rounded-xl bg-background p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                cardBorder(isSelected),
               )}
             >
-              <div className="relative grid grid-cols-2 gap-1.5">
-                <DesignThumb design={d} kind="cover" expose={expose} brand={brand} />
-                <DesignThumb design={d} kind="facts" expose={expose} brand={brand} />
-                {saving === d.seed ? (
-                  <span className="absolute inset-0 grid place-items-center rounded bg-background/70">
-                    <Spinner />
-                  </span>
-                ) : null}
-              </div>
-              <span className="flex items-center justify-between gap-2 px-1 pb-0.5 text-xs">
-                <span className="flex min-w-0 items-center gap-1.5">
-                  <span className="flex overflow-hidden rounded-sm" aria-hidden="true">
-                    {[d.palette.dark, d.palette.accent, d.palette.panel, d.palette.paper].map((c, i) => (
-                      <span key={i} className="h-3.5 w-3.5 border-y border-black/5" style={{ background: c }} />
-                    ))}
-                  </span>
-                  <span className="truncate font-medium">{d.name}</span>
-                </span>
-                {isSelected ? (
-                  <span className="flex shrink-0 items-center gap-1 text-foreground">
-                    <Check className="size-3.5" aria-hidden="true" />
-                    {t("pickerSelected")}
-                  </span>
-                ) : null}
-              </span>
+              {isSelected ? <SelectedMark /> : null}
+              <Pages design={d} expose={expose} brand={brand} busy={saving === d.seed} />
+              <Caption design={d} />
             </button>
           );
         })}
-        {loading && cards.length < OTHERS + 1
-          ? Array.from({ length: OTHERS + 1 - cards.length }).map((_, i) => (
-              <div key={`sk-${i}`} className="aspect-[3/2.4] animate-pulse rounded-xl bg-neutral-100" aria-hidden="true" />
-            ))
-          : null}
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Button variant="outline" onClick={more} disabled={loading || disabled}>
-          {loading ? <Spinner /> : <RefreshCw aria-hidden="true" />}
-          {t("pickerMore")}
-        </Button>
-        {actions}
+    );
+  }
+
+  const onScroll = () => {
+    const el = track.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return;
+    setSlide(Math.round(el.scrollLeft / (first.offsetWidth + 12)));
+  };
+  const goTo = (i: number) => (track.current?.children[i] as HTMLElement | undefined)?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label={t("layoutTitle")}
+      >
+        {options.map((d, i) => {
+          const isSelected = d.seed === selected?.seed;
+          return (
+            <div
+              key={d.seed}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} / ${options.length}: ${d.name}`}
+              className={cn("relative flex w-[86%] shrink-0 snap-center flex-col gap-3 rounded-xl bg-background p-3", cardBorder(isSelected))}
+            >
+              {isSelected ? <SelectedMark /> : null}
+              <Pages design={d} expose={expose} brand={brand} busy={saving === d.seed} />
+              <Caption design={d} />
+              {isSelected ? null : (
+                <Button className="mt-auto" disabled={!!saving} onClick={() => choose(d)}>
+                  {t("useDesign")}
+                </Button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex items-center justify-center gap-1.5">
+        {options.map((d, i) => (
+          <button
+            key={d.seed}
+            type="button"
+            aria-label={`${i + 1} / ${options.length}`}
+            aria-current={i === slide}
+            onClick={() => goTo(i)}
+            className={cn("size-2 rounded-full transition-colors", i === slide ? "bg-ziegel-500" : "bg-neutral-300")}
+          />
+        ))}
       </div>
     </div>
   );

@@ -4,6 +4,8 @@ import type {
   BillingInterval,
   BillingPlan,
   CheckoutResult,
+  DesignPalette,
+  DesignPalettes,
   Expose,
   ExposeFile,
   ExposePatch,
@@ -188,6 +190,12 @@ export const api = {
     request<{ job_id: string }>(`/exposes/${id}/texts/generate`, { method: "POST", ...json({ kind, force }) }),
   deleteAccount: () => request<void>("/account", { method: "DELETE" }),
   exportAccount: () => request<Blob>("/account/export", { blob: true }),
+  setFooterLogo: async (id: string, file: File): Promise<Expose> => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<Expose>(`/exposes/${id}/footer-logo`, { method: "PUT", form });
+  },
+  removeFooterLogo: (id: string) => request<Expose>(`/exposes/${id}/footer-logo`, { method: "DELETE" }),
   uploadFile: (id: string, file: File, kind: "photo" | "floorplan", onProgress?: UploadProgress) => {
     const form = new FormData();
     form.append("file", file);
@@ -206,8 +214,10 @@ export const api = {
   generateDesign: (id: string, seed?: string) =>
     request<Style>(`/exposes/${id}/design`, { method: "POST", ...json(seed ? { seed } : {}) }),
   /** Distinct procedural designs to choose from (nothing is stored). */
-  designOptions: (id: string, count = 6) =>
-    request<DesignSpec[]>(`/exposes/${id}/design/options`, { method: "POST", ...json({ count }) }),
+  designOptions: (id: string, count = 6, palette?: DesignPalette) =>
+    request<DesignSpec[]>(`/exposes/${id}/design/options`, { method: "POST", ...json(palette ? { count, palette } : { count }) }),
+  /** Ready-made colour palettes and the broker's own colours (house style or brand colour). */
+  designPalettes: () => request<DesignPalettes>("/design/palettes"),
   /** Store the chosen design on the exposé. */
   selectDesign: (id: string, design: DesignSpec) =>
     request<Style>(`/exposes/${id}/design/select`, { method: "POST", ...json(design) }),

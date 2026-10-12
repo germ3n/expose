@@ -44,6 +44,10 @@ class StripeGateway(ABC):
     def ensure_customer(self, *, existing_id: str | None, email: str, user_id: str) -> str: ...
 
     @abstractmethod
+    def delete_customer(self, customer_id: str) -> None:
+        """Erasure: removes the customer record (e-mail, name, address). Stripe keeps the issued invoices."""
+
+    @abstractmethod
     def create_payment_checkout(
         self, *, customer_id: str, expose_id: str, user_id: str, success_url: str, cancel_url: str, locale: str
     ) -> CheckoutSession: ...
@@ -103,6 +107,13 @@ class RealStripeGateway(StripeGateway):
             return existing_id
         c = stripe.Customer.create(api_key=self.key, email=email, metadata={"user_id": user_id})
         return c.id
+
+    def delete_customer(self, customer_id: str) -> None:
+        try:
+            stripe.Customer.delete(customer_id, api_key=self.key)
+        except stripe.InvalidRequestError as exc:
+            if getattr(exc, "code", None) != "resource_missing":  # already gone is fine
+                raise
 
     def create_payment_checkout(self, *, customer_id, expose_id, user_id, success_url, cancel_url, locale):
         s = self.s
@@ -232,6 +243,7 @@ class FakeStripeGateway(StripeGateway):
 
     s: Settings
     sessions: dict[str, dict] = field(default_factory=dict)
+    deleted_customers: list[str] = field(default_factory=list)
     is_fake = True
 
     def __post_init__(self):
@@ -239,6 +251,9 @@ class FakeStripeGateway(StripeGateway):
 
     def ensure_customer(self, *, existing_id, email, user_id) -> str:
         return existing_id or f"cus_fake_{uuid.uuid4().hex[:14]}"
+
+    def delete_customer(self, customer_id: str) -> None:
+        self.deleted_customers.append(customer_id)
 
     def _session(self, meta: dict) -> CheckoutSession:
         sid = f"cs_fake_{uuid.uuid4().hex[:20]}"

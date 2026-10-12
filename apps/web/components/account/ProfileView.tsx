@@ -26,6 +26,7 @@ import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { FileDropzone } from "@/components/common/FileDropzone";
 import { Spinner } from "@/components/common/Spinner";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
+import { CookieSettingsButton } from "@/components/common/Analytics";
 import { AffiliateSection } from "./AffiliateSection";
 
 const optionalText = z.string().trim().max(2000);
@@ -315,6 +316,7 @@ export function ProfileView() {
             {t("exportDataButton")}
           </Button>
         </div>
+        <CookieSettingsButton className="w-fit text-sm underline underline-offset-2" />
       </section>
       <section className="flex flex-col gap-3 rounded-xl border border-status-error/30 p-6">
         <h2 className="text-xl">{t("dangerZone")}</h2>

@@ -114,6 +114,26 @@ def delete_file(db: Session, e: Expose, file_id: str) -> None:
     db.commit()
 
 
+def set_footer_logo(db: Session, user: User, e: Expose, data: bytes | None, name: str | None = None) -> None:
+    """This exposé's logo for the page footers (replaces an earlier one). `data=None` removes it: the footers then
+    show the profile logo again."""
+    expose_service.ensure_editable(e)
+    storage = get_integrations().storage
+    blob = None
+    if data is not None:
+        blob, mime, ext = normalize_image(data)  # validate before the old logo is touched
+    for old in repo.list_files(db, e.id, ("footer_logo",)):
+        storage.delete(old.storage_key)
+        db.delete(old)
+    if blob is not None:
+        key = f"users/{user.id}/exposes/{e.id}/footer-logo-{uuid.uuid4().hex[:8]}.{ext}"
+        storage.put(key, blob, mime)
+        db.add(ExposeFile(expose_id=e.id, kind="footer_logo", storage_key=key, content_type=mime,
+                          original_name=(name or "")[:255], size=len(blob)))
+    e.updated_at = utcnow()
+    db.commit()
+
+
 def set_profile_image(db: Session, user: User, which: str, data: bytes) -> None:
     blob, mime, ext = normalize_image(data)
     p = users_repo.get_profile(db, user.id)

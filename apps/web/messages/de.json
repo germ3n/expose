@@ -171,7 +171,7 @@
       "title": "Konto erstellen",
       "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihr Exposé wird automatisch gespeichert.",
       "submit": "Konto erstellen & loslegen",
-      "legal": "Keine Kreditkarte nötig. Mit der Registrierung akzeptieren Sie unsere <terms>AGB</terms> und <privacy>Datenschutzerklärung</privacy>.",
+      "legal": "Keine Kreditkarte nötig. Mit der Registrierung akzeptieren Sie unsere <terms>AGB</terms>. Wie wir Ihre Daten verarbeiten, steht in der <privacy>Datenschutzerklärung</privacy>.",
       "haveAccount": "Bereits registriert?"
     },
     "login": {
@@ -437,7 +437,7 @@
       "2": "Lage",
       "3": "Bilder",
       "4": "Texte",
-      "5": "Design",
+      "5": "Layout",
       "6": "Prüfen & Kaufen"
     },
     "intro": {
@@ -445,7 +445,7 @@
       "2": "Prüfen Sie die Adresse und lassen Sie das Umfeld analysieren. Die Karte erscheint auch im Exposé.",
       "3": "Fügen Sie Fotos und Grundrisse hinzu, legen Sie die Reihenfolge fest und wählen Sie das Titelbild.",
       "4": "Wählen Sie die Sprache des Exposés und lassen Sie Objekt- und Lagebeschreibung formulieren.",
-      "5": "Stil, Farben, Schrift und Branding. Alles lässt sich als Hausstil speichern.",
+      "5": "Ihr Design steht fest. Öffnen Sie eine Gruppe nur, wenn Sie etwas ändern möchten; jede Änderung erscheint sofort in der Vorschau.",
       "6": "Blättern Sie durch das fertige Exposé, prüfen Sie die Vollständigkeit und laden Sie es herunter."
     },
     "back": "Zurück",
@@ -454,6 +454,56 @@
     "viewTabs": "Ansicht",
     "tabForm": "Eingabe",
     "tabPreview": "Vorschau",
+    "element": {
+      "edit": "Elemente bearbeiten",
+      "hint": "Klicken Sie auf einen Text oder ein Element der Seite, um nur dieses zu ändern.",
+      "title": "Element",
+      "close": "Schließen",
+      "size": "Größe",
+      "weight": "Schriftstärke",
+      "align": "Ausrichtung",
+      "case": "Schreibweise",
+      "color": "Textfarbe",
+      "bg": "Hintergrund",
+      "radius": "Eckenradius",
+      "asDesigned": "Wie im Design",
+      "reset": "Dieses Element zurücksetzen",
+      "weights": {
+        "300": "Leicht",
+        "400": "Normal",
+        "500": "Mittel",
+        "700": "Fett"
+      },
+      "aligns": {
+        "left": "Links",
+        "center": "Zentriert",
+        "right": "Rechts"
+      },
+      "cases": {
+        "none": "Normal",
+        "upper": "GROSSBUCHSTABEN"
+      },
+      "blocks": {
+        "title": "Überschrift",
+        "eyebrow": "Dachzeile",
+        "lead": "Vorspann",
+        "body": "Text",
+        "quote": "Zitat",
+        "caption": "Bildunterschrift",
+        "price": "Preis",
+        "stats": "Kennzahlen",
+        "facts": "Eckdaten",
+        "extras": "Details",
+        "details": "Details",
+        "features": "Ausstattung",
+        "groups": "Orte in der Nähe",
+        "energy": "Energieausweis",
+        "commission": "Provision",
+        "contact": "Kontaktdaten",
+        "legal": "Rechtliche Hinweise",
+        "imprint": "Impressum"
+      }
+    },
     "arrange": {
       "move": "Text verschieben",
       "reset": "Verschiebungen zurücksetzen",
@@ -465,8 +515,17 @@
     "toDashboard": "Zum Dashboard",
     "new": {
       "creating": "Neuer Entwurf wird angelegt …",
-      "pickTitle": "Wählen Sie ein Design für Ihr Exposé",
-      "pickText": "Jedes Exposé bekommt ein eigenes Design für das gesamte Dokument. Wählen Sie einen Vorschlag oder lassen Sie sich neue zeigen. Sie können es später ändern.",
+      "stage": "Schritt {n} von {total}",
+      "paletteTitle": "Ihre Farben",
+      "paletteText": "Wählen Sie die Farben Ihres Exposés. Ihre eigenen Farben stehen an erster Stelle; jede Palette lässt sich Farbe für Farbe anpassen. Die Designs im nächsten Schritt verwenden genau diese Farben.",
+      "paletteOwn": "Ihre Farben",
+      "paletteAdjust": "Farben anpassen",
+      "paletteContinue": "Designs in diesen Farben zeigen",
+      "paletteBack": "Farben ändern",
+      "layoutTitle": "Wählen Sie Ihr Design",
+      "layoutText": "Sechs Designs in Ihren Farben, jedes mit eigenem Titelblatt und Seitenaufbau. Die Auswahl gilt für das gesamte Exposé.",
+      "useDesign": "Dieses Design verwenden",
+      "pickFirst": "Wählen Sie ein Design, um fortzufahren.",
       "pickContinue": "Weiter",
       "failed": "Der Entwurf konnte nicht angelegt werden.",
       "retry": "Erneut versuchen"
@@ -829,14 +888,16 @@
           }
         }
       },
-      "designTitle": "Ihr Design",
-      "designText": "Jedes Exposé bekommt ein eigenes, generiertes Design für das gesamte Dokument. Wählen Sie eines aus oder lassen Sie sich neue Vorschläge zeigen.",
-      "designNew": "Mit KI gestalten lassen",
-      "pickerLabel": "Design auswählen",
-      "pickerMore": "Neue Vorschläge",
-      "pickerSelected": "Ausgewählt",
-      "designBusy": "Wird gestaltet …",
-      "designDone": "Neues Design erzeugt.",
+      "groups": {
+        "colors": { "title": "Farben", "hint": "Die fünf Farben des Exposés" },
+        "type": { "title": "Schriften", "hint": "Schriftarten, Größen und Abstände" },
+        "frame": { "title": "Allgemeines Layout", "hint": "Ränder, Ecken, Kopf- und Fußzeile" },
+        "families": { "title": "Seiteninhalt", "hint": "Anordnung von Fotos, Eckdaten, Ausstattung und Galerie" },
+        "cover": { "title": "Titelblatt", "hint": "Aufbau und Farbe der ersten Seite" },
+        "order": { "title": "Seitenreihenfolge", "hint": "Seiten und ihre Blöcke umsortieren oder ausblenden" },
+        "branding": { "title": "Logo und Kontakt", "hint": "Ihre Logos und die Kontaktdaten im Exposé" },
+        "house": { "title": "Hausstil", "hint": "Neue Exposés mit diesem Aussehen beginnen" }
+      },
       "designFonts": "Schrift: {heading} + {body}",
       "layoutTitle": "Layout-Stil",
       "layoutText": "Passend zu Ihrem Objekt schlagen wir einen Stil vor. Sie können jederzeit wechseln.",
@@ -883,6 +944,10 @@
       "brandingTitle": "Branding und Kontakt",
       "branding": {
         "logo": "Logo",
+        "logoHint": "Erscheint auf dem Titelblatt und der Kontaktseite. Es stammt aus Ihrem Profil.",
+        "footerLogo": "Logo für die Fußzeile (optional)",
+        "footerLogoHint": "Nur für dieses Exposé: erscheint in der Fußzeile jeder Innenseite. Ohne eigenes Logo wird dort ebenfalls Ihr Profil-Logo verwendet.",
+        "footerLogoRemove": "Fußzeilen-Logo entfernen",
         "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Exposés.",
         "toProfile": "Zum Profil"
       },
@@ -1130,7 +1195,8 @@
     "sentTitle": "Nachricht gesendet",
     "sentText": "Vielen Dank. Wir melden uns per E-Mail bei Ihnen.",
     "another": "Weitere Nachricht schreiben",
-    "privacy": "Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten."
+    "privacy": "Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie nach 12 Monaten.",
+    "privacyLink": "Datenschutzerklärung"
   },
   "footer": {
     "support": "Support & Kontakt",

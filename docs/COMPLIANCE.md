@@ -1,5 +1,7 @@
 # Compliance review: GDPR and EU AI Act
 
+> Superseded for GDPR by `docs/DSGVO.md` (2026-10-12), which lists what has been fixed since and what is still open.
+
 Status as of 2026-10-12, commit `f632fbe`.
 
 **Verdict: not compliant yet for an EU launch.** The engineering side is in good shape, but the legal documents are missing and there are a handful of code gaps.

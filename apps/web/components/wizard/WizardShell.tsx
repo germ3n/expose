@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useErrorMessage } from "@/lib/queries";
 import { WizardProvider, useWizard } from "@/lib/wizard/context";
+import { usePreviewFlash } from "@/lib/preview-flash";
 import { computeStepStates } from "@/lib/expose/fields";
 import { Logo } from "@/components/common/Logo";
 import { LocaleSwitcher } from "@/components/common/LocaleSwitcher";
@@ -26,6 +27,8 @@ function Inner({ children }: { children: ReactNode }) {
   const step = Math.min(6, Math.max(1, Number(params.step) || 1));
   const { expose, required, saveState, readOnly } = useWizard();
   const [tab, setTab] = useState<"form" | "preview">("form");
+  // on a phone the preview is its own tab: show it when an edit asks to be seen there
+  usePreviewFlash(useCallback(() => setTab("preview"), []));
   const states = computeStepStates(expose, required);
   const showPane = step !== 6;
 

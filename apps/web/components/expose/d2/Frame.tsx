@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { ExposeModel, PageKind } from "@/lib/expose/model";
 import { designDataAttrs } from "@/lib/expose/design";
-import { offsetCss, orderCss } from "@/lib/expose/arrange";
+import { offsetCss, orderCss, styleCss } from "@/lib/expose/arrange";
 import { Watermark } from "../Watermark";
 import { pageDesign } from "./helpers";
 import { siteConfig } from "@/lib/site-config";
@@ -49,7 +49,9 @@ export function Frame({
   const { tx, brand } = model;
   const pageId = model.pageIds[pageNo - 1] ?? kind;
   const layout = d.arrange?.layouts?.[pageId];
-  const moved = [offsetCss(pageId, d.arrange?.offsets), orderCss(pageId, layout?.order)].filter(Boolean).join("\n");
+  const moved = [offsetCss(pageId, d.arrange?.offsets), orderCss(pageId, layout?.order), styleCss(pageId, d.arrange?.styles)]
+    .filter(Boolean)
+    .join("\n");
   // a per-page layout stays within the design's vocabulary: only the page family and the list style change
   const styleAttr =
     kind === "facts" ? "data-facts" : kind === "features" ? "data-features" : kind === "gallery" ? "data-gallery" : null;
@@ -79,7 +81,11 @@ export function Frame({
       {raw ? children : <div className="x2-body">{children}</div>}
       {chrome ? (
         <div className="x2-foot">
-          <span>{model.title}</span>
+          {brand.footerLogoUrl ? (
+            <img className="x2-foot-logo" src={brand.footerLogoUrl} alt={brand.company ?? ""} crossOrigin="anonymous" draggable={false} />
+          ) : (
+            <span>{model.title}</span>
+          )}
           <span>{tx("misc.page_of", { n: pageNo, total })}</span>
         </div>
       ) : null}

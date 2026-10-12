@@ -50,12 +50,34 @@ export interface PageLayout {
   order?: string[];
 }
 
+/** Hand-set properties of one element (a block of one page). Unset = what the design gives it. */
+export interface ElementStyle {
+  /** Scale of the whole element, 0.6 to 1.8. */
+  size?: number | null;
+  weight?: number | null;
+  color?: string | null;
+  align?: "left" | "center" | "right" | null;
+  case?: "none" | "upper" | null;
+  /** Background and corner radius (mm) of the items of a list-like element: chips, cards, figures. */
+  bg?: string | null;
+  radius?: number | null;
+}
+
 export interface DesignArrange {
   order: string[];
   offsets: Record<string, { x: number; y: number }>;
+  /** "<page id>.<block>" -> properties of that one element. */
+  styles?: Record<string, ElementStyle>;
   /** Page ids left out of the brochure. */
   hidden?: string[];
   layouts?: Record<string, PageLayout>;
+}
+
+export type DesignPalette = DesignSpec["palette"];
+export interface DesignPalettes {
+  /** The broker's own colours: the saved house style, else a palette keyed to the brand colour. */
+  own: DesignPalette | null;
+  palettes: { name: string; night: boolean; palette: DesignPalette }[];
 }
 
 /** A generated, parametric design (API: DesignSpec, version 2). When present the exposé renders from it, not from layout/palette/fonts. */
@@ -267,6 +289,8 @@ export interface Expose extends ExposeSummary {
   texts: ExposeTexts;
   hide_address: boolean;
   files: ExposeFile[];
+  /** This exposé's own logo for the page footers; null = the profile logo is used there too. */
+  footer_logo_url?: string | null;
   location: LocationResult | null;
   location_analyses_left: number;
   can_download: boolean;

@@ -1,11 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { DesignSpec } from "@/lib/types";
 import { FONT_CATALOG, FONT_PAIRINGS, fontStack } from "@/lib/expose/font-catalog";
 import { ColorField } from "@/components/common/ColorField";
-import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
@@ -21,7 +19,7 @@ const CHOICES = [
   ["frame", "frame_title", "frame", "title", ["plain", "rule", "tag", "number", "bar"]],
   ["frame", "frame_head", "frame", "head", ["none", "minimal", "rule"]],
   ["frame", "frame_foot", "frame", "foot", ["none", "number", "rule"]],
-  ["frame", "frame_device", "frame", "device", ["none", "bar", "edge", "corner", "frame", "dots"]],
+  ["frame", "frame_device", "frame", "device", ["none", "bar", "edge", "frame", "corner", "dots"]],
   ["frame", "frame_device_tone", "frame", "device_tone", ["accent", "dark", "panel"]],
   ["frame", "frame_density", "frame", "density", ["airy", "regular", "tight"]],
   ["frame", "frame_image", "frame", "image", ["flush", "inset"]],
@@ -111,14 +109,11 @@ function Choice({
   );
 }
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h3 className="font-mono text-[11px] font-medium tracking-[0.08em] text-neutral-500 uppercase">{title}</h3>
-      {children}
-    </section>
-  );
-}
+/** Decorations that are no longer offered; a design that still has one may keep it. */
+const RETIRED: Record<string, readonly string[]> = { frame_device: ["corner", "dots"], pages_compose: ["overlay"] };
+
+export const TWEAK_SECTIONS = ["colors", "type", "frame", "families", "cover"] as const;
+export type TweakSection = (typeof TWEAK_SECTIONS)[number];
 
 /**
  * Everything about a generated design can be adjusted by hand: colours, typefaces and sizes, margins, the page
@@ -127,18 +122,19 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
  */
 export function DesignTweaks({
   design,
+  section,
   disabled,
   onChange,
 }: {
   design: DesignSpec;
+  /** The group of settings to show. */
+  section: TweakSection;
   disabled?: boolean;
   onChange: (next: DesignSpec) => void;
 }) {
   const t = useTranslations("wizard.design.tweaks");
-  const [original] = useState(design);
   const heading = FONT_CATALOG[design.type.heading];
   const bodies = (FONT_PAIRINGS[design.type.heading] ?? []).filter((id) => FONT_CATALOG[id]);
-  const changed = JSON.stringify({ ...design, arrange: null }) !== JSON.stringify({ ...original, arrange: null });
 
   const setType = (patch: Partial<DesignSpec["type"]>) => onChange({ ...design, type: { ...design.type, ...patch } });
   const setFrame = (patch: Partial<Frame>) => onChange({ ...design, frame: { ...design.frame, ...patch } });
@@ -162,15 +158,8 @@ export function DesignTweaks({
   const choose = (path: "frame" | "pages" | "cover", key: string, v: string) =>
     onChange({ ...design, [path]: { ...(design[path] as Frame | Pages | Cover), [key]: v } });
 
-  const groups: Array<[string, string]> = [
-    ["frame", t("groups.frame")],
-    ["families", t("groups.families")],
-    ["cover", t("groups.cover")],
-  ];
-
-  return (
-    <div className="flex flex-col gap-8">
-      <Group title={t("groups.colors")}>
+  if (section === "colors") {
+    return (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {COLOR_KEYS.map((k) => (
             <div key={k} className="flex flex-col gap-1.5">
@@ -187,9 +176,12 @@ export function DesignTweaks({
             </div>
           ))}
         </div>
-      </Group>
+    );
+  }
 
-      <Group title={t("groups.type")}>
+  if (section === "type") {
+    return (
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
           <span className="text-[13px] font-medium">{t("heading")}</span>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4" role="radiogroup" aria-label={t("heading")}>
@@ -269,10 +261,13 @@ export function DesignTweaks({
             </label>
           ) : null}
         </div>
-      </Group>
+      </div>
+    );
+  }
 
-      {groups.map(([g, title]) => (
-        <Group key={g} title={title}>
+  const g = section;
+  return (
+    <div className="flex flex-col gap-4">
           {g === "frame" ? (
             <div className="grid gap-4 sm:grid-cols-2">
               <Slider id="dz-margin" label={t("fields.frame_margin")} value={design.frame.margin_mm} min={14} max={26} step={0.5} disabled={disabled} onChange={(v) => setFrame({ margin_mm: v })} />
@@ -298,23 +293,13 @@ export function DesignTweaks({
                 key={id}
                 label={t(`fields.${id}`)}
                 value={String((design[path] as Record<string, unknown>)[key])}
-                values={values}
+                values={values.filter((v) => !RETIRED[id]?.includes(v) || v === String((design[path] as Record<string, unknown>)[key]))}
                 names={(v) => t(`values.${id}.${v}` as never)}
                 disabled={disabled}
                 onChange={(v) => choose(path, key, v)}
               />
             ))}
           </div>
-        </Group>
-      ))}
-
-      {changed && !disabled ? (
-        <div>
-          <Button variant="ghost" onClick={() => onChange({ ...original, arrange: design.arrange })}>
-            {t("reset")}
-          </Button>
-        </div>
-      ) : null}
     </div>
   );
 }

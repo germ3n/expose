@@ -20,11 +20,11 @@ def _event(etype: str, obj: dict, eid: str = "evt_1") -> dict:
     return {"id": eid, "type": etype, "data": {"object": obj}}
 
 
-def test_signup_is_notified_with_shortened_address(client, outbox):
+def test_signup_is_notified_without_the_address(client, db, outbox):
     register(client, email="anna@example.com")
     assert len(outbox) == 1
     assert outbox[0].startswith("🆕 New sign-up")
-    assert "a***@example.com" in outbox[0] and "anna@example.com" not in outbox[0]
+    assert db.query(User).one().id in outbox[0] and "example.com" not in outbox[0]
 
 
 def test_affiliate_signup_names_the_referrer(client, db, outbox):

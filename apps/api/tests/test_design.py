@@ -25,9 +25,9 @@ def _specs(n: int = 400):
 def test_designs_are_unique_not_presets():
     specs = _specs(400)
     assert len({design.fingerprint(s) for s in specs}) >= 396
-    assert {s.frame.device for s in specs} == {"none", "bar", "edge", "corner", "frame", "dots"}
+    assert {s.frame.device for s in specs} == {"none", "bar", "edge", "frame"}  # no triangles, no dot grids
     assert {s.cover.variant for s in specs} == {"bleed", "split", "band", "frame", "type"}
-    assert {s.pages.compose for s in specs} == {"hero", "split", "statement", "overlay"}
+    assert {s.pages.compose for s in specs} == {"hero", "split", "statement"}  # no angled overlay panels
     assert {s.pages.rhythm for s in specs} == {"dense", "paced", "editorial"}
     assert {s.frame.title for s in specs} == {"plain", "rule", "tag", "number", "bar"}
     assert {s.pages.facts for s in specs} == {"list", "cards", "columns"}
@@ -390,3 +390,50 @@ def test_overlay_page_family_survives_repair():
     got = design.repair(spec).model_dump(mode="json")
     assert got["pages"]["compose"] == "overlay"
     assert got["arrange"]["layouts"]["facts"]["compose"] == "overlay"
+
+
+PALETTE = {"ink": "#1C2430", "paper": "#FFFFFF", "panel": "#EDF0F4", "accent": "#2F5D8A", "dark": "#1F3550"}
+
+
+def test_layout_options_share_the_palette_and_differ_in_structure(client, user, seeded):
+    e = create_expose(client, DE_FULL)
+    r = client.post(f"/api/exposes/{e['id']}/design/options", json={"count": 6, "palette": PALETTE})
+    assert r.status_code == 200, r.text
+    opts = r.json()
+    assert len(opts) == 6 and all(o["palette"] == PALETTE for o in opts)
+    assert {o["cover"]["variant"] for o in opts[:5]} == {"bleed", "split", "band", "frame", "type"}
+    assert len({o["pages"]["compose"] for o in opts}) >= 2
+    assert all(o["frame"]["device"] in ("none", "bar", "edge", "frame") for o in opts)
+    assert all(o["pages"]["compose"] != "overlay" for o in opts)
+    assert len({o["name"] for o in opts}) == 6 and len({o["seed"] for o in opts}) == 6
+    # the same exposé gets the same layouts again, in other colours when the palette changes
+    other = {**PALETTE, "accent": "#B4553A"}
+    again = client.post(f"/api/exposes/{e['id']}/design/options", json={"count": 6, "palette": other}).json()
+    assert [o["seed"] for o in again] == [o["seed"] for o in opts]
+    assert all(o["palette"]["accent"] == "#B4553A" for o in again)
+    pick = client.post(f"/api/exposes/{e['id']}/design/select", json=again[1])
+    assert pick.status_code == 200 and pick.json()["design"]["palette"]["accent"] == "#B4553A"
+
+
+def test_palettes_endpoint_offers_ready_made_and_own_colours(client, user, seeded):
+    got = client.get("/api/design/palettes").json()
+    assert got["own"] is None and len(got["palettes"]) >= 20
+    assert {"name", "night", "palette"} <= set(got["palettes"][0])
+    client.patch("/api/profile", json={"brand_color": "#B4553A"})
+    assert client.get("/api/design/palettes").json()["own"]["accent"].upper() == "#B4553A"
+
+
+def test_element_styles_are_kept_clamped_and_cleaned():
+    spec = design.generate_procedural("element-styles", BRIEFS[0]).model_dump(mode="json")
+    spec["arrange"] = {"styles": {
+        "facts.title": {"size": 9, "weight": 690, "color": "#B4553A", "align": "center", "case": "upper"},
+        "features.features": {"bg": "#EEEEEE", "radius": 99},
+        "cover.price": {"size": 1.0},  # nothing set: dropped
+        "cover.title": {"color": "red", "align": "justify"},  # invalid values: dropped
+        "../evil.title": {"size": 1.2},  # not a page id
+    }}
+    got = design.repair(spec).model_dump(mode="json")["arrange"]["styles"]
+    assert set(got) == {"facts.title", "features.features"}
+    assert got["facts.title"] == {"size": 1.8, "weight": 700, "color": "#B4553A", "align": "center", "case": "upper",
+                                  "bg": None, "radius": None}
+    assert got["features.features"]["bg"] == "#EEEEEE" and got["features.features"]["radius"] == 8.0

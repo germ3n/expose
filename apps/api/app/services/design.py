@@ -234,6 +234,28 @@ def _brand_is_dark(brief: dict) -> bool:
     return bool(b and re.fullmatch(r"#[0-9a-fA-F]{6}", b) and dc._lum(b) < 0.2)
 
 
+# Decorations that read as random shapes and are no longer generated: the corner triangle, the dot grid and the
+# "overlay" page family with its angled panels. Designs stored before this keep rendering as they are.
+NO_DEVICES = {"corner", "dots"}
+NO_COMPOSES = {"overlay"}
+
+
+def _calm(options: list[tuple[Any, float]], banned: set[str], fallback: str) -> list[tuple[Any, float]]:
+    return [(v, w) for v, w in options if v not in banned] or [(fallback, 1.0)]
+
+
+def calm(spec: DesignSpec) -> DesignSpec:
+    """The same design without the retired decorations (for designs that do not come from `_compose_one`)."""
+    if spec.frame.device not in NO_DEVICES and spec.pages.compose not in NO_COMPOSES:
+        return spec
+    d = spec.model_dump(mode="json")
+    if d["frame"]["device"] in NO_DEVICES:
+        d["frame"]["device"] = "none"
+    if d["pages"]["compose"] in NO_COMPOSES:
+        d["pages"]["compose"] = "hero"
+    return repair(d)
+
+
 def _compose_one(seed: str, brief: dict, style_id: str) -> DesignSpec:
     rng = _rng(seed)
     d = STYLES[style_id]
@@ -241,9 +263,9 @@ def _compose_one(seed: str, brief: dict, style_id: str) -> DesignSpec:
     base_pal, pal = dc.build_palette(rng, style_id, brief.get("brand_color"), want_night=night)
     night = base_pal.night
 
-    compose = _pick(rng, d["compose"])
+    compose = _pick(rng, _calm(d["compose"], NO_COMPOSES, "hero"))
     rhythm = _pick(rng, d["rhythm"])
-    device = _pick(rng, d["device"])
+    device = _pick(rng, _calm(d["device"], NO_DEVICES, "none"))
     cover = _couple(rng, d["cover"], COVER_FOR_DEVICE[device])
     title = _pick(rng, TITLE_FOR_COMPOSE[compose] + d["title"])
     facts = _pick(rng, FACTS_FOR_COMPOSE[compose])
@@ -465,6 +487,33 @@ _STYLES = {"list", "cards", "columns", "chips", "grid", "mosaic", "strip"}
 _COMPOSES = {"hero", "split", "statement", "overlay"}
 
 
+_HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
+def _clean_element_style(v: dict) -> dict:
+    """The set properties of one element, clamped; values that say "as designed" are dropped."""
+    out: dict = {}
+    try:
+        if v.get("size") is not None:
+            size = round(max(0.6, min(1.8, float(v["size"]))), 2)
+            if abs(size - 1) >= 0.01:
+                out["size"] = size
+        if v.get("weight") is not None:
+            out["weight"] = int(max(300, min(800, round(float(v["weight"]) / 100) * 100)))
+        if v.get("radius") is not None:
+            out["radius"] = round(max(0.0, min(8.0, float(v["radius"]))), 1)
+    except (TypeError, ValueError):
+        return {}
+    for key in ("color", "bg"):
+        if isinstance(v.get(key), str) and _HEX.match(v[key]):
+            out[key] = v[key]
+    if v.get("align") in ("left", "center", "right"):
+        out["align"] = v["align"]
+    if v.get("case") in ("none", "upper"):
+        out["case"] = v["case"]
+    return out
+
+
 def _clean_arrange(raw: Any) -> dict | None:
     """Keep only well-formed ids / keys and clamp offsets; drop the whole thing when nothing is left."""
     if not isinstance(raw, dict):
@@ -500,9 +549,19 @@ def _clean_arrange(raw: Any) -> dict | None:
             layouts[page] = {"compose": compose, "style": style, "order": blocks}
         if len(layouts) >= 60:
             break
-    if not (order or offsets or hidden or layouts):
+    styles: dict = {}
+    for key, v in (raw.get("styles") or {}).items():
+        page, _, block = str(key).partition(".")
+        if not (_PAGE_ID.match(page) and _BLOCK.match(block) and isinstance(v, dict)):
+            continue
+        st = _clean_element_style(v)
+        if st:
+            styles[key] = st
+        if len(styles) >= 200:
+            break
+    if not (order or offsets or hidden or layouts or styles):
         return None
-    return {"order": order, "offsets": offsets, "hidden": hidden, "layouts": layouts}
+    return {"order": order, "offsets": offsets, "hidden": hidden, "layouts": layouts, "styles": styles}
 
 
 def coerce(raw: Any) -> dict | None:
@@ -589,7 +648,7 @@ def design_for(*, seed: str, brief: dict, ai: Any | None = None) -> DesignSpec:
         schema_json = json.dumps(DesignSpec.model_json_schema(), indent=1)
         spec = generate_with_ai(ai, seed, brief, prompts.design_language(), schema_json)
         if spec is not None:
-            return spec
+            return calm(spec)
     return generate_procedural(seed, brief)
 
 
@@ -634,3 +693,65 @@ def generate_options(brief: dict, n: int = 6, *, pool: int | None = None) -> lis
         remaining.remove(best)
         chosen.append(best)
     return chosen
+
+
+COVER_VARIANTS = ("bleed", "split", "band", "frame", "type")
+
+
+def _structure(spec: DesignSpec) -> tuple:
+    """What makes two designs look different once they share one palette."""
+    return (
+        spec.cover.variant,
+        spec.pages.compose,
+        FONTS.get(spec.type.heading, "grotesk"),
+        spec.frame.device,
+        spec.pages.facts,
+        spec.frame.title,
+        spec.cover.tone,
+        spec.type.case,
+    )
+
+
+def generate_layouts(brief: dict, palette: dict, *, seed: str, n: int = 6) -> list[DesignSpec]:
+    """`n` designs in the client's own colours that differ in structure, not in colour: every cover type appears
+    once before one repeats, and each pick is the candidate least like those already chosen. The set is stable for
+    a `seed` (the exposé), so going back to change the colours shows the same layouts recoloured."""
+    brief = {**brief, "brand_color": None}  # the colours are given; no palette is keyed to a brand colour here
+    pool = [generate_procedural(f"{seed}:{i}", brief) for i in range(max(48, n * 10))]
+    chosen: list[DesignSpec] = []
+
+    def novelty(c: DesignSpec) -> int:
+        return min((sum(a != b for a, b in zip(_structure(c), _structure(o), strict=True)) for o in chosen), default=99)
+
+    for k in range(n):
+        variant = COVER_VARIANTS[k % len(COVER_VARIANTS)]
+        rest = [c for c in pool if all(c is not o for o in chosen)]
+        best = max([c for c in rest if c.cover.variant == variant] or rest, key=novelty)
+        chosen.append(best)
+
+    out: list[DesignSpec] = []
+    names: dict[str, int] = {}
+    for spec in chosen:
+        d = spec.model_dump(mode="json")
+        d["palette"] = dict(palette)
+        label = str((STYLES.get(spec.concept) or {}).get("label") or spec.name.split(" · ")[0])
+        names[label] = names.get(label, 0) + 1
+        d["name"] = label if names[label] == 1 else f"{label} {names[label]}"
+        out.append(repair(d))
+    return out
+
+
+def palette_from_legacy(pal: dict) -> dict | None:
+    """Design colours from a saved house style (legacy five-colour palette)."""
+    try:
+        paper, ink = pal["background"], pal["text"]
+        return {"ink": ink, "paper": paper, "panel": _mix(paper, ink, 0.07), "accent": pal["primary"],
+                "dark": pal["secondary"]}
+    except (KeyError, TypeError):
+        return None
+
+
+def palette_for_brand(brand: str) -> dict:
+    """A palette keyed to the broker's brand colour (the accent is the brand colour)."""
+    _, pal = dc.build_palette(_rng(f"brand:{brand}"), "gallery", brand, want_night=False)
+    return {k: pal[k] for k in ("ink", "paper", "panel", "accent", "dark")}

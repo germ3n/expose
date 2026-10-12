@@ -326,6 +326,16 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
     const u = currentUser(req);
     return json({ exported_at: new Date().toISOString(), account: u ?? null, exposes: [] });
   }
+  if (route === "GET /design/palettes") {
+    // mock mode has no generator: two palettes to click through the first step
+    return json({
+      own: null,
+      palettes: [
+        { name: "Chalk & Bronze", night: false, palette: { ink: "#1F2328", paper: "#FAF8F4", panel: "#EFEBE4", accent: "#8B6B4A", dark: "#2B2F36" } },
+        { name: "Slate Blue", night: false, palette: { ink: "#1C2430", paper: "#FFFFFF", panel: "#EDF0F4", accent: "#2F5D8A", dark: "#1F3550" } },
+      ],
+    });
+  }
   if (route === "DELETE /account") {
     const u = currentUser(req);
     if (u) store.users.delete(u.id);

@@ -1,48 +1,35 @@
 # TODO: offene Punkte
 
 Entscheidungen stehen in `tech.md` §16. Hier nur, was noch offen oder zu bauen ist.
+Was vor dem Start erledigt sein muss, steht in `BLOCKERS.md`; alles zum Datenschutz in `DSGVO.md`.
+
+Stand: 12.10.2026.
 
 ## A. Entscheidungen offen
 
-- [ ] **Regelwerk je Region festlegen** (`DE`, `ES`, `GB`, `US`, `AU`): Pflichtfelder, Pflichttexte und Hinweise, z. B. Energieausweis (DE: Energieausweis, ES: Certificado de Eficiencia Energética, GB: EPC, US/AU: andere bzw. keine bundesweite Pflicht), Provisionsangaben, Einheiten (m² / sq ft), Schreibweisen, Währung des Objektpreises (€ / £ / $ / A$). Wer liefert und prüft die Regeln (Anwalt oder Makler vor Ort)?
+- [ ] **Regelwerk je Region prüfen lassen** (`ES`, `GB`, `US`, `AU`): Pflichtfelder, Pflichttexte und Hinweise, z. B. Energieausweis (ES: Certificado de Eficiencia Energética, GB: EPC, US/AU: andere bzw. keine bundesweite Pflicht), Provisionsangaben, Einheiten (m² / sq ft), Schreibweisen, Währung des Objektpreises (€ / £ / $ / A$). Die Konfiguration liegt in `apps/api/regions/<code>.json`; diese vier Regionen sind dort noch mit `todo_legal_review` markiert. Wer prüft die Regeln (Anwalt oder Makler vor Ort)?
+- [ ] **Nur Unternehmer oder auch Verbraucher** als Kunden. Davon hängen AGB, Widerrufsbelehrung, Preisanzeige (netto/brutto) und der Kündigungsweg für Abos ab (siehe `DSGVO.md` 3.1).
+- [ ] **Schriften reduzieren:** Es stehen zu viele Schriften zur Auswahl. Entscheiden, welche 10 Schriften wir verwenden wollen.
 
 ## B. Bewusst später (übersprungen)
 
 - [ ] **Umsatzsteuer außerhalb Deutschlands** (EU-OSS/Reverse Charge, GB, US, AU) und Stripe-Tax-Registrierungen: wird später geklärt (Steuerberater).
-- [ ] **Später festlegen:** Abo-Preise und Kontingente (netto), OpenAI-Modell samt Kostenbudget, Kleinunternehmerregelung (Steuerberater).
-- [ ] **Rechtstexte** (Impressum, Datenschutz, AGB, Widerruf; Sprachfassungen DE/EN/ES).
+- [ ] **Später festlegen:** Kostenbudget für die KI-Nutzung, Kleinunternehmerregelung (Steuerberater).
+- [ ] **Rechtstexte fertigstellen** (Impressum, Datenschutz, AGB, Widerruf). Entwürfe in DE/EN/ES sind auf der Seite eingebunden (`apps/web/content/legal/`); offen sind die Platzhalter und die anwaltliche Prüfung (siehe `DSGVO.md` 1.1 und 2).
 - [ ] **Firmendaten** für Rechnung, Impressum und Stripe (Name, Anschrift, USt-IdNr.).
-- [ ] **Mail-Dienst** und Absenderadresse. Wird spätestens für Bestätigung, Passwort-Reset und die Lösch-Erinnerungen gebraucht.
-- [ ] **Domain** (vorgesehen: `expose-ai.app`; bis dahin läuft die Seite auf `homepage.gs`; Konfiguration `APP_DOMAIN` bzw. Terraform `domain`): betrifft Google-OAuth-Redirect, Stripe-Webhook, E-Mail-Absender, Maps-Key, Cookies.
+- [ ] **Domain** (vorgesehen: `expose-ai.app`; bis dahin läuft die Seite auf `homepage.gs`; Konfiguration `APP_DOMAIN` bzw. Terraform `domain`): betrifft Google-OAuth-Redirect, Stripe-Webhook, E-Mail-Absender, Maps-Key, Cookies, Turnstile-Hostnamen.
 - [ ] **Landingpage-Platzhalter** in `LANDINGPAGE.md` (Zielgruppen der Pläne).
+- [ ] **Empfehlungsprogramm:** Provision, Auszahlung und Bedingungen (bisher werden nur Registrierungen und zahlende Kunden gezählt).
 
 ## C. Infrastruktur
 
-- [ ] Google-Cloud-Projekte `dev`, `staging`, `prod` anlegen, Terraform-Grundgerüst.
-- [ ] Eine Compute-Engine-VM mit normalem MySQL 8: Maschinentyp, Disk-Größe, private IP, Firewall, TLS.
-- [ ] Tägliches Backup nach Cloud Storage und Restore-Test.
-- [ ] Monitoring und Alarme (Disk, Verbindungen, Erreichbarkeit).
-- [ ] Cloud Run (`web`, `api`, `worker`) hinter Load Balancer mit Autoscaling, Cloud Armor.
-- [ ] Cloud Scheduler für den täglichen Lösch-/Erinnerungs-Job.
+- [ ] Getrennte Google-Cloud-Projekte für `dev` und `staging` (bisher gibt es nur ein Projekt).
+- [ ] Restore-Test der Datenbank-Sicherung (tägliche Sicherung und Point-in-Time-Recovery sind eingerichtet).
+- [ ] Monitoring und Alarme (Erreichbarkeit, Fehlerquote, Datenbank-Verbindungen) sowie ein Budget-Alarm für die Kosten.
 
 ## D. Umsetzung
 
-- [ ] Repo-Setup (Monorepo `apps/web`, `apps/api`, `packages/`), CI/CD.
-- [ ] `COMPONENTS.md` und PR-Template mit Pflicht-Checkbox „Komponente geprüft“.
-- [ ] shadcn/ui mit `brand/tokens.css` verbinden.
-- [ ] i18n-Grundgerüst (`next-intl`, `messages/de|en|es.json`, CI-Prüfung auf fehlende Schlüssel).
-- [ ] Auth: E-Mail + Passwort (Argon2id), Google-Login, Verifizierung, Passwort-Reset, Sessions. Auch Einzelkäufer brauchen ein Konto.
-- [ ] PDF-Auslese (Text + Vision-Fallback) mit JSON-Schema und Feldherkunft (`pdf` / `manual` / `ai`).
-- [ ] Wizard Schritte 1–6 mit Auto-Save und Live-Vorschau.
-- [ ] Lage-Analyse mit Google Maps (Nearby Search, Entfernungen, Karte, Adress-Datenschutz), max. 2 Analysen pro Exposé.
-- [ ] KI-Texte (Objekt, Lage) in DE/EN/ES, Prompts im Repo.
-- [ ] Exposé-Vorlagen (Stile, Farben, Schriften mit ä/ö/ü/ß/ñ/¿), Inspiration aus den ca. 100 Referenz-Exposés.
-- [ ] A4-Browseransicht mit festem Wasserzeichen, PDF-Rendering mit Chromium im Worker.
-- [ ] Sperre nach erstem Download (Status `downloaded`, serverseitig) und Warnhinweise im UI.
-- [ ] Exposé duplizieren.
-- [ ] Stripe: Einmalkauf, Abo (Starter/Pro/Ultra, jederzeit kündbar), Customer Portal, idempotente Webhooks, Stripe Tax 19 % USt, Preise netto, Rechnungen im Konto.
-- [ ] Monatskontingent mit Verfall am Periodenende. Jahresabo: 10 × Monatspreis, Kontingent weiterhin monatlich.
-- [ ] Regionen-Konfiguration (`regions/<code>.json`) mit Pflichtfeldern und Pflichttexten, Start `DE`, `ES`, `GB`, `US`, `AU`; Region im Profil wählbar.
-- [ ] Lösch-Job: Abo-Ende + 1 Monat (`GRACE_DAYS = 30`); Einzelkäufer: 6 Monate ohne Login → Mail → 1 Monat später Löschung. Erinnerungs-Mails, Abbruch bei Reaktivierung bzw. Login, keine doppelten Mails.
-- [ ] DSGVO: AVV mit Google Cloud, OpenAI, Stripe, Mail-Dienst; Konto-Löschfunktion.
-- [ ] Tests: pytest, Vitest, Playwright (E2E Wizard und Bezahlfluss im Stripe-Testmodus).
+- [ ] CI/CD: GitHub-Workflow, der Tests und Prüfungen ausführt (inkl. `npm run i18n:check`) und deployt. Bisher wird von Hand mit `deploy/deploy.sh` deployt.
+- [ ] DSGVO: Verträge mit den Dienstleistern (Google Cloud, KI-Anbieter, Stripe, Mail-Dienst, Cloudflare, Telegram) und der AVV für Kunden (siehe `DSGVO.md` 1.2 und 1.3).
+- [ ] Playwright-Tests (E2E Wizard und Bezahlfluss im Stripe-Testmodus). pytest und Vitest sind vorhanden.
+- [ ] **Echte Exposés statt abstrakter Darstellungen:** Überall, wo im Design ein Exposé vorkommt, muss ein echtes, vom Tool generiertes Design gezeigt werden und kein abstraktes Exposé.

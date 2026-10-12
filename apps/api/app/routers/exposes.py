@@ -13,6 +13,7 @@ from app.schemas import (
     CheckoutOut,
     DesignGenerateIn,
     DesignOptionsIn,
+    DesignPalettesOut,
     DesignSpec,
     ErrorResponse,
     ExposeCreate,
@@ -138,7 +139,14 @@ def design_options(expose_id: str, body: DesignOptionsIn | None = None, user: Us
                    db: Session = Depends(get_db)):
     """A handful of distinct procedural designs to choose from. Nothing is stored until one is selected."""
     e = svc.get_owned(db, user, expose_id)
-    return svc.design_options(db, user, e, count=body.count if body else 6)
+    return svc.design_options(db, user, e, count=body.count if body else 6,
+                              palette=body.palette.model_dump() if body and body.palette else None)
+
+
+@router.get("/design/palettes", response_model=DesignPalettesOut)
+def design_palettes(user: User = Depends(verified_user), db: Session = Depends(get_db)):
+    """Ready-made colour palettes and the broker's own colours, for the first step of a new exposé."""
+    return svc.design_palettes(db, user)
 
 
 @router.post("/exposes/{expose_id}/design/select", response_model=StyleModel, responses=ERR)
@@ -163,6 +171,22 @@ def reorder_expose_files(expose_id: str, body: FileOrderIn, user: User = Depends
     return files.reorder(db, svc.get_owned(db, user, expose_id), body)
 
 
+@router.put("/exposes/{expose_id}/footer-logo", response_model=ExposeOut, responses=ERR)
+def set_footer_logo(expose_id: str, file: UploadFile = FileUpload, user: User = Depends(verified_user),
+                    db: Session = Depends(get_db)):
+    """A logo of this exposé for the page footers (the cover keeps the profile logo)."""
+    e = svc.get_owned(db, user, expose_id)
+    files.set_footer_logo(db, user, e, read_upload(file, get_settings().max_image_mb * 1024 * 1024), file.filename)
+    return svc.to_out(db, e)
+
+
+@router.delete("/exposes/{expose_id}/footer-logo", response_model=ExposeOut, responses=ERR)
+def remove_footer_logo(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
+    e = svc.get_owned(db, user, expose_id)
+    files.set_footer_logo(db, user, e, None)
+    return svc.to_out(db, e)
+
+
 @router.delete("/exposes/{expose_id}/files/{file_id}", status_code=204, responses=ERR)
 def delete_expose_file(expose_id: str, file_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     files.delete_file(db, svc.get_owned(db, user, expose_id), file_id)
@@ -174,7 +198,7 @@ def get_file(file_id: str, token: str | None = Query(None), user: User | None = 
              db: Session = Depends(get_db)):
     """Authenticated file delivery (owner session, or the short-lived render token for the PDF worker)."""
     f = repo.get_file(db, file_id)
-    if f is None or f.kind not in ("photo", "floorplan"):
+    if f is None or f.kind not in ("photo", "floorplan", "footer_logo"):
         raise ApiError(404, "file_not_found")
     e = repo.get(db, f.expose_id)
     allowed = e is not None and ((user is not None and e.user_id == user.id) or check_render_token(e.id, token))

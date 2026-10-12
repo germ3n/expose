@@ -86,12 +86,11 @@ function ConsentBanner() {
       </ul>
       {TURNSTILE_SITE_KEY ? <p className="text-xs text-muted-foreground">{t("botCheck")}</p> : null}
       <div className="flex flex-wrap gap-2 sm:justify-end">
-        <Button variant="outline" onClick={() => saveConsent(NONE)}>
-          {t("declineAll")}
-        </Button>
         <Button variant="outline" onClick={() => saveConsent(choice)}>
           {t("save")}
         </Button>
+        {/* declining and accepting look the same on purpose: neither choice may be nudged */}
+        <Button onClick={() => saveConsent(NONE)}>{t("declineAll")}</Button>
         <Button onClick={() => saveConsent(ALL)}>{t("acceptAll")}</Button>
       </div>
     </div>

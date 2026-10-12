@@ -23,7 +23,9 @@ def main() -> None:
         if args.cmd == "cleanup":
             report = run_cleanup(db)
             purged = rate_limiter.purge_expired()
-            print(json.dumps({"mails": report.mails, "deleted": report.deleted, "rate_limit_rows_purged": purged}, indent=2))
+            # counts only: this output lands in the job log, which must not collect the addresses of deleted accounts
+            print(json.dumps({"mails": len(report.mails), "deleted": len(report.deleted),
+                              "rate_limit_rows_purged": purged}, indent=2))
         else:
             plan = billing_repo.get_plan_by_name(db, args.name)
             if plan is None:

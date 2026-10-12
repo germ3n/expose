@@ -35,15 +35,13 @@ def discard(db: Session) -> None:
 
 
 def who(user: User | None) -> str:
-    """The account in a message. The address is shortened unless TELEGRAM_SHOW_EMAIL is set: the chat is a third
-    party, and the id is enough to find the account."""
+    """The account in a message: only its id unless TELEGRAM_SHOW_EMAIL is set. The chat is a third party, and
+    the id is enough to find the account."""
     if user is None:
         return "unknown account"
-    email = user.email
-    if not get_settings().telegram_show_email:
-        local, _, domain = email.partition("@")
-        email = f"{local[:1]}***@{domain}"
-    return f"{email} ({user.id})"
+    if get_settings().telegram_show_email:
+        return f"{user.email} ({user.id})"
+    return f"account {user.id}"
 
 
 def money(cents: int | None, currency: str | None = "EUR") -> str:

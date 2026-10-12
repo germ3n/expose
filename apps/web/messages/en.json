@@ -171,7 +171,7 @@
       "title": "Create account",
       "subtitle": "Create your free account. Your brochure is saved automatically.",
       "submit": "Create account & get started",
-      "legal": "No credit card needed. By registering you accept our <terms>terms</terms> and <privacy>privacy policy</privacy>.",
+      "legal": "No credit card needed. By registering you accept our <terms>terms</terms>. How we process your data is described in the <privacy>privacy policy</privacy>.",
       "haveAccount": "Already registered?"
     },
     "login": {
@@ -437,7 +437,7 @@
       "2": "Location",
       "3": "Images",
       "4": "Texts",
-      "5": "Design",
+      "5": "Layout",
       "6": "Review & buy"
     },
     "intro": {
@@ -445,7 +445,7 @@
       "2": "Check the address and let the surroundings be analysed. The map also appears in the brochure.",
       "3": "Add photos and floor plans, set the order and choose the cover image.",
       "4": "Choose the language of the brochure and have the property and location descriptions written.",
-      "5": "Style, colours, typeface and branding. Everything can be saved as your house style.",
+      "5": "Your design is set. Open a group only if you want to change something; every change shows in the preview at once.",
       "6": "Page through the finished brochure, check completeness and download it."
     },
     "back": "Back",
@@ -454,6 +454,56 @@
     "viewTabs": "View",
     "tabForm": "Input",
     "tabPreview": "Preview",
+    "element": {
+      "edit": "Edit elements",
+      "hint": "Click a text or element on the page to change only that one.",
+      "title": "Element",
+      "close": "Close",
+      "size": "Size",
+      "weight": "Weight",
+      "align": "Alignment",
+      "case": "Case",
+      "color": "Text colour",
+      "bg": "Background",
+      "radius": "Corner radius",
+      "asDesigned": "As designed",
+      "reset": "Reset this element",
+      "weights": {
+        "300": "Light",
+        "400": "Regular",
+        "500": "Medium",
+        "700": "Bold"
+      },
+      "aligns": {
+        "left": "Left",
+        "center": "Centred",
+        "right": "Right"
+      },
+      "cases": {
+        "none": "Normal",
+        "upper": "UPPERCASE"
+      },
+      "blocks": {
+        "title": "Headline",
+        "eyebrow": "Top line",
+        "lead": "Lead",
+        "body": "Text",
+        "quote": "Quote",
+        "caption": "Caption",
+        "price": "Price",
+        "stats": "Key figures",
+        "facts": "Facts",
+        "extras": "Details",
+        "details": "Details",
+        "features": "Amenities",
+        "groups": "Nearby places",
+        "energy": "Energy certificate",
+        "commission": "Commission",
+        "contact": "Contact details",
+        "legal": "Legal notes",
+        "imprint": "Imprint"
+      }
+    },
     "arrange": {
       "move": "Move text",
       "reset": "Reset moves",
@@ -465,8 +515,17 @@
     "toDashboard": "To dashboard",
     "new": {
       "creating": "Creating a new draft …",
-      "pickTitle": "Choose a design for your brochure",
-      "pickText": "Each brochure gets its own design for the whole document. Pick one of these suggestions or ask for new ones; you can change it later.",
+      "stage": "Step {n} of {total}",
+      "paletteTitle": "Your colours",
+      "paletteText": "Pick the colours of your brochure. Your own colours come first; every palette can be adjusted colour by colour. The designs you see next all use them.",
+      "paletteOwn": "Your colours",
+      "paletteAdjust": "Adjust colours",
+      "paletteContinue": "Show designs in these colours",
+      "paletteBack": "Change colours",
+      "layoutTitle": "Choose your design",
+      "layoutText": "Six designs in your colours, each with a different cover and page structure. This choice applies to the whole brochure.",
+      "useDesign": "Use this design",
+      "pickFirst": "Choose a design to continue.",
       "pickContinue": "Continue",
       "failed": "The draft could not be created.",
       "retry": "Try again"
@@ -829,14 +888,16 @@
           }
         }
       },
-      "designTitle": "Your design",
-      "designText": "Every brochure gets its own generated design for the whole document. Pick one of these, or ask for new suggestions.",
-      "designNew": "Compose one with AI",
-      "pickerLabel": "Choose a design",
-      "pickerMore": "New suggestions",
-      "pickerSelected": "Selected",
-      "designBusy": "Designing …",
-      "designDone": "New design generated.",
+      "groups": {
+        "colors": { "title": "Colours", "hint": "The five colours of the brochure" },
+        "type": { "title": "Fonts", "hint": "Typefaces, sizes and spacing" },
+        "frame": { "title": "General layout", "hint": "Margins, corners, page header and footer" },
+        "families": { "title": "Page content", "hint": "How photos, facts, features and the gallery are arranged" },
+        "cover": { "title": "Cover", "hint": "Structure and colour of the front page" },
+        "order": { "title": "Page order", "hint": "Reorder or hide pages and the blocks on a page" },
+        "branding": { "title": "Logo and contact", "hint": "Your logos and the contact details in the brochure" },
+        "house": { "title": "House style", "hint": "Start new brochures with this look" }
+      },
       "designFonts": "Type: {heading} + {body}",
       "layoutTitle": "Layout style",
       "layoutText": "We suggest a style that fits your property. You can switch at any time.",
@@ -883,6 +944,10 @@
       "brandingTitle": "Branding and contact",
       "branding": {
         "logo": "Logo",
+        "logoHint": "Shown on the cover and the contact page. It comes from your profile.",
+        "footerLogo": "Footer logo (optional)",
+        "footerLogoHint": "Only for this brochure: shown in the footer of every inner page. Without one, your profile logo is used there as well.",
+        "footerLogoRemove": "Remove footer logo",
         "profileHint": "Changes also apply to your profile and all new brochures.",
         "toProfile": "To profile"
       },
@@ -1130,7 +1195,8 @@
     "sentTitle": "Message sent",
     "sentText": "Thank you. We will get back to you by email.",
     "another": "Write another message",
-    "privacy": "We use your details only to answer your request."
+    "privacy": "We use your details only to answer your request and delete them after 12 months.",
+    "privacyLink": "Privacy policy"
   },
   "footer": {
     "support": "Support & contact",

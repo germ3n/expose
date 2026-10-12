@@ -251,3 +251,20 @@
     display: none !important;
   }
 }
+
+/* Live preview: outline what an edit just changed (see lib/preview-flash.ts). */
+@keyframes xp-flash {
+  from {
+    outline-color: transparent;
+  }
+  to {
+    outline-color: var(--ziegel-500);
+  }
+}
+[data-flash="logo-cover"] .x2-c-mark,
+[data-flash="logo-footer"] .x2-foot-logo {
+  outline: 0.9mm solid var(--ziegel-500);
+  outline-offset: 1.2mm;
+  border-radius: 0.6mm;
+  animation: xp-flash 0.5s ease-in-out 5 alternate;
+}

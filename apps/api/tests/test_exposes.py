@@ -284,3 +284,21 @@ def test_pdf_pictures_become_photos_once(client, user):
     r = client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("sheet.pdf", pdf, "application/pdf")})
     assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
     assert len(client.get(f"/api/exposes/{eid}").json()["files"]) == 2
+
+
+def test_footer_logo_is_per_expose(client, user):
+    eid = create_expose(client)["id"]
+    assert client.get(f"/api/exposes/{eid}").json()["footer_logo_url"] is None
+    r = client.put(f"/api/exposes/{eid}/footer-logo", files={"file": ("logo.png", make_png(), "image/png")})
+    assert r.status_code == 200, r.text
+    url = r.json()["footer_logo_url"]
+    assert url and r.json()["files"] == []  # not a photo
+    assert client.get(url).status_code == 200
+    # a new upload replaces it, a duplicate brings its own copy, removing it falls back to the profile logo
+    again = client.put(f"/api/exposes/{eid}/footer-logo", files={"file": ("l2.png", make_png(), "image/png")}).json()
+    assert again["footer_logo_url"] != url and client.get(url).status_code == 404
+    dup = client.post(f"/api/exposes/{eid}/duplicate").json()
+    assert dup["footer_logo_url"] and dup["footer_logo_url"] != again["footer_logo_url"]
+    assert client.delete(f"/api/exposes/{eid}/footer-logo").json()["footer_logo_url"] is None
+    bad = client.put(f"/api/exposes/{eid}/footer-logo", files={"file": ("x.txt", b"not an image", "text/plain")})
+    assert bad.status_code == 422

@@ -129,11 +129,16 @@ def client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
+def ip_token(ip: str) -> str:
+    """Keyed hash of a client address for rate-limit keys, so the counters table never holds the address itself."""
+    return hmac.new(get_settings().secret_key.encode(), f"limit:{ip}".encode(), hashlib.sha256).hexdigest()[:32]
+
+
 def auth_rate_limit(name: str):
     """FastAPI dependency factory limiting an auth endpoint per client IP."""
 
     def dep(request: Request) -> None:
-        rate_limiter.check(f"{name}:{client_ip(request)}", get_settings().auth_rate_limit_per_minute)
+        rate_limiter.check(f"{name}:{ip_token(client_ip(request))}", get_settings().auth_rate_limit_per_minute)
 
     return dep
 

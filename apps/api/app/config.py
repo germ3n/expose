@@ -104,7 +104,7 @@ class Settings(BaseSettings):
     telegram_chat_id: str = ""
     # Cloudflare Turnstile on sign-up, password reset and the support form. Empty = no bot check.
     turnstile_secret_key: str = ""
-    telegram_show_email: bool = False  # False: addresses are shortened (a***@example.com) in the messages
+    telegram_show_email: bool = False  # False: messages carry only the account id, never an address
     task_queue: str = "thread"  # thread | inline | cloud_tasks
 
     # --- GCP (prod) ----------------------------------------------------------------
@@ -122,6 +122,9 @@ class Settings(BaseSettings):
     # --- business rules (tech.md) -------------------------------------------------
     max_location_analyses: int = 2
     grace_days: int = 30
+    support_retention_days: int = 365  # support messages are deleted after this
+    # invoices and orders of deleted accounts are deleted after the statutory retention period
+    billing_retention_years: int = 10
     inactivity_months: int = 6
     inactivity_warning_days: int = 30
     subscription_reminder_days_before_deletion: int = 7

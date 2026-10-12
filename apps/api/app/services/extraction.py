@@ -19,6 +19,7 @@ from app.schemas import ExposeData
 from app.services import exposes as expose_service
 from app.services import files as files_service
 from app.services import jobs, prompts, regions
+from app.services.redact import redact
 
 log = logging.getLogger("extraction")
 MIN_TEXT_CHARS = 50
@@ -179,7 +180,7 @@ def run(db: Session, job: Job) -> None:
         images = pdf_page_images(data)
     cfg = regions.get_region(e.region)
     system = prompts.render("extract", currency=cfg.currency, area_unit=cfg.area_unit)
-    result = get_integrations().ai.extract(system=system, text=text[:MAX_TEXT_CHARS], images=images)
+    result = get_integrations().ai.extract(system=system, text=redact(text[:MAX_TEXT_CHARS]), images=images)
     flat, inferred = extracted_to_flat(result, e.region)
     # field by field so the source can differ (pdf vs ai); manual values are never overwritten
     for key, val in flat.items():

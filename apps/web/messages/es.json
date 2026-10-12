@@ -171,7 +171,7 @@
       "title": "Crear cuenta",
       "subtitle": "Cree su cuenta gratuita. Su dosier se guarda automáticamente.",
       "submit": "Crear cuenta y empezar",
-      "legal": "Sin tarjeta de crédito. Al registrarse acepta nuestras <terms>condiciones</terms> y la <privacy>política de privacidad</privacy>.",
+      "legal": "Sin tarjeta de crédito. Al registrarse acepta nuestras <terms>condiciones</terms>. Cómo tratamos sus datos se explica en la <privacy>política de privacidad</privacy>.",
       "haveAccount": "¿Ya está registrado?"
     },
     "login": {
@@ -437,7 +437,7 @@
       "2": "Ubicación",
       "3": "Imágenes",
       "4": "Textos",
-      "5": "Diseño",
+      "5": "Maquetación",
       "6": "Revisar y comprar"
     },
     "intro": {
@@ -445,7 +445,7 @@
       "2": "Revise la dirección y deje que se analice el entorno. El mapa también aparece en el dosier.",
       "3": "Añada fotos y planos, defina el orden y elija la imagen de portada.",
       "4": "Elija el idioma del dosier y deje que se redacten las descripciones del inmueble y de la ubicación.",
-      "5": "Estilo, colores, tipografía y marca. Todo se puede guardar como estilo propio.",
+      "5": "Su diseño ya está elegido. Abra un grupo solo si quiere cambiar algo; cada cambio se ve al instante en la vista previa.",
       "6": "Hojee el dosier terminado, compruebe que esté completo y descárguelo."
     },
     "back": "Atrás",
@@ -454,6 +454,56 @@
     "viewTabs": "Vista",
     "tabForm": "Datos",
     "tabPreview": "Vista previa",
+    "element": {
+      "edit": "Editar elementos",
+      "hint": "Haga clic en un texto o elemento de la página para cambiar solo ese.",
+      "title": "Elemento",
+      "close": "Cerrar",
+      "size": "Tamaño",
+      "weight": "Grosor",
+      "align": "Alineación",
+      "case": "Mayúsculas",
+      "color": "Color del texto",
+      "bg": "Fondo",
+      "radius": "Radio de las esquinas",
+      "asDesigned": "Como en el diseño",
+      "reset": "Restablecer este elemento",
+      "weights": {
+        "300": "Fina",
+        "400": "Normal",
+        "500": "Media",
+        "700": "Negrita"
+      },
+      "aligns": {
+        "left": "Izquierda",
+        "center": "Centrado",
+        "right": "Derecha"
+      },
+      "cases": {
+        "none": "Normal",
+        "upper": "MAYÚSCULAS"
+      },
+      "blocks": {
+        "title": "Titular",
+        "eyebrow": "Antetítulo",
+        "lead": "Entradilla",
+        "body": "Texto",
+        "quote": "Cita",
+        "caption": "Pie de foto",
+        "price": "Precio",
+        "stats": "Cifras clave",
+        "facts": "Datos",
+        "extras": "Detalles",
+        "details": "Detalles",
+        "features": "Equipamiento",
+        "groups": "Lugares cercanos",
+        "energy": "Certificado energético",
+        "commission": "Comisión",
+        "contact": "Datos de contacto",
+        "legal": "Avisos legales",
+        "imprint": "Aviso legal"
+      }
+    },
     "arrange": {
       "move": "Mover texto",
       "reset": "Restablecer movimientos",
@@ -465,8 +515,17 @@
     "toDashboard": "Al panel",
     "new": {
       "creating": "Creando un nuevo borrador …",
-      "pickTitle": "Elija un diseño para su dosier",
-      "pickText": "Cada dosier recibe su propio diseño para todo el documento. Elija una propuesta o pida nuevas; podrá cambiarlo más tarde.",
+      "stage": "Paso {n} de {total}",
+      "paletteTitle": "Sus colores",
+      "paletteText": "Elija los colores de su dosier. Sus propios colores aparecen primero; cada paleta puede ajustarse color por color. Los diseños del siguiente paso usan exactamente estos colores.",
+      "paletteOwn": "Sus colores",
+      "paletteAdjust": "Ajustar colores",
+      "paletteContinue": "Ver diseños con estos colores",
+      "paletteBack": "Cambiar colores",
+      "layoutTitle": "Elija su diseño",
+      "layoutText": "Seis diseños con sus colores, cada uno con una portada y una estructura de páginas distintas. La elección se aplica a todo el dosier.",
+      "useDesign": "Usar este diseño",
+      "pickFirst": "Elija un diseño para continuar.",
       "pickContinue": "Continuar",
       "failed": "No se ha podido crear el borrador.",
       "retry": "Reintentar"
@@ -829,14 +888,16 @@
           }
         }
       },
-      "designTitle": "Su diseño",
-      "designText": "Cada dosier recibe su propio diseño generado para todo el documento. Elija uno o pida nuevas propuestas.",
-      "designNew": "Componer uno con IA",
-      "pickerLabel": "Elegir un diseño",
-      "pickerMore": "Nuevas propuestas",
-      "pickerSelected": "Elegido",
-      "designBusy": "Diseñando …",
-      "designDone": "Nuevo diseño generado.",
+      "groups": {
+        "colors": { "title": "Colores", "hint": "Los cinco colores del dosier" },
+        "type": { "title": "Tipografías", "hint": "Tipos de letra, tamaños y espaciado" },
+        "frame": { "title": "Maquetación general", "hint": "Márgenes, esquinas, encabezado y pie de página" },
+        "families": { "title": "Contenido de las páginas", "hint": "Disposición de fotos, datos, equipamiento y galería" },
+        "cover": { "title": "Portada", "hint": "Estructura y color de la primera página" },
+        "order": { "title": "Orden de las páginas", "hint": "Reordenar u ocultar páginas y sus bloques" },
+        "branding": { "title": "Logotipo y contacto", "hint": "Sus logotipos y los datos de contacto del dosier" },
+        "house": { "title": "Estilo propio", "hint": "Empezar los nuevos dosieres con este aspecto" }
+      },
       "designFonts": "Tipografía: {heading} + {body}",
       "layoutTitle": "Estilo de diseño",
       "layoutText": "Le sugerimos un estilo acorde con su inmueble. Puede cambiarlo en cualquier momento.",
@@ -883,6 +944,10 @@
       "brandingTitle": "Marca y contacto",
       "branding": {
         "logo": "Logotipo",
+        "logoHint": "Aparece en la portada y en la página de contacto. Procede de su perfil.",
+        "footerLogo": "Logotipo del pie de página (opcional)",
+        "footerLogoHint": "Solo para este dosier: aparece en el pie de cada página interior. Sin él, allí también se usa el logotipo de su perfil.",
+        "footerLogoRemove": "Quitar el logotipo del pie",
         "profileHint": "Los cambios también se aplican a su perfil y a todos los nuevos dosieres.",
         "toProfile": "Al perfil"
       },
@@ -1130,7 +1195,8 @@
     "sentTitle": "Mensaje enviado",
     "sentText": "Gracias. Le responderemos por correo electrónico.",
     "another": "Escribir otro mensaje",
-    "privacy": "Usamos sus datos solo para responder a su consulta."
+    "privacy": "Usamos sus datos solo para responder a su consulta y los eliminamos a los 12 meses.",
+    "privacyLink": "Política de privacidad"
   },
   "footer": {
     "support": "Soporte y contacto",

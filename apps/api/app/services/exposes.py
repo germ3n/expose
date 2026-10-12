@@ -94,7 +94,30 @@ def create(db: Session, user: User, language: str | None) -> Expose:
     return e
 
 
-def design_options(db: Session, user: User, e: Expose, *, count: int = 6) -> list[DesignSpec]:
+def design_palettes(db: Session, user: User) -> dict:
+    """The ready-made palettes and the broker's own colours (saved house style, else the brand colour)."""
+    from app.services import design_color as dc
+
+    profile = users_repo.get_profile(db, user.id)
+    hs = users_repo.get_house_style(db, user.id)
+    own = design.palette_from_legacy(hs.palette) if hs else None
+    brand = profile.brand_color if profile else None
+    if own is None and brand:
+        own = design.palette_for_brand(brand)
+    if own is not None:
+        probe = design.generate_procedural("own-palette").model_dump(mode="json")
+        own = design.repair({**probe, "palette": own}).palette.model_dump()  # same legibility fixes as any design
+    return {
+        "own": own,
+        "palettes": [
+            {"name": p.name, "night": p.night,
+             "palette": {"ink": p.ink, "paper": p.paper, "panel": p.panel, "accent": p.accent, "dark": p.dark}}
+            for p in dc.BANK.values()
+        ],
+    }
+
+
+def design_options(db: Session, user: User, e: Expose, *, count: int = 6, palette: dict | None = None) -> list[DesignSpec]:
     """A set of distinct procedural designs to choose from (not stored)."""
     from app.security import rate_limiter
 
@@ -108,6 +131,8 @@ def design_options(db: Session, user: User, e: Expose, *, count: int = 6) -> lis
         e, brand_color=brand, photo_count=sum(1 for f in files_ if f.kind == "photo"),
         has_floorplan=any(f.kind == "floorplan" for f in files_),
     )
+    if palette is not None:
+        return design.generate_layouts(brief, palette, seed=e.id, n=count)
     return design.generate_options(brief, count)
 
 
@@ -153,7 +178,7 @@ def duplicate(db: Session, user: User, src: Expose) -> Expose:
                location_analyses_count=src.location_analyses_count)
     db.add(e)
     db.flush()
-    for f in repo.list_files(db, src.id, ("photo", "floorplan")):
+    for f in repo.list_files(db, src.id, ("photo", "floorplan", "footer_logo")):
         ext = f.storage_key.rsplit(".", 1)[-1]
         key = f"users/{user.id}/exposes/{e.id}/{uuid.uuid4()}.{ext}"
         storage.put(key, storage.get(f.storage_key), f.content_type)
@@ -342,6 +367,7 @@ def to_out(db: Session, e: Expose, *, public: bool = False, url_suffix: str = ""
         data["address"].pop("street", None)
         data["address"].pop("number", None)
     files = repo.list_files(db, e.id, ("photo", "floorplan"))
+    footer_logo = next(iter(repo.list_files(db, e.id, ("footer_logo",))), None)
     texts = repo.get_texts(db, e.id)
     sources = {k: v for k, v in (e.field_sources or {}).items() if k.split(".")[0] in data}
     summ = summary(db, e)
@@ -359,6 +385,7 @@ def to_out(db: Session, e: Expose, *, public: bool = False, url_suffix: str = ""
         hide_address=e.hide_address,
         files=[FileOut(id=f.id, kind=f.kind, url=file_url(f.id) + url_suffix, position=f.position,  # type: ignore[arg-type]
                        is_cover=f.is_cover) for f in files],
+        footer_logo_url=file_url(footer_logo.id) + url_suffix if footer_logo else None,
         location=location_out(db, e, public=public),
         location_analyses_left=max(0, get_settings().max_location_analyses - e.location_analyses_count),
         can_download=can_download(db, e),

@@ -1,11 +1,18 @@
 "use client";
 
-import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Expose, Profile, RegionConfig } from "@/lib/types";
 import { buildExposeModel, type PageKind } from "@/lib/expose/model";
-import { blockOf } from "@/lib/expose/arrange";
+import { blockOf, editableKind } from "@/lib/expose/arrange";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useMapsConsent } from "@/lib/maps-consent";
@@ -31,7 +38,10 @@ export function PreviewViewer({
   brand,
   layout = "single",
   focusKind,
+  jump,
   onArrange,
+  onPick,
+  picked,
   className,
 }: {
   expose: Expose;
@@ -40,8 +50,14 @@ export function PreviewViewer({
   layout?: "single" | "stack";
   /** Jump to the first page of this kind when it changes (e.g. location page in step 2). */
   focusKind?: PageKind;
+  /** Jump to the first page of `kind` every time `n` changes (e.g. to show where an uploaded logo is used). */
+  jump?: { kind: PageKind; n: number };
   /** When set, text blocks of the current page can be dragged; called with the new offset in mm. */
   onArrange?: (pageId: string, block: string, x: number, y: number) => void;
+  /** When set, a click on an element of the page picks it for editing (null: a click beside every element). */
+  onPick?: (hit: { pageId: string; block: string; color: string | null } | null) => void;
+  /** The picked element, "<page id>.<block>"; it is outlined while it is on the shown page. */
+  picked?: string | null;
   className?: string;
 }) {
   const t = useTranslations("preview");
@@ -59,6 +75,12 @@ export function PreviewViewer({
     // jump to the requested page only when the focus changes, not on every edit
     setSeenFocus(focusKind);
     if (focusKind) setIndex(Math.max(0, focusIndex));
+  }
+
+  const [seenJump, setSeenJump] = useState(jump?.n);
+  if (jump && seenJump !== jump.n) {
+    setSeenJump(jump.n);
+    setIndex(Math.max(0, model.pages.findIndex((p) => p.kind === jump.kind)));
   }
 
   const current = Math.min(index, total - 1);
@@ -113,6 +135,31 @@ export function PreviewViewer({
       d.el.style.translate = "";
     }, 80);
   };
+  const pick = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (!onPick || !(e.target instanceof Element)) return;
+    const page = e.target.closest<HTMLElement>(".x2-page");
+    // the innermost element that has properties to edit (pictures have none)
+    let el: Element | null = e.target;
+    let hit = blockOf(el);
+    while (hit && editableKind(hit.key) === "none") {
+      el = hit.el.parentElement;
+      hit = el ? blockOf(el) : null;
+    }
+    if (!hit || !page?.dataset.pid) return onPick(null);
+    // its current text colour as #rrggbb, so the editor starts from what is on the page
+    const rgb = getComputedStyle(hit.el).color.match(/\d+/g)?.slice(0, 3).map(Number);
+    const color = rgb?.length === 3 ? `#${rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}` : null;
+    onPick({ pageId: page.dataset.pid, block: hit.key, color });
+  };
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // mark the picked element in the rendered page (the page markup itself knows nothing about editing)
+    const root = stage.current;
+    if (!root) return;
+    root.querySelectorAll("[data-picked]").forEach((n) => n.removeAttribute("data-picked"));
+    const [pid, block] = (picked ?? "").split(".");
+    if (onPick && pid && block) root.querySelector(`.x2-page[data-pid="${pid}"] [data-b="${block}"]`)?.setAttribute("data-picked", "");
+  });
   const opts = { watermark: !isPaid(expose), region: expose.region };
   const maps = useMapsConsent(); // the real map image comes from Google: only after the user allowed it
 
@@ -141,7 +188,9 @@ export function PreviewViewer({
   return (
     <div className={cn("flex flex-col items-center gap-3", className)} data-app-chrome>
       <div
-        className={cn("w-full", onArrange && "xp-arranging")}
+        ref={stage}
+        className={cn("w-full", onArrange && "xp-arranging", onPick && "xp-editing")}
+        onClick={pick}
         onContextMenu={(e) => e.preventDefault()}
         onPointerDown={down}
         onPointerMove={move}

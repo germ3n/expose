@@ -18,7 +18,7 @@ E-Mail: [DATENSCHUTZ-E-MAIL]
 
 ## 3. Aufruf der Website und Hosting
 
-Beim Aufruf der Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge, Statuscode, Referrer und Browserkennung. Diese Daten brauchen wir, um die Website auszuliefern, Angriffe abzuwehren (einschließlich Begrenzung der Anfragen je IP-Adresse) und Fehler zu finden.
+Beim Aufruf der Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge, Statuscode, Referrer und Browserkennung. Diese Daten brauchen wir, um die Website auszuliefern, Angriffe abzuwehren (einschließlich Begrenzung der Anfragen je IP-Adresse) und Fehler zu finden. Um Anmelde-, Passwort- und Kontaktanfragen zu begrenzen, speichert unsere Anwendung für höchstens zwei Tage einen nicht rückrechenbaren, mit einem geheimen Schlüssel gebildeten Hash der IP-Adresse, nicht die Adresse selbst.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb).
 - Speicherdauer: Server-Protokolle werden nach [30 Tagen] gelöscht.
@@ -68,7 +68,7 @@ Zu personenbezogenen Daten Dritter in Ihren Inhalten siehe Abschnitt 20.
 
 ## 7. Verarbeitung mit künstlicher Intelligenz
 
-Um Daten aus Ihren Unterlagen auszulesen, Inserate zu importieren und Text- und Gestaltungsvorschläge zu erzeugen, senden wir die dafür nötigen Inhalte an einen KI-Dienstleister: Objektdaten, den Text hochgeladener PDF-Dokumente (bei gescannten Dokumenten Bilder der Seiten), bis zu [8] Fotos eines Exposés sowie Angaben aus dem Makler-Profil, soweit sie für den Text benötigt werden. Der Dienstleister verarbeitet die Daten in unserem Auftrag und darf sie nicht zum Training seiner Modelle verwenden.
+Um Daten aus Ihren Unterlagen auszulesen, Inserate zu importieren und Text- und Gestaltungsvorschläge zu erzeugen, senden wir die dafür nötigen Inhalte an einen KI-Dienstleister: Objektdaten, den Text hochgeladener PDF-Dokumente (bei gescannten Dokumenten Bilder der Seiten), bis zu [8] Fotos eines Exposés sowie Angaben aus dem Makler-Profil, soweit sie für den Text benötigt werden. Der Dienstleister verarbeitet die Daten in unserem Auftrag und darf sie nicht zum Training seiner Modelle verwenden. Vor dem Versand entfernen wir E-Mail-Adressen, Telefonnummern und Bankverbindungen automatisch aus dem Text und weisen das Modell an, keine Namen oder Kontaktdaten auszugeben. Namen im Text und Inhalte von Bildern können wir nicht automatisch entfernen.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
 - Anbieter: [Anthropic, PBC, USA / Anthropic Ireland Limited, Irland] [und/oder OpenAI Ireland Limited, Irland]. <!-- Den tatsächlich eingesetzten Anbieter eintragen; im Code über AI_PROVIDER wählbar. -->
@@ -77,7 +77,7 @@ Um Daten aus Ihren Unterlagen auszulesen, Inserate zu importieren und Text- und 
 
 ## 8. Lageanalyse und Karten (Google Maps Platform)
 
-**Auf unserem Server.** Für die Adresssuche, die Lageanalyse und die Karte im PDF senden unsere Server die Adresse bzw. die Koordinaten des Objekts an die Google Maps Platform (Geocoding, Places, Static Maps). Ihre IP-Adresse wird dabei nicht an Google übertragen.
+**Auf unserem Server.** Für die Adresssuche, die Lageanalyse und die Karte im PDF senden unsere Server die Adresse bzw. die Koordinaten des Objekts an die Google Maps Platform (Geocoding, Places, Static Maps). Ihre IP-Adresse wird dabei nicht an Google übertragen. Google verarbeitet diese Angaben nach den Bedingungen der Google Maps Platform als eigener Verantwortlicher.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
 
@@ -106,7 +106,7 @@ Wir senden E-Mails, die für den Dienst nötig sind: Bestätigung der E-Mail-Adr
 Wenn Sie uns über das Support-Formular oder per E-Mail schreiben, verarbeiten wir Name (freiwillig), E-Mail-Adresse, Thema, Nachricht, Sprache und, falls Sie angemeldet sind, die Zuordnung zu Ihrem Konto. Zum Schutz vor Missbrauch ist die Zahl der Nachrichten je IP-Adresse begrenzt.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO bei Anfragen zu einem Vertrag, sonst Art. 6 Abs. 1 lit. f DSGVO (Beantwortung von Anfragen).
-- Speicherdauer: [12 Monate] nach Abschluss der Anfrage; mit dem Konto verknüpfte Nachrichten spätestens mit Löschung des Kontos.
+- Speicherdauer: 12 Monate nach Eingang der Nachricht; mit dem Konto verknüpfte Nachrichten spätestens mit Löschung des Kontos.
 
 ## 12. Cookies und lokale Speicherung
 
@@ -117,7 +117,7 @@ Technisch notwendige Einträge setzen wir ohne Einwilligung (§ 25 Abs. 2 Nr. 2 
 | `session` | Cookie | hält Sie angemeldet | 30 Tage | nein, notwendig |
 | `oauth_state` | Cookie | sichert die Anmeldung mit Google ab | 10 Minuten | nein, notwendig |
 | `NEXT_LOCALE` | Cookie | merkt sich die gewählte Sprache | [1 Jahr] | nein, notwendig |
-| `xp-analytics-consent`, `xp-referral-consent`, `xp-maps-consent` | lokaler Speicher | merken sich Ihre Auswahl im Cookie-Hinweis | bis Sie sie ändern oder löschen | nein, notwendig |
+| `xp-analytics-consent`, `xp-referral-consent`, `xp-maps-consent` | lokaler Speicher | merken sich Ihre Auswahl im Cookie-Hinweis und deren Zeitpunkt | 12 Monate, danach fragen wir erneut | nein, notwendig |
 | [Design-Einstellung hell/dunkel] | lokaler Speicher | merkt sich die Darstellung | bis Sie sie löschen | nein, notwendig |
 | `ref` | Cookie | merkt sich den Empfehlungslink, über den Sie gekommen sind | 30 Tage | ja |
 | `_ga`, `_ga_*` | Cookie | Google Analytics | bis zu 2 Jahre | ja |
@@ -145,6 +145,9 @@ Wir setzen die in den Abschnitten 3 bis 13 genannten Dienstleister ein. Mit Dien
 
 Einige Dienstleister oder deren Konzerngesellschaften haben ihren Sitz in den USA (Google, Stripe, [KI-Anbieter], [E-Mail-Dienstleister]). Eine Übermittlung dorthin stützen wir auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Empfänger zertifiziert ist, und im Übrigen auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Eine Kopie der Garantien erhalten Sie auf Anfrage.
 
+Für interne Benachrichtigungen über neue Registrierungen und Zahlungen nutzen wir den Messenger Telegram (Telegram FZ-LLC, Dubai, Vereinigte Arabische Emirate). Dorthin übermitteln wir nur die interne Kennung des Kontos und den Zahlungsbetrag, keine Namen und keine E-Mail-Adressen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (zeitnahe Kenntnis von Geschäftsvorfällen); Grundlage der Übermittlung: [Standardvertragsklauseln / bitte klären].
+<!-- Absatz streichen, wenn keine Telegram-Benachrichtigungen eingerichtet sind (TELEGRAM_BOT_TOKEN nicht gesetzt). -->
+
 Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind oder es zur Durchsetzung von Ansprüchen nötig ist.
 
 ## 16. Speicherdauer und Löschung
@@ -152,9 +155,9 @@ Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichte
 - **Konto mit Abonnement:** Daten bleiben gespeichert, solange das Abonnement läuft. 30 Tage nach seinem Ende werden Konto, Exposés und Dateien gelöscht. Vorher erinnern wir per E-Mail.
 - **Konto ohne Abonnement:** Nach 6 Monaten ohne Anmeldung senden wir eine Warnung. Melden Sie sich innerhalb von 30 Tagen nicht an, werden Konto, Exposés und Dateien gelöscht.
 - **Löschung durch Sie:** Sie können einzelne Exposés und Ihr gesamtes Konto jederzeit selbst löschen. Ein laufendes Abonnement muss vorher gekündigt werden.
-- **Rechnungen:** bleiben für die gesetzliche Aufbewahrungsfrist gespeichert, sind nach der Kontolöschung aber nicht mehr mit einem Konto verknüpft.
+- **Rechnungen:** bleiben für die gesetzliche Aufbewahrungsfrist gespeichert, sind nach der Kontolöschung aber nicht mehr mit einem Konto verknüpft, und werden danach gelöscht (bei uns nach 10 Jahren). Den Kundendatensatz bei Stripe (E-Mail-Adresse, Name, Anschrift) löschen wir zusammen mit dem Konto; die ausgestellten Rechnungen bewahrt Stripe im Rahmen der gesetzlichen Pflichten auf.
 - **Sitzungen:** laufen nach 30 Tagen ab. Links zur E-Mail-Bestätigung gelten 48 Stunden.
-- **Datensicherungen:** werden nach [30 Tagen] überschrieben.
+- **Datensicherungen:** werden nach [7 Tagen] überschrieben.
 
 ## 17. Ihre Rechte
 

@@ -3,7 +3,8 @@
 Subscribers: data is deleted GRACE_DAYS after the subscription ended; mails: "ended" notice and a last
 reminder N days before deletion. Everyone else: INACTIVITY_MONTHS without login -> warning mail ->
 deletion INACTIVITY_WARNING_DAYS later. A login changes `last_login_at` and thereby cancels the cycle;
-an active (re)subscription cancels the subscriber cycle. Invoices/orders are kept (user_id -> NULL).
+an active (re)subscription cancels the subscriber cycle. Invoices/orders are kept (user_id -> NULL) for the
+statutory retention period and deleted after it; support messages are deleted after SUPPORT_RETENTION_DAYS.
 """
 import logging
 from dataclasses import dataclass, field
@@ -27,6 +28,7 @@ from app.models import (
     PasswordResetToken,
     Session_,
     Subscription,
+    SupportMessage,
     User,
 )
 from app.repositories import billing as billing_repo
@@ -45,6 +47,11 @@ class CleanupReport:
 
 def delete_account(db: Session, user: User) -> None:
     """Hard delete of the account and all its data/files (GDPR). Invoices and orders are retained."""
+    if user.stripe_customer_id:
+        try:  # the customer record at Stripe holds e-mail, name and address; Stripe keeps the invoices
+            get_integrations().stripe.delete_customer(user.stripe_customer_id)
+        except Exception:  # noqa: BLE001  the account must go even when Stripe is unreachable
+            log.exception("could not delete the stripe customer of user %s; delete it by hand", user.id)
     for e in list(db.scalars(select(Expose).where(Expose.user_id == user.id))):
         exposes.purge(db, e)
     db.flush()
@@ -52,10 +59,19 @@ def delete_account(db: Session, user: User) -> None:
     db.execute(update(Invoice).where(Invoice.user_id == user.id).values(user_id=None))
     db.execute(update(Order).where(Order.user_id == user.id).values(user_id=None))
     for model in (Job, Session_, PasswordResetToken, OAuthIdentity, BrokerProfile, HouseStyle, Subscription,
-                  AccountReminder):
+                  AccountReminder, SupportMessage):
         db.execute(delete(model).where(model.user_id == user.id))
     db.delete(user)
     db.commit()
+
+
+def purge_retained(db: Session, now: datetime) -> None:
+    """Storage limitation for what outlives an account or never had one."""
+    s = get_settings()
+    db.execute(delete(SupportMessage).where(SupportMessage.created_at < now - timedelta(days=s.support_retention_days)))
+    old = add_months(now, -12 * s.billing_retention_years)
+    db.execute(delete(Invoice).where(Invoice.user_id.is_(None), Invoice.issued_at < old))
+    db.execute(delete(Order).where(Order.user_id.is_(None), Order.created_at < old))
 
 
 def _record(db: Session, user: User, kind: str, ref: str, now: datetime, deletion_at: datetime | None) -> bool:
@@ -72,6 +88,7 @@ def run_cleanup(db: Session, now: datetime | None = None) -> CleanupReport:
     mailer = get_integrations().mailer
     report = CleanupReport()
     users_repo.purge_expired(db, now)
+    purge_retained(db, now)
     db.commit()
     for user in list(db.scalars(select(User))):
         sub = billing_repo.latest_subscription(db, user.id)

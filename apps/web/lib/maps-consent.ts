@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { readChoice, writeChoice } from "./consent-store";
 
 /**
  * Consent to load maps from Google in the visitor's browser (interactive map in the location step, map image in the
@@ -10,11 +11,7 @@ const KEY = "xp-maps-consent";
 const EVENT = "xp-maps-consent-change";
 
 export function mapsAllowed(): boolean {
-  try {
-    return window.localStorage.getItem(KEY) === "granted";
-  } catch {
-    return false;
-  }
+  return readChoice(KEY) === "granted";
 }
 
 function subscribe(cb: () => void) {
@@ -32,11 +29,6 @@ export function useMapsConsent(): boolean {
 }
 
 export function setMapsConsent(granted: boolean) {
-  try {
-    if (granted) window.localStorage.setItem(KEY, "granted");
-    else window.localStorage.removeItem(KEY);
-  } catch {
-    /* storage blocked: nothing is remembered, the map stays off */
-  }
+  writeChoice(KEY, granted ? "granted" : null); // storage blocked: nothing is remembered, the map stays off
   window.dispatchEvent(new Event(EVENT));
 }

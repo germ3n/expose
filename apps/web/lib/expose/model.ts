@@ -33,6 +33,8 @@ export interface Brand {
   address: string | null;
   imprint: string | null;
   logoUrl: string | null;
+  /** Logo of the page footers: this exposé's own one, else the profile logo. */
+  footerLogoUrl: string | null;
   photoUrl: string | null;
 }
 
@@ -294,6 +296,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     address: b.address ?? null,
     imprint: b.imprint ?? null,
     logoUrl: b.logo_url ?? null,
+    footerLogoUrl: expose.footer_logo_url ?? b.logo_url ?? null,
     photoUrl: b.photo_url ?? null,
   };
 

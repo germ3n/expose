@@ -1,0 +1,4 @@
+
+# local run logs
+apps/api/var_api.log
+apps/web/web_dev.log

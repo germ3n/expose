@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 
+import { readChoice, writeChoice } from "./consent-store";
 import { setMapsConsent } from "./maps-consent";
 
 /** Google Analytics 4 measurement id (build-time). Without it nothing is tracked; the consent banner is shown anyway. */
@@ -16,18 +17,8 @@ const EVENT = "xp-consent-change";
 /** Set by the footer link: shows the banner again without touching the stored choice. */
 let reopened = false;
 
-function stored(key: string): Consent {
-  try {
-    const v = window.localStorage.getItem(key);
-    return v === "granted" || v === "denied" ? v : null;
-  } catch {
-    return null;
-  }
-}
-
-const read = () => stored(KEY);
-/** Choices made before the referral switch existed covered both. */
-const readReferral = () => stored(REFERRAL_KEY) ?? read();
+const read = () => readChoice(KEY);
+const readReferral = () => readChoice(REFERRAL_KEY);
 const bannerOpen = () => reopened || read() === null;
 
 function subscribe(cb: () => void) {
@@ -60,12 +51,8 @@ export function reopenConsent() {
 }
 
 export function saveConsent(choice: ConsentChoice) {
-  try {
-    window.localStorage.setItem(KEY, choice.analytics ? "granted" : "denied");
-    window.localStorage.setItem(REFERRAL_KEY, choice.referral ? "granted" : "denied");
-  } catch {
-    /* storage blocked: the choice only lasts for this page view */
-  }
+  writeChoice(KEY, choice.analytics ? "granted" : "denied");
+  writeChoice(REFERRAL_KEY, choice.referral ? "granted" : "denied");
   if (!choice.analytics) revokeAnalytics();
   reopened = false;
   setMapsConsent(choice.maps);
@@ -76,10 +63,14 @@ export function saveConsent(choice: ConsentChoice) {
 function revokeAnalytics() {
   const w = window as unknown as Record<string, unknown>;
   if (GA_ID) w[`ga-disable-${GA_ID}`] = true;
+  // GA sets its cookies on the registrable domain (.example.com), not on the host: a cookie is only removed
+  // when the domain matches, so try the host and every parent domain.
+  const labels = window.location.hostname.split(".");
+  const domains = ["", ...labels.slice(0, -1).map((_, i) => `; domain=.${labels.slice(i).join(".")}`)];
   for (const c of document.cookie.split(";")) {
     const name = c.split("=")[0]?.trim();
     if (name && (name === "_ga" || name.startsWith("_ga_"))) {
-      document.cookie = `${name}=; Max-Age=0; path=/`;
+      for (const domain of domains) document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
     }
   }
 }

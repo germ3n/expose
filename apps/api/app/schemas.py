@@ -165,6 +165,19 @@ class DesignLayout(BaseModel):
     order: list[str] = Field(default_factory=list, max_length=12)  # block keys, top to bottom
 
 
+class DesignElementStyle(BaseModel):
+    """Hand-set properties of ONE element (a block of one page). Unset = what the design gives it."""
+
+    model_config = ConfigDict(extra="forbid")
+    size: float | None = None  # scale factor of the whole element, clamped to 0.6..1.8 by design.repair
+    weight: int | None = None  # 300..800
+    color: HexColor | None = None  # text colour
+    align: Literal["left", "center", "right"] | None = None
+    case: Literal["none", "upper"] | None = None
+    bg: HexColor | None = None  # background of the items of a list-like element (chips, cards, figures)
+    radius: float | None = None  # corner radius of those items in mm, clamped to 0..8
+
+
 class DesignArrange(BaseModel):
     """Hand edits on top of a generated design: page order and moved text blocks. Never set by the generator."""
 
@@ -173,6 +186,7 @@ class DesignArrange(BaseModel):
     offsets: dict[str, DesignOffset] = Field(default_factory=dict)  # "<page id>.<block>" -> offset; cleaned by repair
     hidden: list[str] = Field(default_factory=list, max_length=200)  # page ids left out of the brochure
     layouts: dict[str, DesignLayout] = Field(default_factory=dict)  # page id -> layout of that page
+    styles: dict[str, DesignElementStyle] = Field(default_factory=dict)  # "<page id>.<block>" -> properties
 
 
 class DesignSpec(BaseModel):
@@ -194,6 +208,19 @@ class DesignSpec(BaseModel):
 class DesignOptionsIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     count: int = Field(6, ge=1, le=12)
+    # the client's colours: with them the options are layouts in exactly this palette (see design.generate_layouts)
+    palette: DesignPalette | None = None
+
+
+class NamedPalette(BaseModel):
+    name: str
+    night: bool = False  # dark pages
+    palette: DesignPalette
+
+
+class DesignPalettesOut(BaseModel):
+    own: DesignPalette | None = None  # from the saved house style, else keyed to the brand colour
+    palettes: list[NamedPalette]
 
 
 class DesignGenerateIn(BaseModel):
@@ -380,6 +407,8 @@ class ExposeOut(ExposeSummary):
     texts: TextsModel
     hide_address: bool
     files: list[FileOut]
+    # this exposé's own logo for the page footers; without one the profile logo is used there too
+    footer_logo_url: str | None = None
     location: LocationResult | None
     location_analyses_left: int
     can_download: bool

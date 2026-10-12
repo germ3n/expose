@@ -1,4 +1,4 @@
-import type { DesignSpec, PageLayout } from "../types";
+import type { DesignSpec, ElementStyle, PageLayout } from "../types";
 
 /** Every block of a generated page that can be moved by hand is marked `data-b="<key>"`. */
 export const BLOCK_ATTR = "data-b";
@@ -88,7 +88,9 @@ const PHOTO_PAGES = new Set(["facts", "description", "features"]);
 /** Which page families a page may use: all in a split or overlay document, otherwise hero/statement (the title size stays right). */
 export function allowedComposes(docCompose: string): readonly string[] {
   // split and overlay documents have the smaller page titles, so every family fits them
-  return docCompose === "split" || docCompose === "overlay" ? COMPOSES : ["hero", "statement"];
+  // "overlay" (angled panels) is retired: only a document that already uses it may keep choosing it
+  if (docCompose === "overlay") return COMPOSES;
+  return docCompose === "split" ? COMPOSES.filter((c) => c !== "overlay") : ["hero", "statement"];
 }
 
 /**
@@ -125,4 +127,41 @@ export function suggestLayout(
     if (!same(next, current)) return next;
   }
   return { compose: null, style: null, order: [] };
+}
+
+/** Blocks that are pictures: they have no text or box properties to edit. */
+const PICTURE_BLOCKS = new Set(["photo", "gallery", "map", "plan", "mark", "person"]);
+/** Blocks made of items (chips, cards, figures) that can carry a background and a corner radius. */
+const BOX_BLOCKS = new Set(["features", "facts", "extras", "details", "stats", "groups"]);
+const BOX_ITEMS = ":is(li, .x2-fact, .x2-stat, .x2-group, .x2-c-facts > div)";
+
+/** Which properties make sense for a block: none for pictures, text for everything else, boxes for item lists. */
+export function editableKind(block: string): "none" | "text" | "boxes" {
+  if (PICTURE_BLOCKS.has(block)) return "none";
+  return BOX_BLOCKS.has(block) ? "boxes" : "text";
+}
+
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+/** CSS for the hand-set properties of the elements of one page; scoped by `data-pid` like the offsets. */
+export function styleCss(pageId: string, styles: Record<string, ElementStyle> | undefined): string {
+  if (!styles) return "";
+  const rules: string[] = [];
+  for (const [key, st] of Object.entries(styles)) {
+    const [pid, block] = key.split(".");
+    if (pid !== pageId || !block || !/^[a-z0-9]{2,14}$/.test(block) || !st) continue;
+    const el = `.x2-page[data-pid="${pageId}"] [data-b="${block}"]`;
+    const all = `${el},${el} *`;
+    if (typeof st.size === "number" && st.size >= 0.6 && st.size <= 1.8 && st.size !== 1) rules.push(`${el}{zoom:${st.size}}`);
+    if (typeof st.weight === "number" && st.weight >= 300 && st.weight <= 800) rules.push(`${all}{font-weight:${st.weight} !important}`);
+    if (st.color && HEX.test(st.color)) rules.push(`${all}{color:${st.color} !important}`);
+    if (st.align === "left" || st.align === "center" || st.align === "right") rules.push(`${el}{text-align:${st.align} !important}`);
+    if (st.case === "none" || st.case === "upper") rules.push(`${all}{text-transform:${st.case === "upper" ? "uppercase" : "none"} !important}`);
+    if (editableKind(block) === "boxes") {
+      const items = `${el} ${BOX_ITEMS}`;
+      if (st.bg && HEX.test(st.bg)) rules.push(`${items}{background:${st.bg} !important}`);
+      if (typeof st.radius === "number" && st.radius >= 0 && st.radius <= 8) rules.push(`${items}{border-radius:${st.radius}mm !important}`);
+    }
+  }
+  return rules.join("\n");
 }

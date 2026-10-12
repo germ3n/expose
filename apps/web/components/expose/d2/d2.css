@@ -92,6 +92,17 @@
   padding-top: 3.5mm;
   margin-top: calc(var(--d-gap) * 0.9);
 }
+.x2-foot:has(.x2-foot-logo) {
+  align-items: center;
+}
+.x2-foot-logo {
+  display: block;
+  height: 5mm;
+  width: auto;
+  max-width: 34mm;
+  object-fit: contain;
+  object-position: left center;
+}
 .x2-head span,
 .x2-foot span {
   white-space: nowrap;
@@ -1227,4 +1238,17 @@
 /* the blocks of a content page are flex items of the body itself, so a block order can place the photo among them */
 .x2-content.x2-flow {
   display: contents;
+}
+
+/* Click-to-edit in the live preview: every element is a target, the chosen one is outlined (app only, never in the PDF). */
+.xp-editing [data-b] {
+  cursor: pointer;
+}
+.xp-editing [data-b]:hover {
+  outline: 0.4mm dashed var(--ziegel-500, #e9562c);
+  outline-offset: 0.8mm;
+}
+.xp-editing [data-b][data-picked] {
+  outline: 0.7mm solid var(--ziegel-500, #e9562c);
+  outline-offset: 0.8mm;
 }

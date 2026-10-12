@@ -129,7 +129,7 @@ def _google():
             client_id=s.google_client_id,
             client_secret=s.google_client_secret,
             server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
-            client_kwargs={"scope": "openid email profile"},
+            client_kwargs={"scope": "openid email"},  # the account needs nothing from the Google profile
         )
         _registered = True
     return _oauth.google
@@ -176,7 +176,8 @@ async def google_callback(request: Request, mock: int = 0):
         with get_sessionmaker()() as db:
             _, tok = accounts.login_or_create_google(
                 db, sub=info["sub"], email=info["email"], email_verified=bool(info.get("email_verified")),
-                locale=(info.get("locale") or "de")[:2], user_agent=ua, ref=ref, ip=ip,
+                # the UI language of the page the visitor came from (/de/..., /en/...); Google is not asked for it
+                locale=(info.get("locale") or next_path.strip("/").split("/")[0])[:2], user_agent=ua, ref=ref, ip=ip,
             )
             return tok
 

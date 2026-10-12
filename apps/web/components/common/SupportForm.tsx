@@ -16,6 +16,7 @@ import { FormField } from "./FormField";
 import { SelectField } from "./SelectField";
 import { ErrorBanner } from "./ErrorBanner";
 import { Spinner } from "./Spinner";
+import { Link } from "@/i18n/navigation";
 import { useCaptcha } from "@/lib/captcha";
 import { CaptchaWidget } from "./CaptchaWidget";
 
@@ -116,7 +117,12 @@ export function SupportForm() {
           <input type="text" tabIndex={-1} autoComplete="off" {...form.register("website")} />
         </label>
       </div>
-      <p className="text-xs text-muted-foreground">{t("privacy")}</p>
+      <p className="text-xs text-muted-foreground">
+        {t("privacy")}{" "}
+        <Link href="/legal/privacy" className="underline underline-offset-2">
+          {t("privacyLink")}
+        </Link>
+      </p>
       <CaptchaWidget container={captcha.container} />
       <div>
         <Button type="submit" size="lg" disabled={isSubmitting}>

@@ -18,7 +18,7 @@ Correo electrónico: [CORREO DE PRIVACIDAD]
 
 ## 3. Visita al sitio web y alojamiento
 
-Cuando visita el sitio web, nuestro proveedor de alojamiento trata datos técnicamente necesarios: dirección IP, fecha y hora, dirección solicitada, volumen de datos transferido, código de estado, referente e identificador del navegador. Necesitamos estos datos para servir el sitio web, repeler ataques (incluida la limitación de solicitudes por dirección IP) y localizar errores.
+Cuando visita el sitio web, nuestro proveedor de alojamiento trata datos técnicamente necesarios: dirección IP, fecha y hora, dirección solicitada, volumen de datos transferido, código de estado, referente e identificador del navegador. Necesitamos estos datos para servir el sitio web, repeler ataques (incluida la limitación de solicitudes por dirección IP) y localizar errores. Para limitar las solicitudes de inicio de sesión, de contraseña y de contacto, nuestra aplicación guarda durante un máximo de dos días un hash no reversible de la dirección IP, formado con una clave secreta, y no la dirección en sí.
 
 - Base jurídica: art. 6, apdo. 1, letra f), RGPD (interés legítimo en un funcionamiento seguro y estable).
 - Conservación: los registros del servidor se eliminan tras [30 días].
@@ -68,7 +68,7 @@ Sobre los datos personales de terceros en sus contenidos, véase el apartado 20.
 
 ## 7. Tratamiento con inteligencia artificial
 
-Para extraer datos de sus documentos, importar anuncios y generar propuestas de texto y de diseño, enviamos los contenidos necesarios a un proveedor de IA: datos del inmueble, el texto de los documentos PDF subidos (en documentos escaneados, imágenes de las páginas), hasta [8] fotos de un dosier y datos del perfil del agente en la medida necesaria para el texto. El proveedor trata los datos por encargo nuestro y no puede utilizarlos para entrenar sus modelos.
+Para extraer datos de sus documentos, importar anuncios y generar propuestas de texto y de diseño, enviamos los contenidos necesarios a un proveedor de IA: datos del inmueble, el texto de los documentos PDF subidos (en documentos escaneados, imágenes de las páginas), hasta [8] fotos de un dosier y datos del perfil del agente en la medida necesaria para el texto. El proveedor trata los datos por encargo nuestro y no puede utilizarlos para entrenar sus modelos. Antes del envío eliminamos automáticamente del texto las direcciones de correo electrónico, los números de teléfono y los datos bancarios, e indicamos al modelo que no devuelva nombres ni datos de contacto. No podemos eliminar automáticamente los nombres del texto ni el contenido de las imágenes.
 
 - Base jurídica: art. 6, apdo. 1, letra b), RGPD.
 - Proveedor: [Anthropic, PBC, EE. UU. / Anthropic Ireland Limited, Irlanda] [y/o OpenAI Ireland Limited, Irlanda]. <!-- Indicar el proveedor realmente utilizado; se elige en el código con AI_PROVIDER. -->
@@ -77,7 +77,7 @@ Para extraer datos de sus documentos, importar anuncios y generar propuestas de 
 
 ## 8. Análisis de ubicación y mapas (Google Maps Platform)
 
-**En nuestro servidor.** Para la búsqueda de direcciones, el análisis de ubicación y el mapa del PDF, nuestros servidores envían la dirección o las coordenadas del inmueble a Google Maps Platform (Geocoding, Places, Static Maps). Su dirección IP no se transmite a Google en ese proceso.
+**En nuestro servidor.** Para la búsqueda de direcciones, el análisis de ubicación y el mapa del PDF, nuestros servidores envían la dirección o las coordenadas del inmueble a Google Maps Platform (Geocoding, Places, Static Maps). Su dirección IP no se transmite a Google en ese proceso. Google trata estos datos como responsable propio conforme a las condiciones de Google Maps Platform.
 
 - Base jurídica: art. 6, apdo. 1, letra b), RGPD.
 
@@ -106,7 +106,7 @@ Enviamos los correos necesarios para el servicio: confirmación de la dirección
 Cuando nos escribe mediante el formulario de soporte o por correo electrónico, tratamos el nombre (opcional), la dirección de correo electrónico, el tema, el mensaje, el idioma y, si ha iniciado sesión, la vinculación con su cuenta. Como protección frente a abusos, el número de mensajes por dirección IP está limitado.
 
 - Base jurídica: art. 6, apdo. 1, letra b), RGPD para consultas relativas a un contrato; en los demás casos, art. 6, apdo. 1, letra f), RGPD (respuesta a consultas).
-- Conservación: [12 meses] tras el cierre de la consulta; los mensajes vinculados a una cuenta, a más tardar al eliminarse la cuenta.
+- Conservación: 12 meses desde la recepción del mensaje; los mensajes vinculados a una cuenta, a más tardar al eliminarse la cuenta.
 
 ## 12. Cookies y almacenamiento local
 
@@ -117,7 +117,7 @@ Las entradas técnicamente necesarias se establecen sin consentimiento (§ 25, a
 | `session` | cookie | mantiene su sesión iniciada | 30 días | no, necesaria |
 | `oauth_state` | cookie | protege el inicio de sesión con Google | 10 minutos | no, necesaria |
 | `NEXT_LOCALE` | cookie | recuerda el idioma elegido | [1 año] | no, necesaria |
-| `xp-analytics-consent`, `xp-referral-consent`, `xp-maps-consent` | almacenamiento local | recuerdan su elección en el aviso de cookies | hasta que la cambie o la borre | no, necesarias |
+| `xp-analytics-consent`, `xp-referral-consent`, `xp-maps-consent` | almacenamiento local | recuerdan su elección en el aviso de cookies y cuándo la hizo | 12 meses; después volvemos a preguntar | no, necesarias |
 | [ajuste claro/oscuro] | almacenamiento local | recuerda la apariencia | hasta que lo borre | no, necesaria |
 | `ref` | cookie | recuerda el enlace de recomendación por el que ha llegado | 30 días | sí |
 | `_ga`, `_ga_*` | cookie | Google Analytics | hasta 2 años | sí |
@@ -145,6 +145,9 @@ Recurrimos a los proveedores indicados en los apartados 3 a 13. Con los proveedo
 
 Algunos proveedores o sociedades de su grupo tienen su sede en EE. UU. (Google, Stripe, [proveedor de IA], [proveedor de correo]). Basamos las transferencias a ese país en la decisión de adecuación de la Comisión Europea sobre el Marco de Privacidad de Datos UE-EE. UU., cuando el destinatario está certificado, y en los demás casos en las cláusulas contractuales tipo de la Comisión Europea (art. 46, apdo. 2, letra c), RGPD). Puede solicitar una copia de las garantías.
 
+Para las notificaciones internas sobre nuevos registros y pagos utilizamos el servicio de mensajería Telegram (Telegram FZ-LLC, Dubái, Emiratos Árabes Unidos). Solo le transmitimos el identificador interno de la cuenta y el importe del pago, sin nombres ni direcciones de correo electrónico. Base jurídica: art. 6, apdo. 1, letra f), RGPD (conocimiento inmediato de las operaciones); base de la transferencia: [cláusulas contractuales tipo / por aclarar].
+<!-- Suprimir este párrafo si no hay notificaciones de Telegram configuradas (TELEGRAM_BOT_TOKEN sin definir). -->
+
 Aparte de ello, solo comunicamos datos cuando estamos legalmente obligados o cuando es necesario para hacer valer reclamaciones.
 
 ## 16. Conservación y eliminación
@@ -152,9 +155,9 @@ Aparte de ello, solo comunicamos datos cuando estamos legalmente obligados o cua
 - **Cuenta con suscripción:** los datos se conservan mientras la suscripción esté activa. 30 días después de su finalización se eliminan la cuenta, los dosieres y los archivos. Antes enviamos un recordatorio por correo electrónico.
 - **Cuenta sin suscripción:** tras 6 meses sin iniciar sesión enviamos un aviso. Si no inicia sesión en un plazo de 30 días, se eliminan la cuenta, los dosieres y los archivos.
 - **Eliminación por usted:** puede eliminar dosieres concretos y toda su cuenta en cualquier momento. Una suscripción en curso debe cancelarse antes.
-- **Facturas:** se conservan durante el plazo legal de conservación, pero tras eliminar la cuenta ya no están vinculadas a ninguna cuenta.
+- **Facturas:** se conservan durante el plazo legal de conservación, pero tras eliminar la cuenta ya no están vinculadas a ninguna cuenta, y después se eliminan (en nuestros sistemas, a los 10 años). El registro de cliente en Stripe (correo electrónico, nombre, dirección) lo eliminamos junto con la cuenta; Stripe conserva las facturas emitidas conforme a sus obligaciones legales.
 - **Sesiones:** caducan a los 30 días. Los enlaces de confirmación del correo son válidos durante 48 horas.
-- **Copias de seguridad:** se sobrescriben tras [30 días].
+- **Copias de seguridad:** se sobrescriben tras [7 días].
 
 ## 17. Sus derechos
 
