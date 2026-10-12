@@ -214,8 +214,11 @@ export const api = {
   generateDesign: (id: string, seed?: string) =>
     request<Style>(`/exposes/${id}/design`, { method: "POST", ...json(seed ? { seed } : {}) }),
   /** Distinct procedural designs to choose from (nothing is stored). */
-  designOptions: (id: string, count = 6, palette?: DesignPalette) =>
-    request<DesignSpec[]>(`/exposes/${id}/design/options`, { method: "POST", ...json(palette ? { count, palette } : { count }) }),
+  designOptions: (id: string, count = 6, palette?: DesignPalette, round = 0) =>
+    request<DesignSpec[]>(`/exposes/${id}/design/options`, {
+      method: "POST",
+      ...json(palette ? { count, palette, round } : { count }),
+    }),
   /** Ready-made colour palettes and the broker's own colours (house style or brand colour). */
   designPalettes: () => request<DesignPalettes>("/design/palettes"),
   /** Store the chosen design on the exposé. */

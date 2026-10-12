@@ -437,3 +437,13 @@ def test_element_styles_are_kept_clamped_and_cleaned():
     assert got["facts.title"] == {"size": 1.8, "weight": 700, "color": "#B4553A", "align": "center", "case": "upper",
                                   "bg": None, "radius": None}
     assert got["features.features"]["bg"] == "#EEEEEE" and got["features.features"]["radius"] == 8.0
+
+
+def test_new_suggestions_give_another_set_of_layouts(client, user, seeded):
+    e = create_expose(client, DE_FULL)
+    url = f"/api/exposes/{e['id']}/design/options"
+    first = client.post(url, json={"palette": PALETTE}).json()
+    second = client.post(url, json={"palette": PALETTE, "round": 1}).json()
+    assert {o["seed"] for o in first}.isdisjoint({o["seed"] for o in second})
+    assert {o["cover"]["variant"] for o in second[:5]} == {"bleed", "split", "band", "frame", "type"}
+    assert client.post(url, json={"palette": PALETTE, "round": 1}).json() == second  # a round is stable too

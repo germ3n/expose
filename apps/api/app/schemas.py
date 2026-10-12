@@ -210,6 +210,8 @@ class DesignOptionsIn(BaseModel):
     count: int = Field(6, ge=1, le=12)
     # the client's colours: with them the options are layouts in exactly this palette (see design.generate_layouts)
     palette: DesignPalette | None = None
+    # with a palette: which set of layouts (0 = the exposé's first set, "new suggestions" asks for the next one)
+    round: int = Field(0, ge=0, le=500)
 
 
 class NamedPalette(BaseModel):

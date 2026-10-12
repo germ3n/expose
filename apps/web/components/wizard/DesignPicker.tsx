@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { useErrorMessage } from "@/lib/queries";
@@ -69,6 +70,9 @@ export function DesignPicker({
   const [selected, setSelected] = useState<DesignSpec | null>(current);
   const [saving, setSaving] = useState<string | null>(null);
   const [slide, setSlide] = useState(0);
+  // "New suggestions": every round is another set of six; the chosen design stays as the first card
+  const [round, setRound] = useState(0);
+  const [loading, setLoading] = useState(false);
   const track = useRef<HTMLDivElement>(null);
   const key = JSON.stringify(palette);
 
@@ -88,21 +92,42 @@ export function DesignPicker({
   useEffect(() => {
     let active = true;
     api
-      .designOptions(expose.id, COUNT, palette)
-      .then((opts) => {
+      .designOptions(expose.id, COUNT, palette, round)
+      .then((fresh) => {
         if (!active) return;
+        // the chosen design is always among the cards, also when it comes from an earlier round
+        const kept = selected && !fresh.some((o) => o.seed === selected.seed) ? [{ ...selected, palette }] : [];
+        const opts = [...kept, ...fresh].slice(0, COUNT);
         setOptions(opts);
+        track.current?.scrollTo({ left: 0 });
         // the colours were changed after a design had been picked: keep the pick, in the new colours
         const again = opts.find((o) => o.seed === selected?.seed);
         if (again && selected && !samePalette(again.palette, selected.palette)) void store(again);
       })
-      .catch((e) => active && toast.error(errMsg(e)));
+      .catch((e) => active && toast.error(errMsg(e)))
+      .finally(() => active && setLoading(false));
     return () => {
       active = false;
     };
-    // the options depend on the exposé and the palette only
+    // the options depend on the exposé, the palette and the round only
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expose.id, key]);
+  }, [expose.id, key, round]);
+
+  const more = (
+    <div>
+      <Button
+        variant="outline"
+        disabled={loading || !!saving}
+        onClick={() => {
+          setLoading(true);
+          setRound((r) => r + 1);
+        }}
+      >
+        {loading ? <Spinner /> : <RefreshCw aria-hidden="true" />}
+        {t("moreDesigns")}
+      </Button>
+    </div>
+  );
 
   const choose = (spec: DesignSpec) => {
     if (saving || spec.seed === selected?.seed) return;
@@ -121,29 +146,32 @@ export function DesignPicker({
 
   if (desktop) {
     return (
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3" role="radiogroup" aria-label={t("layoutTitle")}>
-        {options.map((d) => {
-          const isSelected = d.seed === selected?.seed;
-          return (
-            <button
-              key={d.seed}
-              type="button"
-              role="radio"
-              aria-checked={isSelected}
-              aria-label={d.name}
-              disabled={!!saving}
-              onClick={() => choose(d)}
-              className={cn(
-                "relative flex flex-col gap-2 rounded-xl bg-background p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                cardBorder(isSelected),
-              )}
-            >
-              {isSelected ? <SelectedMark /> : null}
-              <Pages design={d} expose={expose} brand={brand} busy={saving === d.seed} />
-              <Caption design={d} />
-            </button>
-          );
-        })}
+      <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3" role="radiogroup" aria-label={t("layoutTitle")}>
+          {options.map((d) => {
+            const isSelected = d.seed === selected?.seed;
+            return (
+              <button
+                key={d.seed}
+                type="button"
+                role="radio"
+                aria-checked={isSelected}
+                aria-label={d.name}
+                disabled={!!saving}
+                onClick={() => choose(d)}
+                className={cn(
+                  "relative flex flex-col gap-2 rounded-xl bg-background p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  cardBorder(isSelected),
+                )}
+              >
+                {isSelected ? <SelectedMark /> : null}
+                <Pages design={d} expose={expose} brand={brand} busy={saving === d.seed} />
+                <Caption design={d} />
+              </button>
+            );
+          })}
+        </div>
+        {more}
       </div>
     );
   }
@@ -154,7 +182,12 @@ export function DesignPicker({
     if (!el || !first) return;
     setSlide(Math.round(el.scrollLeft / (first.offsetWidth + 12)));
   };
-  const goTo = (i: number) => (track.current?.children[i] as HTMLElement | undefined)?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  const goTo = (i: number) =>
+    (track.current?.children[i] as HTMLElement | undefined)?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
 
   return (
     <div className="flex flex-col gap-3">
@@ -174,7 +207,10 @@ export function DesignPicker({
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} / ${options.length}: ${d.name}`}
-              className={cn("relative flex w-[86%] shrink-0 snap-center flex-col gap-3 rounded-xl bg-background p-3", cardBorder(isSelected))}
+              className={cn(
+                "relative flex w-[86%] shrink-0 snap-center flex-col gap-3 rounded-xl bg-background p-3",
+                cardBorder(isSelected),
+              )}
             >
               {isSelected ? <SelectedMark /> : null}
               <Pages design={d} expose={expose} brand={brand} busy={saving === d.seed} />
@@ -200,6 +236,7 @@ export function DesignPicker({
           />
         ))}
       </div>
+      {more}
     </div>
   );
 }

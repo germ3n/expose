@@ -117,7 +117,8 @@ def design_palettes(db: Session, user: User) -> dict:
     }
 
 
-def design_options(db: Session, user: User, e: Expose, *, count: int = 6, palette: dict | None = None) -> list[DesignSpec]:
+def design_options(db: Session, user: User, e: Expose, *, count: int = 6, palette: dict | None = None,
+                   round_: int = 0) -> list[DesignSpec]:
     """A set of distinct procedural designs to choose from (not stored)."""
     from app.security import rate_limiter
 
@@ -132,7 +133,7 @@ def design_options(db: Session, user: User, e: Expose, *, count: int = 6, palett
         has_floorplan=any(f.kind == "floorplan" for f in files_),
     )
     if palette is not None:
-        return design.generate_layouts(brief, palette, seed=e.id, n=count)
+        return design.generate_layouts(brief, palette, seed=f"{e.id}:{round_}" if round_ else e.id, n=count)
     return design.generate_options(brief, count)
 
 

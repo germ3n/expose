@@ -140,7 +140,8 @@ def design_options(expose_id: str, body: DesignOptionsIn | None = None, user: Us
     """A handful of distinct procedural designs to choose from. Nothing is stored until one is selected."""
     e = svc.get_owned(db, user, expose_id)
     return svc.design_options(db, user, e, count=body.count if body else 6,
-                              palette=body.palette.model_dump() if body and body.palette else None)
+                              palette=body.palette.model_dump() if body and body.palette else None,
+                              round_=body.round if body else 0)
 
 
 @router.get("/design/palettes", response_model=DesignPalettesOut)
