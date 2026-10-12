@@ -5,10 +5,11 @@ Tick an item when it is done and verified on the live site.
 
 ## 1. Blockers (do not open to the public before these)
 
-- [ ] **Legal pages are placeholders.** (open, the main remaining blocker) Impressum, Datenschutz, AGB and Widerruf render a placeholder notice
-      (`apps/web/app/[locale]/(marketing)/legal/[doc]/page.tsx`, texts in `messages/*.json` under `legal`).
-      A missing Impressum alone is grounds for an Abmahnung in Germany, and payments need terms and a privacy policy.
-      Needs real texts from a lawyer or a generator, plus the company data.
+- [ ] **Legal pages are drafts.** (open, the main remaining blocker) Impressum, Datenschutz, AGB and Widerruf show
+      draft texts under a "not finished" notice (Markdown in `apps/web/content/legal/{de,en,es}/`, rendered by
+      `apps/web/app/[locale]/(marketing)/legal/[doc]/page.tsx`).
+      Still needed: the company data and other `[placeholders]`, the consumer / business-only decision, a customer
+      DPA and a legal review.
 - [x] **Prices and plan quotas.** Stripe prices are set up and checkout works (confirmed by the owner, 2026-10-12).
 - [x] **Consent gaps** (code done 2026-10-12, verified locally in a browser; not yet on the live site).
   - Marketing pages, thumbnails and the dashboard never contact Google: sample exposés show the built-in stylized map.

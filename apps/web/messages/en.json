@@ -1130,7 +1130,8 @@
     "vatNote": "All prices net, plus {vat}% VAT."
   },
   "legal": {
-    "placeholder": "Placeholder: this legal text is still being drafted and will be added before launch.",
+    "draft": "Draft: this text is not finished yet. Details in [square brackets] are still missing, and the text has not been legally reviewed.",
+    "untranslated": "This text is not yet available in English and is shown in another language.",
     "binding": "The German version is legally binding. Translations are for guidance only.",
     "imprint": { "title": "Legal notice" },
     "privacy": { "title": "Privacy policy" },

@@ -1130,7 +1130,8 @@
     "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt."
   },
   "legal": {
-    "placeholder": "Platzhalter: Dieser Rechtstext wird noch erstellt und vor dem Livegang ergänzt.",
+    "draft": "Entwurf: Dieser Text ist noch nicht fertig. Angaben in [eckigen Klammern] fehlen noch, und der Text wurde noch nicht rechtlich geprüft.",
+    "untranslated": "Dieser Text liegt noch nicht auf Deutsch vor und wird auf Englisch angezeigt.",
     "binding": "Rechtlich verbindlich ist die deutsche Fassung. Übersetzungen dienen nur der Orientierung.",
     "imprint": { "title": "Impressum" },
     "privacy": { "title": "Datenschutz" },

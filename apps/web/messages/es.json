@@ -1130,7 +1130,8 @@
     "vatNote": "Todos los precios son netos, más {vat} % de IVA."
   },
   "legal": {
-    "placeholder": "Marcador de posición: este texto legal se está redactando y se añadirá antes del lanzamiento.",
+    "draft": "Borrador: este texto aún no está terminado. Faltan los datos entre [corchetes] y el texto todavía no ha sido revisado jurídicamente.",
+    "untranslated": "Este texto aún no está disponible en español y se muestra en inglés.",
     "binding": "La versión alemana es la jurídicamente vinculante. Las traducciones son solo orientativas.",
     "imprint": { "title": "Aviso legal" },
     "privacy": { "title": "Política de privacidad" },
