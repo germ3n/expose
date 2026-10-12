@@ -20,7 +20,7 @@ import { Spinner } from "./Spinner";
 const schema = z.object({
   name: z.string().trim().max(255),
   email: z.email({ error: "invalid_email" }),
-  topic: z.enum(["general", "billing", "technical", "feedback"]),
+  topic: z.enum(["general", "billing", "technical", "privacy", "feedback"]),
   message: z.string().trim().min(10, { error: "too_short" }).max(5000, { error: "too_long" }),
   website: z.string(), // honeypot, hidden from people
 });

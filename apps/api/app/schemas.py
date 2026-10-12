@@ -522,7 +522,7 @@ class AffiliateOut(BaseModel):
 class SupportIn(BaseModel):
     name: str | None = Field(None, max_length=255)
     email: EmailStr
-    topic: Literal["general", "billing", "technical", "feedback"] = "general"
+    topic: Literal["general", "billing", "technical", "privacy", "feedback"] = "general"
     message: str = Field(min_length=10, max_length=5000)
     locale: Locale = "de"
     website: str | None = Field(None, max_length=255)  # honeypot: humans leave it empty

@@ -1114,6 +1114,7 @@
       "general": "General question",
       "billing": "Billing & invoices",
       "technical": "Technical problem",
+      "privacy": "Privacy & my data",
       "feedback": "Feedback & requests"
     },
     "message": "Message",

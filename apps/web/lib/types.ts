@@ -361,5 +361,5 @@ export interface Affiliate {
   customers: number;
 }
 
-export type SupportTopic = "general" | "billing" | "technical" | "feedback";
-export const SUPPORT_TOPICS: SupportTopic[] = ["general", "billing", "technical", "feedback"];
+export type SupportTopic = "general" | "billing" | "technical" | "privacy" | "feedback";
+export const SUPPORT_TOPICS: SupportTopic[] = ["general", "billing", "technical", "privacy", "feedback"];
