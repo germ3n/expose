@@ -21,3 +21,5 @@ export const siteConfig = {
 
 export const isMockMode = process.env.NEXT_PUBLIC_MOCK_API === "1";
 export const googleMapsKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "";
+/** "Continue with Apple" is shown when the API has Apple credentials (APPLE_* settings); set both together. */
+export const appleSignIn = process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1";

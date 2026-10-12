@@ -9,6 +9,7 @@ const DIR = path.join(process.cwd(), "content", "legal");
 /** Passages between `<!-- if:NAME -->` and `<!-- endif -->` are shown only for a service that is switched on. */
 const ENABLED: Record<string, boolean> = {
   turnstile: !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+  apple: process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1",
 };
 const CONDITIONAL = /<!-- if:(\w+) -->\n?([\s\S]*?)<!-- endif -->\n?/g;
 

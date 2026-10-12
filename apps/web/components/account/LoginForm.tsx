@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { FormField } from "@/components/common/FormField";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { Spinner } from "@/components/common/Spinner";
+import { AppleButton } from "./AppleButton";
 import { GoogleButton } from "./GoogleButton";
 
 const schema = z.object({
@@ -53,6 +54,7 @@ export function LoginForm({ next, error }: { next?: string; error?: string }) {
         <p className="text-muted-foreground">{t("login.subtitle")}</p>
       </div>
       <GoogleButton next={target} />
+      <AppleButton next={target} />
       <div className="flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
         {t("or")}
       </div>

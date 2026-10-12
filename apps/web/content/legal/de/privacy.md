@@ -50,6 +50,15 @@ Sie können sich wahlweise mit Ihrem Google-Konto anmelden. Erst wenn Sie auf di
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
 - Anbieter: Google Ireland Limited, Irland.
 
+<!-- if:apple -->
+### Anmeldung mit Apple
+
+Ebenso können Sie sich mit Ihrer Apple-ID anmelden. Auch hier werden Sie erst nach einem Klick auf die Schaltfläche zu Apple weitergeleitet. Wir erhalten von Apple eine Nutzerkennung und eine E-Mail-Adresse; wenn Sie bei Apple „E-Mail-Adresse verbergen“ wählen, ist das eine von Apple erzeugte Weiterleitungsadresse. Ihren Namen fragen wir nicht ab, Ihr Apple-Passwort erhalten wir nicht.
+
+- Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+- Anbieter: Apple Distribution International Ltd., Irland.
+<!-- endif -->
+
 ## 6. Makler-Profil, Exposés und Dateien
 
 Wir verarbeiten die Inhalte, die Sie im Dienst hinterlegen:

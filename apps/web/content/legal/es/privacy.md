@@ -50,6 +50,15 @@ Puede iniciar sesión opcionalmente con su cuenta de Google. Solo cuando hace cl
 - Base jurídica: art. 6, apdo. 1, letra b), RGPD.
 - Proveedor: Google Ireland Limited, Irlanda.
 
+<!-- if:apple -->
+### Inicio de sesión con Apple
+
+También puede iniciar sesión con su ID de Apple. Igualmente, solo se le redirige a Apple cuando hace clic en el botón. De Apple recibimos un identificador de usuario y una dirección de correo electrónico; si en Apple elige «Ocultar mi correo electrónico», se trata de una dirección de reenvío creada por Apple. No solicitamos su nombre ni recibimos su contraseña de Apple.
+
+- Base jurídica: art. 6, apdo. 1, letra b), RGPD.
+- Proveedor: Apple Distribution International Ltd., Irlanda.
+<!-- endif -->
+
 ## 6. Perfil del agente, dosieres y archivos
 
 Tratamos los contenidos que usted guarda en el servicio:

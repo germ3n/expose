@@ -14,6 +14,7 @@ app_secrets = {
   # SMTP_PASSWORD         = "..."
   # TELEGRAM_BOT_TOKEN    = "123456:ABC..."   # operator notifications; also set TELEGRAM_CHAT_ID in app_env
   # TURNSTILE_SECRET_KEY  = "0x4AAAA..."      # enforces the bot check; needs next_public_turnstile_site_key below
+  # APPLE_PRIVATE_KEY     = "-----BEGIN PRIVATE KEY-----\\nMIG...\\n-----END PRIVATE KEY-----"   # Sign in with Apple key (.p8), line breaks as \\n; needs APPLE_CLIENT_ID, APPLE_TEAM_ID, APPLE_KEY_ID in app_env
 }
 
 app_env = {
@@ -24,6 +25,9 @@ app_env = {
   # STRIPE_PRICE_ID_EXPOSE = "price_..."
   # SMTP_HOST              = "smtp.example.com"
   # TELEGRAM_CHAT_ID       = "-1001234567890"   # chat that receives sign-up and payment notifications
+  # APPLE_CLIENT_ID        = "app.expose-ai.web"   # the Services ID; with APPLE_TEAM_ID, APPLE_KEY_ID and APPLE_PRIVATE_KEY (app_secrets) this enables "Continue with Apple"
+  # APPLE_TEAM_ID          = "ABCDE12345"
+  # APPLE_KEY_ID           = "ABC123DEFG"
   # SMTP_USER              = "..."
   # MAIL_FROM              = "noreply@expose.example.com"
 }

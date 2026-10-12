@@ -50,6 +50,15 @@ You may optionally sign in with your Google account. Only when you click the but
 - Legal basis: Art. 6(1)(b) GDPR.
 - Provider: Google Ireland Limited, Ireland.
 
+<!-- if:apple -->
+### Sign-in with Apple
+
+You can likewise sign in with your Apple ID. Here too you are only redirected to Apple after you click the button. We receive a user identifier and an e-mail address from Apple; if you choose "Hide My Email" at Apple, this is a relay address created by Apple. We do not ask for your name and do not receive your Apple password.
+
+- Legal basis: Art. 6(1)(b) GDPR.
+- Provider: Apple Distribution International Ltd., Ireland.
+<!-- endif -->
+
 ## 6. Agent profile, brochures and files
 
 We process the content you store in the service:

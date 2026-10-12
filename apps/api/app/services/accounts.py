@@ -181,15 +181,16 @@ def reset_password(db: Session, token: str, password: str) -> None:
     db.commit()
 
 
-def login_or_create_google(
-    db: Session, *, sub: str, email: str, email_verified: bool, locale: str, user_agent: str | None,
+def login_or_create_oauth(
+    db: Session, *, provider: str, sub: str, email: str, email_verified: bool, locale: str, user_agent: str | None,
     ref: str | None = None, ip: str | None = None,
 ) -> tuple[User, str]:
-    """Links via verified e-mail (tech.md section 6). Unverified Google e-mails are rejected."""
+    """Sign-in through an identity provider ("google", "apple"). Links via verified e-mail (tech.md section 6);
+    unverified e-mails are rejected."""
     if not email_verified:
         raise ApiError(400, "email_not_verified")
     email = email.lower()
-    ident = users_repo.get_oauth(db, "google", sub)
+    ident = users_repo.get_oauth(db, provider, sub)
     user = users_repo.get(db, ident.user_id) if ident else users_repo.get_by_email(db, email)
     created = user is None
     if user is None:
@@ -200,13 +201,13 @@ def login_or_create_google(
                     referred_by=affiliate.referrer_id(db, ref))  # only brand-new accounts are attributed
         users_repo.add(db, user)
     if ident is None:
-        db.add(OAuthIdentity(user_id=user.id, provider="google", provider_user_id=sub))
+        db.add(OAuthIdentity(user_id=user.id, provider=provider, provider_user_id=sub))
     if user.email_verified_at is None:
         user.email_verified_at = utcnow()
     token = create_session(db, user, user_agent)
     db.commit()
     if created:
-        notify.signup(db, user, "Google")
+        notify.signup(db, user, provider.capitalize())
     return user, token
 
 

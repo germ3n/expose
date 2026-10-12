@@ -152,6 +152,8 @@ export const api = {
     request<void>("/auth/reset-password", { method: "POST", ...json(b) }),
   googleStartUrl: (next: string, ref?: string | null) =>
     `${API_BASE}/auth/google/start?next=${encodeURIComponent(next)}${ref ? `&ref=${encodeURIComponent(ref)}` : ""}`,
+  appleStartUrl: (next: string, ref?: string | null) =>
+    `${API_BASE}/auth/apple/start?next=${encodeURIComponent(next)}${ref ? `&ref=${encodeURIComponent(ref)}` : ""}`,
 
   // ---- profile
   profile: () => request<Profile>("/profile"),

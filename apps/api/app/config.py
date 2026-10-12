@@ -75,6 +75,12 @@ class Settings(BaseSettings):
     google_maps_api_key: str = ""
     google_client_id: str = ""
     google_client_secret: str = ""
+    # Sign in with Apple: Services ID (client id), team id, and a "Sign in with Apple" key (id + .p8 contents; line
+    # breaks may be written as \n). All four set = enabled. The web app shows the button with NEXT_PUBLIC_APPLE_SIGNIN=1.
+    apple_client_id: str = ""
+    apple_team_id: str = ""
+    apple_key_id: str = ""
+    apple_private_key: str = ""
 
     # --- Stripe ----------------------------------------------------------------
     stripe_secret_key: str = ""
@@ -148,6 +154,10 @@ class Settings(BaseSettings):
     @property
     def google_configured(self) -> bool:
         return bool(self.google_client_id and self.google_client_secret)
+
+    @property
+    def apple_configured(self) -> bool:
+        return bool(self.apple_client_id and self.apple_team_id and self.apple_key_id and self.apple_private_key)
 
     @property
     def prompts_dir(self) -> Path:

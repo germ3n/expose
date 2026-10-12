@@ -1,6 +1,12 @@
-from urllib.parse import quote
+import base64
+import json
+import time
+from urllib.parse import quote, urlencode
 
 from authlib.integrations.starlette_client import OAuth
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, RedirectResponse
@@ -141,6 +147,35 @@ def _safe_next(value: str | None) -> str:
     return "/"
 
 
+async def _finish_oauth(request: Request, provider: str, info: dict, next_path: str):
+    """Signs the visitor in (creating the account on a first visit) and sends them on to `next_path`."""
+    s = get_settings()
+    ua = request.headers.get("user-agent")
+    ref = request.session.pop("ref", None) or request.cookies.get(affiliate.COOKIE)
+    ip = client_ip(request)
+
+    def work() -> str:
+        with get_sessionmaker()() as db:
+            _, tok = accounts.login_or_create_oauth(
+                db, provider=provider, sub=info["sub"], email=info["email"], email_verified=bool(info.get("email_verified")),
+                # the UI language of the page the visitor came from (/de/..., /en/...); the provider is not asked for it
+                locale=(info.get("locale") or next_path.strip("/").split("/")[0])[:2], user_agent=ua, ref=ref, ip=ip,
+            )
+            return tok
+
+    try:
+        token_value = await run_in_threadpool(work)
+    except ApiError as exc:
+        if exc.code != "signup_limit_reached":
+            raise
+        # a browser navigation, not an API call: show the reason on the login page instead of raw JSON
+        return RedirectResponse(f"{s.app_base_url.rstrip('/')}/login?error={exc.code}", status_code=302)
+    resp = RedirectResponse(s.app_base_url.rstrip("/") + quote(next_path, safe="/?=&%#:"), status_code=302)
+    set_session_cookie(resp, token_value)
+    resp.delete_cookie(affiliate.COOKIE, path="/")
+    return resp
+
+
 @router.get("/auth/google/start", status_code=302)
 async def google_start(request: Request, next: str = "/", ref: str | None = None):
     s = get_settings()
@@ -168,27 +203,93 @@ async def google_callback(request: Request, mock: int = 0):
         info = token.get("userinfo") or {}
         if not info.get("sub") or not info.get("email"):
             raise ApiError(400, "oauth_failed")
-    ua = request.headers.get("user-agent")
-    ref = request.session.pop("ref", None) or request.cookies.get(affiliate.COOKIE)
-    ip = client_ip(request)
+    return await _finish_oauth(request, "google", info, next_path)
 
-    def work() -> str:
-        with get_sessionmaker()() as db:
-            _, tok = accounts.login_or_create_google(
-                db, sub=info["sub"], email=info["email"], email_verified=bool(info.get("email_verified")),
-                # the UI language of the page the visitor came from (/de/..., /en/...); Google is not asked for it
-                locale=(info.get("locale") or next_path.strip("/").split("/")[0])[:2], user_agent=ua, ref=ref, ip=ip,
-            )
-            return tok
 
-    try:
-        token_value = await run_in_threadpool(work)
-    except ApiError as exc:
-        if exc.code != "signup_limit_reached":
-            raise
-        # a browser navigation, not an API call: show the reason on the login page instead of raw JSON
-        return RedirectResponse(f"{s.app_base_url.rstrip('/')}/login?error={exc.code}", status_code=302)
-    resp = RedirectResponse(s.app_base_url.rstrip("/") + quote(next_path, safe="/?=&%#:"), status_code=302)
-    set_session_cookie(resp, token_value)
-    resp.delete_cookie(affiliate.COOKIE, path="/")
-    return resp
+# ---- Sign in with Apple (OIDC). The client secret is a short-lived JWT signed with the Apple key -------------
+_apple_registered = False
+
+
+def _apple_secret() -> str:
+    """Apple wants the client secret as an ES256 JWT (team id as issuer, Services ID as subject)."""
+    s = get_settings()
+    now = int(time.time())
+    claims = {"iss": s.apple_team_id, "iat": now, "exp": now + 600, "aud": "https://appleid.apple.com", "sub": s.apple_client_id}
+    key = serialization.load_pem_private_key(s.apple_private_key.replace("\\n", "\n").encode(), password=None)
+
+    def part(obj: dict) -> bytes:
+        return base64.urlsafe_b64encode(json.dumps(obj, separators=(",", ":")).encode()).rstrip(b"=")
+
+    signing_input = part({"alg": "ES256", "kid": s.apple_key_id, "typ": "JWT"}) + b"." + part(claims)
+    # JWS wants the raw r||s pair, not the DER structure the library returns
+    r, sig_s = decode_dss_signature(key.sign(signing_input, ec.ECDSA(hashes.SHA256())))  # type: ignore[union-attr, call-arg]
+    signature = base64.urlsafe_b64encode(r.to_bytes(32, "big") + sig_s.to_bytes(32, "big")).rstrip(b"=")
+    return (signing_input + b"." + signature).decode()
+
+
+def _apple():
+    global _apple_registered
+    s = get_settings()
+    if not _apple_registered:
+        _oauth.register(
+            name="apple",
+            client_id=s.apple_client_id,
+            server_metadata_url="https://appleid.apple.com/.well-known/openid-configuration",
+            # only the e-mail address: the name is not asked for
+            client_kwargs={"scope": "openid email", "token_endpoint_auth_method": "client_secret_post"},
+        )
+        _apple_registered = True
+    _oauth.apple.client_secret = _apple_secret()  # fresh each time: it is only valid for minutes
+    return _oauth.apple
+
+
+def _apple_mock_allowed() -> bool:
+    """Without Apple credentials there is a mock flow, like Google's, but only outside production."""
+    return get_settings().env in ("dev", "test")
+
+
+@router.get("/auth/apple/start", status_code=302, responses={404: {"model": ErrorResponse}})
+async def apple_start(request: Request, next: str = "/", ref: str | None = None):
+    s = get_settings()
+    if not s.apple_configured and not _apple_mock_allowed():
+        raise ApiError(404, "not_found")
+    request.session["next"] = _safe_next(next)
+    request.session["ref"] = affiliate.normalize(ref)
+    callback = f"{s.api_public_url.rstrip('/')}/api/auth/apple/callback"
+    if not s.apple_configured:
+        return RedirectResponse(callback + "?mock=1", status_code=302)
+    # Apple only hands out the e-mail address with response_mode=form_post (see apple_callback_post)
+    return await _apple().authorize_redirect(request, callback, response_mode="form_post")
+
+
+@router.post("/auth/apple/callback", status_code=303, include_in_schema=False)
+async def apple_callback_post(request: Request):
+    """Apple answers with a cross-site form POST. Our cookies are SameSite=Lax, so this request arrives without
+    the OAuth state cookie: nothing is decided here. The code and state are handed to the same path as a GET,
+    a top-level navigation that carries the cookie, and everything is verified there."""
+    form = await request.form()
+    params = {k: str(form[k]) for k in ("code", "state", "error") if form.get(k)}
+    target = f"{get_settings().api_public_url.rstrip('/')}/api/auth/apple/callback"
+    return RedirectResponse(f"{target}?{urlencode(params)}", status_code=303)
+
+
+@router.get("/auth/apple/callback", status_code=302)
+async def apple_callback(request: Request, mock: int = 0, error: str | None = None):
+    s = get_settings()
+    next_path = _safe_next(request.session.pop("next", "/"))
+    if error:  # e.g. the visitor pressed "Cancel" at Apple
+        return RedirectResponse(f"{s.app_base_url.rstrip('/')}/login?error=oauth_failed", status_code=302)
+    if not s.apple_configured:
+        if not (mock and _apple_mock_allowed()):
+            raise ApiError(404, "not_found")
+        info = {"sub": "mock-apple-user", "email": "mock.apple.user@expose-ai.app", "email_verified": True}
+    else:
+        try:
+            token = await _apple().authorize_access_token(request)
+        except Exception as exc:  # noqa: BLE001
+            raise ApiError(400, "oauth_failed") from exc
+        info = dict(token.get("userinfo") or {})
+        if not info.get("sub") or not info.get("email"):
+            raise ApiError(400, "oauth_failed")
+        info["email_verified"] = str(info.get("email_verified")).lower() == "true"  # Apple sends "true" as a string
+    return await _finish_oauth(request, "apple", info, next_path)

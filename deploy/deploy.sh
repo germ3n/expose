@@ -15,6 +15,8 @@ PROJECT="$(tfvar project_id)"; REGION="$(tfvar region)"; DOMAIN="$(tfvar domain)
 MAPS_KEY="$(tfvar next_public_google_maps_key)"
 GA_ID="$(tfvar next_public_ga_id)"
 TURNSTILE_SITE_KEY="$(tfvar next_public_turnstile_site_key)"
+# the button is shown exactly when the API has the Apple key
+APPLE_SIGNIN="$(echo 'contains(nonsensitive(keys(var.app_secrets)), "APPLE_PRIVATE_KEY") ? "1" : ""' | terraform console | tr -d '"')"
 REGISTRY="$REGION-docker.pkg.dev/$PROJECT/expose"
 APPLY=(terraform apply -input=false -var "image_tag=$TAG")
 
@@ -31,6 +33,7 @@ docker buildx build --platform linux/amd64 --push -t "$REGISTRY/web:$TAG" \
   --build-arg "NEXT_PUBLIC_GOOGLE_MAPS_KEY=$MAPS_KEY" \
   --build-arg "NEXT_PUBLIC_GA_ID=$GA_ID" \
   --build-arg "NEXT_PUBLIC_TURNSTILE_SITE_KEY=$TURNSTILE_SITE_KEY" \
+  --build-arg "NEXT_PUBLIC_APPLE_SIGNIN=$APPLE_SIGNIN" \
   "$ROOT/apps/web"
 
 echo "==> 3/4 database migrations (before the new revisions receive traffic)"

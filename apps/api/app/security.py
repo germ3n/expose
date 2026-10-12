@@ -147,7 +147,9 @@ def auth_rate_limit(name: str):
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 # Not called by browsers and authenticated by other means: Stripe signs its webhook, /internal/* is the job runner
 # and PDF renderer behind OIDC (Cloud Tasks / the worker). Neither sends an Origin header.
-CSRF_EXEMPT_PATHS = {"/api/webhooks/stripe"}
+# The Apple callback is a form POST from appleid.apple.com (response_mode=form_post). It changes nothing by itself:
+# it only turns into a GET to the same path, where the OAuth state is checked (routers/auth.py).
+CSRF_EXEMPT_PATHS = {"/api/webhooks/stripe", "/api/auth/apple/callback"}
 CSRF_EXEMPT_PREFIXES = ("/internal/",)
 
 
