@@ -12,6 +12,10 @@ terraform {
   }
   # Recommended: keep state in a GCS bucket you create by hand, e.g.
   # backend "gcs" { bucket = "<project>-tfstate" prefix = "expose" }
+  backend "gcs" {
+    bucket = "expose-ai-project-tfstate"
+    prefix = "expose"
+  }
 }
 
 provider "google" {
