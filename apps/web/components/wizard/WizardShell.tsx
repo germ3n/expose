@@ -12,6 +12,7 @@ import { computeStepStates } from "@/lib/expose/fields";
 import { Logo } from "@/components/common/Logo";
 import { LocaleSwitcher } from "@/components/common/LocaleSwitcher";
 import { AuthGate } from "@/components/common/AuthGate";
+import { LegalLine } from "@/components/common/LegalLine";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buttonVariants } from "@/components/ui/button";
@@ -76,6 +77,7 @@ function Inner({ children }: { children: ReactNode }) {
           )}
         >
           {children}
+          <LegalLine className="mt-12 border-t border-border pt-5" />
         </main>
         {showPane ? (
           <aside

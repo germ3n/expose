@@ -1,6 +1,7 @@
 import { setLocale } from "@/lib/set-locale";
 import { NewDraft } from "@/components/account/NewDraft";
 import { AuthGate } from "@/components/common/AuthGate";
+import { LegalLine } from "@/components/common/LegalLine";
 
 export const metadata = { robots: { index: false } };
 
@@ -18,6 +19,9 @@ export default async function NewWizardPage({
   return (
     <AuthGate>
       <NewDraft style={style} design={design} />
+      <footer className="mx-auto w-full max-w-5xl px-5 pb-8 sm:px-8">
+        <LegalLine />
+      </footer>
     </AuthGate>
   );
 }
