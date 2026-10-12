@@ -535,7 +535,7 @@
         "label": "Arrastre un PDF aquí o selecciónelo",
         "uploading": "Subiendo …",
         "reading": "Leyendo datos …",
-        "hint": "Datos del inmueble, exportaciones de su software",
+        "hint": "Datos del inmueble, exportaciones de su software. Las imágenes del PDF se añaden como fotos.",
         "done": "Los datos se han leído.",
         "found": "{n} campos tomados del PDF. Revise los valores marcados."
       },

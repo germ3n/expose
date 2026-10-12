@@ -245,3 +245,42 @@ def test_list_summary_has_filterable_fields(client, user):
     assert row["created_at"] and row["created_at"] <= row["updated_at"]
     empty = next(r for r in rows.values() if r["id"] != e["id"])
     assert empty["city"] is None and empty["property_type"] is None
+
+
+def _pdf_with_pictures() -> bytes:
+    """Text plus: a photo (twice), a second photo, a small logo and a wide banner."""
+    import io
+
+    import fitz
+    from PIL import Image
+
+    def jpeg(size, color):
+        buf = io.BytesIO()
+        Image.new("RGB", size, color).save(buf, format="JPEG")
+        return buf.getvalue()
+
+    doc = fitz.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), "Helle 3-Zimmer-Wohnung in Berlin, 92,5 m2 Wohnflaeche, Kaufpreis 450.000 EUR, Baujahr 1998")
+    photo = jpeg((800, 600), "red")
+    page.insert_image(fitz.Rect(72, 100, 272, 250), stream=photo)
+    page.insert_image(fitz.Rect(300, 100, 500, 250), stream=photo)
+    page.insert_image(fitz.Rect(72, 300, 272, 450), stream=jpeg((640, 480), "blue"))
+    page.insert_image(fitz.Rect(72, 500, 122, 550), stream=jpeg((120, 120), "green"))
+    page.insert_image(fitz.Rect(72, 600, 500, 630), stream=jpeg((2400, 420), "black"))
+    return doc.tobytes()
+
+
+def test_pdf_pictures_become_photos_once(client, user):
+    eid = create_expose(client)["id"]
+    pdf = _pdf_with_pictures()
+    r = client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("sheet.pdf", pdf, "application/pdf")})
+    assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
+    files = client.get(f"/api/exposes/{eid}").json()["files"]
+    assert [f["kind"] for f in files] == ["photo", "photo"]  # no duplicate, no logo, no banner
+    assert [f["is_cover"] for f in files] == [True, False]
+
+    # the same PDF again: the exposé already has images, nothing is added
+    r = client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("sheet.pdf", pdf, "application/pdf")})
+    assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
+    assert len(client.get(f"/api/exposes/{eid}").json()["files"]) == 2

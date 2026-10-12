@@ -1,4 +1,5 @@
 """PDF source upload -> text extraction -> OpenAI structured output -> merge with field sources."""
+import hashlib
 import io
 import logging
 import uuid
@@ -7,11 +8,13 @@ import pdfplumber
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.errors import ApiError
 from app.extraction_schema import ExtractedData
 from app.integrations.registry import get_integrations
 from app.models import Expose, ExposeFile, Job, User
 from app.repositories import exposes as repo
+from app.repositories import users as users_repo
 from app.schemas import ExposeData
 from app.services import exposes as expose_service
 from app.services import files as files_service
@@ -20,6 +23,8 @@ from app.services import jobs, prompts, regions
 log = logging.getLogger("extraction")
 MIN_TEXT_CHARS = 50
 MAX_TEXT_CHARS = 60_000
+MIN_IMAGE_SIDE = 400  # px; smaller pictures are icons and logos
+MAX_IMAGE_RATIO = 4  # longer side / shorter side; beyond that it is a banner or a rule, not a photo
 
 
 def upload_source_pdf(db: Session, user: User, e: Expose, data: bytes, name: str | None) -> str:
@@ -57,6 +62,60 @@ def pdf_page_images(data: bytes, max_pages: int = 4) -> list[bytes]:
         for page in list(doc)[:max_pages]:
             out.append(page.get_pixmap(dpi=110).tobytes("png"))
     return out
+
+
+def pdf_pictures(data: bytes, limit: int, max_pages: int = 30) -> list[bytes]:
+    """The pictures embedded in the PDF, in page order, as JPEG (PNG when transparent). Each picture once,
+    without icons, logos and banners."""
+    import fitz  # PyMuPDF
+
+    out: list[bytes] = []
+    seen: set = set()
+    try:
+        doc = fitz.open(stream=data, filetype="pdf")
+    except Exception:  # noqa: BLE001  the text was readable, so only the pictures are skipped
+        return out
+    with doc:
+        for page in list(doc)[:max_pages]:
+            for info in page.get_images(full=True):
+                if len(out) >= limit:
+                    return out
+                xref = info[0]
+                if xref in seen:
+                    continue
+                seen.add(xref)
+                try:
+                    pix = fitz.Pixmap(doc, xref)
+                    short, long = sorted((pix.width, pix.height))
+                    if pix.colorspace is None or short < MIN_IMAGE_SIDE or long > short * MAX_IMAGE_RATIO:
+                        continue
+                    if pix.colorspace.n > 3:  # CMYK
+                        pix = fitz.Pixmap(fitz.csRGB, pix)
+                    blob = pix.tobytes("png" if pix.alpha else "jpeg")
+                except Exception:  # noqa: BLE001  one unreadable picture: skip it
+                    continue
+                digest = hashlib.sha256(blob).digest()
+                if digest not in seen:
+                    seen.add(digest)
+                    out.append(blob)
+    return out
+
+
+def import_pictures(db: Session, user: User, e: Expose, data: bytes) -> int:
+    """Adds the PDF's pictures as photos. Only for an exposé without images, so that uploading the PDF again (or
+    after choosing own photos) never duplicates or mixes them."""
+    limit = get_settings().pdf_import_max_images
+    if limit <= 0 or repo.list_files(db, e.id, ("photo", "floorplan")):
+        return 0
+    added = 0
+    for i, blob in enumerate(pdf_pictures(data, limit), 1):
+        try:
+            files_service.add_expose_image(db, user, e, "photo", blob, f"pdf-{i}")
+            added += 1
+        except ApiError as exc:
+            if exc.code == "too_many_files":
+                break
+    return added
 
 
 def _drop(raw: dict, loc: tuple) -> bool:
@@ -126,5 +185,13 @@ def run(db: Session, job: Job) -> None:
     for key, val in flat.items():
         expose_service.apply_values(e, {key: val}, "ai" if key in inferred else "pdf", respect_manual=True)
     db.commit()
-    log.info("extracted %d fields for expose %s", len(flat), e.id)
+    added = 0
+    user = users_repo.get(db, job.user_id)
+    if user is not None:
+        try:
+            added = import_pictures(db, user, e, data)
+        except Exception:  # noqa: BLE001  the facts are saved; pictures are a bonus
+            db.rollback()
+            log.exception("could not take the pictures out of the pdf of expose %s", e.id)
+    log.info("extracted %d fields and %d pictures for expose %s", len(flat), added, e.id)
 

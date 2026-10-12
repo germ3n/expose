@@ -535,7 +535,7 @@
         "label": "Drop a PDF here or select one",
         "uploading": "Uploading …",
         "reading": "Reading data …",
-        "hint": "Property data, exports from your broker software",
+        "hint": "Property data, exports from your broker software. Pictures in the PDF are added as photos.",
         "done": "The data has been read.",
         "found": "{n} fields taken from the PDF. Please check the marked values."
       },

@@ -535,7 +535,7 @@
         "label": "PDF hierher ziehen oder auswählen",
         "uploading": "Wird hochgeladen …",
         "reading": "Daten werden ausgelesen …",
-        "hint": "Exposé-Daten, Exporte aus Ihrer Maklersoftware",
+        "hint": "Exposé-Daten, Exporte aus Ihrer Maklersoftware. Bilder aus der PDF werden als Fotos übernommen.",
         "done": "Die Daten wurden ausgelesen.",
         "found": "{n} Felder aus der PDF übernommen. Bitte prüfen Sie die markierten Werte."
       },

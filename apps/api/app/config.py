@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     text_photos_max: int = 8  # photos sent along with the description prompt (0 = facts only)
     url_imports_max_per_expose: int = 5
     url_import_max_images: int = 12
+    pdf_import_max_images: int = 20  # pictures taken over from an uploaded source PDF (0 = none)
     anthropic_api_key: str = ""
     anthropic_model_extract: str = "claude-opus-5-5"
     anthropic_model_text: str = "claude-opus-5-5"
