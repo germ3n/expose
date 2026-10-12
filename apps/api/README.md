@@ -38,6 +38,8 @@ Plans have no quota/price yet (TBD): `uv run python -m app.cli set-plan starter 
 | `MAIL_BACKEND=smtp`, `SMTP_*` | real mail; default prints mails to the log |
 | `TASK_QUEUE=thread\|inline\|cloud_tasks` | `cloud_tasks` needs `GCP_PROJECT`, `GCP_LOCATION`, `CLOUD_TASKS_QUEUE`, `WORKER_URL`, `TASKS_SERVICE_ACCOUNT` |
 | `SERVICE_ROLE=api\|worker\|all` | `worker`/`all` mount `/internal/*` (job runner, PDF render); production API runs as `api` |
+| `APP_NAME` | brand name in mails, invoices and the API docs (default `exposé.ai`); the web app uses `NEXT_PUBLIC_APP_NAME` / `lib/site-config.ts` |
+| `REQUIRE_EMAIL_VERIFICATION` | default on: the API answers 403 `email_not_verified` for unconfirmed accounts (all routes except me, logout, verify/resend, delete account, support). Dev: the link is printed in the log |
 | `SUPPORT_EMAIL` | mailbox that receives the support form (default `support@APP_DOMAIN`); messages are also stored in `support_messages` |
 | `SIGNUP_MAX_PER_IP`, `SIGNUP_WINDOW_HOURS` | new accounts per client address in a rolling window (default 5 in 12 h, 0 = off); needs a correct `TRUSTED_PROXY_HOPS` |
 | `TEXT_PHOTOS_MAX` | photos sent with the description prompt (default 8, 0 = facts only) |

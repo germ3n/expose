@@ -9,7 +9,7 @@ from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.models import SupportMessage, User
 from app.services import listing_import
-from tests.conftest import DE_FULL, complete_checkout, create_expose, register
+from tests.conftest import DE_FULL, complete_checkout, confirm_email, create_expose, register
 
 
 def _jpeg(size=(900, 700), color=(40, 90, 160)) -> bytes:
@@ -69,6 +69,7 @@ def test_affiliate_code_link_and_attribution(client, db):
     # sign-up through the link (body field), lower case is accepted
     client.post("/api/auth/register", json={"email": "one@example.com", "password": "correct-horse-1", "locale": "de",
                                             "region": "DE", "ref": a["code"].lower()})
+    confirm_email("one@example.com")
     e = create_expose(client, DE_FULL)
     complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout").json()["url"])
     client.post("/api/auth/logout")

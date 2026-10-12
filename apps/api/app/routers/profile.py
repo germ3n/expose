@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_db
-from app.deps import FileUpload, current_user, read_upload
+from app.deps import FileUpload, read_upload, verified_user
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.models import User
@@ -15,12 +15,12 @@ router = APIRouter(tags=["profile"])
 
 
 @router.get("/profile", response_model=ProfileOut)
-def get_profile(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def get_profile(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return profile.to_out(db, user)
 
 
 @router.patch("/profile", response_model=ProfileOut)
-def patch_profile(body: ProfilePatch, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def patch_profile(body: ProfilePatch, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return profile.patch(db, user, body)
 
 
@@ -31,12 +31,12 @@ def _upload(which: str, file: UploadFile, user: User, db: Session) -> ProfileOut
 
 
 @router.post("/profile/logo", response_model=ProfileOut)
-def upload_logo(file: UploadFile = FileUpload, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def upload_logo(file: UploadFile = FileUpload, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return _upload("logo", file, user, db)
 
 
 @router.post("/profile/photo", response_model=ProfileOut)
-def upload_photo(file: UploadFile = FileUpload, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def upload_photo(file: UploadFile = FileUpload, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return _upload("photo", file, user, db)
 
 
@@ -57,10 +57,10 @@ def _serve(which: str, user: User, db: Session) -> Response:
 
 
 @router.get("/profile/logo", responses={200: {"content": {"image/*": {}}}})
-def get_logo(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def get_logo(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return _serve("logo", user, db)
 
 
 @router.get("/profile/photo", responses={200: {"content": {"image/*": {}}}})
-def get_photo(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def get_photo(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return _serve("photo", user, db)

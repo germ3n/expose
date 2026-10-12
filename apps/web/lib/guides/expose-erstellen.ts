@@ -7,6 +7,8 @@
  * law text (the act has been amended and renamed in parts; paragraph numbers may have moved) before the
  * page is linked from anywhere prominent. Sources are listed at the bottom of the page.
  */
+import { siteConfig } from "@/lib/site-config";
+
 export type GuideBlock =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
@@ -64,7 +66,7 @@ export const EXPOSE_GUIDE = {
         },
         {
           type: "cta",
-          text: "Diese Bausteine setzt expose.ai automatisch zusammen: Sie laden Ihre Objektdaten hoch, wir lesen sie aus und gestalten das Exposé.",
+          text: `Diese Bausteine setzt ${siteConfig.name} automatisch zusammen: Sie laden Ihre Objektdaten hoch, wir lesen sie aus und gestalten das Exposé.`,
           label: "Exposé erstellen",
         },
       ],
@@ -180,12 +182,12 @@ export const EXPOSE_GUIDE = {
       a: "Ein Energieausweis ist zehn Jahre gültig. Danach muss für Verkauf oder Vermietung ein neuer vorliegen.",
     },
     {
-      q: "Was kostet ein Exposé mit expose.ai?",
+      q: `Was kostet ein Exposé mit ${siteConfig.name}?`,
       a: "Ihr erstes Exposé ist inklusive PDF kostenlos. Danach zahlen Sie pro Exposé oder wählen ein Abo mit monatlichem Kontingent. Die aktuellen Preise stehen auf der Preisseite, bezahlt wird erst beim Download.",
     },
     {
       q: "Kann ein Exposé automatisch erstellt werden?",
-      a: "Ja. Mit expose.ai laden Sie ein PDF mit den Objektdaten hoch, die Angaben werden ausgelesen, die Lage analysiert, die Texte geschrieben und das Exposé gestaltet. Sie prüfen und passen alles an, bevor Sie es herunterladen.",
+      a: `Ja. Mit ${siteConfig.name} laden Sie ein PDF mit den Objektdaten hoch, die Angaben werden ausgelesen, die Lage analysiert, die Texte geschrieben und das Exposé gestaltet. Sie prüfen und passen alles an, bevor Sie es herunterladen.`,
     },
   ],
   /** Primary sources, shown at the bottom of the page. */

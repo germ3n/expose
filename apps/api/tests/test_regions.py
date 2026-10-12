@@ -1,6 +1,6 @@
 import pytest
 
-from tests.conftest import DE_FULL, create_expose
+from tests.conftest import DE_FULL, confirm_email, create_expose
 
 DE_REQUIRED = [
     "title", "property_type", "marketing_type", "price", "area_living", "rooms", "year_built",
@@ -30,6 +30,7 @@ def test_de_required_fields_follow_brief(client):
 
 def test_missing_required_computed_from_region(client):
     client.post("/api/auth/register", json={"email": "a@example.com", "password": "correct-horse-1", "locale": "de", "region": "DE"})
+    confirm_email("a@example.com")
     e = create_expose(client)
     assert e["missing_required"] == DE_REQUIRED
     e = create_expose(client, {"title": "T", "price": 0, "energy": {"class": "B"}})
@@ -49,6 +50,7 @@ def test_missing_required_computed_from_region(client):
 ])
 def test_other_regions_have_fewer_requirements(client, region, expected):
     client.post("/api/auth/register", json={"email": "u@example.com", "password": "correct-horse-1", "locale": "en", "region": region})
+    confirm_email("u@example.com")
     e = create_expose(client)
     assert e["region"] == region
     if expected:
@@ -58,6 +60,7 @@ def test_other_regions_have_fewer_requirements(client, region, expected):
 
 def test_energy_class_validated_against_region(client):
     client.post("/api/auth/register", json={"email": "g@example.com", "password": "correct-horse-1", "locale": "en", "region": "GB"})
+    confirm_email("g@example.com")
     e = create_expose(client)
     r = client.patch(f"/api/exposes/{e['id']}", json={"data": {"energy": {"class": "H"}}})  # GB EPC has A-G only
     assert r.status_code == 422 and r.json()["error"]["fields"] == {"data.energy.class": "invalid_choice"}

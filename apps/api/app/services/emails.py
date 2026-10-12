@@ -3,9 +3,9 @@ from app.config import get_settings
 
 _T = {
     "verify_email": {
-        "de": ("Bitte bestätige deine E-Mail-Adresse", "Hallo,\n\nwillkommen bei expose.ai! Bitte bestätige deine E-Mail-Adresse über diesen Link (gültig {hours} Stunden):\n{link}\n\nWar das nicht du? Dann ignoriere diese E-Mail."),
-        "en": ("Please confirm your email address", "Hello,\n\nwelcome to expose.ai! Please confirm your email address with this link (valid for {hours} hours):\n{link}\n\nIf this was not you, ignore this email."),
-        "es": ("Confirma tu dirección de correo", "Hola,\n\n¡bienvenido a expose.ai! Confirma tu dirección de correo con este enlace (válido {hours} horas):\n{link}\n\nSi no fuiste tú, ignora este correo."),
+        "de": ("Bitte bestätige deine E-Mail-Adresse", "Hallo,\n\nwillkommen bei {brand}! Bitte bestätige deine E-Mail-Adresse über diesen Link (gültig {hours} Stunden):\n{link}\n\nWar das nicht du? Dann ignoriere diese E-Mail."),
+        "en": ("Please confirm your email address", "Hello,\n\nwelcome to {brand}! Please confirm your email address with this link (valid for {hours} hours):\n{link}\n\nIf this was not you, ignore this email."),
+        "es": ("Confirma tu dirección de correo", "Hola,\n\n¡bienvenido a {brand}! Confirma tu dirección de correo con este enlace (válido {hours} horas):\n{link}\n\nSi no fuiste tú, ignora este correo."),
     },
     "password_reset": {
         "de": ("Passwort zurücksetzen", "Hallo,\n\nüber diesen Link kannst du ein neues Passwort setzen (gültig {minutes} Minuten):\n{link}\n\nWar das nicht du? Dann ignoriere diese E-Mail."),
@@ -33,4 +33,5 @@ _T = {
 def render(kind: str, locale: str, **kw) -> tuple[str, str]:
     subject, body = _T[kind].get(locale, _T[kind]["en"])
     kw.setdefault("link", get_settings().app_base_url)
+    kw.setdefault("brand", get_settings().app_name)
     return subject, body.format(**kw)

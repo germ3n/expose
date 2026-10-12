@@ -106,7 +106,7 @@
     "nature": "Freizeit und Natur"
   },
   "misc": {
-    "watermark": "VORSCHAU · expose.ai",
+    "watermark": "VORSCHAU · {brand}",
     "page_of": "Seite {n} von {total}",
     "address_hidden": "Genaue Adresse auf Anfrage",
     "map_approx": "Ungefähre Lage",

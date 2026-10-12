@@ -270,7 +270,7 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
     return new Response(f.bytes.slice().buffer as ArrayBuffer, { headers: { "Content-Type": f.type, "Cache-Control": "private, max-age=60" } });
   }
   if (method === "GET" && segs[0] === "billing" && segs[1] === "invoices" && segs[3] === "pdf") {
-    return pdfResponse(buildMockPdf(["expose.ai invoice (mock)", "Net 30.00 EUR, VAT 19% 5.70 EUR, Gross 35.70 EUR"]));
+    return pdfResponse(buildMockPdf(["exposé.ai invoice (mock)", "Net 30.00 EUR, VAT 19% 5.70 EUR, Gross 35.70 EUR"]));
   }
 
   if (route === "GET /health") return json({ status: "ok" });
@@ -700,7 +700,7 @@ async function handleExpose(ctx: Ctx, method: string, id: string, rest: string):
       if (e.status !== "downloaded") return fail(409, "not_downloaded");
     }
     return pdfResponse(
-      buildMockPdf([e.title ?? "Expose", "expose.ai mock PDF (no real rendering in mock mode)", `Language: ${e.language}`, `Region: ${e.region}`]),
+      buildMockPdf([e.title ?? "Expose", "exposé.ai mock PDF (no real rendering in mock mode)", `Language: ${e.language}`, `Region: ${e.region}`]),
       `${(e.title ?? "expose").replace(/[^a-z0-9]+/gi, "-")}.pdf`,
     );
   }

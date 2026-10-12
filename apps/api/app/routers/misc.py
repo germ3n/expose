@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_db
-from app.deps import current_user, optional_user
+from app.deps import optional_user, verified_user
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.integrations.stripe_client import InvalidSignature
@@ -39,7 +39,7 @@ def get_region(code: str):
 
 
 @router.get("/jobs/{job_id}", response_model=JobOut, tags=["jobs"], responses={404: {"model": ErrorResponse}})
-def get_job(job_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def get_job(job_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     job = jobs_repo.get(db, job_id)
     if job is None or job.user_id != user.id:
         raise ApiError(404, "job_not_found")
@@ -48,12 +48,12 @@ def get_job(job_id: str, user: User = Depends(current_user), db: Session = Depen
 
 # ---- affiliate / support -----------------------------------------------------------------------------
 @router.get("/affiliate", response_model=AffiliateOut, tags=["affiliate"])
-def get_affiliate(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def get_affiliate(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return affiliate.to_out(db, user)
 
 
 @router.post("/affiliate", response_model=AffiliateOut, tags=["affiliate"])
-def create_affiliate_code(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def create_affiliate_code(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     """Creates the personal affiliate code (an account keeps its first one)."""
     return affiliate.create_code(db, user)
 
@@ -74,41 +74,41 @@ def list_plans(db: Session = Depends(get_db)):
 
 @router.post("/billing/subscribe", response_model=UrlOut, tags=["billing"],
              responses={409: {"model": ErrorResponse}})
-def subscribe(body: SubscribeIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def subscribe(body: SubscribeIn, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return UrlOut(url=billing.subscribe(db, user, body.plan, body.interval))
 
 
 @router.post("/billing/change-plan", response_model=PlanState, tags=["billing"],
              responses={402: {"model": ErrorResponse}, 409: {"model": ErrorResponse}})
-def change_plan(body: SubscribeIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def change_plan(body: SubscribeIn, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return billing.change_plan(db, user, body.plan, body.interval)
 
 
 @router.post("/billing/cancel", response_model=PlanState, tags=["billing"],
              responses={409: {"model": ErrorResponse}, 502: {"model": ErrorResponse}})
-def cancel_subscription(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def cancel_subscription(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return billing.set_cancellation(db, user, True)
 
 
 @router.post("/billing/resume", response_model=PlanState, tags=["billing"],
              responses={409: {"model": ErrorResponse}, 502: {"model": ErrorResponse}})
-def resume_subscription(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def resume_subscription(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return billing.set_cancellation(db, user, False)
 
 
 @router.post("/billing/portal", response_model=UrlOut, tags=["billing"])
-def billing_portal(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def billing_portal(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return UrlOut(url=billing.portal(db, user))
 
 
 @router.get("/billing/invoices", response_model=list[InvoiceOut], tags=["billing"])
-def list_invoices(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def list_invoices(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return billing.invoices(db, user)
 
 
 @router.get("/billing/invoices/{invoice_id}/pdf", tags=["billing"],
             responses={200: {"content": {"application/pdf": {}}}, 404: {"model": ErrorResponse}})
-def invoice_pdf(invoice_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def invoice_pdf(invoice_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     content, filename = billing.invoice_pdf(db, user, invoice_id)
     return Response(content, media_type="application/pdf", headers={
         "Content-Disposition": f'inline; filename="{filename}"', "Cache-Control": "private, no-store",

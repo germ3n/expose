@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ExposeModel, PageKind } from "@/lib/expose/model";
+import { siteConfig } from "@/lib/site-config";
 import { Watermark } from "./Watermark";
 
 /**
@@ -50,7 +51,7 @@ export function ExposePage({
           </div>
         </>
       )}
-      {watermark ? <Watermark text={tx("misc.watermark")} /> : null}
+      {watermark ? <Watermark text={tx("misc.watermark", { brand: siteConfig.name })} /> : null}
     </section>
   );
 }

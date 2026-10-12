@@ -111,7 +111,7 @@ def _verify_token(mail) -> str:
 
 
 def test_register_sends_verification_and_link_verifies(client, mailer):
-    u = register(client, locale="en")
+    u = register(client, locale="en", verify=False)
     assert u["email_verified"] is False
     assert len(mailer.outbox) == 1 and mailer.outbox[0]["to"] == "anna@example.com"
     assert "/en/verify-email?token=" in mailer.outbox[0]["body"]
@@ -138,7 +138,7 @@ def test_verify_rejects_bad_and_expired_tokens(client, mailer, monkeypatch):
 
 def test_resend_verification_and_google_users_are_verified(client, mailer):
     assert client.post("/api/auth/resend-verification").status_code == 401
-    register(client)
+    register(client, verify=False)
     assert client.post("/api/auth/resend-verification").status_code == 204
     assert len(mailer.outbox) == 2
     client.post("/api/auth/logout")
@@ -151,4 +151,81 @@ def test_registration_survives_mail_failure(client, mailer, monkeypatch):
         raise RuntimeError("smtp down")
 
     monkeypatch.setattr(mailer, "send", boom)
-    assert register(client)["email_verified"] is False
+    assert register(client, verify=False)["email_verified"] is False
+
+
+def test_unconfirmed_accounts_cannot_use_the_api(client, mailer):
+    register(client, verify=False)
+    for method, path in (("post", "/api/exposes"), ("get", "/api/exposes"), ("get", "/api/profile"),
+                         ("post", "/api/affiliate"), ("get", "/api/billing/invoices")):
+        r = getattr(client, method)(path)
+        assert r.status_code == 403 and r.json()["error"]["code"] == "email_not_verified", path
+    # the account basics stay reachable so the user can get out of this state
+    assert client.get("/api/auth/me").status_code == 200
+    assert client.post("/api/auth/resend-verification").status_code == 204
+    assert client.post("/api/support", json={"email": "a@example.com", "message": "Keine Mail erhalten."}).status_code == 204
+
+    client.post("/api/auth/verify-email", json={"token": _verify_token(mailer.outbox[0])})
+    assert client.post("/api/exposes").status_code == 201
+
+
+def test_unconfirmed_account_cannot_reach_someone_elses_or_its_own_data_by_id(client):
+    owner = register(client, email="owner@example.com")
+    assert owner["email_verified"] is True
+    eid = client.post("/api/exposes").json()["id"]
+    client.post("/api/auth/logout")
+    register(client, email="fresh@example.com", verify=False)
+    for method, path in (("get", f"/api/exposes/{eid}"), ("get", f"/api/exposes/{eid}/preview"),
+                         ("post", f"/api/exposes/{eid}/checkout"), ("post", f"/api/exposes/{eid}/download"),
+                         ("post", f"/api/exposes/{eid}/texts/generate"), ("post", f"/api/exposes/{eid}/import-url")):
+        assert getattr(client, method)(path).status_code == 403, path  # refused before anything is looked up
+
+
+def test_free_expose_needs_a_confirmed_email(client, monkeypatch):
+    from app.config import get_settings
+    from tests.conftest import DE_FULL, confirm_email
+
+    monkeypatch.setenv("FREE_EXPOSES_PER_USER", "1")
+    get_settings.cache_clear()
+    register(client, verify=False)
+    assert client.get("/api/auth/me").json()["free_exposes_remaining"] == 1
+    assert client.post("/api/exposes").status_code == 403
+    confirm_email("anna@example.com")
+    e = client.post("/api/exposes").json()
+    assert client.patch(f"/api/exposes/{e['id']}", json={"data": DE_FULL}).status_code == 200
+    assert client.post(f"/api/exposes/{e['id']}/checkout").json()["free"] is True
+    get_settings.cache_clear()
+
+
+def test_verification_can_be_switched_off(client, monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setenv("REQUIRE_EMAIL_VERIFICATION", "0")
+    get_settings.cache_clear()
+    register(client, verify=False)
+    assert client.post("/api/exposes").status_code == 201
+    get_settings.cache_clear()
+
+
+def test_every_signed_in_route_requires_a_confirmed_email():
+    """Guards against a new route that checks only the session. The allowlist is the account basics."""
+    from fastapi.routing import APIRoute
+
+    from app.deps import current_user, verified_user
+    from app.routers import auth, exposes, misc, profile
+
+    allowed = {"/auth/me", "/auth/resend-verification", "/account"}
+
+    def calls(dep) -> set:
+        out = {dep.call}
+        for d in dep.dependencies:
+            out |= calls(d)
+        return out
+
+    routes = [r for m in (auth, exposes, misc, profile) for r in m.router.routes if isinstance(r, APIRoute)]
+    assert len(routes) > 40  # the walk really sees the API
+    assert sum(verified_user in calls(r.dependant) for r in routes) > 30
+    session_only = sorted(
+        r.path for r in routes if current_user in calls(r.dependant) and verified_user not in calls(r.dependant)
+    )
+    assert session_only == sorted(allowed)

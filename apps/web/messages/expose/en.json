@@ -106,7 +106,7 @@
     "nature": "Leisure and nature"
   },
   "misc": {
-    "watermark": "PREVIEW · expose.ai",
+    "watermark": "PREVIEW · {brand}",
     "page_of": "Page {n} of {total}",
     "address_hidden": "Exact address on request",
     "map_approx": "Approximate location",

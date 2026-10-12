@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     db_pool_size: int = 5
 
     # --- domain / URLs -------------------------------------------------
+    app_name: str = "exposé.ai"  # brand name in mails, invoices and the API docs (web: NEXT_PUBLIC_APP_NAME)
     app_domain: str = "expose-ai.app"
     app_base_url: str = "http://localhost:3000"  # public URL of the web app (redirects, mail links)
     api_public_url: str = "http://localhost:8000"  # public URL of this API (OAuth callback)
@@ -29,6 +30,7 @@ class Settings(BaseSettings):
     session_cookie_name: str = "session"
     session_days: int = 30
     email_verify_hours: int = 48
+    require_email_verification: bool = True  # the API refuses unconfirmed accounts (see deps.verified_user)
     cookie_secure: bool = False
     password_reset_minutes: int = 60
     auth_rate_limit_per_minute: int = 10

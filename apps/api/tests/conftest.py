@@ -68,10 +68,27 @@ def mailer():
     return get_integrations().mailer
 
 
-def register(c: TestClient, email="anna@example.com", password="correct-horse-1", locale="de", region="DE"):
+def register(c: TestClient, email="anna@example.com", password="correct-horse-1", locale="de", region="DE",
+             verify=True):
     r = c.post("/api/auth/register", json={"email": email, "password": password, "locale": locale, "region": region})
     assert r.status_code == 201, r.text
-    return r.json()
+    out = r.json()
+    if verify:
+        confirm_email(email)
+        out["email_verified"] = True
+    return out
+
+
+def confirm_email(email: str) -> None:
+    """Marks the address as confirmed, as the link in the verification mail would (the API refuses unconfirmed
+    accounts). Tests about the verification flow itself register with verify=False."""
+    from app.db import utcnow
+    from app.models import User
+
+    with get_sessionmaker()() as s:
+        u = s.query(User).filter_by(email=email.lower()).one()
+        u.email_verified_at = utcnow()
+        s.commit()
 
 
 @pytest.fixture

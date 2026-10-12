@@ -13,8 +13,8 @@
     }
   },
   "meta": {
-    "homeTitle": "Crear dosieres inmobiliarios en minutos – expose.ai",
-    "homeDescription": "Convierta sus datos del inmueble en un dosier: expose.ai los lee, analiza la ubicación, redacta los textos y lo diseña con su marca. Primer dosier gratis.",
+    "homeTitle": "Crear dosieres inmobiliarios en minutos – %brand%",
+    "homeDescription": "Convierta sus datos del inmueble en un dosier: %brand% los lee, analiza la ubicación, redacta los textos y lo diseña con su marca. Primer dosier gratis.",
     "loginTitle": "Iniciar sesión",
     "registerTitle": "Crear cuenta",
     "forgotTitle": "Contraseña olvidada",
@@ -56,6 +56,7 @@
     "logout": "Cerrar sesión"
   },
   "errors": {
+    "email_not_verified": "Confirme primero su dirección de correo electrónico.",
     "import_blocked": "Este sitio web no permite el acceso automático. Guarde el anuncio como PDF y súbalo arriba.",
     "import_failed": "No se pudo cargar la página. Compruebe el enlace.",
     "import_empty": "No se encontraron datos del inmueble en esta página.",
@@ -356,7 +357,7 @@
   "profile": {
     "affiliate": {
       "title": "Enlace de recomendación",
-      "text": "Recomiende expose.ai. Con su enlace personal vemos quién ha llegado a través de usted.",
+      "text": "Recomiende %brand%. Con su enlace personal vemos quién ha llegado a través de usted.",
       "create": "Crear enlace de recomendación",
       "link": "Su enlace",
       "code": "Su código",
@@ -916,7 +917,7 @@
     "hero": {
       "eyebrow": "Para agentes inmobiliarios",
       "title": "De sus datos a un dosier que vende, en 10 minutos.",
-      "subtitle": "Suba simplemente su PDF con los datos del inmueble. expose.ai lo lee todo, analiza la ubicación, redacta los textos y diseña un dosier de alta calidad con su imagen de marca. Verá cada paso en directo.",
+      "subtitle": "Suba simplemente su PDF con los datos del inmueble. %brand% lo lee todo, analiza la ubicación, redacta los textos y diseña un dosier de alta calidad con su imagen de marca. Verá cada paso en directo.",
       "ctaPrimary": "Crear dosier ahora",
       "ctaSecondary": "Ver ejemplos",
       "micro1": "Primer dosier con PDF gratis",
@@ -1090,7 +1091,7 @@
   "support": {
     "title": "Soporte",
     "subtitle": "¿Preguntas, problemas o comentarios? Escríbanos. Respondemos por correo electrónico.",
-    "metaDescription": "Contacto con el soporte de expose.ai: preguntas sobre dosieres, facturación y cuestiones técnicas.",
+    "metaDescription": "Contacto con el soporte de %brand%: preguntas sobre dosieres, facturación y cuestiones técnicas.",
     "name": "Nombre",
     "email": "Correo electrónico",
     "topic": "Tema",

@@ -21,7 +21,7 @@ export function languageAlternates(path = "", only: readonly Locale[] = locales)
  * Localized metadata with canonical + hreflang alternates for every locale, Open Graph and Twitter card.
  * `path` is the locale-less path, e.g. "" or "/examples". The OG/Twitter image comes from
  * app/[locale]/opengraph-image.tsx and twitter-image.tsx.
- * `absoluteTitle` skips the "%s · expose.ai" template (use it when the title already has the brand).
+ * `absoluteTitle` skips the "%s · <brand>" template (use it when the title already has the brand).
  */
 export function localizedMetadata(opts: {
   locale: Locale;

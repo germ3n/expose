@@ -106,7 +106,7 @@
     "nature": "Ocio y naturaleza"
   },
   "misc": {
-    "watermark": "VISTA PREVIA · expose.ai",
+    "watermark": "VISTA PREVIA · {brand}",
     "page_of": "Página {n} de {total}",
     "address_hidden": "Dirección exacta bajo consulta",
     "map_approx": "Ubicación aproximada",

@@ -13,8 +13,8 @@
     }
   },
   "meta": {
-    "homeTitle": "Immobilien-Exposé erstellen in Minuten – expose.ai",
-    "homeDescription": "Exposé aus Objektdaten: PDF hochladen, expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet es in Ihrem Branding. Erstes Exposé gratis.",
+    "homeTitle": "Immobilien-Exposé erstellen in Minuten – %brand%",
+    "homeDescription": "Exposé aus Objektdaten: PDF hochladen, %brand% liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet es in Ihrem Branding. Erstes Exposé gratis.",
     "loginTitle": "Anmelden",
     "registerTitle": "Konto erstellen",
     "forgotTitle": "Passwort vergessen",
@@ -56,6 +56,7 @@
     "logout": "Abmelden"
   },
   "errors": {
+    "email_not_verified": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
     "import_blocked": "Diese Website lässt keinen automatischen Abruf zu. Speichern Sie das Inserat als PDF und laden Sie es oben hoch.",
     "import_failed": "Die Seite konnte nicht geladen werden. Bitte prüfen Sie den Link.",
     "import_empty": "Auf dieser Seite wurden keine Objektdaten gefunden.",
@@ -356,7 +357,7 @@
   "profile": {
     "affiliate": {
       "title": "Empfehlungslink",
-      "text": "Empfehlen Sie expose.ai weiter. Über Ihren persönlichen Link erkennen wir, wer durch Sie zu uns gekommen ist.",
+      "text": "Empfehlen Sie %brand% weiter. Über Ihren persönlichen Link erkennen wir, wer durch Sie zu uns gekommen ist.",
       "create": "Empfehlungslink erstellen",
       "link": "Ihr Link",
       "code": "Ihr Code",
@@ -916,7 +917,7 @@
     "hero": {
       "eyebrow": "Für Immobilienmakler",
       "title": "Aus Ihren Eckdaten wird in 10 Minuten ein Immobilien-Exposé, das verkauft.",
-      "subtitle": "Immobilien-Exposé erstellen ohne Layout-Arbeit: Laden Sie einfach Ihre PDF mit den Objektdaten hoch. expose.ai liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
+      "subtitle": "Immobilien-Exposé erstellen ohne Layout-Arbeit: Laden Sie einfach Ihre PDF mit den Objektdaten hoch. %brand% liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
       "ctaPrimary": "Jetzt Exposé erstellen",
       "ctaSecondary": "Beispiele ansehen",
       "micro1": "Erstes Exposé inkl. PDF kostenlos",
@@ -1090,7 +1091,7 @@
   "support": {
     "title": "Support",
     "subtitle": "Fragen, Probleme oder Feedback? Schreiben Sie uns. Wir antworten per E-Mail.",
-    "metaDescription": "Kontakt zum Support von expose.ai: Fragen zu Exposés, Abrechnung und Technik.",
+    "metaDescription": "Kontakt zum Support von %brand%: Fragen zu Exposés, Abrechnung und Technik.",
     "name": "Name",
     "email": "E-Mail",
     "topic": "Thema",

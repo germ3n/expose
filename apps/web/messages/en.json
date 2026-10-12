@@ -13,8 +13,8 @@
     }
   },
   "meta": {
-    "homeTitle": "Create Property Brochures in Minutes – expose.ai",
-    "homeDescription": "Turn your property data PDF into a brochure: expose.ai reads it, analyses the location, writes the texts and designs it in your branding. First brochure free.",
+    "homeTitle": "Create Property Brochures in Minutes – %brand%",
+    "homeDescription": "Turn your property data PDF into a brochure: %brand% reads it, analyses the location, writes the texts and designs it in your branding. First brochure free.",
     "loginTitle": "Sign in",
     "registerTitle": "Create account",
     "forgotTitle": "Forgot password",
@@ -56,6 +56,7 @@
     "logout": "Sign out"
   },
   "errors": {
+    "email_not_verified": "Please confirm your email address first.",
     "import_blocked": "This website does not allow automated access. Save the listing as a PDF and upload it above.",
     "import_failed": "The page could not be loaded. Please check the link.",
     "import_empty": "No property data was found on this page.",
@@ -356,7 +357,7 @@
   "profile": {
     "affiliate": {
       "title": "Referral link",
-      "text": "Recommend expose.ai. Your personal link lets us see who came to us through you.",
+      "text": "Recommend %brand%. Your personal link lets us see who came to us through you.",
       "create": "Create referral link",
       "link": "Your link",
       "code": "Your code",
@@ -916,7 +917,7 @@
     "hero": {
       "eyebrow": "For real estate agents",
       "title": "From your key data to a brochure that sells, in 10 minutes.",
-      "subtitle": "Simply upload your PDF with the property data. expose.ai reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding. You see every step live.",
+      "subtitle": "Simply upload your PDF with the property data. %brand% reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding. You see every step live.",
       "ctaPrimary": "Create brochure now",
       "ctaSecondary": "View examples",
       "micro1": "First brochure incl. PDF free",
@@ -1090,7 +1091,7 @@
   "support": {
     "title": "Support",
     "subtitle": "Questions, problems or feedback? Write to us. We reply by email.",
-    "metaDescription": "Contact expose.ai support: questions about brochures, billing and technical issues.",
+    "metaDescription": "Contact %brand% support: questions about brochures, billing and technical issues.",
     "name": "Name",
     "email": "Email",
     "topic": "Topic",

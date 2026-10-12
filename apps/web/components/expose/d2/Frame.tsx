@@ -4,6 +4,7 @@ import { designDataAttrs } from "@/lib/expose/design";
 import { offsetCss, orderCss } from "@/lib/expose/arrange";
 import { Watermark } from "../Watermark";
 import { pageDesign } from "./helpers";
+import { siteConfig } from "@/lib/site-config";
 
 /**
  * One A4 page of a generated design: running head, body (flex column), running foot and the repeating device.
@@ -82,7 +83,7 @@ export function Frame({
           <span>{tx("misc.page_of", { n: pageNo, total })}</span>
         </div>
       ) : null}
-      {watermark ? <Watermark text={tx("misc.watermark")} /> : null}
+      {watermark ? <Watermark text={tx("misc.watermark", { brand: siteConfig.name })} /> : null}
     </section>
   );
 }

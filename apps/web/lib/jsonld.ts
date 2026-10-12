@@ -6,6 +6,12 @@ type Json = Record<string, unknown>;
 
 const site = () => siteConfig.domain.replace(/\/$/, "");
 
+/** Other spellings people search for: the domain, and the brand without accents ("exposé.ai" -> "expose.ai"). */
+function altNames(): string[] {
+  const plain = siteConfig.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return [...new Set([plain, new URL(site()).host])].filter((n) => n !== siteConfig.name);
+}
+
 /** Organization + WebSite (one @graph so the entities reference each other). */
 export function siteGraph(locale: Locale, description: string): Json {
   return {
@@ -15,7 +21,7 @@ export function siteGraph(locale: Locale, description: string): Json {
         "@type": "Organization",
         "@id": `${site()}/#organization`,
         name: siteConfig.name,
-        alternateName: [new URL(site()).host],
+        alternateName: altNames(),
         url: site(),
       },
       {
@@ -23,6 +29,7 @@ export function siteGraph(locale: Locale, description: string): Json {
         "@id": `${site()}/#website`,
         url: absoluteUrl(locale),
         name: siteConfig.name,
+        alternateName: altNames(),
         description,
         inLanguage: locale,
         publisher: { "@id": `${site()}/#organization` },

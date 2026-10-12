@@ -12,6 +12,7 @@ import { article, breadcrumbs } from "@/lib/jsonld";
 import { localizedMetadata } from "@/lib/seo";
 import { EXPOSE_GUIDE as G, type GuideBlock } from "@/lib/guides/expose-erstellen";
 import type { Locale } from "@/i18n/routing";
+import { siteConfig } from "@/lib/site-config";
 
 const PATH = `/ratgeber/${G.slug}`;
 
@@ -100,7 +101,7 @@ export default async function ExposeGuidePage({ params }: { params: Promise<{ lo
         data={[
           article("de", { path: PATH, title: G.title, description: G.description, datePublished: G.datePublished, dateModified: G.dateModified }),
           breadcrumbs("de", [
-            { name: "expose.ai", path: "" },
+            { name: siteConfig.name, path: "" },
             { name: "Exposé erstellen", path: PATH },
           ]),
         ]}
@@ -150,7 +151,7 @@ export default async function ExposeGuidePage({ params }: { params: Promise<{ lo
             <aside className="band flex flex-col items-start gap-4 rounded-2xl bg-emph p-8 text-emph-foreground">
               <h2 className="text-2xl tracking-[-0.02em]">Exposé in 10 Minuten erstellen</h2>
               <p className="max-w-[52ch] text-emph-foreground/70">
-                Laden Sie Ihre Objektdaten als PDF hoch. expose.ai liest die Angaben aus, analysiert die Lage, schreibt die Texte und gestaltet das Exposé in
+                Laden Sie Ihre Objektdaten als PDF hoch. {siteConfig.name} liest die Angaben aus, analysiert die Lage, schreibt die Texte und gestaltet das Exposé in
                 Ihrem Branding. Das erste Exposé inklusive PDF ist kostenlos.
               </p>
               <div className="flex flex-wrap items-center gap-4">

@@ -14,7 +14,7 @@ def create_app() -> FastAPI:
     s = get_settings()
     logging.basicConfig(level=logging.INFO)
     app = FastAPI(
-        title="expose.ai API",
+        title=f"{s.app_name} API",
         version="0.1.0",
         docs_url="/api/docs",
         openapi_url="/api/openapi.json",

@@ -1,5 +1,6 @@
 import { setLocale } from "@/lib/set-locale";
 import { NewDraft } from "@/components/account/NewDraft";
+import { AuthGate } from "@/components/common/AuthGate";
 
 export const metadata = { robots: { index: false } };
 
@@ -13,5 +14,10 @@ export default async function NewWizardPage({
   const { locale } = await params;
   setLocale(locale);
   const { style, design } = await searchParams;
-  return <NewDraft style={style} design={design} />;
+  // the gate also holds back unverified users, so no draft is created before the e-mail is confirmed
+  return (
+    <AuthGate>
+      <NewDraft style={style} design={design} />
+    </AuthGate>
+  );
 }

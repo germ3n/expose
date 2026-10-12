@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs } from "@/lib/jsonld";
 import { localizedMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
+import { siteConfig } from "@/lib/site-config";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,7 +22,7 @@ export default async function ExamplesPage({ params }: { params: Promise<{ local
     <>
       <JsonLd
         data={breadcrumbs(locale, [
-          { name: "expose.ai", path: "" },
+          { name: siteConfig.name, path: "" },
           { name: t("examplesTitle"), path: "/examples" },
         ])}
       />

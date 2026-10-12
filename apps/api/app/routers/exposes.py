@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_db
-from app.deps import FileUpload, current_user, optional_user, read_upload
+from app.deps import FileUpload, optional_user, read_upload, verified_user
 from app.errors import ApiError
 from app.models import User
 from app.repositories import exposes as repo
@@ -47,42 +47,42 @@ def _pdf(content: bytes, filename: str) -> Response:
 
 
 @router.get("/exposes", response_model=list[ExposeSummary])
-def list_exposes(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def list_exposes(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return [svc.summary(db, e) for e in repo.list_for_user(db, user.id)]
 
 
 @router.post("/exposes", status_code=201, response_model=ExposeOut)
-def create_expose(body: ExposeCreate | None = None, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def create_expose(body: ExposeCreate | None = None, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     e = svc.create(db, user, body.language if body else None)
     return svc.to_out(db, e)
 
 
 @router.get("/exposes/{expose_id}", response_model=ExposeOut, responses=ERR)
-def get_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def get_expose(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return svc.to_out(db, svc.get_owned(db, user, expose_id))
 
 
 @router.patch("/exposes/{expose_id}", response_model=ExposeOut, responses=ERR)
-def patch_expose(expose_id: str, body: ExposePatch, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def patch_expose(expose_id: str, body: ExposePatch, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     e = svc.get_owned(db, user, expose_id)
     svc.patch(db, user, e, body)
     return svc.to_out(db, e)
 
 
 @router.delete("/exposes/{expose_id}", status_code=204, responses=ERR)
-def delete_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def delete_expose(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     svc.delete(db, svc.get_owned(db, user, expose_id))
     return Response(status_code=204)
 
 
 @router.post("/exposes/{expose_id}/duplicate", status_code=201, response_model=ExposeOut, responses=ERR)
-def duplicate_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def duplicate_expose(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return svc.to_out(db, svc.duplicate(db, user, svc.get_owned(db, user, expose_id)))
 
 
 # ---- async jobs -------------------------------------------------------------------------------------
 @router.post("/exposes/{expose_id}/source-pdf", response_model=JobRef, responses=ERR)
-def upload_source_pdf(expose_id: str, file: UploadFile = FileUpload, user: User = Depends(current_user),
+def upload_source_pdf(expose_id: str, file: UploadFile = FileUpload, user: User = Depends(verified_user),
                       db: Session = Depends(get_db)):
     e = svc.get_owned(db, user, expose_id)
     svc.ensure_editable(e)
@@ -92,7 +92,7 @@ def upload_source_pdf(expose_id: str, file: UploadFile = FileUpload, user: User 
 
 @router.post("/exposes/{expose_id}/import-url", response_model=JobRef,
              responses={**ERR, 422: {"model": ErrorResponse}, 429: {"model": ErrorResponse}})
-def import_listing_url(expose_id: str, body: ImportUrlIn, user: User = Depends(current_user),
+def import_listing_url(expose_id: str, body: ImportUrlIn, user: User = Depends(verified_user),
                        db: Session = Depends(get_db)):
     """Read the facts (and photos) of the user's own listing from its public web page."""
     e = svc.get_owned(db, user, expose_id)
@@ -100,14 +100,14 @@ def import_listing_url(expose_id: str, body: ImportUrlIn, user: User = Depends(c
 
 
 @router.post("/exposes/{expose_id}/location/items", status_code=201, response_model=LocationItem, responses=ERR)
-def add_location_item(expose_id: str, body: LocationItemIn, user: User = Depends(current_user),
+def add_location_item(expose_id: str, body: LocationItemIn, user: User = Depends(verified_user),
                       db: Session = Depends(get_db)):
     row = location.add_item(db, svc.get_owned(db, user, expose_id), body.category, body.name, body.distance_m)
     return LocationItem(id=row.id, name=row.name, distance_m=row.distance_m, lat=None, lng=None, custom=True)
 
 
 @router.delete("/exposes/{expose_id}/location/items/{item_id}", status_code=204, responses=ERR)
-def remove_location_item(expose_id: str, item_id: str, user: User = Depends(current_user),
+def remove_location_item(expose_id: str, item_id: str, user: User = Depends(verified_user),
                          db: Session = Depends(get_db)) -> Response:
     location.remove_item(db, svc.get_owned(db, user, expose_id), item_id)
     return Response(status_code=204)
@@ -115,18 +115,18 @@ def remove_location_item(expose_id: str, item_id: str, user: User = Depends(curr
 
 @router.post("/exposes/{expose_id}/location/analyze", response_model=JobRef,
              responses={**ERR, 429: {"model": ErrorResponse}})
-def analyze_location(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def analyze_location(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return JobRef(job_id=location.request_analysis(db, user, svc.get_owned(db, user, expose_id)))
 
 
 @router.post("/exposes/{expose_id}/texts/generate", response_model=JobRef, responses=ERR)
-def generate_texts(expose_id: str, body: TextGenerateIn, user: User = Depends(current_user),
+def generate_texts(expose_id: str, body: TextGenerateIn, user: User = Depends(verified_user),
                    db: Session = Depends(get_db)):
     return JobRef(job_id=texts.request_generation(db, user, svc.get_owned(db, user, expose_id), body))
 
 
 @router.post("/exposes/{expose_id}/design", response_model=StyleModel, responses=ERR)
-def generate_design(expose_id: str, body: DesignGenerateIn | None = None, user: User = Depends(current_user),
+def generate_design(expose_id: str, body: DesignGenerateIn | None = None, user: User = Depends(verified_user),
                     db: Session = Depends(get_db)):
     """Generate a new, unique design for this exposé (AI when configured, procedural otherwise)."""
     e = svc.get_owned(db, user, expose_id)
@@ -134,7 +134,7 @@ def generate_design(expose_id: str, body: DesignGenerateIn | None = None, user: 
 
 
 @router.post("/exposes/{expose_id}/design/options", response_model=list[DesignSpec], responses=ERR)
-def design_options(expose_id: str, body: DesignOptionsIn | None = None, user: User = Depends(current_user),
+def design_options(expose_id: str, body: DesignOptionsIn | None = None, user: User = Depends(verified_user),
                    db: Session = Depends(get_db)):
     """A handful of distinct procedural designs to choose from. Nothing is stored until one is selected."""
     e = svc.get_owned(db, user, expose_id)
@@ -142,7 +142,7 @@ def design_options(expose_id: str, body: DesignOptionsIn | None = None, user: Us
 
 
 @router.post("/exposes/{expose_id}/design/select", response_model=StyleModel, responses=ERR)
-def select_design(expose_id: str, body: DesignSpec, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def select_design(expose_id: str, body: DesignSpec, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     e = svc.get_owned(db, user, expose_id)
     return StyleModel.model_validate(svc.select_design(db, user, e, body))
 
@@ -150,7 +150,7 @@ def select_design(expose_id: str, body: DesignSpec, user: User = Depends(current
 # ---- files -------------------------------------------------------------------------------------------
 @router.post("/exposes/{expose_id}/files", response_model=FileOut, status_code=200, responses=ERR)
 def upload_expose_file(expose_id: str, file: UploadFile = FileUpload, kind: str = Form(...),
-                       user: User = Depends(current_user), db: Session = Depends(get_db)):
+                       user: User = Depends(verified_user), db: Session = Depends(get_db)):
     e = svc.get_owned(db, user, expose_id)
     svc.ensure_editable(e)
     data = read_upload(file, get_settings().max_image_mb * 1024 * 1024)
@@ -158,13 +158,13 @@ def upload_expose_file(expose_id: str, file: UploadFile = FileUpload, kind: str 
 
 
 @router.patch("/exposes/{expose_id}/files", response_model=list[FileOut], responses=ERR)
-def reorder_expose_files(expose_id: str, body: FileOrderIn, user: User = Depends(current_user),
+def reorder_expose_files(expose_id: str, body: FileOrderIn, user: User = Depends(verified_user),
                          db: Session = Depends(get_db)):
     return files.reorder(db, svc.get_owned(db, user, expose_id), body)
 
 
 @router.delete("/exposes/{expose_id}/files/{file_id}", status_code=204, responses=ERR)
-def delete_expose_file(expose_id: str, file_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def delete_expose_file(expose_id: str, file_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     files.delete_file(db, svc.get_owned(db, user, expose_id), file_id)
     return Response(status_code=204)
 
@@ -200,7 +200,7 @@ def get_brand_image(expose_id: str, which: str, token: str | None = Query(None),
 
 # ---- preview / checkout / download ---------------------------------------------------------------------
 @router.get("/exposes/{expose_id}/preview", response_model=PreviewOut, responses=ERR)
-def preview_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def preview_expose(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return downloads.preview(db, user, svc.get_owned(db, user, expose_id))
 
 
@@ -214,7 +214,7 @@ def render_data(expose_id: str, token: str = Query(...), db: Session = Depends(g
 
 
 @router.post("/exposes/{expose_id}/checkout", response_model=CheckoutOut, responses={**ERR, 422: {"model": ErrorResponse}})
-def checkout(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def checkout(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     from app.services import regions
 
     e = svc.get_owned(db, user, expose_id)
@@ -222,19 +222,19 @@ def checkout(expose_id: str, user: User = Depends(current_user), db: Session = D
 
 
 @router.post("/exposes/{expose_id}/download", responses=PDF)
-def download_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def download_expose(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     content, name = downloads.download(db, user, svc.get_owned(db, user, expose_id))
     return _pdf(content, name)
 
 
 @router.post("/exposes/{expose_id}/html-export", response_model=HtmlExportOut, responses=ERR)
-def html_export(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def html_export(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     """Token for /render/{id}?token=...; the web app turns that page into a self-contained .html file."""
     return downloads.html_export(svc.get_owned(db, user, expose_id))
 
 
 @router.get("/exposes/{expose_id}/download", responses=PDF)
-def redownload_expose(expose_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def redownload_expose(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
     content, name = downloads.redownload(db, user, svc.get_owned(db, user, expose_id))
     return _pdf(content, name)
 

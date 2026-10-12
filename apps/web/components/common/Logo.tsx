@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
+import { siteConfig } from "@/lib/site-config";
 
 /** Brand mark (page with a folded corner in Ziegel). */
 export function LogoMark({ className }: { className?: string }) {
@@ -16,10 +17,11 @@ export function LogoMark({ className }: { className?: string }) {
 
 /** Logo with link to the start page. `inverse` renders light text for dark surfaces. */
 export function Logo({ className, inverse = false }: { className?: string; inverse?: boolean }) {
+  const dot = siteConfig.name.lastIndexOf(".");
   return (
     <Link
       href="/"
-      aria-label="expose.ai"
+      aria-label={siteConfig.name}
       className={cn(
         "inline-flex items-center gap-2 font-heading text-xl font-semibold tracking-[-0.035em]",
         inverse ? "text-emph-foreground" : "text-neutral-950",
@@ -28,7 +30,15 @@ export function Logo({ className, inverse = false }: { className?: string; inver
     >
       <LogoMark className={inverse ? "[&_path:first-child]:fill-emph-foreground" : undefined} />
       <span>
-        expose<span className="text-ziegel-500">.</span>ai
+        {dot < 0 ? (
+          siteConfig.name
+        ) : (
+          <>
+            {siteConfig.name.slice(0, dot)}
+            <span className="text-ziegel-500">.</span>
+            {siteConfig.name.slice(dot + 1)}
+          </>
+        )}
       </span>
     </Link>
   );

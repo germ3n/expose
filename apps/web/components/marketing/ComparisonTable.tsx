@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { Section, SectionHead } from "./Section";
+import { siteConfig } from "@/lib/site-config";
 
 const ROWS = ["time", "cost", "design", "location", "texts", "brand", "changes"] as const;
 
@@ -17,7 +18,7 @@ export function ComparisonTable() {
               <th scope="col" className="p-4"><span className="sr-only">{t("criterion")}</span></th>
               <th scope="col" className="p-4 font-medium">{t("diy")}</th>
               <th scope="col" className="p-4 font-medium">{t("agency")}</th>
-              <th scope="col" className="bg-emph p-4 font-medium text-emph-foreground">expose.ai</th>
+              <th scope="col" className="bg-emph p-4 font-medium text-emph-foreground">{siteConfig.name}</th>
             </tr>
           </thead>
           <tbody>
