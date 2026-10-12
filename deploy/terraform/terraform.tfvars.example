@@ -12,6 +12,7 @@ app_secrets = {
   # GOOGLE_CLIENT_ID      = "..."
   # GOOGLE_CLIENT_SECRET  = "..."
   # SMTP_PASSWORD         = "..."
+  # TELEGRAM_BOT_TOKEN    = "123456:ABC..."   # operator notifications; also set TELEGRAM_CHAT_ID in app_env
 }
 
 app_env = {
@@ -21,6 +22,7 @@ app_env = {
   # ANTHROPIC_MODEL_EXTRACT = "claude-opus-5-5"   # also ..._TEXT; cheaper: claude-sonnet-5-5, claude-haiku-5-5
   # STRIPE_PRICE_ID_EXPOSE = "price_..."
   # SMTP_HOST              = "smtp.example.com"
+  # TELEGRAM_CHAT_ID       = "-1001234567890"   # chat that receives sign-up and payment notifications
   # SMTP_USER              = "..."
   # MAIL_FROM              = "noreply@expose.example.com"
 }

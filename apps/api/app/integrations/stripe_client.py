@@ -129,6 +129,8 @@ class RealStripeGateway(StripeGateway):
             invoice_creation={"enabled": True},
             locale=_STRIPE_LOCALES.get(locale, "auto"),
             metadata={"expose_id": expose_id, "user_id": user_id},
+            # lets payment_intent.payment_failed be recognised as a failed exposé purchase (services/notify.py)
+            payment_intent_data={"metadata": {"expose_id": expose_id, "user_id": user_id}},
             success_url=success_url,
             cancel_url=cancel_url,
         )

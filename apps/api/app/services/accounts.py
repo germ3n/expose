@@ -24,7 +24,7 @@ from app.security import (
     token_hash,
     verify_password,
 )
-from app.services import affiliate, emails
+from app.services import affiliate, emails, notify
 
 log = logging.getLogger("accounts")
 
@@ -96,6 +96,7 @@ def register(db: Session, body: RegisterIn, user_agent: str | None, ref: str | N
         send_verification(user)
     except Exception:  # noqa: BLE001  mail trouble must not break registration; the user can resend
         log.exception("could not send verification email to user %s", user.id)
+    notify.signup(db, user, "e-mail")
     return user, token
 
 
@@ -190,6 +191,7 @@ def login_or_create_google(
     email = email.lower()
     ident = users_repo.get_oauth(db, "google", sub)
     user = users_repo.get(db, ident.user_id) if ident else users_repo.get_by_email(db, email)
+    created = user is None
     if user is None:
         check_signup_allowed(db, ip)
         _record_signup(db, ip)
@@ -203,6 +205,8 @@ def login_or_create_google(
         user.email_verified_at = utcnow()
     token = create_session(db, user, user_agent)
     db.commit()
+    if created:
+        notify.signup(db, user, "Google")
     return user, token
 
 

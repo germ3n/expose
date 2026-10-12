@@ -16,6 +16,7 @@ from app.models import BrokerProfile, Expose, Invoice, Order, Plan, Subscription
 from app.repositories import billing as repo
 from app.repositories import users as users_repo
 from app.schemas import CheckoutOut, InvoiceOut, Money, PendingPlan, PlanOut, PlanPrices, PlanState
+from app.services import notify
 from app.services.invoice_pdf import render_invoice
 
 log = logging.getLogger("billing")
@@ -200,10 +201,11 @@ def subscribe(db: Session, user: User, plan_name: str, interval: str) -> str:
 
 
 @contextmanager
-def _stripe_errors():
+def _stripe_errors(user: User | None = None, what: str = "Plan change"):
     try:
         yield
     except PaymentFailed as exc:
+        notify.payment_failed(user, what, None, None, reason=str(exc))
         raise ApiError(402, "payment_failed") from exc
     except BillingUnavailable as exc:
         log.error("plan change failed: %s", exc)
@@ -228,7 +230,7 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
     if sub.plan_id == plan.id and sub.interval == interval:
         if sub.pending_plan_id is None:
             raise ApiError(409, "already_on_plan")
-        with _stripe_errors():
+        with _stripe_errors(user):
             gw.clear_scheduled_change(subscription_id=sub.stripe_subscription_id)
         sub.pending_plan_id = sub.pending_interval = None
         db.commit()
@@ -237,14 +239,14 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
     if not price_id and not gw.is_fake:
         raise ApiError(409, "plan_unavailable", "price for this plan is not configured yet (TBD)")
     if sub.cancel_at_period_end:  # choosing a plan means the customer wants to stay
-        with _stripe_errors():
+        with _stripe_errors(user):
             gw.set_cancel_at_period_end(subscription_id=sub.stripe_subscription_id, cancel=False)
         sub.cancel_at_period_end = False
     args = dict(subscription_id=sub.stripe_subscription_id, user_id=user.id, price_id=price_id, plan=plan_name,
                 interval=interval)
     upgraded = sub.plan is None or plan.sort_order > sub.plan.sort_order
     if upgraded:
-        with _stripe_errors():
+        with _stripe_errors(user):
             obj = gw.change_subscription(**args)
         sub.pending_plan_id = sub.pending_interval = None
         # Apply right away; the customer.subscription.updated webhook that follows carries the same data.
@@ -257,7 +259,7 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
         sub.quota_used = 0  # the new plan starts with its full allowance
         sub.quota_window_start = sub.current_period_start or utcnow()
     else:
-        with _stripe_errors():
+        with _stripe_errors(user):
             gw.schedule_subscription_change(**args)
         sub.pending_plan_id, sub.pending_interval = plan.id, interval
     db.commit()
@@ -272,7 +274,7 @@ def set_cancellation(db: Session, user: User, cancel: bool) -> PlanState:
     if sub is None:
         raise ApiError(409, "no_active_subscription")
     if bool(sub.cancel_at_period_end) != cancel:
-        with _stripe_errors():
+        with _stripe_errors(user):
             get_integrations().stripe.set_cancel_at_period_end(subscription_id=sub.stripe_subscription_id, cancel=cancel)
         sub.cancel_at_period_end = cancel
         if cancel:
@@ -353,7 +355,9 @@ def apply_event(db: Session, event: dict) -> bool:
         db.commit()
     except Exception:
         db.rollback()
+        notify.discard(db)
         raise
+    notify.flush(db)
     return True
 
 
@@ -366,6 +370,15 @@ def _dispatch(db: Session, etype: str, obj: dict) -> None:
         _on_invoice_paid(db, obj)
     elif etype == "invoice.payment_failed":
         log.warning("invoice payment failed: %s", obj.get("id"))
+        notify.payment_failed(_user_for(db, obj), "Subscription invoice", obj.get("amount_due"), obj.get("currency"),
+                              db=db)
+    elif etype == "checkout.session.async_payment_failed":
+        notify.payment_failed(_user_for(db, obj), "Checkout (delayed payment method)", obj.get("amount_total"),
+                              obj.get("currency"), db=db)
+    elif etype == "payment_intent.payment_failed" and (obj.get("metadata") or {}).get("expose_id"):
+        # only the single-exposé checkout tags its payment intent; subscription charges report via their invoice
+        notify.payment_failed(_user_for(db, obj), "Single exposé", obj.get("amount"), obj.get("currency"),
+                              reason=(obj.get("last_payment_error") or {}).get("message"), db=db)
     # everything else: recorded in webhook_events and ignored
 
 
@@ -398,6 +411,9 @@ def _on_checkout(db: Session, sess: dict) -> None:
         order = Order(user_id=expose.user_id, expose_id=expose.id, stripe_session_id=sess["id"],
                       amount=sess.get("amount_subtotal") or get_settings().expose_price_cents)
         db.add(order)
+    if order.status != "paid":
+        notify.payment_succeeded(db, users_repo.get(db, expose.user_id), "Single exposé", order.amount,
+                                 sess.get("currency") or order.currency)
     order.status = "paid"
     if expose.status == "draft":
         expose.status = "purchased"
@@ -463,6 +479,9 @@ def _on_invoice_paid(db: Session, inv: dict) -> None:
     if not row.pdf_url:
         row.pdf_url = _fetch_pdf_url(row)
     db.add(row)
+    # the invoice of a single exposé ("manual") was already reported by its checkout
+    if gross > 0 and (inv.get("billing_reason") or "").startswith("subscription"):
+        notify.payment_succeeded(db, user, "Subscription", net, row.currency)
 
 
 # ---- dev only: simulate a completed fake checkout ---------------------------------------------------------
@@ -479,7 +498,7 @@ def complete_fake_checkout(db: Session, session_id: str) -> str:
             "id": session_id, "mode": "payment", "payment_status": "paid", "customer": cust,
             "metadata": {"expose_id": meta["expose_id"], "user_id": meta["user_id"]},
             "amount_subtotal": get_settings().expose_price_cents}}})
-        _fake_invoice(db, cust, get_settings().expose_price_cents)
+        _fake_invoice(db, cust, get_settings().expose_price_cents, billing_reason="manual")
     else:
         days = 365 if meta["interval"] == "year" else 30
         sub_id = f"sub_fake_{uuid.uuid4().hex[:12]}"
@@ -501,7 +520,7 @@ def _plan_price(plan: Plan | None, interval: str) -> int | None:
     return plan.price_month_cents * (10 if interval == "year" else 1)
 
 
-def _fake_invoice(db: Session, customer: str, net: int | None) -> None:
+def _fake_invoice(db: Session, customer: str, net: int | None, billing_reason: str = "subscription_cycle") -> None:
     """Stand-in for Stripe's invoice.paid webhook (the fake gateway never creates invoices itself)."""
     if not net:
         return
@@ -509,4 +528,5 @@ def _fake_invoice(db: Session, customer: str, net: int | None) -> None:
     apply_event(db, {"id": f"evt_fake_{uuid.uuid4().hex[:16]}", "type": "invoice.paid", "data": {"object": {
         "id": f"in_fake_{uuid.uuid4().hex[:12]}", "customer": customer, "currency": "eur",
         "total_excluding_tax": net, "total": round(net * 1.19), "created": int(now.timestamp()),
+        "billing_reason": billing_reason,
         "number": f"FAKE-{now:%Y%m%d%H%M%S}-{uuid.uuid4().hex[:4]}", "invoice_pdf": None}}})

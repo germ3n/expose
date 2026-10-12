@@ -6,6 +6,7 @@ from app.config import Settings, get_settings
 from app.integrations.anthropic_client import AnthropicAiClient
 from app.integrations.google_maps import FakeMapsClient, GoogleMapsClient, MapsClient
 from app.integrations.mailer import LogMailer, Mailer, SmtpMailer
+from app.integrations.notifier import LogNotifier, Notifier, TelegramNotifier
 from app.integrations.openai_client import AiClient, FakeAiClient, OpenAiClient
 from app.integrations.pdf_render import FakePdfRenderer, PdfRenderer, PlaywrightPdfRenderer, RemotePdfRenderer
 from app.integrations.storage import GcsStorage, LocalStorage, Storage
@@ -28,6 +29,7 @@ class Integrations:
     mailer: Mailer
     pdf: PdfRenderer
     queue: TaskQueue
+    notifier: Notifier
 
 
 def build_pdf_renderer(s: Settings) -> PdfRenderer:
@@ -75,6 +77,11 @@ def build_integrations(s: Settings) -> Integrations:
         mailer=mailer,
         pdf=build_pdf_renderer(s),
         queue=queue,
+        notifier=(
+            TelegramNotifier(s.telegram_bot_token, s.telegram_chat_id)
+            if s.telegram_bot_token and s.telegram_chat_id
+            else LogNotifier()
+        ),
     )
 
 

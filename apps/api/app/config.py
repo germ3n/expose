@@ -98,6 +98,10 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
     pdf_renderer: str = "fake"  # fake | playwright | remote
+    # Operator notifications (sign-ups, payments) to one Telegram chat; without both values they are only logged.
+    telegram_bot_token: str = ""
+    telegram_chat_id: str = ""
+    telegram_show_email: bool = False  # False: addresses are shortened (a***@example.com) in the messages
     task_queue: str = "thread"  # thread | inline | cloud_tasks
 
     # --- GCP (prod) ----------------------------------------------------------------

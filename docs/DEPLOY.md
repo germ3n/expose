@@ -62,6 +62,7 @@ Status when this was written: code and Terraform are complete and tested locally
 - [ ] Google OAuth: add `terraform output google_oauth_redirect_uri` as an authorized redirect URI.
 - [ ] Google Maps: restrict the public key (`next_public_google_maps_key`) by HTTP referrer to the domain, and restrict the server key to Geocoding / Places.
 - [ ] SMTP: set `SMTP_HOST`, `SMTP_USER`, `MAIL_FROM` in `app_env` and `SMTP_PASSWORD` in `app_secrets`. Without `SMTP_HOST` the app only logs mails. Set up SPF / DKIM for the sending domain.
+- [ ] Telegram notifications (optional; sign-ups, affiliate sign-ups, payments received and failed): create a bot with @BotFather, send it a message (or add it to a group), read the chat id from `https://api.telegram.org/bot<token>/getUpdates`, then set `TELEGRAM_BOT_TOKEN` in `app_secrets` and `TELEGRAM_CHAT_ID` in `app_env`. Without both, the messages are only logged. Addresses are shortened unless `TELEGRAM_SHOW_EMAIL=true`. For failed payments the Stripe webhook endpoint must also send `invoice.payment_failed`, `payment_intent.payment_failed` and `checkout.session.async_payment_failed`.
 - [ ] OpenAI: set `OPENAI_MODEL_EXTRACT` and `OPENAI_MODEL_TEXT` in `app_env` (the defaults are placeholders).
 
 ## 4. Verify after the first deploy .
