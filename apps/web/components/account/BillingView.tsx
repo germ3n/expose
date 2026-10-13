@@ -184,7 +184,6 @@ export function BillingView() {
                     p.monthly_quota != null ? tp("quota", { n: p.monthly_quota }) : tp("quotaTbd"),
                     tp("expiresNote"),
                     tp("storageSub"),
-                    tp("vatNote", { vat: siteConfig.vatPercent }),
                   ]}
                   featured={p.name === "pro"}
                   badge={p.name === "pro" ? tp("recommended") : undefined}
