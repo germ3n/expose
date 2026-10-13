@@ -24,6 +24,10 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     last_login_at: Mapped[datetime | None] = mapped_column(UTCDateTime, index=True)
     free_exposes_used: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # free exposés on top of FREE_EXPOSES_PER_USER (referral rewards)
+    free_exposes_bonus: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # when the referral reward for this account's sign-up was granted (at most once)
+    referral_rewarded_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
     # Affiliate programme: own code (created on request in the profile) and the account that referred this one.
     affiliate_code: Mapped[str | None] = mapped_column(String(16), unique=True)
     referred_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)

@@ -60,7 +60,8 @@ def test_description_prompt_gets_the_photos(client, user):
 # ---- affiliate ------------------------------------------------------------------------------------------
 def test_affiliate_code_link_and_attribution(client, db):
     register(client, email="partner@example.com")
-    assert client.get("/api/affiliate").json() == {"code": None, "link": None, "signups": 0, "customers": 0}
+    assert client.get("/api/affiliate").json() == {"code": None, "link": None, "signups": 0, "customers": 0, "reward_inviter": 0, "reward_invitee": 0,
+                        "reward_after": "signup", "reward_cap": 10, "rewarded_signups": 0}
     a = client.post("/api/affiliate").json()
     assert len(a["code"]) == 8 and a["link"].endswith(f"/?ref={a['code']}")
     assert client.post("/api/affiliate").json()["code"] == a["code"]  # stays the same

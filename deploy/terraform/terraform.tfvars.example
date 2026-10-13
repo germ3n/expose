@@ -25,6 +25,10 @@ app_env = {
   # STRIPE_PRICE_ID_EXPOSE = "price_..."
   # SMTP_HOST              = "smtp.example.com"
   # TELEGRAM_CHAT_ID       = "-1001234567890"   # chat that receives sign-up and payment notifications
+  # REFERRAL_FREE_EXPOSES_INVITER = "1"   # free exposés for whoever shared the referral link, per confirmed sign-up (0 = none)
+  # REFERRAL_FREE_EXPOSES_INVITEE = "1"   # free exposés for the new account that signed up through a link (0 = none)
+  # REFERRAL_MAX_REWARDED_SIGNUPS = "10"  # sign-ups per inviter that earn the inviter a reward (0 = no cap)
+  # REFERRAL_REWARD_AFTER         = "signup"   # "signup": rewarded once the invited account confirmed its e-mail; "payment": only once it has paid
   # APPLE_CLIENT_ID        = "app.expose-ai.web"   # the Services ID; with APPLE_TEAM_ID, APPLE_KEY_ID and APPLE_PRIVATE_KEY (app_secrets) this enables "Continue with Apple"
   # APPLE_TEAM_ID          = "ABCDE12345"
   # APPLE_KEY_ID           = "ABC123DEFG"

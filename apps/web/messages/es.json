@@ -381,7 +381,11 @@
       "copy": "Copiar",
       "copied": "Enlace copiado.",
       "signups": "Registros",
-      "customers": "Clientes de pago"
+      "customers": "Clientes de pago",
+      "rewardInviter": "Por cada persona que se registre con su enlace y confirme su correo electrónico, usted recibe {n, plural, one {# dosier gratuito} other {# dosieres gratuitos}}.",
+      "rewardInviterPaid": "Por cada persona que se registre con su enlace y se convierta en cliente de pago, usted recibe {n, plural, one {# dosier gratuito} other {# dosieres gratuitos}}.",
+      "rewardInvitee": "La nueva persona recibe también {n, plural, one {# dosier gratuito adicional} other {# dosieres gratuitos adicionales}}.",
+      "rewardCap": "Recompensados hasta ahora: {done} de {cap} registros."
     },
     "title": "Perfil",
     "subtitle": "Estos datos se aplican automáticamente a cada nuevo dosier.",

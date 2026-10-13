@@ -39,7 +39,7 @@
 ## § 6 Vista previa, dosier gratuito y compra individual
 
 1. Los borradores pueden crearse gratuitamente y verse en el navegador. Hasta su desbloqueo, la vista previa lleva una marca de agua; no es posible descargarla.
-2. Cada cuenta recibe una sola vez [1] dosier gratuito. No existe derecho a más dosieres gratuitos.
+2. Cada cuenta recibe una sola vez [1] dosier gratuito. No existe derecho a más dosieres gratuitos; el programa de recomendación (§ 18) no se ve afectado.
 3. Con la compra individual se desbloquea un dosier por el precio único indicado. Tras el desbloqueo, la vista previa, el PDF y la exportación HTML están disponibles sin marca de agua.
 
 ## § 7 El dosier queda cerrado con la primera descarga
@@ -116,7 +116,13 @@ Procuramos una disponibilidad lo más ininterrumpida posible. No se garantiza un
 
 ## § 18 Programa de recomendación
 
-[Se regulará cuando se hayan decidido la comisión y el pago. Hasta entonces se omite este apartado.]
+1. Cada usuario puede crear en su perfil un enlace de recomendación personal. Si otra persona se registra por primera vez con nosotros a través de ese enlace, el registro se atribuye a quien recomienda.
+2. En la medida en que concedamos una recompensa por las recomendaciones, esta consiste en dosieres gratuitos adicionales para quien recomienda y para la persona recomendada. El número y la condición de la recompensa se indican en el perfil, en «Enlace de recomendación»; se aplican los datos mostrados en el momento en que se cumple la condición. Según lo allí indicado, la recompensa se abona cuando la persona recomendada ha confirmado su dirección de correo electrónico, o solo cuando ha pagado por primera vez un servicio de pago.
+3. La recompensa se concede una sola vez por persona recomendada. El número de recomendaciones por las que quien recomienda recibe una recompensa puede estar limitado; el límite se indica en el perfil.
+4. Los dosieres gratuitos del programa de recomendación se canjean igual que el dosier gratuito del § 6, apdo. 2, no caducan mientras exista la cuenta y no son transferibles ni canjeables por dinero.
+5. Las autorrecomendaciones, los registros con cuentas ficticias o múltiples y otras formas de abuso no dan derecho a recompensa. En tales casos podemos denegar recompensas, anular dosieres ya abonados y suspender las cuentas afectadas.
+6. Quien recomienda solo conoce el número de registros y de clientes de pago conseguidos a través de su enlace, no su identidad. Quien comparte un enlace de recomendación solo puede hacerlo con personas que estén de acuerdo; queda prohibida la publicidad no solicitada (spam).
+7. Podemos modificar o finalizar el programa de recomendación en cualquier momento con efectos para el futuro. Los dosieres ya abonados se conservan.
 
 ## § 19 Modificación de estas condiciones
 

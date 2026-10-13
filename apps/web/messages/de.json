@@ -381,7 +381,11 @@
       "copy": "Kopieren",
       "copied": "Link kopiert.",
       "signups": "Registrierungen",
-      "customers": "Zahlende Kunden"
+      "customers": "Zahlende Kunden",
+      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenloses Exposé} other {# kostenlose Exposés}}.",
+      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenloses Exposé} other {# kostenlose Exposés}}.",
+      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzliches kostenloses Exposé} other {# zusätzliche kostenlose Exposés}}.",
+      "rewardCap": "Bisher belohnt: {done} von {cap} Registrierungen."
     },
     "title": "Profil",
     "subtitle": "Diese Angaben werden automatisch in jedes neue Exposé übernommen.",

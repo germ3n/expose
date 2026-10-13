@@ -1,6 +1,7 @@
 """Application settings (env / .env). All secrets are optional: a missing key selects a fake integration."""
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -90,6 +91,14 @@ class Settings(BaseSettings):
     design_options_per_hour: int = 60  # per exposé: "show me new suggestions" clicks
     design_generations_per_hour: int = 20  # per exposé; each call may use the AI model
     free_exposes_per_user: int = 1  # lifetime allowance; used only when no plan quota is available
+    # Referral rewards: free exposés for the account that shared the link and for the new account. 0 = no reward.
+    referral_free_exposes_inviter: int = 0
+    referral_free_exposes_invitee: int = 0
+    # When they are granted: "signup" = once the invited account has a confirmed e-mail address,
+    # "payment" = only once the invited account has paid for something (single exposé or a plan).
+    referral_reward_after: Literal["signup", "payment"] = "signup"
+    # how many invited sign-ups can earn the inviter a reward (limits farming with throw-away accounts); 0 = no cap
+    referral_max_rewarded_signups: int = 10
     stripe_require_tos: bool = False
     # Redirect targets after Stripe Checkout / Portal (relative to APP_BASE_URL)
     checkout_expose_return_path: str = "/{locale}/wizard/{expose_id}?step=6"

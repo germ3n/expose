@@ -550,6 +550,13 @@ class AffiliateOut(BaseModel):
     link: str | None
     signups: int = 0  # accounts registered through the link
     customers: int = 0  # of those, accounts that have paid for something
+    # referral rewards in free exposés (0 = none): what each side gets per confirmed sign-up, how many sign-ups
+    # can be rewarded (0 = no cap), and what this account has earned so far
+    reward_inviter: int = 0
+    reward_invitee: int = 0
+    reward_after: Literal["signup", "payment"] = "signup"  # granted on a confirmed sign-up, or only once they pay
+    reward_cap: int = 0
+    rewarded_signups: int = 0
 
 
 class SupportIn(BaseModel):

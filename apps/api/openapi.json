@@ -3301,6 +3301,35 @@
             "type": "integer",
             "title": "Customers",
             "default": 0
+          },
+          "reward_inviter": {
+            "type": "integer",
+            "title": "Reward Inviter",
+            "default": 0
+          },
+          "reward_invitee": {
+            "type": "integer",
+            "title": "Reward Invitee",
+            "default": 0
+          },
+          "reward_after": {
+            "type": "string",
+            "enum": [
+              "signup",
+              "payment"
+            ],
+            "title": "Reward After",
+            "default": "signup"
+          },
+          "reward_cap": {
+            "type": "integer",
+            "title": "Reward Cap",
+            "default": 0
+          },
+          "rewarded_signups": {
+            "type": "integer",
+            "title": "Rewarded Signups",
+            "default": 0
           }
         },
         "type": "object",

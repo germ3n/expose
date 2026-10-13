@@ -381,7 +381,11 @@
       "copy": "Copy",
       "copied": "Link copied.",
       "signups": "Sign-ups",
-      "customers": "Paying customers"
+      "customers": "Paying customers",
+      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free brochure} other {# free brochures}}.",
+      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free brochure} other {# free brochures}}.",
+      "rewardInvitee": "They get {n, plural, one {# extra free brochure} other {# extra free brochures}} as well.",
+      "rewardCap": "Rewarded so far: {done} of {cap} sign-ups."
     },
     "title": "Profile",
     "subtitle": "These details are applied automatically to every new brochure.",

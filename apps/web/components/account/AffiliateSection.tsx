@@ -39,6 +39,13 @@ export function AffiliateSection() {
     <section className="flex flex-col gap-4 rounded-xl bg-card p-6 shadow-sm">
       <h2 className="text-xl">{t("title")}</h2>
       <p className="text-sm text-muted-foreground">{t("text")}</p>
+      {a && (a.reward_inviter > 0 || a.reward_invitee > 0) ? (
+        <p className="rounded-lg bg-neutral-50 p-3 text-sm">
+          {a.reward_inviter > 0 ? t(a.reward_after === "payment" ? "rewardInviterPaid" : "rewardInviter", { n: a.reward_inviter }) : null}{" "}
+          {a.reward_invitee > 0 ? t("rewardInvitee", { n: a.reward_invitee }) : null}{" "}
+          {a.reward_inviter > 0 && a.reward_cap > 0 ? t("rewardCap", { done: a.rewarded_signups, cap: a.reward_cap }) : null}
+        </p>
+      ) : null}
       {affiliate.isLoading ? (
         <Skeleton className="h-10 w-full" />
       ) : a?.code ? (

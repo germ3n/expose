@@ -39,7 +39,7 @@
 ## § 6 Vorschau, kostenloses Exposé und Einzelkauf
 
 1. Entwürfe können kostenlos erstellt und im Browser angesehen werden. Bis zur Freischaltung trägt die Vorschau ein Wasserzeichen; ein Download ist nicht möglich.
-2. Jedes Konto erhält einmalig [1] kostenloses Exposé. Ein Anspruch auf weitere kostenlose Exposés besteht nicht.
+2. Jedes Konto erhält einmalig [1] kostenloses Exposé. Ein Anspruch auf weitere kostenlose Exposés besteht nicht; das Empfehlungsprogramm (§ 18) bleibt unberührt.
 3. Beim Einzelkauf wird ein Exposé gegen den genannten Einmalpreis freigeschaltet. Nach der Freischaltung stehen Vorschau, PDF und HTML-Export ohne Wasserzeichen zur Verfügung.
 
 ## § 7 Abschluss eines Exposés mit dem ersten Download
@@ -116,7 +116,13 @@ Wir bemühen uns um eine möglichst unterbrechungsfreie Verfügbarkeit. Eine bes
 
 ## § 18 Empfehlungsprogramm
 
-[Regelung folgt, sobald Provision und Auszahlung feststehen. Bis dahin entfällt dieser Abschnitt.]
+1. Jeder Nutzer kann in seinem Profil einen persönlichen Empfehlungslink erstellen. Registriert sich eine andere Person über diesen Link erstmals bei uns, wird die Registrierung dem Empfehlenden zugeordnet.
+2. Soweit wir für Empfehlungen eine Prämie gewähren, besteht sie in zusätzlichen kostenlosen Exposés für den Empfehlenden und für die geworbene Person. Anzahl und Voraussetzung der Prämie sind im Profil unter „Empfehlungslink“ angegeben; maßgeblich sind die Angaben zum Zeitpunkt, in dem die Voraussetzung erfüllt wird. Je nach dortiger Angabe wird die Prämie gutgeschrieben, sobald die geworbene Person ihre E-Mail-Adresse bestätigt hat, oder erst, sobald sie erstmals eine kostenpflichtige Leistung bezahlt hat.
+3. Die Prämie wird je geworbener Person nur einmal gewährt. Die Zahl der Empfehlungen, für die ein Empfehlender eine Prämie erhält, kann begrenzt sein; die Grenze ist im Profil angegeben.
+4. Kostenlose Exposés aus dem Empfehlungsprogramm werden wie das kostenlose Exposé nach § 6 Abs. 2 eingelöst, verfallen nicht, solange das Konto besteht, und sind weder übertragbar noch in Geld auszahlbar.
+5. Eigenempfehlungen, Registrierungen mit Schein- oder Mehrfachkonten und andere Formen des Missbrauchs begründen keinen Anspruch auf eine Prämie. In solchen Fällen dürfen wir Prämien verweigern, bereits gutgeschriebene Exposés streichen und die betroffenen Konten sperren.
+6. Der Empfehlende erfährt nur die Anzahl der über seinen Link erfolgten Registrierungen und zahlenden Kunden, nicht deren Identität. Wer einen Empfehlungslink weitergibt, darf dies nur gegenüber Personen tun, die damit einverstanden sind; unverlangte Werbung (Spam) ist untersagt.
+7. Wir können das Empfehlungsprogramm jederzeit mit Wirkung für die Zukunft ändern oder beenden. Bereits gutgeschriebene Exposés bleiben erhalten.
 
 ## § 19 Änderungen dieser AGB
 

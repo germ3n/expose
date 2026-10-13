@@ -383,6 +383,14 @@ export interface Affiliate {
   link: string | null;
   signups: number;
   customers: number;
+  /** Referral rewards in free brochures (0 = none): per confirmed sign-up for the inviter / the new account. */
+  reward_inviter: number;
+  reward_invitee: number;
+  /** Granted once the invited account has confirmed its e-mail address, or only once it has paid. */
+  reward_after: "signup" | "payment";
+  /** How many sign-ups can earn the inviter a reward (0 = no cap) and how many already did. */
+  reward_cap: number;
+  rewarded_signups: number;
 }
 
 export type SupportTopic = "general" | "billing" | "technical" | "privacy" | "feedback";

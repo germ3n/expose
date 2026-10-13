@@ -133,6 +133,7 @@ def verify_email(db: Session, token: str) -> None:
         raise ApiError(400, "invalid_verification_token")
     if user.email_verified_at is None:
         user.email_verified_at = utcnow()
+        affiliate.grant_reward(db, user)  # a referred sign-up counts once the address is confirmed
         db.commit()
 
 
@@ -204,6 +205,8 @@ def login_or_create_oauth(
         db.add(OAuthIdentity(user_id=user.id, provider=provider, provider_user_id=sub))
     if user.email_verified_at is None:
         user.email_verified_at = utcnow()
+    if created:
+        affiliate.grant_reward(db, user)  # the provider has confirmed the address already
     token = create_session(db, user, user_agent)
     db.commit()
     if created:

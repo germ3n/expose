@@ -16,7 +16,7 @@ from app.models import BrokerProfile, Expose, Invoice, Order, Plan, Subscription
 from app.repositories import billing as repo
 from app.repositories import users as users_repo
 from app.schemas import CheckoutOut, InvoiceOut, Money, PendingPlan, PlanOut, PlanPrices, PlanState
-from app.services import notify
+from app.services import affiliate, notify
 from app.services.invoice_pdf import render_invoice
 
 log = logging.getLogger("billing")
@@ -86,17 +86,22 @@ def consume_quota(db: Session, user_id: str, now: datetime | None = None) -> boo
     return True
 
 
+def free_allowance(user: User) -> int:
+    """Free exposés this account may ever use: the standard allowance plus what referrals earned it."""
+    return get_settings().free_exposes_per_user + (user.free_exposes_bonus or 0)
+
+
 def free_remaining(db: Session, user_id: str) -> int:
     """Lifetime free exposés left (not tied to a plan)."""
     user = db.get(User, user_id)
     if user is None:
         return 0
-    return max(get_settings().free_exposes_per_user - (user.free_exposes_used or 0), 0)
+    return max(free_allowance(user) - (user.free_exposes_used or 0), 0)
 
 
 def consume_free(db: Session, user_id: str) -> bool:
     user = db.get(User, user_id, with_for_update=True)
-    if user is None or (user.free_exposes_used or 0) >= get_settings().free_exposes_per_user:
+    if user is None or (user.free_exposes_used or 0) >= free_allowance(user):
         return False
     user.free_exposes_used = (user.free_exposes_used or 0) + 1
     return True
@@ -412,8 +417,10 @@ def _on_checkout(db: Session, sess: dict) -> None:
                       amount=sess.get("amount_subtotal") or get_settings().expose_price_cents)
         db.add(order)
     if order.status != "paid":
-        notify.payment_succeeded(db, users_repo.get(db, expose.user_id), "Single exposé", order.amount,
-                                 sess.get("currency") or order.currency)
+        buyer = users_repo.get(db, expose.user_id)
+        notify.payment_succeeded(db, buyer, "Single exposé", order.amount, sess.get("currency") or order.currency)
+        if buyer is not None and sess.get("payment_status") == "paid":
+            affiliate.grant_reward(db, buyer, paid=True)  # a referred account became a paying customer
     order.status = "paid"
     if expose.status == "draft":
         expose.status = "purchased"
@@ -482,6 +489,8 @@ def _on_invoice_paid(db: Session, inv: dict) -> None:
     # the invoice of a single exposé ("manual") was already reported by its checkout
     if gross > 0 and (inv.get("billing_reason") or "").startswith("subscription"):
         notify.payment_succeeded(db, user, "Subscription", net, row.currency)
+    if gross > 0 and user is not None:
+        affiliate.grant_reward(db, user, paid=True)  # a referred account became a paying customer
 
 
 # ---- dev only: simulate a completed fake checkout ---------------------------------------------------------

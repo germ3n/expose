@@ -365,7 +365,7 @@ export async function handleMock(req: Request, segs: string[]): Promise<Response
   if (route === "GET /affiliate" || route === "POST /affiliate") {
     if (method === "POST" && !mockAffiliate.has(user.id)) mockAffiliate.set(user.id, newId().replace(/-/g, "").slice(0, 8).toUpperCase());
     const code = mockAffiliate.get(user.id) ?? null;
-    return json({ code, link: code ? `/?ref=${code}` : null, signups: 0, customers: 0 });
+    return json({ code, link: code ? `/?ref=${code}` : null, signups: 0, customers: 0, reward_inviter: 0, reward_invitee: 0, reward_after: "signup", reward_cap: 0, rewarded_signups: 0 });
   }
 
   // ---------- profile

@@ -39,7 +39,7 @@
 ## § 6 Preview, free brochure and single purchase
 
 1. Drafts can be created free of charge and viewed in the browser. Until unlocked, the preview carries a watermark; a download is not possible.
-2. Each account receives [1] free brochure once. There is no entitlement to further free brochures.
+2. Each account receives [1] free brochure once. There is no entitlement to further free brochures; the referral programme (§ 18) remains unaffected.
 3. With a single purchase, one brochure is unlocked for the stated one-off price. Once unlocked, the preview, the PDF and the HTML export are available without a watermark.
 
 ## § 7 Brochure becomes final with the first download
@@ -116,7 +116,13 @@ We aim for availability that is as uninterrupted as possible. No specific availa
 
 ## § 18 Referral programme
 
-[To follow once commission and payout are decided. Until then this section is omitted.]
+1. Every user can create a personal referral link in their profile. If another person registers with us for the first time through this link, the registration is attributed to the referrer.
+2. Where we grant a reward for referrals, it consists of additional free brochures for the referrer and for the referred person. The number and the condition of the reward are stated in the profile under "Referral link"; the details shown at the time the condition is met apply. Depending on what is stated there, the reward is credited once the referred person has confirmed their e-mail address, or only once they have paid for a chargeable service for the first time.
+3. The reward is granted only once per referred person. The number of referrals for which a referrer receives a reward may be limited; the limit is stated in the profile.
+4. Free brochures from the referral programme are redeemed like the free brochure under § 6 (2), do not expire while the account exists, and are neither transferable nor payable in cash.
+5. Self-referrals, registrations with sham or multiple accounts and other forms of abuse give no entitlement to a reward. In such cases we may refuse rewards, cancel brochures already credited and suspend the accounts concerned.
+6. The referrer learns only the number of registrations and paying customers that came through their link, not their identity. Anyone passing on a referral link may do so only to people who agree to it; unsolicited advertising (spam) is prohibited.
+7. We may change or end the referral programme at any time with effect for the future. Brochures already credited remain.
 
 ## § 19 Changes to these terms
 
