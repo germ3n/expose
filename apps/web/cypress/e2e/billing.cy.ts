@@ -4,6 +4,7 @@ const buy = t.wizard.review.buy;
 type Me = { free_exposes_remaining: number; plan: { name: string; quota_total: number; quota_used: number } | null };
 const me = () => cy.api<Me>("GET", "/api/auth/me");
 
+
 describe("paying", () => {
   beforeEach(() => cy.declineCookies());
 
@@ -15,8 +16,7 @@ describe("paying", () => {
     cy.createExpose().then(({ id }) => {
       cy.visit(`/en/wizard/${id}/6`);
       cy.contains("button", buy.pay).should("be.enabled").click();
-      // local stack: the stand-in confirms by itself. Deployment: pay on Stripe's page with the test card.
-      cy.payOnStripe();
+      cy.passCheckout();
       cy.location("search", { timeout: 90000 }).should("contain", "checkout=success");
       // the payment arrives by webhook, which can be a moment after the browser is back
       until(() => cy.api<{ status: string; can_download: boolean }>("GET", `/api/exposes/${id}`), (e) => e.status === "purchased").its("can_download").should("eq", true);
@@ -46,7 +46,7 @@ describe("paying", () => {
     cy.signUp();
     cy.visit("/en/billing");
     cy.contains("button", t.billing.subscribe).first().click();
-    cy.payOnStripe();
+    cy.passCheckout();
     cy.location("pathname", { timeout: 90000 }).should("contain", "/billing");
     until(me, (user) => user.plan !== null, 120).then((user) => {
       expect(user.plan?.quota_used).to.eq(0);

@@ -8,10 +8,18 @@ Cypress.on("uncaught:exception", (err) => !/hydrat|Minified React error #4(18|23
 beforeEach(() => {
   cy.env(["E2E_TEST_TOKEN"], { log: false }).then(({ E2E_TEST_TOKEN }) => {
     if (!E2E_TEST_TOKEN) return;
-    cy.intercept({ url: "/api/**", middleware: true }, (req) => {
+    // our own API only: the token must never be attached to a request to someone else's server
+    cy.intercept({ url: `${new URL(Cypress.config("baseUrl") as string).origin}/api/**`, middleware: true }, (req) => {
       req.headers["x-e2e-token"] = E2E_TEST_TOKEN as string;
     });
   });
+});
+
+// The bot-check widget is kept out of the test browser: its challenge crashes the Electron renderer, and it cannot
+// be solved by a script anyway. The form then submits without a captcha token, which the API accepts from a request
+// that carries the test token.
+beforeEach(() => {
+  cy.intercept("https://challenges.cloudflare.com/**", (req) => req.destroy());
 });
 
 // Leave nothing behind: the accounts of this spec go, with their brochures and files.

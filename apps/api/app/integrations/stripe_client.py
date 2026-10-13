@@ -201,6 +201,15 @@ class RealStripeGateway(StripeGateway):
     def invoice_pdf_url(self, invoice_id: str) -> str | None:
         return stripe.Invoice.retrieve(invoice_id, api_key=self.key).get("invoice_pdf")
 
+    def checkout_meta(self, session_id: str) -> dict | None:
+        """What a checkout session was opened for, in the shape the fake gateway keeps (end-to-end tests only)."""
+        try:
+            sess = stripe.checkout.Session.retrieve(session_id, api_key=self.key)
+        except stripe.InvalidRequestError:
+            return None
+        return {**dict(sess.get("metadata") or {}), "mode": sess["mode"], "customer": sess.get("customer"),
+                "success_url": sess.get("success_url")}
+
     def schedule_subscription_change(self, *, subscription_id, user_id, price_id, plan, interval) -> None:
         try:
             current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
@@ -254,6 +263,9 @@ class FakeStripeGateway(StripeGateway):
 
     def delete_customer(self, customer_id: str) -> None:
         self.deleted_customers.append(customer_id)
+
+    def checkout_meta(self, session_id: str) -> dict | None:
+        return self.sessions.get(session_id)
 
     def _session(self, meta: dict) -> CheckoutSession:
         sid = f"cs_fake_{uuid.uuid4().hex[:20]}"

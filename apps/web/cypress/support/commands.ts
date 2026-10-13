@@ -51,8 +51,12 @@ declare global {
       waitForJob(jobId: string): Chainable<void>;
       /** Path of the newest downloaded file with this extension (waits for the download to land). */
       downloaded(ext: string): Chainable<string>;
-      /** On Stripe's hosted checkout: pays with the test card. Does nothing with the local stand-in. */
-      payOnStripe(): Chainable<void>;
+      /**
+       * After a click on a pay button. Against a deployment the browser has to arrive on Stripe's hosted checkout
+       * with a sandbox session; that page cannot be driven by a test browser, so the session is then settled
+       * through the test endpoint and the browser sent to where Stripe would send it.
+       */
+      passCheckout(): Chainable<void>;
       /** Free brochures on top of the one every account has. */
       grantFreeExposes(email: string, n: number): Chainable<void>;
     }
@@ -164,24 +168,11 @@ Cypress.Commands.add("downloaded", (ext: string) => {
   return attempt(60);
 });
 
-Cypress.Commands.add("payOnStripe", () => {
-  if (Cypress.expose("stripe") !== "real") return;
-  cy.origin("https://checkout.stripe.com", () => {
-    const fill = (selector: string, value: string) =>
-      cy.get("body").then(($body) => {
-        if ($body.find(selector).length) cy.get(selector).first().clear().type(value);
-      });
-    cy.get("#cardNumber", { timeout: 60000 }).type("4242424242424242");
-    cy.get("#cardExpiry").type("1234");
-    cy.get("#cardCvc").type("123");
-    // which of these exist depends on the Checkout settings of the Stripe account
-    fill("#billingName", "E2E Test");
-    fill("#billingAddressLine1", "Musterstraße 1");
-    fill("#billingPostalCode", "10115");
-    fill("#billingLocality", "Berlin");
-    cy.get("body").then(($body) => {
-      if ($body.find("#termsOfServiceConsentCheckbox").length) cy.get("#termsOfServiceConsentCheckbox").check({ force: true });
-    });
-    cy.get("[data-testid='hosted-payment-submit-button']").click();
+Cypress.Commands.add("passCheckout", () => {
+  if (Cypress.expose("stripe") !== "real") return; // the local stand-in confirms the payment and redirects by itself
+  cy.origin("https://checkout.stripe.com", () =>
+    cy.location("pathname", { timeout: 60000 }).should("match", /^\/c\/pay\/cs_test_/).then((pathname) => pathname.split("/")[3]),
+  ).then((sessionId) => {
+    cy.api<{ path: string }>("POST", "/api/e2e/complete-checkout", { session_id: sessionId }).then(({ path }) => cy.visit(path));
   });
 });

@@ -43,7 +43,6 @@ export default defineConfig({
     },
     // read in the specs with cy.env(); sent as X-E2E-Token so the API lifts the bot check and sign-up limits
     env: { E2E_TEST_TOKEN: process.env.E2E_TEST_TOKEN ?? "" },
-    chromeWebSecurity: false, // the Stripe checkout frames its card fields
 
     setupNodeEvents(on) {
       on("task", {

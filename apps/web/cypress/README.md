@@ -25,17 +25,21 @@ E2E_TEST_TOKEN=<token> CYPRESS_BASE_URL=https://homepage.gs npm run e2e:live
 One-time setup: add `E2E_TEST_TOKEN = "<long random string>"` to `app_secrets` in `terraform.tfvars` and deploy.
 With that secret set, the API (see `apps/api/app/e2e.py`):
 
-- lifts the bot check, the sign-up limit and the auth rate limit for requests that carry the token,
+- lifts the bot check (the tests also keep the Turnstile widget out of the browser), the sign-up limit and the auth rate limit for requests that carry the token,
 - keeps mails to `@e2e.example.com` addresses instead of sending them, and lets the tests read the link,
-- offers `/api/e2e/*` (mail link, free brochures, delete test accounts), which only accept those addresses,
-- sends no Telegram or support-inbox messages for them.
+- offers `/api/e2e/*` (mail link, free brochures, settle a sandbox checkout, delete test accounts), which only
+  accept those addresses,
+- prefixes Telegram messages about them with `[e2e test]` and sends nothing to the support inbox.
 
 Without the secret all of this answers 404, and a live Stripe key switches it off regardless. **Remove the
 secret before real customers sign up.** Each spec deletes the accounts it created; Stripe sandbox customers and
 invoices of the payment tests stay. A run costs a few AI calls (one PDF import, one generated text).
 
-The payment tests fill in Stripe's hosted checkout page with the test card `4242…`; which fields that page shows
-depends on the Stripe account, see `payOnStripe` in `support/commands.ts` if it stops at one. The example
+The payment tests open a real sandbox checkout session and arrive on Stripe's hosted page, but that page does not
+load in an automated browser (Stripe's bot protection). The session is therefore settled through
+`/api/e2e/complete-checkout`, which feeds in what Stripe's webhooks would send; from there on (paid brochure,
+invoice, plan allowance) everything is the deployed code. Not covered: Stripe's page itself and the delivery and
+signature of the real webhooks. The example
 generator is meant for the local stack (a deployment limits new brochures per account and hour).
 
 ## What is covered

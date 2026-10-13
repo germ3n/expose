@@ -78,3 +78,41 @@ def test_the_token_lifts_the_signup_limit(client, e2e_on, monkeypatch):
     finally:
         monkeypatch.setenv("SIGNUP_MAX_PER_IP", "0")
         get_settings.cache_clear()
+
+
+def test_a_test_accounts_checkout_can_be_settled_without_the_payment_page(client, e2e_on):
+    from tests.conftest import DE_FULL, confirm_email, create_expose
+
+    client.post("/api/auth/register", json={**REG, "email": TEST})
+    confirm_email(TEST)
+    expose = create_expose(client, DE_FULL)
+    session_id = client.post(f"/api/exposes/{expose['id']}/checkout").json()["url"].rsplit("/", 1)[1]
+
+    assert client.post("/api/e2e/complete-checkout", json={"session_id": session_id}).status_code == 404  # no token
+    r = client.post("/api/e2e/complete-checkout", json={"session_id": session_id}, headers=TOKEN)
+    assert r.status_code == 200 and "checkout=success" in r.json()["path"]
+    assert client.get(f"/api/exposes/{expose['id']}").json()["status"] == "purchased"
+    assert len(client.get("/api/billing/invoices").json()) == 1
+    unknown = client.post("/api/e2e/complete-checkout", json={"session_id": "cs_fake_nope"}, headers=TOKEN)
+    assert unknown.status_code == 404
+
+
+def test_a_customers_checkout_cannot_be_settled_this_way(client, e2e_on):
+    from tests.conftest import DE_FULL, create_expose, register
+
+    register(client, email="anna@example.com")
+    expose = create_expose(client, DE_FULL)
+    session_id = client.post(f"/api/exposes/{expose['id']}/checkout").json()["url"].rsplit("/", 1)[1]
+    r = client.post("/api/e2e/complete-checkout", json={"session_id": session_id}, headers=TOKEN)
+    assert (r.status_code, r.json()["error"]["code"]) == (422, "not_a_test_address")
+    assert client.get(f"/api/exposes/{expose['id']}").json()["status"] == "draft"
+
+
+def test_operator_messages_about_test_accounts_are_tagged(client, e2e_on):
+    from app.integrations.registry import get_integrations
+
+    client.post("/api/auth/register", json={**REG, "email": TEST})
+    client.post("/api/auth/logout")
+    client.post("/api/auth/register", json={**REG, "email": "anna@example.com"})
+    first, second = get_integrations().notifier.outbox
+    assert first.startswith("[e2e test] ") and not second.startswith("[e2e test]")

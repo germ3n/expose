@@ -3,7 +3,8 @@
 Everything here is dead unless `E2E_TEST_TOKEN` is set, and switches itself off again when Stripe runs with a live
 key. A request that carries the token in `X-E2E-Token` skips the bot check and the per-address limits; the
 `/api/e2e/*` endpoints additionally only ever touch accounts on `E2E_EMAIL_DOMAIN`, never a customer's. Mails to that
-domain are not sent but kept (latest one per address) so a test can follow the link in them.
+domain are not sent but kept (latest one per address) so a test can follow the link in them. Operator notifications
+about such accounts are prefixed with "[e2e test]".
 """
 import hashlib
 import hmac

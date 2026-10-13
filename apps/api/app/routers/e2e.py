@@ -1,6 +1,7 @@
 """Test-only endpoints, see app/e2e.py. They answer 404 unless the test token is configured and presented."""
 import re
 from typing import Literal
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
@@ -10,8 +11,10 @@ from sqlalchemy.orm import Session
 from app import e2e
 from app.db import get_db
 from app.errors import ApiError
+from app.integrations.registry import get_integrations
 from app.models import User
-from app.services import cleanup
+from app.repositories import users as users_repo
+from app.services import billing, cleanup
 
 
 def _guard() -> None:
@@ -74,3 +77,24 @@ def delete_accounts(body: DeleteAccountsIn, db: Session = Depends(get_db)):
             deleted += 1
         e2e.forget_mail(email)
     return {"deleted": deleted}
+
+
+class CompleteCheckoutIn(BaseModel):
+    session_id: str = Field(max_length=255)
+
+
+@router.post("/complete-checkout")
+def complete_checkout(body: CompleteCheckoutIn, db: Session = Depends(get_db)):
+    """Marks a test account's open checkout session as paid, the way Stripe's webhooks would (its hosted payment
+    page cannot be driven by a test browser). Returns the path Stripe would send the browser back to."""
+    gateway = get_integrations().stripe
+    if not gateway.is_fake and not body.session_id.startswith("cs_test_"):
+        raise ApiError(422, "not_a_sandbox_session")
+    meta = gateway.checkout_meta(body.session_id)
+    if meta is None or not meta.get("user_id"):
+        raise ApiError(404, "checkout_session_not_found")
+    buyer = users_repo.get(db, meta["user_id"])
+    if buyer is None or not e2e.is_test_email(buyer.email):
+        raise ApiError(422, "not_a_test_address")
+    back = urlsplit(billing.settle_checkout(db, body.session_id, meta))
+    return {"path": back.path + (f"?{back.query}" if back.query else "")}

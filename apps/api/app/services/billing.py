@@ -495,10 +495,15 @@ def _on_invoice_paid(db: Session, inv: dict) -> None:
 
 # ---- dev only: simulate a completed fake checkout ---------------------------------------------------------
 def complete_fake_checkout(db: Session, session_id: str) -> str:
-    gw = get_integrations().stripe
-    meta = getattr(gw, "sessions", {}).get(session_id)
+    meta = getattr(get_integrations().stripe, "sessions", {}).get(session_id)
     if meta is None:
         raise ApiError(404, "checkout_session_not_found")
+    return settle_checkout(db, session_id, meta)
+
+
+def settle_checkout(db: Session, session_id: str, meta: dict) -> str:
+    """Treats a checkout session as paid by feeding in the events Stripe would send; returns its success URL.
+    Used by the fake gateway and by the end-to-end tests against a sandbox (routers/e2e.py), never for customers."""
     now = utcnow()
     eid = lambda: f"evt_fake_{uuid.uuid4().hex[:16]}"  # noqa: E731
     cust = meta["customer"]
