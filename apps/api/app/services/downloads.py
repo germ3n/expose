@@ -11,7 +11,7 @@ from app.models import Expose, ExposeFile, User
 from app.repositories import exposes as repo
 from app.schemas import HtmlExportOut, PreviewOut, RenderOut
 from app.security import make_render_token
-from app.services import billing, regions
+from app.services import billing, deck_svc, regions
 from app.services import exposes as expose_service
 
 
@@ -36,9 +36,13 @@ def render_data(db: Session, e: Expose, token: str) -> RenderOut:
     )
 
 
+def _is_deck(e: Expose) -> bool:
+    return "slides" in (e.data or {})
+
+
 def _render_pdf(db: Session, e: Expose) -> bytes:
     token = make_render_token(e.id)
-    payload = render_data(db, e, token).model_dump(mode="json")
+    payload = deck_svc.render_data(e, watermark=False) if _is_deck(e) else render_data(db, e, token).model_dump(mode="json")
     pdf = get_integrations().pdf.render(expose_id=e.id, token=token, payload=payload)
     if not pdf.startswith(b"%PDF"):
         raise ApiError(500, "render_failed")
@@ -69,7 +73,7 @@ def download(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
             via_free = True
         else:
             raise ApiError(402, "payment_required")
-    missing = regions.missing_required(e.data or {}, e.region)
+    missing = deck_svc.missing_required(deck_svc.get_deck(e)) if _is_deck(e) else regions.missing_required(e.data or {}, e.region)
     if missing:
         raise ApiError(422, "missing_required_fields", fields={k: "required" for k in missing})
 

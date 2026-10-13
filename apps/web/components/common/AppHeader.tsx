@@ -65,7 +65,7 @@ export function AppHeader() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <LinkButton href="/wizard/new" size="default" className="hidden sm:inline-flex">
+          <LinkButton href="/deck/new" size="default" className="hidden sm:inline-flex">
             {t("createExpose")}
           </LinkButton>
           <LocaleSwitcher />
@@ -88,7 +88,7 @@ export function AppHeader() {
                   {t(l.key)}
                 </DropdownMenuItem>
               ))}
-              <DropdownMenuItem onClick={() => router.push("/wizard/new")} className="sm:hidden">
+              <DropdownMenuItem onClick={() => router.push("/deck/new")} className="sm:hidden">
                 {t("createExpose")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={logout}>

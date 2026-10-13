@@ -33,7 +33,7 @@
     "forgotTitle": "Passwort vergessen",
     "resetTitle": "Neues Passwort",
     "verifyTitle": "E-Mail bestätigen",
-    "dashboardTitle": "Meine Exposés",
+    "dashboardTitle": "Meine Pitchdecks",
     "profileTitle": "Profil",
     "billingTitle": "Abo und Rechnungen",
     "examplesTitle": "Beispiel-Exposés",
@@ -60,12 +60,12 @@
     "pricing": "Preise",
     "faq": "FAQ",
     "login": "Anmelden",
-    "cta": "Jetzt Exposé erstellen",
+    "cta": "Pitchdeck erstellen",
     "ctaShort": "Jetzt starten",
     "dashboard": "Dashboard",
     "profile": "Profil",
     "billing": "Abo & Rechnungen",
-    "createExpose": "Jetzt Exposé erstellen",
+    "createExpose": "Pitchdeck erstellen",
     "account": "Konto",
     "logout": "Abmelden"
   },
@@ -156,6 +156,107 @@
     "previous": "Vorherige Seite",
     "next": "Nächste Seite"
   },
+  "deck": {
+    "start": {
+      "title": "Erstellen wir Ihr Pitchdeck",
+      "subtitle": "Starten Sie mit einer kurzen Beschreibung, einem bestehenden Dokument oder einem leeren Deck.",
+      "describe": "Beschreiben",
+      "paste": "Dokument einfügen",
+      "blank": "Leer starten",
+      "briefPlaceholder": "z. B. Wir automatisieren die Rechnungsstellung für kleine Unternehmen. Kunden verbinden Bank und Tools, wir erstellen und versenden Rechnungen und gleichen Zahlungen ab. 480.000 $ ARR, 20 % MoM, 2 Mio. $ Finanzierung.",
+      "docPlaceholder": "Fügen Sie hier Ihren One-Pager, Businessplan oder bestehenden Deck-Text ein.",
+      "upload": "PDF hochladen (One-Pager, Businessplan oder Deck)",
+      "generate": "Deck erstellen",
+      "build": "Daraus erstellen",
+      "blankCta": "Mit leerem Deck starten"
+    },
+    "editor": {
+      "headline": "Überschrift",
+      "headlinePh": "Die Kernaussage dieser Folie",
+      "subhead": "Unterzeile",
+      "subheadPh": "Eine ergänzende Zeile (optional)",
+      "tagline": "Slogan",
+      "taglinePh": "Ihr Einzeiler",
+      "bullets": "Stichpunkte",
+      "addBullet": "Stichpunkt hinzufügen",
+      "metrics": "Kennzahlen",
+      "addMetric": "Kennzahl hinzufügen",
+      "remove": "Entfernen",
+      "aiTitle": "Diese Folie mit KI erstellen",
+      "aiPlaceholder": "Ein paar Notizen für diese Folie – den Rest schreibt die KI.",
+      "draft": "Erstellen"
+    },
+    "wizard": {
+      "company": "Firmenname",
+      "saving": "Speichern",
+      "saved": "Gespeichert",
+      "theme": "Theme",
+      "download": "PDF herunterladen",
+      "creating": "Ihr Deck wird erstellt …",
+      "loadError": "Dieses Deck konnte nicht geladen werden.",
+      "genError": "Das Deck konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+      "uploadError": "Diese Datei konnte nicht gelesen werden. Versuchen Sie ein text-basiertes PDF oder fügen Sie den Text ein.",
+      "notReady": "Das Deck ist noch nicht bereit zum Download – füllen Sie den Firmennamen und die Kernfolien aus.",
+      "slides": "Folien",
+      "progress": "{n} von {total} Folien ausgefüllt",
+      "slideOf": "Folie {n} von {total}",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "preview": "Live-Vorschau",
+      "filled": "Fertig",
+      "empty": "Offen"
+    },
+    "slides": {
+      "cover": {
+        "label": "Titel",
+        "brief": "Firmenname, Slogan und der eine Satz, der sagt, was Sie tun."
+      },
+      "problem": {
+        "label": "Problem",
+        "brief": "Das Problem, das Sie lösen, wer es spürt und warum es jetzt zählt."
+      },
+      "solution": {
+        "label": "Lösung",
+        "brief": "Ihre Antwort auf dieses Problem, in klaren Worten."
+      },
+      "product": {
+        "label": "Produkt",
+        "brief": "Wie es funktioniert und wie sich die Nutzung anfühlt."
+      },
+      "market": {
+        "label": "Markt",
+        "brief": "Wie groß die Chance ist und wen genau Sie bedienen."
+      },
+      "business_model": {
+        "label": "Geschäftsmodell",
+        "brief": "Wie Sie Geld verdienen und was ein Kunde wert ist."
+      },
+      "traction": {
+        "label": "Traktion",
+        "brief": "Belege, dass es funktioniert: Umsatz, Nutzer, Wachstum, Meilensteine."
+      },
+      "competition": {
+        "label": "Wettbewerb",
+        "brief": "Die Alternativen und warum Sie gegen sie gewinnen."
+      },
+      "gtm": {
+        "label": "Go-to-Market",
+        "brief": "Wie Sie Kunden gewinnen und halten."
+      },
+      "team": {
+        "label": "Team",
+        "brief": "Die Gründer und warum dieses Team gewinnt."
+      },
+      "financials": {
+        "label": "Finanzen",
+        "brief": "Wohin sich die Zahlen in den nächsten Jahren entwickeln und die wichtigsten Annahmen."
+      },
+      "ask": {
+        "label": "Der Ask",
+        "brief": "Wie viel Sie aufnehmen, wofür, und wie man Sie erreicht."
+      }
+    }
+  },
   "auth": {
     "side": {
       "title": "Ihr nächstes Exposé ist in Minuten fertig.",
@@ -221,11 +322,11 @@
     }
   },
   "dashboard": {
-    "title": "Meine Exposés",
-    "subtitle": "Alle Entwürfe und fertigen Exposés an einem Ort.",
-    "new": "Neues Exposé",
-    "emptyTitle": "Noch kein Exposé",
-    "emptyText": "Laden Sie eine PDF mit Objektdaten hoch und sehen Sie in wenigen Minuten Ihr erstes Exposé.",
+    "title": "Meine Pitchdecks",
+    "subtitle": "Alle Pitchdecks an einem Ort.",
+    "new": "Neues Pitchdeck",
+    "emptyTitle": "Noch kein Pitchdeck",
+    "emptyText": "Beschreiben Sie Ihr Unternehmen und erhalten Sie in Minuten ein vollständiges Investoren-Pitchdeck.",
     "untitled": "Ohne Titel",
     "noCover": "Kein Titelbild",
     "locked": "Gesperrt",
@@ -288,7 +389,7 @@
   "pricing": {
     "eyebrow": "Preise",
     "title": "Zahlen Sie nur, wenn Sie zufrieden sind.",
-    "subtitle": "Ihr erstes Exposé ist inklusive PDF kostenlos. Danach sehen Sie jedes Exposé kostenlos in der Live-Vorschau und zahlen erst beim Download.",
+    "subtitle": "Ihr erstes Deck ist kostenlos. Danach sehen Sie jedes Deck kostenlos in der Vorschau und zahlen erst beim Export.",
     "monthly": "Monatlich",
     "yearly": "Jährlich",
     "yearlyHint": "Bei jährlicher Zahlung 2 Monate gratis",
@@ -296,12 +397,12 @@
     "tbd": "TBD",
     "perMonth": "netto / Monat",
     "perYear": "netto / Jahr",
-    "perExpose": "Ca. {price} pro Exposé",
-    "perExpose": "Ca. {price} pro Exposé",
-    "perExposeTbd": "Preis pro Exposé: TBD",
-    "quotaTbd": "TBD Exposés pro Monat",
-    "quota": "{n} Exposés pro Monat",
-    "expiresNote": "Nicht genutzte Exposés verfallen am Monatsende",
+    "perExpose": "Ca. {price} pro Deck",
+    "perExpose": "Ca. {price} pro Deck",
+    "perExposeTbd": "Preis pro Deck: TBD",
+    "quotaTbd": "TBD Decks pro Monat",
+    "quota": "{n} Decks pro Monat",
+    "expiresNote": "Nicht genutzte Decks verfallen am Monatsende",
     "storageSub": "Dauerhafte Speicherung, solange das Abo aktiv ist",
     "featuresCommon": "Lageanalyse, KI-Texte, DE / EN / ES, Hausstil",
     "recommended": "Empfohlen",
@@ -311,14 +412,14 @@
     "below3": "Rechnung mit ausgewiesener MwSt.",
     "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt.",
     "single": {
-      "name": "Einzel-Exposé",
-      "audience": "Für gelegentliche Vermarktung",
-      "note": "netto pro Exposé",
-      "per": "Erstes Exposé kostenlos, danach Bezahlung beim Download",
+      "name": "Einzel-Deck",
+      "audience": "Für gelegentliche Pitches",
+      "note": "netto pro Deck",
+      "per": "Erstes Deck kostenlos, danach Bezahlung beim Export",
       "f1": "Speicherung bis 6 Monate Inaktivität",
       "f2": "1 Nutzer",
       "f3": "Kein Abo, keine Bindung",
-      "cta": "Exposé erstellen"
+      "cta": "Deck erstellen"
     },
     "plans": {
       "starter": { "name": "Starter",
@@ -1013,18 +1114,18 @@
   },
   "landing": {
     "hero": {
-      "eyebrow": "Für Immobilienmakler",
-      "title": "Aus Ihren Eckdaten wird in 10 Minuten ein Immobilien-Exposé, das verkauft.",
-      "subtitle": "Immobilien-Exposé erstellen ohne Layout-Arbeit: Laden Sie einfach Ihre PDF mit den Objektdaten hoch. %brand% liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
-      "ctaPrimary": "Jetzt Exposé erstellen",
+      "eyebrow": "Für Gründer",
+      "title": "Von einem Satz zum investorenfertigen Pitchdeck – in Minuten.",
+      "subtitle": "Beschreiben Sie Ihr Unternehmen oder fügen Sie ein bestehendes Dokument ein. %brand% schreibt jede Folie – Problem, Markt, Traktion, der Ask – und gestaltet ein klares 12-Folien-Deck, das Sie bearbeiten und exportieren.",
+      "ctaPrimary": "Pitchdeck erstellen",
       "ctaSecondary": "Beispiele ansehen",
       "ctaSecondaryShort": "Beispiele",
-      "micro1": "Erstes Exposé inkl. PDF kostenlos",
+      "micro1": "Erstes Deck kostenlos",
       "micro2": "Keine Kreditkarte nötig",
       "micro3": "Sie zahlen erst, wenn Ihnen das Ergebnis gefällt",
-      "stageLabel": "Aus einer Daten-PDF wird ein gestaltetes Exposé",
-      "pdfName": "Objektdaten.pdf",
-      "pdfStatus": "Wird ausgelesen …",
+      "stageLabel": "Aus einer kurzen Beschreibung wird ein gestaltetes Pitchdeck",
+      "pdfName": "ihr-pitch.pdf",
+      "pdfStatus": "Wird erstellt …",
       "live": "Live-Vorschau"
     },
     "problem": {
@@ -1064,19 +1165,19 @@
       "eyebrow": "So funktioniert's",
       "title": "Drei Schritte. Kein Design-Wissen nötig.",
       "s1": {
-        "title": "PDF hochladen",
-        "text": "Laden Sie Ihre Objektdaten hoch. Wir lesen Preis, Fläche, Zimmer, Energieausweis und alles Weitere automatisch aus. Fehlendes ergänzen Sie mit wenigen Klicks."
+        "title": "Unternehmen beschreiben",
+        "text": "Schreiben Sie ein paar Zeilen oder fügen Sie ein One-Pager ein. Wir machen daraus ein vollständiges Investoren-Deck – jede Folie für Sie vorformuliert."
       },
       "s2": {
-        "title": "Anpassen & live ansehen",
-        "text": "Bilder hinzufügen, Stil wählen, Farben und Logo festlegen. Die Lage wird automatisch analysiert, die Texte schreibt die KI. Jede Änderung sehen Sie sofort in der Vorschau."
+        "title": "Bearbeiten und live ansehen",
+        "text": "Passen Sie jede Folie an, formulieren Sie sie mit KI neu, ergänzen Sie Ihre Kennzahlen und wählen Sie ein Theme. Jede Änderung sehen Sie sofort in der Vorschau."
       },
       "s3": {
-        "title": "Herunterladen",
-        "text": "Gefällt Ihnen das Ergebnis? Dann laden Sie Ihr Exposé als druckfertige PDF herunter."
+        "title": "Exportieren",
+        "text": "Zufrieden? Laden Sie ein sauberes 16:9-Deck als PDF herunter – fertig zum Versenden oder Präsentieren."
       },
-      "cta": "Jetzt Exposé erstellen",
-      "micro": "Der erste Entwurf ist kostenlos."
+      "cta": "Pitchdeck erstellen",
+      "micro": "Das erste Deck ist kostenlos."
     },
     "features": {
       "eyebrow": "Funktionen",
@@ -1131,9 +1232,9 @@
       }
     },
     "styles": {
-      "eyebrow": "Stile",
-      "title": "Finden Sie Ihren Stil.",
-      "lead": "Jedes Exposé bekommt sein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihre Immobilie zusammengestellt.",
+      "eyebrow": "Themes",
+      "title": "Wählen Sie ein Theme, das Ihnen gefällt.",
+      "lead": "Vier klare Themes, mit einem Klick auf Ihr ganzes Deck angewendet. Jederzeit änderbar – Ihre Inhalte bleiben erhalten.",
       "sampleNote": "Musterobjekt mit Beispieldaten.",
       "cta": "Mit diesem Design starten"
     },
@@ -1155,22 +1256,22 @@
     "faq": {
       "title": "Häufige Fragen",
       "items": {
-        "pay": { "q": "Muss ich vorher bezahlen?", "a": "Nein. Ihr erstes Exposé ist inklusive PDF-Download kostenlos. Danach erstellen Sie jedes Exposé kostenlos und sehen es vollständig in der Vorschau. Bezahlt wird erst beim Download." },
-        "pdf": { "q": "Welche PDFs kann ich hochladen?", "a": "Jede PDF mit Objektdaten, zum Beispiel Exporte aus Ihrer Maklersoftware. Sie können die Daten auch direkt eintippen." },
-        "wrong": { "q": "Was, wenn Daten falsch erkannt werden?", "a": "Alle Felder sind editierbar. Automatisch erkannte Werte sind markiert, damit Sie sie schnell prüfen können." },
-        "edit": { "q": "Kann ich das Exposé nach dem Kauf noch ändern?", "a": "Bis zum Download können Sie Ihr Exposé beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist es abgeschlossen und nicht mehr änderbar. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an." },
+        "pay": { "q": "Muss ich im Voraus bezahlen?", "a": "Nein. Ihr erstes Deck ist kostenlos, inklusive PDF-Export. Danach erstellen Sie jedes Deck kostenlos und zahlen erst beim Export." },
+        "pdf": { "q": "Kann ich von einem bestehenden Dokument starten?", "a": "Ja. Fügen Sie Ihren One-Pager, Businessplan oder ein altes Deck ein – wir holen heraus, was auf jede Folie gehört. Sie können Ihr Unternehmen auch einfach in wenigen Zeilen beschreiben." },
+        "wrong": { "q": "Wie viel kann ich bearbeiten?", "a": "Alles. Die KI schreibt einen ersten Entwurf jeder Folie; Sie können jede Überschrift, jeden Punkt und jede Kennzahl ändern, eine Folie aus eigenen Notizen neu formulieren oder alles selbst schreiben." },
+        "edit": { "q": "Kann ich das Deck nach dem Export noch ändern?", "a": "Bis zum Export können Sie es beliebig oft ändern. Nach dem Export ist das Deck final; über „Duplizieren“ starten Sie eine neue Version." },
         "address": { "q": "Muss die genaue Adresse im Exposé stehen?", "a": "Nein. Die Adresse wird für die Lageanalyse genutzt. Im Exposé können Sie sie ausblenden und nur Ort bzw. Stadtteil anzeigen." },
         "legal": { "q": "Sind die Pflichtangaben enthalten?", "a": "Ja. Energieausweis-Angaben und Provisionsangaben sind je nach Region fester Bestandteil. Das Tool markiert fehlende Pflichtangaben." },
-        "storage": { "q": "Wie lange werden meine Exposés gespeichert?", "a": "Abonnenten: dauerhaft. Endet das Abo, werden Exposés und Dateien einen Monat später gelöscht, vorher erinnern wir Sie per E-Mail. Einzelkäufer: Nach 6 Monaten ohne Anmeldung erinnern wir Sie per E-Mail, einen Monat später wird das Konto gelöscht, sofern Sie sich nicht anmelden." },
+        "storage": { "q": "Wie lange werden meine Decks gespeichert?", "a": "Abonnenten: dauerhaft. Endet das Abo, werden Decks und Dateien einen Monat später gelöscht. Einzel-Decks bleiben erhalten, solange Ihr Konto aktiv ist." },
         "cancel": { "q": "Kann ich mein Abo kündigen?", "a": "Ja, jederzeit. Die Kündigung verwalten Sie in Ihrem Konto." },
-        "invoice": { "q": "Gibt es eine Rechnung?", "a": "Ja, jede Zahlung erzeugt automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto." }
+        "invoice": { "q": "Erhalte ich eine Rechnung?", "a": "Ja, zu jeder Zahlung wird automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto erstellt." }
       }
     },
     "final": {
-      "title": "Ihr nächstes Objekt verdient ein besseres Exposé.",
+      "title": "Ihre nächste Runde verdient ein besseres Deck.",
       "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie das Ergebnis.",
-      "cta": "Jetzt Exposé erstellen",
-      "micro": "Keine Kreditkarte nötig · Erstes Exposé inkl. PDF kostenlos"
+      "cta": "Pitchdeck erstellen",
+      "micro": "Keine Kreditkarte nötig · Erstes Deck kostenlos"
     }
   },
   "showcase": {
@@ -1212,7 +1313,7 @@
   },
   "footer": {
     "support": "Support & Kontakt",
-    "tagline": "Professionelle Immobilien-Exposés in Minuten.",
+    "tagline": "Investorentaugliche Pitchdecks in Minuten.",
     "product": "Produkt",
     "features": "Funktionen",
     "legal": "Rechtliches",

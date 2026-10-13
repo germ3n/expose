@@ -33,7 +33,7 @@
     "forgotTitle": "Contraseña olvidada",
     "resetTitle": "Nueva contraseña",
     "verifyTitle": "Confirmar correo",
-    "dashboardTitle": "Mis dosieres",
+    "dashboardTitle": "Mis pitch decks",
     "profileTitle": "Perfil",
     "billingTitle": "Plan y facturas",
     "examplesTitle": "Dosieres de ejemplo",
@@ -60,12 +60,12 @@
     "pricing": "Precios",
     "faq": "Preguntas",
     "login": "Iniciar sesión",
-    "cta": "Crear dosier ahora",
+    "cta": "Crear un pitch deck",
     "ctaShort": "Empezar",
     "dashboard": "Panel",
     "profile": "Perfil",
     "billing": "Plan y facturas",
-    "createExpose": "Crear dosier ahora",
+    "createExpose": "Crear un pitch deck",
     "account": "Cuenta",
     "logout": "Cerrar sesión"
   },
@@ -156,6 +156,107 @@
     "previous": "Página anterior",
     "next": "Página siguiente"
   },
+  "deck": {
+    "start": {
+      "title": "Vamos a crear tu pitch deck",
+      "subtitle": "Empieza con una breve descripción, un documento existente o un deck en blanco.",
+      "describe": "Describir",
+      "paste": "Pegar un documento",
+      "blank": "Empezar en blanco",
+      "briefPlaceholder": "p. ej. Automatizamos la facturación para pequeñas empresas. Los clientes conectan su banco y herramientas, nosotros creamos y enviamos facturas y conciliamos pagos. 480.000 $ de ARR, 20 % MoM, buscando 2 M$.",
+      "docPlaceholder": "Pega aquí tu one-pager, plan de negocio o el texto de un deck existente.",
+      "upload": "Subir un PDF (one-pager, plan de negocio o deck)",
+      "generate": "Crear mi deck",
+      "build": "Crear a partir de esto",
+      "blankCta": "Empezar con un deck en blanco"
+    },
+    "editor": {
+      "headline": "Titular",
+      "headlinePh": "La idea principal de esta diapositiva",
+      "subhead": "Subtítulo",
+      "subheadPh": "Una línea de apoyo (opcional)",
+      "tagline": "Eslogan",
+      "taglinePh": "Tu frase",
+      "bullets": "Viñetas",
+      "addBullet": "Añadir viñeta",
+      "metrics": "Métricas",
+      "addMetric": "Añadir métrica",
+      "remove": "Eliminar",
+      "aiTitle": "Redactar esta diapositiva con IA",
+      "aiPlaceholder": "Unas notas para esta diapositiva: la IA escribe el resto.",
+      "draft": "Redactar"
+    },
+    "wizard": {
+      "company": "Nombre de la empresa",
+      "saving": "Guardando",
+      "saved": "Guardado",
+      "theme": "Tema",
+      "download": "Descargar PDF",
+      "creating": "Creando tu deck …",
+      "loadError": "No se pudo cargar este deck.",
+      "genError": "No se pudo generar el deck. Inténtalo de nuevo.",
+      "uploadError": "No pudimos leer ese archivo. Prueba con un PDF de texto o pega el texto.",
+      "notReady": "El deck aún no está listo para descargar: completa el nombre de la empresa y las diapositivas principales.",
+      "slides": "Diapositivas",
+      "progress": "{n} de {total} diapositivas completadas",
+      "slideOf": "Diapositiva {n} de {total}",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "preview": "Vista previa",
+      "filled": "Lista",
+      "empty": "Pendiente"
+    },
+    "slides": {
+      "cover": {
+        "label": "Portada",
+        "brief": "Nombre de la empresa, eslogan y la frase que dice qué haces."
+      },
+      "problem": {
+        "label": "Problema",
+        "brief": "El problema que resuelves, quién lo sufre y por qué importa ahora."
+      },
+      "solution": {
+        "label": "Solución",
+        "brief": "Tu respuesta a ese problema, en palabras claras."
+      },
+      "product": {
+        "label": "Producto",
+        "brief": "Cómo funciona y cómo es usarlo."
+      },
+      "market": {
+        "label": "Mercado",
+        "brief": "Qué tamaño tiene la oportunidad y a quién sirves exactamente."
+      },
+      "business_model": {
+        "label": "Modelo de negocio",
+        "brief": "Cómo ganas dinero y cuánto vale un cliente."
+      },
+      "traction": {
+        "label": "Tracción",
+        "brief": "Pruebas de que funciona: ingresos, usuarios, crecimiento, hitos."
+      },
+      "competition": {
+        "label": "Competencia",
+        "brief": "Las alternativas y por qué ganas frente a ellas."
+      },
+      "gtm": {
+        "label": "Go-to-market",
+        "brief": "Cómo llegas a los clientes y los retienes."
+      },
+      "team": {
+        "label": "Equipo",
+        "brief": "Los fundadores y por qué este equipo gana."
+      },
+      "financials": {
+        "label": "Finanzas",
+        "brief": "Hacia dónde van las cifras en los próximos años y las hipótesis clave."
+      },
+      "ask": {
+        "label": "La petición",
+        "brief": "Cuánto buscas, para qué, y cómo contactarte."
+      }
+    }
+  },
   "auth": {
     "side": {
       "title": "Su próximo dosier estará listo en minutos.",
@@ -221,11 +322,11 @@
     }
   },
   "dashboard": {
-    "title": "Mis dosieres",
-    "subtitle": "Todos los borradores y dosieres terminados en un solo lugar.",
-    "new": "Nuevo dosier",
-    "emptyTitle": "Aún no hay dosieres",
-    "emptyText": "Suba un PDF con los datos del inmueble y vea su primer dosier en pocos minutos.",
+    "title": "Mis pitch decks",
+    "subtitle": "Todos tus pitch decks en un solo lugar.",
+    "new": "Nuevo pitch deck",
+    "emptyTitle": "Aún no hay pitch decks",
+    "emptyText": "Describe tu empresa y obtén un pitch deck completo para inversores en minutos.",
     "untitled": "Sin título",
     "noCover": "Sin imagen de portada",
     "locked": "Bloqueado",
@@ -288,7 +389,7 @@
   "pricing": {
     "eyebrow": "Precios",
     "title": "Pague solo si está satisfecho.",
-    "subtitle": "Su primer dosier, con PDF incluido, es gratis. Después ve cada dosier gratis en la vista previa y solo paga al descargar.",
+    "subtitle": "Su primer deck es gratis. Después ve cada deck gratis en la vista previa y solo paga al exportar.",
     "monthly": "Mensual",
     "yearly": "Anual",
     "yearlyHint": "2 meses gratis con pago anual",
@@ -296,12 +397,12 @@
     "tbd": "TBD",
     "perMonth": "neto / mes",
     "perYear": "neto / año",
-    "perExpose": "Aprox. {price} por dosier",
-    "perExpose": "Aprox. {price} por dosier",
-    "perExposeTbd": "Precio por dosier: TBD",
-    "quotaTbd": "TBD dosieres al mes",
-    "quota": "{n} dosieres al mes",
-    "expiresNote": "Los dosieres no utilizados caducan a final de mes",
+    "perExpose": "Aprox. {price} por deck",
+    "perExpose": "Aprox. {price} por deck",
+    "perExposeTbd": "Precio por deck: TBD",
+    "quotaTbd": "TBD decks al mes",
+    "quota": "{n} decks al mes",
+    "expiresNote": "Los decks no utilizados caducan a final de mes",
     "storageSub": "Almacenamiento permanente mientras el plan esté activo",
     "featuresCommon": "Análisis de ubicación, textos con IA, DE / EN / ES, estilo propio",
     "recommended": "Recomendado",
@@ -311,14 +412,14 @@
     "below3": "Factura con IVA desglosado",
     "vatNote": "Todos los precios son netos, más {vat} % de IVA.",
     "single": {
-      "name": "Dosier individual",
-      "audience": "Para comercialización ocasional",
-      "note": "neto por dosier",
-      "per": "Primer dosier gratis, después pago al descargar",
+      "name": "Deck individual",
+      "audience": "Para pitches ocasionales",
+      "note": "neto por deck",
+      "per": "Primer deck gratis, después pago al exportar",
       "f1": "Almacenado hasta 6 meses de inactividad",
       "f2": "1 usuario",
       "f3": "Sin plan ni compromiso",
-      "cta": "Crear dosier"
+      "cta": "Crear deck"
     },
     "plans": {
       "starter": { "name": "Starter",
@@ -1013,18 +1114,18 @@
   },
   "landing": {
     "hero": {
-      "eyebrow": "Para agentes inmobiliarios",
-      "title": "De sus datos a un dosier que vende, en 10 minutos.",
-      "subtitle": "Suba simplemente su PDF con los datos del inmueble. %brand% lo lee todo, analiza la ubicación, redacta los textos y diseña un dosier de alta calidad con su imagen de marca. Verá cada paso en directo.",
-      "ctaPrimary": "Crear dosier ahora",
+      "eyebrow": "Para fundadores",
+      "title": "De una frase a un pitch deck listo para inversores, en minutos.",
+      "subtitle": "Describe tu empresa o pega un documento existente. %brand% redacta cada diapositiva —problema, mercado, tracción, la petición— y diseña un deck limpio de 12 diapositivas que puedes editar y exportar.",
+      "ctaPrimary": "Crear un pitch deck",
       "ctaSecondary": "Ver ejemplos",
       "ctaSecondaryShort": "Ejemplos",
-      "micro1": "Primer dosier con PDF gratis",
+      "micro1": "Primer deck gratis",
       "micro2": "Sin tarjeta de crédito",
       "micro3": "Solo paga cuando le guste el resultado",
-      "stageLabel": "Un PDF de datos se convierte en un dosier diseñado",
-      "pdfName": "Datos-inmueble.pdf",
-      "pdfStatus": "Leyendo …",
+      "stageLabel": "Una breve descripción se convierte en un pitch deck diseñado",
+      "pdfName": "tu-pitch.pdf",
+      "pdfStatus": "Redactando …",
       "live": "Vista previa en directo"
     },
     "problem": {
@@ -1064,19 +1165,19 @@
       "eyebrow": "Cómo funciona",
       "title": "Tres pasos. Sin conocimientos de diseño.",
       "s1": {
-        "title": "Subir PDF",
-        "text": "Suba los datos de su inmueble. Leemos precio, superficie, habitaciones, certificado energético y todo lo demás automáticamente. Lo que falte lo añade en unos clics."
+        "title": "Describe tu empresa",
+        "text": "Escribe unas líneas o pega un one-pager. Lo convertimos en un deck completo para inversores, con cada diapositiva redactada."
       },
       "s2": {
-        "title": "Ajustar y ver en directo",
-        "text": "Añada imágenes, elija el estilo, defina colores y logotipo. La ubicación se analiza automáticamente y la IA redacta los textos. Cada cambio se ve al instante en la vista previa."
+        "title": "Edita y mira en vivo",
+        "text": "Ajusta cualquier diapositiva, reescríbela con IA, añade tus métricas y elige un tema. Ves cada cambio al instante en la vista previa."
       },
       "s3": {
-        "title": "Descargar",
-        "text": "¿Le gusta el resultado? Entonces descargue su dosier como PDF listo para imprimir."
+        "title": "Exportar",
+        "text": "¿Satisfecho? Descarga un deck pulido en 16:9 como PDF, listo para enviar o presentar."
       },
-      "cta": "Crear dosier ahora",
-      "micro": "El primer borrador es gratis."
+      "cta": "Crear un pitch deck",
+      "micro": "El primer deck es gratis."
     },
     "features": {
       "eyebrow": "Funciones",
@@ -1131,9 +1232,9 @@
       }
     },
     "styles": {
-      "eyebrow": "Estilos",
-      "title": "Encuentre su estilo.",
-      "lead": "Cada dosier recibe su propio diseño para todo el documento. Estas seis direcciones muestran la variedad; el suyo se compone para su inmueble.",
+      "eyebrow": "Temas",
+      "title": "Elija un tema que le guste.",
+      "lead": "Cuatro temas limpios, aplicados a todo su deck con un clic. Cámbielo cuando quiera: su contenido se mantiene.",
       "sampleNote": "Inmueble de ejemplo con datos ficticios.",
       "cta": "Empezar con este diseño"
     },
@@ -1155,22 +1256,22 @@
     "faq": {
       "title": "Preguntas frecuentes",
       "items": {
-        "pay": { "q": "¿Tengo que pagar por adelantado?", "a": "No. Su primer dosier es gratis, con descarga del PDF incluida. Después crea cada dosier gratis y lo ve completo en la vista previa. Solo se paga al descargar." },
-        "pdf": { "q": "¿Qué PDF puedo subir?", "a": "Cualquier PDF con datos del inmueble, por ejemplo exportaciones de su software inmobiliario. También puede introducir los datos directamente." },
-        "wrong": { "q": "¿Y si se reconocen mal los datos?", "a": "Todos los campos son editables. Los valores detectados automáticamente están marcados para que los revise rápido." },
-        "edit": { "q": "¿Puedo cambiar el dosier después de comprarlo?", "a": "Hasta la descarga puede cambiar su dosier tantas veces como quiera y verlo en el navegador con marca de agua. Tras la primera descarga queda finalizado y no se puede cambiar. Con «Duplicar» crea una copia como nuevo borrador." },
+        "pay": { "q": "¿Tengo que pagar por adelantado?", "a": "No. Su primer deck es gratis, con exportación a PDF incluida. Después crea cada deck gratis y solo paga al exportar." },
+        "pdf": { "q": "¿Puedo partir de un documento existente?", "a": "Sí. Pegue su one-pager, plan de negocio o un deck antiguo y extraemos lo que corresponde a cada diapositiva. También puede describir su empresa en unas líneas." },
+        "wrong": { "q": "¿Cuánto puedo editar?", "a": "Todo. La IA escribe un primer borrador de cada diapositiva; puede reescribir cualquier titular, viñeta o métrica, redactar una diapositiva a partir de sus notas o escribirlo todo usted." },
+        "edit": { "q": "¿Puedo cambiar el deck después de exportarlo?", "a": "Hasta que lo exporte, cámbielo tantas veces como quiera. Tras exportar, el deck es definitivo; use «Duplicar» para empezar una nueva versión." },
         "address": { "q": "¿Tiene que aparecer la dirección exacta en el dosier?", "a": "No. La dirección se usa para el análisis de ubicación. En el dosier puede ocultarla y mostrar solo la localidad o el barrio." },
         "legal": { "q": "¿Se incluyen los datos obligatorios?", "a": "Sí. Los datos del certificado energético y de la comisión forman parte del dosier según la región. La herramienta marca los datos obligatorios que faltan." },
-        "storage": { "q": "¿Cuánto tiempo se guardan mis dosieres?", "a": "Suscriptores: de forma permanente. Si el plan termina, los dosieres y archivos se eliminan un mes después, y le avisamos antes por correo. Compradores individuales: tras 6 meses sin iniciar sesión le avisamos por correo y un mes después se elimina la cuenta, salvo que inicie sesión." },
-        "cancel": { "q": "¿Puedo cancelar mi plan?", "a": "Sí, en cualquier momento. La cancelación se gestiona en su cuenta." },
-        "invoice": { "q": "¿Recibo una factura?", "a": "Sí, cada pago genera automáticamente una factura con IVA desglosado en su cuenta." }
+        "storage": { "q": "¿Cuánto tiempo se guardan mis decks?", "a": "Suscriptores: de forma permanente. Si finaliza el plan, los decks y archivos se eliminan un mes después. Los decks individuales se conservan mientras su cuenta esté activa." },
+        "cancel": { "q": "¿Puedo cancelar mi plan?", "a": "Sí, cuando quiera. Gestiona la cancelación en su cuenta." },
+        "invoice": { "q": "¿Recibo una factura?", "a": "Sí, cada pago genera automáticamente una factura con el IVA desglosado en su cuenta." }
       }
     },
     "final": {
-      "title": "Su próximo inmueble merece un mejor dosier.",
+      "title": "Su próxima ronda merece un mejor deck.",
       "subtitle": "Empiece gratis ahora. En pocos minutos verá el resultado.",
-      "cta": "Crear dosier ahora",
-      "micro": "Sin tarjeta de crédito · Primer dosier con PDF gratis"
+      "cta": "Crear un pitch deck",
+      "micro": "Sin tarjeta de crédito · Primer deck gratis"
     }
   },
   "showcase": {
@@ -1212,7 +1313,7 @@
   },
   "footer": {
     "support": "Soporte y contacto",
-    "tagline": "Dosieres inmobiliarios profesionales en minutos.",
+    "tagline": "Pitch decks listos para inversores en minutos.",
     "product": "Producto",
     "features": "Funciones",
     "legal": "Legal",

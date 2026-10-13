@@ -4,20 +4,6 @@ import en from "../../messages/en.json";
 export const t = en;
 export const PASSWORD = "e2e-password-1";
 
-/** A complete German property: everything the DE rule set requires before a brochure can be downloaded. */
-export const PROPERTY = {
-  title: "Bright 3-room flat with balcony",
-  property_type: "apartment",
-  marketing_type: "sale",
-  price: 489000,
-  area_living: 92,
-  rooms: 3,
-  year_built: 1998,
-  commission: "3.57 % incl. VAT",
-  address: { street: "Lindenstraße", number: "12", zip: "10969", city: "Berlin" },
-  energy: { certificate_type: "consumption", value: 92, carrier: "gas", class: "C" },
-};
-
 /** Repeats a request until its answer satisfies `ok` (for state that settles in the background). */
 export function until<T>(get: () => Cypress.Chainable<T>, ok: (value: T) => boolean, left = 40): Cypress.Chainable<T> {
   return get().then((value) => {
@@ -45,8 +31,8 @@ declare global {
       login(account: Account): Chainable<void>;
       /** Uploads a file of the machine running the tests to an exposé. */
       uploadFile(exposeId: string, file: string, kind?: "photo" | "floorplan"): Chainable<void>;
-      /** Draft through the API. `complete` (default) fills every required field and adds a photo. */
-      createExpose(opts?: { complete?: boolean; data?: Record<string, unknown> }): Chainable<ExposeRef>;
+      /** A deck through the API. `generate` (default true) fills all 12 slides with the fake AI. */
+      createDeck(opts?: { generate?: boolean }): Chainable<ExposeRef>;
       /** Waits for a background job (text generation, extraction, location analysis). */
       waitForJob(jobId: string): Chainable<void>;
       /** Path of the newest downloaded file with this extension (waits for the download to land). */
@@ -132,13 +118,12 @@ Cypress.Commands.add("uploadFile", (exposeId: string, file: string, kind: "photo
   });
 });
 
-Cypress.Commands.add("createExpose", (opts: { complete?: boolean; data?: Record<string, unknown> } = {}) => {
-  return cy.api<ExposeRef>("POST", "/api/exposes", { language: "en" }).then((expose) => {
-    if (opts.complete === false && !opts.data) return cy.wrap({ id: expose.id }, { log: false });
-    const data = opts.complete === false ? opts.data : { ...PROPERTY, ...opts.data };
-    cy.api("PATCH", `/api/exposes/${expose.id}`, { data });
-    if (opts.complete !== false) cy.uploadFile(expose.id, "cypress/fixtures/house.jpg");
-    return cy.wrap({ id: expose.id }, { log: false });
+Cypress.Commands.add("createDeck", (opts: { generate?: boolean } = {}) => {
+  return cy.api<ExposeRef>("POST", "/api/exposes", { language: "en" }).then((deck) => {
+    if (opts.generate !== false) {
+      cy.api("POST", `/api/exposes/${deck.id}/deck/generate`, { mode: "brief", text: "We automate invoicing for small businesses." });
+    }
+    return cy.wrap({ id: deck.id }, { log: false });
   });
 });
 

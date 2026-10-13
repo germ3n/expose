@@ -421,6 +421,16 @@ class ExposeCreate(BaseModel):
     language: Locale | None = None
 
 
+class DeckGenerateIn(BaseModel):
+    mode: Literal["brief", "document"]
+    text: str = Field(min_length=1, max_length=40000)
+
+
+class SlideDraftIn(BaseModel):
+    slide_type: str = Field(max_length=32)
+    notes: str = Field(min_length=1, max_length=8000)
+
+
 class ExposePatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     data: ExposeData | None = None

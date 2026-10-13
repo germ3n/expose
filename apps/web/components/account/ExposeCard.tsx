@@ -41,7 +41,7 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
     onSuccess: (copy) => {
       qc.invalidateQueries({ queryKey: qk.exposes });
       toast.success(t("duplicated"));
-      router.push(`/wizard/${copy.id}/1`);
+      router.push(`/deck/${copy.id}`);
     },
     onError: (e) => toast.error(errMsg(e)),
   });
@@ -61,7 +61,7 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
 
   const title = expose.title?.trim() || t("untitled");
   const isDraft = expose.status === "draft";
-  const href = expose.locked ? `/wizard/${expose.id}/6` : `/wizard/${expose.id}/1`;
+  const href = `/deck/${expose.id}`;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl bg-card shadow-sm">

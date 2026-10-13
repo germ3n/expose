@@ -47,7 +47,7 @@ export function DashboardView() {
         title={t("title")}
         description={t("subtitle")}
         actions={
-          <LinkButton href="/wizard/new">
+          <LinkButton href="/deck/new">
             <FilePlus2 aria-hidden="true" />
             {t("new")}
           </LinkButton>
@@ -66,7 +66,7 @@ export function DashboardView() {
           icon={<FilePlus2 className="size-8" aria-hidden="true" />}
           title={t("emptyTitle")}
           description={t("emptyText")}
-          action={<LinkButton href="/wizard/new">{t("new")}</LinkButton>}
+          action={<LinkButton href="/deck/new">{t("new")}</LinkButton>}
         />
       ) : (
         <>

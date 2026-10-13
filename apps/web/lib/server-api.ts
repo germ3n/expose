@@ -33,3 +33,18 @@ export async function fetchRenderData(
   }
   return { preview, region };
 }
+
+export interface DeckRenderData {
+  deck: import("./deck/types").DeckData;
+  theme: string | null;
+  company: string | null;
+  watermark: boolean;
+}
+
+/** Deck + theme for the internal render route, authorised by a render token (apps/api/app/routers/decks.py). */
+export async function fetchDeckRenderData(id: string, token: string): Promise<DeckRenderData | null> {
+  const res = await fetch(`${API_URL}/api/exposes/${encodeURIComponent(id)}/deck/render-data?token=${encodeURIComponent(token)}`, {
+    cache: "no-store",
+  });
+  return res.ok ? ((await res.json()) as DeckRenderData) : null;
+}

@@ -3,6 +3,7 @@ import base64
 import logging
 from abc import ABC, abstractmethod
 
+from app.deck import DeckData, Slide
 from app.extraction_schema import ExtractedAddress, ExtractedData, ExtractedEnergy, ExtraItem
 
 log = logging.getLogger("openai")
@@ -23,6 +24,19 @@ class AiClient(ABC):
     def generate_design(self, *, system: str, user: str) -> str | None:
         """Raw JSON text of a brochure design, or None when no model is available (fake client)."""
         return None
+
+    # --- pitch decks ---
+    def generate_deck(self, *, system: str, user: str) -> DeckData:
+        """A full investor deck from a short company brief."""
+        raise NotImplementedError
+
+    def extract_deck(self, *, system: str, user: str) -> DeckData:
+        """A deck pulled from an uploaded document's text."""
+        raise NotImplementedError
+
+    def draft_slide(self, *, system: str, user: str, slide_type: str) -> Slide:
+        """One slide drafted from the founder's notes."""
+        raise NotImplementedError
 
 
 class OpenAiClient(AiClient):
@@ -76,6 +90,27 @@ class OpenAiClient(AiClient):
         log.info("openai design tokens=%s", getattr(resp.usage, "total_tokens", None))
         return (resp.choices[0].message.content or "").strip()
 
+    def _parse(self, system: str, user: str, model_cls):
+        resp = self.client.chat.completions.parse(
+            model=self.model_text,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            response_format=model_cls,
+        )
+        log.info("openai deck tokens=%s", getattr(resp.usage, "total_tokens", None))
+        parsed = resp.choices[0].message.parsed
+        if parsed is None:
+            raise ValueError("model returned no parsable output")
+        return parsed
+
+    def generate_deck(self, *, system: str, user: str) -> DeckData:
+        return self._parse(system, user, DeckData)
+
+    def extract_deck(self, *, system: str, user: str) -> DeckData:
+        return self._parse(system, user, DeckData)
+
+    def draft_slide(self, *, system: str, user: str, slide_type: str) -> Slide:
+        return self._parse(system, user, Slide)
+
 
 class FakeAiClient(AiClient):
     """Deterministic stand-in used when OPENAI_API_KEY is empty."""
@@ -107,6 +142,15 @@ class FakeAiClient(AiClient):
                       images: list[bytes] | None = None) -> str:
         self.last_images = list(images or [])  # lets tests see what would have been sent
         return _fake_text(kind, language, facts)
+
+    def generate_deck(self, *, system: str, user: str) -> DeckData:
+        return _fake_deck()
+
+    def extract_deck(self, *, system: str, user: str) -> DeckData:
+        return _fake_deck()
+
+    def draft_slide(self, *, system: str, user: str, slide_type: str) -> Slide:
+        return _fake_slide(slide_type)
 
 
 _L = {
@@ -179,3 +223,44 @@ def _fake_text(kind: str, language: str, facts: dict) -> str:
             items = "; ".join(t["away"].format(n=i["name"], d=i["distance_m"]) for i in c["items"])
             parts.append(f"{t['cat'].get(c['key'], c['key'])}: {items}")
     return (t["loc"] + " | ".join(parts) + ".").strip()
+
+
+# --- fake pitch deck (used when no AI key is set) ------------------------------------------------------------
+_FAKE_SLIDES = {
+    "cover": {"headline": "Northwind", "subhead": "Invoicing on autopilot for small businesses"},
+    "problem": {"headline": "Small businesses lose 10 hours a week to manual invoicing",
+                "bullets": ["Spreadsheets and email, no single source of truth", "Late payments from missed follow-ups"],
+                "metrics": [{"label": "Hours lost / week", "value": "10"}]},
+    "solution": {"headline": "One click turns work into a paid invoice",
+                 "subhead": "Connect your tools, we handle the rest",
+                 "bullets": ["Auto-drafted invoices", "Automatic reminders", "Reconciled payments"]},
+    "product": {"headline": "How it works",
+                "bullets": ["Connect your bank and tools", "We draft and send invoices", "Payments reconcile themselves"]},
+    "market": {"headline": "33M small businesses in the US and EU",
+               "metrics": [{"label": "TAM", "value": "$12B"}, {"label": "SAM", "value": "$3B"}]},
+    "business_model": {"headline": "Simple per-seat SaaS", "metrics": [{"label": "Price", "value": "$29/user/mo"}]},
+    "traction": {"headline": "Growing 20% month over month",
+                 "metrics": [{"label": "ARR", "value": "$480K"}, {"label": "Customers", "value": "320"}]},
+    "competition": {"headline": "Built for the tools small teams already use",
+                    "bullets": ["Faster setup than incumbents", "Native automations others bolt on"]},
+    "gtm": {"headline": "Land through integrations, expand by word of mouth",
+            "bullets": ["Marketplace listings", "Referral loop", "Content for operators"]},
+    "team": {"headline": "Operators who lived the problem",
+             "bullets": ["Jane Doe, CEO - ex-Stripe", "John Roe, CTO - ex-Xero"]},
+    "financials": {"headline": "Path to $5M ARR in three years",
+                   "metrics": [{"label": "Y1", "value": "$0.5M"}, {"label": "Y2", "value": "$2M"}, {"label": "Y3", "value": "$5M"}]},
+    "ask": {"headline": "Raising $2M to reach $5M ARR",
+            "bullets": ["Engineering and product", "Go-to-market"], "metrics": [{"label": "Raising", "value": "$2M"}]},
+}
+
+
+def _fake_slide(slide_type: str) -> Slide:
+    return Slide(type=slide_type, **_FAKE_SLIDES.get(slide_type, {"headline": slide_type.replace("_", " ").title()}))
+
+
+def _fake_deck() -> DeckData:
+    from app.deck import SLIDE_TYPES
+    return DeckData(company="Northwind", tagline="Invoicing on autopilot for small businesses",
+                    industry="B2B SaaS / Fintech", stage="seed", raising="$2M",
+                    contact_name="Jane Doe", contact_email="jane@northwind.example",
+                    slides=[_fake_slide(t) for t in SLIDE_TYPES])

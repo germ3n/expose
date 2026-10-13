@@ -70,6 +70,8 @@ class FakePdfRenderer(PdfRenderer):
     """Simple A4 document so the download flow works locally without Chromium."""
 
     def render(self, *, expose_id: str, token: str, payload: dict) -> bytes:
+        if "deck" in payload:
+            return _fake_deck_pdf(payload)
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.styles import getSampleStyleSheet
         from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
@@ -103,3 +105,30 @@ class FakePdfRenderer(PdfRenderer):
                 story.append(Paragraph(escape(text), styles["BodyText"]))
         doc.build(story)
         return buf.getvalue()
+
+
+def _fake_deck_pdf(payload: dict) -> bytes:
+    """A plain one-slide-per-page PDF so the deck download flow works locally without Chromium."""
+    from reportlab.lib.pagesizes import landscape
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.lib.units import mm
+    from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer
+
+    deck = payload.get("deck", {})
+    styles = getSampleStyleSheet()
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=landscape((297 * mm, 167 * mm)), title=deck.get("company") or "Deck")
+    story: list = []
+    for i, slide in enumerate(deck.get("slides", [])):
+        if i:
+            story.append(PageBreak())
+        story.append(Paragraph(escape(slide.get("headline") or slide.get("type", "")), styles["Title"]))
+        if slide.get("subhead"):
+            story.append(Paragraph(escape(slide["subhead"]), styles["Heading3"]))
+        story.append(Spacer(1, 10))
+        for b in slide.get("bullets") or []:
+            story.append(Paragraph("• " + escape(b), styles["Normal"]))
+        for m in slide.get("metrics") or []:
+            story.append(Paragraph(f"<b>{escape(m.get('value',''))}</b> {escape(m.get('label',''))}", styles["Normal"]))
+    doc.build(story or [Paragraph("Empty deck", styles["Title"])])
+    return buf.getvalue()

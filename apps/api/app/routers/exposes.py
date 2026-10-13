@@ -240,10 +240,11 @@ def render_data(expose_id: str, token: str = Query(...), db: Session = Depends(g
 
 @router.post("/exposes/{expose_id}/checkout", response_model=CheckoutOut, responses={**ERR, 422: {"model": ErrorResponse}})
 def checkout(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
-    from app.services import regions
+    from app.services import deck_svc, regions
 
     e = svc.get_owned(db, user, expose_id)
-    return billing.checkout_expose(db, user, e, regions.missing_required(e.data or {}, e.region))
+    missing = deck_svc.missing_required(deck_svc.get_deck(e)) if "slides" in (e.data or {}) else regions.missing_required(e.data or {}, e.region)
+    return billing.checkout_expose(db, user, e, missing)
 
 
 @router.post("/exposes/{expose_id}/download", responses=PDF)

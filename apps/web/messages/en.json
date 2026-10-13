@@ -33,7 +33,7 @@
     "forgotTitle": "Forgot password",
     "resetTitle": "New password",
     "verifyTitle": "Confirm e-mail",
-    "dashboardTitle": "My brochures",
+    "dashboardTitle": "My decks",
     "profileTitle": "Profile",
     "billingTitle": "Plan and invoices",
     "examplesTitle": "Example brochures",
@@ -60,12 +60,12 @@
     "pricing": "Pricing",
     "faq": "FAQ",
     "login": "Sign in",
-    "cta": "Create brochure now",
+    "cta": "Create a pitch deck",
     "ctaShort": "Get started",
     "dashboard": "Dashboard",
     "profile": "Profile",
     "billing": "Plan & invoices",
-    "createExpose": "Create brochure now",
+    "createExpose": "Create a pitch deck",
     "account": "Account",
     "logout": "Sign out"
   },
@@ -156,6 +156,107 @@
     "previous": "Previous page",
     "next": "Next page"
   },
+  "deck": {
+    "start": {
+      "title": "Let's build your pitch deck",
+      "subtitle": "Start from a short description, an existing document, or a blank deck.",
+      "describe": "Describe it",
+      "paste": "Paste a document",
+      "blank": "Start blank",
+      "briefPlaceholder": "e.g. We automate invoicing for small businesses. Customers connect their bank and tools, we draft and send invoices and reconcile payments. $480K ARR, growing 20% MoM, raising $2M.",
+      "docPlaceholder": "Paste your one-pager, business plan or existing deck text here.",
+      "upload": "Upload a PDF (one-pager, business plan or deck)",
+      "generate": "Generate my deck",
+      "build": "Build from this",
+      "blankCta": "Start with a blank deck"
+    },
+    "editor": {
+      "headline": "Headline",
+      "headlinePh": "The point of this slide",
+      "subhead": "Subhead",
+      "subheadPh": "A supporting line (optional)",
+      "tagline": "Tagline",
+      "taglinePh": "Your one-liner",
+      "bullets": "Bullets",
+      "addBullet": "Add bullet",
+      "metrics": "Metrics",
+      "addMetric": "Add metric",
+      "remove": "Remove",
+      "aiTitle": "Draft this slide with AI",
+      "aiPlaceholder": "A few notes for this slide — the AI writes the rest.",
+      "draft": "Draft"
+    },
+    "wizard": {
+      "company": "Company name",
+      "saving": "Saving",
+      "saved": "Saved",
+      "theme": "Theme",
+      "download": "Download PDF",
+      "creating": "Creating your deck …",
+      "loadError": "Could not load this deck.",
+      "genError": "The deck could not be generated. Please try again.",
+      "uploadError": "We could not read that file. Try a text-based PDF, or paste the text instead.",
+      "notReady": "The deck is not ready to download yet — fill in the company name and the core slides.",
+      "slides": "Slides",
+      "progress": "{n} of {total} slides filled",
+      "slideOf": "Slide {n} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "preview": "Live preview",
+      "filled": "Done",
+      "empty": "To do"
+    },
+    "slides": {
+      "cover": {
+        "label": "Cover",
+        "brief": "Company name, tagline and the one sentence that says what you do."
+      },
+      "problem": {
+        "label": "Problem",
+        "brief": "The pain you remove, who feels it, and why it matters now."
+      },
+      "solution": {
+        "label": "Solution",
+        "brief": "Your answer to that problem, in plain terms."
+      },
+      "product": {
+        "label": "Product",
+        "brief": "How it works and what using it feels like."
+      },
+      "market": {
+        "label": "Market",
+        "brief": "How big the opportunity is and who exactly you serve."
+      },
+      "business_model": {
+        "label": "Business model",
+        "brief": "How you make money and what a customer is worth."
+      },
+      "traction": {
+        "label": "Traction",
+        "brief": "Proof it's working: revenue, users, growth, milestones."
+      },
+      "competition": {
+        "label": "Competition",
+        "brief": "The alternatives and why you win against them."
+      },
+      "gtm": {
+        "label": "Go-to-market",
+        "brief": "How you reach customers and keep them."
+      },
+      "team": {
+        "label": "Team",
+        "brief": "The founders and why this team wins."
+      },
+      "financials": {
+        "label": "Financials",
+        "brief": "Where the numbers go over the next few years, and the key assumptions."
+      },
+      "ask": {
+        "label": "The ask",
+        "brief": "How much you're raising, what it buys, and how to reach you."
+      }
+    }
+  },
   "auth": {
     "side": {
       "title": "Your next brochure is ready in minutes.",
@@ -221,11 +322,11 @@
     }
   },
   "dashboard": {
-    "title": "My brochures",
-    "subtitle": "All drafts and finished brochures in one place.",
-    "new": "New brochure",
-    "emptyTitle": "No brochure yet",
-    "emptyText": "Upload a PDF with property data and see your first brochure in a few minutes.",
+    "title": "My decks",
+    "subtitle": "All your pitch decks in one place.",
+    "new": "New deck",
+    "emptyTitle": "No deck yet",
+    "emptyText": "Describe your company and get a complete investor deck in minutes.",
     "untitled": "Untitled",
     "noCover": "No cover image",
     "locked": "Locked",
@@ -288,7 +389,7 @@
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Only pay when you are satisfied.",
-    "subtitle": "Your first brochure, PDF included, is free. After that you see every brochure for free in the live preview and only pay at download.",
+    "subtitle": "Your first deck is free. After that you preview every deck for free and only pay when you export.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "yearlyHint": "2 months free when paid yearly",
@@ -296,12 +397,12 @@
     "tbd": "TBD",
     "perMonth": "net / month",
     "perYear": "net / year",
-    "perExpose": "About {price} per brochure",
-    "perExpose": "About {price} per brochure",
-    "perExposeTbd": "Price per brochure: TBD",
-    "quotaTbd": "TBD brochures per month",
-    "quota": "{n} brochures per month",
-    "expiresNote": "Unused brochures expire at the end of the month",
+    "perExpose": "About {price} per deck",
+    "perExpose": "About {price} per deck",
+    "perExposeTbd": "Price per deck: TBD",
+    "quotaTbd": "TBD decks per month",
+    "quota": "{n} decks per month",
+    "expiresNote": "Unused decks expire at the end of the month",
     "storageSub": "Permanent storage while the plan is active",
     "featuresCommon": "Location analysis, AI texts, DE / EN / ES, house style",
     "recommended": "Recommended",
@@ -311,14 +412,14 @@
     "below3": "Invoice with VAT shown",
     "vatNote": "All prices net, plus {vat}% VAT.",
     "single": {
-      "name": "Single brochure",
+      "name": "Single deck",
       "audience": "For occasional marketing",
-      "note": "net per brochure",
-      "per": "First brochure free, then pay at download",
+      "note": "net per deck",
+      "per": "First deck free, then pay at export",
       "f1": "Stored until 6 months of inactivity",
       "f2": "1 user",
       "f3": "No plan, no commitment",
-      "cta": "Create brochure"
+      "cta": "Create a deck"
     },
     "plans": {
       "starter": { "name": "Starter",
@@ -1013,18 +1114,18 @@
   },
   "landing": {
     "hero": {
-      "eyebrow": "For real estate agents",
-      "title": "From your key data to a brochure that sells, in 10 minutes.",
-      "subtitle": "Simply upload your PDF with the property data. %brand% reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding. You see every step live.",
-      "ctaPrimary": "Create brochure now",
+      "eyebrow": "For founders",
+      "title": "From a one-line pitch to an investor-ready deck, in minutes.",
+      "subtitle": "Describe your company, or paste an existing doc. %brand% writes every slide — problem, market, traction, the ask — and designs a clean 12-slide deck you can edit and export.",
+      "ctaPrimary": "Create a pitch deck",
       "ctaSecondary": "View examples",
       "ctaSecondaryShort": "Examples",
-      "micro1": "First brochure incl. PDF free",
+      "micro1": "First deck free",
       "micro2": "No credit card needed",
       "micro3": "You only pay when you like the result",
-      "stageLabel": "A data PDF becomes a designed brochure",
-      "pdfName": "Property-data.pdf",
-      "pdfStatus": "Reading …",
+      "stageLabel": "A short description becomes a designed pitch deck",
+      "pdfName": "your-pitch.pdf",
+      "pdfStatus": "Drafting …",
       "live": "Live preview"
     },
     "problem": {
@@ -1064,19 +1165,19 @@
       "eyebrow": "How it works",
       "title": "Three steps. No design skills needed.",
       "s1": {
-        "title": "Upload PDF",
-        "text": "Upload your property data. We read price, area, rooms, energy certificate and everything else automatically. You add what is missing in a few clicks."
+        "title": "Describe your company",
+        "text": "Write a few lines, or paste a one-pager. We turn it into a full investor deck — every slide drafted for you."
       },
       "s2": {
-        "title": "Adjust & watch live",
-        "text": "Add images, choose a style, set colours and logo. The location is analysed automatically, the AI writes the texts. You see every change instantly in the preview."
+        "title": "Edit and watch live",
+        "text": "Tweak any slide, redraft it with AI, add your metrics and pick a theme. You see every change instantly in the preview."
       },
       "s3": {
-        "title": "Download",
-        "text": "Happy with the result? Then download your brochure as a print-ready PDF."
+        "title": "Export",
+        "text": "Happy with it? Download a polished 16:9 deck as a PDF, ready to send or present."
       },
-      "cta": "Create brochure now",
-      "micro": "The first draft is free."
+      "cta": "Create a pitch deck",
+      "micro": "The first deck is free."
     },
     "features": {
       "eyebrow": "Features",
@@ -1131,9 +1232,9 @@
       }
     },
     "styles": {
-      "eyebrow": "Styles",
-      "title": "Find your style.",
-      "lead": "Every brochure gets its own design for the whole document. These six directions show the range; yours is composed for your property.",
+      "eyebrow": "Themes",
+      "title": "Pick a theme you like.",
+      "lead": "Four clean themes, applied to your whole deck in one click. Change it any time — your content stays put.",
       "sampleNote": "Sample property with example data.",
       "cta": "Start with this design"
     },
@@ -1155,22 +1256,22 @@
     "faq": {
       "title": "Frequently asked questions",
       "items": {
-        "pay": { "q": "Do I have to pay in advance?", "a": "No. Your first brochure is free, PDF download included. After that you create every brochure for free and see it completely in the preview. You only pay at download." },
-        "pdf": { "q": "Which PDFs can I upload?", "a": "Any PDF with property data, for example exports from your broker software. You can also type in the data directly." },
-        "wrong": { "q": "What if data is recognised incorrectly?", "a": "All fields are editable. Automatically detected values are marked so you can check them quickly." },
-        "edit": { "q": "Can I still change the brochure after purchase?", "a": "Until download you can change your brochure as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed. Use “Duplicate” to create a copy as a new draft." },
+        "pay": { "q": "Do I have to pay in advance?", "a": "No. Your first deck is free, PDF export included. After that you build every deck for free and only pay when you export." },
+        "pdf": { "q": "Can I start from an existing document?", "a": "Yes. Paste your one-pager, business plan or an old deck and we pull out what belongs on each slide. You can also just describe your company in a few lines." },
+        "wrong": { "q": "How much can I edit?", "a": "Everything. The AI writes a first draft of every slide; you can rewrite any headline, bullet or metric, redraft a slide from your own notes, or write it all yourself." },
+        "edit": { "q": "Can I change the deck after I export it?", "a": "Until you export, change it as often as you like. After export the deck is final; use “Duplicate” to start a new version." },
         "address": { "q": "Does the exact address have to appear in the brochure?", "a": "No. The address is used for the location analysis. In the brochure you can hide it and show only the city or district." },
         "legal": { "q": "Are the mandatory details included?", "a": "Yes. Energy certificate details and commission details are built in per region. The tool flags missing mandatory details." },
-        "storage": { "q": "How long are my brochures stored?", "a": "Subscribers: permanently. If the plan ends, brochures and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in." },
+        "storage": { "q": "How long are my decks stored?", "a": "Subscribers: permanently. If the plan ends, decks and files are deleted one month later. Single decks are kept while your account is active." },
         "cancel": { "q": "Can I cancel my plan?", "a": "Yes, anytime. You manage cancellation in your account." },
         "invoice": { "q": "Do I get an invoice?", "a": "Yes, every payment automatically creates an invoice with VAT shown in your account." }
       }
     },
     "final": {
-      "title": "Your next property deserves a better brochure.",
+      "title": "Your next raise deserves a better deck.",
       "subtitle": "Start for free now. You will see the result in a few minutes.",
-      "cta": "Create brochure now",
-      "micro": "No credit card needed · First brochure incl. PDF free"
+      "cta": "Create a pitch deck",
+      "micro": "No credit card needed · First deck free"
     }
   },
   "showcase": {
@@ -1212,7 +1313,7 @@
   },
   "footer": {
     "support": "Support & contact",
-    "tagline": "Professional property brochures in minutes.",
+    "tagline": "Investor-ready pitch decks in minutes.",
     "product": "Product",
     "features": "Features",
     "legal": "Legal",

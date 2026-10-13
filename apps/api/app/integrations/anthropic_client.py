@@ -8,6 +8,7 @@ from typing import Any, Union, get_args, get_origin
 import anthropic
 from pydantic import BaseModel, Field, create_model
 
+from app.deck import DeckData, Slide
 from app.extraction_schema import ExtractedData
 from app.integrations.openai_client import AiClient
 
@@ -132,6 +133,27 @@ class AnthropicAiClient(AiClient):
         if resp.stop_reason == "refusal":
             raise ValueError("model refused the request")
         return "".join(b.text for b in resp.content if b.type == "text").strip()
+
+    def _parse(self, system: str, user: str, model_cls):
+        resp = self.client.messages.parse(
+            model=self.model_text, max_tokens=16000, system=system,
+            messages=[{"role": "user", "content": user}], output_format=model_cls,
+        )
+        log.info("anthropic deck tokens in=%s out=%s", resp.usage.input_tokens, resp.usage.output_tokens)
+        if resp.stop_reason == "refusal":
+            raise ValueError("model refused the request")
+        if resp.parsed_output is None:
+            raise ValueError("model returned no parsable output")
+        return resp.parsed_output
+
+    def generate_deck(self, *, system: str, user: str) -> DeckData:
+        return self._parse(system, user, DeckData)
+
+    def extract_deck(self, *, system: str, user: str) -> DeckData:
+        return self._parse(system, user, DeckData)
+
+    def draft_slide(self, *, system: str, user: str, slide_type: str) -> Slide:
+        return self._parse(system, user, Slide)
 
     def generate_design(self, *, system: str, user: str) -> str | None:
         resp = self.client.messages.create(

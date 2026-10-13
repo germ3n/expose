@@ -1,11 +1,29 @@
 import { useTranslations } from "next-intl";
-import { Check, FileText } from "lucide-react";
-import { SamplePage } from "@/components/expose/SamplePage";
+import { Check } from "lucide-react";
+import { DeckView } from "@/components/deck/DeckView";
+import type { DeckData } from "@/lib/deck/types";
 import { LinkButton } from "@/components/common/LinkButton";
 import { Reveal, RevealWords } from "@/components/common/Reveal";
 import { StartCta } from "./StartCta";
 
-/** Hero: promise, CTAs, risk reversal and a stage showing the real template on demo data. */
+const HERO_DECK: DeckData = {
+  company: "Northwind",
+  theme: "midnight",
+  slides: [
+    { type: "cover", headline: "Northwind", subhead: "Invoicing on autopilot for small businesses" },
+    {
+      type: "traction",
+      headline: "Growing 20% month over month",
+      metrics: [
+        { label: "ARR", value: "$480K" },
+        { label: "Customers", value: "320" },
+        { label: "MoM growth", value: "20%" },
+      ],
+    },
+  ],
+};
+
+/** Hero: promise, CTAs, risk reversal and a stage showing a real generated deck. */
 export function Hero() {
   const t = useTranslations("landing.hero");
   const micro = [t("micro1"), t("micro2"), t("micro3")];
@@ -40,32 +58,11 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[560px]" aria-label={t("stageLabel")} role="img">
-          <div className="absolute inset-[6%_0_0_8%] rounded-xl bg-sand-100">
-            <div className="absolute top-0 right-0 size-[72px] rounded-tr-xl bg-ziegel-500 [clip-path:polygon(0_0,100%_100%,0_100%)]" />
-            <div className="absolute top-0 right-0 size-[72px] bg-background [clip-path:polygon(0_0,100%_0,100%_100%)]" />
-          </div>
-          <div className="absolute top-[18%] left-[16%] z-[2] w-[46%] -rotate-3">
-            <SamplePage layout="elegant" kind="location" />
-          </div>
-          <div className="absolute top-[20%] left-[44%] z-[1] w-[46%] rotate-4">
-            <SamplePage layout="modern" kind="cover" />
-          </div>
-          <div className="absolute top-[12%] left-[30%] z-[3] w-[46%]">
-            <SamplePage layout="elegant" kind="cover" />
-          </div>
-          <div className="absolute top-[58%] left-0 z-[5] flex max-w-[92%] items-center gap-3 rounded-xl bg-background p-3 shadow-md">
-            <span className="grid h-10 w-[34px] place-items-center rounded bg-neutral-100 text-neutral-600">
-              <FileText className="size-4" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block text-[13px] font-medium">{t("pdfName")}</span>
-              <span className="block font-mono text-xs text-neutral-500">{t("pdfStatus")}</span>
-            </span>
-          </div>
-          <div className="absolute right-[2%] bottom-[6%] z-[5] flex items-center gap-2 rounded-full bg-emph py-2 pr-3.5 pl-2.5 text-[13px] text-emph-foreground">
+        <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3" aria-label={t("stageLabel")} role="img">
+          <DeckView deck={HERO_DECK} themeId="midnight" />
+          <div className="flex items-center gap-2 self-start rounded-full bg-emph py-1.5 pr-3.5 pl-2.5 text-[13px] text-emph-foreground">
             <span className="size-2 animate-pulse rounded-full bg-ziegel-500" aria-hidden="true" />
-            {t("live")}
+            {t("pdfStatus")}
           </div>
         </div>
       </div>

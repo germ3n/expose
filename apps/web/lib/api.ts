@@ -157,6 +157,23 @@ export const api = {
   appleStartUrl: (next: string, ref?: string | null) =>
     `${API_BASE}/auth/apple/start?next=${encodeURIComponent(next)}${ref ? `&ref=${encodeURIComponent(ref)}` : ""}`,
 
+  // ---- deck (pitch deck content)
+  deck: (id: string) => request<import("./deck/types").DeckData>(`/exposes/${id}/deck`),
+  deckGenerate: (id: string, b: { mode: "brief" | "document"; text: string }) =>
+    request<import("./deck/types").DeckData>(`/exposes/${id}/deck/generate`, { method: "POST", ...json(b) }),
+  deckDraftSlide: (id: string, b: { slide_type: string; notes: string }) =>
+    request<import("./deck/types").DeckData>(`/exposes/${id}/deck/slide`, { method: "POST", ...json(b) }),
+  deckSave: (id: string, deck: import("./deck/types").DeckData) =>
+    request<import("./deck/types").DeckData>(`/exposes/${id}/deck`, { method: "PUT", ...json(deck) }),
+  deckTheme: (id: string, theme: string) =>
+    request<import("./deck/types").DeckData>(`/exposes/${id}/deck/theme?theme=${encodeURIComponent(theme)}`, { method: "PUT" }),
+  deckDownload: (id: string) => request<Blob>(`/exposes/${id}/download`, { method: "POST", blob: true }),
+  deckUpload: (id: string, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<import("./deck/types").DeckData>(`/exposes/${id}/deck/upload`, { method: "POST", form });
+  },
+
   // ---- profile
   profile: () => request<Profile>("/profile"),
   updateProfile: (b: Partial<Profile>) => request<Profile>("/profile", { method: "PATCH", ...json(b) }),

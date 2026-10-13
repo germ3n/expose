@@ -3,9 +3,9 @@ import { PASSWORD, t, uniqueEmail } from "../support/commands";
 describe("accounts", () => {
   beforeEach(() => cy.declineCookies());
 
-  it("signs up, is held back until the e-mail is confirmed, then reaches the wizard", () => {
+  it("signs up, is held back until the e-mail is confirmed, then reaches the deck editor", () => {
     const email = uniqueEmail("signup");
-    cy.visit("/en/register?next=%2Fwizard%2Fnew");
+    cy.visit("/en/register?next=%2Fdeck%2Fnew");
     cy.get("#email").type(email);
     cy.get("#password").type(PASSWORD);
     cy.contains("button", t.auth.register.submit).click();
@@ -18,8 +18,8 @@ describe("accounts", () => {
 
     cy.mailLink(email, "verify-email").then((link) => cy.visit(link));
     cy.contains(t.auth.verify.done).should("be.visible");
-    cy.visit("/en/wizard/new");
-    cy.contains("h1", t.wizard.new.paletteTitle).should("be.visible");
+    cy.visit("/en/deck/new");
+    cy.contains("h1", t.deck.start.title).should("be.visible");
   });
 
   it("rejects a short password and a taken address", () => {
