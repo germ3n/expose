@@ -201,7 +201,7 @@ export const AUTH_DESIGNS: Record<string, DesignSpec> = {
       "mark": true
     },
     "pages": {
-      "compose": "overlay",
+      "compose": "hero",
       "rhythm": "paced",
       "facts": "list",
       "features": "chips",
@@ -237,7 +237,7 @@ export const AUTH_DESIGNS: Record<string, DesignSpec> = {
       "head": "minimal",
       "foot": "number",
       "title": "rule",
-      "device": "corner",
+      "device": "none",
       "device_tone": "accent",
       "device_size": 0.65,
       "background": "paper",
@@ -303,7 +303,7 @@ export const AUTH_DESIGNS: Record<string, DesignSpec> = {
       "mark": true
     },
     "pages": {
-      "compose": "overlay",
+      "compose": "hero",
       "rhythm": "dense",
       "facts": "list",
       "features": "columns",
@@ -405,7 +405,7 @@ export const AUTH_DESIGNS: Record<string, DesignSpec> = {
       "mark": true
     },
     "pages": {
-      "compose": "overlay",
+      "compose": "hero",
       "rhythm": "paced",
       "facts": "list",
       "features": "chips",
