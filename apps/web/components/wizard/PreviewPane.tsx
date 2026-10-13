@@ -83,10 +83,11 @@ export function PreviewPane({ step }: { step: number }) {
       />
       {canMove ? (
         <div className="flex flex-col gap-1.5">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2">
             <Button
               variant={editing && !moving ? "default" : "outline"}
               size="sm"
+              className="flex-1"
               aria-pressed={editing && !moving}
               onClick={() => {
                 setEditing(moving ? true : !editing);
@@ -100,6 +101,7 @@ export function PreviewPane({ step }: { step: number }) {
             <Button
               variant={moving ? "default" : "outline"}
               size="sm"
+              className="flex-1"
               aria-pressed={moving}
               onClick={() => {
                 setMoving((v) => !v);
@@ -109,12 +111,12 @@ export function PreviewPane({ step }: { step: number }) {
               <Move aria-hidden="true" />
               {t("arrange.move")}
             </Button>
-            {moved ? (
-              <Button variant="ghost" size="sm" onClick={reset}>
-                {t("arrange.reset")}
-              </Button>
-            ) : null}
           </div>
+          {moved ? (
+            <Button variant="ghost" size="sm" className="w-full" onClick={reset}>
+              {t("arrange.reset")}
+            </Button>
+          ) : null}
           {moving ? <p className="text-xs text-muted-foreground">{t("arrange.hint")}</p> : null}
           {editing && !moving && !picked ? <p className="text-xs text-muted-foreground">{t("element.hint")}</p> : null}
           {editing && !moving && picked && design ? (
