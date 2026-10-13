@@ -37,6 +37,27 @@ app_env = {
   # FACEBOOK_APP_ID        = "1234567890123456"   # Meta app id; with FACEBOOK_APP_SECRET (app_secrets) this enables "Continue with Facebook"
   # SMTP_USER              = "..."
   # MAIL_FROM              = "noreply@expose.example.com"
+
+  # --- limits (the values shown are the defaults; "0" switches a limit off unless noted) ---
+  # per client address
+  # AUTH_RATE_LIMIT_PER_MINUTE  = "10"   # sign-up, sign-in, password reset, each per minute (0 is not "off" here: use a high number)
+  # SIGNUP_MAX_PER_IP           = "5"    # new accounts within SIGNUP_WINDOW_HOURS
+  # SIGNUP_WINDOW_HOURS         = "12"
+  # SUPPORT_MESSAGES_PER_HOUR   = "5"    # support form (use a high number instead of 0)
+  # per account
+  # EXPOSES_PER_HOUR            = "20"   # new brochures, duplicates included
+  # EXPOSES_PER_DAY             = "60"
+  # AI_JOBS_MAX_CONCURRENT      = "3"    # AI jobs at once: texts, PDF import, listing import
+  # AI_JOBS_PER_MINUTE          = "6"
+  # AI_JOBS_PER_HOUR            = "30"
+  # AI_JOBS_PER_DAY             = "120"
+  # per brochure
+  # TEXT_GENERATION_MAX_PER_EXPOSE = "10"   # generated texts per kind (0 = none allowed, not "off")
+  # URL_IMPORTS_MAX_PER_EXPOSE     = "5"    # listing-URL imports (0 = none allowed, not "off")
+  # DESIGN_OPTIONS_PER_HOUR        = "60"   # "new suggestions" clicks (use a high number instead of 0)
+  # DESIGN_GENERATIONS_PER_HOUR    = "20"   # design generations (use a high number instead of 0)
+  # free brochures
+  # FREE_EXPOSES_PER_USER       = "1"    # free brochures per account (0 = none)
 }
 
 # Model used for brochure design generation (any provider's model name); empty = the text model.

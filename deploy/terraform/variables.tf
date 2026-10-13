@@ -48,7 +48,7 @@ variable "app_secrets" {
 variable "app_env" {
   type        = map(string)
   default     = {}
-  description = "Extra non-secret env vars for api, worker and jobs (e.g. AI_PROVIDER, OPENAI_MODEL_EXTRACT, ANTHROPIC_MODEL_EXTRACT, STRIPE_PRICE_ID_EXPOSE, SMTP_HOST, SMTP_USER, MAIL_FROM, TELEGRAM_CHAT_ID)."
+  description = "Extra non-secret env vars for api, worker and jobs (e.g. AI_PROVIDER, OPENAI_MODEL_EXTRACT, ANTHROPIC_MODEL_EXTRACT, STRIPE_PRICE_ID_EXPOSE, SMTP_HOST, SMTP_USER, MAIL_FROM, TELEGRAM_CHAT_ID) and the limits (AUTH_RATE_LIMIT_PER_MINUTE, SIGNUP_MAX_PER_IP, EXPOSES_PER_HOUR, AI_JOBS_PER_HOUR, ...): terraform.tfvars.example lists them with their defaults."
 }
 
 variable "design_model" {
