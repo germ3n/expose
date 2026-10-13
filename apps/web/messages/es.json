@@ -5,6 +5,7 @@
     "themeToLight": "Cambiar al modo claro",
     "captcha": {
       "notice": "Este formulario está protegido contra bots por Cloudflare Turnstile.",
+      "noticeFriendly": "Este formulario está protegido contra bots por Friendly Captcha.",
       "privacy": "Política de privacidad"
     },
     "consent": {

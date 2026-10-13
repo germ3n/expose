@@ -34,6 +34,16 @@ Die Registrierung, „Passwort vergessen“ und das Kontaktformular sind durch C
 - Speicherdauer bei Cloudflare: nur so lange, wie es für diese Zwecke erforderlich ist; eine feste Frist nennt Cloudflare nicht.
 <!-- endif -->
 
+<!-- if:friendly -->
+### Schutz der Formulare vor Bots (Friendly Captcha)
+
+Die Registrierung, „Passwort vergessen“ und das Kontaktformular sind durch Friendly Captcha vor automatisierten Anfragen (Bots) geschützt. Friendly Captcha wird nur auf den Seiten mit diesen Formularen geladen und arbeitet ohne Cookies und ohne Tracking: Ihr Browser löst im Hintergrund eine kleine Rechenaufgabe, deren Ergebnis beim Absenden geprüft wird. Dabei wird Ihre IP-Adresse an den Dienst übermittelt und dort nur zur Missbrauchsabwehr (Ratenbegrenzung) in verkürzter bzw. pseudonymisierter Form verarbeitet. Wir erhalten nur das Ergebnis der Prüfung.
+
+- Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Schutz des Dienstes vor Missbrauch und Spam); § 25 Abs. 2 Nr. 2 TDDDG (für den von Ihnen gewünschten Dienst unbedingt erforderlich, kein Cookie-Zugriff). Eine Einwilligung wird dafür nicht abgefragt; im Cookie-Hinweis weisen wir darauf hin.
+- Anbieter: Friendly Captcha GmbH, Am Anger 3-5, 83671 Gmund am Tegernsee, Deutschland. Die Verarbeitung erfolgt in unserem Auftrag nach einem Auftragsverarbeitungsvertrag auf Servern innerhalb der EU; eine Übermittlung in ein Drittland findet nicht statt.
+- Speicherdauer: nur so lange, wie es für die Missbrauchsabwehr erforderlich ist.
+<!-- endif -->
+
 ## 4. Registrierung und Konto
 
 Für ein Konto verarbeiten wir: E-Mail-Adresse, Passwort (nur als Hash), gewählte Sprache und Region, Zeitpunkt der Registrierung, der E-Mail-Bestätigung und der letzten Anmeldung. Für angemeldete Sitzungen speichern wir eine Sitzungskennung, deren Ablaufzeit und die Browserkennung.

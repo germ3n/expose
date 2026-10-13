@@ -33,6 +33,8 @@ locals {
       TASKS_SERVICE_ACCOUNT = google_service_account.tasks.email
       MAIL_BACKEND          = contains(keys(var.app_env), "SMTP_HOST") ? "smtp" : "log"
     },
+    var.captcha_provider == "" ? {} : { CAPTCHA_PROVIDER = var.captcha_provider },
+    var.next_public_friendly_sitekey == "" ? {} : { FRIENDLY_CAPTCHA_SITEKEY = var.next_public_friendly_sitekey },
     var.design_model == "" ? {} : { DESIGN_MODEL = var.design_model },
     var.short_text_model == "" ? {} : { SHORT_TEXT_MODEL = var.short_text_model },
     var.app_env,

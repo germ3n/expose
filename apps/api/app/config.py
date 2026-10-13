@@ -122,7 +122,15 @@ class Settings(BaseSettings):
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
     # Cloudflare Turnstile on sign-up, password reset and the support form. Empty = no bot check.
-    turnstile_secret_key: str = ""
+    # Bot check on the public forms. "" = auto (whichever provider's credential is set, Turnstile first);
+    # otherwise force one. The web app needs the matching NEXT_PUBLIC_* site key to show the widget.
+    captcha_provider: Literal["", "turnstile", "friendly"] = ""
+    turnstile_secret_key: str = ""  # Cloudflare Turnstile
+    # Friendly Captcha (v2, frcapi.com): API key (secret) + public site key; friendly_captcha_eu uses the EU-only
+    # endpoint. A privacy-friendly, GDPR-focused alternative to Turnstile.
+    friendly_captcha_api_key: str = ""
+    friendly_captcha_sitekey: str = ""
+    friendly_captcha_eu: bool = False
     telegram_show_email: bool = False  # False: messages carry only the account id, never an address
     task_queue: str = "thread"  # thread | inline | cloud_tasks
     # End-to-end tests against this deployment (app/e2e.py). Empty = off, which it must be once real customers

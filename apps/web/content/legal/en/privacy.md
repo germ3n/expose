@@ -34,6 +34,16 @@ Sign-up, password reset and the contact form are protected against automated req
 - Retention at Cloudflare: only as long as needed for these purposes; Cloudflare does not state a fixed period.
 <!-- endif -->
 
+<!-- if:friendly -->
+### Protecting the forms against bots (Friendly Captcha)
+
+Sign-up, password reset and the contact form are protected against automated requests (bots) by Friendly Captcha. Friendly Captcha is loaded only on the pages with these forms and works without cookies and without tracking: your browser solves a small computational puzzle in the background whose result is checked when you submit. Your IP address is sent to the service and processed there only for abuse prevention (rate limiting), in shortened or pseudonymised form. We receive only the result of the check.
+
+- Legal basis: Art. 6(1)(f) GDPR (protecting the service against abuse and spam); § 25(2) no. 2 TDDDG (strictly necessary for the service you requested, no cookie access). No consent is requested for this; the cookie notice points it out.
+- Provider: Friendly Captcha GmbH, Am Anger 3-5, 83671 Gmund am Tegernsee, Germany. The processing is carried out on our behalf under a data processing agreement on servers within the EU; no transfer to a third country takes place.
+- Retention: only as long as needed for abuse prevention.
+<!-- endif -->
+
 ## 4. Registration and account
 
 For an account we process: e-mail address, password (as a hash only), chosen language and region, and the times of registration, e-mail confirmation and last sign-in. For signed-in sessions we store a session identifier, its expiry time and the browser identifier.

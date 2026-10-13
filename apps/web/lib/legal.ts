@@ -6,9 +6,22 @@ export type LegalDoc = (typeof LEGAL_DOCS)[number];
 
 const DIR = path.join(process.cwd(), "content", "legal");
 
+/** Which bot-check provider the build uses (mirrors lib/captcha.ts, but server-safe and without the widget code). */
+function captchaProvider(): "" | "turnstile" | "friendly" {
+  const forced = process.env.NEXT_PUBLIC_CAPTCHA_PROVIDER ?? "";
+  const turnstile = !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const friendly = !!process.env.NEXT_PUBLIC_FRIENDLY_SITEKEY;
+  if (forced === "turnstile" && turnstile) return "turnstile";
+  if (forced === "friendly" && friendly) return "friendly";
+  if (!forced && turnstile) return "turnstile";
+  if (!forced && friendly) return "friendly";
+  return "";
+}
+
 /** Passages between `<!-- if:NAME -->` and `<!-- endif -->` are shown only for a service that is switched on. */
 const ENABLED: Record<string, boolean> = {
-  turnstile: !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+  turnstile: captchaProvider() === "turnstile",
+  friendly: captchaProvider() === "friendly",
   apple: process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1",
   facebook: process.env.NEXT_PUBLIC_FACEBOOK_SIGNIN === "1",
 };

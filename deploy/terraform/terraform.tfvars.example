@@ -14,6 +14,7 @@ app_secrets = {
   # SMTP_PASSWORD         = "..."
   # TELEGRAM_BOT_TOKEN    = "123456:ABC..."   # operator notifications; also set TELEGRAM_CHAT_ID in app_env
   # TURNSTILE_SECRET_KEY  = "0x4AAAA..."      # enforces the bot check; needs next_public_turnstile_site_key below
+  # FRIENDLY_CAPTCHA_API_KEY = ""
   # APPLE_PRIVATE_KEY     = "-----BEGIN PRIVATE KEY-----\\nMIG...\\n-----END PRIVATE KEY-----"   # Sign in with Apple key (.p8), line breaks as \\n; needs APPLE_CLIENT_ID, APPLE_TEAM_ID, APPLE_KEY_ID in app_env
   # FACEBOOK_APP_SECRET   = "..."   # Facebook Login (Meta app secret); needs FACEBOOK_APP_ID in app_env
   # E2E_TEST_TOKEN = "<long random string>"
@@ -37,6 +38,7 @@ app_env = {
   # FACEBOOK_APP_ID        = "1234567890123456"   # Meta app id; with FACEBOOK_APP_SECRET (app_secrets) this enables "Continue with Facebook"
   # SMTP_USER              = "..."
   # MAIL_FROM              = "noreply@expose.example.com"
+  # FRIENDLY_CAPTCHA_EU    = "true"
 
   # --- limits (the values shown are the defaults; "0" switches a limit off unless noted) ---
   # per client address
@@ -69,4 +71,6 @@ app_env = {
 # enable_cloud_armor = false   # only if the project has no "Security policy rules" quota yet (see DEPLOY.md)
 # next_public_ga_id = "G-XXXXXXXXXX"   # Google Analytics 4, build arg for the web image; loads only after cookie consent
 # next_public_turnstile_site_key = "0x4AAAA..."   # Cloudflare Turnstile (bot check on sign-up, password reset, contact form); also set TURNSTILE_SECRET_KEY in app_secrets
+# next_public_friendly_sitekey   = "FCMEXAMPLE000"   # Friendly Captcha instead (cookieless, EU-based); also set FRIENDLY_CAPTCHA_API_KEY in app_secrets
+# captcha_provider               = ""   # "turnstile" | "friendly" | "" (auto: whichever one's credentials are set, Turnstile first). Only needed when both are configured.
 # next_public_google_maps_key = "..."   # build arg for the web image (public key, restrict by referrer)

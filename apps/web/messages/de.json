@@ -5,6 +5,7 @@
     "themeToLight": "Zum hellen Design wechseln",
     "captcha": {
       "notice": "Dieses Formular ist durch Cloudflare Turnstile vor Bots geschützt.",
+      "noticeFriendly": "Dieses Formular ist durch Friendly Captcha vor Bots geschützt.",
       "privacy": "Datenschutzerklärung"
     },
     "consent": {

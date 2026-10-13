@@ -33,13 +33,13 @@ variable "app_secrets" {
   description = <<-E
     Third-party secrets stored in Secret Manager and injected as env vars. Supported keys:
     OPENAI_API_KEY, ANTHROPIC_API_KEY, GOOGLE_MAPS_API_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
-    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD, TELEGRAM_BOT_TOKEN, TURNSTILE_SECRET_KEY, APPLE_PRIVATE_KEY, FACEBOOK_APP_SECRET. Unset keys keep the app on its fakes.
+    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD, TELEGRAM_BOT_TOKEN, TURNSTILE_SECRET_KEY, FRIENDLY_CAPTCHA_API_KEY, APPLE_PRIVATE_KEY, FACEBOOK_APP_SECRET. Unset keys keep the app on its fakes.
     E2E_TEST_TOKEN switches on the test-only endpoints for `npm run e2e:live` (apps/api/app/e2e.py): remove it before real customers sign up.
   E
   validation {
     condition = alltrue([for k in nonsensitive(keys(var.app_secrets)) : contains([
       "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_MAPS_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET",
-      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD", "TELEGRAM_BOT_TOKEN", "TURNSTILE_SECRET_KEY", "APPLE_PRIVATE_KEY", "FACEBOOK_APP_SECRET", "E2E_TEST_TOKEN",
+      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD", "TELEGRAM_BOT_TOKEN", "TURNSTILE_SECRET_KEY", "FRIENDLY_CAPTCHA_API_KEY", "APPLE_PRIVATE_KEY", "FACEBOOK_APP_SECRET", "E2E_TEST_TOKEN",
     ], k)])
     error_message = "app_secrets contains an unsupported key."
   }
@@ -79,6 +79,22 @@ variable "next_public_turnstile_site_key" {
   type        = string
   default     = ""
   description = "Cloudflare Turnstile site key; only used by deploy.sh as a web build arg. Set it together with app_secrets.TURNSTILE_SECRET_KEY: the site key shows the widget, the secret makes the API enforce it. Both empty = no bot check."
+}
+
+variable "next_public_friendly_sitekey" {
+  type        = string
+  default     = ""
+  description = "Friendly Captcha site key (public). Used by deploy.sh as a web build arg and passed to the API as FRIENDLY_CAPTCHA_SITEKEY for verification. Set it together with app_secrets.FRIENDLY_CAPTCHA_API_KEY."
+}
+
+variable "captcha_provider" {
+  type        = string
+  default     = ""
+  description = "Bot-check provider: \"turnstile\", \"friendly\", or empty to auto-pick whichever one's credentials are set (Turnstile first). Only needed to choose when both are configured."
+  validation {
+    condition     = contains(["", "turnstile", "friendly"], var.captcha_provider)
+    error_message = "captcha_provider must be \"turnstile\", \"friendly\", or empty."
+  }
 }
 
 variable "db_tier" {
