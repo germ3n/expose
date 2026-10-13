@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { FriendlyCaptchaSDK, WidgetHandle } from "@friendlycaptcha/sdk";
 
 /**
  * Bot check for the public forms. Two providers, chosen at build time with NEXT_PUBLIC_CAPTCHA_PROVIDER or
@@ -10,6 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  */
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const FRIENDLY_SITEKEY = process.env.NEXT_PUBLIC_FRIENDLY_SITEKEY ?? "";
+const FRIENDLY_EU = (process.env.NEXT_PUBLIC_FRIENDLY_EU ?? "") === "true";
 const FORCED = (process.env.NEXT_PUBLIC_CAPTCHA_PROVIDER ?? "") as "" | "turnstile" | "friendly";
 
 export const CAPTCHA_PROVIDER: "" | "turnstile" | "friendly" =
@@ -134,87 +136,83 @@ function useTurnstile(action: string): Captcha {
   return { container: setEl, getToken };
 }
 
-// --- Friendly Captcha v2 --------------------------------------------------------------------------------------
-// The SDK's site script auto-mounts any `.frc-captcha[data-sitekey]` (also ones added later, via a MutationObserver)
-// and solves a proof-of-work in the background. We read the solution from the `frc:widget.complete` event. A
-// solution is single-use, so after one is handed out the widget is recreated to solve a fresh one.
-let friendlyScript: Promise<void> | null = null;
+// --- Friendly Captcha v2 (@friendlycaptcha/sdk) ---------------------------------------------------------------
+// The SDK is loaded on demand (only on pages with a protected form). The widget solves a proof-of-work in the
+// background (startMode "auto"); we read the solution from the `frc:widget.complete` event. A solution is
+// single-use, so getToken resets the widget and solves a fresh one for each further submit.
 
-function loadFriendly(): Promise<void> {
-  friendlyScript ??= new Promise<void>((resolve, reject) => {
-    const el = document.createElement("script");
-    el.src = "https://cdn.jsdelivr.net/npm/@friendlycaptcha/sdk@0.1.28/site.min.js";
-    el.async = true;
-    el.defer = true;
-    el.type = "module";
-    el.onload = () => resolve();
-    el.onerror = () => {
-      friendlyScript = null;
-      reject(new Error("friendly captcha unavailable"));
-    };
-    document.head.appendChild(el);
-  });
-  return friendlyScript;
+let sdk: Promise<FriendlyCaptchaSDK> | null = null;
+
+function loadFriendly(): Promise<FriendlyCaptchaSDK> {
+  sdk ??= import("@friendlycaptcha/sdk")
+    .then((m) => new m.FriendlyCaptchaSDK())
+    .catch((e) => {
+      sdk = null;
+      throw e;
+    });
+  return sdk;
 }
 
 function useFriendly(): Captcha {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
+  const widget = useRef<WidgetHandle | null>(null);
   const token = useRef<string | null>(null);
   const consumed = useRef(false);
   const waiting = useRef<((token?: string) => void) | null>(null);
-  const remount = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     if (CAPTCHA_PROVIDER !== "friendly" || !host) return;
-    let widget: HTMLDivElement | null = null;
-
+    let active = true;
+    token.current = null;
+    consumed.current = false;
     const settle = (value?: string) => {
       waiting.current?.(value);
       waiting.current = null;
     };
-    const onComplete = (e: Event) => {
-      token.current = (e as CustomEvent<{ response?: string }>).detail?.response ?? null;
-      consumed.current = false;
-      settle(token.current ?? undefined);
-    };
-    const onError = () => {
-      token.current = null;
-      settle(undefined);
-    };
-    const onExpire = () => {
-      token.current = null;
-    };
-
-    const mount = () => {
-      widget?.remove();
-      token.current = null;
-      consumed.current = false;
-      widget = document.createElement("div");
-      widget.className = "frc-captcha";
-      widget.dataset.sitekey = FRIENDLY_SITEKEY;
-      widget.dataset.start = "auto"; // solve in the background so a token is ready by submit time
-      widget.addEventListener("frc:widget.complete", onComplete);
-      widget.addEventListener("frc:widget.error", onError);
-      widget.addEventListener("frc:widget.expire", onExpire);
-      host.appendChild(widget);
-    };
-    remount.current = mount; // getToken uses this to solve a fresh one (a used solution cannot be reused)
-    mount();
-    loadFriendly().catch(onError);
+    loadFriendly()
+      .then((instance) => {
+        if (!active) return;
+        const w = instance.createWidget({
+          element: host,
+          sitekey: FRIENDLY_SITEKEY,
+          startMode: "auto", // solve in the background so a token is ready by submit time
+          apiEndpoint: FRIENDLY_EU ? "eu" : "global",
+          theme: "auto",
+        });
+        widget.current = w;
+        w.addEventListener("frc:widget.complete", (e) => {
+          token.current = e.detail.response;
+          consumed.current = false;
+          settle(e.detail.response);
+        });
+        w.addEventListener("frc:widget.error", () => {
+          token.current = null;
+          settle(undefined);
+        });
+        w.addEventListener("frc:widget.expire", () => {
+          token.current = null;
+        });
+      })
+      .catch(() => settle(undefined));
     return () => {
+      active = false;
       settle();
-      remount.current = null;
-      widget?.remove();
+      widget.current?.destroy();
+      widget.current = null;
     };
   }, [host]);
 
   const getToken = useCallback((): Promise<string | undefined> => {
-    if (CAPTCHA_PROVIDER !== "friendly" || !host) return Promise.resolve(undefined);
+    if (CAPTCHA_PROVIDER !== "friendly") return Promise.resolve(undefined);
+    const w = widget.current;
+    if (!w) return Promise.resolve(undefined);
     if (token.current && !consumed.current) {
       consumed.current = true;
       return Promise.resolve(token.current);
     }
-    remount.current?.(); // need a fresh solution
+    token.current = null; // a used solution cannot be reused: solve a fresh one
+    w.reset();
+    w.start();
     return new Promise((resolve) => {
       const timer = setTimeout(() => {
         waiting.current = null;
@@ -226,7 +224,7 @@ function useFriendly(): Captcha {
         resolve(value);
       };
     });
-  }, [host]);
+  }, []);
 
   return { container: setHost, getToken };
 }
