@@ -15,6 +15,8 @@ from app.security import CsrfOriginMiddleware
 def create_app() -> FastAPI:
     s = get_settings()
     logging.basicConfig(level=logging.INFO)
+    # httpx logs every request line at INFO, and the Telegram bot token is part of that URL
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     app = FastAPI(
         title=f"{s.app_name} API",
         version="0.1.0",

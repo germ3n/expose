@@ -37,6 +37,12 @@ def verify_webhook(payload: bytes, sig_header: str | None, secret: str) -> dict:
     return json.loads(payload)
 
 
+def _plain(obj) -> dict:
+    """Objects of the Stripe library are not dictionaries (`.get()` raises on them): everything that is read with
+    dictionary methods goes through here right where it is fetched."""
+    return obj.to_dict() if hasattr(obj, "to_dict") else obj
+
+
 class StripeGateway(ABC):
     is_fake = False
 
@@ -180,7 +186,7 @@ class RealStripeGateway(StripeGateway):
     def change_subscription(self, *, subscription_id, user_id, price_id, plan, interval) -> dict:
         meta = {"user_id": user_id, "plan": plan, "interval": interval}
         try:
-            current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
+            current = _plain(stripe.Subscription.retrieve(subscription_id, api_key=self.key))
             if current.get("schedule"):  # a subscription that follows a schedule cannot be edited directly
                 stripe.SubscriptionSchedule.release(current["schedule"], api_key=self.key)
             item_id = current["items"]["data"][0]["id"]
@@ -199,12 +205,12 @@ class RealStripeGateway(StripeGateway):
         return updated.to_dict()
 
     def invoice_pdf_url(self, invoice_id: str) -> str | None:
-        return stripe.Invoice.retrieve(invoice_id, api_key=self.key).get("invoice_pdf")
+        return _plain(stripe.Invoice.retrieve(invoice_id, api_key=self.key)).get("invoice_pdf")
 
     def checkout_meta(self, session_id: str) -> dict | None:
         """What a checkout session was opened for, in the shape the fake gateway keeps (end-to-end tests only)."""
         try:
-            sess = stripe.checkout.Session.retrieve(session_id, api_key=self.key)
+            sess = _plain(stripe.checkout.Session.retrieve(session_id, api_key=self.key))
         except stripe.InvalidRequestError:
             return None
         return {**dict(sess.get("metadata") or {}), "mode": sess["mode"], "customer": sess.get("customer"),
@@ -212,10 +218,10 @@ class RealStripeGateway(StripeGateway):
 
     def schedule_subscription_change(self, *, subscription_id, user_id, price_id, plan, interval) -> None:
         try:
-            current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
+            current = _plain(stripe.Subscription.retrieve(subscription_id, api_key=self.key))
             schedule_id = current.get("schedule") or stripe.SubscriptionSchedule.create(
                 api_key=self.key, from_subscription=subscription_id).id
-            phase = stripe.SubscriptionSchedule.retrieve(schedule_id, api_key=self.key)["phases"][0]
+            phase = _plain(stripe.SubscriptionSchedule.retrieve(schedule_id, api_key=self.key))["phases"][0]
             stripe.SubscriptionSchedule.modify(
                 schedule_id, api_key=self.key, end_behavior="release",
                 phases=[
@@ -230,7 +236,7 @@ class RealStripeGateway(StripeGateway):
 
     def set_cancel_at_period_end(self, *, subscription_id, cancel) -> None:
         try:
-            current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
+            current = _plain(stripe.Subscription.retrieve(subscription_id, api_key=self.key))
             if current.get("schedule"):
                 stripe.SubscriptionSchedule.release(current["schedule"], api_key=self.key)
             stripe.Subscription.modify(subscription_id, api_key=self.key, cancel_at_period_end=cancel)
@@ -239,7 +245,7 @@ class RealStripeGateway(StripeGateway):
 
     def clear_scheduled_change(self, *, subscription_id) -> None:
         try:
-            current = stripe.Subscription.retrieve(subscription_id, api_key=self.key)
+            current = _plain(stripe.Subscription.retrieve(subscription_id, api_key=self.key))
             if current.get("schedule"):
                 stripe.SubscriptionSchedule.release(current["schedule"], api_key=self.key)
         except stripe.StripeError as exc:
