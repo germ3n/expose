@@ -16,6 +16,7 @@ app_secrets = {
   # TURNSTILE_SECRET_KEY  = "0x4AAAA..."      # enforces the bot check; needs next_public_turnstile_site_key below
   # APPLE_PRIVATE_KEY     = "-----BEGIN PRIVATE KEY-----\\nMIG...\\n-----END PRIVATE KEY-----"   # Sign in with Apple key (.p8), line breaks as \\n; needs APPLE_CLIENT_ID, APPLE_TEAM_ID, APPLE_KEY_ID in app_env
   # FACEBOOK_APP_SECRET   = "..."   # Facebook Login (Meta app secret); needs FACEBOOK_APP_ID in app_env
+  # E2E_TEST_TOKEN = "<long random string>"
 }
 
 app_env = {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Throwaway stack for the end-to-end tests: API on :8100 (SQLite, every integration faked, mails to a log file)
+# Throwaway stack for the end-to-end tests: API on :8100 (SQLite, every integration faked, no mail leaves the machine)
 # and the web app on :3100. Runs the given command against it and tears everything down afterwards.
 #
 #   cypress/stack.sh npx cypress run            # what `npm run e2e` does
@@ -35,6 +35,8 @@ RENDERER=fake
 if "$PY" -c "from playwright.sync_api import sync_playwright as p; b=p().start().chromium.launch(); b.close()" >/dev/null 2>&1; then RENDERER=playwright; fi
 
 # Everything the API could read from apps/api/.env is set here, so no real key ever reaches a test run.
+# The specs reach mails and a few shortcuts through the test endpoints (apps/api/app/e2e.py), as on a deployment.
+export E2E_TEST_TOKEN="${E2E_TEST_TOKEN:-local-e2e-token}"
 export ENV=test DATABASE_URL="sqlite:///$DIR/e2e.db" SECRET_KEY=e2e-not-a-secret COOKIE_SECURE=false \
   APP_BASE_URL="http://localhost:$WEB_PORT" API_PUBLIC_URL="http://localhost:$API_PORT" \
   WEB_INTERNAL_URL="http://localhost:$WEB_PORT" CORS_ORIGINS="http://localhost:$WEB_PORT" \

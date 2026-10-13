@@ -51,7 +51,9 @@ declare global {
       waitForJob(jobId: string): Chainable<void>;
       /** Path of the newest downloaded file with this extension (waits for the download to land). */
       downloaded(ext: string): Chainable<string>;
-      /** Free brochures on top of the one every account has (there is no API for this). */
+      /** On Stripe's hosted checkout: pays with the test card. Does nothing with the local stand-in. */
+      payOnStripe(): Chainable<void>;
+      /** Free brochures on top of the one every account has. */
       grantFreeExposes(email: string, n: number): Chainable<void>;
     }
   }
@@ -59,11 +61,25 @@ declare global {
 
 const origin = () => new URL(Cypress.config("baseUrl") as string).origin;
 let counter = 0;
-export const uniqueEmail = (prefix = "user") => `${prefix}-${Date.now()}-${++counter}@example.com`;
+/** Every address handed out, so the accounts can be removed after the spec (support/e2e.ts). */
+// (kept on the window: the support file and each spec are bundled separately and would not share a module variable)
+const shared = globalThis as unknown as { __e2eEmails?: string[] };
+export const createdEmails: string[] = (shared.__e2eEmails ??= []);
+/** A fresh address on the test domain: the API keeps mails to it instead of sending them. */
+export function uniqueEmail(prefix = "user"): string {
+  const email = `${prefix}-${Date.now()}-${++counter}@${Cypress.expose("emailDomain")}`;
+  createdEmails.push(email);
+  return email;
+}
+/** Headers of an API call from the test itself: our origin (CSRF check) and the test token. */
+export const apiHeaders = (): Cypress.Chainable<Record<string, string>> =>
+  cy.env(["E2E_TEST_TOKEN"], { log: false }).then(({ E2E_TEST_TOKEN }) => ({ Origin: origin(), "X-E2E-Token": E2E_TEST_TOKEN as string })) as unknown as Cypress.Chainable<Record<string, string>>;
 
 Cypress.Commands.add("api", (method: string, url: string, body?: unknown) =>
   // a 204 has no body: hand on null instead of the whole response
-  cy.request({ method, url, body: body as Cypress.RequestBody, headers: { Origin: origin() } }).then((res) => cy.wrap(res.body ?? null, { log: false })) as unknown as Cypress.Chainable<unknown>,
+  apiHeaders().then((headers) =>
+    cy.request({ method, url, body: body as Cypress.RequestBody, headers }).then((res) => cy.wrap(res.body ?? null, { log: false })),
+  ) as unknown as Cypress.Chainable<unknown>,
 );
 
 Cypress.Commands.add("declineCookies", () => {
@@ -76,12 +92,14 @@ Cypress.Commands.add("declineCookies", () => {
 
 Cypress.Commands.add("mailLink", (email: string, kind: "verify-email" | "reset-password") => {
   const attempt = (left: number): Cypress.Chainable<string> =>
-    cy.task<string | null>("mailLink", { email, kind }, { log: false }).then((link) => {
-      if (link) return cy.wrap(link, { log: false });
-      if (!left) throw new Error(`no ${kind} mail for ${email} in the API log`);
-      return cy.wait(500, { log: false }).then(() => attempt(left - 1));
-    });
-  return attempt(10);
+    apiHeaders().then((headers) =>
+      cy.request({ method: "POST", url: "/api/e2e/mail-link", body: { email, kind }, headers, failOnStatusCode: false }).then((res) => {
+        if (res.status === 200) return cy.wrap(res.body.path as string, { log: false });
+        if (!left) throw new Error(`no ${kind} mail for ${email} (status ${res.status}; is E2E_TEST_TOKEN set on the API?)`);
+        return cy.wait(500, { log: false }).then(() => attempt(left - 1));
+      }),
+    ) as unknown as Cypress.Chainable<string>;
+  return attempt(20);
 });
 
 Cypress.Commands.add("signUp", (opts: { verified?: boolean; locale?: string } = {}) => {
@@ -106,7 +124,7 @@ Cypress.Commands.add("uploadFile", (exposeId: string, file: string, kind: "photo
     const form = new FormData();
     form.append("file", Cypress.Blob.binaryStringToBlob(bin, type), name);
     form.append("kind", kind);
-    cy.request({ method: "POST", url: `/api/exposes/${exposeId}/files`, body: form, headers: { Origin: origin() } });
+    apiHeaders().then((headers) => cy.request({ method: "POST", url: `/api/exposes/${exposeId}/files`, body: form, headers }));
   });
 });
 
@@ -132,9 +150,7 @@ Cypress.Commands.add("waitForJob", (jobId: string) => {
 });
 
 Cypress.Commands.add("grantFreeExposes", (email: string, n: number) => {
-  cy.task("sql", { query: "UPDATE users SET free_exposes_bonus = ? WHERE email = ?", params: [n, email] })
-    .its("changed")
-    .should("eq", 1);
+  cy.api("POST", "/api/e2e/free-exposes", { email, n });
 });
 
 Cypress.Commands.add("downloaded", (ext: string) => {
@@ -146,4 +162,26 @@ Cypress.Commands.add("downloaded", (ext: string) => {
       return cy.wait(500, { log: false }).then(() => attempt(left - 1));
     });
   return attempt(60);
+});
+
+Cypress.Commands.add("payOnStripe", () => {
+  if (Cypress.expose("stripe") !== "real") return;
+  cy.origin("https://checkout.stripe.com", () => {
+    const fill = (selector: string, value: string) =>
+      cy.get("body").then(($body) => {
+        if ($body.find(selector).length) cy.get(selector).first().clear().type(value);
+      });
+    cy.get("#cardNumber", { timeout: 60000 }).type("4242424242424242");
+    cy.get("#cardExpiry").type("1234");
+    cy.get("#cardCvc").type("123");
+    // which of these exist depends on the Checkout settings of the Stripe account
+    fill("#billingName", "E2E Test");
+    fill("#billingAddressLine1", "Musterstraße 1");
+    fill("#billingPostalCode", "10115");
+    fill("#billingLocality", "Berlin");
+    cy.get("body").then(($body) => {
+      if ($body.find("#termsOfServiceConsentCheckbox").length) cy.get("#termsOfServiceConsentCheckbox").check({ force: true });
+    });
+    cy.get("[data-testid='hosted-payment-submit-button']").click();
+  });
 });

@@ -125,6 +125,10 @@ class Settings(BaseSettings):
     turnstile_secret_key: str = ""
     telegram_show_email: bool = False  # False: messages carry only the account id, never an address
     task_queue: str = "thread"  # thread | inline | cloud_tasks
+    # End-to-end tests against this deployment (app/e2e.py). Empty = off, which it must be once real customers
+    # sign up; it also switches itself off when STRIPE_SECRET_KEY is a live key.
+    e2e_test_token: str = ""
+    e2e_email_domain: str = "e2e.example.com"  # only accounts on this domain can be touched by the test endpoints
 
     # --- GCP (prod) ----------------------------------------------------------------
     # api: public API only; worker: also serves /internal/* (jobs, PDF rendering); all: dev default

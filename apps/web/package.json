@@ -16,6 +16,7 @@
     "e2e": "cypress/stack.sh npx cypress run",
     "e2e:open": "cypress/stack.sh npx cypress open",
     "e2e:examples": "E2E_EXAMPLES=1 cypress/stack.sh npx cypress run",
+    "e2e:live": "E2E_LIVE=1 cypress run",
     "e2e:typecheck": "tsc -p cypress"
   },
   "dependencies": {

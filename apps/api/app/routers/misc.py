@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
+from app import e2e
 from app.config import get_settings
 from app.db import get_db
 from app.deps import optional_user, verified_user
@@ -61,7 +62,8 @@ def create_affiliate_code(user: User = Depends(verified_user), db: Session = Dep
 @router.post("/support", status_code=204, tags=["support"], responses={429: {"model": ErrorResponse}})
 def send_support_message(body: SupportIn, request: Request, user: User | None = Depends(optional_user),
                          db: Session = Depends(get_db)):
-    rate_limiter.check(f"support:{ip_token(client_ip(request))}", get_settings().support_messages_per_hour, window=3600)
+    if not e2e.trusted():
+        rate_limiter.check(f"support:{ip_token(client_ip(request))}", get_settings().support_messages_per_hour, window=3600)
     if not body.website:  # the honeypot already marks a bot; its message is dropped anyway
         captcha.verify(body.captcha, client_ip(request))
     support.submit(db, body, user)

@@ -5,6 +5,7 @@ import logging
 
 import httpx
 
+from app import e2e
 from app.config import get_settings
 from app.errors import ApiError
 
@@ -19,7 +20,7 @@ def enabled() -> bool:
 def verify(token: str | None, ip: str | None = None) -> None:
     """Raises 400 `captcha_required` / `captcha_failed`. If Cloudflare cannot be reached the request passes: the
     rate limits still apply, and an outage there must not lock everyone out of signing up."""
-    if not enabled():
+    if not enabled() or e2e.trusted():  # a test run cannot solve the challenge
         return
     if not token:
         raise ApiError(400, "captcha_required")

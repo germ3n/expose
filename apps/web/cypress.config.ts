@@ -3,8 +3,12 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
-// Started by cypress/stack.sh, which also sets these. Run the specs with `npm run e2e`.
-const STACK = process.env.E2E_DIR ?? path.join(__dirname, "cypress/.stack");
+// `npm run e2e` starts a local stack (cypress/stack.sh) and points this at it; `npm run e2e:live` runs the same
+// specs against a deployed site (CYPRESS_BASE_URL) whose API has the same E2E_TEST_TOKEN configured.
+const LIVE = !!process.env.E2E_LIVE;
+if (LIVE && !(process.env.CYPRESS_BASE_URL && process.env.E2E_TEST_TOKEN)) {
+  throw new Error("e2e:live needs CYPRESS_BASE_URL (e.g. https://homepage.gs) and E2E_TEST_TOKEN");
+}
 const PY = path.join(__dirname, "../api/.venv/bin/python");
 const tool = (...args: string[]) =>
   JSON.parse(execFileSync(PY, [path.join(__dirname, "cypress/tools.py"), ...args], { encoding: "utf8", maxBuffer: 1 << 26 }));
@@ -28,21 +32,21 @@ export default defineConfig({
     requestTimeout: 30000,
     responseTimeout: 60000,
     retries: { runMode: 1, openMode: 0 },
-    expose: { pdfRenderer: process.env.E2E_PDF_RENDERER ?? "fake", examplesOut: process.env.EXAMPLES_OUT },
+    expose: {
+      live: LIVE,
+      // "playwright" = the PDFs are real (always on a deployment), "fake" = placeholders of the local stack
+      pdfRenderer: LIVE ? "playwright" : (process.env.E2E_PDF_RENDERER ?? "fake"),
+      // "real" = Stripe's hosted checkout page has to be filled in, "fake" = the local stand-in confirms by itself
+      stripe: LIVE ? "real" : "fake",
+      emailDomain: process.env.E2E_EMAIL_DOMAIN ?? "e2e.example.com",
+      examplesOut: process.env.EXAMPLES_OUT,
+    },
+    // read in the specs with cy.env(); sent as X-E2E-Token so the API lifts the bot check and sign-up limits
+    env: { E2E_TEST_TOKEN: process.env.E2E_TEST_TOKEN ?? "" },
+    chromeWebSecurity: false, // the Stripe checkout frames its card fields
+
     setupNodeEvents(on) {
       on("task", {
-        /** Newest link of that kind in a mail to this address (mails go to the API log), or null. */
-        mailLink({ email, kind }: { email: string; kind: "verify-email" | "reset-password" }) {
-          const log = fs.readFileSync(path.join(STACK, "api.log"), "utf8");
-          const at = log.lastIndexOf(`MAIL to=${email} `);
-          if (at < 0) return null;
-          const m = log.slice(at, at + 4000).match(new RegExp(`https?://[^\\s]+(/[a-z]{2}/${kind}\\?token=[^\\s]+)`));
-          return m ? m[1] : null;
-        },
-        /** One SQL statement against the test database (only for state the API offers no way to reach). */
-        sql({ query, params = [] }: { query: string; params?: (string | number)[] }) {
-          return tool("sql", path.join(STACK, "e2e.db"), query, JSON.stringify(params));
-        },
         /** Page count, page size and text of a PDF. */
         pdfInfo(file: string) {
           return tool("pdf-info", file);

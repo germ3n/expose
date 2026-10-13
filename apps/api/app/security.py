@@ -13,6 +13,7 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
+from app import e2e
 from app.config import get_settings
 from app.db import get_sessionmaker
 from app.errors import ApiError, error_body
@@ -138,6 +139,8 @@ def auth_rate_limit(name: str):
     """FastAPI dependency factory limiting an auth endpoint per client IP."""
 
     def dep(request: Request) -> None:
+        if e2e.trusted():  # a test run signs up and in dozens of times from one address
+            return
         rate_limiter.check(f"{name}:{ip_token(client_ip(request))}", get_settings().auth_rate_limit_per_minute)
 
     return dep

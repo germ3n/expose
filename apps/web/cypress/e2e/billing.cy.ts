@@ -15,15 +15,15 @@ describe("paying", () => {
     cy.createExpose().then(({ id }) => {
       cy.visit(`/en/wizard/${id}/6`);
       cy.contains("button", buy.pay).should("be.enabled").click();
-      // the fake Stripe checkout confirms the payment and sends the browser back
-      cy.location("search", { timeout: 30000 }).should("contain", "checkout=success");
+      // local stack: the stand-in confirms by itself. Deployment: pay on Stripe's page with the test card.
+      cy.payOnStripe();
+      cy.location("search", { timeout: 90000 }).should("contain", "checkout=success");
+      // the payment arrives by webhook, which can be a moment after the browser is back
+      until(() => cy.api<{ status: string; can_download: boolean }>("GET", `/api/exposes/${id}`), (e) => e.status === "purchased").its("can_download").should("eq", true);
+      cy.reload();
       cy.contains(buy.paid).should("be.visible");
-      cy.api<{ status: string; can_download: boolean }>("GET", `/api/exposes/${id}`).should((e) => {
-        expect(e.status).to.eq("purchased");
-        expect(e.can_download).to.eq(true);
-      });
-      cy.api<{ amount_net: number; tax: number; amount_gross: number }[]>("GET", "/api/billing/invoices").should((invoices) => {
-        expect(invoices).to.have.length(1);
+      type Invoice = { amount_net: number; tax: number; amount_gross: number };
+      until(() => cy.api<Invoice[]>("GET", "/api/billing/invoices"), (invoices) => invoices.length === 1).then((invoices) => {
         expect(invoices[0].amount_net).to.eq(3000);
         expect(invoices[0].amount_gross).to.eq(invoices[0].amount_net + invoices[0].tax);
       });
@@ -46,8 +46,9 @@ describe("paying", () => {
     cy.signUp();
     cy.visit("/en/billing");
     cy.contains("button", t.billing.subscribe).first().click();
-    cy.location("pathname", { timeout: 30000 }).should("contain", "/billing");
-    until(me, (user) => user.plan !== null).then((user) => {
+    cy.payOnStripe();
+    cy.location("pathname", { timeout: 90000 }).should("contain", "/billing");
+    until(me, (user) => user.plan !== null, 120).then((user) => {
       expect(user.plan?.quota_used).to.eq(0);
       expect(user.plan?.quota_total).to.be.greaterThan(0);
     });

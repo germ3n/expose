@@ -5,6 +5,7 @@ import logging
 
 from sqlalchemy.orm import Session
 
+from app import e2e
 from app.config import get_settings
 from app.integrations.registry import get_integrations
 from app.models import User
@@ -52,6 +53,8 @@ def money(cents: int | None, currency: str | None = "EUR") -> str:
 
 def signup(db: Session, user: User, via: str) -> None:
     """`via`: "e-mail" or "Google". A sign-up through an affiliate link names the referrer and the code."""
+    if user is not None and e2e.is_test_email(user.email):  # test runs stay out of the operator chat
+        return
     referrer = db.get(User, user.referred_by) if user.referred_by else None
     if referrer is not None:
         send(f"🤝 Affiliate link used\nNew sign-up: {who(user)} via {via}\n"
@@ -61,11 +64,15 @@ def signup(db: Session, user: User, via: str) -> None:
 
 
 def payment_succeeded(db: Session, user: User | None, what: str, cents: int | None, currency: str | None) -> None:
+    if user is not None and e2e.is_test_email(user.email):  # test runs stay out of the operator chat
+        return
     queue(db, f"✅ Payment received\n{what}: {money(cents, currency)} net\n{who(user)}")
 
 
 def payment_failed(user: User | None, what: str, cents: int | None, currency: str | None, reason: str | None = None,
                    db: Session | None = None) -> None:
+    if user is not None and e2e.is_test_email(user.email):  # test runs stay out of the operator chat
+        return
     text = f"❌ Payment failed\n{what}: {money(cents, currency)}\n{who(user)}"
     if reason:
         text += f"\nReason: {reason[:200]}"

@@ -1,4 +1,4 @@
-import { PROPERTY, t } from "../support/commands";
+import { PROPERTY, t, uniqueEmail } from "../support/commands";
 
 describe("account area", () => {
   beforeEach(() => {
@@ -81,7 +81,7 @@ describe("account area", () => {
   it("accepts a support request from a guest", () => {
     cy.visit("/en/support");
     cy.get("#support-name").type("Jana Petersen");
-    cy.get("#support-email").type("jana@example.com");
+    cy.get("#support-email").type(uniqueEmail("support")); // a test address: stored, not mailed to the inbox
     cy.get("#support-message").type("How do I change the cover photo after the first download?");
     cy.contains("button", t.support.submit).click();
     cy.contains(t.support.sentTitle).should("be.visible");

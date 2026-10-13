@@ -10,10 +10,10 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app import e2e
 from app.config import get_settings
 from app.db import utcnow
 from app.errors import ApiError
-from app.integrations.registry import get_integrations
 from app.models import OAuthIdentity, SignupEvent, User
 from app.repositories import users as users_repo
 from app.schemas import PlanState, RegisterIn, UserOut
@@ -58,7 +58,7 @@ def ip_hash(ip: str) -> str:
 def check_signup_allowed(db: Session, ip: str | None) -> None:
     """At most `signup_max_per_ip` new accounts per address within the last `signup_window_hours` (rolling)."""
     s = get_settings()
-    if not ip or s.signup_max_per_ip <= 0:
+    if not ip or s.signup_max_per_ip <= 0 or e2e.trusted():
         return
     cutoff = utcnow() - timedelta(hours=s.signup_window_hours)
     db.execute(delete(SignupEvent).where(SignupEvent.created_at < cutoff))
@@ -70,7 +70,7 @@ def check_signup_allowed(db: Session, ip: str | None) -> None:
 
 
 def _record_signup(db: Session, ip: str | None) -> None:
-    if ip and get_settings().signup_max_per_ip > 0:
+    if ip and get_settings().signup_max_per_ip > 0 and not e2e.trusted():
         db.add(SignupEvent(ip_hash=ip_hash(ip), created_at=utcnow()))
 
 
@@ -120,7 +120,7 @@ def send_verification(user: User) -> None:
     token = _verify_serializer().dumps({"uid": user.id, "email": user.email})
     link = f"{s.app_base_url.rstrip('/')}/{user.locale}/verify-email?token={token}"
     subject, body = emails.render("verify_email", user.locale, link=link, hours=s.email_verify_hours)
-    get_integrations().mailer.send(user.email, subject, body)
+    e2e.send_mail(user.email, subject, body)
 
 
 def verify_email(db: Session, token: str) -> None:
@@ -166,7 +166,7 @@ def forgot_password(db: Session, email: str) -> None:
     db.commit()
     link = f"{s.app_base_url.rstrip('/')}/{user.locale}/reset-password?token={token}"
     subject, body = emails.render("password_reset", user.locale, link=link, minutes=s.password_reset_minutes)
-    get_integrations().mailer.send(user.email, subject, body)
+    e2e.send_mail(user.email, subject, body)
 
 
 def reset_password(db: Session, token: str, password: str) -> None:

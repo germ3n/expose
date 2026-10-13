@@ -3,6 +3,7 @@ import logging
 
 from sqlalchemy.orm import Session
 
+from app import e2e
 from app.config import get_settings
 from app.integrations.registry import get_integrations
 from app.models import SupportMessage, User
@@ -29,6 +30,8 @@ def submit(db: Session, body: SupportIn, user: User | None) -> None:
         "",
         row.message,
     ]
+    if e2e.is_test_email(email):  # stored like any other message, but the support inbox is spared the test runs
+        return
     try:
         get_integrations().mailer.send(get_settings().support_address, f"[Support/{row.topic}] {row.name or email}",
                                        "\n".join(lines), reply_to=email)
