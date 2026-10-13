@@ -82,6 +82,10 @@ class Settings(BaseSettings):
     apple_team_id: str = ""
     apple_key_id: str = ""
     apple_private_key: str = ""
+    # Facebook Login (Meta): app id and app secret of a Meta app with the "Facebook Login" product. Both set =
+    # enabled. The web app shows the button with NEXT_PUBLIC_FACEBOOK_SIGNIN=1.
+    facebook_app_id: str = ""
+    facebook_app_secret: str = ""
 
     # --- Stripe ----------------------------------------------------------------
     stripe_secret_key: str = ""
@@ -163,6 +167,10 @@ class Settings(BaseSettings):
     @property
     def google_configured(self) -> bool:
         return bool(self.google_client_id and self.google_client_secret)
+
+    @property
+    def facebook_configured(self) -> bool:
+        return bool(self.facebook_app_id and self.facebook_app_secret)
 
     @property
     def apple_configured(self) -> bool:

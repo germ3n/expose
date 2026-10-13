@@ -33,12 +33,12 @@ variable "app_secrets" {
   description = <<-E
     Third-party secrets stored in Secret Manager and injected as env vars. Supported keys:
     OPENAI_API_KEY, ANTHROPIC_API_KEY, GOOGLE_MAPS_API_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
-    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD, TELEGRAM_BOT_TOKEN, TURNSTILE_SECRET_KEY, APPLE_PRIVATE_KEY. Unset keys keep the app on its fakes.
+    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD, TELEGRAM_BOT_TOKEN, TURNSTILE_SECRET_KEY, APPLE_PRIVATE_KEY, FACEBOOK_APP_SECRET. Unset keys keep the app on its fakes.
   E
   validation {
     condition = alltrue([for k in nonsensitive(keys(var.app_secrets)) : contains([
       "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_MAPS_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET",
-      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD", "TELEGRAM_BOT_TOKEN", "TURNSTILE_SECRET_KEY", "APPLE_PRIVATE_KEY",
+      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD", "TELEGRAM_BOT_TOKEN", "TURNSTILE_SECRET_KEY", "APPLE_PRIVATE_KEY", "FACEBOOK_APP_SECRET",
     ], k)])
     error_message = "app_secrets contains an unsupported key."
   }

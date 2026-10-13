@@ -50,6 +50,15 @@ Puede iniciar sesión opcionalmente con su cuenta de Google. Solo cuando hace cl
 - Base jurídica: art. 6, apdo. 1, letra b), RGPD.
 - Proveedor: Google Ireland Limited, Irlanda.
 
+<!-- if:facebook -->
+### Inicio de sesión con Facebook
+
+También puede iniciar sesión con su cuenta de Facebook. Solo cuando hace clic en el botón se le redirige a Facebook; antes no se transmiten datos a Meta y en nuestras páginas no hay ningún script de Facebook. Tras su aceptación en Facebook recibimos su identificador de usuario de Facebook y la dirección de correo electrónico que haya confirmado allí. No solicitamos más datos del perfil ni recibimos su contraseña de Facebook. En ese proceso, Meta sabe que usted inicia sesión con nosotros y lo trata bajo su propia responsabilidad.
+
+- Base jurídica: art. 6, apdo. 1, letra b), RGPD.
+- Proveedor: Meta Platforms Ireland Limited, Irlanda.
+<!-- endif -->
+
 <!-- if:apple -->
 ### Inicio de sesión con Apple
 

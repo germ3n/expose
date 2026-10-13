@@ -68,6 +68,8 @@
     "logout": "Sign out"
   },
   "errors": {
+    "oauth_failed": "The sign-in was cancelled or did not work. Please try again.",
+    "oauth_no_email": "Facebook did not share an e-mail address. Allow the e-mail permission at Facebook, or sign up with your e-mail address instead.",
     "captcha_required": "The bot check could not run. Please reload the page and try again; a content blocker may be stopping it.",
     "captcha_failed": "The bot check did not pass. Please try again.",
     "expose_rate_limited": "Too many new brochures in a short time. Please try again later.",
@@ -161,6 +163,7 @@
     },
     "google": "Continue with Google",
     "apple": "Continue with Apple",
+    "facebook": "Continue with Facebook",
     "or": "or",
     "email": "E-mail",
     "password": "Password",

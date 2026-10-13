@@ -50,6 +50,15 @@ Sie können sich wahlweise mit Ihrem Google-Konto anmelden. Erst wenn Sie auf di
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
 - Anbieter: Google Ireland Limited, Irland.
 
+<!-- if:facebook -->
+### Anmeldung mit Facebook
+
+Sie können sich auch mit Ihrem Facebook-Konto anmelden. Erst nach einem Klick auf die Schaltfläche werden Sie zu Facebook weitergeleitet; vorher werden keine Daten an Meta übertragen, und auf unseren Seiten ist kein Facebook-Skript eingebunden. Nach Ihrer Zustimmung bei Facebook erhalten wir Ihre Facebook-Nutzerkennung und Ihre dort bestätigte E-Mail-Adresse. Weitere Profildaten fragen wir nicht ab, Ihr Facebook-Passwort erhalten wir nicht. Meta erfährt dabei, dass Sie sich bei uns anmelden, und verarbeitet dies in eigener Verantwortung.
+
+- Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+- Anbieter: Meta Platforms Ireland Limited, Irland.
+<!-- endif -->
+
 <!-- if:apple -->
 ### Anmeldung mit Apple
 

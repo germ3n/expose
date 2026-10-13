@@ -50,6 +50,15 @@ You may optionally sign in with your Google account. Only when you click the but
 - Legal basis: Art. 6(1)(b) GDPR.
 - Provider: Google Ireland Limited, Ireland.
 
+<!-- if:facebook -->
+### Sign-in with Facebook
+
+You can also sign in with your Facebook account. Only after you click the button are you redirected to Facebook; no data is sent to Meta before that, and no Facebook script is embedded in our pages. After you agree at Facebook, we receive your Facebook user identifier and the e-mail address you confirmed there. We do not ask for further profile data and do not receive your Facebook password. In the process Meta learns that you sign in with us and processes this under its own responsibility.
+
+- Legal basis: Art. 6(1)(b) GDPR.
+- Provider: Meta Platforms Ireland Limited, Ireland.
+<!-- endif -->
+
 <!-- if:apple -->
 ### Sign-in with Apple
 

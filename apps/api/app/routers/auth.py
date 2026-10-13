@@ -243,15 +243,15 @@ def _apple():
     return _oauth.apple
 
 
-def _apple_mock_allowed() -> bool:
-    """Without Apple credentials there is a mock flow, like Google's, but only outside production."""
+def _mock_allowed() -> bool:
+    """Without a provider's credentials there is a mock flow, like Google's, but only outside production."""
     return get_settings().env in ("dev", "test")
 
 
 @router.get("/auth/apple/start", status_code=302, responses={404: {"model": ErrorResponse}})
 async def apple_start(request: Request, next: str = "/", ref: str | None = None):
     s = get_settings()
-    if not s.apple_configured and not _apple_mock_allowed():
+    if not s.apple_configured and not _mock_allowed():
         raise ApiError(404, "not_found")
     request.session["next"] = _safe_next(next)
     request.session["ref"] = affiliate.normalize(ref)
@@ -280,7 +280,7 @@ async def apple_callback(request: Request, mock: int = 0, error: str | None = No
     if error:  # e.g. the visitor pressed "Cancel" at Apple
         return RedirectResponse(f"{s.app_base_url.rstrip('/')}/login?error=oauth_failed", status_code=302)
     if not s.apple_configured:
-        if not (mock and _apple_mock_allowed()):
+        if not (mock and _mock_allowed()):
             raise ApiError(404, "not_found")
         info = {"sub": "mock-apple-user", "email": "mock.apple.user@expose-ai.app", "email_verified": True}
     else:
@@ -293,3 +293,67 @@ async def apple_callback(request: Request, mock: int = 0, error: str | None = No
             raise ApiError(400, "oauth_failed")
         info["email_verified"] = str(info.get("email_verified")).lower() == "true"  # Apple sends "true" as a string
     return await _finish_oauth(request, "apple", info, next_path)
+
+
+# ---- Facebook Login (Meta). Plain OAuth 2: the account is read from the Graph API, there is no id token ---------
+_facebook_registered = False
+
+
+def _facebook():
+    global _facebook_registered
+    s = get_settings()
+    if not _facebook_registered:
+        _oauth.register(
+            name="facebook",
+            client_id=s.facebook_app_id,
+            client_secret=s.facebook_app_secret,
+            # unversioned endpoints: Meta serves them with the app's own default API version, so nothing here expires
+            authorize_url="https://www.facebook.com/dialog/oauth",
+            access_token_url="https://graph.facebook.com/oauth/access_token",
+            api_base_url="https://graph.facebook.com/",
+            client_kwargs={"scope": "email"},  # only the e-mail address; "public_profile" is not asked for
+        )
+        _facebook_registered = True
+    return _oauth.facebook
+
+
+@router.get("/auth/facebook/start", status_code=302, responses={404: {"model": ErrorResponse}})
+async def facebook_start(request: Request, next: str = "/", ref: str | None = None):
+    s = get_settings()
+    if not s.facebook_configured and not _mock_allowed():
+        raise ApiError(404, "not_found")
+    request.session["next"] = _safe_next(next)
+    request.session["ref"] = affiliate.normalize(ref)
+    callback = f"{s.api_public_url.rstrip('/')}/api/auth/facebook/callback"
+    if not s.facebook_configured:
+        return RedirectResponse(callback + "?mock=1", status_code=302)
+    return await _facebook().authorize_redirect(request, callback)
+
+
+@router.get("/auth/facebook/callback", status_code=302)
+async def facebook_callback(request: Request, mock: int = 0, error: str | None = None):
+    s = get_settings()
+    login = f"{s.app_base_url.rstrip('/')}/login"
+    next_path = _safe_next(request.session.pop("next", "/"))
+    if error:  # e.g. the visitor pressed "Cancel" at Facebook
+        return RedirectResponse(f"{login}?error=oauth_failed", status_code=302)
+    if not s.facebook_configured:
+        if not (mock and _mock_allowed()):
+            raise ApiError(404, "not_found")
+        me = {"id": "mock-facebook-user", "email": "mock.facebook.user@expose-ai.app"}
+    else:
+        try:
+            token = await _facebook().authorize_access_token(request)
+            resp = await _facebook().get("me", params={"fields": "id,email"}, token=token)
+            resp.raise_for_status()
+            me = resp.json()
+        except Exception as exc:  # noqa: BLE001
+            raise ApiError(400, "oauth_failed") from exc
+    if not me.get("id"):
+        raise ApiError(400, "oauth_failed")
+    if not me.get("email"):
+        # a Facebook account registered with a phone number only, or the visitor unticked the e-mail permission
+        return RedirectResponse(f"{login}?error=oauth_no_email", status_code=302)
+    # Facebook only hands out an address the account holder has confirmed, so it counts as verified
+    info = {"sub": str(me["id"]), "email": me["email"], "email_verified": True}
+    return await _finish_oauth(request, "facebook", info, next_path)

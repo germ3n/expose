@@ -68,6 +68,8 @@
     "logout": "Abmelden"
   },
   "errors": {
+    "oauth_failed": "Die Anmeldung wurde abgebrochen oder hat nicht funktioniert. Bitte versuchen Sie es erneut.",
+    "oauth_no_email": "Facebook hat keine E-Mail-Adresse übermittelt. Erlauben Sie bei Facebook die Weitergabe der E-Mail-Adresse oder registrieren Sie sich stattdessen mit Ihrer E-Mail-Adresse.",
     "captcha_required": "Die Bot-Prüfung konnte nicht ausgeführt werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut; möglicherweise verhindert ein Inhaltsblocker die Prüfung.",
     "captcha_failed": "Die Bot-Prüfung wurde nicht bestanden. Bitte versuchen Sie es erneut.",
     "expose_rate_limited": "Zu viele neue Exposés in kurzer Zeit. Bitte versuchen Sie es später erneut.",
@@ -161,6 +163,7 @@
     },
     "google": "Mit Google fortfahren",
     "apple": "Mit Apple fortfahren",
+    "facebook": "Mit Facebook fortfahren",
     "or": "oder",
     "email": "E-Mail",
     "password": "Passwort",

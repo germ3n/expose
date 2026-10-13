@@ -17,6 +17,8 @@ ARG NEXT_PUBLIC_GA_ID=
 ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 # "1" shows "Continue with Apple" (the API needs the APPLE_* settings)
 ARG NEXT_PUBLIC_APPLE_SIGNIN=
+# "1" shows "Continue with Facebook" (the API needs FACEBOOK_APP_ID / FACEBOOK_APP_SECRET)
+ARG NEXT_PUBLIC_FACEBOOK_SIGNIN=
 # brand name; empty = the default in lib/site-config.ts
 ARG NEXT_PUBLIC_APP_NAME=
 ENV API_URL=$API_URL \
@@ -25,6 +27,7 @@ ENV API_URL=$API_URL \
     NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID \
     NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY \
     NEXT_PUBLIC_APPLE_SIGNIN=$NEXT_PUBLIC_APPLE_SIGNIN \
+    NEXT_PUBLIC_FACEBOOK_SIGNIN=$NEXT_PUBLIC_FACEBOOK_SIGNIN \
     NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME \
     NEXT_TELEMETRY_DISABLED=1
 # next/font downloads every font file from Google here and bundles it into /_next/static/media, so the running

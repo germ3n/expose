@@ -23,3 +23,5 @@ export const isMockMode = process.env.NEXT_PUBLIC_MOCK_API === "1";
 export const googleMapsKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "";
 /** "Continue with Apple" is shown when the API has Apple credentials (APPLE_* settings); set both together. */
 export const appleSignIn = process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1";
+/** "Continue with Facebook" is shown when the API has the Meta app's id and secret (FACEBOOK_* settings). */
+export const facebookSignIn = process.env.NEXT_PUBLIC_FACEBOOK_SIGNIN === "1";

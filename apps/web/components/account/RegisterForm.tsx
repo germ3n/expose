@@ -23,6 +23,7 @@ import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { Spinner } from "@/components/common/Spinner";
 import { CaptchaWidget } from "@/components/common/CaptchaWidget";
 import { AppleButton } from "./AppleButton";
+import { FacebookButton } from "./FacebookButton";
 import { GoogleButton } from "./GoogleButton";
 
 const schema = z.object({
@@ -83,6 +84,7 @@ export function RegisterForm({ next }: { next?: string }) {
       </div>
       <GoogleButton next={target} />
       <AppleButton next={target} />
+      <FacebookButton next={target} />
       <div className="flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
         {t("or")}
       </div>
