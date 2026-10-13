@@ -33,7 +33,7 @@ export function PlanCard({
   return (
     <article
       className={cn(
-        "relative flex flex-col gap-5 rounded-xl p-7",
+        "relative flex flex-col gap-4 rounded-xl p-5 sm:gap-5 sm:p-7",
         featured ? "band bg-emph text-emph-foreground dark:ring-1 dark:ring-ziegel-500/60" : "bg-background shadow-sm",
         className,
       )}
@@ -56,7 +56,7 @@ export function PlanCard({
           <span className={cn("text-xs", featured ? "text-emph-foreground/70" : "text-muted-foreground")}>{perExpose}</span>
         ) : null}
       </div>
-      <ul className={cn("flex flex-col gap-2.5 text-sm", featured ? "text-emph-foreground/80" : "text-neutral-600")}>
+      <ul className={cn("flex flex-col gap-2 text-sm sm:gap-2.5", featured ? "text-emph-foreground/80" : "text-neutral-600")}>
         {features.map((f) => (
           <li key={f} className="flex gap-2.5">
             <Check className="mt-0.5 size-4 shrink-0 text-ziegel-500" aria-hidden="true" />

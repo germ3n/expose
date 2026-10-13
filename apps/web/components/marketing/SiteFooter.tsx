@@ -13,12 +13,12 @@ export function SiteFooter() {
   const tl = useTranslations("legal");
   const locale = useLocale();
   return (
-    <footer className="border-t border-border py-14 text-sm text-neutral-600">
-      <div className="mx-auto grid w-full max-w-[var(--container-max)] gap-10 px-5 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
-        <div className="flex flex-col gap-3">
+    <footer className="border-t border-border py-10 text-sm sm:py-14 text-neutral-600">
+      <div className="mx-auto grid w-full max-w-[var(--container-max)] grid-cols-2 gap-x-6 gap-y-8 px-5 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 lg:px-10">
+        <div className="col-span-2 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 md:col-span-1 md:flex md:flex-col md:items-start md:gap-3">
           <Logo />
-          <p className="max-w-xs">{t("tagline")}</p>
-          <LocaleSwitcher className="-ml-2.5 w-fit" />
+          <LocaleSwitcher className="w-fit md:order-last md:-ml-2.5" />
+          <p className="col-span-2 max-w-xs">{t("tagline")}</p>
         </div>
         <nav aria-label={t("product")}>
           <h2 className="mb-3 font-mono text-[11px] font-medium tracking-[0.08em] text-neutral-500 uppercase">{t("product")}</h2>
@@ -48,7 +48,7 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <div className="mx-auto mt-10 flex w-full max-w-[var(--container-max)] flex-wrap justify-between gap-3 border-t border-border px-5 pt-6 text-[13px] sm:px-8 lg:px-10">
+      <div className="mx-auto mt-8 flex w-full max-w-[var(--container-max)] flex-wrap justify-between gap-x-3 gap-y-1 border-t border-border px-5 pt-5 sm:mt-10 sm:pt-6 text-[13px] sm:px-8 lg:px-10">
         <span>© {new Date().getFullYear()} {siteConfig.name}</span>
         <span>{t("vatNote", { vat: siteConfig.vatPercent })}</span>
       </div>

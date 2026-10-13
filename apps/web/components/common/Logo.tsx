@@ -23,7 +23,7 @@ export function Logo({ className, inverse = false }: { className?: string; inver
       href="/"
       aria-label={siteConfig.name}
       className={cn(
-        "inline-flex items-center gap-2 font-heading text-xl font-semibold tracking-[-0.035em]",
+        "inline-flex shrink-0 items-center gap-2 font-heading text-[17px] font-semibold tracking-[-0.035em] whitespace-nowrap sm:text-xl",
         inverse ? "text-emph-foreground" : "text-neutral-950",
         className,
       )}

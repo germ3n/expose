@@ -19,7 +19,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-20 sm:py-28 lg:py-36",
+        "py-14 sm:py-28 lg:py-36",
         tone === "subtle" && "bg-neutral-50",
         tone === "dark" && "band bg-emph text-emph-foreground",
         className,
@@ -47,7 +47,7 @@ export function SectionHead({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-12 flex max-w-3xl flex-col gap-4 sm:mb-16", center && "mx-auto items-center text-center", className)}>
+    <div className={cn("mb-8 flex max-w-3xl flex-col gap-3 sm:mb-16 sm:gap-4", center && "mx-auto items-center text-center", className)}>
       {eyebrow ? (
         <span className={cn("inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase", inverse ? "text-neutral-400" : "text-neutral-500")}>
           <span className="size-1.5 rounded-[1px] bg-ziegel-500" aria-hidden="true" />
@@ -59,7 +59,7 @@ export function SectionHead({
       </h2>
       {lead ? (
         <Reveal delay={0.25}>
-          <p className={cn("max-w-[56ch] text-lg", inverse ? "text-emph-foreground/70" : "text-neutral-600")}>{lead}</p>
+          <p className={cn("max-w-[56ch] text-base sm:text-lg", inverse ? "text-emph-foreground/70" : "text-neutral-600")}>{lead}</p>
         </Reveal>
       ) : null}
     </div>

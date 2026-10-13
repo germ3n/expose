@@ -22,7 +22,7 @@ export function BillingToggle({
     { v: "year", label: labels.year },
   ];
   return (
-    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2", className)}>
       <div role="radiogroup" aria-label={labels.group} className="inline-flex rounded-full bg-neutral-100 p-1">
         {options.map((o) => (
           <button

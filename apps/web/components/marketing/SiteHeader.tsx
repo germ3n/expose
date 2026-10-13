@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Menu } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Menu, Moon, Sun } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useMe } from "@/lib/queries";
 import { Logo } from "@/components/common/Logo";
@@ -28,6 +29,9 @@ const LINKS = [
 /** Sticky navigation: four anchor links, login/dashboard, and the always-visible CTA. */
 export function SiteHeader() {
   const t = useTranslations("nav");
+  const tc = useTranslations("common");
+  const { resolvedTheme, setTheme } = useTheme();
+  const toDark = resolvedTheme !== "dark";
   const me = useMe();
   const [scrolled, setScrolled] = useState(false);
   const signedIn = !!me.data;
@@ -46,7 +50,7 @@ export function SiteHeader() {
         scrolled ? "border-border" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-[60px] w-full max-w-[var(--container-max)] items-center gap-4 px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-[60px] w-full max-w-[var(--container-max)] items-center gap-3 px-4 sm:gap-4 sm:px-8 lg:px-10">
         <Logo />
         <nav aria-label={t("main")} className="mx-auto hidden items-center gap-1 md:flex">
           {LINKS.map((l) => (
@@ -57,14 +61,16 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <LocaleSwitcher className="hidden sm:inline-flex" />
-          <ThemeToggle />
+          {/* on phones the switch lives in the menu: the bar only has room for logo, CTA and menu */}
+          <ThemeToggle className="hidden md:inline-flex" />
           <Link
             href={signedIn ? "/dashboard" : "/login"}
             className="hidden rounded-md px-3 py-1.5 text-sm font-medium hover:bg-neutral-50 sm:block"
           >
             {signedIn ? t("dashboard") : t("login")}
           </Link>
-          <StartCta label={t("cta")} size="default" arrow={false} className="ml-1" />
+          <StartCta label={t("cta")} size="default" arrow={false} className="ml-1 hidden sm:inline-flex" />
+          <StartCta label={t("ctaShort")} size="default" arrow={false} className="hidden min-[350px]:inline-flex sm:hidden" />
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
@@ -81,6 +87,10 @@ export function SiteHeader() {
               ))}
               <DropdownMenuItem render={<Link href={signedIn ? "/dashboard" : "/login"} />}>
                 {signedIn ? t("dashboard") : t("login")}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setTheme(toDark ? "dark" : "light")}>
+                {toDark ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
+                {toDark ? tc("themeToDark") : tc("themeToLight")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

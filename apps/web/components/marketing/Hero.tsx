@@ -10,9 +10,9 @@ export function Hero() {
   const t = useTranslations("landing.hero");
   const micro = [t("micro1"), t("micro2"), t("micro3")];
   return (
-    <section className="overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
-      <div className="mx-auto grid w-full max-w-[var(--container-max)] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.08fr_1fr] lg:gap-20 lg:px-10">
-        <div className="flex flex-col gap-6">
+    <section className="overflow-hidden pt-8 pb-12 sm:pt-20 sm:pb-24">
+      <div className="mx-auto grid w-full max-w-[var(--container-max)] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.08fr_1fr] lg:gap-20 lg:px-10">
+        <div className="flex flex-col gap-4 sm:gap-6">
           <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-neutral-500 uppercase">
             <span className="size-1.5 rounded-[1px] bg-ziegel-500" aria-hidden="true" />
             {t("eyebrow")}
@@ -21,15 +21,15 @@ export function Hero() {
             <RevealWords text={t("title")} />
           </h1>
           <Reveal delay={0.35}>
-            <p className="max-w-[56ch] text-lg text-neutral-600">{t("subtitle")}</p>
+            <p className="max-w-[56ch] text-base text-neutral-600 sm:text-lg">{t("subtitle")}</p>
           </Reveal>
-          <Reveal delay={0.5} className="flex flex-wrap gap-3">
+          <Reveal delay={0.5} className="grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
             <StartCta label={t("ctaPrimary")} />
             <LinkButton href="/examples" size="lg" variant="outline">
               {t("ctaSecondary")}
             </LinkButton>
           </Reveal>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-600">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-neutral-600 sm:gap-x-5 sm:gap-y-2 sm:text-sm">
             {micro.map((m) => (
               <li key={m} className="flex items-center gap-1.5">
                 <Check className="size-4 text-ziegel-500" aria-hidden="true" />

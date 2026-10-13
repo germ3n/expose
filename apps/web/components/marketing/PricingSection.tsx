@@ -25,7 +25,7 @@ export function PricingSection() {
     <Section id="pricing">
       <SectionHead eyebrow={t("eyebrow")} title={t("title")} lead={t("subtitle")} />
       <BillingToggle
-        className="mb-8"
+        className="mb-5 sm:mb-8"
         value={interval}
         onChange={setInterval}
         labels={{ month: t("monthly"), year: t("yearly"), yearHint: t("yearlyHint"), group: t("intervalLabel") }}

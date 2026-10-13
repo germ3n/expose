@@ -11,7 +11,30 @@ export function ComparisonTable() {
   return (
     <Section id="compare" tone="subtle">
       <SectionHead title={t("title")} />
-      <div className="overflow-x-auto rounded-xl shadow-sm">
+      {/* phones: one block per criterion, our answer first; four columns do not fit the screen */}
+      <dl className="divide-y divide-border rounded-xl bg-background shadow-sm md:hidden">
+        {ROWS.map((r) => (
+          <div key={r} className="flex flex-col gap-2 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+              <dt className="text-[15px] font-medium">{t(`rows.${r}.label`)}</dt>
+              <dd className="inline-flex items-center gap-1.5 rounded-full bg-emph py-1 pr-3 pl-2 text-[13px] text-emph-foreground">
+                <Check className="size-3.5 shrink-0 text-ziegel-500" aria-hidden="true" />
+                <span className="sr-only">{siteConfig.name}: </span>
+                {t(`rows.${r}.us`)}
+              </dd>
+            </div>
+            <dd className="grid grid-cols-2 gap-3 text-[13px] text-neutral-600">
+              {(["diy", "agency"] as const).map((c) => (
+                <span key={c} className="flex flex-col">
+                  <span className="font-mono text-[10px] tracking-wider text-neutral-500 uppercase">{t(c)}</span>
+                  {t(`rows.${r}.${c}`)}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="hidden overflow-x-auto rounded-xl shadow-sm md:block">
         <table className="w-full min-w-[640px] border-collapse bg-background text-left text-[15px]">
           <thead>
             <tr className="font-mono text-xs tracking-wider text-neutral-500 uppercase">
