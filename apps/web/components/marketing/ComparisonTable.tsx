@@ -2,8 +2,10 @@ import { useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { Section, SectionHead } from "./Section";
 import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 
 const ROWS = ["time", "cost", "design", "location", "texts", "brand", "changes"] as const;
+const COLUMNS = ["us", "diy", "agency"] as const;
 
 /** Qualitative comparison. No invented prices or hours: those need researched real values. */
 export function ComparisonTable() {
@@ -11,23 +13,29 @@ export function ComparisonTable() {
   return (
     <Section id="compare" tone="subtle">
       <SectionHead title={t("title")} />
-      {/* phones: same three columns as the table, with the criterion as a line above the two alternatives */}
-      <div className="overflow-hidden rounded-xl bg-background text-[13px] shadow-sm md:hidden" role="table" aria-label={t("title")}>
-        <div role="row" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)] font-mono text-[10px] leading-tight tracking-wider text-neutral-500 uppercase">
-          <span role="columnheader" className="p-3 pr-1.5">{t("diy")}</span>
-          <span role="columnheader" className="p-3 px-1.5">{t("agency")}</span>
-          <span role="columnheader" className="bg-emph p-3 text-emph-foreground">{siteConfig.name}</span>
-        </div>
-        {ROWS.map((r) => (
-          <div key={r} role="row" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)] border-t border-border">
-            <span role="rowheader" className="col-span-2 px-3 pt-2.5 text-sm font-medium">{t(`rows.${r}.label`)}</span>
-            <span role="cell" className="row-span-2 flex items-center gap-1.5 bg-emph p-3 leading-snug text-emph-foreground">
-              <Check className="size-3.5 shrink-0 text-ziegel-500" aria-hidden="true" />
-              {t(`rows.${r}.us`)}
-            </span>
-            <span role="cell" className="px-3 pt-0.5 pr-1.5 pb-2.5 leading-snug break-words hyphens-auto text-neutral-600">{t(`rows.${r}.diy`)}</span>
-            <span role="cell" className="px-1.5 pt-0.5 pb-2.5 leading-snug break-words hyphens-auto text-neutral-600">{t(`rows.${r}.agency`)}</span>
-          </div>
+      {/* phones: four columns do not fit, so each option is a card listing all criteria, ours first */}
+      <div className="flex flex-col gap-3 md:hidden">
+        {COLUMNS.map((c) => (
+          <section
+            key={c}
+            aria-label={c === "us" ? siteConfig.name : t(c)}
+            className={cn("rounded-xl px-4 py-3.5 shadow-sm", c === "us" ? "band bg-emph text-emph-foreground dark:ring-1 dark:ring-ziegel-500/60" : "bg-background")}
+          >
+            <h3 className={cn("mb-1.5 font-mono text-[11px] font-medium tracking-wider uppercase", c === "us" ? "text-emph-foreground/70" : "text-neutral-500")}>
+              {c === "us" ? siteConfig.name : t(c)}
+            </h3>
+            <dl className={cn("divide-y text-sm", c === "us" ? "divide-emph-foreground/15" : "divide-border")}>
+              {ROWS.map((r) => (
+                <div key={r} className="flex items-baseline justify-between gap-4 py-1.5">
+                  <dt className={c === "us" ? "text-emph-foreground/70" : "text-neutral-600"}>{t(`rows.${r}.label`)}</dt>
+                  <dd className="text-right font-medium">
+                    {c === "us" ? <Check className="mr-1.5 inline size-3.5 -translate-y-px text-ziegel-500" aria-hidden="true" /> : null}
+                    {t(`rows.${r}.${c}`)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         ))}
       </div>
       <div className="hidden overflow-x-auto rounded-xl shadow-sm md:block">

@@ -23,10 +23,11 @@ export function Hero() {
           <Reveal delay={0.35}>
             <p className="max-w-[56ch] text-base text-neutral-600 sm:text-lg">{t("subtitle")}</p>
           </Reveal>
-          <Reveal delay={0.5} className="grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
-            <StartCta label={t("ctaPrimary")} />
-            <LinkButton href="/examples" size="lg" variant="outline">
-              {t("ctaSecondary")}
+          <Reveal delay={0.5} className="grid gap-2 min-[350px]:grid-cols-[1fr_auto] sm:flex sm:flex-wrap sm:gap-3">
+            <StartCta label={t("ctaPrimary")} className="px-3 sm:px-6" />
+            <LinkButton href="/examples" size="lg" variant="outline" className="px-4 sm:px-6" aria-label={t("ctaSecondary")}>
+              <span className="sm:hidden">{t("ctaSecondaryShort")}</span>
+              <span className="hidden sm:inline">{t("ctaSecondary")}</span>
             </LinkButton>
           </Reveal>
           <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-neutral-600 sm:gap-x-5 sm:gap-y-2 sm:text-sm">
