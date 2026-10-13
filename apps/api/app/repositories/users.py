@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import delete, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -41,9 +42,18 @@ def get_oauth(db: Session, provider: str, sub: str) -> OAuthIdentity | None:
 def get_profile(db: Session, user_id: str) -> BrokerProfile:
     p = db.get(BrokerProfile, user_id)
     if p is None:
-        p = BrokerProfile(user_id=user_id)
-        db.add(p)
-        db.flush()
+        # A new account's first page fires several requests at once and each of them gets here: the loser of
+        # that race must not fail on the unique key but use the row the winner created.
+        try:
+            with db.begin_nested():
+                p = BrokerProfile(user_id=user_id)
+                db.add(p)
+                db.flush()
+        except IntegrityError:
+            # locking read: sees the row just committed by the other request even inside this transaction's snapshot
+            p = db.get(BrokerProfile, user_id, with_for_update=True, populate_existing=True)
+            if p is None:
+                raise
     return p
 
 

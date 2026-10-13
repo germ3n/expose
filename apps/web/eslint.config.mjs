@@ -11,7 +11,7 @@ const eslintConfig = defineConfig([
     files: ["components/**/*.tsx"],
     rules: { "@next/next/no-img-element": "off" },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "vitest.config.mts"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "vitest.config.mts", "cypress/.stack/**", "cypress/output/**", "cypress/downloads/**"]),
 ]);
 
 export default eslintConfig;

@@ -2,3 +2,10 @@
 # local run logs
 apps/api/var_api.log
 apps/web/web_dev.log
+
+# end-to-end tests: throwaway stack, downloads, failure screenshots, generated example brochures
+apps/web/cypress/.stack/
+apps/web/cypress/downloads/
+apps/web/cypress/screenshots/
+apps/web/cypress/videos/
+apps/web/cypress/output/

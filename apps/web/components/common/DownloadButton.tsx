@@ -23,9 +23,12 @@ export function DownloadButton({
   variant = "default",
   size = "default",
   className,
+  onDownloaded,
 }: {
   exposeId: string;
   status: ExposeStatus;
+  /** Called after the file was handed to the browser (the wizard reloads its working copy: the brochure is locked now). */
+  onDownloaded?: () => void | Promise<unknown>;
   title?: string | null;
   variant?: "default" | "outline" | "secondary" | "ghost";
   size?: "default" | "sm" | "lg";
@@ -48,6 +51,7 @@ export function DownloadButton({
       await Promise.all([
         qc.invalidateQueries({ queryKey: qk.expose(exposeId) }),
         qc.invalidateQueries({ queryKey: qk.exposes }),
+        onDownloaded?.(),
       ]);
     } catch (e) {
       setConfirm(false);

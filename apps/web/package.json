@@ -12,7 +12,11 @@
     "i18n:check": "tsx scripts/i18n-check.ts",
     "test": "vitest run",
     "tokens:sync": "cp ../../brand/tokens.css styles/tokens.css",
-    "check": "npm run typecheck && npm run lint && npm run i18n:check && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run i18n:check && npm run test",
+    "e2e": "cypress/stack.sh npx cypress run",
+    "e2e:open": "cypress/stack.sh npx cypress open",
+    "e2e:examples": "E2E_EXAMPLES=1 cypress/stack.sh npx cypress run",
+    "e2e:typecheck": "tsc -p cypress"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -89,6 +93,7 @@
     "@types/node": "^24.19.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cypress": "^16.1.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",
     "tailwindcss": "^4",

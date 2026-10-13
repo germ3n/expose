@@ -115,7 +115,7 @@ export function PurchasePanel() {
           {t("paid")}
         </p>
         {warning}
-        <DownloadButton exposeId={expose.id} status="purchased" title={expose.title} size="lg" />
+        <DownloadButton exposeId={expose.id} status="purchased" title={expose.title} size="lg" onDownloaded={refresh} />
         <ExportHtmlButton exposeId={expose.id} title={expose.title} size="lg" />
       </div>
     );

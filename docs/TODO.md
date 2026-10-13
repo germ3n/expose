@@ -31,5 +31,5 @@ Stand: 12.10.2026.
 
 - [ ] CI/CD: GitHub-Workflow, der Tests und Prüfungen ausführt (inkl. `npm run i18n:check`) und deployt. Bisher wird von Hand mit `deploy/deploy.sh` deployt.
 - [ ] DSGVO: Verträge mit den Dienstleistern (Google Cloud, KI-Anbieter, Stripe, Mail-Dienst, Cloudflare, Telegram) und der AVV für Kunden (siehe `DSGVO.md` 1.2 und 1.3).
-- [ ] Playwright-Tests (E2E Wizard und Bezahlfluss im Stripe-Testmodus). pytest und Vitest sind vorhanden.
+- [ ] E2E-Tests laufen mit Cypress gegen eine Wegwerf-Umgebung mit Fake-Integrationen (`npm run e2e` in `apps/web`, siehe `apps/web/cypress/README.md`). Offen: Bezahlfluss gegen den echten Stripe-Testmodus und die Tests in CI.
 - [ ] **Echte Exposés statt abstrakter Darstellungen:** Überall, wo im Design ein Exposé vorkommt, muss ein echtes, vom Tool generiertes Design gezeigt werden und kein abstraktes Exposé.
