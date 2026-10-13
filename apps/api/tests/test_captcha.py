@@ -102,6 +102,9 @@ def test_token_required_and_verified(client, turnstile):
     assert client.post("/api/support", json=SUPPORT).status_code == 400
     assert turnstile["calls"] == []
 
+    # login is protected too (the account need not exist: the captcha is checked first)
+    assert client.post("/api/auth/login", json={"email": REG["email"], "password": "x"}).json()["error"]["code"] == "captcha_required"
+
     assert client.post("/api/auth/register", json={**REG, "captcha": "tok"}).status_code == 201
     assert turnstile["calls"][0]["response"] == "tok" and turnstile["calls"][0]["secret"] == "secret"
     assert client.post("/api/auth/forgot-password", json={"email": REG["email"], "captcha": "tok"}).status_code == 204

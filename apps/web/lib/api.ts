@@ -140,7 +140,7 @@ export const api = {
   me: () => request<User>("/auth/me"),
   register: (b: { email: string; password: string; locale: Locale; region: RegionCode; ref?: string; captcha?: string }) =>
     request<User>("/auth/register", { method: "POST", ...json(b) }),
-  login: (b: { email: string; password: string }) =>
+  login: (b: { email: string; password: string; captcha?: string }) =>
     request<User>("/auth/login", { method: "POST", ...json(b) }),
   logout: () => request<void>("/auth/logout", { method: "POST" }),
   forgotPassword: (email: string, captcha?: string) =>

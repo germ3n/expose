@@ -8,6 +8,7 @@ import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api, ApiError } from "@/lib/api";
+import { useCaptcha } from "@/lib/captcha";
 import { qk, useErrorMessage, useFieldErrorMessage } from "@/lib/queries";
 import { safeNext } from "@/lib/safe-path";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ import { Spinner } from "@/components/common/Spinner";
 import { AppleButton } from "./AppleButton";
 import { FacebookButton } from "./FacebookButton";
 import { GoogleButton } from "./GoogleButton";
+import { CaptchaWidget } from "@/components/common/CaptchaWidget";
 
 const schema = z.object({
   email: z.email({ error: "invalid_email" }),
@@ -31,6 +33,7 @@ export function LoginForm({ next, error }: { next?: string; error?: string }) {
   const qc = useQueryClient();
   const errMsg = useErrorMessage();
   const fieldMsg = useFieldErrorMessage();
+  const captcha = useCaptcha("login");
   // `error` is set when the Google sign-in was refused (e.g. too many new accounts from one network)
   const [formError, setFormError] = useState<string | null>(error ? errMsg(new ApiError(0, error)) : null);
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
@@ -40,7 +43,7 @@ export function LoginForm({ next, error }: { next?: string; error?: string }) {
   const onSubmit = form.handleSubmit(async (values) => {
     setFormError(null);
     try {
-      const user = await api.login(values);
+      const user = await api.login({ ...values, captcha: await captcha.getToken() });
       qc.setQueryData(qk.me, user);
       router.replace(target, { locale: user.locale });
     } catch (e) {
@@ -83,6 +86,7 @@ export function LoginForm({ next, error }: { next?: string; error?: string }) {
             {...form.register("password")}
           />
         </FormField>
+        <CaptchaWidget container={captcha.container} />
         <Button type="submit" size="lg" disabled={isSubmitting}>
           {isSubmitting ? <Spinner /> : null}
           {t("login.submit")}

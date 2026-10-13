@@ -53,6 +53,7 @@ def register(body: RegisterIn, request: Request, response: Response, db: Session
 @router.post("/auth/login", response_model=UserOut, responses={401: {"model": ErrorResponse}, 429: {"model": ErrorResponse}},
              dependencies=[Depends(auth_rate_limit("login"))])
 def login(body: LoginIn, request: Request, response: Response, db: Session = Depends(get_db)):
+    captcha.verify(body.captcha, client_ip(request))
     user, token = accounts.login(db, body.email, body.password, _ua(request))
     set_session_cookie(response, token)
     return accounts.user_out(db, user)
