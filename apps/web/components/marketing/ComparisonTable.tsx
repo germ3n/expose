@@ -1,11 +1,25 @@
-import { Fragment } from "react";
 import { useTranslations } from "next-intl";
-import { Check } from "lucide-react";
+import { Check, Minus, X } from "lucide-react";
 import { Section, SectionHead } from "./Section";
 import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 
 const ROWS = ["time", "cost", "design", "location", "texts", "brand", "changes"] as const;
 const OTHERS = ["diy", "agency"] as const;
+
+// Phone view only: each alternative's wording reduced to a symbol. "no" = you do it by hand,
+// "partly" = possible with effort, waiting or extra cost. Keep in step with the texts in messages/*.json.
+type Rating = "yes" | "partly" | "no";
+const RATINGS: Record<(typeof ROWS)[number], Record<(typeof OTHERS)[number], Rating>> = {
+  time: { diy: "no", agency: "partly" },
+  cost: { diy: "partly", agency: "partly" },
+  design: { diy: "partly", agency: "yes" },
+  location: { diy: "no", agency: "partly" },
+  texts: { diy: "no", agency: "partly" },
+  brand: { diy: "partly", agency: "yes" },
+  changes: { diy: "partly", agency: "partly" },
+};
+const RATING_ICON = { yes: Check, partly: Minus, no: X } as const;
 
 /** Qualitative comparison. No invented prices or hours: those need researched real values. */
 export function ComparisonTable() {
@@ -13,29 +27,39 @@ export function ComparisonTable() {
   return (
     <Section id="compare" tone="subtle">
       <SectionHead title={t("title")} />
-      {/* phones: four columns do not fit, so each criterion lists our answer and the two alternatives; names left, values flush right */}
-      <dl className="divide-y divide-border rounded-xl bg-background px-4 shadow-sm md:hidden">
-        {ROWS.map((r) => (
-          <div key={r} className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-0.5 py-3">
-            <dt className="text-[15px] font-medium">{t(`rows.${r}.label`)}</dt>
-            <dd className="text-right text-[15px] font-medium">
-              <span className="sr-only">{siteConfig.name}: </span>
-              {/* the check mark never ends up alone on a line */}
-              <span className="whitespace-nowrap">
-                <Check className="mr-1.5 inline size-4 -translate-y-px text-ziegel-500" aria-hidden="true" />
-                {t(`rows.${r}.us`).split(" ")[0]}
-              </span>{" "}
-              {t(`rows.${r}.us`).split(" ").slice(1).join(" ")}
-            </dd>
-            {OTHERS.map((c) => (
-              <Fragment key={c}>
-                <dd className="text-[13px] leading-snug text-neutral-500">{t(c)}</dd>
-                <dd className="text-right text-[13px] leading-snug text-neutral-700">{t(`rows.${r}.${c}`)}</dd>
-              </Fragment>
+      {/* phones: the same table with a symbol per cell, so four columns fit; the wording stays available to screen readers */}
+      <div className="overflow-hidden rounded-xl bg-background shadow-sm md:hidden">
+        <table className="w-full table-fixed border-collapse text-left text-sm">
+          <thead>
+            <tr className="align-bottom font-mono text-[9px] leading-tight tracking-wide text-neutral-500 uppercase">
+              <th scope="col" className="p-3"><span className="sr-only">{t("criterion")}</span></th>
+              <th scope="col" className="w-[17%] px-1 py-3 text-center font-medium">{t("diy")}</th>
+              <th scope="col" className="w-[20%] px-1 py-3 text-center font-medium">{t("agency")}</th>
+              <th scope="col" className="w-[25%] bg-emph px-1 py-3 text-center font-medium break-words text-emph-foreground">{siteConfig.name}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((r) => (
+              <tr key={r} className="border-t border-border">
+                <th scope="row" className="px-3 py-2.5 leading-snug font-medium">{t(`rows.${r}.label`)}</th>
+                {OTHERS.map((c) => {
+                  const Icon = RATING_ICON[RATINGS[r][c]];
+                  return (
+                    <td key={c} className="px-1 py-2.5 text-center" title={t(`rows.${r}.${c}`)}>
+                      <Icon className={cn("mx-auto size-4", RATINGS[r][c] === "yes" ? "text-neutral-800" : "text-neutral-400")} aria-hidden="true" />
+                      <span className="sr-only">{t(`rows.${r}.${c}`)}</span>
+                    </td>
+                  );
+                })}
+                <td className="bg-emph px-1 py-2.5 text-center" title={t(`rows.${r}.us`)}>
+                  <Check className="mx-auto size-4 text-ziegel-500" aria-hidden="true" />
+                  <span className="sr-only">{t(`rows.${r}.us`)}</span>
+                </td>
+              </tr>
             ))}
-          </div>
-        ))}
-      </dl>
+          </tbody>
+        </table>
+      </div>
       <div className="hidden overflow-x-auto rounded-xl shadow-sm md:block">
         <table className="w-full min-w-[640px] border-collapse bg-background text-left text-[15px]">
           <thead>
