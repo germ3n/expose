@@ -30,7 +30,7 @@ export function PricingSection() {
         onChange={setInterval}
         labels={{ month: t("monthly"), year: t("yearly"), yearHint: t("yearlyHint"), group: t("intervalLabel") }}
       />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-4">
         <PlanCard
           name={t("single.name")}
           audience={t("single.audience")}

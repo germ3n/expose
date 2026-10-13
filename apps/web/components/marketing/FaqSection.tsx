@@ -13,10 +13,10 @@ export function FaqSection() {
       <Accordion className="mx-auto max-w-3xl border-t border-border">
         {FAQ_ITEMS.map((k) => (
           <AccordionItem key={k} value={k}>
-            <AccordionTrigger className="py-5 font-heading text-[19px] font-medium tracking-[-0.015em]">
+            <AccordionTrigger className="gap-3 py-3.5 font-heading text-base font-medium tracking-[-0.015em] sm:py-5 sm:text-[19px]">
               {t(`items.${k}.q`)}
             </AccordionTrigger>
-            <AccordionContent className="pb-5 text-neutral-600">{t(`items.${k}.a`)}</AccordionContent>
+            <AccordionContent className="pb-4 text-neutral-600 sm:pb-5">{t(`items.${k}.a`)}</AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

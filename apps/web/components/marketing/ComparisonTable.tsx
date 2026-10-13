@@ -11,29 +11,25 @@ export function ComparisonTable() {
   return (
     <Section id="compare" tone="subtle">
       <SectionHead title={t("title")} />
-      {/* phones: one block per criterion, our answer first; four columns do not fit the screen */}
-      <dl className="divide-y divide-border rounded-xl bg-background shadow-sm md:hidden">
+      {/* phones: same three columns as the table, with the criterion as a line above the two alternatives */}
+      <div className="overflow-hidden rounded-xl bg-background text-[13px] shadow-sm md:hidden" role="table" aria-label={t("title")}>
+        <div role="row" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)] font-mono text-[10px] leading-tight tracking-wider text-neutral-500 uppercase">
+          <span role="columnheader" className="p-3 pr-1.5">{t("diy")}</span>
+          <span role="columnheader" className="p-3 px-1.5">{t("agency")}</span>
+          <span role="columnheader" className="bg-emph p-3 text-emph-foreground">{siteConfig.name}</span>
+        </div>
         {ROWS.map((r) => (
-          <div key={r} className="flex flex-col gap-2 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-              <dt className="text-[15px] font-medium">{t(`rows.${r}.label`)}</dt>
-              <dd className="inline-flex items-center gap-1.5 rounded-full bg-emph py-1 pr-3 pl-2 text-[13px] text-emph-foreground">
-                <Check className="size-3.5 shrink-0 text-ziegel-500" aria-hidden="true" />
-                <span className="sr-only">{siteConfig.name}: </span>
-                {t(`rows.${r}.us`)}
-              </dd>
-            </div>
-            <dd className="grid grid-cols-2 gap-3 text-[13px] text-neutral-600">
-              {(["diy", "agency"] as const).map((c) => (
-                <span key={c} className="flex flex-col">
-                  <span className="font-mono text-[10px] tracking-wider text-neutral-500 uppercase">{t(c)}</span>
-                  {t(`rows.${r}.${c}`)}
-                </span>
-              ))}
-            </dd>
+          <div key={r} role="row" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)] border-t border-border">
+            <span role="rowheader" className="col-span-2 px-3 pt-2.5 text-sm font-medium">{t(`rows.${r}.label`)}</span>
+            <span role="cell" className="row-span-2 flex items-center gap-1.5 bg-emph p-3 leading-snug text-emph-foreground">
+              <Check className="size-3.5 shrink-0 text-ziegel-500" aria-hidden="true" />
+              {t(`rows.${r}.us`)}
+            </span>
+            <span role="cell" className="px-3 pt-0.5 pr-1.5 pb-2.5 leading-snug break-words hyphens-auto text-neutral-600">{t(`rows.${r}.diy`)}</span>
+            <span role="cell" className="px-1.5 pt-0.5 pb-2.5 leading-snug break-words hyphens-auto text-neutral-600">{t(`rows.${r}.agency`)}</span>
           </div>
         ))}
-      </dl>
+      </div>
       <div className="hidden overflow-x-auto rounded-xl shadow-sm md:block">
         <table className="w-full min-w-[640px] border-collapse bg-background text-left text-[15px]">
           <thead>
