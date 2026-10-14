@@ -23,7 +23,7 @@ RSVP_PER_HOUR = 30  # answers per client address and event
 def to_out(g: EventGuest, *, public: bool = False) -> GuestOut:
     return GuestOut(id=g.id, name=g.name, email=None if public else g.email, group=g.group, plus_ones=g.plus_ones,
                     dietary=g.dietary, rsvp=g.rsvp, note=None if public else g.note, source=g.source,  # type: ignore[arg-type]
-                    updated_at=g.updated_at)
+                    dietary_consent=g.dietary_consent_at is not None, updated_at=g.updated_at)
 
 
 def list_guests(db: Session, e: Expose) -> list[EventGuest]:
@@ -70,6 +70,8 @@ def update(db: Session, e: Expose, guest_id: str, body: GuestPatch) -> EventGues
             value = _clean(value) if field not in ("rsvp",) else value
         if value is None and field in ("plus_ones", "rsvp"):
             continue
+        if field == "dietary" and value != g.dietary:
+            g.dietary_consent_at = None  # the guest consented to what they wrote, not to the organiser's edit
         setattr(g, field, value)
     g.updated_at = utcnow()
     db.commit()
@@ -124,6 +126,9 @@ def answer(db: Session, e: Expose, body: RsvpIn, ip: str | None) -> None:
     guest of the same name who has not answered yet; otherwise the guest is added to the list. An answer once given
     can only be changed with the same e-mail address, so nobody with the link can overwrite someone else's answer by
     typing their name. Rate-limited per client address (hashed) and behind the captcha when one is configured."""
+    dietary = _clean(body.dietary) if body.attending else None
+    if dietary and not body.dietary_consent:  # health or religious data: only with explicit consent
+        raise ApiError(422, "validation_error", fields={"dietary_consent": "required"})
     captcha.verify(body.captcha, ip)
     try:
         rate_limiter.check(f"rsvp:{e.id}:{ip_token(ip or '-')}", RSVP_PER_HOUR, window=3600)
@@ -143,7 +148,9 @@ def answer(db: Session, e: Expose, body: RsvpIn, ip: str | None) -> None:
     match.email = email or match.email
     match.rsvp = "yes" if body.attending else "no"
     match.plus_ones = body.plus_ones if body.attending else 0
-    match.dietary = _clean(body.dietary) if body.attending else match.dietary
+    # a new answer replaces what the guest said before: an empty field (or declining) withdraws the dietary needs
+    match.dietary = dietary
+    match.dietary_consent_at = utcnow() if dietary else None
     match.note = _clean(body.note) or match.note
     match.updated_at = utcnow()
     db.commit()

@@ -977,7 +977,9 @@
       "seatingText": "Ein erster Entwurf: Alle Zusagen und offenen Rückmeldungen bekommen einen Platz, Gruppen sitzen zusammen. Er wächst mit der Liste.",
       "seatingSummary": "{seats} Plätze an {tables} Tischen.",
       "seatingDraft": "Ohne Gästeliste: {tables} Tische für die erwarteten Gäste.",
-      "seatingNone": "Noch kein Sitzplan: Fügen Sie Gäste hinzu oder geben Sie in Schritt 1 die erwarteten Gäste an."
+      "seatingNone": "Noch kein Sitzplan: Fügen Sie Gäste hinzu oder geben Sie in Schritt 1 die erwarteten Gäste an.",
+      "dietaryNotice": "Angaben zur Ernährung können etwas über Gesundheit oder Religion verraten. Tragen Sie nur ein, was Gäste Ihnen für das Catering gesagt haben. Antworten über den Gäste-Link kommen mit der Einwilligung des Gastes.",
+      "consented": "Einwilligung über Link"
     },
     "plan": {
       "aiTitle": "Ihr Plan",
@@ -1279,7 +1281,7 @@
         },
         "names": {
           "q": "Sieht die KI die Namen meiner Gäste?",
-          "a": "Nein. Namen, die Sie in die Gästeliste tippen oder einfügen, werden nie an die KI gesendet; für den Plan bekommt sie nur Zahlen, Gruppen und Essenswünsche. Wenn Sie eine PDF importieren, liest die KI deren Text einmal, um das Formular zu füllen, nachdem E-Mail-Adressen und Telefonnummern entfernt wurden. Lassen Sie Gästelisten daher besser aus der PDF heraus, die Sie importieren."
+          "a": "Nein. Namen, die Sie in die Gästeliste tippen oder einfügen, werden nie an die KI gesendet; für den Plan bekommt sie nur Zahlen, Gruppen und wie viele Gäste Essenswünsche haben, nie welche. Wenn Sie eine PDF importieren, liest die KI deren Text einmal, um das Formular zu füllen, nachdem E-Mail-Adressen und Telefonnummern entfernt wurden. Lassen Sie Gästelisten daher besser aus der PDF heraus, die Sie importieren."
         },
         "guestLink": {
           "q": "Wie funktioniert der Gäste-Link?",
@@ -1398,6 +1400,7 @@
     "rateLimited": "Zu viele Antworten von hier in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "missingTitle": "Dieser Link ist nicht aktiv",
     "missingText": "Vielleicht haben die Gastgeber ihn ausgeschaltet. Bitten Sie sie um einen neuen Link.",
-    "privacyLink": "Datenschutzerklärung"
+    "privacyLink": "Datenschutzerklärung",
+    "dietaryConsent": "Ich bin einverstanden, dass diese Angabe gespeichert und an die Gastgeber weitergegeben wird, damit sie das Essen planen können. Sie kann etwas über meine Gesundheit oder Überzeugungen aussagen. Ich kann jederzeit widerrufen, indem ich ohne diese Angabe erneut antworte."
   }
 }

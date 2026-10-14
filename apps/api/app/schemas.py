@@ -396,6 +396,7 @@ class GuestPatch(BaseModel):
 class GuestOut(GuestIn):
     id: str
     source: Literal["manual", "rsvp"] = "manual"
+    dietary_consent: bool = False  # the guest consented to storing their dietary needs (RSVP page)
     updated_at: datetime
 
 
@@ -427,6 +428,8 @@ class RsvpIn(BaseModel):
     attending: bool
     plus_ones: int = Field(0, ge=0, le=5)
     dietary: str | None = Field(None, max_length=200)
+    # explicit consent (Art. 9 GDPR) to store and pass on the dietary needs; required when `dietary` is given
+    dietary_consent: bool = False
     note: str | None = Field(None, max_length=400)
     captcha: str | None = Field(None, max_length=4096)
 

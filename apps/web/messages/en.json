@@ -977,7 +977,9 @@
       "seatingText": "A first draft: everyone who has accepted or not answered gets a seat, groups sit together. It updates with the list.",
       "seatingSummary": "{seats} seats at {tables} tables.",
       "seatingDraft": "Without a guest list: {tables} tables for the expected guests.",
-      "seatingNone": "No seating chart yet: add guests, or the expected number of guests in step 1."
+      "seatingNone": "No seating chart yet: add guests, or the expected number of guests in step 1.",
+      "dietaryNotice": "Dietary needs can reveal health or religion. Only note what guests told you for the catering. Answers through the guest link come with the guest's consent.",
+      "consented": "consent via link"
     },
     "plan": {
       "aiTitle": "Your plan",
@@ -1279,7 +1281,7 @@
         },
         "names": {
           "q": "Does the AI see my guests' names?",
-          "a": "No. Names you type or paste into the guest list are never sent to the AI; for the plan it only gets counts, groups and dietary needs. If you import a PDF, the AI reads its text once to fill in the form, with e-mail addresses and phone numbers removed first, so better leave guest lists out of the PDF you import."
+          "a": "No. Names you type or paste into the guest list are never sent to the AI; for the plan it only gets counts, groups and how many guests have dietary needs, never what they are. If you import a PDF, the AI reads its text once to fill in the form, with e-mail addresses and phone numbers removed first, so better leave guest lists out of the PDF you import."
         },
         "guestLink": {
           "q": "How does the guest link work?",
@@ -1398,6 +1400,7 @@
     "rateLimited": "Too many answers from here in a short time. Please try again later.",
     "missingTitle": "This link is not active",
     "missingText": "The hosts may have switched it off. Please ask them for a new link.",
-    "privacyLink": "Privacy policy"
+    "privacyLink": "Privacy policy",
+    "dietaryConsent": "I agree that this information is stored and passed to the hosts so they can plan the food. It may say something about my health or beliefs. I can withdraw at any time by answering again without it."
   }
 }

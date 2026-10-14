@@ -127,6 +127,9 @@ class EventGuest(Base):
     group: Mapped[str | None] = mapped_column("guest_group", String(80))
     plus_ones: Mapped[int] = mapped_column(Integer, default=0)
     dietary: Mapped[str | None] = mapped_column(String(200))
+    # set when the guest gave explicit consent on the RSVP page (dietary needs can be health or religious data,
+    # Art. 9 GDPR); None for entries the organiser made
+    dietary_consent_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
     rsvp: Mapped[str] = mapped_column(String(8), default="pending")  # pending | yes | no
     note: Mapped[str | None] = mapped_column(String(400))
     source: Mapped[str] = mapped_column(String(8), default="manual")  # manual | rsvp

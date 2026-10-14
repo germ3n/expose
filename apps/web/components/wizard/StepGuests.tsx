@@ -160,6 +160,7 @@ export function StepGuests() {
       </StepSection>
 
       <StepSection title={t("listTitle")} description={t("listText")}>
+        <p className="rounded-lg bg-status-warning-bg/40 px-3 py-2 text-xs text-neutral-700">{t("dietaryNotice")}</p>
         <div className="flex flex-col gap-2">
           <Textarea
             value={paste}
@@ -219,7 +220,8 @@ export function StepGuests() {
                       />
                     </td>
                     <td className="px-1 py-1">
-                      <Input value={g.dietary ?? ""} maxLength={200} onChange={(e) => edit(g, { dietary: e.target.value })} onBlur={(e) => save(g, { dietary: e.target.value })} aria-label={t("dietaryShort")} className="h-8" />
+                      <Input value={g.dietary ?? ""} maxLength={200} onChange={(e) => edit(g, { dietary: e.target.value })} onBlur={(e) => e.target.value !== (expose.guest_list?.find((x) => x.id === g.id)?.dietary ?? "") && save(g, { dietary: e.target.value })} aria-label={t("dietaryShort")} className="h-8" />
+                      {g.dietary_consent ? <span className="px-1 text-[11px] text-muted-foreground">{t("consented")}</span> : null}
                     </td>
                     <td className="px-1 py-1">
                       <SelectField value={g.rsvp} onChange={(v) => v && save(g, { rsvp: v as Rsvp })} options={RSVPS.map((r) => ({ value: r, label: t(`status.${r}`) }))} aria-label={t("rsvp")} />

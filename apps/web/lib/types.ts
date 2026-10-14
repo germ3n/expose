@@ -276,10 +276,12 @@ export interface Guest {
   note?: string | null;
   /** "rsvp": added by the guest through the RSVP link. */
   source: "manual" | "rsvp";
+  /** The guest consented on the RSVP page to storing their dietary needs (health / religious data). */
+  dietary_consent?: boolean;
   updated_at: string;
 }
 
-export type GuestInput = Omit<Guest, "id" | "source" | "updated_at">;
+export type GuestInput = Omit<Guest, "id" | "source" | "updated_at" | "dietary_consent">;
 
 /** What the public RSVP page shows about the event. */
 export interface RsvpEvent {
@@ -301,6 +303,8 @@ export interface RsvpAnswer {
   attending: boolean;
   plus_ones: number;
   dietary?: string | null;
+  /** Explicit consent (Art. 9 GDPR); required when `dietary` is given. */
+  dietary_consent: boolean;
   note?: string | null;
   captcha?: string | null;
 }

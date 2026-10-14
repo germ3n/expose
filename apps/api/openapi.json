@@ -5955,6 +5955,11 @@
             "title": "Source",
             "default": "manual"
           },
+          "dietary_consent": {
+            "type": "boolean",
+            "title": "Dietary Consent",
+            "default": false
+          },
           "updated_at": {
             "type": "string",
             "format": "date-time",
@@ -7390,6 +7395,11 @@
               }
             ],
             "title": "Dietary"
+          },
+          "dietary_consent": {
+            "type": "boolean",
+            "title": "Dietary Consent",
+            "default": false
           },
           "note": {
             "anyOf": [

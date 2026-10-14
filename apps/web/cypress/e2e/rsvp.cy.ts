@@ -33,6 +33,8 @@ describe("guest link (RSVP)", () => {
             cy.get("#rsvp-name").type("Clara Wolf");
             cy.get("#rsvp-plus").type("{selectall}1");
             cy.get("#rsvp-diet").type("vegan");
+            cy.contains("button", t.rsvp.send).should("be.disabled"); // dietary needs only with consent
+            cy.contains("label", t.rsvp.dietaryConsent).click();
             cy.contains("button", t.rsvp.send).click();
             cy.contains(t.rsvp.thanksYes).should("be.visible");
           });

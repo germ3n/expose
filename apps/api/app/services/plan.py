@@ -33,7 +33,8 @@ def request(db: Session, user: User, e: Expose) -> str:
 
 
 def facts(db: Session, e: Expose) -> dict:
-    """What the model gets: the event and its wishes. Of the guests only numbers and groups, never names."""
+    """What the model gets: the event and its wishes. Of the guests only numbers and groups, never names, and of
+    their dietary needs only how many guests have any (the details can be health or religious data)."""
     d = {k: v for k, v in (e.data or {}).items() if k not in PLAN_FIELDS}
     if isinstance(d.get("address"), dict):
         d["address"] = {k: v for k, v in d["address"].items() if k in ("city", "country")}
@@ -42,7 +43,7 @@ def facts(db: Session, e: Expose) -> dict:
     for g in gs:
         groups[g.group or "-"] = groups.get(g.group or "-", 0) + 1 + g.plus_ones
     return {"event": d, "guest_list": {"invited": sum(1 + g.plus_ones for g in gs), "groups": groups,
-                                       "dietary": sorted({g.dietary for g in gs if g.dietary})[:20]}}
+                                       "with_dietary_needs": sum(1 + g.plus_ones for g in gs if g.dietary)}}
 
 
 def run(db: Session, job: Job) -> None:

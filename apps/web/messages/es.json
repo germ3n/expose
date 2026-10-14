@@ -977,7 +977,9 @@
       "seatingText": "Un primer borrador: todos los que han confirmado o aún no han respondido tienen plaza, los grupos se sientan juntos. Se actualiza con la lista.",
       "seatingSummary": "{seats} plazas en {tables} mesas.",
       "seatingDraft": "Sin lista de invitados: {tables} mesas para los invitados previstos.",
-      "seatingNone": "Aún no hay plano de mesas: añada invitados o indique los invitados previstos en el paso 1."
+      "seatingNone": "Aún no hay plano de mesas: añada invitados o indique los invitados previstos en el paso 1.",
+      "dietaryNotice": "Las necesidades alimentarias pueden revelar datos de salud o religión. Anote solo lo que los invitados le hayan dicho para el catering. Las respuestas por el enlace llegan con el consentimiento del invitado.",
+      "consented": "consentimiento por enlace"
     },
     "plan": {
       "aiTitle": "Su plan",
@@ -1279,7 +1281,7 @@
         },
         "names": {
           "q": "¿Ve la IA los nombres de mis invitados?",
-          "a": "No. Los nombres que escribe o pega en la lista de invitados nunca se envían a la IA; para el plan solo recibe cifras, grupos y necesidades alimentarias. Si importa un PDF, la IA lee su texto una vez para rellenar el formulario, tras eliminar direcciones de correo y números de teléfono, así que es mejor no incluir listas de invitados en el PDF que importe."
+          "a": "No. Los nombres que escribe o pega en la lista de invitados nunca se envían a la IA; para el plan solo recibe cifras, grupos y cuántos invitados tienen necesidades alimentarias, nunca cuáles. Si importa un PDF, la IA lee su texto una vez para rellenar el formulario, tras eliminar direcciones de correo y números de teléfono, así que es mejor no incluir listas de invitados en el PDF que importe."
         },
         "guestLink": {
           "q": "¿Cómo funciona el enlace para invitados?",
@@ -1398,6 +1400,7 @@
     "rateLimited": "Demasiadas respuestas desde aquí en poco tiempo. Inténtelo más tarde.",
     "missingTitle": "Este enlace no está activo",
     "missingText": "Puede que los anfitriones lo hayan desactivado. Pídales un enlace nuevo.",
-    "privacyLink": "Política de privacidad"
+    "privacyLink": "Política de privacidad",
+    "dietaryConsent": "Acepto que esta información se guarde y se comunique a los anfitriones para que planifiquen la comida. Puede revelar algo sobre mi salud o mis creencias. Puedo retirar mi consentimiento en cualquier momento respondiendo de nuevo sin ella."
   }
 }

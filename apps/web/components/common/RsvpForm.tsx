@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { Spinner } from "@/components/common/Spinner";
 import { CaptchaWidget } from "./CaptchaWidget";
@@ -32,6 +33,7 @@ export function RsvpForm({ token }: { token: string }) {
   const [attending, setAttending] = useState<boolean | null>(null);
   const [plusOnes, setPlusOnes] = useState(0);
   const [dietary, setDietary] = useState("");
+  const [consent, setConsent] = useState(false);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,6 +74,7 @@ export function RsvpForm({ token }: { token: string }) {
         attending,
         plus_ones: attending ? plusOnes : 0,
         dietary: attending ? dietary.trim() || null : null,
+        dietary_consent: attending && !!dietary.trim() && consent,
         note: note.trim() || null,
         captcha: await captcha.getToken(),
       });
@@ -144,6 +147,13 @@ export function RsvpForm({ token }: { token: string }) {
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="rsvp-diet">{t("dietary")}</Label>
                 <Input id="rsvp-diet" value={dietary} maxLength={200} onChange={(e) => setDietary(e.target.value)} placeholder={t("dietaryPlaceholder")} />
+                {dietary.trim() ? (
+                  // dietary needs can reveal health or religion (Art. 9 GDPR): stored only with explicit consent
+                  <label className="mt-1 flex items-start gap-2.5 text-sm">
+                    <Checkbox id="rsvp-consent" checked={consent} onCheckedChange={(on) => setConsent(!!on)} className="mt-0.5" />
+                    <span>{t("dietaryConsent")}</span>
+                  </label>
+                ) : null}
               </div>
             </>
           ) : null}
@@ -153,7 +163,7 @@ export function RsvpForm({ token }: { token: string }) {
           </div>
           <CaptchaWidget container={captcha.container} />
           {error ? <ErrorBanner message={error} /> : null}
-          <Button type="submit" size="lg" disabled={busy || !name.trim() || attending === null}>
+          <Button type="submit" size="lg" disabled={busy || !name.trim() || attending === null || (!!attending && !!dietary.trim() && !consent)}>
             {busy ? <Spinner /> : null}
             {t("send")}
           </Button>

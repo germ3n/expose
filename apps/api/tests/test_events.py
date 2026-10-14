@@ -24,7 +24,8 @@ def test_the_plan_fills_timeline_schedule_budget_and_inquiries(client, user):
     assert d["field_sources"]["timeline"] == "ai"
     # the model gets numbers and groups of the guest list, never names
     prompt = get_integrations().ai.last_plan_prompt
-    assert '"invited": 2' in prompt and "Family" in prompt and "vegetarian" in prompt and "Oma Inge" not in prompt
+    assert '"invited": 2' in prompt and "Family" in prompt and "Oma Inge" not in prompt
+    assert '"with_dietary_needs": 2' in prompt and "vegetarian" not in prompt  # only how many, never what
     assert "Musterstrasse" not in prompt  # only city and country of the venue
 
 
@@ -84,8 +85,10 @@ def test_the_rsvp_link_needs_a_plan_and_collects_answers(client, user):
     assert info["title"] == DE_FULL["title"] and info["city"] == "Berlin" and info["accent"]
     assert "address" not in info and "guests" not in info
     # an invited guest answers (matched by name, any case), a new one is added
+    no_consent = client.post(f"/api/rsvp/{token}", json={"name": "ben weber", "attending": True, "dietary": "vegan"})
+    assert no_consent.status_code == 422 and no_consent.json()["error"]["fields"] == {"dietary_consent": "required"}
     assert client.post(f"/api/rsvp/{token}", json={"name": "ben weber", "attending": True, "plus_ones": 1,
-                                                    "dietary": "vegan"}).status_code == 204
+                                                    "dietary": "vegan", "dietary_consent": True}).status_code == 204
     assert client.post(f"/api/rsvp/{token}", json={"name": "Clara", "email": "clara@example.com",
                                                     "attending": False, "plus_ones": 2}).status_code == 204
     # Clara changes her mind: matched by e-mail address
@@ -96,6 +99,7 @@ def test_the_rsvp_link_needs_a_plan_and_collects_answers(client, user):
     client.post("/api/auth/login", json={"email": "anna@example.com", "password": "correct-horse-1"})
     rows = {g["name"]: g for g in client.get(f"/api/exposes/{eid}/guests").json() if g["source"] == "manual" or g["name"] != "Ben Weber"}
     assert rows["Ben Weber"]["rsvp"] == "yes" and rows["Ben Weber"]["plus_ones"] == 1 and rows["Ben Weber"]["dietary"] == "vegan"
+    assert rows["Ben Weber"]["dietary_consent"] is True and rows["Clara"]["dietary_consent"] is False
     assert rows["Clara"]["rsvp"] == "yes" and rows["Clara"]["source"] == "rsvp"
     answers = sorted((g["name"], g["rsvp"]) for g in client.get(f"/api/exposes/{eid}/guests").json())
     assert answers == [("Ben Weber", "no"), ("Ben Weber", "yes"), ("Clara", "yes")]
@@ -122,3 +126,25 @@ def test_a_duplicate_keeps_the_guests_but_not_their_answers(client, user):
     rows = client.get(f"/api/exposes/{copy['id']}/guests").json()
     assert [(g["name"], g["rsvp"]) for g in rows] == [("Anna", "pending")]
     assert client.get(f"/api/exposes/{copy['id']}").json()["rsvp_link"] is None
+
+
+def test_dietary_needs_need_consent_and_can_be_withdrawn(client, user):
+    e = create_expose(client, DE_FULL)
+    _subscribe(client)
+    token = client.put(f"/api/exposes/{e['id']}/rsvp-link").json()["path"].rsplit("/", 1)[-1]
+    body = {"name": "Clara", "email": "clara@example.com", "attending": True, "dietary": "coeliac", "dietary_consent": True}
+    assert client.post(f"/api/rsvp/{token}", json=body).status_code == 204
+    guest = client.get(f"/api/exposes/{e['id']}/guests").json()[0]
+    assert guest["dietary"] == "coeliac" and guest["dietary_consent"] is True
+    # answering again without it withdraws the information and the consent
+    client.post(f"/api/rsvp/{token}", json={**body, "dietary": "", "dietary_consent": False})
+    guest = client.get(f"/api/exposes/{e['id']}/guests").json()[0]
+    assert guest["dietary"] is None and guest["dietary_consent"] is False
+    # declining is not a reason to keep it either
+    client.post(f"/api/rsvp/{token}", json={**body, "attending": False})
+    assert client.get(f"/api/exposes/{e['id']}/guests").json()[0]["dietary"] is None
+    # an edit by the organiser is not covered by the guest's consent
+    client.post(f"/api/rsvp/{token}", json=body)
+    gid = client.get(f"/api/exposes/{e['id']}/guests").json()[0]["id"]
+    r = client.patch(f"/api/exposes/{e['id']}/guests/{gid}", json={"dietary": "coeliac, no nuts"})
+    assert r.json()["dietary_consent"] is False
