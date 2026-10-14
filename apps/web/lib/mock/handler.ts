@@ -227,20 +227,15 @@ function generateText(e: Expose, kind: "object" | "location" | "contact"): strin
   const lang = e.language;
   if (kind === "contact") {
     if (lang === "en") return "I look forward to your enquiry and will gladly arrange a viewing with you.";
-    if (lang === "es") return "Espero su consulta y con gusto concertaré una visita con usted.";
     return "Ich freue mich auf Ihre Anfrage und vereinbare gern einen Besichtigungstermin mit Ihnen.";
   }
   if (kind === "object") {
     if (lang === "en")
       return `This bright ${rooms}-room property of ${area} sqm in ${city} impresses with a well-planned layout and high-quality fittings. ${variant ? "Large windows flood the living areas with daylight." : "The open living and dining area is the heart of the home."}\n\nA modern kitchen and a sunny balcony make this a place where you feel at home immediately.`;
-    if (lang === "es")
-      return `Esta luminosa vivienda de ${rooms} habitaciones y ${area} m² en ${city} destaca por su distribución bien pensada y sus acabados de calidad. ${variant ? "Los grandes ventanales llenan de luz las estancias." : "El salón-comedor abierto es el corazón de la casa."}\n\nUna cocina moderna y un balcón soleado hacen de ella un hogar en el que sentirse bien desde el primer momento.`;
     return `Diese helle ${rooms}-Zimmer-Immobilie mit ${area} m² in ${city} überzeugt durch einen durchdachten Grundriss und hochwertige Ausstattung. ${variant ? "Große Fensterflächen sorgen für viel Tageslicht." : "Der offene Wohn- und Essbereich bildet das Herzstück der Wohnung."}\n\nEine moderne Küche und ein sonniger Balkon machen das Objekt zu einem Zuhause, in dem man sich sofort wohlfühlt.`;
   }
   if (lang === "en")
     return `The property is located in a quiet side street in ${city}. Shops, cafés and public transport are only a few minutes away on foot, and the nearby park invites you to relax outdoors.`;
-  if (lang === "es")
-    return `El inmueble se encuentra en una calle tranquila de ${city}. Comercios, cafés y transporte público están a pocos minutos a pie, y el parque cercano invita a disfrutar del aire libre.`;
   return `Das Objekt liegt in einer ruhigen Seitenstraße in ${city}. Einkaufsmöglichkeiten, Cafés und der öffentliche Nahverkehr sind in wenigen Gehminuten erreichbar, der nahe Park lädt zur Erholung im Grünen ein.`;
 }
 

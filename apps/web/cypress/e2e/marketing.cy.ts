@@ -1,7 +1,7 @@
 import { t } from "../support/commands";
 
 describe("public pages", () => {
-  for (const locale of ["de", "en", "es"]) {
+  for (const locale of ["de", "en"]) {
     it(`renders the landing page in ${locale}`, () => {
       cy.declineCookies();
       cy.visit(`/${locale}`);
@@ -30,7 +30,20 @@ describe("public pages", () => {
     }
     cy.visit("/en/examples");
     cy.get("h1").should("contain.text", t.examples.title);
-    cy.get(".xp-page, [class*='xp-']").should("exist"); // real brochure pages, not screenshots
+    // the real example brochures: page images and their PDFs
+    cy.get("main img[src*='/examples/']").should("have.length.at.least", 20);
+    cy.get("main a[href$='/brochure.pdf']").first().invoke("attr", "href").then((href) => cy.request(href as string).its("headers.content-type").should("contain", "pdf"));
+  });
+
+  it("lets anyone cancel a contract without signing in (§ 312k BGB)", () => {
+    cy.declineCookies();
+    cy.visit("/de");
+    cy.get("footer").contains("a", "Verträge hier kündigen").click();
+    cy.location("pathname").should("eq", "/de/kuendigen");
+    cy.get("#cancel-name").type("Erika Muster");
+    cy.get("#cancel-email").type(`cancel-${Date.now()}@example.com`);
+    cy.contains("button", "Jetzt kündigen").click();
+    cy.contains("Ihre Kündigung ist eingegangen").should("be.visible");
   });
 
   it("answers unknown addresses with 404", () => {

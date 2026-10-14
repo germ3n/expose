@@ -86,7 +86,7 @@ def test_a_test_accounts_checkout_can_be_settled_without_the_payment_page(client
     client.post("/api/auth/register", json={**REG, "email": TEST})
     confirm_email(TEST)
     expose = create_expose(client, DE_FULL)
-    session_id = client.post(f"/api/exposes/{expose['id']}/checkout").json()["url"].rsplit("/", 1)[1]
+    session_id = client.post(f"/api/exposes/{expose['id']}/checkout", json={"withdrawal_waiver": True}).json()["url"].rsplit("/", 1)[1]
 
     assert client.post("/api/e2e/complete-checkout", json={"session_id": session_id}).status_code == 404  # no token
     r = client.post("/api/e2e/complete-checkout", json={"session_id": session_id}, headers=TOKEN)
@@ -102,7 +102,7 @@ def test_a_customers_checkout_cannot_be_settled_this_way(client, e2e_on):
 
     register(client, email="anna@example.com")
     expose = create_expose(client, DE_FULL)
-    session_id = client.post(f"/api/exposes/{expose['id']}/checkout").json()["url"].rsplit("/", 1)[1]
+    session_id = client.post(f"/api/exposes/{expose['id']}/checkout", json={"withdrawal_waiver": True}).json()["url"].rsplit("/", 1)[1]
     r = client.post("/api/e2e/complete-checkout", json={"session_id": session_id}, headers=TOKEN)
     assert (r.status_code, r.json()["error"]["code"]) == (422, "not_a_test_address")
     assert client.get(f"/api/exposes/{expose['id']}").json()["status"] == "draft"

@@ -10,7 +10,6 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { getReferral } from "@/lib/referral";
 import { api, isApiError } from "@/lib/api";
 import { qk, useErrorMessage, useFieldErrorMessage } from "@/lib/queries";
-import { guessRegion } from "@/lib/region-guess";
 import { useCaptcha } from "@/lib/captcha";
 import { safeNext } from "@/lib/safe-path";
 import { REGION_CODES, type Locale, type RegionCode } from "@/lib/types";
@@ -29,7 +28,7 @@ import { GoogleButton } from "./GoogleButton";
 const schema = z.object({
   email: z.email({ error: "invalid_email" }),
   password: z.string().min(8, { error: "password_too_short" }),
-  locale: z.enum(["de", "en", "es"]),
+  locale: z.enum(["de", "en"]),
   region: z.enum(["DE", "ES", "GB", "US", "AU"]),
 });
 type Values = z.infer<typeof schema>;
@@ -53,7 +52,7 @@ export function RegisterForm({ next }: { next?: string }) {
       email: "",
       password: "",
       locale,
-      region: guessRegion(typeof navigator === "undefined" ? undefined : navigator.language, locale),
+      region: REGION_CODES[0], // Germany only for now
     },
   });
   const { errors, isSubmitting } = form.formState;
@@ -117,20 +116,22 @@ export function RegisterForm({ next }: { next?: string }) {
               )}
             />
           </FormField>
+          {REGION_CODES.length > 1 ? (
           <FormField label={t("region")} htmlFor="region" hint={t("regionHint")}>
-            <Controller
-              control={form.control}
-              name="region"
-              render={({ field }) => (
-                <SelectField
-                  id="region"
-                  value={field.value}
-                  onChange={(v) => field.onChange(v as RegionCode)}
-                  options={REGION_CODES.map((r) => ({ value: r, label: tr(r) }))}
-                />
-              )}
-            />
-          </FormField>
+              <Controller
+                control={form.control}
+                name="region"
+                render={({ field }) => (
+                  <SelectField
+                    id="region"
+                    value={field.value}
+                    onChange={(v) => field.onChange(v as RegionCode)}
+                    options={REGION_CODES.map((r) => ({ value: r, label: tr(r) }))}
+                  />
+                )}
+              />
+            </FormField>
+          ) : null}
         </div>
         <CaptchaWidget container={captcha.container} />
         <Button type="submit" size="lg" disabled={isSubmitting}>

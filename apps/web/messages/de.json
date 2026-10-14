@@ -42,8 +42,7 @@
   "locales": {
     "label": "Sprache wählen",
     "de": "Deutsch",
-    "en": "English",
-    "es": "Español"
+    "en": "English"
   },
   "regions": {
     "DE": "Deutschland",
@@ -134,7 +133,8 @@
       "too_small": "Wert zu klein",
       "too_large": "Wert zu groß",
       "email_taken": "Für diese E-Mail-Adresse existiert bereits ein Konto."
-    }
+    },
+    "withdrawal_waiver_required": "Bitte bestätigen Sie zuerst den Hinweis zum Widerrufsrecht."
   },
   "status": {
     "draft": "Entwurf",
@@ -273,10 +273,10 @@
       }
     },
     "plan": {
-      "noneTitle": "Einzelkauf: 30 € netto pro Exposé",
+      "noneTitle": "Einzelkauf: 35,70 € pro Exposé (30 € netto)",
       "noneText": "Sie zahlen erst beim Download. Für regelmäßige Vermarktung lohnt sich ein Abo mit monatlichem Kontingent.",
       "freeTitle": "Ihr erstes Exposé ist kostenlos",
-      "freeText": "Erstellen und laden Sie ein Exposé kostenlos herunter. Danach zahlen Sie pro Exposé (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
+      "freeText": "Erstellen und laden Sie ein Exposé kostenlos herunter. Danach zahlen Sie pro Exposé 35,70 € inkl. MwSt. (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
       "compare": "Abos ansehen",
       "title": "Ihr Tarif: {plan}",
       "renews": "Verlängert sich am {date}",
@@ -294,8 +294,8 @@
     "yearlyHint": "Bei jährlicher Zahlung 2 Monate gratis",
     "intervalLabel": "Abrechnungszeitraum",
     "tbd": "TBD",
-    "perMonth": "netto / Monat",
-    "perYear": "netto / Jahr",
+    "perMonth": "pro Monat",
+    "perYear": "pro Jahr",
     "perExpose": "Ca. {price} pro Exposé",
     "perExpose": "Ca. {price} pro Exposé",
     "perExposeTbd": "Preis pro Exposé: TBD",
@@ -303,17 +303,17 @@
     "quota": "{n} Exposés pro Monat",
     "expiresNote": "Nicht genutzte Exposés verfallen am Monatsende",
     "storageSub": "Dauerhafte Speicherung, solange das Abo aktiv ist",
-    "featuresCommon": "Lageanalyse, KI-Texte, DE / EN / ES, Hausstil",
+    "featuresCommon": "Lageanalyse, KI-Texte, DE / EN, Hausstil",
     "recommended": "Empfohlen",
     "planCta": "Jetzt starten",
     "below1": "Keine Kreditkarte für den Start",
     "below2": "Abo jederzeit kündbar",
     "below3": "Rechnung mit ausgewiesener MwSt.",
-    "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt.",
+    "vatNote": "Alle Preise inkl. {vat} % MwSt.",
     "single": {
       "name": "Einzel-Exposé",
       "audience": "Für gelegentliche Vermarktung",
-      "note": "netto pro Exposé",
+      "note": "pro Exposé",
       "per": "Erstes Exposé kostenlos, danach Bezahlung beim Download",
       "f1": "Speicherung bis 6 Monate Inaktivität",
       "f2": "1 Nutzer",
@@ -327,7 +327,8 @@
       "audience": "Für aktive Makler und kleine Büros" },
       "ultra": { "name": "Ultra",
       "audience": "Für Teams und Agenturen mit hohem Volumen" }
-    }
+    },
+    "netNote": "{price} netto für Unternehmen"
   },
   "billing": {
     "title": "Abo und Rechnungen",
@@ -374,7 +375,9 @@
       "tax": "MwSt.",
       "gross": "Brutto",
       "pdf": "PDF"
-    }
+    },
+    "waiver": "Ich verlange ausdrücklich, dass Sie vor Ablauf der Widerrufsfrist mit der Leistung beginnen. Mir ist bekannt, dass ich bei einem Widerruf für die bis dahin erbrachten Leistungen anteilig Wertersatz leiste und dass das Widerrufsrecht für bereits freigeschaltete Exposés erloschen ist.",
+    "waiverLink": "Widerrufsbelehrung"
   },
   "profile": {
     "affiliate": {
@@ -668,7 +671,7 @@
     },
     "images": {
       "photosTitle": "Objektfotos",
-      "photosText": "Das erste Foto oder das mit Stern markierte ist das Titelbild.",
+      "photosText": "Das erste Foto ist das Titelbild. Ändern Sie die Reihenfolge oder klicken Sie auf den Stern, um ein Foto nach vorn zu holen.",
       "plansTitle": "Grundrisse",
       "plansText": "Grundrisse werden im Exposé als solche gekennzeichnet.",
       "uploadPhotos": "Fotos hierher ziehen oder auswählen",
@@ -678,7 +681,7 @@
       "cover": "Titel",
       "moveBack": "Nach vorn",
       "moveForward": "Nach hinten",
-      "setCover": "Als Titelbild festlegen",
+      "setCover": "Als Titelbild nach vorn",
       "delete": "Löschen"
     },
     "texts": {
@@ -768,7 +771,7 @@
         },
         "heading": "Schrift für Überschriften",
         "body": "Schrift für Fließtext",
-        "bodyHint": "Angezeigt werden nur Schriften, die zur Überschrift passen.",
+        "bodyHint": "Vier schlichte Schriften, die zu jeder Überschrift passen.",
         "reset": "Zurück zum generierten Design",
         "groups": {
           "colors": "Farben",
@@ -778,7 +781,6 @@
           "cover": "Titelblatt"
         },
         "fields": {
-          "type_scale": "Überschriftengröße",
           "type_body": "Textgröße (pt)",
           "type_leading": "Zeilenabstand",
           "type_tracking": "Buchstabenabstand",
@@ -917,7 +919,7 @@
       "applySuggestion": "Übernehmen",
       "layouts": {
         "minimal": { "name": "Minimalistisch", "text": "Viel Weißraum, klare Linien, ruhige Typografie." },
-        "elegant": { "name": "Elegant", "text": "Serifen-Überschriften, zentrierte Titelseite, feine Details." },
+        "elegant": { "name": "Elegant", "text": "Feine Überschriften, zentrierte Titelseite, feine Details." },
         "luxury": { "name": "Hochwertig", "text": "Dunkle Flächen, Vollbild-Titelfoto, goldene Akzente." },
         "modern": { "name": "Modern", "text": "Farbblöcke, kräftige Typografie, auffälliger Preis." }
       },
@@ -985,8 +987,6 @@
       },
       "buy": {
         "title": "Exposé kaufen",
-        "net": "netto",
-        "vat": "zzgl. {vat} % MwSt. ({gross} brutto)",
         "quotaTitle": "Abo-Kontingent nutzen",
         "quotaText": "Es werden 1 von {left} verbleibenden Exposés (von {total}) verbraucht.",
         "useQuota": "Kontingent nutzen",
@@ -1000,14 +1000,18 @@
         "cancelledToast": "Die Zahlung wurde abgebrochen.",
         "quotaUsed": "Ein Exposé aus Ihrem Kontingent wurde verbraucht.",
         "freeTitle": "Ihr erstes Exposé ist kostenlos",
-        "freeText": "Dieses Exposé schenken wir Ihnen. Danach kostet jedes Exposé 30 € netto, oder Sie wählen ein Abo.",
+        "freeText": "Dieses Exposé schenken wir Ihnen. Danach kostet jedes Exposé 35,70 € inkl. MwSt. (30 € netto), oder Sie wählen ein Abo.",
         "useFree": "Kostenloses Exposé einlösen",
         "freeUsed": "Kostenloses Exposé eingelöst. Sie können es jetzt herunterladen.",
         "lockedTitle": "Gesperrt",
         "lockedText": "Dieses Exposé wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können es beliebig oft erneut herunterladen.",
         "duplicate": "Als neuen Entwurf duplizieren",
         "duplicated": "Kopie als neuer Entwurf angelegt.",
-        "duplicateHint": "Das Duplikat zählt als neues Exposé (neuer Kauf bzw. Kontingent)."
+        "duplicateHint": "Das Duplikat zählt als neues Exposé (neuer Kauf bzw. Kontingent).",
+        "gross": "inkl. {vat} % MwSt.",
+        "netPrice": "{net} netto für Unternehmen",
+        "waiver": "Ich stimme ausdrücklich zu, dass Sie vor Ablauf der Widerrufsfrist mit der Ausführung des Vertrags beginnen und das Exposé sofort zum Download freischalten. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.",
+        "waiverLink": "Widerrufsbelehrung"
       }
     }
   },
@@ -1052,12 +1056,12 @@
       "sheetTitle": "Objektdaten",
       "caption": "Dieselben Daten. Ein fertiges Exposé.",
       "rows": {
-        "r1": { "k": "Objekt", "v": "3-Zimmer-Wohnung" },
-        "r2": { "k": "Fläche", "v": "94,5 m²" },
-        "r3": { "k": "Preis", "v": "489.000 €" },
-        "r4": { "k": "Baujahr", "v": "1998" },
-        "r5": { "k": "Etage", "v": "3. OG" },
-        "r6": { "k": "Energieklasse", "v": "C" }
+        "r1": { "k": "Objekt", "v": "5-Zimmer-Wohnung" },
+        "r2": { "k": "Fläche", "v": "156 m²" },
+        "r3": { "k": "Preis", "v": "845.000 €" },
+        "r4": { "k": "Baujahr", "v": "1896" },
+        "r5": { "k": "Etage", "v": "1. OG" },
+        "r6": { "k": "Energieklasse", "v": "D" }
       }
     },
     "how": {
@@ -1133,8 +1137,8 @@
     "styles": {
       "eyebrow": "Stile",
       "title": "Finden Sie Ihren Stil.",
-      "lead": "Jedes Exposé bekommt sein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihre Immobilie zusammengestellt.",
-      "sampleNote": "Musterobjekt mit Beispieldaten.",
+      "lead": "Jedes Exposé bekommt sein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite, jeweils an einem echten Exposé; Ihres wird für Ihre Immobilie zusammengestellt.",
+      "sampleNote": "Erfundenes Objekt, Beispielfotos.",
       "cta": "Mit diesem Design starten"
     },
     "compare": {
@@ -1144,7 +1148,7 @@
       "agency": "Agentur / Grafiker",
       "rows": {
         "time": { "label": "Zeitaufwand", "diy": "Hoch", "agency": "Mit Wartezeit", "us": "Wenige Minuten" },
-        "cost": { "label": "Kosten", "diy": "Ihre Arbeitszeit", "agency": "Je nach Auftrag", "us": "Ab 30 € netto" },
+        "cost": { "label": "Kosten", "diy": "Ihre Arbeitszeit", "agency": "Je nach Auftrag", "us": "Ab 35,70 € inkl. MwSt." },
         "design": { "label": "Professionelles Design", "diy": "Je nach Talent", "agency": "Ja", "us": "Ja" },
         "location": { "label": "Lageanalyse mit Karte", "diy": "Manuell", "agency": "Meist extra", "us": "Inklusive" },
         "texts": { "label": "Texte", "diy": "Selbst schreiben", "agency": "Teilweise", "us": "KI-generiert, editierbar" },
@@ -1175,17 +1179,26 @@
   },
   "showcase": {
     "gallery": { "name": "Galerie", "text": "Stiller Luxus: viel Weißraum, feine Typografie und Fotografie im Mittelpunkt. Mit ganzseitigen Bildseiten getaktet." },
-    "slate": { "name": "Schiefer", "text": "Klar und souverän: deutliche Spalten, kräftige Linien und schmale Schrift. Für Gewerbe- und Anlageobjekte." },
+    "slate": { "name": "Schiefer", "text": "Klar und souverän: deutliche Spalten, kräftige Linien und sachliche Schrift. Für Gewerbe- und Anlageobjekte." },
     "editorial": { "name": "Editorial", "text": "Magazin-Anmutung: Zitate, große Ziffern und asymmetrisches Bildspiel mit bewusstem Rhythmus." },
-    "heritage": { "name": "Heritage", "text": "Für Anwesen und Altbauten: Display-Serifen, feine Rahmen und wohldosierter Schmuck." },
+    "heritage": { "name": "Heritage", "text": "Für Anwesen und Altbauten: ruhige, klare Schrift, feine Rahmen und wohldosierter Schmuck." },
     "nocturne": { "name": "Nocturne", "text": "Dunkle Seiten, ein warmer Akzent und große Fotografie. Filmisch, mit Kapitelseiten." },
     "graphic": { "name": "Grafisch", "text": "Kräftig und direkt: große Versalien, dicke Linien, versetzte Bilder und ein gesetztes Titelblatt." }
   },
   "examples": {
     "title": "Beispiel-Exposés",
-    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihr Exposé bekommt ein eigens zusammengestelltes Design.",
-    "sampleNote": "Alle Beispiele zeigen ein Musterobjekt mit erfundenen Beispieldaten.",
-    "cta": "Mit diesem Design starten"
+    "lead": "20 Exposés, erstellt mit der App und als PDF heruntergeladen: Wohnungen, Häuser und Gewerbeflächen auf Deutsch und Englisch, jedes in seinem eigenen Design.",
+    "sampleNote": "Die Objekte und Daten sind erfunden, die Fotos sind Beispielbilder.",
+    "cta": "Eigenes Exposé erstellen",
+    "openPdf": "PDF ansehen ({n} Seiten)",
+    "openPdfOf": "PDF von „{title}“ ansehen",
+    "design": "Design: {name}",
+    "rent": "{price} Miete/Monat",
+    "types": {
+      "apartment": "Wohnung",
+      "house": "Haus",
+      "commercial": "Gewerbe"
+    }
   },
   "support": {
     "title": "Support",
@@ -1216,15 +1229,42 @@
     "product": "Produkt",
     "features": "Funktionen",
     "legal": "Rechtliches",
-    "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt."
+    "vatNote": "Alle Preise inkl. {vat} % MwSt.",
+    "cancel": "Verträge hier kündigen"
   },
   "legal": {
-    "draft": "Entwurf: Dieser Text ist noch nicht fertig. Angaben in [eckigen Klammern] fehlen noch, und der Text wurde noch nicht rechtlich geprüft.",
+    "draft": "Entwurf: Dieser Text wurde noch nicht rechtlich geprüft. Angaben in [eckigen Klammern] fehlen noch.",
     "untranslated": "Dieser Text liegt noch nicht auf Deutsch vor und wird auf Englisch angezeigt.",
     "binding": "Rechtlich verbindlich ist die deutsche Fassung. Übersetzungen dienen nur der Orientierung.",
     "imprint": { "title": "Impressum" },
     "privacy": { "title": "Datenschutz" },
     "terms": { "title": "AGB" },
-    "withdrawal": { "title": "Widerrufsbelehrung" }
+    "withdrawal": { "title": "Widerrufsbelehrung" },
+    "dpa": {
+      "title": "Auftragsverarbeitung (AVV)"
+    }
+  },
+  "cancel": {
+    "title": "Verträge hier kündigen",
+    "subtitle": "Hier kündigen Sie Ihr Abo, ohne sich anzumelden. Sie erhalten sofort eine Eingangsbestätigung per E-Mail.",
+    "name": "Ihr Name",
+    "email": "E-Mail-Adresse Ihres Kontos",
+    "emailHint": "Daran erkennen wir Ihr Abo. Die Bestätigung geht an diese Adresse.",
+    "contract": "Vertrag",
+    "contractHint": "Optional, z. B. „Pro-Abo“ oder Ihre Rechnungsnummer.",
+    "kind": "Art der Kündigung",
+    "kinds": {
+      "ordinary": "Ordentliche Kündigung zum nächstmöglichen Zeitpunkt",
+      "extraordinary": "Außerordentliche Kündigung aus wichtigem Grund"
+    },
+    "reason": "Grund der außerordentlichen Kündigung",
+    "submit": "Jetzt kündigen",
+    "doneTitle": "Ihre Kündigung ist eingegangen",
+    "doneEnds": "Ihr Abo endet am {date}; bis dahin können Sie es weiter nutzen.",
+    "doneUnknown": "Zu dieser E-Mail-Adresse haben wir kein laufendes Abo gefunden. Wir prüfen Ihre Kündigung und bestätigen Ihnen das Vertragsende.",
+    "doneMail": "Eine Bestätigung ist per E-Mail unterwegs.",
+    "receivedAt": "Eingegangen am",
+    "reference": "Vorgangsnummer",
+    "print": "Drucken oder als PDF speichern"
   }
 }

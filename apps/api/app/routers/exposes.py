@@ -10,6 +10,7 @@ from app.repositories import exposes as repo
 from app.repositories import users as users_repo
 from app.routers.profile import image_response
 from app.schemas import (
+    CheckoutIn,
     CheckoutOut,
     DesignGenerateIn,
     DesignOptionsIn,
@@ -239,11 +240,13 @@ def render_data(expose_id: str, token: str = Query(...), db: Session = Depends(g
 
 
 @router.post("/exposes/{expose_id}/checkout", response_model=CheckoutOut, responses={**ERR, 422: {"model": ErrorResponse}})
-def checkout(expose_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
+def checkout(expose_id: str, body: CheckoutIn | None = None, user: User = Depends(verified_user),
+             db: Session = Depends(get_db)):
     from app.services import regions
 
     e = svc.get_owned(db, user, expose_id)
-    return billing.checkout_expose(db, user, e, regions.missing_required(e.data or {}, e.region))
+    waiver = bool(body and body.withdrawal_waiver)
+    return billing.checkout_expose(db, user, e, regions.missing_required(e.data or {}, e.region), waiver)
 
 
 @router.post("/exposes/{expose_id}/download", responses=PDF)

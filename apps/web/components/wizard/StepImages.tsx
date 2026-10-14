@@ -44,7 +44,10 @@ export function StepImages() {
     setBusy(null);
   };
 
-  const persist = async (next: ExposeFile[]) => {
+  const persist = async (files: ExposeFile[]) => {
+    // the first photo is always the cover (the API applies the same rule)
+    const first = files.find((f) => f.kind === "photo")?.id;
+    const next = files.map((f) => ({ ...f, is_cover: f.id === first }));
     setFiles(next);
     try {
       const saved = await api.reorderFiles(
@@ -66,7 +69,8 @@ export function StepImages() {
     void persist([...(kind === "photo" ? ordered : others), ...(kind === "photo" ? others : ordered)]);
   };
 
-  const setCover = (id: string) => void persist(expose.files.map((f) => ({ ...f, is_cover: f.id === id })));
+  /** Making a photo the cover moves it to the front of the photos. */
+  const setCover = (id: string) => reorder("photo", [id, ...photos.map((f) => f.id).filter((x) => x !== id)]);
 
   const remove = async (id: string) => {
     const next = expose.files.filter((f) => f.id !== id);

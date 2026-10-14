@@ -42,8 +42,7 @@
   "locales": {
     "label": "Choose language",
     "de": "Deutsch",
-    "en": "English",
-    "es": "Español"
+    "en": "English"
   },
   "regions": {
     "DE": "Germany",
@@ -134,7 +133,8 @@
       "too_small": "Value too small",
       "too_large": "Value too large",
       "email_taken": "An account with this e-mail address already exists."
-    }
+    },
+    "withdrawal_waiver_required": "Please confirm the note on the right of withdrawal first."
   },
   "status": {
     "draft": "Draft",
@@ -273,10 +273,10 @@
       }
     },
     "plan": {
-      "noneTitle": "Single purchase: €30 net per brochure",
+      "noneTitle": "Single purchase: €35.70 per brochure (€30 net)",
       "noneText": "You only pay at download. For regular marketing, a plan with a monthly quota pays off.",
       "freeTitle": "Your first brochure is free",
-      "freeText": "Create and download one brochure at no cost. After that you pay per brochure (€30 net) or choose a plan with a monthly quota.",
+      "freeText": "Create and download one brochure at no cost. After that you pay €35.70 incl. VAT per brochure (€30 net) or choose a plan with a monthly quota.",
       "compare": "View plans",
       "title": "Your plan: {plan}",
       "renews": "Renews on {date}",
@@ -294,8 +294,8 @@
     "yearlyHint": "2 months free when paid yearly",
     "intervalLabel": "Billing period",
     "tbd": "TBD",
-    "perMonth": "net / month",
-    "perYear": "net / year",
+    "perMonth": "per month",
+    "perYear": "per year",
     "perExpose": "About {price} per brochure",
     "perExpose": "About {price} per brochure",
     "perExposeTbd": "Price per brochure: TBD",
@@ -303,17 +303,17 @@
     "quota": "{n} brochures per month",
     "expiresNote": "Unused brochures expire at the end of the month",
     "storageSub": "Permanent storage while the plan is active",
-    "featuresCommon": "Location analysis, AI texts, DE / EN / ES, house style",
+    "featuresCommon": "Location analysis, AI texts, DE / EN, house style",
     "recommended": "Recommended",
     "planCta": "Get started",
     "below1": "No credit card to start",
     "below2": "Cancel your plan anytime",
     "below3": "Invoice with VAT shown",
-    "vatNote": "All prices net, plus {vat}% VAT.",
+    "vatNote": "All prices incl. {vat}% VAT.",
     "single": {
       "name": "Single brochure",
       "audience": "For occasional marketing",
-      "note": "net per brochure",
+      "note": "per brochure",
       "per": "First brochure free, then pay at download",
       "f1": "Stored until 6 months of inactivity",
       "f2": "1 user",
@@ -327,7 +327,8 @@
       "audience": "For active agents and small offices" },
       "ultra": { "name": "Ultra",
       "audience": "For teams and agencies with high volume" }
-    }
+    },
+    "netNote": "{price} net for businesses"
   },
   "billing": {
     "title": "Plan and invoices",
@@ -374,7 +375,9 @@
       "tax": "VAT",
       "gross": "Gross",
       "pdf": "PDF"
-    }
+    },
+    "waiver": "I expressly request that you start the service before the withdrawal period ends. I understand that if I withdraw, I pay a proportionate amount for what has been provided until then, and that the right of withdrawal has expired for brochures already unlocked.",
+    "waiverLink": "Right of withdrawal"
   },
   "profile": {
     "affiliate": {
@@ -668,7 +671,7 @@
     },
     "images": {
       "photosTitle": "Property photos",
-      "photosText": "The first photo, or the one marked with a star, is the cover image.",
+      "photosText": "The first photo is the cover. Change the order, or click the star to move a photo to the front.",
       "plansTitle": "Floor plans",
       "plansText": "Floor plans are labelled as such in the brochure.",
       "uploadPhotos": "Drop photos here or select them",
@@ -678,7 +681,7 @@
       "cover": "Cover",
       "moveBack": "Move earlier",
       "moveForward": "Move later",
-      "setCover": "Set as cover image",
+      "setCover": "Move to the front as cover",
       "delete": "Delete"
     },
     "texts": {
@@ -768,7 +771,7 @@
         },
         "heading": "Heading typeface",
         "body": "Body typeface",
-        "bodyHint": "Only typefaces that pair well with the heading are shown.",
+        "bodyHint": "Four plain typefaces that go with every heading.",
         "reset": "Back to generated",
         "groups": {
           "colors": "Colours",
@@ -778,7 +781,6 @@
           "cover": "Cover"
         },
         "fields": {
-          "type_scale": "Heading scale",
           "type_body": "Body size (pt)",
           "type_leading": "Line spacing",
           "type_tracking": "Letter spacing",
@@ -917,7 +919,7 @@
       "applySuggestion": "Apply",
       "layouts": {
         "minimal": { "name": "Minimal", "text": "Lots of white space, clean lines, calm typography." },
-        "elegant": { "name": "Elegant", "text": "Serif headings, centred cover page, fine details." },
+        "elegant": { "name": "Elegant", "text": "Light headings, centred cover page, fine details." },
         "luxury": { "name": "Premium", "text": "Dark surfaces, full-bleed cover photo, golden accents." },
         "modern": { "name": "Modern", "text": "Colour blocks, bold typography, eye-catching price." }
       },
@@ -985,8 +987,6 @@
       },
       "buy": {
         "title": "Buy brochure",
-        "net": "net",
-        "vat": "plus {vat}% VAT ({gross} gross)",
         "quotaTitle": "Use plan quota",
         "quotaText": "1 of your {left} remaining brochures (of {total}) will be used.",
         "useQuota": "Use quota",
@@ -1000,14 +1000,18 @@
         "cancelledToast": "The payment was cancelled.",
         "quotaUsed": "One brochure from your quota has been used.",
         "freeTitle": "Your first brochure is free",
-        "freeText": "This brochure is on us. After this one, each brochure costs €30 net, or you can pick a plan.",
+        "freeText": "This brochure is on us. After this one, each brochure costs €35.70 incl. VAT (€30 net), or you can pick a plan.",
         "useFree": "Use my free brochure",
         "freeUsed": "Free brochure used. You can download it now.",
         "lockedTitle": "Locked",
         "lockedText": "This brochure has been downloaded and can no longer be edited. You can download it again as often as you like.",
         "duplicate": "Duplicate as new draft",
         "duplicated": "Copy created as a new draft.",
-        "duplicateHint": "The duplicate counts as a new brochure (new purchase or quota)."
+        "duplicateHint": "The duplicate counts as a new brochure (new purchase or quota).",
+        "gross": "incl. {vat}% VAT",
+        "netPrice": "{net} net for businesses",
+        "waiver": "I expressly agree that you start performing the contract before the withdrawal period ends and unlock the brochure for download at once. I understand that I thereby lose my right of withdrawal.",
+        "waiverLink": "Right of withdrawal"
       }
     }
   },
@@ -1052,12 +1056,12 @@
       "sheetTitle": "Property data",
       "caption": "The same data. A finished brochure.",
       "rows": {
-        "r1": { "k": "Property", "v": "3-room apartment" },
-        "r2": { "k": "Area", "v": "94.5 sqm" },
-        "r3": { "k": "Price", "v": "€489,000" },
-        "r4": { "k": "Year built", "v": "1998" },
-        "r5": { "k": "Floor", "v": "3rd floor" },
-        "r6": { "k": "Energy class", "v": "C" }
+        "r1": { "k": "Property", "v": "Terraced house, 6 rooms" },
+        "r2": { "k": "Area", "v": "172 sqm" },
+        "r3": { "k": "Price", "v": "£2,150,000" },
+        "r4": { "k": "Year built", "v": "1835" },
+        "r5": { "k": "Plot", "v": "95 sqm" },
+        "r6": { "k": "Energy class", "v": "D" }
       }
     },
     "how": {
@@ -1133,8 +1137,8 @@
     "styles": {
       "eyebrow": "Styles",
       "title": "Find your style.",
-      "lead": "Every brochure gets its own design for the whole document. These six directions show the range; yours is composed for your property.",
-      "sampleNote": "Sample property with example data.",
+      "lead": "Every brochure gets its own design for the whole document. These six directions show the range, each on a real brochure; yours is composed for your property.",
+      "sampleNote": "Made-up property, sample photos.",
       "cta": "Start with this design"
     },
     "compare": {
@@ -1144,7 +1148,7 @@
       "agency": "Agency / designer",
       "rows": {
         "time": { "label": "Time required", "diy": "High", "agency": "With waiting time", "us": "A few minutes" },
-        "cost": { "label": "Cost", "diy": "Your working time", "agency": "Depends on the job", "us": "From €30 net" },
+        "cost": { "label": "Cost", "diy": "Your working time", "agency": "Depends on the job", "us": "From €35.70 incl. VAT" },
         "design": { "label": "Professional design", "diy": "Depends on talent", "agency": "Yes", "us": "Yes" },
         "location": { "label": "Location analysis with map", "diy": "Manual", "agency": "Usually extra", "us": "Included" },
         "texts": { "label": "Texts", "diy": "Write yourself", "agency": "Partly", "us": "AI-generated, editable" },
@@ -1175,17 +1179,26 @@
   },
   "showcase": {
     "gallery": { "name": "Gallery", "text": "Quiet luxury: generous white space, fine type and photography that leads. Paced with full-bleed picture pages." },
-    "slate": { "name": "Slate", "text": "Structured and confident: clear columns, strong rules and condensed type. Made for commercial and investment properties." },
+    "slate": { "name": "Slate", "text": "Structured and confident: clear columns, strong rules and matter-of-fact type. Made for commercial and investment properties." },
     "editorial": { "name": "Editorial", "text": "Magazine feel: pull quotes, big numerals and asymmetric image play with a deliberate rhythm." },
-    "heritage": { "name": "Heritage", "text": "For estates and period buildings: display serifs, fine frames and considered ornament." },
+    "heritage": { "name": "Heritage", "text": "For estates and period buildings: calm, clean type, fine frames and considered ornament." },
     "nocturne": { "name": "Nocturne", "text": "Dark pages, one warm accent and big photography. Cinematic, with chapter openers." },
     "graphic": { "name": "Graphic", "text": "Bold and direct: big capitals, thick rules, offset images and a typeset cover." }
   },
   "examples": {
     "title": "Example brochures",
-    "lead": "Six design directions, one template. Every page is rendered live from the data, exactly as in your finished PDF, and your own brochure gets a design composed just for it.",
-    "sampleNote": "All examples show a sample property with made-up example data.",
-    "cta": "Start with this design"
+    "lead": "20 brochures made with the app and downloaded as PDF: flats, houses and commercial spaces in German and English, each in a design of its own.",
+    "sampleNote": "The properties and their details are made up; the photos are sample images.",
+    "cta": "Create your own brochure",
+    "openPdf": "View PDF ({n} pages)",
+    "openPdfOf": "View the PDF of “{title}”",
+    "design": "Design: {name}",
+    "rent": "{price} rent per month",
+    "types": {
+      "apartment": "Flat",
+      "house": "House",
+      "commercial": "Commercial"
+    }
   },
   "support": {
     "title": "Support",
@@ -1216,15 +1229,42 @@
     "product": "Product",
     "features": "Features",
     "legal": "Legal",
-    "vatNote": "All prices net, plus {vat}% VAT."
+    "vatNote": "All prices incl. {vat}% VAT.",
+    "cancel": "Cancel contracts here"
   },
   "legal": {
-    "draft": "Draft: this text is not finished yet. Details in [square brackets] are still missing, and the text has not been legally reviewed.",
+    "draft": "Draft: this text has not been reviewed by a lawyer yet. Details in [square brackets] are still missing.",
     "untranslated": "This text is not yet available in English and is shown in another language.",
     "binding": "The German version is legally binding. Translations are for guidance only.",
     "imprint": { "title": "Legal notice" },
     "privacy": { "title": "Privacy policy" },
     "terms": { "title": "Terms and conditions" },
-    "withdrawal": { "title": "Right of withdrawal" }
+    "withdrawal": { "title": "Right of withdrawal" },
+    "dpa": {
+      "title": "Data processing agreement"
+    }
+  },
+  "cancel": {
+    "title": "Cancel contracts here",
+    "subtitle": "Cancel your plan here without signing in. You get a confirmation of receipt by email at once.",
+    "name": "Your name",
+    "email": "Email address of your account",
+    "emailHint": "We find your plan by it. The confirmation goes to this address.",
+    "contract": "Contract",
+    "contractHint": "Optional, e.g. \"Pro plan\" or your invoice number.",
+    "kind": "Type of cancellation",
+    "kinds": {
+      "ordinary": "Ordinary cancellation at the earliest possible date",
+      "extraordinary": "Extraordinary cancellation for cause"
+    },
+    "reason": "Reason for the extraordinary cancellation",
+    "submit": "Cancel now",
+    "doneTitle": "Your cancellation has been received",
+    "doneEnds": "Your plan ends on {date}; you can keep using it until then.",
+    "doneUnknown": "We found no active plan for this email address. We will check your cancellation and confirm the end of the contract.",
+    "doneMail": "A confirmation is on its way by email.",
+    "receivedAt": "Received on",
+    "reference": "Reference",
+    "print": "Print or save as PDF"
   }
 }

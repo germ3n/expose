@@ -1,38 +1,27 @@
 # Impressum
 
-> ENTWURF, Stand 12.10.2026. Angaben in [eckigen Klammern] müssen ergänzt werden. Nicht zutreffende Abschnitte streichen.
+> ENTWURF, Stand 14.10.2026. Vor der Veröffentlichung anwaltlich prüfen lassen.
 
 ## Angaben gemäß § 5 DDG
 
-[FIRMENNAME MIT RECHTSFORM, z. B. Muster GmbH]
-[STRASSE UND HAUSNUMMER]
-[PLZ ORT]
-[LAND]
-
-Vertreten durch: [VORNAME NACHNAME, Funktion, z. B. Geschäftsführer]
-<!-- Bei Einzelunternehmen: stattdessen Vor- und Nachname des Inhabers als erste Zeile, "Vertreten durch" entfällt. -->
+Berat Uzun
+Beyou Productions (Einzelunternehmen)
+Richard-Wagner-Straße 53
+84478 Waldkraiburg
+Deutschland
 
 ## Kontakt
 
-E-Mail: [KONTAKT-E-MAIL]
-Telefon: [TELEFONNUMMER]
-<!-- Neben der E-Mail-Adresse ist ein zweiter schneller, unmittelbarer Kontaktweg nötig; üblich ist eine Telefonnummer. -->
-
-## Registereintrag
-
-Registergericht: [AMTSGERICHT]
-Registernummer: [HRB-NUMMER]
-<!-- Entfällt, wenn kein Registereintrag besteht. -->
+Telefon: +49 151 40902086
+E-Mail: info@be-you.pro
 
 ## Umsatzsteuer-Identifikationsnummer
 
-Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [DE…]
-<!-- Entfällt, wenn keine USt-IdNr. vergeben ist. Die persönliche Steuernummer gehört nicht ins Impressum. -->
+Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE462191347
 
 ## Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV
 
-[VORNAME NACHNAME]
-[ANSCHRIFT WIE OBEN]
+Berat Uzun, Anschrift wie oben
 <!-- Nötig wegen der redaktionellen Ratgeber-Seiten. -->
 
 ## Verbraucherstreitbeilegung
@@ -45,4 +34,4 @@ Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen ver
 
 ## Beispiel-Exposés
 
-Die auf dieser Website gezeigten Beispiel-Exposés dienen der Veranschaulichung. Die dargestellten Objekte, Preise und Kontaktdaten sind [fiktiv / mit Zustimmung der Berechtigten abgebildet].
+Die auf dieser Website gezeigten Beispiel-Exposés dienen der Veranschaulichung. Die dargestellten Objekte, Preise und Kontaktdaten sind fiktiv; die Fotos sind Beispielbilder.

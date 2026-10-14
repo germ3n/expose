@@ -96,7 +96,7 @@ class Settings(BaseSettings):
     design_generations_per_hour: int = 20  # per exposé; each call may use the AI model
     free_exposes_per_user: int = 1  # lifetime allowance; used only when no plan quota is available
     # Referral rewards: free exposés for the account that shared the link and for the new account. 0 = no reward.
-    referral_free_exposes_inviter: int = 0
+    referral_free_exposes_inviter: int = 5  # decided 14.10.2026: 5 free brochures for each referred customer
     referral_free_exposes_invitee: int = 0
     # When they are granted: "signup" = once the invited account has a confirmed e-mail address,
     # "payment" = only once the invited account has paid for something (single exposé or a plan).
@@ -154,8 +154,10 @@ class Settings(BaseSettings):
     max_location_analyses: int = 2
     grace_days: int = 30
     support_retention_days: int = 365  # support messages are deleted after this
-    # invoices and orders of deleted accounts are deleted after the statutory retention period
-    billing_retention_years: int = 10
+    # invoices and orders of deleted accounts are deleted after the statutory retention period (8 years since 2025)
+    billing_retention_years: int = 8
+    # consents before a purchase and cancellations: kept as proof until the 3-year limitation period has surely ended
+    proof_retention_years: int = 4
     inactivity_months: int = 6
     inactivity_warning_days: int = 30
     subscription_reminder_days_before_deletion: int = 7

@@ -595,6 +595,130 @@
         }
       }
     },
+    "/api/auth/facebook/start": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Facebook Start",
+        "operationId": "facebook_start",
+        "parameters": [
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "/",
+              "title": "Next"
+            }
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ref"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/facebook/callback": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Facebook Callback",
+        "operationId": "facebook_callback",
+        "parameters": [
+          {
+            "name": "mock",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Mock"
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Error"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/profile": {
       "get": {
         "tags": [
@@ -2413,6 +2537,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CheckoutIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -2803,6 +2944,58 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AffiliateOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cancellations": {
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Declare Cancellation",
+        "description": "The public cancellation page (§ 312k BGB): no sign-in needed.",
+        "operationId": "declare_cancellation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancellationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancellationOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -3541,6 +3734,137 @@
           "photo_url"
         ],
         "title": "BrandOut"
+      },
+      "CancellationIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "contract": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ordinary",
+              "extraordinary"
+            ],
+            "title": "Kind",
+            "default": "ordinary"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "es"
+            ],
+            "title": "Locale",
+            "default": "de"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website"
+          },
+          "captcha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "email"
+        ],
+        "title": "CancellationIn",
+        "description": "The public cancellation page (§ 312k BGB): who cancels, which contract, ordinary or for cause."
+      },
+      "CancellationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Received At"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "received_at"
+        ],
+        "title": "CancellationOut"
+      },
+      "CheckoutIn": {
+        "properties": {
+          "withdrawal_waiver": {
+            "type": "boolean",
+            "title": "Withdrawal Waiver",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "CheckoutIn"
       },
       "CheckoutOut": {
         "properties": {
@@ -5551,6 +5875,18 @@
             "maxLength": 128,
             "minLength": 1,
             "title": "Password"
+          },
+          "captcha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha"
           }
         },
         "type": "object",
@@ -6497,6 +6833,11 @@
               "year"
             ],
             "title": "Interval"
+          },
+          "withdrawal_waiver": {
+            "type": "boolean",
+            "title": "Withdrawal Waiver",
+            "default": false
           }
         },
         "type": "object",

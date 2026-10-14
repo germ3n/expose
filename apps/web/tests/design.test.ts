@@ -12,7 +12,7 @@ const spec: DesignSpec = {
   seed: "t",
   name: "Test",
   palette: { ink: "#222B2B", paper: "#FFFFFF", panel: "#E8ECEC", accent: "#2F6F73", dark: "#1F3A3D" },
-  type: { heading: "fira-condensed", body: "inter", scale: 1.3, weight: 500, case: "upper", tracking: 0.04, body_pt: 9.5, leading: 1.5, italic: false },
+  type: { heading: "manrope", body: "inter", scale: 1.3, weight: 500, case: "upper", tracking: 0.04, body_pt: 9.5, leading: 1.5, italic: false },
   frame: { margin_mm: 16, head: "rule", foot: "number", title: "number", device: "bar", device_tone: "accent", device_size: 0.6, background: "paper", density: "regular", image: "flush", radius_mm: 0 },
   cover: { variant: "split", tone: "dark", align: "left", mark: true },
   pages: { compose: "hero", rhythm: "dense", facts: "list", features: "list", gallery: "grid" },
@@ -24,7 +24,7 @@ describe("generated design -> css", () => {
     expect(v["--d-accent"]).toBe("#2F6F73");
     expect(v["--d-m"]).toBe("16mm");
     expect(v["--d-case"]).toBe("uppercase");
-    expect(v["--x-font-heading"]).toContain("Fira Sans Condensed");
+    expect(v["--x-font-heading"]).toContain("Manrope");
     expect(v["--x-font-body"]).toContain("Inter");
     // the page title is always larger than the lead, which is larger than the body
     expect(parseFloat(v["--d-title"])).toBeGreaterThan(parseFloat(v["--d-lead"]));
@@ -57,12 +57,15 @@ describe("generated design -> css", () => {
     expect(c.secondary).toBe(spec.palette.dark);
   });
 
-  it("falls back to a known font for unknown ids and ships weights and pairings", () => {
+  it("offers ten sans-serif heading faces and four body faces, and falls back to a known font", () => {
     expect(catalogFont("comic-sans").family).toBe("Inter");
-    expect(Object.keys(FONT_CATALOG).length).toBeGreaterThanOrEqual(60);
-    expect(fontStack(FONT_CATALOG.playfair)).toContain("serif");
-    expect(FONT_CATALOG.oswald.weights.length).toBeGreaterThan(0);
-    expect(FONT_PAIRINGS.playfair).not.toContain("lora"); // two serifs clash
+    expect(catalogFont("playfair").family).toBe("Inter"); // serif faces are gone
+    const fonts = Object.values(FONT_CATALOG);
+    expect(fonts.filter((f) => f.heading)).toHaveLength(10);
+    expect(fonts.filter((f) => f.body)).toHaveLength(4);
+    expect(fonts.every((f) => f.fallback === "sans-serif" && f.weights.length > 0)).toBe(true);
+    expect(fontStack(FONT_CATALOG.poppins)).toContain("sans-serif");
+    expect(FONT_PAIRINGS.poppins).toEqual(["inter", "dm-sans", "source-sans", "lato"]);
   });
 });
 

@@ -22,16 +22,11 @@ export function GET() {
 ## English
 
 - [Home](${base}/en): Overview, features, pricing and FAQ
-- [Examples](${base}/en/examples): Six design directions shown with sample data
-
-## Español
-
-- [Inicio](${base}/es): Resumen, funciones, precios y preguntas frecuentes
-- [Ejemplos](${base}/es/examples): Seis estilos de diseño con datos de ejemplo
+- [Examples](${base}/en/examples): 24 example brochures made with the app
 
 ## Hinweise
 
-- Sprachen: Deutsch, Englisch, Spanisch. Länder: Deutschland, Spanien, Großbritannien, Schweiz, USA.
+- Sprachen: Deutsch, Englisch. Markt: Deutschland.
 - Die App (Anmeldung, Editor, Dashboard) ist nicht öffentlich indexierbar.
 `;
   return new Response(body, {

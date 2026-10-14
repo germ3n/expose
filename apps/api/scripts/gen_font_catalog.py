@@ -9,7 +9,7 @@ apps/web first: the static files of variable families are read from its @fontsou
 from pathlib import Path
 
 from app.services.design import pair_ok
-from app.services.design_fonts import FONT_LIST
+from app.services.design_fonts import FONT_LIST, HEADING_FONTS
 
 WEB = Path(__file__).resolve().parents[2] / "web" / "lib"
 
@@ -29,7 +29,9 @@ def main() -> None:
         "  cssVar: string;",
         "  fallback: \"serif\" | \"sans-serif\";",
         "  italic: boolean;",
-        "  /** usable as body text */",
+        "  /** offered for headings */",
+        "  heading: boolean;",
+        "  /** offered for body text */",
         "  body: boolean;",
         "  /** heading weights the face really has */",
         "  weights: number[];",
@@ -42,14 +44,14 @@ def main() -> None:
     for f in FONT_LIST:
         fb = "serif" if f.role.startswith("serif") else "sans-serif"
         key = f'"{f.id}"' if "-" in f.id else f.id
-        cat.append(f'  {key}: {{ family: "{f.google}", cssVar: "--font-d-{f.id}", fallback: "{fb}", italic: {str(f.italic).lower()}, body: {str(f.body).lower()}, weights: [{", ".join(map(str, f.weights))}], caps: "{f.caps}", role: "{f.role}" }},')
+        cat.append(f'  {key}: {{ family: "{f.google}", cssVar: "--font-d-{f.id}", fallback: "{fb}", italic: {str(f.italic).lower()}, heading: {str(f.id in HEADING_FONTS).lower()}, body: {str(f.body).lower()}, weights: [{", ".join(map(str, f.weights))}], caps: "{f.caps}", role: "{f.role}" }},')
     cat += [
         "};",
         "",
         "/** Body faces that pair with each heading face (the same rule the API enforces). */",
         "export const FONT_PAIRINGS: Record<string, string[]> = {",
     ]
-    for h in FONT_LIST:
+    for h in (f for f in FONT_LIST if f.id in HEADING_FONTS):
         ok = [b.id for b in FONT_LIST if b.body and pair_ok(h.id, b.id)]
         key = f'"{h.id}"' if "-" in h.id else h.id
         cat.append(f"  {key}: [" + ", ".join(f'"{i}"' for i in ok) + "],")

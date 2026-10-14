@@ -19,6 +19,8 @@ from app.integrations.registry import get_integrations
 from app.models import (
     AccountReminder,
     BrokerProfile,
+    Cancellation,
+    Consent,
     Expose,
     HouseStyle,
     Invoice,
@@ -72,6 +74,9 @@ def purge_retained(db: Session, now: datetime) -> None:
     old = add_months(now, -12 * s.billing_retention_years)
     db.execute(delete(Invoice).where(Invoice.user_id.is_(None), Invoice.issued_at < old))
     db.execute(delete(Order).where(Order.user_id.is_(None), Order.created_at < old))
+    proof = add_months(now, -12 * s.proof_retention_years)
+    db.execute(delete(Consent).where(Consent.created_at < proof))
+    db.execute(delete(Cancellation).where(Cancellation.created_at < proof))
 
 
 def _record(db: Session, user: User, kind: str, ref: str, now: datetime, deletion_at: datetime | None) -> bool:

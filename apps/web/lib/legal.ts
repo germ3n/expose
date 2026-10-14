@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-export const LEGAL_DOCS = ["imprint", "privacy", "terms", "withdrawal"] as const;
+export const LEGAL_DOCS = ["imprint", "privacy", "terms", "withdrawal", "dpa"] as const;
 export type LegalDoc = (typeof LEGAL_DOCS)[number];
 
 const DIR = path.join(process.cwd(), "content", "legal");

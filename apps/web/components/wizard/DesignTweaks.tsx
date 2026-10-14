@@ -185,7 +185,7 @@ export function DesignTweaks({
         <div className="flex flex-col gap-2">
           <span className="text-[13px] font-medium">{t("heading")}</span>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4" role="radiogroup" aria-label={t("heading")}>
-            {Object.entries(FONT_CATALOG).map(([id, f]) => (
+            {Object.entries(FONT_CATALOG).filter(([, f]) => f.heading).map(([id, f]) => (
               <button
                 key={id}
                 type="button"
@@ -228,7 +228,6 @@ export function DesignTweaks({
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Slider id="dz-scale" label={t("fields.type_scale")} value={design.type.scale} min={1.16} max={1.48} step={0.02} disabled={disabled} onChange={(v) => setType({ scale: v })} />
           <Slider id="dz-body" label={t("fields.type_body")} value={design.type.body_pt} min={9} max={10.6} step={0.1} disabled={disabled} onChange={(v) => setType({ body_pt: v })} />
           <Slider id="dz-leading" label={t("fields.type_leading")} value={design.type.leading} min={1.4} max={1.72} step={0.02} disabled={disabled} onChange={(v) => setType({ leading: v })} />
           <Slider id="dz-tracking" label={t("fields.type_tracking")} value={design.type.tracking} min={-0.03} max={0.14} step={0.01} disabled={disabled} onChange={(v) => setType({ tracking: v })} />

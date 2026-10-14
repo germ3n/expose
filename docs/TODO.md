@@ -3,23 +3,25 @@
 Entscheidungen stehen in `tech.md` §16. Hier nur, was noch offen oder zu bauen ist.
 Was vor dem Start erledigt sein muss, steht in `BLOCKERS.md`; alles zum Datenschutz in `DSGVO.md`.
 
-Stand: 12.10.2026.
+Stand: 14.10.2026.
 
 ## A. Entscheidungen offen
 
-- [ ] **Regelwerk je Region prüfen lassen** (`ES`, `GB`, `US`, `AU`): Pflichtfelder, Pflichttexte und Hinweise, z. B. Energieausweis (ES: Certificado de Eficiencia Energética, GB: EPC, US/AU: andere bzw. keine bundesweite Pflicht), Provisionsangaben, Einheiten (m² / sq ft), Schreibweisen, Währung des Objektpreises (€ / £ / $ / A$). Die Konfiguration liegt in `apps/api/regions/<code>.json`; diese vier Regionen sind dort noch mit `todo_legal_review` markiert. Wer prüft die Regeln (Anwalt oder Makler vor Ort)?
-- [ ] **Nur Unternehmer oder auch Verbraucher** als Kunden. Davon hängen AGB, Widerrufsbelehrung, Preisanzeige (netto/brutto) und der Kündigungsweg für Abos ab (siehe `DSGVO.md` 3.1).
-- [ ] **Schriften reduzieren:** Es stehen zu viele Schriften zur Auswahl. Entscheiden, welche 10 Schriften wir verwenden wollen.
+- [ ] **Rechtstexte anwaltlich prüfen lassen**: Impressum, Datenschutzerklärung, AGB, Widerrufsbelehrung und AVV sind am 14.10.2026 mit den Firmendaten fertig formuliert (`apps/web/content/legal/{de,en}/`). Danach den Entwurfshinweis entfernen (`legal.draft` in `messages/*.json`).
+- [ ] **Kontingente der Abos** (Exposés pro Monat für Starter, Pro, Ultra) festlegen. Die Preise stehen fest: 19 €, 49 €, 99 € netto pro Monat, jährlich das Zehnfache. Im Betrieb setzen mit `python -m app.cli set-plan <name> --quota N --price-month-cents 1900 --stripe-price-month … --stripe-price-year …`.
+
+Entschieden am 14.10.2026:
+
+- [x] **Markt: zunächst nur Deutschland.** Kunden wählen keine Region mehr (`REGION_CODES = ["DE"]` in `apps/web/lib/types.ts`). Die Regelwerke für `ES`, `GB`, `US`, `AU` bleiben in `apps/api/regions/` (markiert mit `todo_legal_review`) und werden erst bei einer Expansion geprüft.
+- [x] **Sprachen: Deutsch und Englisch.** Spanisch ist aus Oberfläche, Exposé-Sprachen, Rechtstexten und Beispielen entfernt. Die API kennt Spanisch weiterhin für bestehende Daten.
+- [x] **Kunden: Unternehmer und Verbraucher.** Umgesetzt: Preise brutto (inkl. 19 % MwSt.) mit Nettopreis für Unternehmen; vor jeder Zahlung die Zustimmung zum Erlöschen des Widerrufsrechts (gespeichert in `consents`, bestätigt per E-Mail); Seite „Verträge hier kündigen“ (`/kuendigen`, § 312k BGB) mit sofortiger Eingangsbestätigung.
 
 ## B. Bewusst später (übersprungen)
 
-- [ ] **Umsatzsteuer außerhalb Deutschlands** (EU-OSS/Reverse Charge, GB, US, AU) und Stripe-Tax-Registrierungen: wird später geklärt (Steuerberater).
+- [ ] **Umsatzsteuer außerhalb Deutschlands** (EU-OSS/Reverse Charge, GB, US, AU): vorerst nicht nötig, da nur in Deutschland verkauft wird. Bei einer Expansion klären (Steuerberater); bis dahin auch keine USt-Registrierung im Ausland.
 - [ ] **Später festlegen:** Kostenbudget für die KI-Nutzung, Kleinunternehmerregelung (Steuerberater).
-- [ ] **Rechtstexte fertigstellen** (Impressum, Datenschutz, AGB, Widerruf). Entwürfe in DE/EN/ES sind auf der Seite eingebunden (`apps/web/content/legal/`); offen sind die Platzhalter und die anwaltliche Prüfung (siehe `DSGVO.md` 1.1 und 2).
-- [ ] **Firmendaten** für Rechnung, Impressum und Stripe (Name, Anschrift, USt-IdNr.).
-- [ ] **Domain** (vorgesehen: `expose-ai.app`; bis dahin läuft die Seite auf `homepage.gs`; Konfiguration `APP_DOMAIN` bzw. Terraform `domain`): betrifft Google-OAuth-Redirect, Stripe-Webhook, E-Mail-Absender, Maps-Key, Cookies, Turnstile-Hostnamen.
-- [ ] **Landingpage-Platzhalter** in `LANDINGPAGE.md` (Zielgruppen der Pläne).
-- [ ] **Empfehlungsprogramm:** Provision, Auszahlung und Bedingungen (bisher werden nur Registrierungen und zahlende Kunden gezählt).
+- [ ] **Firmendaten in Stripe** hinterlegen (Berat Uzun, Beyou Productions, Anschrift, USt-IdNr. DE462191347) für Rechnungen und Belege.
+- [ ] **Domain** `expose-ai.app` kaufen (entschieden am 14.10.2026; bis dahin läuft die Seite auf `homepage.gs`; Konfiguration `APP_DOMAIN` bzw. Terraform `domain`): betrifft Google-OAuth-Redirect, Stripe-Webhook, E-Mail-Absender, Maps-Key, Cookies, Turnstile-Hostnamen.
 
 ## C. Infrastruktur
 
@@ -31,5 +33,3 @@ Stand: 12.10.2026.
 
 - [ ] CI/CD: GitHub-Workflow, der Tests und Prüfungen ausführt (inkl. `npm run i18n:check`) und deployt. Bisher wird von Hand mit `deploy/deploy.sh` deployt.
 - [ ] DSGVO: Verträge mit den Dienstleistern (Google Cloud, KI-Anbieter, Stripe, Mail-Dienst, Cloudflare, Telegram) und der AVV für Kunden (siehe `DSGVO.md` 1.2 und 1.3).
-- [ ] E2E-Tests laufen mit Cypress gegen eine Wegwerf-Umgebung mit Fake-Integrationen (`npm run e2e` in `apps/web`, siehe `apps/web/cypress/README.md`). Offen: Bezahlfluss gegen den echten Stripe-Testmodus und die Tests in CI.
-- [ ] **Echte Exposés statt abstrakter Darstellungen:** Überall, wo im Design ein Exposé vorkommt, muss ein echtes, vom Tool generiertes Design gezeigt werden und kein abstraktes Exposé.

@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView } from "motion/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { MoveHorizontal } from "lucide-react";
-import { SamplePage } from "@/components/expose/SamplePage";
+import { sitePages } from "@/lib/demo/examples";
+import { ExamplePage } from "./ExamplePage";
 import { Section, SectionHead } from "./Section";
 
 const ROWS = ["r1", "r2", "r3", "r4", "r5", "r6"] as const;
@@ -12,6 +13,7 @@ const ROWS = ["r1", "r2", "r3", "r4", "r5", "r6"] as const;
 /** Draggable before/after comparison: plain data sheet vs. the finished exposé. */
 export function BeforeAfter() {
   const t = useTranslations("landing.beforeAfter");
+  const after = sitePages(useLocale()).after; // the data sheet in the messages is this example's data
   const [pos, setPos] = useState(50);
   const stageRef = useRef<HTMLDivElement>(null);
   const autoplay = useRef<ReturnType<typeof animate> | null>(null);
@@ -56,11 +58,12 @@ export function BeforeAfter() {
             </table>
           </div>
         </div>
-        {/* after: the real template */}
+        {/* after: the finished brochure */}
         <div className="absolute inset-0 grid place-items-center bg-sand-100 p-[3%]" style={{ clipPath: "inset(0 0 0 var(--pos))" }}>
           <div className="grid h-full w-full max-w-[640px] grid-cols-2 items-center gap-[3%]">
-            <SamplePage layout="elegant" kind="cover" />
-            <SamplePage layout="elegant" kind="location" />
+            {after.map((p) => (
+              <ExamplePage key={`${p.slug}-${p.page}`} page={p} />
+            ))}
           </div>
         </div>
         <span className="absolute top-4 left-4 z-[3] rounded-full bg-background/90 px-2.5 py-1.5 font-mono text-[11px] tracking-wide text-neutral-600 uppercase shadow-sm">

@@ -20,7 +20,6 @@ export function intlTag(locale: Locale, region?: RegionCode): string {
     if (region === "US") return "en-US";
     return "en-GB";
   }
-  if (locale === "es") return "es-ES";
   return region === "CH" ? "de-CH" : "de-DE";
 }
 

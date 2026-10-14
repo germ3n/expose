@@ -1,6 +1,7 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Check, FileText } from "lucide-react";
-import { SamplePage } from "@/components/expose/SamplePage";
+import { sitePages } from "@/lib/demo/examples";
+import { ExamplePage } from "./ExamplePage";
 import { CATEGORY_COLOR_VAR } from "@/lib/categories";
 import { RevealArticle, RevealItem } from "@/components/common/Reveal";
 import { LocationDots } from "./LocationDots";
@@ -19,11 +20,12 @@ function Cell({ id, title, headline, text, className, children }: { id: string; 
   );
 }
 
-/** Six feature blocks with small product visuals (no screenshots, the real template and tokens). */
+/** Six feature blocks with small product visuals (pages of real example brochures, the real tokens). */
 export function FeatureSections() {
   const t = useTranslations("landing.features");
   const tc = useTranslations("landing.features.demo");
   const fields = ["f1", "f2", "f3", "f4"] as const;
+  const live = sitePages(useLocale()).live;
   return (
     <Section id="features">
       <SectionHead eyebrow={t("eyebrow")} title={t("title")} />
@@ -77,7 +79,7 @@ export function FeatureSections() {
             </div>
             <div className="flex flex-wrap gap-2">
               {FONT_PAIRS.slice(0, 4).map((p) => (
-                <span key={p.id} className="rounded-full bg-background px-3 py-1 text-sm shadow-sm" style={{ fontFamily: `var(${p.headingVar}), serif` }}>
+                <span key={p.id} className="rounded-full bg-background px-3 py-1 text-sm shadow-sm" style={{ fontFamily: `var(${p.headingVar}), ${p.headingFallback}` }}>
                   {p.heading}
                 </span>
               ))}
@@ -86,8 +88,9 @@ export function FeatureSections() {
         </Cell>
         <Cell id="f-live" title={t("live.title")} headline={t("live.headline")} text={t("live.text")} className="lg:col-span-3">
           <div className="grid max-w-xs grid-cols-2 gap-3">
-            <SamplePage layout="minimal" kind="cover" />
-            <SamplePage layout="minimal" kind="facts" />
+            {live.map((p) => (
+              <ExamplePage key={`${p.slug}-${p.page}`} page={p} />
+            ))}
           </div>
         </Cell>
         <Cell id="f-law" title={t("law.title")} headline={t("law.headline")} text={t("law.text")} className="lg:col-span-3">

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { DesignSpec, Expose, Profile } from "@/lib/types";
-import { DEMO_BRAND, DEMO_LOCATION, DEMO_TEXT_LOCATION, DEMO_TEXT_OBJECT, sampleExpose } from "@/lib/demo/sample";
+import { DEMO_BRAND, DEMO_TEXT_LOCATION, DEMO_TEXT_OBJECT, sampleExpose } from "@/lib/demo/sample";
 import { ExposeDocument } from "@/components/expose/ExposeDocument";
 
 const LOGO =
@@ -93,18 +93,7 @@ export const FIXTURES: Fixture[] = [
     }),
     brand: brand({ logo_url: LOGO }),
   },
-  {
-    name: "commercial-es",
-    expose: sampleExpose({
-      language: "es",
-      region: "ES",
-      data: { title: "Edificio de oficinas en el centro", property_type: "office", marketing_type: "rent", price: 100000, area_living: 5160, area_plot: 3086, rooms: 4, bedrooms: undefined, bathrooms: undefined, year_built: 2005, features: [] },
-      texts: { object: (DEMO_TEXT_OBJECT + " ").repeat(3).trim(), location: null },
-      files: photos(6),
-      location: DEMO_LOCATION,
-    }),
-    brand: brand({ company: "BAHAR FINANZEN & IMMOBILIEN", logo_url: LOGO }),
-  },
+
 ];
 
 export type Issue = { type: string; page: string; block?: string; detail: string };

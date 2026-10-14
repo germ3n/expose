@@ -211,6 +211,39 @@ class Order(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
 
+class Consent(Base):
+    """Proof of a consumer's consent before a purchase (kept after account deletion: user_id becomes NULL).
+
+    kind "withdrawal_waiver": the customer asked us to start before the withdrawal period ends and acknowledged that
+    the right of withdrawal then expires (§ 356 Abs. 4/5 BGB). `text` is the exact wording that was confirmed.
+    """
+
+    __tablename__ = "consents"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    email: Mapped[str] = mapped_column(String(255))
+    kind: Mapped[str] = mapped_column(String(32))
+    ref: Mapped[str] = mapped_column(String(64))  # what was bought: "expose:<id>" or "plan:<name>/<interval>"
+    text: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class Cancellation(Base):
+    """A cancellation declared on the public cancellation page (§ 312k BGB), kept as proof (user_id becomes NULL when
+    the account is deleted)."""
+
+    __tablename__ = "cancellations"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    name: Mapped[str] = mapped_column(String(255))
+    email: Mapped[str] = mapped_column(String(255))
+    contract: Mapped[str | None] = mapped_column(String(255))  # what the customer named, e.g. "Pro-Abo"
+    kind: Mapped[str] = mapped_column(String(16))  # ordinary | extraordinary
+    reason: Mapped[str | None] = mapped_column(Text)
+    ends_at: Mapped[datetime | None] = mapped_column(UTCDateTime)  # end of the subscription, when one was found
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
 class Invoice(Base):
     """Kept after account deletion (tax retention); user_id becomes NULL."""
 

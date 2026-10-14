@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatCurrency } from "@/lib/format";
 import { usePlans } from "@/lib/queries";
-import { siteConfig } from "@/lib/site-config";
+import { grossPrice, siteConfig } from "@/lib/site-config";
 import type { BillingInterval, Locale } from "@/lib/types";
 import { BillingToggle } from "@/components/common/BillingToggle";
 import { PlanCard } from "@/components/common/PlanCard";
@@ -13,7 +13,7 @@ import { Section, SectionHead } from "./Section";
 
 const PLANS = ["starter", "pro", "ultra"] as const;
 
-/** Pricing: single exposé (30 EUR net) plus Starter/Pro/Ultra (prices from `GET /billing/plans`) with interval toggle. */
+/** Pricing: single exposé (30 EUR net, shown with VAT) plus Starter/Pro/Ultra (prices from `GET /billing/plans`) with interval toggle. */
 export function PricingSection() {
   const t = useTranslations("pricing");
   const locale = useLocale() as Locale;
@@ -34,8 +34,9 @@ export function PricingSection() {
         <PlanCard
           name={t("single.name")}
           audience={t("single.audience")}
-          price={formatCurrency(siteConfig.singlePriceNet, "EUR", locale)}
+          price={formatCurrency(grossPrice(siteConfig.singlePriceNet), "EUR", locale)}
           priceNote={t("single.note")}
+          netNote={t("netNote", { price: formatCurrency(siteConfig.singlePriceNet, "EUR", locale) })}
           perExpose={t("single.per")}
           features={[t("single.f1"), t("single.f2"), t("featuresCommon"), t("single.f3")]}
           cta={<StartCta label={t("single.cta")} variant="outline" arrow={false} />}
@@ -44,7 +45,8 @@ export function PricingSection() {
           const plan = plans.data?.find((x) => x.name === p);
           const price = plan?.prices[interval];
           const quota = plan?.monthly_quota ?? null;
-          const amount = price?.amount != null ? price.amount / 100 : null;
+          const net = price?.amount != null ? price.amount / 100 : null;
+          const amount = net != null ? grossPrice(net) : null;
           const perBrochure =
             amount != null && quota
               ? formatCurrency(interval === "month" ? amount / quota : amount / (quota * 12), price!.currency, locale)
@@ -56,6 +58,7 @@ export function PricingSection() {
               audience={t(`plans.${p}.audience`)}
               price={amount != null ? formatCurrency(amount, price!.currency, locale) : t("tbd")}
               priceNote={interval === "month" ? t("perMonth") : t("perYear")}
+              netNote={net != null ? t("netNote", { price: formatCurrency(net, price!.currency, locale) }) : undefined}
               perExpose={perBrochure ? t("perExpose", { price: perBrochure }) : t("perExposeTbd")}
               features={[
                 quota != null ? t("quota", { n: quota }) : t("quotaTbd"),

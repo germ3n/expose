@@ -1,5 +1,6 @@
 import properties from "../fixtures/examples/properties.json";
 import { until } from "../support/commands";
+import { SHOWCASE_DESIGNS, type ShowcaseId } from "../../lib/demo/showcase-designs";
 
 /**
  * Not a test of one feature but a production run: builds every property of fixtures/examples/properties.json as a
@@ -35,13 +36,23 @@ const NEARBY: Record<string, [string, string, number][]> = {
 
 const origin = () => Cypress.config("baseUrl") as string;
 const manifest: Record<string, unknown>[] = [];
+const showcase: Record<string, unknown>[] = [];
+/** Which property shows which design of the landing page's styles section (lib/demo/showcase-designs.ts). */
+const SHOWCASE: { id: ShowcaseId; slug: string }[] = [
+  { id: "gallery", slug: "leipzig-gruenderzeit-suedvorstadt" },
+  { id: "slate", slug: "muenchen-neubau-schwabing" },
+  { id: "editorial", slug: "koeln-loft-ehrenfeld" },
+  { id: "heritage", slug: "dresden-villa-blasewitz" },
+  { id: "nocturne", slug: "duesseldorf-penthouse-medienhafen" },
+  { id: "graphic", slug: "hamburg-stadthaus-eimsbuettel" },
+];
 
 describe("example brochures", () => {
   before(() => {
     expect(Cypress.expose("pdfRenderer"), "real PDFs need Chromium for Playwright (see cypress/README.md)").to.eq("playwright");
     cy.task("clearDir", OUT);
     cy.signUp().then((account) => {
-      cy.grantFreeExposes(account.email, properties.length + 5);
+      cy.grantFreeExposes(account.email, properties.length + SHOWCASE.length + 5);
       cy.api("PATCH", "/api/profile", BROKER);
       Cypress.expose("examplesAccount", account);
     });
@@ -50,87 +61,122 @@ describe("example brochures", () => {
   // every test starts without cookies, so sign in again
   beforeEach(() => cy.login(Cypress.expose("examplesAccount") as { email: string; password: string }));
 
-  after(() => cy.task("writeJson", { file: `${OUT}/examples.json`, data: manifest }));
+  after(() => {
+    cy.task("writeJson", { file: `${OUT}/examples.json`, data: manifest });
+    cy.task("writeJson", { file: `${OUT}/showcase.json`, data: showcase });
+  });
 
   properties.forEach((property: Property, index: number) => {
-    it(`${String(index + 1).padStart(2, "0")} ${property.slug}`, () => {
-      const dir = `${OUT}/${property.slug}`;
-      cy.api<{ id: string }>("POST", "/api/exposes", { language: property.language }).then(({ id }) => {
-        const url = `/api/exposes/${id}`;
+    it(`${String(index + 1).padStart(2, "0")} ${property.slug}`, () => build(property, index, property.slug, paletteDesign(property, index), manifest));
+  });
 
-        // the named palette, then one of the six designs offered in it (a different one for each neighbour)
-        cy.api<{ palettes: { name: string; palette: Palette }[] }>("GET", "/api/design/palettes").then(({ palettes }) => {
-          const palette = palettes.find((p) => p.name === property.palette);
-          expect(palette, `palette "${property.palette}"`).to.not.eq(undefined);
-          cy.api<Design[]>("POST", `${url}/design/options`, { palette: palette!.palette, round: Math.floor(index / 6) }).then((options) => {
-            expect(options).to.have.length(6);
-            const design = options[index % options.length];
-            cy.api("POST", `${url}/design/select`, design);
-            cy.wrap(design, { log: false }).as("design");
-          });
-        });
+  // the six designs of the styles section on the landing page, each as a real brochure
+  SHOWCASE.forEach(({ id, slug }, index) => {
+    const property = properties.find((p) => p.slug === slug)!;
+    it(`showcase ${id}`, () =>
+      build(
+        property,
+        index,
+        `showcase-${id}`,
+        (url) => {
+          const design = SHOWCASE_DESIGNS.find((s) => s.id === id)!.design;
+          cy.api("POST", `${url}/design/select`, design);
+          cy.wrap({ ...design, showcase: id }, { log: false }).as("design");
+        },
+        showcase,
+      ),
+    );
+  });
+});
 
-        cy.api("PATCH", url, { data: property.data, texts: { object: property.object, location: property.location } });
+/** The named palette, then one of the six designs offered in it (a different one for each neighbour). */
+function paletteDesign(property: Property, index: number) {
+  return (url: string) => {
+    cy.api<{ palettes: { name: string; palette: Palette }[] }>("GET", "/api/design/palettes").then(({ palettes }) => {
+      const palette = palettes.find((p) => p.name === property.palette);
+      expect(palette, `palette "${property.palette}"`).to.not.eq(undefined);
+      cy.api<Design[]>("POST", `${url}/design/options`, { palette: palette!.palette, round: Math.floor(index / 6) }).then((options) => {
+        expect(options).to.have.length(6);
+        const design = options[index % options.length];
+        cy.api("POST", `${url}/design/select`, design);
+        cy.wrap(design, { log: false }).as("design");
+      });
+    });
 
-        cy.task<Photos>("examplePhotos", property.slug).then(({ photos, floorplans, real }) => {
-          // start at a different picture each time so the covers of neighbouring examples differ
-          const order = real ? photos : photos.map((_, i) => photos[(i + index) % photos.length]);
-          order.slice(0, 12).forEach((file) => cy.uploadFile(id, file, "photo"));
-          floorplans.slice(0, 2).forEach((file) => cy.uploadFile(id, file, "floorplan"));
-          cy.wrap(real, { log: false }).as("realPhotos");
-        });
+  
+  };
+}
 
-        // location page: position from the (fake) analysis, places in the brochure's language
-        cy.api<{ job_id: string }>("POST", `${url}/location/analyze`).then(({ job_id }) => cy.waitForJob(job_id));
-        cy.api<{ location: { categories: { items: { id: string }[] }[] } | null }>("GET", url).then((expose) => {
-          for (const category of expose.location?.categories ?? []) {
-            for (const item of category.items) cy.api("DELETE", `${url}/location/items/${item.id}`);
-          }
-        });
-        const nearby = NEARBY[property.language];
-        Array.from({ length: 7 }, (_, i) => nearby[(index + i * 3) % nearby.length])
-          .filter((place, i, all) => all.indexOf(place) === i)
-          .forEach(([category, name, distance]) => cy.api("POST", `${url}/location/items`, { category, name, distance_m: distance + ((index * 37) % 150) }));
+/**
+ * Builds one brochure end to end (design, data, photos, location, purchase, download) and adds it to `list`:
+ * `slug` names its folder (and photo folder), `pickDesign` selects its design and aliases it as "@design".
+ */
+function build(property: Property, index: number, slug: string, pickDesign: (url: string) => void, list: Record<string, unknown>[]) {
+  const dir = `${OUT}/${slug}`;
+  cy.api<{ id: string }>("POST", "/api/exposes", { language: property.language }).then(({ id }) => {
+    const url = `/api/exposes/${id}`;
 
-        cy.api<{ missing_required: string[] }>("GET", url).its("missing_required").should("deep.eq", []);
-        cy.api<{ free: boolean }>("POST", `${url}/checkout`).its("free").should("eq", true);
-        until(() => cy.api<{ can_download: boolean }>("GET", url), (e) => e.can_download);
+    pickDesign(url);
 
-        cy.request({ method: "POST", url: `${url}/download`, headers: { Origin: origin() }, encoding: "binary", timeout: 120000 }).then((res) => {
-          expect(res.headers["content-type"]).to.contain("application/pdf");
-          cy.writeFile(`${dir}/brochure.pdf`, res.body, "binary");
-        });
-        cy.task<{ pages: number; text: string }>("pdfInfo", `${dir}/brochure.pdf`).then((pdf) => {
-          expect(pdf.pages, "pages").to.be.at.least(5);
-          // headings may be letter-spaced, upper case or hyphenated across lines
-          const flat = (text: string) => text.replace(/[\s\-\u00ad]/g, "").toLowerCase();
-          expect(flat(pdf.text)).to.contain(flat(property.data.address.city));
-        });
-        cy.task<{ images: string[]; pages: number }>("pdfImages", { file: `${dir}/brochure.pdf`, outDir: dir, pages: PAGES, width: 1200 }).then(({ images, pages }) => {
-          cy.get<Design>("@design").then((design) => {
-            cy.get<boolean>("@realPhotos").then((realPhotos) => {
-              manifest.push({
-                slug: property.slug,
-                language: property.language,
-                title: property.data.title,
-                city: property.data.address.city,
-                property_type: property.data.property_type,
-                marketing_type: property.data.marketing_type,
-                price: property.data.price,
-                currency: (property.data as { currency?: string }).currency ?? "EUR",
-                design: design.name,
-                concept: design.concept,
-                palette: property.palette,
-                colors: design.palette,
-                pages,
-                pdf: `${property.slug}/brochure.pdf`,
-                images: images.map((name) => `${property.slug}/${name}`),
-                demo_photos: !realPhotos,
-              });
-            });
+  cy.api("PATCH", url, { data: property.data, texts: { object: property.object, location: property.location } });
+
+    cy.task<Photos>("examplePhotos", slug).then(({ photos, floorplans, real }) => {
+      // start at a different picture each time so the covers of neighbouring examples differ
+      const order = real ? photos : photos.map((_, i) => photos[(i + index) % photos.length]);
+      order.slice(0, 12).forEach((file) => cy.uploadFile(id, file, "photo"));
+      floorplans.slice(0, 2).forEach((file) => cy.uploadFile(id, file, "floorplan"));
+      cy.wrap(real, { log: false }).as("realPhotos");
+    });
+
+    // location page: position from the (fake) analysis, places in the brochure's language
+    cy.api<{ job_id: string }>("POST", `${url}/location/analyze`).then(({ job_id }) => cy.waitForJob(job_id));
+    cy.api<{ location: { categories: { items: { id: string }[] }[] } | null }>("GET", url).then((expose) => {
+      for (const category of expose.location?.categories ?? []) {
+        for (const item of category.items) cy.api("DELETE", `${url}/location/items/${item.id}`);
+      }
+    });
+    const nearby = NEARBY[property.language];
+    Array.from({ length: 7 }, (_, i) => nearby[(index + i * 3) % nearby.length])
+      .filter((place, i, all) => all.indexOf(place) === i)
+      .forEach(([category, name, distance]) => cy.api("POST", `${url}/location/items`, { category, name, distance_m: distance + ((index * 37) % 150) }));
+
+    cy.api<{ missing_required: string[] }>("GET", url).its("missing_required").should("deep.eq", []);
+    cy.api<{ free: boolean }>("POST", `${url}/checkout`).its("free").should("eq", true);
+    until(() => cy.api<{ can_download: boolean }>("GET", url), (e) => e.can_download);
+
+    cy.request({ method: "POST", url: `${url}/download`, headers: { Origin: origin() }, encoding: "binary", timeout: 120000 }).then((res) => {
+      expect(res.headers["content-type"]).to.contain("application/pdf");
+      cy.writeFile(`${dir}/brochure.pdf`, res.body, "binary");
+    });
+    cy.task<{ pages: number; text: string }>("pdfInfo", `${dir}/brochure.pdf`).then((pdf) => {
+      expect(pdf.pages, "pages").to.be.at.least(5);
+      // headings may be letter-spaced, upper case or hyphenated across lines
+      const flat = (text: string) => text.replace(/[\s\-\u00ad]/g, "").toLowerCase();
+      expect(flat(pdf.text)).to.contain(flat(property.data.address.city));
+    });
+    cy.task<{ images: string[]; pages: number }>("pdfImages", { file: `${dir}/brochure.pdf`, outDir: dir, pages: PAGES, width: 1200 }).then(({ images, pages }) => {
+      cy.get<Design>("@design").then((design) => {
+        cy.get<boolean>("@realPhotos").then((realPhotos) => {
+          list.push({
+            slug,
+            language: property.language,
+            title: property.data.title,
+            city: property.data.address.city,
+            property_type: property.data.property_type,
+            marketing_type: property.data.marketing_type,
+            price: property.data.price,
+            currency: (property.data as { currency?: string }).currency ?? "EUR",
+            design: design.name,
+            concept: design.concept,
+            palette: property.palette,
+            colors: design.palette,
+            pages,
+            pdf: `${slug}/brochure.pdf`,
+            images: images.map((name) => `${slug}/${name}`),
+            demo_photos: !realPhotos,
           });
         });
       });
     });
   });
-});
+}

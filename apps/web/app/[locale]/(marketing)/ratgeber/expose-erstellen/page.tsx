@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { setLocale } from "@/lib/set-locale";
 import { Link } from "@/i18n/navigation";
-import { SamplePage } from "@/components/expose/SamplePage";
-import { showcaseDesign } from "@/lib/demo/showcase-designs";
+import { EXAMPLES, exampleUrl } from "@/lib/demo/examples";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { StartCta } from "@/components/marketing/StartCta";
 import { Section } from "@/components/marketing/Section";
@@ -27,6 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   if (locale !== "de") return {};
   return localizedMetadata({ locale, path: PATH, title: G.title, description: G.description, only: ["de"] });
 }
+
+/** The covers shown in the guide (German examples in three different designs). */
+const GUIDE_EXAMPLES = ["berlin-altbau-kreuzberg", "hamburg-stadthaus-eimsbuettel", "potsdam-landhaus-jungfernsee"];
 
 function Block({ block }: { block: GuideBlock }) {
   switch (block.type) {
@@ -65,14 +67,10 @@ function Block({ block }: { block: GuideBlock }) {
       return (
         <figure className="flex flex-col gap-3">
           <div className="grid grid-cols-3 gap-3">
-            {(["gallery", "heritage", "graphic"] as const).map((id) => {
-              const design = showcaseDesign(id);
-              return design ? (
-                <div key={id} className="overflow-hidden rounded-md ring-1 ring-black/10">
-                  <SamplePage layout="elegant" kind="cover" design={design} />
-                </div>
-              ) : null;
-            })}
+            {EXAMPLES.filter((e) => GUIDE_EXAMPLES.includes(e.slug)).map((e) => (
+              // eslint-disable-next-line @next/next/no-img-element -- pre-rendered page images, already sized
+              <img key={e.slug} src={exampleUrl(e.images[0])} alt={e.title} width={1200} height={1699} loading="lazy" className="w-full rounded-md ring-1 ring-black/10" />
+            ))}
           </div>
           <figcaption className="text-sm text-neutral-600">
             {block.caption}{" "}

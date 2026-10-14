@@ -11,7 +11,7 @@ from tests.conftest import (
 
 
 def _purchase_and_download(c, eid):
-    r = c.post(f"/api/exposes/{eid}/checkout")
+    r = c.post(f"/api/exposes/{eid}/checkout", json={"withdrawal_waiver": True})
     assert r.status_code == 200, r.text
     complete_checkout(c, r.json()["url"])
     assert c.get(f"/api/exposes/{eid}").json()["status"] == "purchased"
@@ -182,11 +182,17 @@ def test_files_order_cover_and_delete(client, user):
         ids.append(r.json())
     assert [f["is_cover"] for f in ids] == [True, False, False]
     assert client.get(ids[0]["url"]).headers["content-type"] == "image/png"
-    r = client.patch(f"/api/exposes/{eid}/files", json={"order": [ids[2]["id"], ids[1]["id"], ids[0]["id"]], "cover_id": ids[1]["id"]})
-    out = r.json()
+    # the first photo is always the cover: reordering moves it
+    out = client.patch(f"/api/exposes/{eid}/files", json={"order": [ids[2]["id"], ids[1]["id"], ids[0]["id"]]}).json()
     assert [f["id"] for f in out] == [ids[2]["id"], ids[1]["id"], ids[0]["id"]]
     assert [f["is_cover"] for f in out] == [False, True, False]
     assert client.get(f"/api/exposes/{eid}").json()["cover_url"] == ids[1]["url"]
+    # "make cover" moves a photo to the front of the list
+    out = client.patch(f"/api/exposes/{eid}/files", json={"order": [f["id"] for f in out], "cover_id": ids[0]["id"]}).json()
+    assert [f["id"] for f in out] == [ids[0]["id"], ids[2]["id"], ids[1]["id"]]
+    assert [f["is_cover"] for f in out] == [True, False, False]
+    out = client.patch(f"/api/exposes/{eid}/files", json={"order": [ids[1]["id"], ids[0]["id"], ids[2]["id"]]}).json()
+    assert [f["is_cover"] for f in out] == [True, False, False] and out[0]["id"] == ids[1]["id"]
     assert client.delete(f"/api/exposes/{eid}/files/{ids[1]['id']}").status_code == 204
     files = client.get(f"/api/exposes/{eid}").json()["files"]
     assert len(files) == 2 and any(f["is_cover"] for f in files if f["kind"] == "photo")

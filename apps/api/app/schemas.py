@@ -508,6 +508,13 @@ class PlanOut(BaseModel):
 class SubscribeIn(BaseModel):
     plan: Literal["starter", "pro", "ultra"]
     interval: Literal["month", "year"]
+    # consumers: the consent to start before the withdrawal period ends (services/consents.py)
+    withdrawal_waiver: bool = False
+
+
+class CheckoutIn(BaseModel):
+    # needed when the exposé is paid for (not for the free one or the plan quota), see services/consents.py
+    withdrawal_waiver: bool = False
 
 
 class UrlOut(BaseModel):
@@ -558,6 +565,26 @@ class AffiliateOut(BaseModel):
     reward_after: Literal["signup", "payment"] = "signup"  # granted on a confirmed sign-up, or only once they pay
     reward_cap: int = 0
     rewarded_signups: int = 0
+
+
+class CancellationIn(BaseModel):
+    """The public cancellation page (§ 312k BGB): who cancels, which contract, ordinary or for cause."""
+
+    name: str = Field(min_length=1, max_length=255)
+    email: EmailStr
+    contract: str | None = Field(None, max_length=255)
+    kind: Literal["ordinary", "extraordinary"] = "ordinary"
+    reason: str | None = Field(None, max_length=2000)
+    locale: Locale = "de"
+    website: str | None = Field(None, max_length=255)  # honeypot: humans leave it empty
+    captcha: str | None = Field(None, max_length=4096)
+
+
+class CancellationOut(BaseModel):
+    id: str
+    received_at: datetime
+    # the end of the subscription when the email belongs to an account with an active one
+    ends_at: datetime | None = None
 
 
 class SupportIn(BaseModel):

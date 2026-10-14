@@ -5,7 +5,7 @@ import { Logo } from "@/components/common/Logo";
 import { LocaleSwitcher } from "@/components/common/LocaleSwitcher";
 import { siteConfig } from "@/lib/site-config";
 
-const LEGAL = ["imprint", "privacy", "terms", "withdrawal"] as const;
+const LEGAL = ["imprint", "privacy", "terms", "withdrawal", "dpa"] as const;
 
 export function SiteFooter() {
   const t = useTranslations("footer");
@@ -44,6 +44,8 @@ export function SiteFooter() {
               </li>
             ))}
             <li><Link href="/support" className="hover:text-neutral-950">{t("support")}</Link></li>
+            {/* § 312k BGB: on every page, reachable without signing in */}
+            <li><Link href="/kuendigen" className="font-medium hover:text-neutral-950">{t("cancel")}</Link></li>
             <li><CookieSettingsButton className="hover:text-neutral-950" /></li>
           </ul>
         </nav>

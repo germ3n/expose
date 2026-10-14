@@ -10,6 +10,7 @@ export function PlanCard({
   audience,
   price,
   priceNote,
+  netNote,
   perExpose,
   features,
   badge,
@@ -21,8 +22,10 @@ export function PlanCard({
   audience?: string;
   /** Main price text, e.g. "30 €" or "TBD". */
   price: string;
-  /** Small text next to the price, e.g. "netto pro Exposé". */
+  /** Small text next to the price, e.g. "pro Exposé". */
   priceNote?: string;
+  /** The net price for business customers, under the gross price, e.g. "30,00 € netto". */
+  netNote?: string;
   perExpose?: string;
   features: string[];
   badge?: string;
@@ -55,6 +58,7 @@ export function PlanCard({
           <span className="font-heading text-4xl leading-none font-light tracking-[-0.04em] tabular-nums sm:text-5xl">{price}</span>
           {priceNote ? <span className={cn("text-xs sm:text-sm", featured ? "text-emph-foreground/70" : "text-muted-foreground")}>{priceNote}</span> : null}
         </div>
+        {netNote ? <p className={cn("col-span-2 text-xs", featured ? "text-emph-foreground/60" : "text-muted-foreground")}>{netNote}</p> : null}
         {perExpose ? (
           <span className={cn("col-span-2 text-xs sm:-mt-4", featured ? "text-emph-foreground/70" : "text-muted-foreground")}>{perExpose}</span>
         ) : null}

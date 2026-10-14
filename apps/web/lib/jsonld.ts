@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 import { absoluteUrl } from "./seo";
-import { siteConfig } from "./site-config";
+import { grossPrice, siteConfig } from "./site-config";
 
 type Json = Record<string, unknown>;
 
@@ -38,7 +38,7 @@ export function siteGraph(locale: Locale, description: string): Json {
   };
 }
 
-/** The product, with the real single-purchase price (net). No ratings: we have no real review data. */
+/** The product, with the real single-purchase price (gross, as shown to consumers). No ratings: we have no real review data. */
 export function softwareApplication(locale: Locale, name: string, description: string): Json {
   return {
     "@context": "https://schema.org",
@@ -53,14 +53,14 @@ export function softwareApplication(locale: Locale, name: string, description: s
     publisher: { "@id": `${site()}/#organization` },
     offers: {
       "@type": "Offer",
-      price: String(siteConfig.singlePriceNet),
+      price: String(grossPrice(siteConfig.singlePriceNet)),
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
-        price: String(siteConfig.singlePriceNet),
+        price: String(grossPrice(siteConfig.singlePriceNet)),
         priceCurrency: "EUR",
-        valueAddedTaxIncluded: false,
+        valueAddedTaxIncluded: true,
       },
       url: `${absoluteUrl(locale)}#pricing`,
     },

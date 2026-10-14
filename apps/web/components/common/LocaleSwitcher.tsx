@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
-/** Language switcher for the UI language (de/en/es). Keeps the current route. */
+/** Language switcher for the UI language (de/en). Keeps the current route. */
 export function LocaleSwitcher({ className }: { className?: string }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("locales");

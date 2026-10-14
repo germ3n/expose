@@ -1,0 +1,582 @@
+[
+  {
+    "slug": "berlin-altbau-kreuzberg",
+    "language": "de",
+    "title": "Stuckaltbau mit Südbalkon am Landwehrkanal",
+    "city": "Berlin",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 689000,
+    "currency": "EUR",
+    "design": "Editorial",
+    "concept": "editorial",
+    "palette": "Chalk & Bronze",
+    "colors": {
+      "ink": "#1F2328",
+      "paper": "#FAF8F4",
+      "panel": "#EFEBE4",
+      "accent": "#8B6B4A",
+      "dark": "#2B2F36"
+    },
+    "pages": 12,
+    "pdf": "berlin-altbau-kreuzberg/brochure.pdf",
+    "images": [
+      "berlin-altbau-kreuzberg/page-1.webp",
+      "berlin-altbau-kreuzberg/page-2.webp",
+      "berlin-altbau-kreuzberg/page-3.webp",
+      "berlin-altbau-kreuzberg/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "muenchen-neubau-schwabing",
+    "language": "de",
+    "title": "Neubauwohnung mit Dachterrasse in Schwabing",
+    "city": "München",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 1490000,
+    "currency": "EUR",
+    "design": "Editorial 2",
+    "concept": "editorial",
+    "palette": "Stone",
+    "colors": {
+      "ink": "#2D2A27",
+      "paper": "#F7F5F2",
+      "panel": "#E9E5DF",
+      "accent": "#7A6F63",
+      "dark": "#38332E"
+    },
+    "pages": 12,
+    "pdf": "muenchen-neubau-schwabing/brochure.pdf",
+    "images": [
+      "muenchen-neubau-schwabing/page-1.webp",
+      "muenchen-neubau-schwabing/page-2.webp",
+      "muenchen-neubau-schwabing/page-3.webp",
+      "muenchen-neubau-schwabing/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "hamburg-stadthaus-eimsbuettel",
+    "language": "de",
+    "title": "Stadthaus mit Garten in Eimsbüttel",
+    "city": "Hamburg",
+    "property_type": "house",
+    "marketing_type": "sale",
+    "price": 1180000,
+    "currency": "EUR",
+    "design": "Graphic",
+    "concept": "graphic",
+    "palette": "Sand & Navy",
+    "colors": {
+      "ink": "#14213D",
+      "paper": "#FBF9F5",
+      "panel": "#EEE9DF",
+      "accent": "#9D8054",
+      "dark": "#14213D"
+    },
+    "pages": 12,
+    "pdf": "hamburg-stadthaus-eimsbuettel/brochure.pdf",
+    "images": [
+      "hamburg-stadthaus-eimsbuettel/page-1.webp",
+      "hamburg-stadthaus-eimsbuettel/page-2.webp",
+      "hamburg-stadthaus-eimsbuettel/page-3.webp",
+      "hamburg-stadthaus-eimsbuettel/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "koeln-loft-ehrenfeld",
+    "language": "de",
+    "title": "Fabrikloft mit Galerie in Ehrenfeld",
+    "city": "Köln",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 598000,
+    "currency": "EUR",
+    "design": "Heritage",
+    "concept": "heritage",
+    "palette": "Concrete & Ember",
+    "colors": {
+      "ink": "#202020",
+      "paper": "#F3F3F1",
+      "panel": "#E2E2DF",
+      "accent": "#C8501E",
+      "dark": "#2A2A2A"
+    },
+    "pages": 12,
+    "pdf": "koeln-loft-ehrenfeld/brochure.pdf",
+    "images": [
+      "koeln-loft-ehrenfeld/page-1.webp",
+      "koeln-loft-ehrenfeld/page-2.webp",
+      "koeln-loft-ehrenfeld/page-3.webp",
+      "koeln-loft-ehrenfeld/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "frankfurt-buero-westend",
+    "language": "de",
+    "title": "Repräsentative Büroetage im Westend",
+    "city": "Frankfurt am Main",
+    "property_type": "commercial",
+    "marketing_type": "rent",
+    "price": 9800,
+    "currency": "EUR",
+    "design": "Loft",
+    "concept": "loft",
+    "palette": "Graphite & Signal",
+    "colors": {
+      "ink": "#16181A",
+      "paper": "#FFFFFF",
+      "panel": "#EDEEEF",
+      "accent": "#D2461F",
+      "dark": "#1C1E21"
+    },
+    "pages": 12,
+    "pdf": "frankfurt-buero-westend/brochure.pdf",
+    "images": [
+      "frankfurt-buero-westend/page-1.webp",
+      "frankfurt-buero-westend/page-2.webp",
+      "frankfurt-buero-westend/page-3.webp",
+      "frankfurt-buero-westend/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "leipzig-gruenderzeit-suedvorstadt",
+    "language": "de",
+    "title": "Vier Zimmer mit Loggia in der Südvorstadt",
+    "city": "Leipzig",
+    "property_type": "apartment",
+    "marketing_type": "rent",
+    "price": 1650,
+    "currency": "EUR",
+    "design": "Editorial",
+    "concept": "editorial",
+    "palette": "Sage Linen",
+    "colors": {
+      "ink": "#222A26",
+      "paper": "#F7F6F1",
+      "panel": "#E8E8E3",
+      "accent": "#5E7B6A",
+      "dark": "#2D3D36"
+    },
+    "pages": 12,
+    "pdf": "leipzig-gruenderzeit-suedvorstadt/brochure.pdf",
+    "images": [
+      "leipzig-gruenderzeit-suedvorstadt/page-1.webp",
+      "leipzig-gruenderzeit-suedvorstadt/page-2.webp",
+      "leipzig-gruenderzeit-suedvorstadt/page-3.webp",
+      "leipzig-gruenderzeit-suedvorstadt/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "duesseldorf-penthouse-medienhafen",
+    "language": "de",
+    "title": "Penthouse mit Rheinblick im Medienhafen",
+    "city": "Düsseldorf",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 2350000,
+    "currency": "EUR",
+    "design": "Coastal",
+    "concept": "coastal",
+    "palette": "Obsidian Gold",
+    "colors": {
+      "ink": "#F2EEE6",
+      "paper": "#121316",
+      "panel": "#1D1F24",
+      "accent": "#C9A15A",
+      "dark": "#1A1C20"
+    },
+    "pages": 12,
+    "pdf": "duesseldorf-penthouse-medienhafen/brochure.pdf",
+    "images": [
+      "duesseldorf-penthouse-medienhafen/page-1.webp",
+      "duesseldorf-penthouse-medienhafen/page-2.webp",
+      "duesseldorf-penthouse-medienhafen/page-3.webp",
+      "duesseldorf-penthouse-medienhafen/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "stuttgart-einfamilienhaus-degerloch",
+    "language": "de",
+    "title": "Einfamilienhaus in Halbhöhenlage",
+    "city": "Stuttgart",
+    "property_type": "house",
+    "marketing_type": "sale",
+    "price": 1695000,
+    "currency": "EUR",
+    "design": "Graphic",
+    "concept": "graphic",
+    "palette": "Pine & Brass",
+    "colors": {
+      "ink": "#1B2620",
+      "paper": "#F4F2EA",
+      "panel": "#E4E2D4",
+      "accent": "#A67C2E",
+      "dark": "#22372B"
+    },
+    "pages": 12,
+    "pdf": "stuttgart-einfamilienhaus-degerloch/brochure.pdf",
+    "images": [
+      "stuttgart-einfamilienhaus-degerloch/page-1.webp",
+      "stuttgart-einfamilienhaus-degerloch/page-2.webp",
+      "stuttgart-einfamilienhaus-degerloch/page-3.webp",
+      "stuttgart-einfamilienhaus-degerloch/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "dresden-villa-blasewitz",
+    "language": "de",
+    "title": "Sanierte Villenetage am Elbhang",
+    "city": "Dresden",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 845000,
+    "currency": "EUR",
+    "design": "Slate",
+    "concept": "slate",
+    "palette": "Ivory & Burgundy",
+    "colors": {
+      "ink": "#2A1E1F",
+      "paper": "#FBF8F2",
+      "panel": "#EFE6DA",
+      "accent": "#7A2E3A",
+      "dark": "#3A1C22"
+    },
+    "pages": 9,
+    "pdf": "dresden-villa-blasewitz/brochure.pdf",
+    "images": [
+      "dresden-villa-blasewitz/page-1.webp",
+      "dresden-villa-blasewitz/page-2.webp",
+      "dresden-villa-blasewitz/page-3.webp",
+      "dresden-villa-blasewitz/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "freiburg-reihenhaus-vauban",
+    "language": "de",
+    "title": "Passivhaus-Reihenhaus im Vauban",
+    "city": "Freiburg im Breisgau",
+    "property_type": "house",
+    "marketing_type": "sale",
+    "price": 879000,
+    "currency": "EUR",
+    "design": "Heritage",
+    "concept": "heritage",
+    "palette": "Mint Studio",
+    "colors": {
+      "ink": "#17262B",
+      "paper": "#F7FBF9",
+      "panel": "#E2F0EA",
+      "accent": "#2E8B7A",
+      "dark": "#17413C"
+    },
+    "pages": 9,
+    "pdf": "freiburg-reihenhaus-vauban/brochure.pdf",
+    "images": [
+      "freiburg-reihenhaus-vauban/page-1.webp",
+      "freiburg-reihenhaus-vauban/page-2.webp",
+      "freiburg-reihenhaus-vauban/page-3.webp",
+      "freiburg-reihenhaus-vauban/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "nuernberg-maisonette-st-johannis",
+    "language": "de",
+    "title": "Maisonette mit Dachgarten in St. Johannis",
+    "city": "Nürnberg",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 529000,
+    "currency": "EUR",
+    "design": "Graphic",
+    "concept": "graphic",
+    "palette": "Terracotta",
+    "colors": {
+      "ink": "#2A211D",
+      "paper": "#FBF7F3",
+      "panel": "#F0E6DE",
+      "accent": "#B4553A",
+      "dark": "#4A2B22"
+    },
+    "pages": 13,
+    "pdf": "nuernberg-maisonette-st-johannis/brochure.pdf",
+    "images": [
+      "nuernberg-maisonette-st-johannis/page-1.webp",
+      "nuernberg-maisonette-st-johannis/page-2.webp",
+      "nuernberg-maisonette-st-johannis/page-3.webp",
+      "nuernberg-maisonette-st-johannis/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "potsdam-landhaus-jungfernsee",
+    "language": "de",
+    "title": "Landhaus mit Seezugang am Jungfernsee",
+    "city": "Potsdam",
+    "property_type": "house",
+    "marketing_type": "sale",
+    "price": 2450000,
+    "currency": "EUR",
+    "design": "Botanic 3",
+    "concept": "botanic",
+    "palette": "Forest",
+    "colors": {
+      "ink": "#1E2A22",
+      "paper": "#F6F7F3",
+      "panel": "#E3E8DE",
+      "accent": "#3F6B4F",
+      "dark": "#1F3A2B"
+    },
+    "pages": 12,
+    "pdf": "potsdam-landhaus-jungfernsee/brochure.pdf",
+    "images": [
+      "potsdam-landhaus-jungfernsee/page-1.webp",
+      "potsdam-landhaus-jungfernsee/page-2.webp",
+      "potsdam-landhaus-jungfernsee/page-3.webp",
+      "potsdam-landhaus-jungfernsee/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "hannover-praxis-list",
+    "language": "de",
+    "title": "Praxisfläche im Ärztehaus an der Lister Meile",
+    "city": "Hannover",
+    "property_type": "commercial",
+    "marketing_type": "rent",
+    "price": 3400,
+    "currency": "EUR",
+    "design": "Gallery",
+    "concept": "gallery",
+    "palette": "Slate Blue",
+    "colors": {
+      "ink": "#1C2430",
+      "paper": "#FFFFFF",
+      "panel": "#EDF0F4",
+      "accent": "#2F5D8A",
+      "dark": "#1F3550"
+    },
+    "pages": 12,
+    "pdf": "hannover-praxis-list/brochure.pdf",
+    "images": [
+      "hannover-praxis-list/page-1.webp",
+      "hannover-praxis-list/page-2.webp",
+      "hannover-praxis-list/page-3.webp",
+      "hannover-praxis-list/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "bremen-altbremer-haus",
+    "language": "de",
+    "title": "Altbremer Haus im Viertel",
+    "city": "Bremen",
+    "property_type": "house",
+    "marketing_type": "sale",
+    "price": 745000,
+    "currency": "EUR",
+    "design": "Slate",
+    "concept": "slate",
+    "palette": "Butter",
+    "colors": {
+      "ink": "#272319",
+      "paper": "#FFFCF3",
+      "panel": "#F5EEDA",
+      "accent": "#A77D29",
+      "dark": "#3A331F"
+    },
+    "pages": 12,
+    "pdf": "bremen-altbremer-haus/brochure.pdf",
+    "images": [
+      "bremen-altbremer-haus/page-1.webp",
+      "bremen-altbremer-haus/page-2.webp",
+      "bremen-altbremer-haus/page-3.webp",
+      "bremen-altbremer-haus/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "heidelberg-studentenapartment",
+    "language": "de",
+    "title": "Möbliertes Apartment in der Weststadt",
+    "city": "Heidelberg",
+    "property_type": "apartment",
+    "marketing_type": "rent",
+    "price": 890,
+    "currency": "EUR",
+    "design": "Swiss",
+    "concept": "swiss",
+    "palette": "Lavender Mist",
+    "colors": {
+      "ink": "#221F2E",
+      "paper": "#FAF9FC",
+      "panel": "#ECE9F4",
+      "accent": "#6A5BA8",
+      "dark": "#2D2848"
+    },
+    "pages": 9,
+    "pdf": "heidelberg-studentenapartment/brochure.pdf",
+    "images": [
+      "heidelberg-studentenapartment/page-1.webp",
+      "heidelberg-studentenapartment/page-2.webp",
+      "heidelberg-studentenapartment/page-3.webp",
+      "heidelberg-studentenapartment/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "sylt-reetdachhaus-keitum",
+    "language": "de",
+    "title": "Reetdachhaus mit Wattblick in Keitum",
+    "city": "Sylt",
+    "property_type": "house",
+    "marketing_type": "sale",
+    "price": 4900000,
+    "currency": "EUR",
+    "design": "Gallery",
+    "concept": "gallery",
+    "palette": "Limewash",
+    "colors": {
+      "ink": "#23261F",
+      "paper": "#F6F4EE",
+      "panel": "#E9E6DA",
+      "accent": "#5C6B4A",
+      "dark": "#2F3628"
+    },
+    "pages": 9,
+    "pdf": "sylt-reetdachhaus-keitum/brochure.pdf",
+    "images": [
+      "sylt-reetdachhaus-keitum/page-1.webp",
+      "sylt-reetdachhaus-keitum/page-2.webp",
+      "sylt-reetdachhaus-keitum/page-3.webp",
+      "sylt-reetdachhaus-keitum/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "london-terrace-islington",
+    "language": "en",
+    "title": "Georgian terrace near Upper Street",
+    "city": "London",
+    "property_type": "house",
+    "marketing_type": "sale",
+    "price": 2150000,
+    "currency": "GBP",
+    "design": "Graphic",
+    "concept": "graphic",
+    "palette": "Navy Ivory",
+    "colors": {
+      "ink": "#F1EFE8",
+      "paper": "#0E1626",
+      "panel": "#172238",
+      "accent": "#E0B873",
+      "dark": "#121D31"
+    },
+    "pages": 13,
+    "pdf": "london-terrace-islington/brochure.pdf",
+    "images": [
+      "london-terrace-islington/page-1.webp",
+      "london-terrace-islington/page-2.webp",
+      "london-terrace-islington/page-3.webp",
+      "london-terrace-islington/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "manchester-warehouse-ancoats",
+    "language": "en",
+    "title": "Warehouse apartment in Ancoats",
+    "city": "Manchester",
+    "property_type": "apartment",
+    "marketing_type": "rent",
+    "price": 2100,
+    "currency": "GBP",
+    "design": "Editorial 3",
+    "concept": "editorial",
+    "palette": "Charcoal Copper",
+    "colors": {
+      "ink": "#F3EEE8",
+      "paper": "#1B1A19",
+      "panel": "#272523",
+      "accent": "#D08650",
+      "dark": "#222120"
+    },
+    "pages": 13,
+    "pdf": "manchester-warehouse-ancoats/brochure.pdf",
+    "images": [
+      "manchester-warehouse-ancoats/page-1.webp",
+      "manchester-warehouse-ancoats/page-2.webp",
+      "manchester-warehouse-ancoats/page-3.webp",
+      "manchester-warehouse-ancoats/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "edinburgh-flat-stockbridge",
+    "language": "en",
+    "title": "First-floor flat in Stockbridge",
+    "city": "Edinburgh",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 465000,
+    "currency": "GBP",
+    "design": "Soft",
+    "concept": "soft",
+    "palette": "Fog",
+    "colors": {
+      "ink": "#1B1F24",
+      "paper": "#F5F6F7",
+      "panel": "#E6E9ED",
+      "accent": "#5B6B7B",
+      "dark": "#2A3139"
+    },
+    "pages": 13,
+    "pdf": "edinburgh-flat-stockbridge/brochure.pdf",
+    "images": [
+      "edinburgh-flat-stockbridge/page-1.webp",
+      "edinburgh-flat-stockbridge/page-2.webp",
+      "edinburgh-flat-stockbridge/page-3.webp",
+      "edinburgh-flat-stockbridge/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "dublin-office-docklands",
+    "language": "en",
+    "title": "Own-door office in the Docklands",
+    "city": "Dublin",
+    "property_type": "commercial",
+    "marketing_type": "rent",
+    "price": 7200,
+    "currency": "EUR",
+    "design": "Slate",
+    "concept": "slate",
+    "palette": "Arctic",
+    "colors": {
+      "ink": "#0F1F2E",
+      "paper": "#FFFFFF",
+      "panel": "#E8F1F8",
+      "accent": "#2A7DBA",
+      "dark": "#12324D"
+    },
+    "pages": 13,
+    "pdf": "dublin-office-docklands/brochure.pdf",
+    "images": [
+      "dublin-office-docklands/page-1.webp",
+      "dublin-office-docklands/page-2.webp",
+      "dublin-office-docklands/page-3.webp",
+      "dublin-office-docklands/page-4.webp"
+    ],
+    "demo_photos": false
+  }
+]

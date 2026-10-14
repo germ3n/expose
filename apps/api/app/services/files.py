@@ -75,20 +75,27 @@ def add_expose_image(db: Session, user: User, e: Expose, kind: str, data: bytes,
     return _out(f)
 
 
+def _first_photo_is_cover(files: list[ExposeFile]) -> None:
+    """The cover is always the first photo of the list."""
+    photos = sorted((f for f in files if f.kind == "photo"), key=lambda f: f.position)
+    for i, f in enumerate(photos):
+        f.is_cover = i == 0
+
+
 def reorder(db: Session, e: Expose, body: FileOrderIn) -> list[FileOut]:
     expose_service.ensure_editable(e)
     files = {f.id: f for f in repo.list_files(db, e.id, ("photo", "floorplan"))}
     if any(i not in files for i in body.order) or len(set(body.order)) != len(body.order):
         raise ApiError(422, "unknown_file", fields={"order": "invalid"})
-    rest = [i for i in files if i not in body.order]
-    for pos, fid in enumerate(body.order + rest):
-        files[fid].position = pos
-    if body.cover_id is not None:
+    order = body.order + [i for i in files if i not in body.order]
+    if body.cover_id is not None:  # "make cover" moves the photo to the front
         cover = files.get(body.cover_id)
         if cover is None or cover.kind != "photo":
             raise ApiError(422, "unknown_file", fields={"cover_id": "invalid"})
-        for f in files.values():
-            f.is_cover = f.id == body.cover_id
+        order = [body.cover_id] + [i for i in order if i != body.cover_id]
+    for pos, fid in enumerate(order):
+        files[fid].position = pos
+    _first_photo_is_cover(list(files.values()))
     e.updated_at = utcnow()
     db.commit()
     return [_out(f) for f in sorted(files.values(), key=lambda f: f.position)]
@@ -100,16 +107,12 @@ def delete_file(db: Session, e: Expose, file_id: str) -> None:
     if f is None or f.expose_id != e.id or f.kind not in ("photo", "floorplan"):
         raise ApiError(404, "file_not_found")
     get_integrations().storage.delete(f.storage_key)
-    was_cover = f.is_cover
     db.delete(f)
     db.flush()
     rest = repo.list_files(db, e.id, ("photo", "floorplan"))
     for pos, r in enumerate(rest):
         r.position = pos
-    if was_cover:
-        first_photo = next((r for r in rest if r.kind == "photo"), None)
-        if first_photo:
-            first_photo.is_cover = True
+    _first_photo_is_cover(rest)
     e.updated_at = utcnow()
     db.commit()
 

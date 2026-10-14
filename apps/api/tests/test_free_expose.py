@@ -26,13 +26,13 @@ def test_first_expose_is_free_second_requires_payment(client, user, free_one):
     assert client.get(f"/api/exposes/{e2['id']}").json()["can_download"] is False
     r = client.post(f"/api/exposes/{e2['id']}/download")
     assert r.status_code == 402 and r.json()["error"]["code"] == "payment_required"
-    r = client.post(f"/api/exposes/{e2['id']}/checkout")
+    r = client.post(f"/api/exposes/{e2['id']}/checkout", json={"withdrawal_waiver": True})
     assert r.json()["url"] and r.json()["free"] is False
 
 
 def test_free_expose_via_checkout(client, user, free_one):
     e = create_expose(client, DE_FULL)
-    r = client.post(f"/api/exposes/{e['id']}/checkout")
+    r = client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True})
     assert r.status_code == 200 and r.json() == {"url": None, "paid_with_plan": False, "free": True}
     assert client.get(f"/api/exposes/{e['id']}").json()["status"] == "purchased"
     assert client.get("/api/auth/me").json()["free_exposes_remaining"] == 0
@@ -58,7 +58,7 @@ def test_html_export_requires_a_paid_exposé(client, user, free_one):
     r = client.post(f"/api/exposes/{e['id']}/html-export")
     assert r.status_code == 402 and r.json()["error"]["code"] == "payment_required"
     # claim the free exposé (status purchased): export works, does not lock and does not consume anything
-    assert client.post(f"/api/exposes/{e['id']}/checkout").json()["free"] is True
+    assert client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True}).json()["free"] is True
     r = client.post(f"/api/exposes/{e['id']}/html-export")
     assert r.status_code == 200 and r.json()["filename"].endswith(".html")
     assert client.get(f"/api/exposes/{e['id']}").json()["status"] == "purchased"

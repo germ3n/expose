@@ -22,7 +22,7 @@ def test_unpaid_preview_always_has_watermark(client, user):
         r = client.get(url)
         assert r.status_code == 200 and r.json()["watermark"] is True
     # only payment removes it
-    complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout").json()["url"])
+    complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True}).json()["url"])
     assert client.get(f"/api/exposes/{e['id']}/preview").json()["watermark"] is False
     # the unwatermarked render data is not reachable without a valid render token
     assert client.get(f"/api/exposes/{e['id']}/render-data?token=bogus").status_code == 404
@@ -42,7 +42,7 @@ def test_download_requires_payment(client, user):
 
 def test_checkout_incomplete_expose_is_rejected(client, user):
     e = create_expose(client, {"title": "only a title"})
-    r = client.post(f"/api/exposes/{e['id']}/checkout")
+    r = client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True})
     assert r.status_code == 422 and r.json()["error"]["code"] == "missing_required_fields"
     assert "price" in r.json()["error"]["fields"]
 
@@ -63,7 +63,7 @@ def test_checkout_uses_net_price_and_tax_params(client, user, monkeypatch):
     gw = RealStripeGateway(__import__("app.config", fromlist=["x"]).get_settings())
     get_integrations().stripe = gw
     e = create_expose(client, DE_FULL)
-    r = client.post(f"/api/exposes/{e['id']}/checkout")
+    r = client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True})
     assert r.json() == {"url": Sess.url, "paid_with_plan": False, "free": False}
     assert captured["mode"] == "payment" and captured["automatic_tax"] == {"enabled": True}
     assert captured["tax_id_collection"] == {"enabled": True}
@@ -136,7 +136,7 @@ def test_subscription_mirrored_and_quota(client, user):
     assert plan["name"] == "starter" and plan["status"] == "active" and plan["quota_total"] == 2 and plan["quota_used"] == 0
 
     e1 = create_expose(client, DE_FULL)
-    r = client.post(f"/api/exposes/{e1['id']}/checkout")
+    r = client.post(f"/api/exposes/{e1['id']}/checkout", json={"withdrawal_waiver": True})
     assert r.json() == {"url": None, "paid_with_plan": True, "free": False}
     assert client.get("/api/auth/me").json()["plan"]["quota_used"] == 1
     assert client.post(f"/api/exposes/{e1['id']}/download").status_code == 200
@@ -152,7 +152,7 @@ def test_subscription_mirrored_and_quota(client, user):
     e3 = create_expose(client, DE_FULL)
     assert client.get(f"/api/exposes/{e3['id']}").json()["can_download"] is False
     assert client.post(f"/api/exposes/{e3['id']}/download").status_code == 402
-    r = client.post(f"/api/exposes/{e3['id']}/checkout")
+    r = client.post(f"/api/exposes/{e3['id']}/checkout", json={"withdrawal_waiver": True})
     assert r.json()["url"] and r.json()["paid_with_plan"] is False
 
 
@@ -190,16 +190,16 @@ def test_subscription_canceled_via_webhook(client, user):
 
 
 def test_subscribe_via_fake_checkout_and_invoices(client, user):
-    r = client.post("/api/billing/subscribe", json={"plan": "pro", "interval": "year"})
+    r = client.post("/api/billing/subscribe", json={"plan": "pro", "interval": "year", "withdrawal_waiver": True})
     assert r.status_code == 200
     complete_checkout(client, r.json()["url"])
     me = client.get("/api/auth/me").json()
     assert me["plan"]["name"] == "pro" and me["plan"]["interval"] == "year"
-    assert client.post("/api/billing/subscribe", json={"plan": "pro", "interval": "year"}).status_code == 409
+    assert client.post("/api/billing/subscribe", json={"plan": "pro", "interval": "year", "withdrawal_waiver": True}).status_code == 409
     # invoice from a one-time purchase appears in the list with tax
     e = create_expose(client, DE_FULL)
     set_plan_quota("pro", 0)
-    complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout").json()["url"])
+    complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True}).json()["url"])
     inv = client.get("/api/billing/invoices").json()
     assert len(inv) == 1 and inv[0]["amount_net"] == 3000 and inv[0]["tax"] == 570 and inv[0]["amount_gross"] == 3570
     assert client.post("/api/billing/portal").status_code == 200
@@ -214,7 +214,7 @@ def _set_plan(name, quota, price_cents):
 
 
 def _subscribe(client, plan, interval="month"):
-    r = client.post("/api/billing/subscribe", json={"plan": plan, "interval": interval})
+    r = client.post("/api/billing/subscribe", json={"plan": plan, "interval": interval, "withdrawal_waiver": True})
     complete_checkout(client, r.json()["url"])
 
 
@@ -256,7 +256,7 @@ def test_upgrade_applies_now_with_a_fresh_allowance(client, user, monkeypatch):
     _set_plan("pro", 10, 4900)
     _subscribe(client, "starter")
     e = create_expose(client, DE_FULL)
-    assert client.post(f"/api/exposes/{e['id']}/checkout").json()["paid_with_plan"] is True
+    assert client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True}).json()["paid_with_plan"] is True
     calls = _spy(monkeypatch)
     r = _change(client, "pro")
     assert r.status_code == 200, r.text
@@ -264,7 +264,7 @@ def test_upgrade_applies_now_with_a_fresh_allowance(client, user, monkeypatch):
     assert r.json()["name"] == "pro" and r.json()["quota_total"] == 10 and r.json()["quota_used"] == 0
     assert r.json()["pending"] is None and calls == ["change_subscription"]
     again = create_expose(client, DE_FULL)
-    assert client.post(f"/api/exposes/{again['id']}/checkout").json()["paid_with_plan"] is True
+    assert client.post(f"/api/exposes/{again['id']}/checkout", json={"withdrawal_waiver": True}).json()["paid_with_plan"] is True
     assert client.get("/api/auth/me").json()["plan"]["quota_used"] == 1
     assert client.get("/api/auth/me").json()["plan"]["name"] == "pro"
     assert _change(client, "pro").json()["error"]["code"] == "already_on_plan"
@@ -536,3 +536,94 @@ def test_real_gateway_cancels_at_period_end_and_releases_schedule(monkeypatch):
     gw = RealStripeGateway(Settings(stripe_secret_key="sk_test_x", _env_file=None))
     gw.set_cancel_at_period_end(subscription_id="sub_1", cancel=True)
     assert calls == [("release", "sub_sched_9"), ("modify", "sub_1", True)]
+
+
+def test_purchase_needs_the_withdrawal_waiver_and_confirms_it(client, user, db, mailer):
+    """Consumers: no payment without the consent that the right of withdrawal expires; the consent is stored with its
+    wording and repeated in the order confirmation."""
+    from app.models import Consent
+    from app.services.consents import waiver_text
+
+    e = create_expose(client, DE_FULL)
+    r = client.post(f"/api/exposes/{e['id']}/checkout")
+    assert r.status_code == 422 and r.json()["error"]["code"] == "withdrawal_waiver_required"
+    assert db.query(Consent).count() == 0
+    r = client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True})
+    assert r.status_code == 200 and r.json()["url"]
+    c = db.query(Consent).one()
+    assert (c.kind, c.ref, c.email) == ("withdrawal_waiver", f"expose:{e['id']}", "anna@example.com")
+    assert c.text == waiver_text("expose", "de") and "Widerrufsrecht verliere" in c.text
+    mailer.outbox.clear()
+    complete_checkout(client, r.json()["url"])
+    mail = next(m for m in mailer.outbox if m["subject"].startswith("Ihre Bestellung"))
+    assert mail["to"] == "anna@example.com" and c.text in mail["body"] and "/de/legal/withdrawal" in mail["body"]
+
+
+def test_subscription_needs_the_withdrawal_waiver(client, user, db):
+    from app.models import Consent
+
+    r = client.post("/api/billing/subscribe", json={"plan": "pro", "interval": "month"})
+    assert r.status_code == 422 and r.json()["error"]["code"] == "withdrawal_waiver_required"
+    r = client.post("/api/billing/subscribe", json={"plan": "pro", "interval": "month", "withdrawal_waiver": True})
+    assert r.status_code == 200
+    assert db.query(Consent).one().ref == "plan:pro/month"
+
+
+def test_waiver_wording_matches_the_checkbox_in_the_web_app():
+    """The stored proof must be the text the customer saw."""
+    from pathlib import Path
+
+    from app.services.consents import WAIVER
+
+    web = Path(__file__).resolve().parents[2] / "web" / "messages"
+    for lang in ("de", "en"):
+        m = json.loads((web / f"{lang}.json").read_text())
+        assert m["wizard"]["review"]["buy"]["waiver"] == WAIVER["expose"][lang]
+        assert m["billing"]["waiver"] == WAIVER["plan"][lang]
+
+
+def test_public_cancellation_ends_the_plan_and_confirms_at_once(client, user, db, mailer):
+    """§ 312k BGB: cancel without signing in; the plan ends with the paid period, the sender gets a confirmation."""
+    from app.models import Cancellation
+
+    _subscribe(client, "pro")
+    assert client.get("/api/auth/me").json()["plan"] is not None
+    client.cookies.clear()  # the page works signed out
+    mailer.outbox.clear()
+    r = client.post("/api/cancellations", json={"name": "Anna Muster", "email": "Anna@Example.com", "contract": "Pro"})
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert out["ends_at"] is not None
+    row = db.get(Cancellation, out["id"])
+    assert (row.email, row.kind, row.contract) == ("anna@example.com", "ordinary", "Pro")
+    confirm = next(m for m in mailer.outbox if m["to"] == "anna@example.com")
+    assert "Kündigung" in confirm["subject"] and "Anna Muster" in confirm["body"] and row.id in confirm["body"]
+    assert any(m["subject"].startswith("[Kündigung]") for m in mailer.outbox)
+    sub = db.query(Subscription).one()
+    db.refresh(sub)
+    assert sub.cancel_at_period_end is True
+
+
+def test_cancellation_without_an_account_is_still_confirmed_and_for_cause_needs_a_reason(client, mailer):
+    r = client.post("/api/cancellations", json={"name": "Bob", "email": "bob@example.com", "kind": "extraordinary"})
+    assert r.status_code == 422
+    r = client.post("/api/cancellations", json={"name": "Bob", "email": "bob@example.com", "kind": "extraordinary",
+                                               "reason": "Dienst nicht erreichbar", "locale": "en"})
+    assert r.status_code == 200 and r.json()["ends_at"] is None
+    mail = next(m for m in mailer.outbox if m["to"] == "bob@example.com")
+    assert "no active plan" in mail["body"] and "Dienst nicht erreichbar" in mail["body"]
+
+
+def test_purchase_proofs_are_deleted_after_the_retention_period(client, user, db):
+    from app.models import Cancellation, Consent
+    from app.services import cleanup
+
+    client.post("/api/cancellations", json={"name": "Anna", "email": "anna@example.com"})
+    e = create_expose(client, DE_FULL)
+    client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True})
+    old = utcnow() - timedelta(days=4 * 366)
+    db.query(Consent).update({"created_at": old})
+    db.commit()
+    cleanup.purge_retained(db, utcnow())
+    db.commit()
+    assert db.query(Consent).count() == 0 and db.query(Cancellation).count() == 1  # the recent one stays

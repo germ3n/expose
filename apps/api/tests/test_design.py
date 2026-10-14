@@ -33,8 +33,8 @@ def test_designs_are_unique_not_presets():
     assert {s.pages.facts for s in specs} == {"list", "cards", "columns"}
     assert {s.pages.gallery for s in specs} == {"grid", "mosaic", "strip"}
     assert len({s.concept for s in specs}) == len(STYLES)  # every style family is reachable
-    assert len({s.type.heading for s in specs}) >= 40
-    assert len({s.type.body for s in specs}) >= 25
+    assert {s.type.heading for s in specs} == set(design.HEADING_FONTS)  # every offered heading face is used
+    assert {s.type.body for s in specs} == set(design.BODY_FONTS)
     assert any(design.dc._lum(s.palette.paper) < 0.18 for s in specs)  # dark-page designs exist
     assert len({round(s.frame.margin_mm) for s in specs}) >= 8  # continuous values really vary
 
@@ -122,22 +122,25 @@ def test_repair_clamps_and_replaces_bad_values():
 
 def test_repair_fixes_clashing_pairs_and_unavailable_features():
     spec = design.generate_procedural("fit").model_dump(mode="json")
+    # serif faces are no longer offered: an older design falls back to the default sans pair
     spec["type"].update(heading="playfair", body="lora", weight=300, case="upper", italic=True)
     fixed = design.repair(spec)
-    assert design.pair_ok(fixed.type.heading, fixed.type.body)
-    assert fixed.type.case == "none" and fixed.type.weight in design.FONT_META["playfair"].weights
-    caps_only = dict(spec, type={**spec["type"], "heading": "bebas-neue", "case": "none", "italic": True})
-    fixed = design.repair(caps_only)
-    assert fixed.type.case == "upper" and fixed.type.italic is False and fixed.type.weight == 400
+    assert (fixed.type.heading, fixed.type.body) == ("poppins", "inter")
+    assert design.pair_ok(fixed.type.heading, fixed.type.body) and fixed.type.italic is False
+    # a body-only face is not used for headings
+    fixed = design.repair(dict(spec, type={**spec["type"], "heading": "lato", "body": "lato"}))
+    assert (fixed.type.heading, fixed.type.body) == ("poppins", "lato")
 
 
-def test_font_pairing_rules():
-    assert design.pair_ok("barlow-condensed", "inter")
-    assert design.pair_ok("playfair", "dm-sans")
-    assert design.pair_ok("poppins", "poppins")
-    assert not design.pair_ok("playfair", "lora")
-    assert not design.pair_ok("manrope", "inter")
-    assert not design.pair_ok("inter", "bebas-neue")
+def test_font_choice_is_ten_sans_headings_and_four_bodies():
+    assert len(design.HEADING_FONTS) == 10 and len(design.BODY_FONTS) == 4
+    assert all(design.FONT_META[f].role in ("geometric", "grotesk") for f in design.HEADING_FONTS + design.BODY_FONTS)
+    assert design.pair_ok("manrope", "inter") and design.pair_ok("inter", "inter")
+    assert not design.pair_ok("poppins", "poppins")  # Poppins is a heading face only
+    assert not design.pair_ok("playfair", "dm-sans") and not design.pair_ok("lato", "inter")
+    for i in range(60):
+        t = design.generate_procedural(f"fonts-{i}").type
+        assert t.heading in design.HEADING_FONTS and t.body in design.BODY_FONTS
 
 
 def test_a_device_never_needs_a_plain_title_and_thin_devices_never_vanish():
@@ -152,7 +155,7 @@ def test_v1_designs_are_upgraded_keeping_colours_and_fonts():
     v1 = {
         "version": 1, "seed": "old", "name": "Old · Stone", "concept": "gallery",
         "palette": {"ink": "#2E2D2B", "paper": "#F9F7F2", "panel": "#E8E3DD", "accent": "#79644F", "dark": "#383735"},
-        "type": {"heading": "italiana", "body": "inter", "scale": 1.4, "heading_weight": 400, "heading_case": "none",
+        "type": {"heading": "raleway", "body": "inter", "scale": 1.4, "heading_weight": 400, "heading_case": "none",
                  "tracking": -0.01, "body_pt": 10.1, "leading": 1.5, "heading_italic": False, "numerals": "lining", "drop_cap": False},
         "shape": {"device": "slab", "angle": 20, "size": 0.2, "tone": "panel"},
         "grid": {"margin_mm": 20.8, "columns": 2, "gutter_mm": 7.4},
@@ -163,7 +166,7 @@ def test_v1_designs_are_upgraded_keeping_colours_and_fonts():
                   "features": "numbered", "contact": "panel", "rule": "hairline", "image": "offset", "density": "airy"},
     }
     up = design.repair(v1)
-    assert up.version == 2 and up.palette.accent == "#79644F" and up.type.heading == "italiana"
+    assert up.version == 2 and up.palette.accent == "#79644F" and up.type.heading == "raleway"
     assert up.frame.device == "bar" and up.cover.variant == "frame" and up.frame.title == "number"
     assert up.pages.compose == "hero" and up.frame.background == "panel" and up.frame.image == "inset"
     assert design.coerce(v1)["version"] == 2 and design.coerce("junk") is None
@@ -210,7 +213,7 @@ def test_unusable_ai_output_falls_back_to_procedural(reply):
 def test_design_language_document_is_loaded():
     doc = prompts.design_language()
     assert "Design parameters" in doc and "{{FONT_CATALOG}}" not in doc and "{{DIRECTIONS}}" not in doc
-    assert "| gallery |" in doc and "| fira-condensed |" in doc
+    assert "| gallery |" in doc and "| poppins |" in doc
 
 
 def test_catalog_matches_the_frontend_font_catalog():
@@ -289,14 +292,14 @@ def test_patch_repairs_hand_tweaked_design(client, user, seeded):
     e = create_expose(client, DE_FULL)
     spec = client.get(f"/api/exposes/{e['id']}").json()["style"]["design"]
     spec["palette"]["ink"] = spec["palette"]["paper"]  # unreadable on purpose
-    spec["type"]["heading"] = "oswald"
+    spec["type"]["heading"] = "raleway"
     spec["frame"].update(margin_mm=99, device="corner", title="tag")
     spec["pages"].update(compose="split", facts="cards")
     spec["cover"].update(variant="type", tone="accent")
     r = client.patch(f"/api/exposes/{e['id']}", json={"style": {"design": spec}})
     assert r.status_code == 200, r.text
     got = r.json()["style"]["design"]
-    assert got["type"]["heading"] == "oswald"
+    assert got["type"]["heading"] == "raleway"
     assert design.dc.contrast(got["palette"]["ink"], got["palette"]["paper"]) >= 4.5
     assert got["frame"]["margin_mm"] == 26 and got["frame"]["device"] == "corner" and got["frame"]["title"] == "tag"
     assert got["pages"]["compose"] == "split" and got["cover"]["variant"] == "type"
@@ -324,7 +327,7 @@ def test_stored_v1_design_is_served_as_v2(client, user, db):
     d = style["design"]
     style["design"] = {
         "version": 1, "seed": "old", "name": "Old", "concept": "gallery", "palette": d["palette"],
-        "type": {"heading": "oswald", "body": "inter", "scale": 1.3, "heading_weight": 500, "heading_case": "upper",
+        "type": {"heading": "outfit", "body": "inter", "scale": 1.3, "heading_weight": 500, "heading_case": "upper",
                  "tracking": 0.05, "body_pt": 9.8, "leading": 1.5},
         "shape": {"device": "stripe", "angle": 20, "size": 0.3, "tone": "dark"},
         "grid": {"margin_mm": 18, "columns": 2, "gutter_mm": 6},
@@ -337,7 +340,7 @@ def test_stored_v1_design_is_served_as_v2(client, user, db):
     row.style = style
     db.commit()
     got = client.get(f"/api/exposes/{e['id']}").json()["style"]["design"]
-    assert got["version"] == 2 and got["type"]["heading"] == "oswald" and got["frame"]["device"] == "edge"
+    assert got["version"] == 2 and got["type"]["heading"] == "outfit" and got["frame"]["device"] == "edge"
     assert got["cover"]["variant"] == "type" and got["pages"]["compose"] == "split"
 
 

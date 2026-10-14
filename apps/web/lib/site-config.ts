@@ -12,7 +12,7 @@ export const siteConfig = {
   showTrustBar: false,
   showTestimonials: false,
   showAnnouncement: false,
-  /** Net price of a single exposé in EUR. */
+  /** Net price of a single exposé in EUR (shown with VAT first, see grossPrice). */
   singlePriceNet: 30,
   vatPercent: 19,
   /** Free months on yearly billing. */
@@ -25,3 +25,11 @@ export const googleMapsKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "";
 export const appleSignIn = process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1";
 /** "Continue with Facebook" is shown when the API has the Meta app's id and secret (FACEBOOK_* settings). */
 export const facebookSignIn = process.env.NEXT_PUBLIC_FACEBOOK_SIGNIN === "1";
+
+/**
+ * The price a customer pays (net plus German VAT, rounded to the cent). We sell to consumers too, so prices are shown
+ * with VAT first (Preisangabenverordnung); the net price is shown next to it for business customers.
+ */
+export function grossPrice(net: number): number {
+  return Math.round(net * (100 + siteConfig.vatPercent)) / 100;
+}

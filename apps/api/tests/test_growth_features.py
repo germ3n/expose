@@ -28,7 +28,7 @@ def _job_done(client, job_id: str) -> dict:
 def test_preview_loses_the_watermark_once_paid(client, user):
     e = create_expose(client, DE_FULL)
     assert client.get(f"/api/exposes/{e['id']}/preview").json()["watermark"] is True
-    url = client.post(f"/api/exposes/{e['id']}/checkout").json()["url"]
+    url = client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True}).json()["url"]
     complete_checkout(client, url)
     assert client.get(f"/api/exposes/{e['id']}/preview").json()["watermark"] is False
 
@@ -60,7 +60,7 @@ def test_description_prompt_gets_the_photos(client, user):
 # ---- affiliate ------------------------------------------------------------------------------------------
 def test_affiliate_code_link_and_attribution(client, db):
     register(client, email="partner@example.com")
-    assert client.get("/api/affiliate").json() == {"code": None, "link": None, "signups": 0, "customers": 0, "reward_inviter": 0, "reward_invitee": 0,
+    assert client.get("/api/affiliate").json() == {"code": None, "link": None, "signups": 0, "customers": 0, "reward_inviter": 5, "reward_invitee": 0,
                         "reward_after": "signup", "reward_cap": 10, "rewarded_signups": 0}
     a = client.post("/api/affiliate").json()
     assert len(a["code"]) == 8 and a["link"].endswith(f"/?ref={a['code']}")
@@ -72,7 +72,7 @@ def test_affiliate_code_link_and_attribution(client, db):
                                             "region": "DE", "ref": a["code"].lower()})
     confirm_email("one@example.com")
     e = create_expose(client, DE_FULL)
-    complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout").json()["url"])
+    complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True}).json()["url"])
     client.post("/api/auth/logout")
 
     # sign-up through the cookie the web app sets; the cookie is cleared afterwards

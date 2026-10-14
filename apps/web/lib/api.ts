@@ -228,7 +228,9 @@ export const api = {
   /** Store the chosen design on the exposé. */
   selectDesign: (id: string, design: DesignSpec) =>
     request<Style>(`/exposes/${id}/design/select`, { method: "POST", ...json(design) }),
-  checkout: (id: string) => request<CheckoutResult>(`/exposes/${id}/checkout`, { method: "POST", ...json({}) }),
+  /** `withdrawalWaiver`: the consumer consent, required when the exposé is paid for (not the free one or the quota). */
+  checkout: (id: string, withdrawalWaiver = false) =>
+    request<CheckoutResult>(`/exposes/${id}/checkout`, { method: "POST", ...json({ withdrawal_waiver: withdrawalWaiver }) }),
   /** First download (locks the exposé). */
   download: (id: string) => request<Blob>(`/exposes/${id}/download`, { method: "POST", blob: true }),
   /** Access for the HTML export (paid or downloaded exposés only); the file is built in the browser. */
@@ -238,8 +240,8 @@ export const api = {
 
   // ---- billing
   plans: () => request<BillingPlan[]>("/billing/plans"),
-  subscribe: (plan: PlanName, interval: BillingInterval) =>
-    request<{ url: string }>("/billing/subscribe", { method: "POST", ...json({ plan, interval }) }),
+  subscribe: (plan: PlanName, interval: BillingInterval, withdrawalWaiver: boolean) =>
+    request<{ url: string }>("/billing/subscribe", { method: "POST", ...json({ plan, interval, withdrawal_waiver: withdrawalWaiver }) }),
   changePlan: (plan: PlanName, interval: BillingInterval) =>
     request<UserPlan>("/billing/change-plan", { method: "POST", ...json({ plan, interval }) }),
   cancelPlan: () => request<UserPlan>("/billing/cancel", { method: "POST" }),
@@ -250,6 +252,9 @@ export const api = {
   // ---- affiliate / support
   affiliate: () => request<Affiliate>("/affiliate"),
   createAffiliateCode: () => request<Affiliate>("/affiliate", { method: "POST" }),
+  /** The public cancellation page (§ 312k BGB); works signed out. */
+  cancel: (b: { name: string; email: string; contract?: string; kind: "ordinary" | "extraordinary"; reason?: string; locale: Locale; website?: string; captcha?: string }) =>
+    request<{ id: string; received_at: string; ends_at: string | null }>("/cancellations", { method: "POST", ...json(b) }),
   support: (b: { name?: string; email: string; topic: SupportTopic; message: string; locale: Locale; website?: string; captcha?: string }) =>
     request<void>("/support", { method: "POST", ...json(b) }),
 

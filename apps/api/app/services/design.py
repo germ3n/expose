@@ -25,7 +25,7 @@ from pydantic import ValidationError
 from app.schemas import DesignSpec
 from app.services import design_color as dc
 from app.services.design_color import contrast
-from app.services.design_fonts import FONT_META, Font
+from app.services.design_fonts import BODY_FONTS, FONT_META, HEADING_FONTS, Font
 from app.services.design_styles import (
     BLURBS,
     COVER_FOR_DEVICE,
@@ -38,29 +38,13 @@ from app.services.design_styles import (
 log = logging.getLogger("design")
 
 # ---- font catalog (design_fonts.py; ids must match apps/web/lib/expose/font-catalog.ts) -------------------------
-FONTS: dict[str, str] = {f.id: f.role for f in FONT_META.values()}  # id -> role
-BODY_OK = {f.id for f in FONT_META.values() if f.body}
-
-# which body roles may follow a heading role; two different faces of the same role clash
-_BODY_ROLES = {
-    "condensed": {"grotesk", "geometric", "serif_text"},
-    "geometric": {"grotesk", "serif_text"},
-    "grotesk": {"serif_text"},
-    "serif_display": {"grotesk", "geometric"},
-    "serif_text": {"grotesk", "geometric"},
-}
+FONTS: dict[str, str] = {f: FONT_META[f].role for f in HEADING_FONTS}  # heading faces: id -> role
+BODY_OK = set(BODY_FONTS)
 
 
 def pair_ok(heading: str, body: str) -> bool:
-    """Heading/body pairing rule: the same family, or different roles that are known to work together."""
-    h, b = FONT_META.get(heading), FONT_META.get(body)
-    if h is None or b is None or not b.body:
-        return False
-    if h.id == b.id:
-        return True
-    if h.role == "condensed" and b.role == "condensed":
-        return h.id.split("-")[0] == b.id.split("-")[0]
-    return b.role in _BODY_ROLES[h.role]
+    """Heading/body pairing rule: any offered heading face with any offered body face (all simple sans-serifs)."""
+    return heading in FONTS and body in BODY_OK
 
 
 def directions_markdown() -> str:
@@ -76,9 +60,9 @@ def directions_markdown() -> str:
 
 def font_catalog_markdown() -> str:
     rows = ["| id | role | heading weights | moods | caps | use as body |", "|---|---|---|---|---|---|"]
-    for f in FONT_META.values():
+    for f in (FONT_META[i] for i in dict.fromkeys(HEADING_FONTS + BODY_FONTS)):
         rows.append(
-            f"| {f.id} | {f.role} | {'/'.join(map(str, f.weights))}{' +italic' if f.italic else ''} | "
+            f"| {f.id} | {f.role if f.id in FONTS else 'body only'} | {'/'.join(map(str, f.weights))}{' +italic' if f.italic else ''} | "
             f"{', '.join(sorted(f.moods))} | {f.caps} | {'yes' if f.body else 'no'} |"
         )
     return "\n".join(rows)
@@ -210,7 +194,7 @@ def _pick_font(rng: random.Random, fonts: list[Font], mood: str) -> Font:
 
 
 def _pick_body(rng: random.Random, heading: Font, mood: str) -> Font:
-    options = [f for f in FONT_META.values() if f.body and pair_ok(heading.id, f.id)]
+    options = [FONT_META[i] for i in BODY_FONTS if pair_ok(heading.id, i)]
     if not options:
         return FONT_META["inter"]
     weighted = []
@@ -274,8 +258,10 @@ def _compose_one(seed: str, brief: dict, style_id: str) -> DesignSpec:
     if int(brief.get("photo_count") or 0) == 1:
         gallery = "mosaic"
 
-    role = _pick(rng, d["roles"])
-    hf = _pick_font(rng, [f for f in FONT_META.values() if f.role == role], d["mood"])
+    # the style's preferred type role, where one of the offered heading faces has it (no serif or condensed faces)
+    heads = [FONT_META[i] for i in HEADING_FONTS]
+    role = _pick(rng, [(r, w) for r, w in d["roles"] if any(f.role == r for f in heads)] or [("geometric", 1.0)])
+    hf = _pick_font(rng, [f for f in heads if f.role == role], d["mood"])
     bf = _pick_body(rng, hf, d["mood"])
     allowed = [w for w in hf.weights if (w >= 400 or not night)] or list(hf.weights)
     weight = int(_pick(rng, [(w, math.exp(-abs(w - d["weight"]) / 110)) for w in allowed]))

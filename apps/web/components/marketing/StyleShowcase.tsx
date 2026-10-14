@@ -3,21 +3,20 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { SHOWCASE_DESIGNS } from "@/lib/demo/showcase-designs";
-import { SamplePage } from "@/components/expose/SamplePage";
+import { SHOWCASE_PAGES } from "@/lib/demo/examples";
+import { ExamplePage } from "./ExamplePage";
 import { StartCta } from "./StartCta";
 import { Section, SectionHead } from "./Section";
 import { cn } from "@/lib/utils";
 
-const PAGES = ["cover", "facts", "description"] as const;
-
 /**
- * Design showcase with tabs: six generated designs, each shown as cover, facts and description page.
- * The CTA starts a draft with exactly this design.
+ * Design showcase with tabs: the six designs, each shown with three pages of a real brochure made in it
+ * (public/examples/showcase-<id>). The CTA starts a draft with exactly this design.
  */
 export function StyleShowcase() {
   const t = useTranslations("landing.styles");
   const td = useTranslations("showcase");
-  const [id, setId] = useState(SHOWCASE_DESIGNS[1]?.id ?? SHOWCASE_DESIGNS[0].id);
+  const [id, setId] = useState(SHOWCASE_DESIGNS[0].id);
   const current = SHOWCASE_DESIGNS.find((s) => s.id === id) ?? SHOWCASE_DESIGNS[0];
   return (
     <Section id="styles" tone="dark">
@@ -50,8 +49,8 @@ export function StyleShowcase() {
           </div>
         </div>
         <div className="grid grid-cols-3 gap-3 sm:gap-5">
-          {PAGES.map((p) => (
-            <SamplePage key={`${current.id}-${p}`} layout="elegant" kind={p} design={current.design} />
+          {SHOWCASE_PAGES[current.id].map((p) => (
+            <ExamplePage key={`${current.id}-${p}`} page={{ slug: `showcase-${current.id}`, page: p }} />
           ))}
         </div>
       </div>

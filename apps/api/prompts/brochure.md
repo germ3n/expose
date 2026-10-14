@@ -51,7 +51,7 @@ Rules
 - Uppercase + wide tracking only for tiny labels (address, section tag, page header), never for paragraphs.
 - Pull-quotes / claim lines: light weight, larger (14-16 pt), in the accent color, sometimes italic.
 
-Web-safe equivalents for the generator (see `apps/web/lib/expose/font-pairs.ts`): Fira Sans Condensed → *Jost* or *Manrope*; Acumin/New Hero → *Inter* / *DM Sans*; serif accent (optional) → *Cormorant Garamond*.
+Web-safe equivalents for the generator (see `apps/web/lib/expose/font-pairs.ts`): Fira Sans Condensed → *Manrope* or *Work Sans*; Acumin/New Hero → *Inter* / *DM Sans*. Only the simple sans-serif faces of `app/services/design_fonts.py` are offered (no serif faces).
 
 ### 2.2 Color (measured by character count)
 

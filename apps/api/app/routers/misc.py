@@ -13,6 +13,8 @@ from app.models import User
 from app.repositories import jobs as jobs_repo
 from app.schemas import (
     AffiliateOut,
+    CancellationIn,
+    CancellationOut,
     ErrorResponse,
     InvoiceOut,
     JobOut,
@@ -24,7 +26,7 @@ from app.schemas import (
     UrlOut,
 )
 from app.security import client_ip, ip_token, rate_limiter
-from app.services import affiliate, billing, captcha, regions, support
+from app.services import affiliate, billing, cancellations, captcha, regions, support
 
 router = APIRouter()
 
@@ -59,6 +61,16 @@ def create_affiliate_code(user: User = Depends(verified_user), db: Session = Dep
     return affiliate.create_code(db, user)
 
 
+@router.post("/cancellations", response_model=CancellationOut, tags=["billing"], responses={429: {"model": ErrorResponse}})
+def declare_cancellation(body: CancellationIn, request: Request, db: Session = Depends(get_db)):
+    """The public cancellation page (§ 312k BGB): no sign-in needed."""
+    if not e2e.trusted():
+        rate_limiter.check(f"cancel:{ip_token(client_ip(request))}", get_settings().support_messages_per_hour, window=3600)
+    if not body.website:
+        captcha.verify(body.captcha, client_ip(request))
+    return cancellations.submit(db, body)
+
+
 @router.post("/support", status_code=204, tags=["support"], responses={429: {"model": ErrorResponse}})
 def send_support_message(body: SupportIn, request: Request, user: User | None = Depends(optional_user),
                          db: Session = Depends(get_db)):
@@ -79,7 +91,7 @@ def list_plans(db: Session = Depends(get_db)):
 @router.post("/billing/subscribe", response_model=UrlOut, tags=["billing"],
              responses={409: {"model": ErrorResponse}})
 def subscribe(body: SubscribeIn, user: User = Depends(verified_user), db: Session = Depends(get_db)):
-    return UrlOut(url=billing.subscribe(db, user, body.plan, body.interval))
+    return UrlOut(url=billing.subscribe(db, user, body.plan, body.interval, body.withdrawal_waiver))
 
 
 @router.post("/billing/change-plan", response_model=PlanState, tags=["billing"],

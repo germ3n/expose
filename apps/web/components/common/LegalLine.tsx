@@ -22,6 +22,10 @@ export function LegalLine({ className }: { className?: string }) {
       <Link href="/support" className="hover:text-foreground hover:underline">
         {tf("support")}
       </Link>
+      {/* § 312k BGB: on every page, reachable without signing in */}
+      <Link href="/kuendigen" className="hover:text-foreground hover:underline">
+        {tf("cancel")}
+      </Link>
       <CookieSettingsButton className="hover:text-foreground hover:underline" />
     </nav>
   );

@@ -53,7 +53,7 @@ export function factsNeed(d: DesignSpec, b: Budget, n: { facts: number; stats: n
  * relative to that median). Narrower faces need no entry: budgeting them as "normal" only leaves spare room.
  */
 const WIDE_FACES: Record<string, number> = {
-  unbounded: 1.31, cinzel: 1.17, "libre-baskerville": 1.14, montserrat: 1.12, "young-serif": 1.1, sora: 1.09, poppins: 1.09,
+  montserrat: 1.12, poppins: 1.09,
 };
 
 /** How much wider than a typical face the design's headings run (capitals add to it). */

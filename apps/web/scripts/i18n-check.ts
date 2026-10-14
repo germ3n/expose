@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { compareMessages } from "../lib/i18n-parity";
 
 const root = join(__dirname, "..", "messages");
-const langs = ["de", "en", "es"];
+const langs = ["de", "en"];
 const sets: { name: string; file: (l: string) => string }[] = [
   { name: "UI", file: (l) => join(root, `${l}.json`) },
   { name: "expose", file: (l) => join(root, "expose", `${l}.json`) },

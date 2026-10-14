@@ -1,8 +1,9 @@
 /** Hand-written types following API.md (binding contract). */
 
-export type Locale = "de" | "en" | "es";
+export type Locale = "de" | "en";
 export type RegionCode = "DE" | "ES" | "GB" | "US" | "AU";
-export const REGION_CODES: RegionCode[] = ["DE", "ES", "GB", "US", "AU"];
+/** Regions offered to customers: Germany only for now (the API still knows the rule sets of the others). */
+export const REGION_CODES: RegionCode[] = ["DE"];
 
 export type PlanName = "starter" | "pro" | "ultra";
 export type BillingInterval = "month" | "year";

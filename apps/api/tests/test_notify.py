@@ -20,14 +20,15 @@ def _event(etype: str, obj: dict, eid: str = "evt_1") -> dict:
     return {"id": eid, "type": etype, "data": {"object": obj}}
 
 
-def test_signup_is_notified_without_the_address(client, db, outbox):
+def test_signup_is_notified_without_personal_data(client, db, outbox):
+    """The chat is a third party outside the EU: no address, no account id."""
     register(client, email="anna@example.com")
     assert len(outbox) == 1
     assert outbox[0].startswith("🆕 New sign-up")
-    assert db.query(User).one().id in outbox[0] and "example.com" not in outbox[0]
+    assert db.query(User).one().id not in outbox[0] and "example.com" not in outbox[0]
 
 
-def test_affiliate_signup_names_the_referrer(client, db, outbox):
+def test_affiliate_signup_is_notified_without_naming_anyone(client, db, outbox):
     register(client, email="ref@example.com")
     referrer = db.query(User).one()
     code = affiliate.create_code(db, referrer).code
@@ -37,7 +38,7 @@ def test_affiliate_signup_names_the_referrer(client, db, outbox):
     assert r.status_code < 300, r.text
     assert len(outbox) == 1
     assert outbox[0].startswith("🤝 Affiliate link used")
-    assert code in outbox[0] and referrer.id in outbox[0]
+    assert code not in outbox[0] and referrer.id not in outbox[0] and "example.com" not in outbox[0]
 
 
 def test_subscription_invoice_reports_success_once(client, db, outbox):

@@ -16,7 +16,7 @@ from app.models import BrokerProfile, Expose, Invoice, Order, Plan, Subscription
 from app.repositories import billing as repo
 from app.repositories import users as users_repo
 from app.schemas import CheckoutOut, InvoiceOut, Money, PendingPlan, PlanOut, PlanPrices, PlanState
-from app.services import affiliate, notify
+from app.services import affiliate, consents, notify
 from app.services.invoice_pdf import render_invoice
 
 log = logging.getLogger("billing")
@@ -155,7 +155,7 @@ def _customer(db: Session, user: User) -> str:
 
 
 # ---- expose checkout ----------------------------------------------------------------------------------
-def checkout_expose(db: Session, user: User, expose: Expose, missing: list[str]) -> CheckoutOut:
+def checkout_expose(db: Session, user: User, expose: Expose, missing: list[str], waiver: bool = False) -> CheckoutOut:
     s = get_settings()
     if expose.status in ("purchased", "downloaded"):
         raise ApiError(409, "already_purchased")
@@ -172,6 +172,7 @@ def checkout_expose(db: Session, user: User, expose: Expose, missing: list[str])
         expose.purchased_at = utcnow()
         db.commit()
         return CheckoutOut(url=None, paid_with_plan=False, free=True)
+    consents.require_waiver(waiver)  # a purchase: consumers must agree that the right of withdrawal expires
     cid = _customer(db, user)
     ret = _url(s.checkout_expose_return_path, locale=user.locale, expose_id=expose.id)
     sess = get_integrations().stripe.create_payment_checkout(
@@ -181,18 +182,20 @@ def checkout_expose(db: Session, user: User, expose: Expose, missing: list[str])
     )
     db.add(Order(user_id=user.id, expose_id=expose.id, stripe_session_id=sess.id, amount=s.expose_price_cents,
                  currency="EUR", status="pending"))
+    consents.record_waiver(db, user, "expose", f"expose:{expose.id}")
     db.commit()
     return CheckoutOut(url=sess.url, paid_with_plan=False)
 
 
 # ---- subscriptions --------------------------------------------------------------------------------------
-def subscribe(db: Session, user: User, plan_name: str, interval: str) -> str:
+def subscribe(db: Session, user: User, plan_name: str, interval: str, waiver: bool = False) -> str:
     gw = get_integrations().stripe
     plan = repo.get_plan_by_name(db, plan_name)
     if plan is None:
         raise ApiError(404, "plan_not_found")
     if repo.active_subscription(db, user.id):
         raise ApiError(409, "already_subscribed")
+    consents.require_waiver(waiver)
     price_id = plan.stripe_price_id_month if interval == "month" else plan.stripe_price_id_year
     if not price_id and not gw.is_fake:
         raise ApiError(409, "plan_unavailable", "price for this plan is not configured yet (TBD)")
@@ -202,6 +205,8 @@ def subscribe(db: Session, user: User, plan_name: str, interval: str) -> str:
         customer_id=cid, user_id=user.id, price_id=price_id, plan=plan_name, interval=interval,
         success_url=ret + "?checkout=success", cancel_url=ret + "?checkout=cancel", locale=user.locale,
     )
+    consents.record_waiver(db, user, "plan", f"plan:{plan_name}/{interval}")
+    db.commit()
     return sess.url
 
 
@@ -400,7 +405,11 @@ def _user_for(db: Session, obj: dict) -> User | None:
 
 def _on_checkout(db: Session, sess: dict) -> None:
     if sess.get("mode") == "subscription":
-        _user_for(db, sess)  # links the customer id; the subscription itself arrives via subscription events
+        user = _user_for(db, sess)  # links the customer id; the subscription itself arrives via subscription events
+        meta = sess.get("metadata") or {}
+        if user is not None and meta.get("plan"):
+            ref = f"plan:{meta['plan']}/{meta.get('interval', 'month')}"
+            consents.send_confirmation(db, user, ref, f"{get_settings().app_name} {meta['plan'].title()} ({ref.split('/')[-1]})")
         return
     if sess.get("payment_status") not in ("paid", "no_payment_required"):
         return  # async payment (e.g. SEPA) still pending; async_payment_succeeded follows
@@ -419,6 +428,8 @@ def _on_checkout(db: Session, sess: dict) -> None:
     if order.status != "paid":
         buyer = users_repo.get(db, expose.user_id)
         notify.payment_succeeded(db, buyer, "Single exposé", order.amount, sess.get("currency") or order.currency)
+        if buyer is not None:
+            consents.send_confirmation(db, buyer, f"expose:{expose.id}", f"Exposé „{expose.title or expose.id}“")
         if buyer is not None and sess.get("payment_status") == "paid":
             affiliate.grant_reward(db, buyer, paid=True)  # a referred account became a paying customer
     order.status = "paid"

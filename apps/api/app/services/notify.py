@@ -41,13 +41,12 @@ def tag(user: User | None) -> str:
 
 
 def who(user: User | None) -> str:
-    """The account in a message: only its id unless TELEGRAM_SHOW_EMAIL is set. The chat is a third party, and
-    the id is enough to find the account."""
-    if user is None:
-        return "unknown account"
-    if get_settings().telegram_show_email:
-        return f"{user.email} ({user.id})"
-    return f"account {user.id}"
+    """The account in a message: nothing that identifies a person unless TELEGRAM_SHOW_EMAIL is set. The chat is a
+    third party outside the EU, so it gets only what happened and the amount (the account is found in Stripe or the
+    admin tools by time and amount)."""
+    if user is not None and get_settings().telegram_show_email:
+        return f"\n{user.email} ({user.id})"
+    return ""
 
 
 def money(cents: int | None, currency: str | None = "EUR") -> str:
@@ -60,19 +59,18 @@ def signup(db: Session, user: User, via: str) -> None:
     """`via`: "e-mail" or "Google". A sign-up through an affiliate link names the referrer and the code."""
     referrer = db.get(User, user.referred_by) if user.referred_by else None
     if referrer is not None:
-        send(f"{tag(user)}🤝 Affiliate link used\nNew sign-up: {who(user)} via {via}\n"
-             f"Referred by: {who(referrer)}, code {referrer.affiliate_code}")
+        send(f"{tag(user)}🤝 Affiliate link used\nNew sign-up via {via}{who(user)}{who(referrer)}")
     else:
-        send(f"{tag(user)}🆕 New sign-up\n{who(user)} via {via}, {user.locale}/{user.region}")
+        send(f"{tag(user)}🆕 New sign-up\nvia {via}, {user.locale}/{user.region}{who(user)}")
 
 
 def payment_succeeded(db: Session, user: User | None, what: str, cents: int | None, currency: str | None) -> None:
-    queue(db, f"{tag(user)}✅ Payment received\n{what}: {money(cents, currency)} net\n{who(user)}")
+    queue(db, f"{tag(user)}✅ Payment received\n{what}: {money(cents, currency)} net{who(user)}")
 
 
 def payment_failed(user: User | None, what: str, cents: int | None, currency: str | None, reason: str | None = None,
                    db: Session | None = None) -> None:
-    text = f"{tag(user)}❌ Payment failed\n{what}: {money(cents, currency)}\n{who(user)}"
+    text = f"{tag(user)}❌ Payment failed\n{what}: {money(cents, currency)}{who(user)}"
     if reason:
         text += f"\nReason: {reason[:200]}"
     queue(db, text) if db is not None else send(text)

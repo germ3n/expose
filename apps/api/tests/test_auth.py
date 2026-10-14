@@ -224,7 +224,7 @@ def test_free_expose_needs_a_confirmed_email(client, monkeypatch):
     confirm_email("anna@example.com")
     e = client.post("/api/exposes").json()
     assert client.patch(f"/api/exposes/{e['id']}", json={"data": DE_FULL}).status_code == 200
-    assert client.post(f"/api/exposes/{e['id']}/checkout").json()["free"] is True
+    assert client.post(f"/api/exposes/{e['id']}/checkout", json={"withdrawal_waiver": True}).json()["free"] is True
     get_settings.cache_clear()
 
 

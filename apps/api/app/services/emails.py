@@ -1,4 +1,4 @@
-"""Transactional mail templates per users.locale (de/en/es). Links use APP_BASE_URL (APP_DOMAIN placeholder)."""
+"""Transactional mail templates per users.locale (de/en; es for older accounts). Links use APP_BASE_URL (APP_DOMAIN placeholder)."""
 from app.config import get_settings
 
 _T = {
@@ -27,6 +27,24 @@ _T = {
         "en": ("Last reminder: your data will be deleted", "Hello,\n\non {date} your exposés and files will be deleted. Download them now or reactivate your subscription:\n{link}"),
         "es": ("Último aviso: se eliminarán tus datos", "Hola,\n\nel {date} se eliminarán tus exposés y archivos. Descárgalos ahora o reactiva tu suscripción:\n{link}"),
     },
+    "order_confirmation": {
+        "de": ("Ihre Bestellung bei {brand}", "Guten Tag,\n\nvielen Dank für Ihre Bestellung. Hiermit bestätigen wir den Vertrag über: {item}.\n\nVor der Zahlung haben Sie erklärt:\n„{consent}“\n\nAllgemeine Geschäftsbedingungen: {terms}\nWiderrufsbelehrung: {withdrawal}\n\nDie Rechnung finden Sie in Ihrem Konto unter „Abrechnung“.\n\nMit freundlichen Grüßen\n{brand}"),
+        "en": ("Your order at {brand}", "Hello,\n\nthank you for your order. We hereby confirm the contract for: {item}.\n\nBefore paying, you declared:\n\"{consent}\"\n\nTerms and conditions: {terms}\nRight of withdrawal: {withdrawal}\n\nYou find the invoice in your account under \"Billing\".\n\nKind regards\n{brand}"),
+    },
+    "cancellation_received": {
+        "de": ("Eingangsbestätigung Ihrer Kündigung", "Guten Tag {name},\n\nwir haben Ihre Kündigung erhalten. Ihre Angaben:\n\nName: {name}\nE-Mail: {email}\nVertrag: {contract}\nArt: {type}\nGrund: {reason}\nEingegangen am: {when}\nVorgangsnummer: {ref}\n\n{end}\n\nMit freundlichen Grüßen\n{brand}"),
+        "en": ("Confirmation of your cancellation", "Hello {name},\n\nwe have received your cancellation. Your details:\n\nName: {name}\nEmail: {email}\nContract: {contract}\nType: {type}\nReason: {reason}\nReceived on: {when}\nReference: {ref}\n\n{end}\n\nKind regards\n{brand}"),
+    },
+    "cancellation_end": {
+        "de": ("", "Ihr Abo endet am {date}. Bis dahin können Sie es wie gewohnt nutzen. Haben Sie die Kündigung nicht selbst geschickt, können Sie sie im Konto unter „Abrechnung“ zurücknehmen."),
+        "en": ("", "Your plan ends on {date}. You can keep using it until then. If you did not send this cancellation yourself, you can take it back in your account under \"Billing\"."),
+    },
+    "cancellation_end_unknown": {
+        "de": ("", "Zu dieser E-Mail-Adresse haben wir kein laufendes Abo gefunden. Wir prüfen Ihre Kündigung und bestätigen Ihnen den Zeitpunkt, zu dem der Vertrag endet."),
+        "en": ("", "We found no active plan for this email address. We will check your cancellation and confirm the date on which the contract ends."),
+    },
+    "cancellation_ordinary": {"de": ("", "ordentliche Kündigung zum nächstmöglichen Zeitpunkt"), "en": ("", "ordinary cancellation at the earliest possible date")},
+    "cancellation_extraordinary": {"de": ("", "außerordentliche Kündigung"), "en": ("", "extraordinary cancellation (for cause)")},
 }
 
 

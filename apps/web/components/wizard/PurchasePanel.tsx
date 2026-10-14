@@ -11,7 +11,7 @@ import { qk, useErrorMessage, useMe } from "@/lib/queries";
 import { useWizard } from "@/lib/wizard/context";
 import { computeMissing } from "@/lib/expose/fields";
 import { formatCurrency } from "@/lib/format";
-import { siteConfig } from "@/lib/site-config";
+import { grossPrice, siteConfig } from "@/lib/site-config";
 import type { Locale } from "@/i18n/routing";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -19,8 +19,9 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { DownloadButton } from "@/components/common/DownloadButton";
 import { ExportHtmlButton } from "@/components/common/ExportHtmlButton";
 import { Spinner } from "@/components/common/Spinner";
+import { WaiverCheckbox } from "@/components/common/WaiverCheckbox";
 
-/** Pay (30 EUR net + VAT) or use plan quota, then download. Shows the "no edits after download" warning. */
+/** Pay (30 EUR net, shown with VAT) or use plan quota, then download. Shows the "no edits after download" warning. */
 export function PurchasePanel() {
   const t = useTranslations("wizard.review.buy");
   const locale = useLocale() as Locale;
@@ -32,7 +33,7 @@ export function PurchasePanel() {
   const { expose, required, refresh } = useWizard();
 
   const net = siteConfig.singlePriceNet;
-  const gross = net * (1 + siteConfig.vatPercent / 100);
+  const gross = grossPrice(net);
   const plan = me.data?.plan;
   const quotaLeft = plan ? plan.quota_total - plan.quota_used : 0;
   const useQuota = !!plan && quotaLeft > 0;
@@ -40,6 +41,8 @@ export function PurchasePanel() {
   const missing = computeMissing(expose.data, required);
   const blocked = missing.length > 0;
   const [redirecting, setRedirecting] = useState(false);
+  const [waiver, setWaiver] = useState(false);
+  const paying = !useQuota && !useFree; // a new purchase: consumers must give up the right of withdrawal first
 
   useEffect(() => {
     const c = params.get("checkout");
@@ -56,7 +59,7 @@ export function PurchasePanel() {
     mutationFn: async () => {
       // make sure the latest edits are saved before paying
       await refresh();
-      return api.checkout(expose.id);
+      return api.checkout(expose.id, paying && waiver);
     },
     onSuccess: async (r) => {
       if (r.url) {
@@ -138,18 +141,19 @@ export function PurchasePanel() {
           <>
             <h3 className="text-lg">{t("title")}</h3>
             <p className="font-heading text-4xl font-light tracking-[-0.03em]">
-              {formatCurrency(net, "EUR", locale)}{" "}
-              <span className="font-sans text-sm tracking-normal text-muted-foreground">{t("net")}</span>
+              {formatCurrency(gross, "EUR", locale)}{" "}
+              <span className="font-sans text-sm tracking-normal text-muted-foreground">{t("gross", { vat: siteConfig.vatPercent })}</span>
             </p>
-            <p className="text-xs text-muted-foreground">
-              {t("vat", { vat: siteConfig.vatPercent, gross: formatCurrency(gross, "EUR", locale) })}
-            </p>
+            <p className="text-xs text-muted-foreground">{t("netPrice", { net: formatCurrency(net, "EUR", locale) })}</p>
           </>
         )}
       </div>
       {warning}
       {blocked ? <p className="text-sm text-status-warning">{t("blocked")}</p> : null}
-      <Button size="lg" disabled={blocked || checkout.isPending || redirecting} onClick={() => checkout.mutate()}>
+      {paying ? (
+        <WaiverCheckbox id="waiver" text={t("waiver")} linkLabel={t("waiverLink")} checked={waiver} onChange={setWaiver} disabled={blocked} />
+      ) : null}
+      <Button size="lg" disabled={blocked || (paying && !waiver) || checkout.isPending || redirecting} onClick={() => checkout.mutate()}>
         {checkout.isPending || redirecting ? <Spinner /> : <CreditCard aria-hidden="true" />}
         {useQuota ? t("useQuota") : useFree ? t("useFree") : t("pay")}
       </Button>

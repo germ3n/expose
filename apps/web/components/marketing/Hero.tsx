@@ -1,14 +1,16 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Check, FileText } from "lucide-react";
-import { SamplePage } from "@/components/expose/SamplePage";
+import { sitePages } from "@/lib/demo/examples";
+import { ExamplePage } from "./ExamplePage";
 import { LinkButton } from "@/components/common/LinkButton";
 import { Reveal, RevealWords } from "@/components/common/Reveal";
 import { StartCta } from "./StartCta";
 
-/** Hero: promise, CTAs, risk reversal and a stage showing the real template on demo data. */
+/** Hero: promise, CTAs, risk reversal and a stage showing pages of real example brochures. */
 export function Hero() {
   const t = useTranslations("landing.hero");
   const micro = [t("micro1"), t("micro2"), t("micro3")];
+  const [front, left, right] = sitePages(useLocale()).hero;
   return (
     <section className="overflow-hidden pt-8 pb-12 sm:pt-20 sm:pb-24">
       <div className="mx-auto grid w-full max-w-[var(--container-max)] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.08fr_1fr] lg:gap-20 lg:px-10">
@@ -46,13 +48,13 @@ export function Hero() {
             <div className="absolute top-0 right-0 size-[72px] bg-background [clip-path:polygon(0_0,100%_0,100%_100%)]" />
           </div>
           <div className="absolute top-[18%] left-[16%] z-[2] w-[46%] -rotate-3">
-            <SamplePage layout="elegant" kind="location" />
+            <ExamplePage page={left} eager />
           </div>
           <div className="absolute top-[20%] left-[44%] z-[1] w-[46%] rotate-4">
-            <SamplePage layout="modern" kind="cover" />
+            <ExamplePage page={right} eager />
           </div>
           <div className="absolute top-[12%] left-[30%] z-[3] w-[46%]">
-            <SamplePage layout="elegant" kind="cover" />
+            <ExamplePage page={front} eager />
           </div>
           <div className="absolute top-[58%] left-0 z-[5] flex max-w-[92%] items-center gap-3 rounded-xl bg-background p-3 shadow-md">
             <span className="grid h-10 w-[34px] place-items-center rounded bg-neutral-100 text-neutral-600">

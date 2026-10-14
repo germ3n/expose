@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { locales, type Locale } from "@/i18n/routing";
 import { siteConfig } from "./site-config";
 
-const OG_LOCALE = { de: "de_DE", en: "en_GB", es: "es_ES" } as const;
+const OG_LOCALE = { de: "de_DE", en: "en_GB" } as const;
 
 /** Absolute URL for a locale + locale-less path, e.g. absoluteUrl("de", "/examples"). */
 export function absoluteUrl(locale: Locale, path = ""): string {

@@ -15,6 +15,8 @@ describe("paying", () => {
 
     cy.createExpose().then(({ id }) => {
       cy.visit(`/en/wizard/${id}/6`);
+      cy.contains("button", buy.pay).should("be.disabled"); // consumers first give up the right of withdrawal
+      cy.get("label[for='waiver']").click();
       cy.contains("button", buy.pay).should("be.enabled").click();
       cy.passCheckout();
       cy.location("search", { timeout: 90000 }).should("contain", "checkout=success");
@@ -45,6 +47,7 @@ describe("paying", () => {
   it("starts a plan and takes brochures from its allowance", () => {
     cy.signUp();
     cy.visit("/en/billing");
+    cy.get("label[for='waiver']").click();
     cy.contains("button", t.billing.subscribe).first().click();
     cy.passCheckout();
     cy.location("pathname", { timeout: 90000 }).should("contain", "/billing");

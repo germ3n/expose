@@ -1,7 +1,6 @@
 import { createTranslator } from "next-intl";
 import deMessages from "@/messages/expose/de.json";
 import enMessages from "@/messages/expose/en.json";
-import esMessages from "@/messages/expose/es.json";
 import enUsMessages from "@/messages/expose/en-US.json";
 import type { Locale } from "../types";
 
@@ -9,7 +8,7 @@ import type { Locale } from "../types";
  * Fixed texts inside the exposé (headings, labels, option names). They live in
  * messages/expose/<lang>.json and follow the EXPOSÉ language, not the UI language.
  */
-const MESSAGES = { de: deMessages, en: enMessages, es: esMessages } as const;
+const MESSAGES = { de: deMessages, en: enMessages } as const;
 
 export interface Tx {
   (key: string, values?: Record<string, string | number>): string;

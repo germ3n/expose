@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk, useErrorMessage, useInvoices, useMe, usePlans } from "@/lib/queries";
 import { formatCurrency, formatDate } from "@/lib/format";
-import { siteConfig } from "@/lib/site-config";
+import { grossPrice, siteConfig } from "@/lib/site-config";
 import type { BillingInterval, Locale, PlanName } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -16,6 +16,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { PlanCard } from "@/components/common/PlanCard";
 import { BillingToggle } from "@/components/common/BillingToggle";
+import { WaiverCheckbox } from "@/components/common/WaiverCheckbox";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { Spinner } from "@/components/common/Spinner";
 
@@ -37,6 +38,7 @@ export function BillingView() {
   // Show the user's own billing period until they pick another one, so their plan is visible right away.
   const [picked, setPicked] = useState<BillingInterval | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const [waiver, setWaiver] = useState(false); // consumer consent before a new subscription
   const [target, setTarget] = useState<{ plan: PlanName; upgrade: boolean } | null>(null);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export function BillingView() {
   }, [params, qc, t]);
 
   const subscribe = useMutation({
-    mutationFn: (plan: PlanName) => api.subscribe(plan, interval),
+    mutationFn: (plan: PlanName) => api.subscribe(plan, interval, waiver),
     onSuccess: (r) => go(r.url),
     onError: (e) => toast.error(errMsg(e)),
   });
@@ -164,6 +166,9 @@ export function BillingView() {
             labels={{ month: tp("monthly"), year: tp("yearly"), yearHint: tp("yearlyHint"), group: tp("intervalLabel") }}
           />
         </div>
+        {!current ? (
+          <WaiverCheckbox id="waiver" text={t("waiver")} linkLabel={t("waiverLink")} checked={waiver} onChange={setWaiver} />
+        ) : null}
         {plans.isError ? <ErrorBanner message={errMsg(plans.error)} /> : null}
         {plans.isLoading ? (
           <Skeleton className="h-80 w-full" />
@@ -178,8 +183,9 @@ export function BillingView() {
                   key={p.name}
                   name={tp(`plans.${p.name}.name`)}
                   audience={tp(`plans.${p.name}.audience`)}
-                  price={price?.amount != null ? formatCurrency(price.amount / 100, price.currency, locale) : tp("tbd")}
+                  price={price?.amount != null ? formatCurrency(grossPrice(price.amount / 100), price.currency, locale) : tp("tbd")}
                   priceNote={interval === "month" ? tp("perMonth") : tp("perYear")}
+                  netNote={price?.amount != null ? tp("netNote", { price: formatCurrency(price.amount / 100, price.currency, locale) }) : undefined}
                   features={[
                     p.monthly_quota != null ? tp("quota", { n: p.monthly_quota }) : tp("quotaTbd"),
                     tp("expiresNote"),
@@ -190,7 +196,7 @@ export function BillingView() {
                   cta={
                     <Button
                       variant={p.name === "pro" ? "secondary" : "default"}
-                      disabled={isCurrent || isScheduled || subscribe.isPending || changePlan.isPending || price?.amount == null}
+                      disabled={isCurrent || isScheduled || subscribe.isPending || changePlan.isPending || price?.amount == null || (!current && !waiver)}
                       onClick={() => (current ? setTarget({ plan: p.name, upgrade: isUpgrade(p.name) }) : subscribe.mutate(p.name))}
                     >
                       {isCurrent

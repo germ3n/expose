@@ -39,7 +39,7 @@ const schema = z.object({
   address: optionalText,
   imprint: optionalText,
   brand_color: z.string().refine((v) => v === "" || isHexColor(v), { error: "invalid_color" }),
-  locale: z.enum(["de", "en", "es"]),
+  locale: z.enum(["de", "en"]),
   region: z.enum(["DE", "ES", "GB", "US", "AU"]),
 });
 type Values = z.infer<typeof schema>;
@@ -286,20 +286,22 @@ export function ProfileView() {
               )}
             />
           </FormField>
+          {REGION_CODES.length > 1 ? (
           <FormField label={t("region")} htmlFor="region" hint={t("regionHint")}>
-            <Controller
-              control={form.control}
-              name="region"
-              render={({ field }) => (
-                <SelectField
-                  id="region"
-                  value={field.value}
-                  onChange={field.onChange as (v: string) => void}
-                  options={REGION_CODES.map((r) => ({ value: r, label: tr(r) }))}
-                />
-              )}
-            />
-          </FormField>
+              <Controller
+                control={form.control}
+                name="region"
+                render={({ field }) => (
+                  <SelectField
+                    id="region"
+                    value={field.value}
+                    onChange={field.onChange as (v: string) => void}
+                    options={REGION_CODES.map((r) => ({ value: r, label: tr(r) }))}
+                  />
+                )}
+              />
+            </FormField>
+          ) : null}
           <Button type="submit" size="lg" disabled={saving}>
             {saving ? <Spinner /> : null}
             {t("save")}

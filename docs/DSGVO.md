@@ -11,14 +11,10 @@ Abschnitt 3 sind Entscheidungen in Grauzonen. Abschnitt 4 zeigt, was im Code noc
 
 ### 1.1 Rechtstexte fertigstellen (Art. 12–14 DSGVO, § 5 DDG)
 
-- [ ] Firmendaten in Impressum, Datenschutzerklärung, AGB und Widerrufsbelehrung eintragen
-      (`apps/web/content/legal/{de,en,es}/`): Name und Rechtsform, Anschrift, Vertretung, Telefon, E-Mail-Adressen,
-      Register, USt-IdNr., Gerichtsstand.
-- [ ] Zuständige Datenschutz-Aufsichtsbehörde eintragen (richtet sich nach dem Bundesland des Firmensitzes).
-- [ ] Alle übrigen `[Platzhalter]` füllen, siehe Abschnitt 2.
+- [x] Firmendaten (Einzelunternehmen Berat Uzun, Beyou Productions), Aufsichtsbehörde (BayLDA) und Fristen
+      eingetragen (14.10.2026).
 - [ ] Texte anwaltlich prüfen lassen, dann den Entwurfshinweis auf den Seiten entfernen
       (`legal.draft` in `messages/*.json`, Anzeige in `app/[locale]/(marketing)/legal/[doc]/page.tsx`).
-- [ ] Entscheiden: nur Unternehmer oder auch Verbraucher (siehe 3.1). Davon hängen AGB und Widerrufsbelehrung ab.
 
 ### 1.2 Verträge mit Dienstleistern (Art. 28, 44 ff. DSGVO)
 
@@ -36,12 +32,13 @@ Für jeden Dienstleister: Auftragsverarbeitungsvertrag abschließen bzw. dessen 
 - [ ] **Mail-Dienstleister**: AVV abschließen, Anbieter und Sitz in Abschnitt 10 eintragen.
 - [ ] **Cloudflare** (nur falls Turnstile aktiv): Data Processing Addendum dokumentieren; „Pre-Clearance“ im Widget
       ausgeschaltet lassen, sonst stimmt die Datenschutzerklärung nicht mehr.
-- [ ] **Telegram** (nur falls Benachrichtigungen aktiv): siehe 3.4. Ohne geklärte Vertragsgrundlage besser abschalten
+- [x] **Telegram**: erhält seit 14.10.2026 keine personenbezogenen Daten mehr (nur Ereignis und Betrag). Ursprünglich: Ohne geklärte Vertragsgrundlage besser abschalten
       (`TELEGRAM_BOT_TOKEN` entfernen) und den Absatz in Abschnitt 15 der Datenschutzerklärung streichen.
 
 ### 1.3 Vertrag mit Ihren Kunden (Art. 28 DSGVO)
 
-- [ ] **Auftragsverarbeitungsvertrag für Makler** erstellen. Makler laden Unterlagen und Fotos mit Daten von
+- [x] **Auftragsverarbeitungsvertrag für Makler** entworfen (`content/legal/{de,en}/dpa.md`, Seite `/legal/dpa`,
+      14.10.2026); anwaltlich prüfen lassen. Ursprüngliche Aufgabe: Makler laden Unterlagen und Fotos mit Daten von
       Eigentümern und Mietern hoch; dafür sind Sie Auftragsverarbeiter. AGB § 17 und Datenschutzerklärung Abschnitt 20
       verweisen bereits auf diesen Vertrag, er existiert aber noch nicht. Inhalt: Gegenstand, Art der Daten,
       technische und organisatorische Maßnahmen, Liste der Unterauftragsverarbeiter (die Dienstleister aus 1.2).
@@ -66,25 +63,30 @@ Für jeden Dienstleister: Auftragsverarbeitungsvertrag abschließen bzw. dessen 
 
 ## 2. Liegt bei Ihnen: Werte, die eingetragen oder bestätigt werden müssen
 
-| Wo | Was | Hinweis |
+Am 14.10.2026 eingetragen; bei Änderungen im Code den Text anpassen:
+
+| Wo | Wert | Quelle im Code / Betrieb |
 |---|---|---|
-| Datenschutzerklärung 3 | Aufbewahrung der Server-Protokolle `[30 Tage]` | In Google Cloud Logging nachsehen; der Load Balancer protokolliert 20 % der Anfragen mit IP-Adresse. |
-| Datenschutzerklärung 4 | IP-Hash bei Registrierung `[12 Stunden]` | Entspricht `SIGNUP_WINDOW_HOURS`; bei Änderung anpassen. |
-| Datenschutzerklärung 7 | KI-Anbieter und dessen Aufbewahrungsdauer | Tatsächlich eingesetzten Anbieter eintragen. |
-| Datenschutzerklärung 9, 16 | Aufbewahrung von Rechnungen `[8 bzw. 10 Jahre]` | Mit dem Steuerberater klären. Der Code löscht Rechnungen gelöschter Konten nach 10 Jahren (`BILLING_RETENTION_YEARS`). |
-| Datenschutzerklärung 12 | Laufzeit des Sprach-Cookies `[1 Jahr]`, Eintrag „Design-Einstellung“ | Im Browser prüfen; Eintrag streichen, falls es ihn nicht gibt. |
-| Datenschutzerklärung 14 | Was der Empfehlende erfährt | Der Code zeigt ihm nur Anzahlen. |
-| Datenschutzerklärung 15 | Telegram: Anbieterangabe und Übermittlungsgrundlage | Anbieterangabe ist ungeprüft. |
-| Datenschutzerklärung 16 | Datensicherungen `[7 Tage]` | Terraform stellt 7 Tage für die Datenbank ein; gelöschte Dateien im Bucket prüfen (Soft Delete). |
-| AGB | Kündigungs- und Ankündigungsfristen, Haftungshöchstbetrag, Empfehlungsprogramm (§ 18) | Geschäftliche Entscheidung. |
+| Datenschutzerklärung 3 | Server-Protokolle 30 Tage | Google Cloud Logging, Standard-Bucket |
+| Datenschutzerklärung 4 | IP-Hash bei Registrierung 12 Stunden | `SIGNUP_WINDOW_HOURS` |
+| Datenschutzerklärung 7 | Anthropic, Aufbewahrung bis 30 Tage | mit dem abgeschlossenen Vertrag abgleichen |
+| Datenschutzerklärung 9, 17 | Rechnungen 8 Jahre | `BILLING_RETENTION_YEARS=8` |
+| Datenschutzerklärung 10, 17 | Nachweise zu Bestellungen und Kündigungen 4 Jahre | `PROOF_RETENTION_YEARS=4` |
+| Datenschutzerklärung 11 | E-Mail-Versand über Resend | Sitz und DPA bei Resend prüfen |
+| Datenschutzerklärung 13 | `NEXT_LOCALE` bis zum Schließen des Browsers, `theme` im lokalen Speicher | im Browser geprüft |
+| Datenschutzerklärung 14 | Google Analytics: Aufbewahrung 2 Monate | in Google Analytics einstellen |
+| Datenschutzerklärung 17 | Datensicherungen 7 Tage | Terraform; Soft Delete im Bucket prüfen |
+| AGB | Kündigungsfrist für uns 30 Tage, Preisänderungen 6 Wochen vorher, Haftung = Entgelte der letzten 12 Monate, Empfehlung 5 Exposés nach der ersten Zahlung der geworbenen Person, ohne Obergrenze, Gerichtsstand Waldkraiburg | `terraform.tfvars`: `REFERRAL_FREE_EXPOSES_INVITER=5`, `REFERRAL_REWARD_AFTER=payment`, `REFERRAL_MAX_REWARDED_SIGNUPS=0` |
 
 ## 3. Grauzonen: bitte bewusst entscheiden
 
-### 3.1 Verbraucher oder nur Unternehmer
+### 3.1 Verbraucher oder nur Unternehmer: entschieden (14.10.2026)
 
-Die Texte lassen Verbraucher zu. Dann fehlen noch: Bruttopreise, eine ausdrückliche Zustimmung vor der Zahlung zum
-Erlöschen des Widerrufsrechts und ein Kündigungsbutton für Abos (§ 312k BGB). Einfacher ist „nur für Unternehmer“ mit
-Bestätigung bei der Registrierung. Kein DSGVO-Thema, aber Voraussetzung für fertige AGB.
+Verkauft wird an Unternehmer und Verbraucher. Umgesetzt sind Bruttopreise, die ausdrückliche Zustimmung zum Erlöschen
+des Widerrufsrechts vor der Zahlung (Tabelle `consents`, mit Wortlaut, Zeitpunkt und E-Mail-Adresse; bleibt nach einer
+Kontolöschung erhalten) und der Kündigungsbutton (`/kuendigen`, Tabelle `cancellations`). Beides sind neue
+Verarbeitungen: Zweck Nachweis gegenüber dem Kunden, Rechtsgrundlage Art. 6 Abs. 1 lit. c und f DSGVO, Speicherdauer
+in der Datenschutzerklärung festlegen.
 
 ### 3.2 Cloudflare Turnstile ohne Einwilligung
 
@@ -99,12 +101,11 @@ gescannte PDF-Seiten und Fotos (Personen, Kfz-Kennzeichen, Klingelschilder) gehe
 USA. Das ist nur über den Kunden-AVV, den Vertrag mit dem KI-Anbieter und den Hinweis an die Makler abgedeckt, nicht
 technisch. Empfehlung: im Wizard beim Foto-Upload einen Hinweis ergänzen, keine erkennbaren Personen hochzuladen.
 
-### 3.4 Telegram-Benachrichtigungen
+### 3.4 Telegram-Benachrichtigungen: erledigt (14.10.2026)
 
-Es werden nur noch Konto-Kennung und Betrag gesendet, keine E-Mail-Adresse. Die Kennung bleibt ein personenbezogenes
-Datum, und Telegram sitzt außerhalb der EU. Ob Telegram einen AVV oder Standardvertragsklauseln anbietet, ist nicht
-geprüft. Sauberste Lösung: Benachrichtigungen über einen Dienst mit AVV (z. B. E-Mail an das eigene Postfach).
-`TELEGRAM_SHOW_EMAIL=true` sollte nicht gesetzt werden.
+Telegram erhält nur noch die Art des Ereignisses (Registrierung, Zahlung) und den Betrag, keine Konto-Kennung, keinen
+Empfehlungscode und keine E-Mail-Adresse (`app/services/notify.py`). `TELEGRAM_SHOW_EMAIL=true` darf nicht gesetzt
+werden, sonst gehen E-Mail-Adresse und Kennung wieder an Telegram.
 
 ### 3.5 Einwilligungs-Nachweis (Art. 7 Abs. 1 DSGVO)
 

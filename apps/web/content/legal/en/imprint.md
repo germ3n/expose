@@ -1,37 +1,28 @@
 # Legal notice
 
-> DRAFT, 12 October 2026. Translation of `../de/imprint.md`; the German version is binding. Items in [square brackets] must be filled in.
+> DRAFT, as of 14 October 2026. Have a lawyer review it before publication.
 
-## Information pursuant to § 5 DDG (German Digital Services Act)
+## Information pursuant to § 5 DDG
 
-[COMPANY NAME WITH LEGAL FORM]
-[STREET AND NUMBER]
-[POSTCODE CITY]
-[COUNTRY]
-
-Represented by: [FIRST NAME LAST NAME, role, e.g. managing director]
-<!-- Sole trader: put the owner's full name on the first line instead and drop "Represented by". -->
+Berat Uzun
+Beyou Productions (sole proprietorship)
+Richard-Wagner-Straße 53
+84478 Waldkraiburg
+Germany
 
 ## Contact
 
-E-mail: [CONTACT E-MAIL]
-Phone: [PHONE NUMBER]
-
-## Commercial register
-
-Register court: [LOCAL COURT]
-Register number: [HRB NUMBER]
-<!-- Drop if not registered. -->
+Phone: +49 151 40902086
+E-mail: info@be-you.pro
 
 ## VAT identification number
 
-VAT identification number pursuant to § 27a UStG: [DE…]
-<!-- Drop if none has been issued. -->
+VAT identification number pursuant to § 27a UStG: DE462191347
 
-## Responsible for content pursuant to § 18 (2) MStV
+## Responsible for content pursuant to § 18(2) MStV
 
-[FIRST NAME LAST NAME]
-[ADDRESS AS ABOVE]
+Berat Uzun, address as above
+<!-- Required because of the editorial guide pages. -->
 
 ## Consumer dispute resolution
 
@@ -39,8 +30,8 @@ We are neither willing nor obliged to take part in dispute resolution proceeding
 
 ## Liability for content and links
 
-We are responsible for our own content on these pages under the general laws. Our pages contain links to third-party websites whose content we cannot influence; the respective provider is responsible for it. We remove such links without delay when we learn of an infringement.
+We are responsible for our own content on these pages under the general laws. Our pages contain links to third-party websites whose content we cannot influence. The respective provider is responsible for that content. If we become aware of any infringement, we will remove such links without delay.
 
 ## Sample brochures
 
-The sample brochures shown on this website are for illustration. The properties, prices and contact details shown are [fictitious / shown with the consent of those entitled].
+The sample brochures shown on this website are for illustration only. The properties, prices and contact details shown are fictitious; the photos are sample images.

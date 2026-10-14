@@ -17,41 +17,41 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
     design: {
       "version": 2,
       "seed": "showcase-gallery",
-      "name": "Gallery · Limewash",
+      "name": "Gallery · Stone",
       "concept": "gallery",
       "palette": {
-        "ink": "#22251F",
-        "paper": "#F8F6ED",
-        "panel": "#E7E5D6",
-        "accent": "#556A46",
-        "dark": "#303527"
+        "ink": "#282727",
+        "paper": "#F7F4F2",
+        "panel": "#EBE5DE",
+        "accent": "#83715F",
+        "dark": "#34322F"
       },
       "type": {
-        "heading": "onest",
-        "body": "onest",
-        "scale": 1.3,
+        "heading": "dm-sans",
+        "body": "dm-sans",
+        "scale": 1.29,
         "weight": 400,
         "case": "none",
-        "tracking": -0.02,
-        "body_pt": 9.86,
-        "leading": 1.58,
+        "tracking": 0.01,
+        "body_pt": 9.97,
+        "leading": 1.57,
         "italic": false
       },
       "frame": {
-        "margin_mm": 24.3,
-        "head": "minimal",
+        "margin_mm": 22.7,
+        "head": "rule",
         "foot": "number",
-        "title": "tag",
-        "device": "none",
-        "device_tone": "accent",
-        "device_size": 0.54,
+        "title": "number",
+        "device": "frame",
+        "device_tone": "dark",
+        "device_size": 0.46,
         "background": "paper",
         "density": "airy",
         "image": "flush",
         "radius_mm": 0.0
       },
       "cover": {
-        "variant": "frame",
+        "variant": "bleed",
         "tone": "paper",
         "align": "left",
         "mark": true
@@ -60,8 +60,8 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
         "compose": "hero",
         "rhythm": "editorial",
         "facts": "list",
-        "features": "chips",
-        "gallery": "grid"
+        "features": "columns",
+        "gallery": "mosaic"
       },
       "arrange": null
     },
@@ -74,48 +74,48 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
       "name": "Slate · Slate Blue",
       "concept": "slate",
       "palette": {
-        "ink": "#202733",
+        "ink": "#1B212D",
         "paper": "#FFFFFF",
-        "panel": "#F0F1F2",
-        "accent": "#395F82",
-        "dark": "#173754"
+        "panel": "#EDEEEF",
+        "accent": "#245B93",
+        "dark": "#24334D"
       },
       "type": {
-        "heading": "fira-condensed",
-        "body": "dm-sans",
-        "scale": 1.34,
-        "weight": 500,
+        "heading": "raleway",
+        "body": "source-sans",
+        "scale": 1.33,
+        "weight": 400,
         "case": "none",
-        "tracking": 0.0,
-        "body_pt": 9.96,
-        "leading": 1.55,
+        "tracking": 0.01,
+        "body_pt": 9.62,
+        "leading": 1.57,
         "italic": false
       },
       "frame": {
-        "margin_mm": 17.2,
+        "margin_mm": 15.9,
         "head": "rule",
         "foot": "number",
-        "title": "rule",
-        "device": "none",
+        "title": "number",
+        "device": "edge",
         "device_tone": "accent",
-        "device_size": 0.65,
+        "device_size": 0.6,
         "background": "paper",
         "density": "regular",
         "image": "flush",
         "radius_mm": 0.0
       },
       "cover": {
-        "variant": "bleed",
-        "tone": "dark",
+        "variant": "band",
+        "tone": "accent",
         "align": "left",
         "mark": true
       },
       "pages": {
         "compose": "hero",
-        "rhythm": "dense",
+        "rhythm": "paced",
         "facts": "list",
-        "features": "columns",
-        "gallery": "strip"
+        "features": "chips",
+        "gallery": "grid"
       },
       "arrange": null
     },
@@ -135,24 +135,24 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
         "dark": "#2C2C2C"
       },
       "type": {
-        "heading": "bebas-neue",
-        "body": "source-serif",
-        "scale": 1.45,
+        "heading": "jakarta",
+        "body": "lato",
+        "scale": 1.4,
         "weight": 400,
-        "case": "upper",
-        "tracking": 0.12,
-        "body_pt": 9.76,
-        "leading": 1.49,
+        "case": "none",
+        "tracking": 0.0,
+        "body_pt": 9.53,
+        "leading": 1.55,
         "italic": false
       },
       "frame": {
-        "margin_mm": 19.1,
+        "margin_mm": 16.4,
         "head": "minimal",
         "foot": "number",
         "title": "number",
         "device": "bar",
         "device_tone": "accent",
-        "device_size": 0.86,
+        "device_size": 0.61,
         "background": "paper",
         "density": "regular",
         "image": "inset",
@@ -168,7 +168,7 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
         "compose": "statement",
         "rhythm": "paced",
         "facts": "columns",
-        "features": "chips",
+        "features": "list",
         "gallery": "mosaic"
       },
       "arrange": null
@@ -189,12 +189,12 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
         "dark": "#2B3931"
       },
       "type": {
-        "heading": "playfair",
-        "body": "work-sans",
+        "heading": "poppins",
+        "body": "lato",
         "scale": 1.29,
         "weight": 400,
         "case": "none",
-        "tracking": -0.01,
+        "tracking": 0.01,
         "body_pt": 9.65,
         "leading": 1.57,
         "italic": false
@@ -243,8 +243,8 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
         "dark": "#1F1D1B"
       },
       "type": {
-        "heading": "urbanist",
-        "body": "onest",
+        "heading": "manrope",
+        "body": "lato",
         "scale": 1.41,
         "weight": 400,
         "case": "none",
@@ -287,51 +287,51 @@ export const SHOWCASE_DESIGNS: ShowcaseDesign[] = [
     design: {
       "version": 2,
       "seed": "showcase-graphic",
-      "name": "Graphic · Concrete & Ember",
+      "name": "Graphic · Terracotta",
       "concept": "graphic",
       "palette": {
-        "ink": "#20201E",
-        "paper": "#F3F3F1",
-        "panel": "#DFE0DB",
-        "accent": "#C65914",
-        "dark": "#282828"
+        "ink": "#291E1A",
+        "paper": "#FCF6F0",
+        "panel": "#EEE5DA",
+        "accent": "#BC5237",
+        "dark": "#502F21"
       },
       "type": {
-        "heading": "bebas-neue",
-        "body": "source-serif",
-        "scale": 1.31,
-        "weight": 400,
+        "heading": "poppins",
+        "body": "dm-sans",
+        "scale": 1.39,
+        "weight": 700,
         "case": "upper",
-        "tracking": 0.05,
-        "body_pt": 9.75,
-        "leading": 1.54,
+        "tracking": 0.09,
+        "body_pt": 9.57,
+        "leading": 1.55,
         "italic": false
       },
       "frame": {
-        "margin_mm": 19.2,
+        "margin_mm": 19.0,
         "head": "minimal",
         "foot": "number",
-        "title": "bar",
-        "device": "none",
+        "title": "tag",
+        "device": "edge",
         "device_tone": "dark",
-        "device_size": 0.79,
+        "device_size": 0.6,
         "background": "paper",
         "density": "regular",
-        "image": "inset",
+        "image": "flush",
         "radius_mm": 0.0
       },
       "cover": {
-        "variant": "bleed",
-        "tone": "dark",
+        "variant": "split",
+        "tone": "paper",
         "align": "left",
         "mark": true
       },
       "pages": {
-        "compose": "split",
-        "rhythm": "editorial",
-        "facts": "list",
-        "features": "columns",
-        "gallery": "strip"
+        "compose": "statement",
+        "rhythm": "paced",
+        "facts": "cards",
+        "features": "chips",
+        "gallery": "grid"
       },
       "arrange": null
     },

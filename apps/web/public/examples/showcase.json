@@ -1,0 +1,176 @@
+[
+  {
+    "slug": "showcase-gallery",
+    "language": "de",
+    "title": "Vier Zimmer mit Loggia in der Südvorstadt",
+    "city": "Leipzig",
+    "property_type": "apartment",
+    "marketing_type": "rent",
+    "price": 1650,
+    "currency": "EUR",
+    "design": "Gallery · Stone",
+    "concept": "gallery",
+    "palette": "Sage Linen",
+    "colors": {
+      "ink": "#282727",
+      "paper": "#F7F4F2",
+      "panel": "#EBE5DE",
+      "accent": "#83715F",
+      "dark": "#34322F"
+    },
+    "pages": 13,
+    "pdf": "showcase-gallery/brochure.pdf",
+    "images": [
+      "showcase-gallery/page-1.webp",
+      "showcase-gallery/page-2.webp",
+      "showcase-gallery/page-3.webp",
+      "showcase-gallery/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "showcase-slate",
+    "language": "de",
+    "title": "Neubauwohnung mit Dachterrasse in Schwabing",
+    "city": "München",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 1490000,
+    "currency": "EUR",
+    "design": "Slate · Slate Blue",
+    "concept": "slate",
+    "palette": "Stone",
+    "colors": {
+      "ink": "#1B212D",
+      "paper": "#FFFFFF",
+      "panel": "#EDEEEF",
+      "accent": "#245B93",
+      "dark": "#24334D"
+    },
+    "pages": 12,
+    "pdf": "showcase-slate/brochure.pdf",
+    "images": [
+      "showcase-slate/page-1.webp",
+      "showcase-slate/page-2.webp",
+      "showcase-slate/page-3.webp",
+      "showcase-slate/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "showcase-editorial",
+    "language": "de",
+    "title": "Fabrikloft mit Galerie in Ehrenfeld",
+    "city": "Köln",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 598000,
+    "currency": "EUR",
+    "design": "Editorial · Concrete & Ember",
+    "concept": "editorial",
+    "palette": "Concrete & Ember",
+    "colors": {
+      "ink": "#1F1F1F",
+      "paper": "#F1F1EE",
+      "panel": "#E3E3E3",
+      "accent": "#C85B18",
+      "dark": "#2C2C2C"
+    },
+    "pages": 12,
+    "pdf": "showcase-editorial/brochure.pdf",
+    "images": [
+      "showcase-editorial/page-1.webp",
+      "showcase-editorial/page-2.webp",
+      "showcase-editorial/page-3.webp",
+      "showcase-editorial/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "showcase-heritage",
+    "language": "de",
+    "title": "Sanierte Villenetage am Elbhang",
+    "city": "Dresden",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 845000,
+    "currency": "EUR",
+    "design": "Heritage · Pine & Brass",
+    "concept": "heritage",
+    "palette": "Ivory & Burgundy",
+    "colors": {
+      "ink": "#1D2821",
+      "paper": "#F4F3EE",
+      "panel": "#E4E0D0",
+      "accent": "#A07E1D",
+      "dark": "#2B3931"
+    },
+    "pages": 12,
+    "pdf": "showcase-heritage/brochure.pdf",
+    "images": [
+      "showcase-heritage/page-1.webp",
+      "showcase-heritage/page-2.webp",
+      "showcase-heritage/page-3.webp",
+      "showcase-heritage/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "showcase-nocturne",
+    "language": "de",
+    "title": "Penthouse mit Rheinblick im Medienhafen",
+    "city": "Düsseldorf",
+    "property_type": "apartment",
+    "marketing_type": "sale",
+    "price": 2350000,
+    "currency": "EUR",
+    "design": "Nocturne · Charcoal Copper",
+    "concept": "nocturne",
+    "palette": "Obsidian Gold",
+    "colors": {
+      "ink": "#F2EDE8",
+      "paper": "#1B1816",
+      "panel": "#282624",
+      "accent": "#CE7D51",
+      "dark": "#1F1D1B"
+    },
+    "pages": 12,
+    "pdf": "showcase-nocturne/brochure.pdf",
+    "images": [
+      "showcase-nocturne/page-1.webp",
+      "showcase-nocturne/page-2.webp",
+      "showcase-nocturne/page-3.webp",
+      "showcase-nocturne/page-4.webp"
+    ],
+    "demo_photos": false
+  },
+  {
+    "slug": "showcase-graphic",
+    "language": "de",
+    "title": "Stadthaus mit Garten in Eimsbüttel",
+    "city": "Hamburg",
+    "property_type": "house",
+    "marketing_type": "sale",
+    "price": 1180000,
+    "currency": "EUR",
+    "design": "Graphic · Terracotta",
+    "concept": "graphic",
+    "palette": "Sand & Navy",
+    "colors": {
+      "ink": "#291E1A",
+      "paper": "#FCF6F0",
+      "panel": "#EEE5DA",
+      "accent": "#BC5237",
+      "dark": "#502F21"
+    },
+    "pages": 12,
+    "pdf": "showcase-graphic/brochure.pdf",
+    "images": [
+      "showcase-graphic/page-1.webp",
+      "showcase-graphic/page-2.webp",
+      "showcase-graphic/page-3.webp",
+      "showcase-graphic/page-4.webp"
+    ],
+    "demo_photos": false
+  }
+]

@@ -1,7 +1,7 @@
 /**
- * Curated font pairs for exposés. Only serious, professional typefaces; all of
- * them cover ä ö ü ß ñ ¿ ¡ á é í ó ú (Latin subset). The CSS variables are
- * defined by next/font in lib/fonts.ts.
+ * Font pairs for exposés without a generated design (older drafts). Only the simple sans-serif faces of the design
+ * catalogue (lib/expose/font-catalog.ts, generated from apps/api/app/services/design_fonts.py); the CSS variables
+ * are defined by next/font in lib/fonts-design.ts.
  */
 export interface FontPair {
   id: string;
@@ -15,12 +15,12 @@ export interface FontPair {
 }
 
 export const FONT_PAIRS: FontPair[] = [
-  { id: "classic", heading: "Playfair Display", body: "Source Sans 3", headingVar: "--font-x-playfair", bodyVar: "--font-x-source-sans", headingFallback: "serif" },
-  { id: "modern", heading: "Manrope", body: "Inter", headingVar: "--font-x-manrope", bodyVar: "--font-x-inter", headingFallback: "sans-serif" },
-  { id: "elegant", heading: "Cormorant Garamond", body: "Montserrat", headingVar: "--font-x-cormorant", bodyVar: "--font-x-montserrat", headingFallback: "serif" },
-  { id: "luxury", heading: "Bodoni Moda", body: "Jost", headingVar: "--font-x-bodoni", bodyVar: "--font-x-jost", headingFallback: "serif" },
-  { id: "editorial", heading: "DM Serif Display", body: "DM Sans", headingVar: "--font-x-dm-serif", bodyVar: "--font-x-dm-sans", headingFallback: "serif" },
-  { id: "warm", heading: "Lora", body: "Lato", headingVar: "--font-x-lora", bodyVar: "--font-x-lato", headingFallback: "serif" },
+  { id: "classic", heading: "Montserrat", body: "Source Sans 3", headingVar: "--font-d-montserrat", bodyVar: "--font-d-source-sans", headingFallback: "sans-serif" },
+  { id: "modern", heading: "Manrope", body: "Inter", headingVar: "--font-d-manrope", bodyVar: "--font-d-inter", headingFallback: "sans-serif" },
+  { id: "elegant", heading: "Raleway", body: "Lato", headingVar: "--font-d-raleway", bodyVar: "--font-d-lato", headingFallback: "sans-serif" },
+  { id: "luxury", heading: "Outfit", body: "Inter", headingVar: "--font-d-outfit", bodyVar: "--font-d-inter", headingFallback: "sans-serif" },
+  { id: "editorial", heading: "DM Sans", body: "DM Sans", headingVar: "--font-d-dm-sans", bodyVar: "--font-d-dm-sans", headingFallback: "sans-serif" },
+  { id: "warm", heading: "Work Sans", body: "Lato", headingVar: "--font-d-work-sans", bodyVar: "--font-d-lato", headingFallback: "sans-serif" },
 ];
 
 export const DEFAULT_FONT_PAIR = "modern";
