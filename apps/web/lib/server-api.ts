@@ -3,7 +3,6 @@ import type { PreviewResponse, RegionConfig, RegionCode } from "./types";
 import { regionConfigFor } from "./demo/regions";
 
 const API_URL = (process.env.API_URL ?? "http://localhost:8000").replace(/\/$/, "");
-const MOCK = process.env.NEXT_PUBLIC_MOCK_API === "1";
 
 /**
  * Data for the internal PDF render route. The worker opens /render/{id}?token=... and the
@@ -14,11 +13,6 @@ export async function fetchRenderData(
   id: string,
   token: string,
 ): Promise<{ preview: PreviewResponse; region: RegionConfig } | null> {
-  if (MOCK) {
-    const { mockRenderData } = await import("./mock/handler");
-    const preview = mockRenderData(id, token);
-    return preview ? { preview, region: regionConfigFor(preview.expose.region) } : null;
-  }
   const res = await fetch(`${API_URL}/api/exposes/${encodeURIComponent(id)}/render-data?token=${encodeURIComponent(token)}`, {
     cache: "no-store",
   });

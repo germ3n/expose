@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useWizard } from "@/lib/wizard/context";
 
-/** Free label/value pairs for additional details ("Ausstattung", "Lage-Hinweis"...). */
+/** "Good to know": free label/value pairs (heating, rubbish, washing machine...). */
 export function ExtraFields() {
   const t = useTranslations("wizard.data");
   const { expose, readOnly, update } = useWizard();
@@ -27,7 +27,6 @@ export function ExtraFields() {
 
   return (
     <div className="flex flex-col gap-3">
-      <span className="text-[13px] font-medium">{t("extra")}</span>
       {entries.length > 0 ? (
         <ul className="flex flex-col gap-2">
           {entries.map(([k, v]) => (
@@ -52,8 +51,8 @@ export function ExtraFields() {
         </ul>
       ) : null}
       <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
-        <Input value={label} disabled={readOnly} onChange={(e) => setLabel(e.target.value)} placeholder={t("extraLabel")} aria-label={t("extraLabel")} />
-        <Input value={value} disabled={readOnly} onChange={(e) => setValue(e.target.value)} placeholder={t("extraValue")} aria-label={t("extraValue")} />
+        <Input value={label} disabled={readOnly} onChange={(e) => setLabel(e.target.value)} maxLength={64} placeholder={t("extraLabel")} aria-label={t("extraLabel")} />
+        <Input value={value} disabled={readOnly} onChange={(e) => setValue(e.target.value)} maxLength={300} placeholder={t("extraValue")} aria-label={t("extraValue")} />
         <Button type="button" variant="outline" onClick={add} disabled={readOnly || !label.trim() || !value.trim()}>
           <Plus aria-hidden="true" />
           {t("addExtra")}

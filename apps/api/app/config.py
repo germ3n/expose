@@ -16,8 +16,8 @@ class Settings(BaseSettings):
     db_pool_size: int = 5
 
     # --- domain / URLs -------------------------------------------------
-    app_name: str = "exposé-ai.app"  # brand name in mails, invoices and the API docs (web: NEXT_PUBLIC_APP_NAME)
-    app_domain: str = "expose-ai.app"
+    app_name: str = "staydraft.app"  # brand name in mails, invoices and the API docs (web: NEXT_PUBLIC_APP_NAME)
+    app_domain: str = "staydraft.app"
     app_base_url: str = "http://localhost:3000"  # public URL of the web app (redirects, mail links)
     api_public_url: str = "http://localhost:8000"  # public URL of this API (OAuth callback)
     web_internal_url: str = "http://localhost:3000"  # used by the PDF renderer to open /render/{id}
@@ -92,7 +92,7 @@ class Settings(BaseSettings):
     stripe_webhook_secret: str = "whsec_dev_fake"
     stripe_price_id_expose: str = ""  # optional; otherwise an inline price of expose_price_cents is used
     expose_price_cents: int = 3000  # net
-    design_options_per_hour: int = 60  # per exposé: "show me new suggestions" clicks
+    design_options_per_hour: int = 60  # per welcome book: "show me new suggestions" clicks
     design_generations_per_hour: int = 20  # per exposé; each call may use the AI model
     free_exposes_per_user: int = 1  # lifetime allowance; used only when no plan quota is available
     # Referral rewards: free exposés for the account that shared the link and for the new account. 0 = no reward.

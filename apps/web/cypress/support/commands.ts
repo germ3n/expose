@@ -4,18 +4,18 @@ import en from "../../messages/en.json";
 export const t = en;
 export const PASSWORD = "e2e-password-1";
 
-/** A complete German property: everything the DE rule set requires before a brochure can be downloaded. */
+/** A complete welcome book: everything the rule set requires before it can be downloaded, plus the usual extras. */
 export const PROPERTY = {
-  title: "Bright 3-room flat with balcony",
+  title: "Canal-side loft in Kreuzberg",
   property_type: "apartment",
-  marketing_type: "sale",
-  price: 489000,
-  area_living: 92,
-  rooms: 3,
-  year_built: 1998,
-  commission: "3.57 % incl. VAT",
+  guests: 4,
   address: { street: "Lindenstraße", number: "12", zip: "10969", city: "Berlin" },
-  energy: { certificate_type: "consumption", value: 92, carrier: "gas", class: "C" },
+  checkin_from: "15:00",
+  checkout_by: "11:00",
+  wifi_name: "Loft-Guest",
+  wifi_password: "canal2026",
+  rules: ["no_smoking", "quiet_hours"],
+  favourites: [{ name: "Café Mira", category: "cafe", note: "Best breakfast in the street" }],
 };
 
 /** Repeats a request until its answer satisfies `ok` (for state that settles in the background). */
@@ -57,7 +57,7 @@ declare global {
        * through the test endpoint and the browser sent to where Stripe would send it.
        */
       passCheckout(): Chainable<void>;
-      /** Free brochures on top of the one every account has. */
+      /** Free welcome books on top of the one every account has. */
       grantFreeExposes(email: string, n: number): Chainable<void>;
     }
   }

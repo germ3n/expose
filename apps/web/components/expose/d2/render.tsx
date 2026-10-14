@@ -1,7 +1,7 @@
 import type { ExposeModel, PageSpec } from "@/lib/expose/model";
-import { Contact, Cover, Description, Facts, Features, Floorplan, Gallery, Legal, Location, Opener, PhotoPage, Statement } from "./pages";
+import { Arrival, Contact, Cover, Description, Facts, Features, Floorplan, Gallery, Location, Opener, PhotoPage, Picks, Statement } from "./pages";
 
-/** Render one page of a generated design (v2). */
+/** Render one page of the welcome book from its generated design (v2). */
 export function renderPage2(
   model: ExposeModel,
   spec: PageSpec,
@@ -30,8 +30,10 @@ export function renderPage2(
       return <Floorplan key={index} {...common} file={spec.file} />;
     case "location":
       return <Location key={index} {...common} region={opts.region} text={spec.text} part={spec.part} />;
-    case "legal":
-      return <Legal key={index} {...common} />;
+    case "arrival":
+      return <Arrival key={index} {...common} part={spec.part} />;
+    case "picks":
+      return <Picks key={index} {...common} range={spec.range} />;
     case "contact":
       return <Contact key={index} {...common} />;
   }

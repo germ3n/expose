@@ -10,7 +10,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # NEXT_PUBLIC_* values and the /api rewrite target are inlined at build time.
 ARG API_URL=http://localhost:8000
-ARG NEXT_PUBLIC_APP_URL=https://expose-ai.app
+ARG NEXT_PUBLIC_APP_URL=https://staydraft.app
 ARG NEXT_PUBLIC_GOOGLE_MAPS_KEY=
 ARG NEXT_PUBLIC_GA_ID=
 # Cloudflare Turnstile site key; empty = no bot check on the forms

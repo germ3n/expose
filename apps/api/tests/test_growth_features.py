@@ -44,7 +44,7 @@ def test_description_prompt_gets_the_photos(client, user):
                     files={"file": ("plan.jpg", _jpeg(), "image/jpeg")})
     assert r.status_code == 200, r.text
 
-    job = client.post(f"/api/exposes/{e['id']}/texts/generate", json={"kind": "object"}).json()["job_id"]
+    job = client.post(f"/api/exposes/{e['id']}/texts/generate", json={"kind": "welcome"}).json()["job_id"]
     assert _job_done(client, job)["status"] == "done"
     sent = get_integrations().ai.last_images
     assert len(sent) == 2  # photos only, no floor plan
@@ -107,7 +107,7 @@ def test_support_message_is_stored_and_mailed(client, db, mailer):
     row = db.query(SupportMessage).one()
     assert (row.email, row.topic, row.user_id, row.name) == ("anna@example.com", "billing", None, "Anna B")
     mail = mailer.outbox[-1]
-    assert mail["to"] == "support@expose-ai.app" and mail["reply_to"] == "anna@example.com"
+    assert mail["to"] == "support@staydraft.app" and mail["reply_to"] == "anna@example.com"
     assert "Rechnung" in mail["body"]
 
 
@@ -161,8 +161,8 @@ def test_import_url_fills_fields_and_photos(client, user, monkeypatch):
     assert _job_done(client, r.json()["job_id"])["status"] == "done"
     out = client.get(f"/api/exposes/{e['id']}").json()
     assert out["data"]["title"] == "Mein Titel"  # manual values are kept
-    assert out["data"]["price"] == 450000 and out["field_sources"]["price"] == "web"
-    assert out["field_sources"]["condition"] == "ai"
+    assert out["data"]["checkout_by"] == "11:00" and out["field_sources"]["checkout_by"] == "web"
+    assert out["field_sources"]["property_type"] == "ai"
     assert [f["kind"] for f in out["files"]] == ["photo"]
 
 

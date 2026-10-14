@@ -1,43 +1,31 @@
 {
   "code": "AU",
   "currency": "AUD",
-  "area_unit": "sqm",
+  "emergency_number": "000 / 112",
   "required_fields": [
     "title",
+    "address.city",
+    "checkin_from",
+    "checkout_by"
+  ],
+  "optional_fields": [
     "property_type",
-    "marketing_type",
-    "price",
-    "area_living",
-    "rooms",
     "address.street",
     "address.number",
     "address.zip",
-    "address.city"
-  ],
-  "optional_fields": [
-    "area_plot",
+    "address.country",
+    "guests",
     "bedrooms",
     "bathrooms",
-    "floor",
-    "condition",
-    "heating",
-    "features",
-    "additional_costs",
-    "service_charge",
-    "available_from",
-    "address.country",
+    "checkin_until",
+    "wifi_name",
+    "wifi_password",
+    "parking",
+    "emergency",
+    "checkin_notes",
+    "checkout_notes",
+    "rules",
     "extra",
-    "energy.certificate_type",
-    "energy.value",
-    "energy.carrier",
-    "energy.class",
-    "commission"
-  ],
-  "energy_classes": [],
-  "legal_notes": {
-    "de": "Platzhalter: Regeln je Bundesstaat (z. B. Preisangabe-Pflichten). Rechtliche Prüfung steht aus.",
-    "en": "Placeholder: rules differ by state (e.g. price disclosure requirements). Legal review pending.",
-    "es": "Marcador de posición: las normas varían por estado (p. ej. indicación del precio). Pendiente de revisión legal."
-  },
-  "todo_legal_review": true
+    "favourites"
+  ]
 }

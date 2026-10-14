@@ -1,9 +1,11 @@
 # Widerrufsbelehrung
 
-> ENTWURF, Stand 12.10.2026. Angaben in [eckigen Klammern] müssen ergänzt werden.
+> ENTWURF, Stand 14.10.2026, vor Veröffentlichung rechtlich prüfen lassen. Angaben in [eckigen Klammern] müssen ergänzt werden, [TODO: …] markiert offene Punkte.
 > Der Text folgt dem gesetzlichen Muster (Anlage 1 zu Art. 246a § 1 Abs. 2 EGBGB) in der Fassung für Dienstleistungen und digitale Inhalte. Am Wortlaut des Musters sollte nichts geändert werden.
 
-Das Widerrufsrecht besteht nur für Verbraucher. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können (§ 13 BGB). Wer [NAME DES DIENSTES] für seine Tätigkeit als Immobilienmakler oder für ein anderes Unternehmen nutzt, hat kein gesetzliches Widerrufsrecht.
+Das Widerrufsrecht besteht nur für Verbraucher. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können (§ 13 BGB). Viele Gastgeber, die eine eigene Wohnung oder ein Ferienhaus privat vermieten, sind Verbraucher und haben das nachstehende Widerrufsrecht. Wer [NAME DES DIENSTES] für eine gewerbliche Vermietung oder ein anderes Unternehmen nutzt (z. B. Ferienwohnungsvermittlung, Hotelbetrieb, Hausverwaltung), hat kein gesetzliches Widerrufsrecht.
+
+[TODO: Seit 19.06.2026 ist nach der Richtlinie (EU) 2023/2673 (Art. 11a der Verbraucherrechte-Richtlinie) bei online geschlossenen Verträgen eine elektronische Widerrufsfunktion („Widerrufsbutton“) bereitzustellen. Deutsche Umsetzung und ggf. geänderten Wortlaut des gesetzlichen Musters prüfen und die Funktion im Konto einbauen.]
 
 ## Widerrufsrecht
 
@@ -23,15 +25,17 @@ Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginn
 
 ## Vorzeitiges Erlöschen des Widerrufsrechts
 
-**Einzelnes Exposé (digitaler Inhalt).** Das Widerrufsrecht erlischt, wenn wir mit der Ausführung des Vertrags begonnen haben, nachdem Sie
+**Einzelnes Willkommensbuch (digitaler Inhalt).** Das Widerrufsrecht erlischt, wenn wir mit der Ausführung des Vertrags begonnen haben, nachdem Sie
 
 1. ausdrücklich zugestimmt haben, dass wir mit der Ausführung des Vertrags vor Ablauf der Widerrufsfrist beginnen,
 2. Ihre Kenntnis davon bestätigt haben, dass Sie durch Ihre Zustimmung mit Beginn der Ausführung des Vertrags Ihr Widerrufsrecht verlieren, und
 3. wir Ihnen eine Bestätigung des Vertrags auf einem dauerhaften Datenträger (z. B. per E-Mail) zur Verfügung gestellt haben
 
-(§ 356 Abs. 5 BGB). Die Ausführung beginnt mit der Freischaltung des Exposés ohne Wasserzeichen.
+(§ 356 Abs. 5 BGB). Die Ausführung beginnt mit der Freischaltung des Willkommensbuchs ohne Wasserzeichen, die unmittelbar nach der Zahlung erfolgt.
 
 **Abonnement (digitale Dienstleistung).** Das Widerrufsrecht erlischt, wenn wir die Dienstleistung vollständig erbracht haben und mit der Ausführung erst begonnen haben, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung durch uns verlieren (§ 356 Abs. 4 BGB).
+
+[TODO: Der Bestellvorgang holt die Zustimmung und Bestätigung nach Nr. 1 und 2 derzeit nicht ein (weder im Dienst noch im Stripe-Checkout), und der Dienst versendet keine eigene Vertragsbestätigung per E-Mail. Solange das so ist, erlischt das Widerrufsrecht nicht vorzeitig: Verbraucher können innerhalb von 14 Tagen widerrufen und erhalten den vollen Preis zurück, auch wenn das Willkommensbuch bereits heruntergeladen und damit gesperrt ist. Vor dem Bezahlen eine gesonderte, aktiv zu bestätigende Erklärung einbauen und die Bestätigung auf einem dauerhaften Datenträger sicherstellen. Außerdem prüfen, dass das Einlösen des kostenlosen Willkommensbuchs oder von Abo-Kontingent keinen eigenen entgeltlichen Vertrag begründet.]
 
 ## Muster-Widerrufsformular
 

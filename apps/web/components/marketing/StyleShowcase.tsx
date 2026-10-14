@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const PAGES = ["cover", "facts", "description"] as const;
 
 /**
- * Design showcase with tabs: six generated designs, each shown as cover, facts and description page.
+ * Design showcase with tabs: six generated designs, each shown as cover, essentials and welcome page.
  * The CTA starts a draft with exactly this design.
  */
 export function StyleShowcase() {

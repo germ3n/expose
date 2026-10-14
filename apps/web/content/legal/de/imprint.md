@@ -1,6 +1,6 @@
 # Impressum
 
-> ENTWURF, Stand 12.10.2026. Angaben in [eckigen Klammern] müssen ergänzt werden. Nicht zutreffende Abschnitte streichen.
+> ENTWURF, Stand 14.10.2026, vor Veröffentlichung rechtlich prüfen lassen. Angaben in [eckigen Klammern] müssen ergänzt werden. Nicht zutreffende Abschnitte streichen.
 
 ## Angaben gemäß § 5 DDG
 
@@ -43,6 +43,6 @@ Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor e
 
 Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich. Unsere Seiten enthalten Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links umgehend.
 
-## Beispiel-Exposés
+## Beispiel-Willkommensbücher
 
-Die auf dieser Website gezeigten Beispiel-Exposés dienen der Veranschaulichung. Die dargestellten Objekte, Preise und Kontaktdaten sind [fiktiv / mit Zustimmung der Berechtigten abgebildet].
+Die auf dieser Website gezeigten Beispiel-Willkommensbücher dienen der Veranschaulichung. Die dargestellten Unterkünfte, Gastgeber, Kontaktdaten, WLAN-Daten und Zugangscodes sind [fiktiv / mit Zustimmung der Berechtigten abgebildet]. Die Rechte an den gezeigten Fotos liegen bei [FOTOQUELLE, z. B. eigene Aufnahmen / Lizenzgeber].

@@ -85,10 +85,10 @@ def test_dark_brand_color_never_gets_a_dark_page():
 
 
 def test_style_follows_the_brief():
-    office = design.style_weights({"property_type": "Bürogebäude"})
-    assert max(office, key=office.get) in ("slate", "swiss")
-    old = design.style_weights({"year_built": 1900})
-    assert max(old, key=old.get) == "heritage"
+    cabin = design.style_weights({"property_type": "cabin"})
+    assert max(cabin, key=cabin.get) == "botanic"
+    villa = design.style_weights({"property_type": "villa"})
+    assert max(villa, key=villa.get) == "coastal"
 
 
 def test_designs_are_coherent_by_construction():
@@ -101,11 +101,11 @@ def test_designs_are_coherent_by_construction():
 
 
 def test_fonts_fit_the_mood_more_often_than_chance():
-    hits = 0
-    for i in range(300):
-        s = design.generate_procedural(f"m{i}", {"property_type": "office building"})
-        hits += "corporate" in design.FONT_META[s.type.heading].moods
-    assert hits / 300 > 0.5
+    def rate(pt: str) -> float:
+        specs = [design.generate_procedural(f"m{i}", {"property_type": pt}) for i in range(300)]
+        return sum("heritage" in design.FONT_META[s.type.heading].moods for s in specs) / 300
+
+    assert rate("cabin") > rate("apartment") + 0.08  # a cabin leans to heritage type, a flat does not
 
 
 def test_repair_clamps_and_replaces_bad_values():

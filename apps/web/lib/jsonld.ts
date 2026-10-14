@@ -6,7 +6,7 @@ type Json = Record<string, unknown>;
 
 const site = () => siteConfig.domain.replace(/\/$/, "");
 
-/** Other spellings people search for: the domain, and the brand without accents ("exposé-ai.app" -> "expose-ai.app"). */
+/** Other spellings people search for: the domain, and the brand without accents ("café.app" -> "cafe.app"). */
 function altNames(): string[] {
   const plain = siteConfig.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return [...new Set([plain, new URL(site()).host])].filter((n) => n !== siteConfig.name);
@@ -90,24 +90,5 @@ export function breadcrumbs(locale: Locale, trail: { name: string; path: string 
       name: t.name,
       item: absoluteUrl(locale, t.path),
     })),
-  };
-}
-
-/** Guide article: publisher is the organization from siteGraph(). */
-export function article(
-  locale: Locale,
-  a: { path: string; title: string; description: string; datePublished: string; dateModified: string },
-): Json {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: a.title,
-    description: a.description,
-    inLanguage: locale,
-    mainEntityOfPage: absoluteUrl(locale, a.path),
-    datePublished: a.datePublished,
-    dateModified: a.dateModified,
-    author: { "@id": `${site()}/#organization` },
-    publisher: { "@id": `${site()}/#organization` },
   };
 }

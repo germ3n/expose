@@ -238,8 +238,14 @@ export function locationCapacity(d: DesignSpec, hasMap: boolean, textChars: numb
   const rows = Math.ceil(groups.length / gcols);
   const groupsH = rows ? rows * rowH + (rows - 1) * b.gap * 0.9 + b.gap : 0;
   const rest = Math.max(600, textCapacity(d, b, b.body - b.title - b.gap, 78));
-  // with the map at its smallest: a long text shrinks the map before it moves to a second page
-  const mapH = hasMap ? 42 + b.gap : 0;
-  const first = textCapacity(d, b, b.body - b.title - mapH - groupsH - b.gap, 78);
-  return { first: textChars <= first ? textChars : Math.max(0, first), rest };
+  // the page draws the map at mapHeight() of the text it shows: a long text shrinks the map before it moves on
+  const fit = (chars: number) => {
+    const mapH = hasMap ? mapHeight(chars, groups.length) + b.gap : 0;
+    return textCapacity(d, b, b.body - b.title - mapH - groupsH - b.gap, 78);
+  };
+  if (textChars <= fit(textChars)) return { first: textChars, rest };
+  // the share that stays on the page is shorter than the whole text, so its map may be taller: settle on a size
+  let first = fit(textChars);
+  for (let i = 0; i < 3; i++) first = Math.min(first, fit(first));
+  return { first: Math.max(0, first), rest };
 }

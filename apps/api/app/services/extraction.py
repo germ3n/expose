@@ -1,4 +1,4 @@
-"""PDF source upload -> text extraction -> OpenAI structured output -> merge with field sources."""
+"""House-manual PDF upload -> text extraction -> structured output -> merge with field sources."""
 import hashlib
 import io
 import logging
@@ -137,19 +137,27 @@ def _drop(raw: dict, loc: tuple) -> bool:
     return False
 
 
+_TYPES = {"apartment", "house", "villa", "cabin", "room", "other"}
+_FAV_CATEGORIES = {"food", "cafe", "bar", "shop", "sight", "nature", "activity", "other"}
+
+
 def extracted_to_flat(x: ExtractedData, region: str) -> tuple[dict, set[str]]:
     """Converts the model output to validated flat dotted values. Invalid fields are dropped, not stored."""
-    raw = x.model_dump(exclude={"inferred_fields", "extra"}, exclude_none=True)
-    if "energy" in raw and "energy_class" in raw["energy"]:
-        raw["energy"]["class"] = raw["energy"].pop("energy_class")
+    regions.get_region(region)
+    raw = x.model_dump(exclude={"inferred_fields", "extra", "favourites"}, exclude_none=True)
     if x.extra:
         raw["extra"] = {i.label: i.value for i in x.extra if i.label}
-    if isinstance(raw.get("marketing_type"), str):
-        raw["marketing_type"] = raw["marketing_type"].strip().lower()
-    cfg = regions.get_region(region)
-    cls = (raw.get("energy") or {}).get("class")
-    if cls and cfg.energy_classes and cls not in cfg.energy_classes:
-        raw["energy"].pop("class")
+    if x.favourites:
+        raw["favourites"] = [
+            {"name": f.name, "category": c if (c := (f.category or "").strip().lower()) in _FAV_CATEGORIES else "other",
+             "note": f.note or None}
+            for f in x.favourites if f.name.strip()
+        ][:10]
+    if isinstance(raw.get("property_type"), str):
+        pt = raw["property_type"].strip().lower()
+        raw["property_type"] = pt if pt in _TYPES else "other"
+    if isinstance(raw.get("rules"), list):
+        raw["rules"] = [r.strip() for r in raw["rules"] if isinstance(r, str) and r.strip()][:40]
     for _ in range(40):  # drop offending fields one by one
         try:
             ExposeData.model_validate(raw)
@@ -160,8 +168,7 @@ def extracted_to_flat(x: ExtractedData, region: str) -> tuple[dict, set[str]]:
                 raw = {}
     model = ExposeData.model_validate(raw)
     flat = expose_service.flatten_patch(model.model_dump(by_alias=True, exclude_none=True))
-    inferred = {f.replace("energy_class", "class") for f in x.inferred_fields}
-    return flat, inferred
+    return flat, set(x.inferred_fields)
 
 
 def run(db: Session, job: Job) -> None:
@@ -178,8 +185,7 @@ def run(db: Session, job: Job) -> None:
     images = None
     if len(text) < MIN_TEXT_CHARS:  # scan: vision fallback
         images = pdf_page_images(data)
-    cfg = regions.get_region(e.region)
-    system = prompts.render("extract", currency=cfg.currency, area_unit=cfg.area_unit)
+    system = prompts.render("extract")
     result = get_integrations().ai.extract(system=system, text=redact(text[:MAX_TEXT_CHARS]), images=images)
     flat, inferred = extracted_to_flat(result, e.region)
     # field by field so the source can differ (pdf vs ai); manual values are never overwritten

@@ -2,7 +2,7 @@ import { PROPERTY, t, until } from "../support/commands";
 
 const buy = t.wizard.review.buy;
 
-describe("brochure wizard", () => {
+describe("welcome book wizard", () => {
   beforeEach(() => {
     cy.declineCookies();
     cy.task("clearDir", Cypress.config("downloadsFolder"));
@@ -25,16 +25,15 @@ describe("brochure wizard", () => {
 
     cy.location("pathname").then((pathname) => {
       const id = pathname.split("/")[3];
-      const expose = () => cy.api<{ data: Record<string, unknown>; files: unknown[]; texts: { object: string | null }; status: string; style: { design: unknown } }>("GET", `/api/exposes/${id}`);
+      const expose = () => cy.api<{ data: Record<string, unknown>; files: unknown[]; texts: { welcome: string | null }; status: string; style: { design: unknown } }>("GET", `/api/exposes/${id}`);
       expose().its("style.design").should("not.be.null");
 
       // step 1: a typed value is saved without a save button
       cy.get("#f-title").type(PROPERTY.title);
-      cy.get("#f-price").type("489000");
-      cy.get("#f-city").type("Berlin").blur();
+      cy.get("#f-guests").type("4").blur();
       cy.get("aside").contains(PROPERTY.title).should("exist"); // live preview next to the form
       until(expose, (e) => e.data.title === PROPERTY.title);
-      // the remaining required fields (selects, energy certificate) are filled through the API to keep this short
+      // the remaining required fields (address, times) are filled through the API to keep this short
       cy.api("PATCH", `/api/exposes/${id}`, { data: PROPERTY });
 
       // step 3: photo upload
@@ -43,12 +42,12 @@ describe("brochure wizard", () => {
       cy.get("main img[src*='/api/files/']").should("be.visible");
       expose().its("files").should("have.length", 1);
 
-      // step 4: generated description
+      // step 4: generated welcome message
       cy.visit(`/en/wizard/${id}/4`);
       cy.contains("button", "Generate text").first().click();
-      cy.get("#text-object", { timeout: 30000 }).should(($el) => expect(($el.val() as string).length).to.be.greaterThan(20));
+      cy.get("#text-welcome", { timeout: 30000 }).should(($el) => expect(($el.val() as string).length).to.be.greaterThan(20));
 
-      // step 6: the first brochure is free; downloading locks it
+      // step 6: the first book is free; downloading locks it
       cy.visit(`/en/wizard/${id}/6`);
       cy.contains("button", buy.useFree).should("be.enabled").click();
       cy.contains(buy.paid).should("be.visible");
@@ -66,7 +65,7 @@ describe("brochure wizard", () => {
       cy.contains(buy.lockedTitle).should("be.visible");
       expose().its("status").should("eq", "downloaded");
 
-      // a locked brochure can no longer be changed
+      // a locked book can no longer be changed
       cy.request({ method: "PATCH", url: `/api/exposes/${id}`, body: { data: { title: "changed" } }, headers: { Origin: Cypress.config("baseUrl") as string }, failOnStatusCode: false })
         .its("status")
         .should("be.oneOf", [403, 409, 423]);
@@ -84,7 +83,7 @@ describe("brochure wizard", () => {
       cy.get("#f-title").should("have.value", "");
       cy.get("main input[type='file']").first().selectFile("cypress/fixtures/property.pdf", { force: true });
       // which fields come back depends on the model behind the import; a handful of them must be filled
-      const fields = ["title", "price", "area_living", "rooms", "year_built", "city"];
+      const fields = ["title", "guests", "checkin_from", "checkout_by", "wifi_name", "wifi_password"];
       cy.get("main", { timeout: 90000 }).should(($main) => {
         const filled = fields.filter((f) => ($main.find(`#f-${f}`).val() as string | undefined)?.length);
         expect(filled.length, `filled of ${fields.join(", ")}`).to.be.at.least(3);
@@ -104,7 +103,7 @@ describe("brochure wizard", () => {
     });
   });
 
-  it("keeps one customer's brochure away from another", () => {
+  it("keeps one customer's book away from another", () => {
     cy.signUp();
     cy.createExpose().then(({ id }) => {
       cy.clearCookies();

@@ -108,7 +108,7 @@ function AddPlace({
 }) {
   const t = useTranslations("wizard.location");
   const tx = useExposeStrings();
-  const [category, setCategory] = useState<LocationCategoryKey>("shopping");
+  const [category, setCategory] = useState<LocationCategoryKey>("groceries");
   const [name, setName] = useState("");
   const [dist, setDist] = useState("");
   const [unit, setUnit] = useState<"m" | "km">("m");

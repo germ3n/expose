@@ -8,16 +8,17 @@ import httpx
 
 log = logging.getLogger("maps")
 
-CATEGORIES = ["shopping", "transit", "sport", "education", "health", "food", "nature"]
+# What a guest looks for around a holiday rental
+CATEGORIES = ["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
 
 PLACE_TYPES = {
-    "shopping": ["supermarket", "grocery_store", "shopping_mall"],
-    "transit": ["train_station", "subway_station", "bus_station", "transit_station"],
-    "sport": ["gym", "fitness_center", "swimming_pool", "sports_complex"],
-    "education": ["school", "primary_school", "secondary_school", "preschool"],
-    "health": ["doctor", "pharmacy", "hospital", "dental_clinic"],
-    "food": ["restaurant", "cafe", "bakery"],
-    "nature": ["park", "hiking_area", "national_park"],
+    "groceries": ["supermarket", "grocery_store", "convenience_store", "bakery"],
+    "food": ["restaurant", "cafe"],
+    "transit": ["train_station", "subway_station", "bus_station", "light_rail_station"],
+    "health": ["pharmacy", "hospital", "doctor"],
+    "sights": ["tourist_attraction", "museum", "historical_landmark", "art_gallery"],
+    "nature": ["park", "beach", "hiking_area", "national_park"],
+    "nightlife": ["bar", "night_club", "wine_bar"],
 }
 
 
@@ -92,13 +93,13 @@ _BASE = {"DE": (52.52, 13.405), "ES": (40.4168, -3.7038), "GB": (51.5074, -0.127
          "US": (40.7128, -74.006), "AU": (-33.8688, 151.2093)}
 
 _NAMES = {
-    "shopping": ["Fresh Market", "Daily Supermarket", "City Drugstore", "Corner Grocery"],
+    "groceries": ["Fresh Market", "Corner Grocery", "Bakery Sunrise", "Daily Supermarket"],
+    "food": ["Cafe Corner", "Bistro Central", "Trattoria Roma", "Harbour Grill"],
     "transit": ["Central Station", "Main Street Stop", "Metro Stop North", "Bus Terminal"],
-    "sport": ["FitPoint Gym", "Municipal Pool", "Sports Park", "Tennis Club"],
-    "education": ["Primary School", "Little Stars Daycare", "Secondary School", "Language School"],
-    "health": ["Dr. Example Practice", "Central Pharmacy", "Health Center", "Dental Clinic"],
-    "food": ["Cafe Corner", "Bistro Central", "Bakery Sunrise", "Trattoria Roma"],
+    "health": ["Central Pharmacy", "City Hospital", "Health Center", "Night Pharmacy"],
+    "sights": ["Old Town Square", "City Museum", "Castle Hill", "Art Gallery"],
     "nature": ["City Park", "Riverside Green", "Botanical Garden", "Forest Trail"],
+    "nightlife": ["The Lantern Bar", "Rooftop Lounge", "Wine Corner", "Jazz Cellar"],
 }
 
 

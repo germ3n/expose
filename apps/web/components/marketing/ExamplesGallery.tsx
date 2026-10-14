@@ -4,9 +4,10 @@ import { SamplePage } from "@/components/expose/SamplePage";
 import { Section } from "./Section";
 import { StartCta } from "./StartCta";
 
-const PAGES = ["cover", "facts", "description", "features"] as const;
+/** One page of every kind the book has: cover, welcome, essentials, arrival, house rules, neighbourhood, favourites, host. */
+const PAGES = ["cover", "description", "facts", "arrival", "features", "location", "picks", "contact"] as const;
 
-/** Examples page: six generated design directions, each with four pages of the demo exposé. */
+/** Examples page: six generated design directions, each with eight pages of the demo welcome book. */
 export function ExamplesGallery() {
   const t = useTranslations("examples");
   const td = useTranslations("showcase");

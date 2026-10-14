@@ -1,4 +1,4 @@
-"""Schema handed to OpenAI Structured Outputs for PDF extraction (all fields nullable, strict-friendly)."""
+"""Schema handed to the model for extraction from a house manual / listing (all fields nullable, strict-friendly)."""
 from pydantic import BaseModel, Field
 
 
@@ -10,40 +10,36 @@ class ExtractedAddress(BaseModel):
     country: str | None = None
 
 
-class ExtractedEnergy(BaseModel):
-    certificate_type: str | None = None
-    value: float | None = None
-    carrier: str | None = None
-    energy_class: str | None = Field(None, description="Energy efficiency class, e.g. A+, B, G")
-
-
 class ExtraItem(BaseModel):
     label: str
     value: str
 
 
+class ExtractedFavourite(BaseModel):
+    name: str
+    category: str | None = Field(None, description="One of: food, cafe, bar, shop, sight, nature, activity, other")
+    note: str | None = Field(None, description="The host's tip about the place, as written")
+
+
 class ExtractedData(BaseModel):
-    title: str | None = None
-    property_type: str | None = None
-    marketing_type: str | None = Field(None, description="'sale' or 'rent'")
-    price: float | None = None
-    area_living: float | None = None
-    area_plot: float | None = None
-    rooms: float | None = None
+    title: str | None = Field(None, description="Name of the rental, e.g. 'Sea-view loft in Alfama'")
+    property_type: str | None = Field(None, description="One of: apartment, house, villa, cabin, room, other")
+    address: ExtractedAddress | None = None
+    guests: int | None = Field(None, description="Maximum number of guests")
     bedrooms: int | None = None
     bathrooms: int | None = None
-    floor: int | None = None
-    year_built: int | None = None
-    condition: str | None = None
-    heating: str | None = None
-    features: list[str] | None = None
-    address: ExtractedAddress | None = None
-    energy: ExtractedEnergy | None = None
-    commission: str | None = None
-    additional_costs: float | None = None
-    service_charge: float | None = None
-    available_from: str | None = None
-    extra: list[ExtraItem] | None = None
+    checkin_from: str | None = Field(None, description="Earliest check-in time as HH:MM (24 h)")
+    checkin_until: str | None = Field(None, description="Latest check-in time as HH:MM (24 h)")
+    checkout_by: str | None = Field(None, description="Check-out time as HH:MM (24 h)")
+    wifi_name: str | None = None
+    wifi_password: str | None = None
+    parking: str | None = None
+    emergency: str | None = Field(None, description="Emergency phone numbers stated in the document")
+    checkin_notes: str | None = Field(None, description="How guests get in: keys, key box, door codes, directions")
+    checkout_notes: str | None = Field(None, description="What guests should do before leaving")
+    rules: list[str] | None = Field(None, description="House rules, one short rule per item")
+    extra: list[ExtraItem] | None = Field(None, description="Other practical information (heating, rubbish, laundry...)")
+    favourites: list[ExtractedFavourite] | None = Field(None, description="Places the host recommends")
     inferred_fields: list[str] = Field(
         default_factory=list,
         description="Dotted names of fields that are NOT literally stated in the document but inferred.",

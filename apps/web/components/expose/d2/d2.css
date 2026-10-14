@@ -736,31 +736,165 @@
   white-space: nowrap;
 }
 
-/* ---------- legal ---------- */
-.x2-legal-text {
-  font-size: 7.6pt;
-  line-height: 1.5;
-  color: var(--d-muted);
-  overflow-wrap: break-word;
-}
+/* ---------- blocks (arrival, emergency) ---------- */
 .x2-block {
   flex: none;
   display: flex;
   flex-direction: column;
   gap: 2.4mm;
 }
-.x2-block .xp-energy-scale {
-  margin: 1mm 0 2mm;
+
+/* ---------- Wi-Fi card (essentials) ---------- */
+.x2-wifi {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: calc(var(--d-gap) * 1.4);
+  padding: calc(var(--d-gap) * 0.9);
+  background: color-mix(in srgb, var(--d-accent) 8%, var(--d-surface));
+  border-radius: var(--d-radius, 0);
+  container-type: inline-size;
 }
-/* energy scale: light tints with ink labels, the object's class filled with the accent */
-.x2-page .xp-energy-scale div {
-  background: color-mix(in srgb, var(--d-accent) calc(var(--p, 50%) * 0.22), var(--d-surface)); /* light enough for the ink on any palette */
-  color: var(--d-ink);
+.x2-wifi-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  min-width: 0;
+  container-type: inline-size;
 }
-.x2-page .xp-energy-scale div[data-active="true"] {
-  background: var(--d-accent);
-  color: var(--d-on-accent);
-  outline-color: var(--d-ink);
+.x2-wifi dl {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+.x2-wifi dt {
+  font-size: 7pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--d-muted);
+  margin-bottom: 0.6mm;
+}
+.x2-wifi dd {
+  font-size: calc(var(--d-body) * 1.25);
+  overflow-wrap: anywhere;
+}
+.x2-wifi .x2-wifi-pass {
+  font-family: var(--x-font-heading);
+  font-weight: var(--d-weight);
+  font-size: min(calc(var(--d-price) * 0.72), calc(100cqi / (var(--n, 8) * 0.6)));
+  line-height: 1.05;
+  color: var(--d-accent);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.x2-wifi-qr {
+  width: 30mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4mm;
+}
+.x2-wifi-qr svg {
+  width: 30mm;
+  height: 30mm;
+  display: block;
+}
+.x2-wifi-qr figcaption {
+  font-size: 6.4pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-muted);
+  text-align: center;
+}
+
+/* ---------- arrival & departure ---------- */
+.x2-step + .x2-step {
+  padding-top: var(--d-gap);
+  border-top: 0.25mm solid var(--d-line);
+}
+.x2-step .x2-h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2mm 6mm;
+}
+.x2-step-time {
+  font-family: var(--x-font-body);
+  font-size: calc(var(--d-body) * 1.05);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--d-accent);
+}
+.x2-content[data-fill="sparse"] .x2-step .x2-text {
+  font-size: calc(var(--d-body) * 1.12);
+}
+
+/* ---------- the host's favourites ---------- */
+.x2-picks {
+  flex: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--d-gap) * 1.1);
+}
+.x2-pick {
+  display: grid;
+  grid-template-columns: 11mm 1fr;
+  gap: 4mm;
+  break-inside: avoid;
+}
+.x2-pick + .x2-pick {
+  padding-top: calc(var(--d-gap) * 1.1);
+  border-top: 0.25mm solid var(--d-line);
+}
+.x2-pick-no {
+  font-family: var(--x-font-heading);
+  font-weight: var(--d-weight);
+  font-size: calc(var(--d-h2) * 1.15);
+  line-height: 1;
+  color: var(--d-accent);
+}
+.x2-pick-cat {
+  display: block;
+  font-size: 6.8pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--d-muted);
+  margin-bottom: 1mm;
+}
+.x2-pick-name {
+  font-family: var(--x-font-heading);
+  font-weight: var(--d-weight);
+  font-size: var(--d-h2);
+  line-height: 1.15;
+  text-transform: var(--d-case);
+  letter-spacing: var(--d-tracking);
+  overflow-wrap: anywhere;
+}
+.x2-pick p {
+  margin-top: 1.4mm;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.x2-content[data-fill="sparse"] .x2-pick p {
+  font-size: calc(var(--d-body) * 1.12);
+}
+
+/* ---------- emergency (host page) ---------- */
+.x2-emergency {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  padding-top: var(--d-gap);
+  border-top: 0.25mm solid var(--d-line);
+}
+.x2-emergency .x2-h3 {
+  font-size: calc(var(--d-h2) * 0.8);
 }
 
 /* ---------- contact (full dark page) ---------- */
@@ -1253,14 +1387,6 @@
 }
 .x2-content[data-fill="sparse"] .x2-facts .x2-fact {
   padding-block: 3.6mm;
-}
-
-/* legal: the fine print settles at the bottom of the page instead of floating under the energy block */
-.x2-page[data-kind="legal"] .x2-legal-text:first-of-type {
-  margin-top: auto;
-}
-.x2-page[data-kind="legal"] .x2-body {
-  gap: calc(var(--d-gap) * 1.2);
 }
 
 /* the blocks of a content page are flex items of the body itself, so a block order can place the photo among them */

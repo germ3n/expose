@@ -6,10 +6,11 @@ import { useTranslations } from "next-intl";
 import { MoveHorizontal } from "lucide-react";
 import { SamplePage } from "@/components/expose/SamplePage";
 import { Section, SectionHead } from "./Section";
+import { demoDesign } from "./demo-design";
 
 const ROWS = ["r1", "r2", "r3", "r4", "r5", "r6"] as const;
 
-/** Draggable before/after comparison: plain data sheet vs. the finished exposé. */
+/** Draggable before/after comparison: plain house notes vs. the finished welcome book (cover and essentials). */
 export function BeforeAfter() {
   const t = useTranslations("landing.beforeAfter");
   const [pos, setPos] = useState(50);
@@ -40,7 +41,7 @@ export function BeforeAfter() {
         className="relative mx-auto aspect-[3/4] max-w-[1180px] overflow-hidden rounded-xl bg-background shadow-md select-none sm:aspect-[16/10]"
         style={{ ["--pos" as string]: `${pos}%` }}
       >
-        {/* before: plain data sheet */}
+        {/* before: plain house notes */}
         <div className="absolute inset-0 grid place-items-center bg-neutral-200 p-[4%]">
           <div className="h-full w-full max-w-[420px] bg-background p-5 font-serif text-[13px] text-neutral-800 shadow-sm">
             <p className="mb-3 text-base font-bold">{t("sheetTitle")}</p>
@@ -59,8 +60,8 @@ export function BeforeAfter() {
         {/* after: the real template */}
         <div className="absolute inset-0 grid place-items-center bg-sand-100 p-[3%]" style={{ clipPath: "inset(0 0 0 var(--pos))" }}>
           <div className="grid h-full w-full max-w-[640px] grid-cols-2 items-center gap-[3%]">
-            <SamplePage layout="elegant" kind="cover" />
-            <SamplePage layout="elegant" kind="location" />
+            <SamplePage layout="elegant" kind="cover" design={demoDesign("gallery")} />
+            <SamplePage layout="elegant" kind="facts" design={demoDesign("gallery")} />
           </div>
         </div>
         <span className="absolute top-4 left-4 z-[3] rounded-full bg-background/90 px-2.5 py-1.5 font-mono text-[11px] tracking-wide text-neutral-600 uppercase shadow-sm">

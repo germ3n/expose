@@ -18,11 +18,12 @@ import { DataFieldGroup } from "./DataFieldGroup";
 import { LocationList } from "./LocationList";
 import { MapPanel } from "./MapPanel";
 import { StepSection } from "./StepSection";
+import { FavouritesEditor } from "./FavouritesEditor";
 
 const ADDRESS = [F.street, F.number, F.zip, F.city, F.country];
 const MAX_ANALYSES = 2;
 
-/** Step 2: address, privacy toggle, facility analysis (max. 2 per exposé), map and distances. */
+/** Step 2, the neighbourhood: address, privacy toggle, amenity analysis (max. 2 per book), map, the host's favourites. */
 export function StepLocation() {
   const t = useTranslations("wizard.location");
   const errMsg = useErrorMessage();
@@ -115,6 +116,10 @@ export function StepLocation() {
           />
         </StepSection>
       ) : null}
+
+      <StepSection title={t("favouritesTitle")} description={t("favouritesText")}>
+        <FavouritesEditor />
+      </StepSection>
     </div>
   );
 }

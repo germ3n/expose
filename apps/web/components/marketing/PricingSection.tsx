@@ -13,7 +13,7 @@ import { Section, SectionHead } from "./Section";
 
 const PLANS = ["starter", "pro", "ultra"] as const;
 
-/** Pricing: single exposé (30 EUR net) plus Starter/Pro/Ultra (prices from `GET /billing/plans`) with interval toggle. */
+/** Pricing: single welcome book (30 EUR net) plus Starter/Pro/Ultra (prices from `GET /billing/plans`) with interval toggle. */
 export function PricingSection() {
   const t = useTranslations("pricing");
   const locale = useLocale() as Locale;
@@ -45,7 +45,7 @@ export function PricingSection() {
           const price = plan?.prices[interval];
           const quota = plan?.monthly_quota ?? null;
           const amount = price?.amount != null ? price.amount / 100 : null;
-          const perBrochure =
+          const perBook =
             amount != null && quota
               ? formatCurrency(interval === "month" ? amount / quota : amount / (quota * 12), price!.currency, locale)
               : null;
@@ -56,7 +56,7 @@ export function PricingSection() {
               audience={t(`plans.${p}.audience`)}
               price={amount != null ? formatCurrency(amount, price!.currency, locale) : t("tbd")}
               priceNote={interval === "month" ? t("perMonth") : t("perYear")}
-              perExpose={perBrochure ? t("perExpose", { price: perBrochure }) : t("perExposeTbd")}
+              perExpose={perBook ? t("perExpose", { price: perBook }) : t("perExposeTbd")}
               features={[
                 quota != null ? t("quota", { n: quota }) : t("quotaTbd"),
                 t("expiresNote"),

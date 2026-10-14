@@ -14,27 +14,27 @@ describe("computeMissing", () => {
 
   it("detects filled and empty nested fields", () => {
     const missing = computeMissing(
-      { title: "x", price: 1, address: { city: "Berlin", street: "", zip: "10115" }, energy: { class: "C" } },
-      ["title", "price", "address.city", "address.street", "energy.class", "energy.value"],
+      { title: "x", checkin_from: "15:00", address: { city: "Berlin", street: "", zip: "10115" } },
+      ["title", "checkin_from", "address.city", "address.street", "checkout_by"],
     );
-    expect(missing).toEqual(["address.street", "energy.value"]);
+    expect(missing).toEqual(["address.street", "checkout_by"]);
   });
 
   it("treats 0 as filled but empty string/whitespace as missing", () => {
-    expect(computeMissing({ price: 0, title: "  " }, ["price", "title"])).toEqual(["title"]);
+    expect(computeMissing({ bedrooms: 0, title: "  " }, ["bedrooms", "title"])).toEqual(["title"]);
   });
 
   it("expands group keys", () => {
-    expect(computeMissing({ energy: { class: "A" } }, ["energy"])).toEqual(["energy"]);
-    expect(computeMissing({ energy: { certificate_type: "demand", value: 1, carrier: "gas", class: "A" } }, ["energy"])).toEqual([]);
+    expect(computeMissing({ address: { city: "Berlin" } }, ["address"])).toEqual(["address"]);
+    expect(computeMissing({ address: { street: "A", zip: "1", city: "B" } }, ["address"])).toEqual([]);
   });
 
   it("matches missing keys for nested paths", () => {
-    expect(isMissingKey(["energy"], "energy.class")).toBe(true);
+    expect(isMissingKey(["address"], "address.city")).toBe(true);
     expect(isMissingKey(["address.city"], "address.zip")).toBe(false);
   });
 
-  it("sample exposé is complete for DE, an empty one is not", () => {
+  it("the sample book is complete for DE, an empty one is not", () => {
     expect(computeCompleteness(sampleExpose(), DE).complete).toBe(true);
     const e = sampleExpose();
     e.data = {};
@@ -55,8 +55,10 @@ describe("helpers", () => {
 
   it("builds nested PATCH fragments and clears with null", () => {
     expect(inputToPatch(FIELD_DEFS.city, "Berlin")).toEqual({ address: { city: "Berlin" } });
-    expect(inputToPatch(FIELD_DEFS.energy_value, "")).toEqual({ energy: { value: null } });
-    expect(inputToPatch(FIELD_DEFS.price, "12x")).toBeUndefined();
+    expect(inputToPatch(FIELD_DEFS.wifi_name, "")).toEqual({ wifi_name: null });
+    expect(inputToPatch(FIELD_DEFS.guests, "12x")).toBeUndefined();
+    expect(inputToPatch(FIELD_DEFS.guests, "0")).toBeUndefined();
+    expect(inputToPatch(FIELD_DEFS.guests, "4")).toEqual({ guests: 4 });
   });
 
   it("deep merges patches", () => {

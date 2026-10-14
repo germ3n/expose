@@ -1,97 +1,104 @@
 import { describe, expect, it } from "vitest";
-import { COUNTRIES, areaUnitOf, convertArea, currencyOf, energyClassesOf, englishVariantOf, formatRegionOf, normalizeCountry } from "@/lib/expose/units";
+import { COUNTRIES, englishVariantOf, formatRegionOf, normalizeCountry } from "@/lib/expose/units";
 import { buildExposeModel } from "@/lib/expose/model";
+import { wifiPayload, qrPath } from "@/lib/expose/wifi";
 import { DEMO_BRAND, sampleExpose } from "@/lib/demo/sample";
 
-describe("currency and area unit", () => {
-  it("defaults to euro and square metres, whatever the region", () => {
-    expect(currencyOf({})).toBe("EUR");
-    expect(areaUnitOf({})).toBe("sqm");
-    const us = sampleExpose({ region: "US", language: "en" });
-    const m = buildExposeModel(us, { brand: DEMO_BRAND });
-    expect(m.price).toMatch(/€/);
-    expect(m.facts.find((f) => f.key === "area_living")?.value).toContain("m²");
-  });
-
-  it("follows the choice, then the country", () => {
-    expect(currencyOf({ currency: "GBP" })).toBe("GBP");
-    expect(currencyOf({ address: { country: "GB" } })).toBe("GBP");
-    expect(currencyOf({ address: { country: "CH" } })).toBe("CHF");
-    expect(currencyOf({ address: { country: "US" } })).toBe("USD");
-    expect(COUNTRIES).toEqual(["DE", "ES", "GB", "CH", "US"]);
-    expect(currencyOf({ currency: "USD", address: { country: "GB" } })).toBe("USD");
-    const e = sampleExpose({ language: "en" });
-    e.data = { ...e.data, currency: "GBP", area_unit: "sqft", area_living: 1017.4 };
-    const m = buildExposeModel(e, { brand: DEMO_BRAND });
-    expect(m.price).toMatch(/£/);
-    expect(m.facts.find((f) => f.key === "area_living")?.value).toContain("sq ft");
-  });
-
-  it("converts areas and keeps a round trip stable", () => {
-    expect(convertArea(100, "sqm", "sqft")).toBeCloseTo(1076.4, 1);
-    expect(convertArea(convertArea(94.5, "sqm", "sqft"), "sqft", "sqm")).toBeCloseTo(94.5, 1);
-    expect(convertArea(50, "sqm", "sqm")).toBe(50);
-  });
-
+describe("countries", () => {
   it("maps free-text countries to the dropdown codes", () => {
+    expect(COUNTRIES).toContain("PT");
     expect(normalizeCountry("Deutschland")).toBe("DE");
     expect(normalizeCountry(" spain ")).toBe("ES");
     expect(normalizeCountry("Reino Unido")).toBe("GB");
-    expect(normalizeCountry("Schweiz")).toBe("CH");
+    expect(normalizeCountry("Kroatien")).toBe("HR");
     expect(normalizeCountry("USA")).toBe("US");
-    expect(normalizeCountry("United States")).toBe("US");
-    expect(normalizeCountry("France")).toBe("France");
+    expect(normalizeCountry("Atlantis")).toBe("Atlantis");
     expect(normalizeCountry(null)).toBe("");
   });
 
-  it("always offers energy classes, also for regions without a national scale", () => {
-    expect(energyClassesOf({}, [])).toEqual(["A", "B", "C", "D", "E", "F", "G"]);
-    expect(energyClassesOf({}, ["X", "Y"])).toEqual(["X", "Y"]);
-    expect(energyClassesOf({ address: { country: "Deutschland" } }, [])).toContain("A+");
-    expect(energyClassesOf({ address: { country: "GB" } }, ["A+", "A"])).toEqual(["A", "B", "C", "D", "E", "F", "G"]);
-  });
-});
-
-describe("contact page text", () => {
-  it("uses the custom line when set and the standard sentence otherwise", () => {
-    const e = sampleExpose({ language: "de" });
-    expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBeNull();
-    e.texts = { ...e.texts, contact: "  Rufen Sie mich gern an.  " };
-    expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBe("Rufen Sie mich gern an.");
-    e.texts = { ...e.texts, contact: "   " };
-    expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBeNull();
-  });
-});
-
-describe("British and American English", () => {
-  it("the property's country decides the variant, then the account's region", () => {
+  it("the rental's country decides the English variant, then the account's region", () => {
     expect(englishVariantOf({ address: { country: "US" } }, "DE")).toBe("US");
-    expect(englishVariantOf({ address: { country: "GB" } }, "US")).toBe("GB");
+    expect(englishVariantOf({ address: { country: "PT" } }, "US")).toBe("GB");
     expect(englishVariantOf({}, "US")).toBe("US");
     expect(englishVariantOf({}, "DE")).toBe("GB");
     expect(formatRegionOf({ address: { country: "United States" } }, "DE")).toBe("US");
+    expect(formatRegionOf({ address: { country: "AT" } }, "GB")).toBe("DE");
     expect(formatRegionOf({}, "GB")).toBe("GB");
   });
+});
 
-  it("uses American vocabulary, number and date formats for a US property", () => {
-    const e = sampleExpose({ language: "en" });
-    e.data = { ...e.data, features: ["elevator", "cellar"], marketing_type: "rent", price: 3200, area_unit: "sqft", area_living: 1200, available_from: "2026-03-04", address: { country: "US", city: "Austin" } };
-    const us = buildExposeModel(e, { brand: DEMO_BRAND });
-    expect(us.features).toEqual(["Elevator", "Basement"]);
-    expect(us.marketingLabel).toBe("For rent");
-    expect(us.price).toBe("$3,200"); // currency follows the country
-    expect(us.facts.find((f) => f.key === "available_from")?.value).toBe("Mar 4, 2026");
-    e.data = { ...e.data, address: { country: "GB", city: "Leeds" } };
-    const gb = buildExposeModel(e, { brand: DEMO_BRAND });
-    expect(gb.features).toEqual(["Lift", "Cellar"]);
-    expect(gb.marketingLabel).toBe("To let");
-    expect(gb.price).toBe("£3,200");
-    expect(gb.facts.find((f) => f.key === "available_from")?.value).toBe("4 Mar 2026");
+describe("welcome book model", () => {
+  it("builds the pages of a full book in reading order", () => {
+    const m = buildExposeModel(sampleExpose(), { brand: DEMO_BRAND });
+    // content pages in order; a page that continues on the next one (a long guide text) is listed once
+    const kinds = m.pages
+      .map((p) => p.kind)
+      .filter((k) => !["statement", "photo", "opener", "gallery", "floorplan"].includes(k))
+      .filter((k, i, all) => k !== all[i - 1]);
+    expect(kinds).toEqual(["cover", "description", "facts", "arrival", "features", "location", "picks", "contact"]);
+    expect(m.stats.map((s) => s.key)).toEqual(["checkin", "checkout", "guests"]);
+    expect(m.rules).toContain("Rauchen ist in der Unterkunft nicht erlaubt");
+    expect(m.picks.map((p) => p.no)).toEqual([1, 2, 3]);
+    expect(m.nearestHealth[0].name).toBe("Apotheke Mitte");
   });
 
-  it("German exposés for Switzerland use Swiss number formatting", () => {
+  it("leaves out pages that would be empty", () => {
+    const e = sampleExpose();
+    e.data = { title: "Leer", address: { city: "Berlin" } };
+    e.texts = { welcome: null, location: null };
+    e.location = null;
+    e.files = [];
+    const kinds = buildExposeModel(e, { brand: DEMO_BRAND }).pages.map((p) => p.kind);
+    expect(kinds).toEqual(["cover", "facts", "contact"]); // the essentials page still shows the address
+  });
+
+  it("gives long arrival instructions a page each and splits many favourites", () => {
+    const e = sampleExpose();
+    e.data = {
+      ...e.data,
+      checkin_notes: "Schlüssel. ".repeat(100),
+      checkout_notes: "Müll. ".repeat(100),
+      favourites: Array.from({ length: 9 }, (_, i) => ({ name: `Ort ${i + 1}`, category: "food" as const, note: "Ein Tipp. ".repeat(12) })),
+    };
+    const pages = buildExposeModel(e, { brand: DEMO_BRAND }).pages;
+    expect(pages.filter((p) => p.kind === "arrival").map((p) => (p as { part: string }).part)).toEqual(["in", "out"]);
+    const picks = pages.filter((p) => p.kind === "picks") as { range: [number, number] }[];
+    expect(picks.length).toBeGreaterThan(1);
+    expect(picks[picks.length - 1].range[1]).toBe(9);
+  });
+
+  it("prints the region's emergency number unless the host gives one", () => {
+    const e = sampleExpose({ region: "US", language: "en" });
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).emergency).toBe("911");
+    e.data = { ...e.data, emergency: "112 · Police 110" };
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).emergency).toBe("112 · Police 110");
+  });
+
+  it("uses the custom host note when set and the standard sentence otherwise", () => {
     const e = sampleExpose({ language: "de" });
-    e.data = { ...e.data, price: 1250000, currency: "CHF", address: { country: "CH", city: "Zürich" } };
-    expect(buildExposeModel(e, { brand: DEMO_BRAND }).price).toMatch(/CHF.*1.250.000/);
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBeNull();
+    e.texts = { ...e.texts, contact: "  Schreiben Sie uns jederzeit.  " };
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBe("Schreiben Sie uns jederzeit.");
+  });
+
+  it("uses American vocabulary for a US rental", () => {
+    const e = sampleExpose({ language: "en" });
+    e.data = { ...e.data, rules: ["recycling", "Shoes off, please"], address: { country: "US", city: "Austin" } };
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).rules).toEqual(["Please sort the trash for recycling", "Shoes off, please"]);
+    e.data = { ...e.data, address: { country: "GB", city: "Leeds" } };
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).rules[0]).toBe("Please sort the rubbish for recycling");
+  });
+});
+
+describe("Wi-Fi QR code", () => {
+  it("escapes special characters and handles open networks", () => {
+    expect(wifiPayload("Café;Gast", 'p"w:1')).toBe(String.raw`WIFI:T:WPA;S:Café\;Gast;P:p\"w\:1;;`);
+    expect(wifiPayload("Open", null)).toBe("WIFI:T:nopass;S:Open;;");
+  });
+
+  it("draws a square code", () => {
+    const { d, size } = qrPath(wifiPayload("Stadtpark-Gast", "sonnenbalkon24"));
+    expect(size).toBeGreaterThanOrEqual(21);
+    expect(d.startsWith("M")).toBe(true);
   });
 });

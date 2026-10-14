@@ -4,8 +4,7 @@ import { computeMissing } from "../expose/fields";
 import { regionConfigFor } from "./regions";
 
 /**
- * Clearly fake demo data: used by the landing page, the examples gallery,
- * the template preview in the style picker and the mock API.
+ * Clearly fake demo data: used by the landing page, the examples gallery and the sign-in showcase.
  */
 
 export const DEMO_PHOTOS = [
@@ -32,12 +31,13 @@ export const DEMO_LOCATION: LocationResult = {
   lng: 11.582,
   categories: [
     {
-      key: "shopping",
+      key: "groceries",
       items: [
         { name: "Supermarkt Mitte", distance_m: 220, lat: 48.1366, lng: 11.5846 },
-        { name: "Drogerie am Platz", distance_m: 380, lat: 48.1338, lng: 11.5791 },
+        { name: "Bäckerei Sonnenschein", distance_m: 140, lat: 48.1338, lng: 11.5791 },
       ],
     },
+    { key: "food", items: [{ name: "Café Lindenhof", distance_m: 180, lat: 48.1347, lng: 11.5838 }, { name: "Trattoria Roma", distance_m: 350, lat: 48.1359, lng: 11.5869 }] },
     {
       key: "transit",
       items: [
@@ -45,26 +45,25 @@ export const DEMO_LOCATION: LocationResult = {
         { name: "Bushaltestelle Mitte", distance_m: 120, lat: 48.1356, lng: 11.5833 },
       ],
     },
-    { key: "education", items: [{ name: "Grundschule am Park", distance_m: 640, lat: 48.1311, lng: 11.5868 }] },
-    { key: "health", items: [{ name: "Apotheke Mitte", distance_m: 310, lat: 48.1372, lng: 11.5788 }] },
-    { key: "food", items: [{ name: "Café Lindenhof", distance_m: 180, lat: 48.1347, lng: 11.5838 }] },
-    { key: "sport", items: [{ name: "Fitnessstudio Zentrum", distance_m: 520, lat: 48.1325, lng: 11.5776 }] },
+    { key: "health", items: [{ name: "Apotheke Mitte", distance_m: 310, lat: 48.1372, lng: 11.5788 }, { name: "Klinikum Zentrum", distance_m: 1200, lat: 48.1301, lng: 11.5899 }] },
+    { key: "sights", items: [{ name: "Altes Rathaus", distance_m: 640, lat: 48.1311, lng: 11.5868 }] },
     { key: "nature", items: [{ name: "Stadtpark", distance_m: 700, lat: 48.1398, lng: 11.5872 }] },
+    { key: "nightlife", items: [{ name: "Laternen-Bar", distance_m: 520, lat: 48.1325, lng: 11.5776 }] },
   ],
 };
 
-export const DEMO_TEXT_OBJECT =
-  "Diese helle 3-Zimmer-Wohnung in zentraler Lage überzeugt durch ihren durchdachten Grundriss und die hochwertige Ausstattung. Große Fensterflächen sorgen für viel Tageslicht, der offene Wohn- und Essbereich bildet das Herzstück der Wohnung.\n\nDie moderne Einbauküche, das Parkett in allen Wohnräumen und der sonnige Balkon machen das Objekt zu einem Zuhause, in dem man sich sofort wohlfühlt.";
+export const DEMO_TEXT_WELCOME =
+  "Herzlich willkommen in der Altbauwohnung am Stadtpark! Wir freuen uns, dass Sie Ihre Tage in München bei uns verbringen.\n\nDie Wohnung liegt im dritten Stock eines ruhigen Altbaus, mit hohen Decken, einem sonnigen Balkon und einer voll ausgestatteten Küche. Alles Wichtige für Ihre Ankunft, das WLAN und die Hausregeln finden Sie auf den nächsten Seiten.\n\nWir wünschen Ihnen eine schöne Zeit.";
 export const DEMO_TEXT_LOCATION =
-  "Die Wohnung liegt in einer ruhigen Seitenstraße im Zentrum. Einkaufsmöglichkeiten, Cafés und die U-Bahn erreichen Sie in wenigen Gehminuten. Der Stadtpark lädt zu Spaziergängen und Sport im Grünen ein.";
+  "Für den ersten Einkauf liegt der Supermarkt Mitte nur 220 m entfernt, die Bäckerei Sonnenschein öffnet direkt an der Ecke. Die Apotheke Mitte erreichen Sie in fünf Gehminuten, die U-Bahn am Hauptplatz in etwa 450 m.\n\nUnser Lieblingsfrühstück gibt es im Café Lindenhof. Abends lohnt der Spaziergang zum Alten Rathaus und durch den Stadtpark, und wer danach noch ausgehen möchte, ist in der Laternen-Bar richtig.";
 
 export const DEMO_BRAND: Partial<Profile> = {
-  company: "Muster Immobilien",
-  name: "Alex Beispiel",
+  company: null,
+  name: "Alex & Sam",
   phone: "+49 89 000000",
-  email_public: "kontakt@expose-ai.app",
-  website: "www.expose-ai.app",
-  address: "Musterstraße 1, 80331 München",
+  email_public: "hallo@staydraft.app",
+  website: null,
+  address: null,
   logo_url: null,
   photo_url: null,
   brand_color: null,
@@ -87,30 +86,32 @@ export function styleDefaults(layout: Style["layout"]): Style {
   return { layout, palette: PALETTE_PRESETS[d.palette].palette, fonts: d.fonts };
 }
 
-/** A full demo exposé (status draft). */
+/** A full demo welcome book (status draft). */
 export function sampleExpose(overrides: Partial<Expose> = {}, layout: Style["layout"] = "elegant"): Expose {
   const region = overrides.region ?? "DE";
   const data: Expose["data"] = {
-    title: "Helle 3-Zimmer-Wohnung im Zentrum",
+    title: "Altbauwohnung am Stadtpark",
     property_type: "apartment",
-    marketing_type: "sale",
-    price: 489000,
-    area_living: 94.5,
-    rooms: 3,
+    guests: 4,
     bedrooms: 2,
     bathrooms: 1,
-    floor: 3,
-    year_built: 1998,
-    condition: "well_kept",
-    heating: "district_heating",
-    features: ["balcony", "elevator", "cellar", "parking", "fitted_kitchen", "parquet"],
-    address: { street: "Beispielstraße", number: "12", zip: "80331", city: "München", country: "Deutschland" },
-    energy: { certificate_type: "demand", value: 78, carrier: "district_heating", class: "C" },
-    commission: "3,57 % inkl. MwSt. vom Kaufpreis",
-    additional_costs: 280,
-    service_charge: 310,
-    available_from: "2026-12-01",
-    extra: {},
+    address: { street: "Beispielstraße", number: "12", zip: "80331", city: "München", country: "DE" },
+    checkin_from: "15:00",
+    checkin_until: "22:00",
+    checkout_by: "11:00",
+    wifi_name: "Stadtpark-Gast",
+    wifi_password: "sonnenbalkon24",
+    parking: "Kostenlos in der Seitenstraße, Anwohnerzone beachten",
+    checkin_notes:
+      "Der Schlüsselkasten hängt rechts neben der Haustür. Den Code schicken wir Ihnen am Anreisetag.\nDie Wohnung liegt im dritten Stock links, einen Aufzug gibt es nicht.",
+    checkout_notes: "Bitte schalten Sie die Spülmaschine ein, bringen Sie den Müll in den Hof und legen Sie den Schlüssel zurück in den Kasten.",
+    rules: ["no_smoking", "quiet_hours", "no_parties", "recycling"],
+    extra: { Heizung: "Thermostat im Flur, bitte nicht über 22 °C", Waschmaschine: "Im Bad, Waschmittel unter dem Waschbecken" },
+    favourites: [
+      { name: "Café Lindenhof", category: "cafe", note: "Das beste Frühstück der Straße, am Wochenende früh kommen." },
+      { name: "Viktualienmarkt", category: "shop", note: "Samstags für Käse, Obst und eine Weißwurst." },
+      { name: "Englischer Garten", category: "nature", note: "Mit dem Rad in zehn Minuten, im Sommer zum Eisbach." },
+    ],
     ...(overrides.data ?? {}),
   };
   const required = regionConfigFor(region).required_fields;
@@ -128,7 +129,7 @@ export function sampleExpose(overrides: Partial<Expose> = {}, layout: Style["lay
     field_sources: {},
     missing_required: computeMissing(data, required),
     style: styleDefaults(layout),
-    texts: { object: DEMO_TEXT_OBJECT, location: DEMO_TEXT_LOCATION },
+    texts: { welcome: DEMO_TEXT_WELCOME, location: DEMO_TEXT_LOCATION },
     hide_address: false,
     files: demoFiles(),
     location: DEMO_LOCATION,

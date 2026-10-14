@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "exposé-ai.app API",
+    "title": "staydraft.app API",
     "version": "0.1.0"
   },
   "paths": {
@@ -545,6 +545,130 @@
         ],
         "summary": "Apple Callback",
         "operationId": "apple_callback",
+        "parameters": [
+          {
+            "name": "mock",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Mock"
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Error"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/facebook/start": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Facebook Start",
+        "operationId": "facebook_start",
+        "parameters": [
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "/",
+              "title": "Next"
+            }
+          },
+          {
+            "name": "ref",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ref"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/facebook/callback": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Facebook Callback",
+        "operationId": "facebook_callback",
         "parameters": [
           {
             "name": "mock",
@@ -4234,61 +4358,6 @@
         ],
         "title": "DesignType"
       },
-      "EnergyModel": {
-        "properties": {
-          "certificate_type": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 64
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Certificate Type"
-          },
-          "value": {
-            "anyOf": [
-              {
-                "type": "number",
-                "maximum": 10000.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Value"
-          },
-          "carrier": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 128
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Carrier"
-          },
-          "class": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 4
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Class"
-          }
-        },
-        "type": "object",
-        "title": "EnergyModel"
-      },
       "ErrorBody": {
         "properties": {
           "code": {
@@ -4373,7 +4442,14 @@
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 64
+                "enum": [
+                  "apartment",
+                  "house",
+                  "villa",
+                  "cabin",
+                  "room",
+                  "other"
+                ]
               },
               {
                 "type": "null"
@@ -4381,110 +4457,34 @@
             ],
             "title": "Property Type"
           },
-          "marketing_type": {
+          "address": {
             "anyOf": [
               {
-                "type": "string",
-                "enum": [
-                  "sale",
-                  "rent"
-                ]
+                "$ref": "#/components/schemas/AddressModel"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Marketing Type"
+            ]
           },
-          "price": {
+          "guests": {
             "anyOf": [
               {
-                "type": "number",
-                "maximum": 1000000000000.0,
-                "minimum": 0.0
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Price"
-          },
-          "currency": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "EUR",
-                  "GBP",
-                  "USD",
-                  "CHF"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Currency"
-          },
-          "area_unit": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "sqm",
-                  "sqft"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Area Unit"
-          },
-          "area_living": {
-            "anyOf": [
-              {
-                "type": "number",
-                "maximum": 10000000.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Area Living"
-          },
-          "area_plot": {
-            "anyOf": [
-              {
-                "type": "number",
-                "maximum": 1000000000.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Area Plot"
-          },
-          "rooms": {
-            "anyOf": [
-              {
-                "type": "number",
-                "maximum": 1000.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Rooms"
+            "title": "Guests"
           },
           "bedrooms": {
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 1000.0,
+                "maximum": 100.0,
                 "minimum": 0.0
               },
               {
@@ -4497,7 +4497,7 @@
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 1000.0,
+                "maximum": 100.0,
                 "minimum": 0.0
               },
               {
@@ -4506,131 +4506,43 @@
             ],
             "title": "Bathrooms"
           },
-          "floor": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "maximum": 500.0,
-                "minimum": -10.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Floor"
-          },
-          "year_built": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "maximum": 2200.0,
-                "minimum": 1000.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Year Built"
-          },
-          "condition": {
+          "checkin_from": {
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 128
+                "maxLength": 32
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Condition"
+            "title": "Checkin From"
           },
-          "heating": {
+          "checkin_until": {
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 128
+                "maxLength": 32
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Heating"
+            "title": "Checkin Until"
           },
-          "features": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string",
-                  "maxLength": 128
-                },
-                "type": "array",
-                "maxItems": 100
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Features"
-          },
-          "address": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AddressModel"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "energy": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/EnergyModel"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "commission": {
+          "checkout_by": {
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 255
+                "maxLength": 32
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Commission"
+            "title": "Checkout By"
           },
-          "additional_costs": {
-            "anyOf": [
-              {
-                "type": "number",
-                "maximum": 1000000000.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Additional Costs"
-          },
-          "service_charge": {
-            "anyOf": [
-              {
-                "type": "number",
-                "maximum": 1000000000.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Service Charge"
-          },
-          "available_from": {
+          "wifi_name": {
             "anyOf": [
               {
                 "type": "string",
@@ -4640,7 +4552,83 @@
                 "type": "null"
               }
             ],
-            "title": "Available From"
+            "title": "Wifi Name"
+          },
+          "wifi_password": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wifi Password"
+          },
+          "parking": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parking"
+          },
+          "emergency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emergency"
+          },
+          "checkin_notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkin Notes"
+          },
+          "checkout_notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkout Notes"
+          },
+          "rules": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "type": "array",
+                "maxItems": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rules"
           },
           "extra": {
             "anyOf": [
@@ -4674,10 +4662,26 @@
               }
             ],
             "title": "Extra"
+          },
+          "favourites": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/FavouriteModel"
+                },
+                "type": "array",
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Favourites"
           }
         },
         "type": "object",
-        "title": "ExposeData"
+        "title": "ExposeData",
+        "description": "The welcome book of one rental (stored in exposes.data)."
       },
       "ExposeOut": {
         "properties": {
@@ -4761,17 +4765,6 @@
             ],
             "title": "Property Type"
           },
-          "marketing_type": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Marketing Type"
-          },
           "city": {
             "anyOf": [
               {
@@ -4783,38 +4776,16 @@
             ],
             "title": "City"
           },
-          "price": {
+          "guests": {
             "anyOf": [
               {
-                "type": "number"
+                "type": "integer"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Price"
-          },
-          "area_living": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Area Living"
-          },
-          "rooms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Rooms"
+            "title": "Guests"
           },
           "design": {
             "anyOf": [
@@ -5066,17 +5037,6 @@
             ],
             "title": "Property Type"
           },
-          "marketing_type": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Marketing Type"
-          },
           "city": {
             "anyOf": [
               {
@@ -5088,38 +5048,16 @@
             ],
             "title": "City"
           },
-          "price": {
+          "guests": {
             "anyOf": [
               {
-                "type": "number"
+                "type": "integer"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Price"
-          },
-          "area_living": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Area Living"
-          },
-          "rooms": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Rooms"
+            "title": "Guests"
           },
           "design": {
             "anyOf": [
@@ -5145,6 +5083,46 @@
           "locked"
         ],
         "title": "ExposeSummary"
+      },
+      "FavouriteModel": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Name",
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "food",
+              "cafe",
+              "bar",
+              "shop",
+              "sight",
+              "nature",
+              "activity",
+              "other"
+            ],
+            "title": "Category",
+            "default": "other"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "title": "FavouriteModel",
+        "description": "One of the host's own recommendations (restaurant, beach, walk...). An empty name is a row the host is still\nfilling in: it is stored (the editor saves as they type) but never printed."
       },
       "FileOrderIn": {
         "properties": {
@@ -5399,13 +5377,13 @@
           "key": {
             "type": "string",
             "enum": [
-              "shopping",
-              "transit",
-              "sport",
-              "education",
-              "health",
+              "groceries",
               "food",
-              "nature"
+              "transit",
+              "health",
+              "sights",
+              "nature",
+              "nightlife"
             ],
             "title": "Key"
           },
@@ -5481,13 +5459,13 @@
           "category": {
             "type": "string",
             "enum": [
-              "shopping",
-              "transit",
-              "sport",
-              "education",
-              "health",
+              "groceries",
               "food",
-              "nature"
+              "transit",
+              "health",
+              "sights",
+              "nature",
+              "nightlife"
             ],
             "title": "Category"
           },
@@ -5551,6 +5529,18 @@
             "maxLength": 128,
             "minLength": 1,
             "title": "Password"
+          },
+          "captcha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha"
           }
         },
         "type": "object",
@@ -6214,13 +6204,9 @@
             "type": "string",
             "title": "Currency"
           },
-          "area_unit": {
+          "emergency_number": {
             "type": "string",
-            "enum": [
-              "sqm",
-              "sqft"
-            ],
-            "title": "Area Unit"
+            "title": "Emergency Number"
           },
           "required_fields": {
             "items": {
@@ -6235,36 +6221,15 @@
             },
             "type": "array",
             "title": "Optional Fields"
-          },
-          "energy_classes": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Energy Classes"
-          },
-          "legal_notes": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "type": "object",
-            "title": "Legal Notes"
-          },
-          "todo_legal_review": {
-            "type": "boolean",
-            "title": "Todo Legal Review",
-            "default": false
           }
         },
         "type": "object",
         "required": [
           "code",
           "currency",
-          "area_unit",
+          "emergency_number",
           "required_fields",
-          "optional_fields",
-          "energy_classes",
-          "legal_notes"
+          "optional_fields"
         ],
         "title": "RegionOut"
       },
@@ -6590,7 +6555,7 @@
           "kind": {
             "type": "string",
             "enum": [
-              "object",
+              "welcome",
               "location",
               "contact"
             ],
@@ -6610,7 +6575,7 @@
       },
       "TextsModel": {
         "properties": {
-          "object": {
+          "welcome": {
             "anyOf": [
               {
                 "type": "string"
@@ -6619,7 +6584,7 @@
                 "type": "null"
               }
             ],
-            "title": "Object"
+            "title": "Welcome"
           },
           "location": {
             "anyOf": [
@@ -6649,7 +6614,7 @@
       },
       "TextsPatch": {
         "properties": {
-          "object": {
+          "welcome": {
             "anyOf": [
               {
                 "type": "string",
@@ -6659,7 +6624,7 @@
                 "type": "null"
               }
             ],
-            "title": "Object"
+            "title": "Welcome"
           },
           "location": {
             "anyOf": [

@@ -4,8 +4,9 @@ import { SamplePage } from "@/components/expose/SamplePage";
 import { LinkButton } from "@/components/common/LinkButton";
 import { Reveal, RevealWords } from "@/components/common/Reveal";
 import { StartCta } from "./StartCta";
+import { demoDesign } from "./demo-design";
 
-/** Hero: promise, CTAs, risk reversal and a stage showing the real template on demo data. */
+/** Hero: promise, CTAs, risk reversal and a stage showing real book pages (cover, essentials, neighbourhood) on demo data. */
 export function Hero() {
   const t = useTranslations("landing.hero");
   const micro = [t("micro1"), t("micro2"), t("micro3")];
@@ -46,13 +47,13 @@ export function Hero() {
             <div className="absolute top-0 right-0 size-[72px] bg-background [clip-path:polygon(0_0,100%_0,100%_100%)]" />
           </div>
           <div className="absolute top-[18%] left-[16%] z-[2] w-[46%] -rotate-3">
-            <SamplePage layout="elegant" kind="location" />
+            <SamplePage layout="elegant" kind="location" design={demoDesign("slate")} />
           </div>
           <div className="absolute top-[20%] left-[44%] z-[1] w-[46%] rotate-4">
-            <SamplePage layout="modern" kind="cover" />
+            <SamplePage layout="elegant" kind="facts" design={demoDesign("editorial")} />
           </div>
           <div className="absolute top-[12%] left-[30%] z-[3] w-[46%]">
-            <SamplePage layout="elegant" kind="cover" />
+            <SamplePage layout="elegant" kind="cover" design={demoDesign("gallery")} />
           </div>
           <div className="absolute top-[58%] left-0 z-[5] flex max-w-[92%] items-center gap-3 rounded-xl bg-background p-3 shadow-md">
             <span className="grid h-10 w-[34px] place-items-center rounded bg-neutral-100 text-neutral-600">

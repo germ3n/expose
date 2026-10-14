@@ -6,22 +6,22 @@ import { Plus, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useWizard } from "@/lib/wizard/context";
-import { FEATURE_KEYS, optionLabel } from "@/lib/expose/strings";
+import { RULE_KEYS, optionLabel } from "@/lib/expose/strings";
 import { useExposeStrings } from "@/lib/use-expose-strings";
 import { cn } from "@/lib/utils";
 import { SourceBadge } from "./SourceBadge";
 
-/** Choose known features as toggle chips and add free-text ones. */
-export function FeatureTagInput() {
+/** House rules: common ones as toggle chips, anything else as free text. */
+export function RuleTagInput() {
   const t = useTranslations("wizard.data");
   const tx = useExposeStrings();
   const { expose, readOnly, update } = useWizard();
   const [custom, setCustom] = useState("");
-  const features = expose.data.features ?? [];
-  const known = new Set<string>(FEATURE_KEYS);
+  const features = expose.data.rules ?? [];
+  const known = new Set<string>(RULE_KEYS);
   const customOnes = features.filter((f) => !known.has(f));
 
-  const set = (next: string[]) => update({ data: { features: next } });
+  const set = (next: string[]) => update({ data: { rules: next } });
   const toggle = (key: string) => set(features.includes(key) ? features.filter((f) => f !== key) : [...features, key]);
   const add = () => {
     const v = custom.trim();
@@ -32,11 +32,11 @@ export function FeatureTagInput() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-[13px] font-medium">{t("features")}</span>
-        <SourceBadge source={expose.field_sources["features"]} />
+        <span className="text-[13px] font-medium">{t("rules")}</span>
+        <SourceBadge source={expose.field_sources["rules"]} />
       </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label={t("features")}>
-        {FEATURE_KEYS.map((k) => {
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t("rules")}>
+        {RULE_KEYS.map((k) => {
           const on = features.includes(k);
           return (
             <button
@@ -50,18 +50,18 @@ export function FeatureTagInput() {
                 on ? "bg-emph text-emph-foreground shadow-none" : "bg-background text-neutral-700 hover:bg-neutral-50",
               )}
             >
-              {optionLabel(tx, "features", k)}
+              {optionLabel(tx, "rules", k)}
             </button>
           );
         })}
         {customOnes.map((f) => (
-          <span key={f} className="inline-flex h-8 items-center gap-1 rounded-full bg-emph pr-1 pl-3 text-[13px] font-medium text-emph-foreground">
+          <span key={f} className="inline-flex min-h-8 items-center gap-1 rounded-full bg-emph py-1 pr-1 pl-3 text-[13px] font-medium text-emph-foreground">
             {f}
             <button
               type="button"
               disabled={readOnly}
               onClick={() => toggle(f)}
-              aria-label={t("removeFeature", { name: f })}
+              aria-label={t("removeRule", { name: f })}
               className="grid size-6 place-items-center rounded-full hover:bg-neutral-800"
             >
               <X className="size-3" aria-hidden="true" />
@@ -80,12 +80,13 @@ export function FeatureTagInput() {
               add();
             }
           }}
-          placeholder={t("addFeaturePlaceholder")}
-          aria-label={t("addFeature")}
+          maxLength={200}
+          placeholder={t("addRulePlaceholder")}
+          aria-label={t("addRule")}
         />
         <Button type="button" variant="outline" onClick={add} disabled={readOnly || !custom.trim()}>
           <Plus aria-hidden="true" />
-          {t("addFeature")}
+          {t("addRule")}
         </Button>
       </div>
     </div>

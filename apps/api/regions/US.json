@@ -1,43 +1,31 @@
 {
   "code": "US",
   "currency": "USD",
-  "area_unit": "sqft",
+  "emergency_number": "911",
   "required_fields": [
     "title",
+    "address.city",
+    "checkin_from",
+    "checkout_by"
+  ],
+  "optional_fields": [
     "property_type",
-    "marketing_type",
-    "price",
-    "area_living",
-    "rooms",
     "address.street",
     "address.number",
     "address.zip",
-    "address.city"
-  ],
-  "optional_fields": [
-    "area_plot",
+    "address.country",
+    "guests",
     "bedrooms",
     "bathrooms",
-    "floor",
-    "condition",
-    "heating",
-    "features",
-    "additional_costs",
-    "service_charge",
-    "available_from",
-    "address.country",
+    "checkin_until",
+    "wifi_name",
+    "wifi_password",
+    "parking",
+    "emergency",
+    "checkin_notes",
+    "checkout_notes",
+    "rules",
     "extra",
-    "energy.certificate_type",
-    "energy.value",
-    "energy.carrier",
-    "energy.class",
-    "commission"
-  ],
-  "energy_classes": [],
-  "legal_notes": {
-    "de": "Platzhalter: Keine bundesweite Energieausweispflicht; Angaben je Bundesstaat. Rechtliche Prüfung steht aus.",
-    "en": "Placeholder: no nationwide energy certificate requirement; rules vary by state. Legal review pending.",
-    "es": "Marcador de posición: no hay obligación federal de certificado energético; varía por estado. Pendiente de revisión legal."
-  },
-  "todo_legal_review": true
+    "favourites"
+  ]
 }

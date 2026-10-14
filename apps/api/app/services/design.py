@@ -141,22 +141,13 @@ def fingerprint(spec: DesignSpec | dict) -> str:
 
 
 # ---- brief -------------------------------------------------------------------------------------------------
-_COMMERCIAL = re.compile(r"office|büro|buero|gewerbe|commercial|retail|einzelhandel|industr|lager|praxis|oficina|local|nave", re.I)
-_HOUSE = re.compile(r"house|haus|villa|chalet|einfamilien|reihen|casa|finca|townhouse", re.I)
-_FLAT = re.compile(r"apartment|wohnung|flat|etagen|loft|penthouse|piso|ático|atico", re.I)
-
-
 def build_brief(expose: Any, *, brand_color: str | None = None, photo_count: int = 0, has_floorplan: bool = False,
                 legacy_layout: str | None = None) -> dict:
     d = expose.data or {}
     addr = d.get("address") or {}
     return {
-        "marketing": d.get("marketing_type") or "sale",
         "property_type": d.get("property_type"),
-        "price": d.get("price"),
-        "area_living": d.get("area_living"),
-        "rooms": d.get("rooms"),
-        "year_built": d.get("year_built"),
+        "guests": d.get("guests"),
         "city": addr.get("city"),
         "language": expose.language,
         "brand_color": brand_color,
@@ -167,7 +158,7 @@ def build_brief(expose: Any, *, brand_color: str | None = None, photo_count: int
 
 
 def style_weights(brief: dict) -> dict[str, float]:
-    """How well each style family suits the property (a prior; the seed still decides)."""
+    """How well each style family suits the rental (a prior; the seed still decides)."""
     w = {k: 1.0 for k in STYLES}
 
     def add(**kv: float) -> None:
@@ -175,23 +166,17 @@ def style_weights(brief: dict) -> dict[str, float]:
             w[k] += v
 
     pt = str(brief.get("property_type") or "")
-    if _COMMERCIAL.search(pt):
-        add(slate=4, swiss=3, loft=2.5, graphic=1)
-    elif _HOUSE.search(pt):
-        add(heritage=1.5, editorial=1.5, nocturne=1.5, botanic=1.5, gallery=1.5, coastal=1)
-    elif _FLAT.search(pt):
-        add(soft=1.5, swiss=1.5, loft=1.5, gallery=1.5, coastal=1, graphic=0.7)
-    if brief.get("marketing") == "rent":
-        add(soft=1.5, swiss=1, loft=1, graphic=1)
-    price = brief.get("price")
-    if isinstance(price, (int, float)):
-        if price >= 1_000_000:
-            add(nocturne=2.5, gallery=2, heritage=1.5, editorial=1.5)
-        elif price < 250_000:
-            add(graphic=1, soft=1, swiss=1)
-    yb = brief.get("year_built")
-    if isinstance(yb, (int, float)) and yb < 1935:
-        add(heritage=4, botanic=1)
+    if pt == "cabin":
+        add(botanic=3, heritage=2, editorial=1)
+    elif pt == "villa":
+        add(coastal=2.5, nocturne=2, gallery=1.5, editorial=1.5)
+    elif pt == "house":
+        add(heritage=1.5, botanic=1.5, coastal=1.5, editorial=1)
+    elif pt in ("apartment", "room"):
+        add(soft=1.5, swiss=1.5, loft=1.5, gallery=1.5, graphic=1)
+    guests = brief.get("guests")
+    if isinstance(guests, int) and guests >= 8:
+        add(coastal=1, soft=1, graphic=1)  # groups and families: friendly rather than formal
     hint = str(brief.get("style_hint") or "")
     if hint == "minimal":
         add(gallery=2, swiss=2)

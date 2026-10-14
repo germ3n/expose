@@ -6,24 +6,24 @@ describe("account area", () => {
     cy.task("clearDir", Cypress.config("downloadsFolder"));
   });
 
-  it("saves the broker details and uses them in a brochure", () => {
+  it("saves the host details and uses them in a welcome book", () => {
     cy.signUp();
     cy.visit("/en/profile");
-    cy.get("#company").type("Nordlicht Immobilien GmbH");
+    cy.get("#company").type("Nordlicht Ferienwohnungen");
     cy.get("#name").type("Jana Petersen");
     cy.get("#phone").type("+49 30 1234567");
     cy.contains("button", t.profile.save).click();
     cy.contains(t.profile.saved).should("be.visible");
     cy.reload();
-    cy.get("#company").should("have.value", "Nordlicht Immobilien GmbH");
+    cy.get("#company").should("have.value", "Nordlicht Ferienwohnungen");
 
     cy.createExpose().then(({ id }) => {
       cy.visit(`/en/wizard/${id}/6`);
-      cy.get("main").contains("Nordlicht Immobilien GmbH").should("exist");
+      cy.get("main").contains("Nordlicht Ferienwohnungen").should("exist");
     });
   });
 
-  it("lists, finds, duplicates and deletes brochures on the dashboard", () => {
+  it("lists, finds, duplicates and deletes welcome books on the dashboard", () => {
     cy.signUp();
     cy.createExpose({ data: { title: "Townhouse by the canal" } });
     cy.createExpose({ data: { title: "Loft above the harbour" } });

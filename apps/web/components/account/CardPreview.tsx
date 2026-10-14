@@ -6,8 +6,8 @@ import { sampleExpose } from "@/lib/demo/sample";
 import { DesignThumb } from "@/components/expose/DesignThumb";
 
 /**
- * Dashboard card without a cover photo: the cover page of the exposé itself, rendered with its own design and the few
- * figures the list knows (title, place, price, area, rooms). A draft with no data yet shows the design on demo content.
+ * Dashboard card without a cover photo: the cover page of the book itself, rendered with its own design and the few
+ * facts the list knows (title, place, guests). A draft with no data yet shows the design on demo content.
  */
 export function CardPreview({ summary }: { summary: ExposeSummary }) {
   const design = summary.design ?? null;
@@ -16,13 +16,8 @@ export function CardPreview({ summary }: { summary: ExposeSummary }) {
     const data: Expose["data"] = {
       title: summary.title,
       property_type: summary.property_type ?? null,
-      marketing_type: summary.marketing_type ?? "sale",
-      price: summary.price ?? null,
-      area_living: summary.area_living ?? null,
-      rooms: summary.rooms ?? null,
+      guests: summary.guests ?? null,
       address: { city: summary.city ?? null },
-      features: [],
-      extra: {},
     };
     return {
       ...base,
@@ -32,7 +27,7 @@ export function CardPreview({ summary }: { summary: ExposeSummary }) {
       files: [],
       cover_url: null,
       location: null,
-      texts: { object: "", location: "" },
+      texts: { welcome: "", location: "" },
       style: { ...base.style, design },
     };
   }, [summary, design]);

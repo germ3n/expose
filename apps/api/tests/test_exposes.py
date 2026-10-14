@@ -37,7 +37,7 @@ def test_lock_after_first_download_blocks_all_mutations(client, user):
     locked(client.delete(f"/api/exposes/{eid}"))
     locked(client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("a.pdf", make_pdf(), "application/pdf")}))
     locked(client.post(f"/api/exposes/{eid}/location/analyze"))
-    locked(client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "object"}))
+    locked(client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "welcome"}))
     locked(client.post(f"/api/exposes/{eid}/files", files={"file": ("a.png", make_png(), "image/png")}, data={"kind": "photo"}))
     fid = got["files"][0]["id"]
     locked(client.patch(f"/api/exposes/{eid}/files", json={"order": [fid], "cover_id": fid}))
@@ -68,7 +68,7 @@ def test_other_users_cannot_access_expose(client, user):
 def test_manual_fields_win_over_pdf_extraction(client, user):
     e = create_expose(client)
     eid = e["id"]
-    assert client.patch(f"/api/exposes/{eid}", json={"data": {"title": "My manual title", "price": 1}}).status_code == 200
+    assert client.patch(f"/api/exposes/{eid}", json={"data": {"title": "My manual title", "guests": 2}}).status_code == 200
 
     r = client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("sheet.pdf", make_pdf(), "application/pdf")})
     assert r.status_code == 200, r.text
@@ -77,21 +77,22 @@ def test_manual_fields_win_over_pdf_extraction(client, user):
 
     got = client.get(f"/api/exposes/{eid}").json()
     assert got["data"]["title"] == "My manual title" and got["field_sources"]["title"] == "manual"
-    assert got["data"]["price"] == 1 and got["field_sources"]["price"] == "manual"
-    assert got["field_sources"]["area_living"] == "pdf" and got["data"]["area_living"] == 92.5
+    assert got["data"]["guests"] == 2 and got["field_sources"]["guests"] == "manual"
+    assert got["field_sources"]["checkin_from"] == "pdf" and got["data"]["checkin_from"] == "15:00"
     assert got["field_sources"]["address.city"] == "pdf" and got["data"]["address"]["city"] == "Berlin"
-    assert got["field_sources"]["energy.class"] == "pdf" and got["data"]["energy"]["class"] == "C"
-    assert got["field_sources"]["condition"] == "ai"  # model marked as inferred
+    assert got["data"]["wifi_password"] == "harbour2024" and got["data"]["rules"][0] == "No smoking inside"
+    assert got["data"]["favourites"] == [{"name": "Café Mira", "category": "cafe", "note": "Best breakfast in the street"}]
+    assert got["field_sources"]["property_type"] == "ai"  # model marked as inferred
     assert got["title"] == "My manual title"
 
     # editing an extracted field makes it manual; a second extraction does not touch it
-    client.patch(f"/api/exposes/{eid}", json={"data": {"area_living": 100, "address": {"city": "Hamburg"}}})
+    client.patch(f"/api/exposes/{eid}", json={"data": {"checkin_from": "16:00", "address": {"city": "Hamburg"}}})
     r = client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("sheet.pdf", make_pdf(), "application/pdf")})
     assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
     got = client.get(f"/api/exposes/{eid}").json()
-    assert got["data"]["area_living"] == 100 and got["field_sources"]["area_living"] == "manual"
+    assert got["data"]["checkin_from"] == "16:00" and got["field_sources"]["checkin_from"] == "manual"
     assert got["data"]["address"]["city"] == "Hamburg" and got["field_sources"]["address.city"] == "manual"
-    assert got["data"]["address"]["street"] == "Sample Street"  # untouched pdf field stays
+    assert got["data"]["address"]["street"] == "Harbour Street"  # untouched pdf field stays
 
 
 def test_pdf_upload_rejects_non_pdf(client, user):
@@ -114,7 +115,7 @@ def test_location_limit_is_two_per_expose(client, user):
 
     got = client.get(f"/api/exposes/{eid}").json()
     keys = [c["key"] for c in got["location"]["categories"]]
-    assert keys == ["shopping", "transit", "sport", "education", "health", "food", "nature"]
+    assert keys == ["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
     items = got["location"]["categories"][0]["items"]
     assert 1 <= len(items) <= 3 and items == sorted(items, key=lambda i: i["distance_m"])
     # the allowance is per expose
@@ -147,19 +148,20 @@ def test_texts_generation_languages_and_manual_protection(client, user):
     eid = e["id"]
     r = client.post(f"/api/exposes/{eid}/location/analyze")
     assert r.status_code == 200
-    r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "object"})
+    r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "welcome"})
     assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
     r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "location"})
     assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
     texts = client.get(f"/api/exposes/{eid}").json()["texts"]
-    assert "habitaciones" in texts["object"] and "alrededores" in texts["location"]
+    assert "Altbauwohnung am Kanal" in texts["welcome"] and "Cerca encontrará" in texts["location"]
+    assert "Café Mira" in texts["location"]  # the host's favourites go into the neighbourhood guide
     # manual edit is protected
-    client.patch(f"/api/exposes/{eid}", json={"texts": {"object": "Mein eigener Text"}})
-    r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "object"})
+    client.patch(f"/api/exposes/{eid}", json={"texts": {"welcome": "Mein eigener Text"}})
+    r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "welcome"})
     assert r.status_code == 409 and r.json()["error"]["code"] == "text_manually_edited"
-    r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "object", "force": True})
+    r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "welcome", "force": True})
     assert r.status_code == 200
-    assert "habitaciones" in client.get(f"/api/exposes/{eid}").json()["texts"]["object"]
+    assert "Bienvenido" in client.get(f"/api/exposes/{eid}").json()["texts"]["welcome"]
 
 
 def test_prompts_forbid_invented_facts():
@@ -169,7 +171,7 @@ def test_prompts_forbid_invented_facts():
 
     system = (Path(__file__).resolve().parent.parent / "prompts" / f"system.{PROMPT_VERSIONS['system']}.md").read_text()
     assert "Do not invent" in system and "ONLY the facts" in system
-    assert "premium exposé voice" in system
+    assert "Never repeat the Wi-Fi password" in system
 
 
 def test_files_order_cover_and_delete(client, user):
@@ -236,12 +238,11 @@ def test_partial_style_patch_merges_into_stored_style(client, user):
 
 def test_list_summary_has_filterable_fields(client, user):
     e = create_expose(client, DE_FULL)
-    client.patch(f"/api/exposes/{e['id']}", json={"data": {"property_type": "house", "marketing_type": "rent",
-                                                           "address": {"city": "Leipzig"}}})
+    client.patch(f"/api/exposes/{e['id']}", json={"data": {"property_type": "house", "address": {"city": "Leipzig"}}})
     create_expose(client)  # an empty draft
     rows = {r["id"]: r for r in client.get("/api/exposes").json()}
     row = rows[e["id"]]
-    assert (row["property_type"], row["marketing_type"], row["city"]) == ("house", "rent", "Leipzig")
+    assert (row["property_type"], row["guests"], row["city"]) == ("house", 4, "Leipzig")
     assert row["created_at"] and row["created_at"] <= row["updated_at"]
     empty = next(r for r in rows.values() if r["id"] != e["id"])
     assert empty["city"] is None and empty["property_type"] is None
@@ -261,7 +262,7 @@ def _pdf_with_pictures() -> bytes:
 
     doc = fitz.open()
     page = doc.new_page()
-    page.insert_text((72, 72), "Helle 3-Zimmer-Wohnung in Berlin, 92,5 m2 Wohnflaeche, Kaufpreis 450.000 EUR, Baujahr 1998")
+    page.insert_text((72, 72), "Hausbuch: Altbauwohnung in Berlin fuer 4 Gaeste, Check-in ab 15 Uhr, Check-out bis 11 Uhr")
     photo = jpeg((800, 600), "red")
     page.insert_image(fitz.Rect(72, 100, 272, 250), stream=photo)
     page.insert_image(fitz.Rect(300, 100, 500, 250), stream=photo)

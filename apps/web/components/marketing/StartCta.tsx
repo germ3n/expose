@@ -3,7 +3,7 @@ import { LinkButton } from "@/components/common/LinkButton";
 import { cn } from "@/lib/utils";
 
 /**
- * The primary "Jetzt Exposé erstellen" button. Links to /start, which sends signed-in users to
+ * The primary "Create welcome book" button. Links to /start, which sends signed-in users to
  * the wizard and everyone else to registration. `design` starts the draft with one of the showcase designs
  * (lib/demo/showcase-designs.ts); `style` is the legacy layout-style preselect.
  */

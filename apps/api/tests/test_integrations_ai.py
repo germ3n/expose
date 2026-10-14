@@ -36,8 +36,9 @@ def _blank(model) -> dict:
 
 _WIRE = _wire_model(ExtractedData)
 _WIRE_ANSWER = {
-    **_blank(_WIRE), "title": "Loft", "price": "450000", "rooms": "3.5", "bedrooms": "2.0", "floor": "third",
-    "features": ["Balkon", " "], "extra": [{"label": "Stellplatz", "value": "1"}], "inferred_fields": ["rooms"],
+    **_blank(_WIRE), "title": "Loft", "guests": "4", "bedrooms": "2.0", "bathrooms": "one", "checkin_from": "15:00",
+    "rules": ["No smoking", " "], "extra": [{"label": "Stellplatz", "value": "1"}], "inferred_fields": ["guests"],
+    "favourites": [{"name": "Café Mira", "category": "cafe", "note": ""}],
     "address": {**_blank(_WIRE.model_fields["address"].annotation), "city": "Berlin"},
 }
 
@@ -74,16 +75,17 @@ def test_anthropic_client_request_shape():
     c = AnthropicAiClient("sk-ant-x", "m-extract", "m-text")
     c.client = SimpleNamespace(messages=_Messages())
     out = c.extract(system="sys", text="doc", images=[b"\x89PNG"])
-    assert out.title == "Loft" and out.price == 450000.0 and out.rooms == 3.5 and out.bedrooms == 2
-    assert out.floor is None  # not a number: dropped instead of failing the whole extraction
-    assert out.heating is None and out.energy is None and out.address.city == "Berlin" and out.address.street is None
-    assert out.features == ["Balkon"] and out.extra[0].label == "Stellplatz" and out.inferred_fields == ["rooms"]
+    assert out.title == "Loft" and out.guests == 4 and out.bedrooms == 2 and out.checkin_from == "15:00"
+    assert out.bathrooms is None  # not a number: dropped instead of failing the whole extraction
+    assert out.wifi_name is None and out.address.city == "Berlin" and out.address.street is None
+    assert out.rules == ["No smoking"] and out.extra[0].label == "Stellplatz" and out.inferred_fields == ["guests"]
+    assert out.favourites[0].name == "Café Mira" and out.favourites[0].note is None
     call = c.client.messages.calls[0]
     assert call["model"] == "m-extract" and call["system"].startswith("sys\n\n") and call["output_format"] is _WIRE
     blocks = call["messages"][0]["content"]
     assert blocks[0]["type"] == "image" and blocks[0]["source"]["media_type"] == "image/png"
     assert blocks[-1] == {"type": "text", "text": "<document>\ndoc\n</document>"}
-    assert c.generate_text(system="s", user="u", facts={}, kind="object", language="en") == "Hello"
+    assert c.generate_text(system="s", user="u", facts={}, kind="welcome", language="en") == "Hello"
     assert c.client.messages.calls[1]["model"] == "m-text"
 
 
@@ -100,10 +102,10 @@ def test_design_model_is_separate_and_falls_back_to_the_text_model():
 def test_short_texts_use_their_own_model_and_fall_back_to_the_text_model():
     c = AnthropicAiClient("sk-ant-x", "m-extract", "m-text", None, "m-short")
     c.client = SimpleNamespace(messages=_Messages())
-    for kind in ("contact", "location", "object"):
+    for kind in ("contact", "location", "welcome"):
         c.generate_text(system="s", user="u", facts={}, kind=kind, language="en")
     models = [call["model"] for call in c.client.messages.calls]
-    assert models == ["m-short", "m-short", "m-text"]  # the description keeps the text model
+    assert models == ["m-short", "m-short", "m-text"]  # the welcome message keeps the text model
     plain = AnthropicAiClient("sk-ant-x", "m-extract", "m-text")
     plain.client = SimpleNamespace(messages=_Messages())
     plain.generate_text(system="s", user="u", facts={}, kind="contact", language="en")
@@ -121,10 +123,10 @@ def test_invalid_extracted_values_are_dropped_one_by_one():
     from app.services.extraction import extracted_to_flat
 
     x = ExtractedData(
-        title="Loft", year_built=99999, features=["ok", "x" * 200, "also ok", "y" * 200],
+        title="Loft", guests=500, rules=["ok", "x" * 300, "also ok", "y" * 300],
         extra=[ExtraItem(label="L" * 80, value="too long a label"), ExtraItem(label="Stellplatz", value="1")],
     )
     flat, _ = extracted_to_flat(x, "DE")
-    assert flat["title"] == "Loft" and "year_built" not in flat
-    assert flat["features"] == ["ok", "also ok"]
+    assert flat["title"] == "Loft" and "guests" not in flat
+    assert flat["rules"] == ["ok", "also ok"]
     assert flat["extra"] == {"Stellplatz": "1"}

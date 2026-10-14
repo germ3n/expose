@@ -4,20 +4,21 @@ import { Section, SectionHead } from "./Section";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-const ROWS = ["time", "cost", "design", "location", "texts", "brand", "changes"] as const;
-const OTHERS = ["diy", "agency"] as const;
+const ROWS = ["time", "cost", "design", "location", "texts", "wifi", "changes"] as const;
+/** The usual ways to a welcome book: do it yourself in Word / Canva, or fill in a bought template. */
+const OTHERS = ["diy", "template"] as const;
 
 // Phone view only: each alternative's wording reduced to a symbol. "no" = you do it by hand,
 // "partly" = possible with effort, waiting or extra cost. Keep in step with the texts in messages/*.json.
 type Rating = "yes" | "partly" | "no";
 const RATINGS: Record<(typeof ROWS)[number], Record<(typeof OTHERS)[number], Rating>> = {
-  time: { diy: "no", agency: "partly" },
-  cost: { diy: "partly", agency: "partly" },
-  design: { diy: "partly", agency: "yes" },
-  location: { diy: "no", agency: "partly" },
-  texts: { diy: "no", agency: "partly" },
-  brand: { diy: "partly", agency: "yes" },
-  changes: { diy: "partly", agency: "partly" },
+  time: { diy: "no", template: "partly" },
+  cost: { diy: "partly", template: "partly" },
+  design: { diy: "partly", template: "partly" },
+  location: { diy: "no", template: "no" },
+  texts: { diy: "no", template: "no" },
+  wifi: { diy: "partly", template: "partly" },
+  changes: { diy: "partly", template: "partly" },
 };
 const RATING_ICON = { yes: Check, partly: Minus, no: X } as const;
 
@@ -34,7 +35,7 @@ export function ComparisonTable() {
             <tr className="align-bottom font-mono text-[9px] leading-tight tracking-wide text-neutral-500 uppercase">
               <th scope="col" className="p-3"><span className="sr-only">{t("criterion")}</span></th>
               <th scope="col" className="w-[17%] px-1 py-3 text-center font-medium">{t("diy")}</th>
-              <th scope="col" className="w-[20%] px-1 py-3 text-center font-medium">{t("agency")}</th>
+              <th scope="col" className="w-[20%] px-1 py-3 text-center font-medium">{t("template")}</th>
               <th scope="col" className="w-[25%] bg-emph px-1 py-3 text-center font-medium break-words text-emph-foreground">{siteConfig.name}</th>
             </tr>
           </thead>
@@ -66,7 +67,7 @@ export function ComparisonTable() {
             <tr className="font-mono text-xs tracking-wider text-neutral-500 uppercase">
               <th scope="col" className="p-4"><span className="sr-only">{t("criterion")}</span></th>
               <th scope="col" className="p-4 font-medium">{t("diy")}</th>
-              <th scope="col" className="p-4 font-medium">{t("agency")}</th>
+              <th scope="col" className="p-4 font-medium">{t("template")}</th>
               <th scope="col" className="bg-emph p-4 font-medium text-emph-foreground">{siteConfig.name}</th>
             </tr>
           </thead>
@@ -75,7 +76,7 @@ export function ComparisonTable() {
               <tr key={r} className="border-t border-border">
                 <th scope="row" className="p-4 font-medium">{t(`rows.${r}.label`)}</th>
                 <td className="p-4 text-neutral-600">{t(`rows.${r}.diy`)}</td>
-                <td className="p-4 text-neutral-600">{t(`rows.${r}.agency`)}</td>
+                <td className="p-4 text-neutral-600">{t(`rows.${r}.template`)}</td>
                 <td className="bg-emph p-4 text-emph-foreground">
                   <span className="inline-flex items-center gap-2">
                     <Check className="size-4 text-ziegel-500" aria-hidden="true" />

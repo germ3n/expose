@@ -26,18 +26,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Create Property Brochures in Minutes – %brand%",
-    "homeDescription": "Turn your property data PDF into a brochure: %brand% reads it, analyses the location, writes the texts and designs it in your branding. First brochure free.",
+    "homeTitle": "Welcome Books for Holiday Rentals in Minutes – %brand%",
+    "homeDescription": "Create a welcome book for your holiday rental: import your house manual, %brand% finds what is nearby, writes the texts and designs a print-ready PDF with a Wi-Fi QR code. First book free.",
     "loginTitle": "Sign in",
     "registerTitle": "Create account",
     "forgotTitle": "Forgot password",
     "resetTitle": "New password",
     "verifyTitle": "Confirm e-mail",
-    "dashboardTitle": "My brochures",
+    "dashboardTitle": "My welcome books",
     "profileTitle": "Profile",
     "billingTitle": "Plan and invoices",
-    "examplesTitle": "Example brochures",
-    "examplesDescription": "Six design directions at a glance, from minimal to bold. Shown with sample data."
+    "examplesTitle": "Example welcome books",
+    "examplesDescription": "Six design directions for welcome books at a glance, from quiet to bold. Shown with sample data."
   },
   "locales": {
     "label": "Choose language",
@@ -60,12 +60,12 @@
     "pricing": "Pricing",
     "faq": "FAQ",
     "login": "Sign in",
-    "cta": "Create brochure now",
+    "cta": "Create welcome book",
     "ctaShort": "Get started",
     "dashboard": "Dashboard",
     "profile": "Profile",
     "billing": "Plan & invoices",
-    "createExpose": "Create brochure now",
+    "createExpose": "Create welcome book",
     "account": "Account",
     "logout": "Sign out"
   },
@@ -74,14 +74,14 @@
     "oauth_no_email": "Facebook did not share an e-mail address. Allow the e-mail permission at Facebook, or sign up with your e-mail address instead.",
     "captcha_required": "The bot check could not run. Please reload the page and try again; a content blocker may be stopping it.",
     "captcha_failed": "The bot check did not pass. Please try again.",
-    "expose_rate_limited": "Too many new brochures in a short time. Please try again later.",
+    "expose_rate_limited": "Too many new welcome books in a short time. Please try again later.",
     "ai_rate_limited": "Too many AI requests in a short time. Please try again later.",
     "email_not_verified": "Please confirm your email address first.",
-    "import_blocked": "This website does not allow automated access. Save the listing as a PDF and upload it above.",
+    "import_blocked": "This website does not allow automated access (Airbnb, for example). Save your house manual or listing as a PDF and upload it above, or fill in the form.",
     "import_failed": "The page could not be loaded. Please check the link.",
-    "import_empty": "No property data was found on this page.",
+    "import_empty": "No details about the place were found on this page.",
     "import_url_invalid": "Please enter a valid link (https://…).",
-    "import_limit_reached": "The import limit for this brochure has been reached.",
+    "import_limit_reached": "The import limit for this welcome book has been reached.",
     "signup_limit_reached": "Too many accounts were created from this network. Please try again later.",
     "unknown_error": "Something went wrong. Please try again.",
     "network_error": "Cannot reach the server. Please check your internet connection.",
@@ -95,24 +95,24 @@
     "validation_error": "Please check your input.",
     "rate_limited": "Too many attempts. Please wait a moment.",
     "csrf_origin_mismatch": "The request was rejected for security reasons.",
-    "expose_not_found": "This brochure was not found.",
-    "expose_locked": "This brochure has already been downloaded and can no longer be edited.",
-    "location_limit_reached": "The maximum of 2 location analyses for this brochure has been reached.",
+    "expose_not_found": "This welcome book was not found.",
+    "expose_locked": "This welcome book has already been downloaded and can no longer be edited.",
+    "location_limit_reached": "The maximum of 2 searches for places nearby has been reached for this welcome book.",
     "address_required": "Please enter an address first.",
     "address_not_found": "The address was not found. Please check street and city.",
-    "location_required": "Please run the location analysis first.",
+    "location_required": "Please search for places nearby or add a favourite place first.",
     "text_manually_edited": "You have edited this text.",
-    "text_generation_limit_reached": "The text generation limit for this brochure has been reached.",
+    "text_generation_limit_reached": "The text generation limit for this welcome book has been reached.",
     "payment_required": "Payment is required for the download.",
     "missing_required_fields": "Required details are still missing. Please complete them first.",
-    "already_purchased": "This brochure has already been paid.",
+    "already_purchased": "This welcome book has already been paid for.",
     "already_subscribed": "You already have a subscription.",
     "plan_unavailable": "This plan is not available yet.",
     "no_active_subscription": "You do not have an active subscription.",
     "already_on_plan": "You are already on this plan.",
     "payment_failed": "The payment was declined. Please check your payment details.",
     "billing_unavailable": "Billing is temporarily unavailable. Please try again later.",
-    "expose_not_downloaded": "This brochure has not been downloaded yet.",
+    "expose_not_downloaded": "This welcome book has not been downloaded yet.",
     "file_too_large": "The file is too large.",
     "unsupported_file_type": "This file type is not supported.",
     "invalid_image": "The image could not be read.",
@@ -147,7 +147,7 @@
     "htmlButton": "Export as HTML",
     "htmlStarted": "The HTML file has been created.",
     "confirmTitle": "Download the PDF now?",
-    "confirmText": "With the first download your brochure is final. It can no longer be edited afterwards. Use “Duplicate” to create a copy as a new draft (counts as a new brochure).",
+    "confirmText": "With the first download your welcome book is final. It can no longer be edited afterwards. Use “Duplicate” to create a copy as a new draft (counts as a new welcome book).",
     "confirm": "Download and lock",
     "cancel": "Cancel"
   },
@@ -158,7 +158,7 @@
   },
   "auth": {
     "side": {
-      "title": "Your next brochure is ready in minutes.",
+      "title": "Your welcome book is ready in minutes.",
       "point1": "Start for free, no credit card needed",
       "point2": "Live preview at every step",
       "point3": "You only pay when you download"
@@ -172,10 +172,10 @@
     "passwordHint": "At least 8 characters.",
     "language": "Language",
     "region": "Region",
-    "regionHint": "Determines the mandatory details in the brochure.",
+    "regionHint": "Sets the emergency number, units and formats in the book.",
     "register": {
       "title": "Create account",
-      "subtitle": "Create your free account. Your brochure is saved automatically.",
+      "subtitle": "Create your free account. Your welcome book is saved automatically.",
       "submit": "Create account & get started",
       "legal": "No credit card needed. By registering you accept our <terms>terms</terms>. How we process your data is described in the <privacy>privacy policy</privacy>.",
       "haveAccount": "Already registered?"
@@ -199,7 +199,7 @@
       "subtitle": "One moment, we are checking your link.",
       "done": "Your e-mail address is confirmed. Thank you!",
       "missingToken": "The link is incomplete. Please request a new one from your account.",
-      "toApp": "Go to my brochures",
+      "toApp": "Go to my welcome books",
       "retry": "Back to sign in"
     },
     "verifyRequired": {
@@ -221,11 +221,11 @@
     }
   },
   "dashboard": {
-    "title": "My brochures",
-    "subtitle": "All drafts and finished brochures in one place.",
-    "new": "New brochure",
-    "emptyTitle": "No brochure yet",
-    "emptyText": "Upload a PDF with property data and see your first brochure in a few minutes.",
+    "title": "My welcome books",
+    "subtitle": "All drafts and finished welcome books in one place.",
+    "new": "New welcome book",
+    "emptyTitle": "No welcome book yet",
+    "emptyText": "Import your house manual or fill in a short form, and see your first welcome book in a few minutes.",
     "untitled": "Untitled",
     "noCover": "No cover image",
     "locked": "Locked",
@@ -244,26 +244,22 @@
     "filters": {
       "title": "Search and filters",
       "search": "Search",
-      "searchPlaceholder": "Search title, city or type",
+      "searchPlaceholder": "Search name, town or type",
       "sort": "Sort by",
       "filters": "Filters",
       "clear": "Clear filters",
       "status": "Status",
       "allStatuses": "All statuses",
-      "propertyType": "Property type",
+      "propertyType": "Type of place",
       "allTypes": "All types",
-      "marketing": "Offer",
-      "allMarketing": "Sale and rent",
-      "sale": "For sale",
-      "rent": "To let",
       "city": "Location",
       "allCities": "All locations",
       "country": "Country",
       "allCountries": "All countries",
       "createdFrom": "Created from",
       "createdTo": "Created until",
-      "results": "{shown} of {total} brochures",
-      "noResultsTitle": "No brochure matches",
+      "results": "{shown} of {total} welcome books",
+      "noResultsTitle": "No welcome book matches",
       "noResultsText": "Try other search terms or clear the filters.",
       "sorts": {
         "updated": "Last changed",
@@ -273,22 +269,22 @@
       }
     },
     "plan": {
-      "noneTitle": "Single purchase: €30 net per brochure",
-      "noneText": "You only pay at download. For regular marketing, a plan with a monthly quota pays off.",
-      "freeTitle": "Your first brochure is free",
-      "freeText": "Create and download one brochure at no cost. After that you pay per brochure (€30 net) or choose a plan with a monthly quota.",
+      "noneTitle": "Single purchase: €30 net per welcome book",
+      "noneText": "You only pay at download. If you host several listings, a plan with a monthly quota pays off.",
+      "freeTitle": "Your first welcome book is free",
+      "freeText": "Create and download one welcome book at no cost. After that you pay per book (€30 net) or choose a plan with a monthly quota.",
       "compare": "View plans",
       "title": "Your plan: {plan}",
       "renews": "Renews on {date}",
       "quotaLabel": "Monthly quota used",
-      "quota": "{left} of {total} brochures left",
-      "expires": "Unused brochures expire at the end of the period."
+      "quota": "{left} of {total} welcome books left",
+      "expires": "Unused welcome books expire at the end of the period."
     }
   },
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Only pay when you are satisfied.",
-    "subtitle": "Your first brochure, PDF included, is free. After that you see every brochure for free in the live preview and only pay at download.",
+    "subtitle": "Your first welcome book, PDF included, is free. After that you see every book for free in the live preview and only pay at download.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "yearlyHint": "2 months free when paid yearly",
@@ -296,14 +292,13 @@
     "tbd": "TBD",
     "perMonth": "net / month",
     "perYear": "net / year",
-    "perExpose": "About {price} per brochure",
-    "perExpose": "About {price} per brochure",
-    "perExposeTbd": "Price per brochure: TBD",
-    "quotaTbd": "TBD brochures per month",
-    "quota": "{n} brochures per month",
-    "expiresNote": "Unused brochures expire at the end of the month",
+    "perExpose": "About {price} per welcome book",
+    "perExposeTbd": "Price per welcome book: TBD",
+    "quotaTbd": "TBD welcome books per month",
+    "quota": "{n} welcome books per month",
+    "expiresNote": "Unused welcome books expire at the end of the month",
     "storageSub": "Permanent storage while the plan is active",
-    "featuresCommon": "Location analysis, AI texts, DE / EN / ES, house style",
+    "featuresCommon": "Neighbourhood map, AI texts, Wi-Fi QR code, DE / EN / ES",
     "recommended": "Recommended",
     "planCta": "Get started",
     "below1": "No credit card to start",
@@ -311,22 +306,22 @@
     "below3": "Invoice with VAT shown",
     "vatNote": "All prices net, plus {vat}% VAT.",
     "single": {
-      "name": "Single brochure",
-      "audience": "For occasional marketing",
-      "note": "net per brochure",
-      "per": "First brochure free, then pay at download",
+      "name": "Single welcome book",
+      "audience": "For one holiday home",
+      "note": "net per welcome book",
+      "per": "First welcome book free, then pay at download",
       "f1": "Stored until 6 months of inactivity",
       "f2": "1 user",
       "f3": "No plan, no commitment",
-      "cta": "Create brochure"
+      "cta": "Create welcome book"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "For solo agents with a few listings" },
+      "audience": "For hosts with a few listings" },
       "pro": { "name": "Pro",
-      "audience": "For active agents and small offices" },
+      "audience": "For hosts with several listings" },
       "ultra": { "name": "Ultra",
-      "audience": "For teams and agencies with high volume" }
+      "audience": "For rental agencies with many listings" }
     }
   },
   "billing": {
@@ -336,7 +331,7 @@
     "checkoutSuccess": "Thank you, your plan is active.",
     "checkoutCancel": "The checkout was cancelled.",
     "currentPlan": "Current plan: {plan}",
-    "currentDetails": "{left} of {total} brochures left. Renews on {date}.",
+    "currentDetails": "{left} of {total} welcome books left. Renews on {date}.",
     "plans": "Plans",
     "active": "Current plan",
     "unavailable": "Coming soon",
@@ -346,7 +341,7 @@
     "confirmCta": "Confirm change",
     "cancelCta": "Cancel",
     "confirmUpgradeTitle": "Upgrade to {plan}?",
-    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and brochures you used on your current plan do not count.",
+    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and welcome books you used on your current plan do not count.",
     "confirmSwitchTitle": "Switch to {plan}?",
     "confirmSwitchBody": "Your current plan and its allowance stay until the end of the current period ({date}). From then on you are on the new plan. No credit or extra charge applies.",
     "planScheduled": "Done. The new plan starts on {date}.",
@@ -355,7 +350,7 @@
     "scheduled": "Starts {date}",
     "cancelSubscription": "Cancel subscription",
     "confirmCancelTitle": "Cancel your subscription?",
-    "confirmCancelBody": "You can keep using your plan and your remaining brochures until {date}. After that the subscription ends and you will not be charged again. There is no refund for the current period.",
+    "confirmCancelBody": "You can keep using your plan and your remaining welcome books until {date}. After that the subscription ends and you will not be charged again. There is no refund for the current period.",
     "confirmCancelCta": "Cancel subscription",
     "keepIt": "Keep it",
     "cancelNotice": "Your subscription ends on {date}. You can use your plan until then.",
@@ -387,27 +382,27 @@
       "copied": "Link copied.",
       "signups": "Sign-ups",
       "customers": "Paying customers",
-      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free brochure} other {# free brochures}}.",
-      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free brochure} other {# free brochures}}.",
-      "rewardInvitee": "They get {n, plural, one {# extra free brochure} other {# extra free brochures}} as well.",
+      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free welcome book} other {# free welcome books}}.",
+      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free welcome book} other {# free welcome books}}.",
+      "rewardInvitee": "They get {n, plural, one {# extra free welcome book} other {# extra free welcome books}} as well.",
       "rewardCap": "Rewarded so far: {done} of {cap} sign-ups."
     },
     "title": "Profile",
-    "subtitle": "These details are applied automatically to every new brochure.",
-    "brokerData": "Broker details",
-    "company": "Company",
-    "name": "Name",
-    "phone": "Phone",
-    "emailPublic": "E-mail for enquiries",
+    "subtitle": "These details appear on the host page of every new welcome book.",
+    "brokerData": "Host details",
+    "company": "Business name (optional)",
+    "name": "Your name, as guests see it",
+    "phone": "Phone for guests",
+    "emailPublic": "E-mail for guests",
     "website": "Website",
-    "address": "Address",
-    "imprint": "Legal notice",
-    "imprintHint": "Appears on the legal notes page of the brochure.",
+    "address": "Postal address",
+    "imprint": "Legal notice (optional)",
+    "imprintHint": "Only if you let commercially and need one. The welcome book does not print it at the moment.",
     "branding": "Brand",
     "brandColor": "Brand colour",
     "brandColorHint": "A matching palette can be generated from it in the design step.",
     "logo": "Logo",
-    "photo": "Photo",
+    "photo": "Photo (host page)",
     "logoAlt": "Your logo",
     "photoAlt": "Your photo",
     "replace": "Replace",
@@ -419,45 +414,31 @@
     "fonts": "Typeface",
     "clearHouseStyle": "Remove house style",
     "clearHouseStyleTitle": "Remove house style?",
-    "clearHouseStyleText": "New brochures will start with the default style again. Existing brochures stay unchanged.",
+    "clearHouseStyleText": "New welcome books will start with the default style again. Existing books stay unchanged.",
     "houseStyleCleared": "House style removed.",
     "noHouseStyle": "No house style saved yet. You can save it in the wizard (design step).",
     "preferences": "Preferences",
     "uiLanguage": "Interface language",
     "region": "Region",
-    "regionHint": "Determines mandatory details and notes in the brochure.",
+    "regionHint": "Sets the emergency number, units and formats in the book.",
     "save": "Save",
     "saved": "Profile saved.",
     "cancel": "Cancel",
     "exportData": "Your data",
-    "exportDataText": "Download a copy of everything we store about your account: account and profile details, brochures with their data and texts, orders, invoices and support messages, as a JSON file. Uploaded files are listed but not included; you can request them from support.",
+    "exportDataText": "Download a copy of everything we store about your account: account and profile details, welcome books with their data and texts, orders, invoices and support messages, as a JSON file. Uploaded files are listed but not included; you can request them from support.",
     "exportDataButton": "Download my data",
     "dangerZone": "Delete account",
     "deleteAccount": "Delete account",
     "deleteAccountTitle": "Really delete your account?",
-    "deleteAccountText": "Your account including all brochures and files will be deleted permanently. If you have an active plan, cancel it first."
+    "deleteAccountText": "Your account including all welcome books and files will be deleted permanently. If you have an active plan, cancel it first."
   },
   "wizard": {
-    "stepsLabel": "Steps of the brochure wizard",
+    "stepsLabel": "Steps of the welcome book wizard",
     "stepOf": "Step {n} of {total}",
     "stepMissing": "required details missing",
     "stepDone": "complete",
-    "steps": {
-      "1": "Key data",
-      "2": "Location",
-      "3": "Images",
-      "4": "Texts",
-      "5": "Layout",
-      "6": "Review & buy"
-    },
-    "intro": {
-      "1": "Upload a PDF with the property data or enter it yourself. Detected fields are marked.",
-      "2": "Check the address and let the surroundings be analysed. The map also appears in the brochure.",
-      "3": "Add photos and floor plans, set the order and choose the cover image.",
-      "4": "Choose the language of the brochure and have the property and location descriptions written.",
-      "5": "Your design is set. Open a group only if you want to change something; every change shows in the preview at once.",
-      "6": "Page through the finished brochure, check completeness and download it."
-    },
+    "steps": {"1": "The basics", "2": "Neighbourhood", "3": "Photos", "4": "Texts", "5": "Layout", "6": "Review & buy"},
+    "intro": {"1": "Import your house manual or listing, or fill in the form: arrival, Wi-Fi, house rules and what guests should know.", "2": "Check the address and let us find shops, pharmacies, transport and sights nearby. Then add your own favourite places.", "3": "Add photos of the place, set the order and choose the cover image.", "4": "Choose the language of the book and have the welcome message and the neighbourhood guide written.", "5": "Your design is set. Open a group only if you want to change something; every change shows in the preview at once.", "6": "Page through the finished welcome book, check that nothing is missing and download it."},
     "back": "Back",
     "next": "Next",
     "close": "To dashboard",
@@ -500,18 +481,20 @@
         "body": "Text",
         "quote": "Quote",
         "caption": "Caption",
-        "price": "Price",
-        "stats": "Key figures",
-        "facts": "Facts",
-        "extras": "Details",
-        "details": "Details",
-        "features": "Amenities",
+        "stats": "At a glance",
+        "facts": "Essentials",
+        "extras": "Good to know",
+        "details": "Good to know",
+        "features": "House rules",
         "groups": "Nearby places",
-        "energy": "Energy certificate",
-        "commission": "Commission",
         "contact": "Contact details",
-        "legal": "Legal notes",
-        "imprint": "Imprint"
+        "wifi": "Wi-Fi",
+        "checkin": "Check-in",
+        "checkout": "Check-out",
+        "picks": "Favourite places",
+        "emergency": "In an emergency",
+        "person": "Host",
+        "mark": "Logo / name"
       }
     },
     "arrange": {
@@ -527,13 +510,13 @@
       "creating": "Creating a new draft …",
       "stage": "Step {n} of {total}",
       "paletteTitle": "Your colours",
-      "paletteText": "Pick the colours of your brochure. Your own colours come first; every palette can be adjusted colour by colour. The designs you see next all use them.",
+      "paletteText": "Pick the colours of your welcome book. Your own colours come first; every palette can be adjusted colour by colour. The designs you see next all use them.",
       "paletteOwn": "Your colours",
       "paletteAdjust": "Adjust colours",
       "paletteContinue": "Show designs in these colours",
       "paletteBack": "Change colours",
       "layoutTitle": "Choose your design",
-      "layoutText": "Six designs in your colours, each with a different cover and page structure. Not the right one yet? Ask for new suggestions. This choice applies to the whole brochure.",
+      "layoutText": "Six designs in your colours, each with a different cover and page structure. Not the right one yet? Ask for new suggestions. This choice applies to the whole welcome book.",
       "moreDesigns": "New suggestions",
       "useDesign": "Use this design",
       "pickFirst": "Choose a design to continue.",
@@ -549,7 +532,7 @@
       "locked": "Locked"
     },
     "locked": {
-      "text": "This brochure has been downloaded and is locked. You can view it, download it again or duplicate it as a new draft.",
+      "text": "This welcome book has been downloaded and is locked. You can view it, download it again or duplicate it as a new draft.",
       "duplicate": "Duplicate"
     },
     "source": {
@@ -557,96 +540,92 @@
       "webHint": "Taken from your listing. Please check.",
       "pdf": "PDF",
       "ai": "AI",
-      "pdfHint": "Detected from your PDF. Please check.",
+      "pdfHint": "Taken from your PDF. Please check.",
       "aiHint": "Generated by AI. Please check.",
       "missing": "Required detail missing"
     },
     "fields": {
-      "currency": "Currency",
-      "area_unit": "Area unit",
       "choose": "Select",
-      "title": "Brochure title",
-      "property_type": "Property type",
-      "marketing_type": "Marketing type",
-      "price": "Price",
-      "area_living": "Living area",
-      "area_plot": "Plot size",
-      "rooms": "Rooms",
+      "title": "Name of the place",
+      "property_type": "Type",
       "bedrooms": "Bedrooms",
       "bathrooms": "Bathrooms",
-      "floor": "Floor",
-      "year_built": "Year built",
-      "condition": "Condition",
-      "heating": "Heating",
-      "available_from": "Available from",
-      "additional_costs": "Additional costs",
-      "service_charge": "Service charge",
-      "commission": "Commission (buyer's commission)",
       "street": "Street",
       "number": "House number",
       "zip": "Postcode",
       "city": "City",
       "country": "Country",
-      "energy_certificate_type": "Energy certificate type",
-      "energy_value": "Energy value",
-      "energy_carrier": "Main energy source",
-      "energy_class": "Energy efficiency class",
       "address": "Address",
-      "energy": "Energy certificate"
+      "titlePlaceholder": "e.g. Sea-view loft in Alfama",
+      "guests": "Max. guests",
+      "checkin_from": "Check-in from",
+      "checkin_until": "Check-in until",
+      "checkout_by": "Check-out by",
+      "checkin_notes": "How to get in",
+      "checkin_notesPlaceholder": "Where the keys are, door or key-box codes, which floor, where to park for unloading …",
+      "checkout_notes": "Before you leave",
+      "checkout_notesPlaceholder": "Dishes, rubbish, windows, where to leave the keys …",
+      "wifi_name": "Wi-Fi network",
+      "wifi_password": "Wi-Fi password",
+      "parking": "Parking",
+      "parkingPlaceholder": "e.g. Free on the street, or space no. 4 in the courtyard",
+      "emergency": "Emergency number",
+      "emergencyHint": "Leave empty for the standard number of your country (e.g. 112)."
     },
     "data": {
-      "urlTitle": "Import from an existing listing",
-      "urlText": "Paste the link to your listing. We take over the key data and photos.",
+      "urlTitle": "Import from your listing",
+      "urlText": "Paste the link to your listing page. We take over what it states, and the photos if you want.",
       "url": {
         "label": "Link to the listing",
-        "placeholder": "https://www.example-portal.com/listing/123",
+        "placeholder": "https://www.example.com/rooms/123",
         "submit": "Import",
         "reading": "Reading the listing …",
         "images": "Also import the photos",
-        "hint": "For your own listings only: you need the rights to the texts and photos. Some portals (e.g. ImmoScout24) block automated access; use the PDF import in that case.",
+        "hint": "For your own listings only: you need the rights to the texts and photos. Some platforms (Airbnb, for example) block automated access; use the PDF import or the form in that case.",
         "done": "The listing was imported. Please check the marked values."
       },
-      "pdfTitle": "Property data from PDF",
-      "pdfText": "We read the key data automatically. Alternatively, fill in the form directly.",
+      "pdfTitle": "Import your house manual",
+      "pdfText": "Upload the PDF you give guests today, or any notes as PDF. We take over times, Wi-Fi, rules and tips.",
       "pdf": {
         "label": "Drop a PDF here or select one",
         "uploading": "Uploading …",
         "reading": "Reading data …",
-        "hint": "Property data, exports from your broker software. Pictures in the PDF are added as photos.",
+        "hint": "House manual, welcome letter or notes. Pictures in the PDF are added as photos.",
         "done": "The data has been read.",
         "found": "{n} fields taken from the PDF. Please check the marked values."
       },
-      "basics": "Basic data",
-      "sizes": "Areas and rooms",
-      "conditionTitle": "Condition and availability",
-      "addressTitle": "Address",
-      "energyTitle": "Energy certificate",
-      "costsTitle": "Commission and costs",
-      "moreTitle": "Features and further details",
-      "features": "Features",
-      "removeFeature": "Remove {name}",
-      "addFeaturePlaceholder": "Another feature",
-      "addFeature": "Add",
-      "extra": "Further details",
+      "basics": "The place",
       "removeExtra": "Remove {name}",
-      "extraLabel": "Label",
-      "extraValue": "Value",
-      "addExtra": "Add"
+      "extraLabel": "Topic, e.g. Heating",
+      "extraValue": "What guests should know",
+      "addExtra": "Add",
+      "arrivalTitle": "Arrival and departure",
+      "arrivalText": "Times and step-by-step instructions. They are printed exactly as you write them.",
+      "essentialsTitle": "Wi-Fi, parking, emergencies",
+      "essentialsText": "The Wi-Fi gets a QR code in the book: guests scan it and are online. Without an emergency number we print your country's standard one.",
+      "rulesTitle": "House rules",
+      "rulesText": "Pick the usual ones or write your own. Keep each rule to one short sentence.",
+      "rules": "Rules",
+      "removeRule": "Remove {name}",
+      "addRulePlaceholder": "Another rule, e.g. Please use the beach towels in the hallway",
+      "addRule": "Add",
+      "extraTitle": "Good to know",
+      "extraText": "Heating, rubbish, washing machine, the tricky front door: anything guests ask you about."
     },
     "location": {
       "addressTitle": "Address",
-      "addressText": "The address from step 1. Changes apply to the whole brochure.",
-      "hideAddress": "Do not show the exact address in the brochure",
-      "hideAddressHint": "The address is only used for the analysis. The brochure shows only the city and an approximate area on the map.",
-      "analysisTitle": "Surroundings analysis",
-      "analysisText": "We look for shopping, transport, sport, education, health, food and nature nearby.",
-      "analyze": "Analyse location",
+      "addressText": "The address of the place. It is printed on the essentials page and used to find what is nearby.",
+      "hideAddress": "Do not print the exact address",
+      "hideAddressHint": "The address is only used for the analysis. The book shows only the town and an approximate area on the map.",
+      "analysisTitle": "What is nearby",
+      "analysisText": "We look for groceries, restaurants, public transport, pharmacies, sights, parks and bars around the place.",
+      "analyze": "Find places nearby",
       "reanalyze": "Analyse again",
       "analyzing": "Analysing …",
       "remaining": "{left} of {max} analyses left",
       "needAddress": "Please enter at least the city or street first.",
-      "limitReached": "You have used all analyses for this brochure. The result stays saved.",
-      "done": "The location has been analysed.",
+      "limitReached": "You have used all searches for this book. The result stays saved.",
+      "done": "The neighbourhood has been analysed.",
       "resultTitle": "Result",
       "removePlace": "Remove {name}",
       "addedByHand": "added by hand",
@@ -658,19 +637,30 @@
       "addUnit": "Unit",
       "addButton": "Add place",
       "editHint": "Remove places that don't fit, or add ones the analysis missed. Your changes stay when you analyse again.",
-      "nothingFound": "No facilities were found nearby.",
-      "mapLabel": "Map with property and facilities",
+      "nothingFound": "Nothing was found nearby.",
+      "mapLabel": "Map with the rental and places nearby",
       "mapCredit": "Map data © Google",
       "mapConsentButton": "Load Google map",
       "mapConsentText": "The interactive map comes from Google. Loading it sends your IP address to Google. The PDF always contains the map.",
       "mapConsentRevoke": "Switch the Google map off again in this browser",
-      "approx": "Approximate location"
+      "approx": "Approximate location",
+      "favouritesTitle": "Your favourite places",
+      "favouritesText": "Your own tips get a page of their own: the café you love, the best beach, the walk at sunset. Up to 10.",
+      "favouritesEmpty": "No favourites yet.",
+      "favouritesMax": "That is the maximum of {max} places.",
+      "favouriteAdd": "Add a place",
+      "favouriteName": "Name of the place",
+      "favouriteCategory": "Kind of place",
+      "favouriteNote": "Your tip, e.g. Go early on Saturdays, the market is next door",
+      "favouriteUp": "Move {name} up",
+      "favouriteDown": "Move {name} down",
+      "favouriteRemove": "Remove {name}"
     },
     "images": {
-      "photosTitle": "Property photos",
+      "photosTitle": "Photos of the place",
       "photosText": "The first photo, or the one marked with a star, is the cover image.",
       "plansTitle": "Floor plans",
-      "plansText": "Floor plans are labelled as such in the brochure.",
+      "plansText": "Floor plans get a page of their own in the welcome book.",
       "uploadPhotos": "Drop photos here or select them",
       "uploadPlans": "Drop floor plans here or select them",
       "hint": "JPG or PNG",
@@ -682,39 +672,36 @@
       "delete": "Delete"
     },
     "texts": {
-      "languageTitle": "Brochure language",
-      "languageText": "Applies to the generated texts and all fixed texts in the brochure. It can differ from the interface language.",
-      "language": "Brochure language",
-      "objectTitle": "Property description",
-      "locationTitle": "Location description",
-      "object": {
-        "label": "Property description",
-        "placeholder": "No text yet. Generate one or write it yourself."
-      },
-      "location": {
-        "label": "Location description",
-        "placeholder": "No text yet. Run the location analysis first."
-      },
+      "languageTitle": "Language of the book",
+      "languageText": "Applies to the generated texts and all fixed texts in the book. It can differ from the interface language.",
+      "language": "Language of the book",
+      "locationTitle": "Neighbourhood guide",
+      "location": {"label": "Neighbourhood guide", "placeholder": "No text yet. Find places nearby or add your favourites first (step 2)."},
       "generate": "Generate text",
       "regenerate": "Generate again",
       "generated": "The text has been created.",
       "drop": "Drop a .txt or .md file here to use its text.",
       "dropBad": "Only text files (.txt, .md) can be dropped here.",
       "editHint": "You can adjust every sentence.",
-      "contactTitle": "Contact page text",
+      "contactTitle": "Note on the last page",
       "contactLabel": "Sentence above your contact details",
       "contactReset": "Use standard sentence",
       "contactHint": "Shown on the last page. Leave it empty for the standard sentence. Up to {max} characters.",
-      "needLocation": "For the location description we first need the location analysis (step 2).",
+      "needLocation": "For the neighbourhood guide we need places nearby or at least one of your favourites (step 2).",
       "overwriteTitle": "Overwrite your own text?",
       "overwriteText": "You have edited this text. If you generate it again, your version is lost.",
       "overwrite": "Overwrite",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "welcomeTitle": "Welcome message",
+      "welcomeText": "The first page guests read. Written from your details and photos; your Wi-Fi password, codes and arrival notes are not sent to the AI for it.",
+      "welcome": {
+        "label": "Welcome message",
+        "placeholder": "No text yet. Generate one or write it yourself."
+      },
+      "locationText": "Written from the places found nearby and your own favourites."
     },
     "design": {
       "arrange": {
-        "title": "Page order",
-        "text": "Hide optional pages, reorder pages and the blocks on a page, or let a page be rearranged automatically. It keeps the document's colours, type and furniture. The cover stays first and the contact page last.",
         "up": "Move up",
         "down": "Move down",
         "hide": "Hide page",
@@ -726,39 +713,37 @@
         "layoutDefault": "Document default",
         "blocks": {
           "photo": "Photo",
-          "price": "Price",
-          "stats": "Key figures",
-          "facts": "Facts",
+          "stats": "At a glance",
+          "facts": "Essentials",
           "lead": "Lead",
           "body": "Text",
-          "features": "Amenities",
-          "details": "Details",
+          "features": "House rules",
+          "details": "Good to know",
           "map": "Map",
           "groups": "Nearby places",
-          "energy": "Energy certificate",
-          "commission": "Commission",
-          "legal": "Legal notes",
-          "imprint": "Imprint"
+          "wifi": "Wi-Fi",
+          "checkin": "Check-in",
+          "checkout": "Check-out",
+          "picks": "Favourite places"
         },
         "resetOrder": "Original order",
         "kinds": {
           "cover": "Cover",
-          "facts": "Facts",
-          "description": "Description",
-          "features": "Amenities",
+          "facts": "Essentials",
+          "description": "Welcome",
+          "features": "House rules",
           "gallery": "Gallery",
           "floorplan": "Floor plan",
-          "location": "Location",
-          "legal": "Legal notes",
-          "contact": "Contact",
+          "location": "Neighbourhood",
+          "contact": "Host & emergencies",
           "statement": "Statement",
           "photo": "Photo",
-          "opener": "Chapter opener"
+          "opener": "Chapter opener",
+          "arrival": "Arrival & departure",
+          "picks": "Favourite places"
         }
       },
       "tweaks": {
-        "title": "Colours and typefaces",
-        "text": "Adjust the generated design. Contrast and pairings are checked automatically so the brochure stays readable.",
         "colors": {
           "accent": "Accent",
           "ink": "Text",
@@ -770,13 +755,6 @@
         "body": "Body typeface",
         "bodyHint": "Only typefaces that pair well with the heading are shown.",
         "reset": "Back to generated",
-        "groups": {
-          "colors": "Colours",
-          "type": "Typography",
-          "frame": "Page layout",
-          "families": "Page families",
-          "cover": "Cover"
-        },
         "fields": {
           "type_scale": "Heading scale",
           "type_body": "Body size (pt)",
@@ -798,10 +776,10 @@
           "frame_background": "Page background",
           "pages_compose": "Page family",
           "pages_rhythm": "Rhythm",
-          "pages_facts": "Facts",
-          "pages_features": "Amenities",
+          "pages_facts": "Essentials",
+          "pages_features": "House rules",
           "pages_gallery": "Gallery",
-          "cover_mark": "Show logo / company name on the cover",
+          "cover_mark": "Show logo / name on the cover",
           "cover_variant": "Cover layout",
           "cover_tone": "Cover colour",
           "cover_align": "Alignment"
@@ -900,75 +878,35 @@
         }
       },
       "groups": {
-        "colors": { "title": "Colours", "hint": "The five colours of the brochure" },
+        "colors": { "title": "Colours", "hint": "The five colours of the welcome book" },
         "type": { "title": "Fonts", "hint": "Typefaces, sizes and spacing" },
         "frame": { "title": "General layout", "hint": "Margins, corners, page header and footer" },
-        "families": { "title": "Page content", "hint": "How photos, facts, features and the gallery are arranged" },
+        "families": { "title": "Page content", "hint": "How photos, essentials, house rules and the gallery are arranged" },
         "cover": { "title": "Cover", "hint": "Structure and colour of the front page" },
         "order": { "title": "Page order", "hint": "Reorder or hide pages and the blocks on a page" },
-        "branding": { "title": "Logo and contact", "hint": "Your logos and the contact details in the brochure" },
-        "house": { "title": "House style", "hint": "Start new brochures with this look" }
+        "branding": { "title": "Logo and contact", "hint": "Your logos and your contact details in the welcome book" },
+        "house": { "title": "House style", "hint": "Start new welcome books with this look" }
       },
-      "designFonts": "Type: {heading} + {body}",
-      "layoutTitle": "Layout style",
-      "layoutText": "We suggest a style that fits your property. You can switch at any time.",
-      "suggested": "Suggested",
-      "suggestionNote": "For this property we suggest “{style}”.",
-      "applySuggestion": "Apply",
       "layouts": {
-        "minimal": { "name": "Minimal", "text": "Lots of white space, clean lines, calm typography." },
-        "elegant": { "name": "Elegant", "text": "Serif headings, centred cover page, fine details." },
-        "luxury": { "name": "Premium", "text": "Dark surfaces, full-bleed cover photo, golden accents." },
-        "modern": { "name": "Modern", "text": "Colour blocks, bold typography, eye-catching price." }
+        "minimal": { "name": "Minimal" },
+        "elegant": { "name": "Elegant" },
+        "luxury": { "name": "Premium" },
+        "modern": { "name": "Modern" }
       },
-      "colorsTitle": "Colours",
-      "colors": {
-        "mode": "How to choose colours",
-        "preset": "Ready-made palette",
-        "brand": "From brand colour",
-        "custom": "Set individually",
-        "brandColor": "Brand colour",
-        "brandHint": "We generate a matching palette from your colour automatically.",
-        "presets": {
-          "graphite": "Graphite",
-          "forest": "Forest",
-          "navy": "Navy",
-          "bordeaux": "Bordeaux",
-          "stone": "Stone",
-          "azure": "Azure"
-        },
-        "keys": {
-          "primary": "Primary",
-          "secondary": "Secondary",
-          "accent": "Accent",
-          "background": "Background",
-          "text": "Text"
-        }
-      },
-      "fontsTitle": "Typeface",
-      "fontsText": "Selected, professional combinations of heading and body typeface.",
-      "fonts": {
-        "label": "Font pair",
-        "sampleHeading": "Bright period flat",
-        "sampleBody": "Ä Ö Ü ß ñ ¿ ¡ – The flat is central and quiet."
-      },
-      "brandingTitle": "Branding and contact",
       "branding": {
         "logo": "Logo",
-        "logoHint": "Shown on the cover and the contact page. It comes from your profile.",
+        "logoHint": "Shown on the cover and the host page. It comes from your profile.",
         "footerLogo": "Footer logo (optional)",
-        "footerLogoHint": "Only for this brochure: shown in the footer of every inner page. Without one, your profile logo is used there as well.",
+        "footerLogoHint": "Only for this welcome book: shown in the footer of every inner page. Without one, your profile logo is used there as well.",
         "footerLogoRemove": "Remove footer logo",
-        "profileHint": "Changes also apply to your profile and all new brochures.",
+        "profileHint": "Changes also apply to your profile and all new welcome books.",
         "toProfile": "To profile"
       },
-      "houseStyleTitle": "House style",
-      "houseStyleText": "Save layout, colours and typeface. New brochures will then start with this style.",
       "saveHouseStyle": "Save as house style",
       "houseStyleSaved": "House style saved."
     },
     "review": {
-      "previewTitle": "Your brochure",
+      "previewTitle": "Your welcome book",
       "previewText": "All pages in preview. Until payment the preview carries a watermark; afterwards it does not.",
       "previewTextPaid": "All pages in preview, without a watermark.",
       "complete": {
@@ -978,219 +916,330 @@
         "goToStep": "Go to step {n}",
         "hints": {
           "cover": "No photo has been added yet.",
-          "location": "The location has not been analysed yet.",
-          "objectText": "The property description is still missing.",
-          "locationText": "The location description is still missing."
+          "location": "The places nearby have not been searched yet.",
+          "locationText": "The neighbourhood guide is still missing.",
+          "welcomeText": "The welcome message is still missing.",
+          "wifi": "No Wi-Fi details yet.",
+          "favourites": "You have not added any favourite places yet."
         }
       },
       "buy": {
-        "title": "Buy brochure",
+        "title": "Buy welcome book",
         "net": "net",
         "vat": "plus {vat}% VAT ({gross} gross)",
         "quotaTitle": "Use plan quota",
-        "quotaText": "1 of your {left} remaining brochures (of {total}) will be used.",
+        "quotaText": "1 of your {left} remaining welcome books (of {total}) will be used.",
         "useQuota": "Use quota",
         "pay": "Pay now",
         "blocked": "Please complete the missing required details first.",
         "watermarkNote": "After payment the watermark disappears: in the preview and in the PDF.",
         "lockWarningTitle": "Not editable afterwards",
-        "lockWarningText": "With the first download the brochure is final. You cannot change it afterwards. Check all pages now.",
-        "paid": "Paid. You can now download the brochure.",
+        "lockWarningText": "With the first download the welcome book is final. You cannot change it afterwards. Check all pages now.",
+        "paid": "Paid. You can now download the welcome book.",
         "paidToast": "Payment successful.",
         "cancelledToast": "The payment was cancelled.",
-        "quotaUsed": "One brochure from your quota has been used.",
-        "freeTitle": "Your first brochure is free",
-        "freeText": "This brochure is on us. After this one, each brochure costs €30 net, or you can pick a plan.",
-        "useFree": "Use my free brochure",
-        "freeUsed": "Free brochure used. You can download it now.",
+        "quotaUsed": "One welcome book from your quota has been used.",
+        "freeTitle": "Your first welcome book is free",
+        "freeText": "This welcome book is on us. After this one, each book costs €30 net, or you can pick a plan.",
+        "useFree": "Use my free welcome book",
+        "freeUsed": "Free welcome book used. You can download it now.",
         "lockedTitle": "Locked",
-        "lockedText": "This brochure has been downloaded and can no longer be edited. You can download it again as often as you like.",
+        "lockedText": "This welcome book has been downloaded and can no longer be edited. You can download it again as often as you like.",
         "duplicate": "Duplicate as new draft",
         "duplicated": "Copy created as a new draft.",
-        "duplicateHint": "The duplicate counts as a new brochure (new purchase or quota)."
+        "duplicateHint": "The duplicate counts as a new welcome book (new purchase or quota)."
       }
     }
   },
   "landing": {
     "hero": {
-      "eyebrow": "For real estate agents",
-      "title": "From your key data to a brochure that sells, in 10 minutes.",
-      "subtitle": "Simply upload your PDF with the property data. %brand% reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding. You see every step live.",
-      "ctaPrimary": "Create brochure now",
+      "eyebrow": "For holiday-rental hosts",
+      "title": "A welcome book your guests actually read. Ready in minutes.",
+      "subtitle": "Import your house manual as a PDF or fill in a short form. %brand% finds what is nearby, writes the welcome message and a neighbourhood guide, and designs a print-ready PDF with a Wi-Fi QR code. You see every page live.",
+      "ctaPrimary": "Create your welcome book",
       "ctaSecondary": "View examples",
       "ctaSecondaryShort": "Examples",
-      "micro1": "First brochure incl. PDF free",
+      "micro1": "First welcome book incl. PDF free",
       "micro2": "No credit card needed",
       "micro3": "You only pay when you like the result",
-      "stageLabel": "A data PDF becomes a designed brochure",
-      "pdfName": "Property-data.pdf",
+      "stageLabel": "A house manual becomes a designed welcome book",
+      "pdfName": "House-manual.pdf",
       "pdfStatus": "Reading …",
       "live": "Live preview"
     },
     "problem": {
       "eyebrow": "Sound familiar?",
-      "title": "A good brochure costs you hours you would rather spend with clients.",
+      "title": "Every stay, the same questions: what is the Wi-Fi password, where can I park, where is the nearest pharmacy?",
       "p1": {
-        "title": "Hours in Word and InDesign",
-        "text": "Writing texts, fitting images, nudging the layout. Per property a lot of time is quickly lost."
+        "title": "Messages at 11 pm",
+        "text": "Guests write about the Wi-Fi, the key box or the heating, often just when you are busy or asleep."
       },
       "p2": {
-        "title": "Expensive agencies, long waits",
-        "text": "A professionally designed brochure from an agency costs money and takes time. Until then the property is not online."
+        "title": "A binder nobody opens",
+        "text": "A printed Word file with old tips and a blurry photo of the router does not invite anyone to read it."
       },
       "p3": {
-        "title": "Brochures that look like everyone else's",
-        "text": "Standard templates from broker software make your property interchangeable and your brand invisible."
+        "title": "Tips scattered everywhere",
+        "text": "Your best recommendations live in old chats, notes and your head, and you type them again for every guest."
       },
-      "bridge": "Yet the brochure is often the first impression a buyer gets of you and your property."
+      "bridge": "A clear welcome book answers these questions before they are asked, and it is the first thing your guests hold in their hands."
     },
     "beforeAfter": {
-      "title": "From data list to sales document.",
+      "title": "From house notes to welcome book.",
       "before": "Before",
       "after": "After",
       "slider": "Slider between before and after",
-      "sheetTitle": "Property data",
-      "caption": "The same data. A finished brochure.",
+      "sheetTitle": "House notes",
+      "caption": "The same notes. A finished welcome book.",
       "rows": {
-        "r1": { "k": "Property", "v": "3-room apartment" },
-        "r2": { "k": "Area", "v": "94.5 sqm" },
-        "r3": { "k": "Price", "v": "€489,000" },
-        "r4": { "k": "Year built", "v": "1998" },
-        "r5": { "k": "Floor", "v": "3rd floor" },
-        "r6": { "k": "Energy class", "v": "C" }
+        "r1": {
+          "k": "Wi-Fi",
+          "v": "Stadtpark-Gast · sonnenbalkon24"
+        },
+        "r2": {
+          "k": "Check-in",
+          "v": "15:00–22:00"
+        },
+        "r3": {
+          "k": "Check-out",
+          "v": "by 11:00"
+        },
+        "r4": {
+          "k": "Keys",
+          "v": "Key box right of the door"
+        },
+        "r5": {
+          "k": "Parking",
+          "v": "Side street, free"
+        },
+        "r6": {
+          "k": "Rubbish",
+          "v": "Bins in the courtyard"
+        }
       }
     },
     "how": {
       "eyebrow": "How it works",
       "title": "Three steps. No design skills needed.",
       "s1": {
-        "title": "Upload PDF",
-        "text": "Upload your property data. We read price, area, rooms, energy certificate and everything else automatically. You add what is missing in a few clicks."
+        "title": "Import or fill in",
+        "text": "Upload your house manual as a PDF, paste the link to your listing or use the form: arrival, Wi-Fi, parking, house rules and what guests should know. Imported values are marked for you to check."
       },
       "s2": {
-        "title": "Adjust & watch live",
-        "text": "Add images, choose a style, set colours and logo. The location is analysed automatically, the AI writes the texts. You see every change instantly in the preview."
+        "title": "Check & watch live",
+        "text": "Add photos and your favourite places. We search the area for groceries, restaurants, transport, pharmacies and sights, and the AI writes the welcome message and the neighbourhood guide. Every change shows in the preview at once."
       },
       "s3": {
         "title": "Download",
-        "text": "Happy with the result? Then download your brochure as a print-ready PDF."
+        "text": "Happy with the result? Download a print-ready A4 PDF to leave in the place or to send to guests before they arrive."
       },
-      "cta": "Create brochure now",
-      "micro": "The first draft is free."
+      "cta": "Create your welcome book",
+      "micro": "The first welcome book is free."
     },
     "features": {
       "eyebrow": "Features",
-      "title": "Everything a strong brochure needs. Automatically.",
+      "title": "Everything a good welcome book needs. Done for you.",
       "read": {
-        "title": "Automatic reading",
-        "headline": "No more retyping.",
-        "text": "Our AI reads your PDF and pre-fills all fields. Missing mandatory details are highlighted so nothing is forgotten."
+        "title": "Import",
+        "headline": "Start from what you already have.",
+        "text": "Upload your house manual or welcome letter as a PDF and the form fills itself. Listing links work for many sites; Airbnb blocks automated access, so there the PDF or the form is the reliable way. Imported values are marked for you to check."
       },
       "location": {
-        "title": "Location analysis with map",
-        "headline": "Location sells. We show it.",
-        "text": "Enter the address. We find supermarkets, schools, stations, doctors, gyms and parks nearby and show them on a clear map in the brochure. Without the exact address if you prefer."
+        "title": "Neighbourhood with map",
+        "headline": "What is nearby, on one page.",
+        "text": "Enter the address. We find groceries, restaurants, public transport, pharmacies, sights, parks and bars nearby and show them on a clear map in the book. Without the exact address if you prefer."
       },
       "texts": {
         "title": "Texts",
-        "headline": "Property description at the push of a button.",
-        "text": "The AI writes an appealing property and location description based on your data. You can adjust every sentence or have it regenerated."
+        "headline": "A welcome and a local guide, written for you.",
+        "text": "The AI writes a warm welcome message and a neighbourhood guide from your details, the places nearby and your favourite spots. Edit every sentence or have it written again. While writing, the AI never sees your Wi-Fi password or door codes."
       },
       "brand": {
-        "title": "Branding",
-        "headline": "Every brochure unmistakably yours.",
-        "text": "Set logo, brand colour and typeface once, and all future brochures look consistent. Choose from styles such as Minimal, Elegant or Premium. We suggest the right style for your property."
+        "title": "Design",
+        "headline": "Every book gets its own design.",
+        "text": "Each welcome book gets a design generated for it: colours, typefaces and page layouts. Adjust it to your taste, add your logo and save a house style for all your listings."
       },
-      "live": {
-        "title": "Live preview",
-        "headline": "You see what you get.",
-        "text": "Every input appears instantly in the preview. No surprises at download."
+      "wifi": {
+        "title": "Essentials",
+        "headline": "Online with one scan.",
+        "text": "The Wi-Fi gets a QR code: guests point their phone camera at it and are connected. Check-in and check-out, parking and the emergency number are right there too."
       },
-      "law": {
-        "title": "Mandatory details",
-        "headline": "Mandatory details included.",
-        "text": "Energy certificate details and commission notes are built in per region. The tool reminds you when something is missing."
+      "rules": {
+        "title": "House rules & tips",
+        "headline": "Rules and tips guests can find.",
+        "text": "Pick the usual house rules or write your own, add what guests always ask about, and up to 10 favourite places of your own, each with your personal tip."
       },
       "demo": {
-        "pdf": "Property-data.pdf",
+        "pdf": "House-manual.pdf",
         "missing": "Missing",
-        "open": "Open",
-        "ok": "Ok",
-        "f1": { "k": "Price", "v": "€489,000" },
-        "f2": { "k": "Area", "v": "94.5 sqm" },
-        "f3": { "k": "Rooms", "v": "3" },
-        "f4": { "k": "Energy class", "v": "–" },
-        "l1": { "k": "Metro", "v": "450 m" },
-        "l2": { "k": "Supermarket", "v": "220 m" },
-        "l3": { "k": "Primary school", "v": "640 m" },
-        "l4": { "k": "City park", "v": "700 m" },
-        "sampleText": "This bright 3-room apartment impresses with its well-planned layout and large windows that bring plenty of daylight into the rooms.",
-        "c1": "Energy certificate details",
-        "c2": "Commission notice",
-        "c3": "Energy efficiency class"
+        "f1": {
+          "k": "Check-in",
+          "v": "15:00"
+        },
+        "f2": {
+          "k": "Check-out",
+          "v": "11:00"
+        },
+        "f3": {
+          "k": "Wi-Fi",
+          "v": "Stadtpark-Gast"
+        },
+        "f4": {
+          "k": "Parking"
+        },
+        "l1": {
+          "k": "Supermarket",
+          "v": "220 m"
+        },
+        "l2": {
+          "k": "Bus stop",
+          "v": "120 m"
+        },
+        "l3": {
+          "k": "Pharmacy",
+          "v": "310 m"
+        },
+        "l4": {
+          "k": "City park",
+          "v": "700 m"
+        },
+        "sampleText": "Welcome to the period flat by the city park! We are glad you are spending your days in Munich with us. Everything you need for your arrival is on the next pages.",
+        "r1": "No smoking",
+        "r2": "Quiet hours from 10 pm",
+        "r3": "Please separate the rubbish"
       }
     },
     "styles": {
-      "eyebrow": "Styles",
+      "eyebrow": "Designs",
       "title": "Find your style.",
-      "lead": "Every brochure gets its own design for the whole document. These six directions show the range; yours is composed for your property.",
-      "sampleNote": "Sample property with example data.",
+      "lead": "Every welcome book gets its own design for the whole document. These six directions show the range; yours is composed for your place.",
+      "sampleNote": "Sample holiday flat with example data.",
       "cta": "Start with this design"
     },
     "compare": {
-      "title": "What does a brochure cost you today?",
+      "title": "How do you make your welcome book today?",
       "criterion": "Criterion",
-      "diy": "Do it yourself",
-      "agency": "Agency / designer",
+      "diy": "Word / Canva",
+      "template": "Bought template",
       "rows": {
-        "time": { "label": "Time required", "diy": "High", "agency": "With waiting time", "us": "A few minutes" },
-        "cost": { "label": "Cost", "diy": "Your working time", "agency": "Depends on the job", "us": "From €30 net" },
-        "design": { "label": "Professional design", "diy": "Depends on talent", "agency": "Yes", "us": "Yes" },
-        "location": { "label": "Location analysis with map", "diy": "Manual", "agency": "Usually extra", "us": "Included" },
-        "texts": { "label": "Texts", "diy": "Write yourself", "agency": "Partly", "us": "AI-generated, editable" },
-        "brand": { "label": "Your branding", "diy": "Laborious", "agency": "Yes", "us": "Save house style" },
-        "changes": { "label": "Changes", "diy": "Anytime, but tedious", "agency": "Chargeable", "us": "Unlimited until download" }
+        "time": {
+          "label": "Time required",
+          "diy": "High",
+          "template": "Medium",
+          "us": "A few minutes"
+        },
+        "cost": {
+          "label": "Cost",
+          "diy": "Your working time",
+          "template": "Template plus your time",
+          "us": "First book free, then €30 net"
+        },
+        "design": {
+          "label": "Design",
+          "diy": "Depends on talent",
+          "template": "The same as other buyers'",
+          "us": "Its own design per book"
+        },
+        "location": {
+          "label": "Map of places nearby",
+          "diy": "By hand",
+          "template": "By hand",
+          "us": "Included"
+        },
+        "texts": {
+          "label": "Welcome & local guide",
+          "diy": "Write yourself",
+          "template": "Write yourself",
+          "us": "AI-written, editable"
+        },
+        "wifi": {
+          "label": "Wi-Fi QR code",
+          "diy": "With an extra tool",
+          "template": "With an extra tool",
+          "us": "Built in"
+        },
+        "changes": {
+          "label": "Changes",
+          "diy": "Anytime, but tedious",
+          "template": "Anytime, but tedious",
+          "us": "Unlimited until download"
+        }
       }
     },
     "faq": {
       "title": "Frequently asked questions",
       "items": {
-        "pay": { "q": "Do I have to pay in advance?", "a": "No. Your first brochure is free, PDF download included. After that you create every brochure for free and see it completely in the preview. You only pay at download." },
-        "pdf": { "q": "Which PDFs can I upload?", "a": "Any PDF with property data, for example exports from your broker software. You can also type in the data directly." },
-        "wrong": { "q": "What if data is recognised incorrectly?", "a": "All fields are editable. Automatically detected values are marked so you can check them quickly." },
-        "edit": { "q": "Can I still change the brochure after purchase?", "a": "Until download you can change your brochure as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed. Use “Duplicate” to create a copy as a new draft." },
-        "address": { "q": "Does the exact address have to appear in the brochure?", "a": "No. The address is used for the location analysis. In the brochure you can hide it and show only the city or district." },
-        "legal": { "q": "Are the mandatory details included?", "a": "Yes. Energy certificate details and commission details are built in per region. The tool flags missing mandatory details." },
-        "storage": { "q": "How long are my brochures stored?", "a": "Subscribers: permanently. If the plan ends, brochures and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in." },
-        "cancel": { "q": "Can I cancel my plan?", "a": "Yes, anytime. You manage cancellation in your account." },
-        "invoice": { "q": "Do I get an invoice?", "a": "Yes, every payment automatically creates an invoice with VAT shown in your account." }
+        "pay": {
+          "q": "Do I have to pay in advance?",
+          "a": "No. Your first welcome book is free, PDF download included. After that you create every book for free and see it completely in the preview. You only pay at download."
+        },
+        "pdf": {
+          "q": "What can I import?",
+          "a": "Any PDF with information about your place: a house manual, a welcome letter or your notes. Pictures in the PDF are added as photos. You can also paste the link to your listing; some platforms, Airbnb among them, block automated access, so there the PDF or the form is the reliable way. Or simply type everything into the form."
+        },
+        "wrong": {
+          "q": "What if something is read incorrectly?",
+          "a": "All fields are editable. Imported values are marked so you can check them quickly."
+        },
+        "secrets": {
+          "q": "Does the AI see my Wi-Fi password and door codes?",
+          "a": "Not when it writes your texts. The Wi-Fi password, the arrival and departure instructions (where door and key-box codes usually are) and the emergency number are left out before the welcome message and the neighbourhood guide are written; they are printed exactly as you entered them. If you import a PDF or a listing, the AI reads its text once to fill in the form, with e-mail addresses and phone numbers removed first. If you prefer, type those details into the form instead."
+        },
+        "edit": {
+          "q": "Can I still change the welcome book after purchase?",
+          "a": "Until download you can change your book as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed. Use “Duplicate” to create a copy as a new draft, for example for next season (it counts as a new welcome book)."
+        },
+        "address": {
+          "q": "Does the exact address have to be printed?",
+          "a": "No. The address is used to find places nearby. You can hide it; the book then shows only the town and an approximate area on the map."
+        },
+        "languages": {
+          "q": "In which languages can I create the book?",
+          "a": "German, English and Spanish. The language of the book can differ from the interface language. For guests from several countries, create a copy per language (each counts as a welcome book of its own)."
+        },
+        "print": {
+          "q": "Can I print the book or send it to guests?",
+          "a": "Both. You get a print-ready A4 PDF: print it for the place, or send the file to guests before they arrive."
+        },
+        "storage": {
+          "q": "How long are my welcome books stored?",
+          "a": "Subscribers: permanently. If the plan ends, books and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in."
+        },
+        "cancel": {
+          "q": "Can I cancel my plan?",
+          "a": "Yes, anytime. You manage cancellation in your account."
+        },
+        "invoice": {
+          "q": "Do I get an invoice?",
+          "a": "Yes, every payment automatically creates an invoice with VAT shown in your account."
+        }
       }
     },
     "final": {
-      "title": "Your next property deserves a better brochure.",
-      "subtitle": "Start for free now. You will see the result in a few minutes.",
-      "cta": "Create brochure now",
-      "micro": "No credit card needed · First brochure incl. PDF free"
+      "title": "Your guests deserve a better welcome.",
+      "subtitle": "Start for free now. You will see your welcome book in a few minutes.",
+      "cta": "Create your welcome book",
+      "micro": "No credit card needed · First welcome book incl. PDF free"
     }
   },
   "showcase": {
-    "gallery": { "name": "Gallery", "text": "Quiet luxury: generous white space, fine type and photography that leads. Paced with full-bleed picture pages." },
-    "slate": { "name": "Slate", "text": "Structured and confident: clear columns, strong rules and condensed type. Made for commercial and investment properties." },
+    "gallery": { "name": "Gallery", "text": "Quiet and light: generous white space, fine type and photos that lead. Paced with full-page pictures." },
+    "slate": { "name": "Slate", "text": "Structured and clear: firm columns, strong rules and condensed type. Suits city apartments and modern lofts." },
     "editorial": { "name": "Editorial", "text": "Magazine feel: pull quotes, big numerals and asymmetric image play with a deliberate rhythm." },
-    "heritage": { "name": "Heritage", "text": "For estates and period buildings: display serifs, fine frames and considered ornament." },
+    "heritage": { "name": "Heritage", "text": "For country houses, fincas and period homes: display serifs, fine frames and considered ornament." },
     "nocturne": { "name": "Nocturne", "text": "Dark pages, one warm accent and big photography. Cinematic, with chapter openers." },
     "graphic": { "name": "Graphic", "text": "Bold and direct: big capitals, thick rules, offset images and a typeset cover." }
   },
   "examples": {
-    "title": "Example brochures",
-    "lead": "Six design directions, one template. Every page is rendered live from the data, exactly as in your finished PDF, and your own brochure gets a design composed just for it.",
-    "sampleNote": "All examples show a sample property with made-up example data.",
+    "title": "Example welcome books",
+    "lead": "Six design directions, one engine. Every page is rendered live from the data, exactly as in your finished PDF, and your own welcome book gets a design composed just for it.",
+    "sampleNote": "All examples show a sample holiday flat with made-up example data.",
     "cta": "Start with this design"
   },
   "support": {
     "title": "Support",
     "subtitle": "Questions, problems or feedback? Write to us. We reply by email.",
-    "metaDescription": "Contact %brand% support: questions about brochures, billing and technical issues.",
+    "metaDescription": "Contact %brand% support: questions about welcome books, billing and technical issues.",
     "name": "Name",
     "email": "Email",
     "topic": "Topic",
@@ -1212,7 +1261,7 @@
   },
   "footer": {
     "support": "Support & contact",
-    "tagline": "Professional property brochures in minutes.",
+    "tagline": "Welcome books for holiday rentals, ready in minutes.",
     "product": "Product",
     "features": "Features",
     "legal": "Legal",

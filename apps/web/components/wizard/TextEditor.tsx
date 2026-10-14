@@ -15,13 +15,13 @@ import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { Spinner } from "@/components/common/Spinner";
 import { SourceBadge } from "./SourceBadge";
 
-/** Editable text with a generate / regenerate button (object or location description). */
+/** Editable text with a generate / regenerate button (welcome message or neighbourhood guide). */
 export function TextEditor({
   kind,
   disabledReason,
 }: {
-  kind: "object" | "location";
-  /** When set, generation is unavailable (e.g. no location analysis yet). */
+  kind: "welcome" | "location";
+  /** When set, generation is unavailable (e.g. no neighbourhood analysis and no favourites yet). */
   disabledReason?: string;
 }) {
   const t = useTranslations("wizard.texts");

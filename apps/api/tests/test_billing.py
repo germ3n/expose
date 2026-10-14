@@ -44,7 +44,7 @@ def test_checkout_incomplete_expose_is_rejected(client, user):
     e = create_expose(client, {"title": "only a title"})
     r = client.post(f"/api/exposes/{e['id']}/checkout")
     assert r.status_code == 422 and r.json()["error"]["code"] == "missing_required_fields"
-    assert "price" in r.json()["error"]["fields"]
+    assert "checkin_from" in r.json()["error"]["fields"]
 
 
 def test_checkout_uses_net_price_and_tax_params(client, user, monkeypatch):

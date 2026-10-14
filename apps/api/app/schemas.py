@@ -298,50 +298,49 @@ class AddressModel(BaseModel):
     country: str | None = Field(None, max_length=64)
 
 
-class EnergyModel(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-    certificate_type: str | None = Field(None, max_length=64)
-    value: float | None = Field(None, ge=0, le=10000)
-    carrier: str | None = Field(None, max_length=128)
-    class_: str | None = Field(None, alias="class", max_length=4)
+class FavouriteModel(BaseModel):
+    """One of the host's own recommendations (restaurant, beach, walk...). An empty name is a row the host is still
+    filling in: it is stored (the editor saves as they type) but never printed."""
+    name: str = Field("", max_length=120)
+    category: Literal["food", "cafe", "bar", "shop", "sight", "nature", "activity", "other"] = "other"
+    note: str | None = Field(None, max_length=400)
+
+
+Short = Annotated[str, StringConstraints(max_length=200)]
 
 
 class ExposeData(BaseModel):
+    """The welcome book of one rental (stored in exposes.data)."""
     model_config = ConfigDict(populate_by_name=True)
-    title: str | None = Field(None, max_length=255)
-    property_type: str | None = Field(None, max_length=64)
-    marketing_type: Literal["sale", "rent"] | None = None
-    price: float | None = Field(None, ge=0, le=1e12)
-    currency: Literal["EUR", "GBP", "USD", "CHF"] | None = None  # unset: EUR (or the country's currency)
-    area_unit: Literal["sqm", "sqft"] | None = None  # unset: square metres; area values are in this unit
-    area_living: float | None = Field(None, ge=0, le=1e7)
-    area_plot: float | None = Field(None, ge=0, le=1e9)
-    rooms: float | None = Field(None, ge=0, le=1000)
-    bedrooms: int | None = Field(None, ge=0, le=1000)
-    bathrooms: int | None = Field(None, ge=0, le=1000)
-    floor: int | None = Field(None, ge=-10, le=500)
-    year_built: int | None = Field(None, ge=1000, le=2200)
-    condition: str | None = Field(None, max_length=128)
-    heating: str | None = Field(None, max_length=128)
-    features: list[Annotated[str, StringConstraints(max_length=128)]] | None = Field(None, max_length=100)
+    title: str | None = Field(None, max_length=255)  # name of the place, e.g. "Sea-view loft in Alfama"
+    property_type: Literal["apartment", "house", "villa", "cabin", "room", "other"] | None = None
     address: AddressModel | None = None
-    energy: EnergyModel | None = None
-    commission: str | None = Field(None, max_length=255)
-    additional_costs: float | None = Field(None, ge=0, le=1e9)
-    service_charge: float | None = Field(None, ge=0, le=1e9)
-    available_from: str | None = Field(None, max_length=64)
+    guests: int | None = Field(None, ge=1, le=100)
+    bedrooms: int | None = Field(None, ge=0, le=100)
+    bathrooms: int | None = Field(None, ge=0, le=100)
+    checkin_from: str | None = Field(None, max_length=32)  # free text, usually a time ("15:00")
+    checkin_until: str | None = Field(None, max_length=32)
+    checkout_by: str | None = Field(None, max_length=32)
+    wifi_name: str | None = Field(None, max_length=64)
+    wifi_password: str | None = Field(None, max_length=64)
+    parking: str | None = Field(None, max_length=255)
+    emergency: str | None = Field(None, max_length=255)  # local emergency number(s)
+    checkin_notes: str | None = Field(None, max_length=2000)  # how to get in: keys, codes, directions
+    checkout_notes: str | None = Field(None, max_length=2000)  # what to do before leaving
+    rules: list[Short] | None = Field(None, max_length=40)  # house rules (known codes or free text)
     extra: dict[Annotated[str, StringConstraints(max_length=64)], str | float | int | bool | None] | None = None
+    favourites: list[FavouriteModel] | None = Field(None, max_length=10)
 
 
 class TextsModel(BaseModel):
-    object: str | None = None
+    welcome: str | None = None
     location: str | None = None
     contact: str | None = None  # the line on the contact page; empty = the standard sentence
 
 
 class TextsPatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    object: str | None = Field(None, max_length=20000)
+    welcome: str | None = Field(None, max_length=20000)
     location: str | None = Field(None, max_length=20000)
     contact: str | None = Field(None, max_length=600)
 
@@ -365,13 +364,13 @@ class LocationItem(BaseModel):
 
 class LocationItemIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    category: Literal["shopping", "transit", "sport", "education", "health", "food", "nature"]
+    category: Literal["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
     name: str = Field(min_length=1, max_length=120)
     distance_m: int = Field(ge=0, le=50000)
 
 
 class LocationCategory(BaseModel):
-    key: Literal["shopping", "transit", "sport", "education", "health", "food", "nature"]
+    key: Literal["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
     items: list[LocationItem]
 
 
@@ -391,14 +390,10 @@ class ExposeSummary(BaseModel):
     created_at: datetime
     updated_at: datetime
     locked: bool
-    # Taken from the exposé data, so the dashboard can filter without loading every exposé
+    # Taken from the welcome-book data, so the dashboard can filter without loading every book
     property_type: str | None = None
-    marketing_type: str | None = None
     city: str | None = None
-    # For the dashboard card preview (a rendered cover page when there is no cover photo)
-    price: float | None = None
-    area_living: float | None = None
-    rooms: float | None = None
+    guests: int | None = None
     design: DesignSpec | None = None
 
 
@@ -445,7 +440,7 @@ class JobOut(BaseModel):
 
 
 class TextGenerateIn(BaseModel):
-    kind: Literal["object", "location", "contact"]
+    kind: Literal["welcome", "location", "contact"]
     force: bool = False  # overwrite a manually edited text
 
 
@@ -534,12 +529,9 @@ class InvoiceOut(BaseModel):
 class RegionOut(BaseModel):
     code: RegionCode
     currency: str
-    area_unit: Literal["sqm", "sqft"]
+    emergency_number: str  # printed in the book when the host gives no emergency number of their own
     required_fields: list[str]
     optional_fields: list[str]
-    energy_classes: list[str]
-    legal_notes: dict[str, str]
-    todo_legal_review: bool = False
 
 
 Json = dict[str, Any]

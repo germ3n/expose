@@ -145,7 +145,7 @@ class ExposeText(Base):
     __table_args__ = (UniqueConstraint("expose_id", "kind", name="uq_expose_text_kind"),)
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     expose_id: Mapped[str] = mapped_column(ForeignKey("exposes.id", ondelete="CASCADE"), index=True)
-    kind: Mapped[str] = mapped_column(String(16))  # object | location | contact
+    kind: Mapped[str] = mapped_column(String(16))  # welcome | location | contact
     text: Mapped[str] = mapped_column(Text)
     is_manual_edit: Mapped[bool] = mapped_column(Boolean, default=False)
     version: Mapped[int] = mapped_column(Integer, default=1)

@@ -27,7 +27,6 @@ from app.schemas import (
 from app.schemas import LocationResult as LocationResultOut
 from app.security import rate_limiter
 from app.services import billing, design, regions
-from app.services.units import country_code
 
 DEFAULT_STYLE = {
     "layout": "elegant",
@@ -35,8 +34,8 @@ DEFAULT_STYLE = {
                 "background": "#FFFFFF", "text": "#1A1A1A"},
     "fonts": "default",
 }
-GROUPS = ("address", "energy")
-CATEGORY_ORDER = ["shopping", "transit", "sport", "education", "health", "food", "nature"]
+GROUPS = ("address",)
+CATEGORY_ORDER = ["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
 
 
 def file_url(file_id: str) -> str:
@@ -70,7 +69,7 @@ def check_create_rate(user: User) -> None:
         if s.exposes_per_day > 0:
             rate_limiter.check(f"expose_create_d:{user.id}", s.exposes_per_day, window=86400)
     except ApiError as exc:
-        raise ApiError(429, "expose_rate_limited", "too many new exposés, try again later") from exc
+        raise ApiError(429, "expose_rate_limited", "too many new welcome books, try again later") from exc
 
 
 def create(db: Session, user: User, language: str | None) -> Expose:
@@ -224,7 +223,7 @@ def _set_leaf(data: dict, sources: dict, key: str, value, source: str) -> None:
 
 
 def flatten_patch(raw: dict) -> dict[str, object]:
-    """{"price": 1, "address": {"city": "x"}} -> {"price": 1, "address.city": "x"}; group=None clears the group."""
+    """{"guests": 4, "address": {"city": "x"}} -> {"guests": 4, "address.city": "x"}; group=None clears the group."""
     out: dict[str, object] = {}
     for k, v in raw.items():
         if k in GROUPS:
@@ -261,29 +260,8 @@ def apply_values(e: Expose, values: dict[str, object], source: str, *, respect_m
     return changed
 
 
-_EU_SCALE = ["A+", "A", "B", "C", "D", "E", "F", "G", "H"]
-_AG_SCALE = ["A", "B", "C", "D", "E", "F", "G"]
-_COUNTRY_SCALE = {"DE": _EU_SCALE, "ES": _AG_SCALE, "GB": _AG_SCALE, "CH": _AG_SCALE, "US": _AG_SCALE}
-
-
-def energy_scale(country: str | None, region: str) -> list[str]:
-    """Valid energy classes: the country's scale (DE A+..H, ES/GB A..G), else the region's, else A..G."""
-    c = (country or "").strip()
-    code = country_code(c) or ""
-    if code in _COUNTRY_SCALE:
-        return _COUNTRY_SCALE[code]
-    cfg = regions.get_region(region)
-    return list(cfg.energy_classes) or _AG_SCALE
-
-
 def validate_region_rules(data_flat: dict[str, object], region: str, current: dict | None = None) -> None:
     regions.get_region(region)  # unknown regions are rejected here
-    cls = data_flat.get("energy.class")
-    country = data_flat.get("address.country")
-    if country is None:
-        country = ((current or {}).get("address") or {}).get("country")
-    if cls and cls not in energy_scale(str(country) if country else None, region):
-        raise ApiError(422, "validation_error", fields={"data.energy.class": "invalid_choice"})
 
 
 def patch(db: Session, user: User, e: Expose, body: ExposePatch) -> Expose:
@@ -331,9 +309,8 @@ def summary(db: Session, e: Expose) -> ExposeSummary:
     return ExposeSummary(
         id=e.id, title=e.title, status=e.status, language=e.language, region=e.region,  # type: ignore[arg-type]
         cover_url=file_url(cover.id) if cover else None, created_at=e.created_at, updated_at=e.updated_at,
-        locked=is_locked(e), property_type=(e.data or {}).get("property_type"),
-        marketing_type=(e.data or {}).get("marketing_type"), city=((e.data or {}).get("address") or {}).get("city"),
-        price=data.get("price"), area_living=data.get("area_living"), rooms=data.get("rooms"), design=style.design,
+        locked=is_locked(e), property_type=data.get("property_type"), city=(data.get("address") or {}).get("city"),
+        guests=data.get("guests"), design=style.design,
     )
 
 
@@ -380,7 +357,7 @@ def to_out(db: Session, e: Expose, *, public: bool = False, url_suffix: str = ""
         field_sources=sources,
         missing_required=missing,
         style=StyleModel.model_validate(design.coerce_style(e.style or DEFAULT_STYLE)),
-        texts=TextsModel(object=texts["object"].text if "object" in texts else None,
+        texts=TextsModel(welcome=texts["welcome"].text if "welcome" in texts else None,
                          location=texts["location"].text if "location" in texts else None,
                          contact=texts["contact"].text if "contact" in texts else None),
         hide_address=e.hide_address,

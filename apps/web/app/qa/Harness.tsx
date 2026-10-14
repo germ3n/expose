@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { DesignSpec, Expose, Profile } from "@/lib/types";
-import { DEMO_BRAND, DEMO_LOCATION, DEMO_TEXT_LOCATION, DEMO_TEXT_OBJECT, sampleExpose } from "@/lib/demo/sample";
+import { DEMO_BRAND, DEMO_LOCATION, DEMO_TEXT_LOCATION, DEMO_TEXT_WELCOME, sampleExpose } from "@/lib/demo/sample";
 import { ExposeDocument } from "@/components/expose/ExposeDocument";
 
 const LOGO =
@@ -10,7 +10,7 @@ const LOGO =
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96"><rect width="96" height="96" rx="12" fill="#222"/><text x="112" y="62" font-family="Arial" font-size="44" font-weight="700" fill="#222">MAKLER</text></svg>',
   );
-const LONG = (DEMO_TEXT_OBJECT + " ").repeat(9).trim();
+const LONG = (DEMO_TEXT_WELCOME + " ").repeat(9).trim();
 const WORD = "Donaudampfschifffahrtsgesellschaftskapitänswohnung";
 const photos = (n: number): Expose["files"] =>
   Array.from({ length: n }, (_, i) => ({
@@ -32,8 +32,8 @@ export const FIXTURES: Fixture[] = [
   {
     name: "minimal",
     expose: sampleExpose({
-      data: { title: "Wohnung", features: [], energy: undefined, commission: undefined, price: undefined, area_living: undefined, rooms: undefined, bedrooms: undefined, bathrooms: undefined, floor: undefined, year_built: undefined, condition: undefined, heating: undefined, additional_costs: undefined, service_charge: undefined, available_from: undefined, address: { city: "Berlin" } },
-      texts: { object: null, location: null },
+      data: { title: "Wohnung", address: { city: "Berlin" }, checkin_from: "15:00", checkout_by: "11:00" },
+      texts: { welcome: null, location: null },
       files: [],
       location: null,
       cover_url: null,
@@ -44,24 +44,28 @@ export const FIXTURES: Fixture[] = [
     name: "very-long",
     expose: sampleExpose({
       data: {
-        title: "Außergewöhnlich großzügige, lichtdurchflutete Sechs-Zimmer-Maisonette-Wohnung mit Dachterrasse, Wintergarten und Blick über die gesamte Altstadt",
-        price: 12500000,
-        area_living: 1234.5,
-        area_plot: 10250,
-        rooms: 14.5,
-        features: Array.from({ length: 30 }, (_, i) => `Ausstattungsmerkmal Nummer ${i + 1} mit längerer Beschreibung`),
-        extra: Object.fromEntries(Array.from({ length: 24 }, (_, i) => [`Zusatzangabe ${i + 1}`, `Wert ${i + 1} mit etwas mehr Text`])),
-        commission: "3,57 % inkl. MwSt. vom beurkundeten Kaufpreis, verdient und fällig mit Abschluss des notariellen Kaufvertrags, zahlbar durch den Käufer",
+        title: "Außergewöhnlich großzügige, lichtdurchflutete Maisonette mit Dachterrasse, Wintergarten und Blick über die gesamte Altstadt",
+        guests: 16,
+        bedrooms: 7,
+        bathrooms: 4,
+        wifi_name: "Maisonette-Altstadt-Gaeste-5GHz-Netzwerk",
+        wifi_password: "Sehr-langes-und-sicheres-Passwort-2026!",
+        parking: "Tiefgarage im Nachbarhaus, Stellplatz 14, Einfahrt über die Hofeinfahrt rechts, Schlüssel am Bund",
+        checkin_notes: "Der Schlüsselkasten hängt rechts neben der Haustür. ".repeat(18).trim(),
+        checkout_notes: "Bitte Spülmaschine einschalten, Müll trennen und die Fenster schließen. ".repeat(14).trim(),
+        rules: Array.from({ length: 30 }, (_, i) => `Hausregel Nummer ${i + 1} mit etwas längerer Erklärung für die Gäste`),
+        extra: Object.fromEntries(Array.from({ length: 24 }, (_, i) => [`Gut zu wissen ${i + 1}`, `Hinweis ${i + 1} mit etwas mehr Text`])),
+        favourites: Array.from({ length: 10 }, (_, i) => ({ name: `Lieblingsort Nummer ${i + 1}`, category: "food" as const, note: "Ein ausführlicher Tipp mit Öffnungszeiten, Lage und unserer Empfehlung für das beste Gericht. ".repeat(3).trim() })),
       },
-      texts: { object: LONG, location: (DEMO_TEXT_LOCATION + " ").repeat(8).trim(), contact: "Wir freuen uns auf Ihre Anfrage und zeigen Ihnen dieses besondere Objekt jederzeit gerne persönlich. ".repeat(3).trim() },
+      texts: { welcome: LONG, location: (DEMO_TEXT_LOCATION + " ").repeat(8).trim(), contact: "Wir sind während Ihres ganzen Aufenthalts für Sie da und helfen gern bei allen Fragen. ".repeat(3).trim() },
       files: [...photos(20), ...plans(3)],
     }),
-    brand: brand({ company: "Immobilienkontor Müller, Schneider & Partner Gesellschaft mbH", name: "Dr. Maximilian-Alexander von Hohenstein-Wittgenstein", logo_url: LOGO }),
+    brand: brand({ company: "Ferienwohnungen Müller, Schneider & Partner Gesellschaft mbH", name: "Dr. Maximilian-Alexander von Hohenstein-Wittgenstein", logo_url: LOGO }),
   },
   {
     name: "house",
     expose: sampleExpose({
-      data: { title: "Freistehendes Einfamilienhaus mit Garten", property_type: "house", price: 1290000, area_living: 212, area_plot: 845, rooms: 8, bedrooms: 5, bathrooms: 3, floor: undefined, year_built: 1974 },
+      data: { title: "Ferienhaus mit Garten am See", property_type: "house", guests: 8, bedrooms: 4, bathrooms: 2 },
       files: [...photos(12), ...plans(2)],
     }),
     brand: brand({ logo_url: LOGO }),
@@ -72,38 +76,38 @@ export const FIXTURES: Fixture[] = [
     expose: sampleExpose({
       data: {
         title: `${WORD} am Grundstücksverkehrsgenehmigungszuständigkeitsamt`,
-        features: [WORD, "Fußbodenheizungsverteilerkasten", "Rechtsschutzversicherungsgesellschaften", "Bal", "K"],
+        rules: [WORD, "Fußbodenheizungsverteilerkasten", "Rechtsschutzversicherungsgesellschaften", "Bal", "K"],
         extra: { [WORD.slice(0, 40)]: WORD, Kurz: "x" },
-        condition: "Erstbezugnachkernsanierungszustand",
-        heating: "Luftwasserwärmepumpenheizungsanlage",
+        wifi_name: WORD.slice(0, 60),
+        parking: "Anwohnerparkberechtigungsausweisausgabestelle",
       },
-      texts: { object: `${WORD} ${WORD} ${DEMO_TEXT_OBJECT}`, location: DEMO_TEXT_LOCATION },
+      texts: { welcome: `${WORD} ${WORD} ${DEMO_TEXT_WELCOME}`, location: DEMO_TEXT_LOCATION },
     }),
-    brand: brand({ company: "Grundstücksverwaltungsgesellschaft" }),
+    brand: brand({ company: "Ferienwohnungsverwaltungsgesellschaft" }),
   },
   {
-    name: "rent-en-one-photo",
+    name: "en-one-photo",
     expose: sampleExpose({
       language: "en",
       region: "GB",
       hide_address: true,
-      data: { title: "Bright two-bed flat near the park", marketing_type: "rent", price: 2450, area_living: 68, rooms: 3, features: ["balcony", "lift"] },
-      texts: { object: "A bright flat with a sensible layout. " + "Short walk to shops and the station. ".repeat(3), location: "Quiet side street close to the park." },
+      data: { title: "Bright two-bed flat near the park", guests: 3, rules: ["no_smoking", "quiet_hours"], wifi_name: "ParkFlat", wifi_password: null, favourites: [] },
+      texts: { welcome: "Welcome to the flat. " + "It is a short walk to shops and the station. ".repeat(3), location: "Quiet side street close to the park." },
       files: photos(1),
     }),
     brand: brand({ logo_url: LOGO }),
   },
   {
-    name: "commercial-es",
+    name: "villa-es",
     expose: sampleExpose({
       language: "es",
       region: "ES",
-      data: { title: "Edificio de oficinas en el centro", property_type: "office", marketing_type: "rent", price: 100000, area_living: 5160, area_plot: 3086, rooms: 4, bedrooms: undefined, bathrooms: undefined, year_built: 2005, features: [] },
-      texts: { object: (DEMO_TEXT_OBJECT + " ").repeat(3).trim(), location: null },
+      data: { title: "Villa con piscina junto al mar", property_type: "villa", guests: 10, bedrooms: 5, bathrooms: 4, rules: [] },
+      texts: { welcome: (DEMO_TEXT_WELCOME + " ").repeat(3).trim(), location: null },
       files: photos(6),
       location: DEMO_LOCATION,
     }),
-    brand: brand({ company: "BAHAR FINANZEN & IMMOBILIEN", logo_url: LOGO }),
+    brand: brand({ company: "CASAS DEL MAR ALQUILERES VACACIONALES", logo_url: LOGO }),
   },
 ];
 
@@ -243,8 +247,8 @@ function measure(): Issue[] {
     }
 
     // a page that is mostly empty
-    // (statement and legal pages are short by nature)
-    if (!/^(cover|photo|opener|statement|legal)/.test(pid)) {
+    // (statement and arrival pages are short by nature)
+    if (!/^(cover|photo|opener|statement|arrival)/.test(pid)) {
       const used = blocks.filter((b) => !blocks.some((o) => o !== b && o.contains(b))).reduce((s, b) => s + b.getBoundingClientRect().width * b.getBoundingClientRect().height, 0);
       if (used / (P.width * P.height) < 0.06) add("nearly-empty-page", `${((used / (P.width * P.height)) * 100).toFixed(0)}% used`);
     }

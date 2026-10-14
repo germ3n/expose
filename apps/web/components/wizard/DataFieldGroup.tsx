@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,6 +8,7 @@ import { z } from "zod";
 import { Input } from "@/components/ui/input";
 import { SelectField, type SelectOption } from "@/components/common/SelectField";
 import { UnitInput } from "@/components/common/UnitInput";
+import { Textarea } from "@/components/ui/textarea";
 import { useWizard } from "@/lib/wizard/context";
 import {
   dataToForm,
@@ -20,32 +21,20 @@ import {
 import { isMissingKey } from "@/lib/expose/fields";
 import { useFieldErrorMessage } from "@/lib/queries";
 import { useExposeStrings } from "@/lib/use-expose-strings";
-import { optionLabel } from "@/lib/expose/strings";
-import {
-  CERTIFICATE_TYPES,
-  CONDITIONS,
-  ENERGY_CARRIERS,
-  HEATING_TYPES,
-  PROPERTY_TYPES,
-} from "@/lib/expose/strings";
-import { energyClassesOf, AREA_LABEL, AREA_UNITS, COUNTRIES, CURRENCIES, areaUnitOf, convertArea, currencyOf, CURRENCY_SYMBOL, type AreaUnit } from "@/lib/expose/units";
+import { optionLabel, PROPERTY_TYPES } from "@/lib/expose/strings";
+import { COUNTRIES } from "@/lib/expose/units";
 import { cn } from "@/lib/utils";
 import { FieldWithSourceBadge } from "./FieldWithSourceBadge";
 
 const OPTION_CODES: Record<string, readonly string[]> = {
   propertyTypes: PROPERTY_TYPES,
-  conditions: CONDITIONS,
-  heatingTypes: HEATING_TYPES,
-  carriers: ENERGY_CARRIERS,
-  certificates: CERTIFICATE_TYPES,
-  marketing: ["sale", "rent"],
   countries: COUNTRIES,
-  currencies: CURRENCIES,
-  areaUnits: AREA_UNITS,
 };
 
+const TIME = /^\d{2}:\d{2}$/;
+
 /**
- * A group of exposé data fields bound to the wizard draft (react-hook-form + zod).
+ * A group of welcome-book fields bound to the wizard draft (react-hook-form + zod).
  * Every valid change updates the live preview immediately and is auto-saved.
  */
 export function DataFieldGroup({
@@ -60,7 +49,7 @@ export function DataFieldGroup({
   const t = useTranslations("wizard.fields");
   const tx = useExposeStrings();
   const fe = useFieldErrorMessage();
-  const { expose, required, optional, region, readOnly, update, version } = useWizard();
+  const { expose, required, optional, readOnly, update, version } = useWizard();
 
   const schema = useMemo(
     () =>
@@ -90,47 +79,19 @@ export function DataFieldGroup({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [version]);
 
-  // the latest data, for the unit conversion below (the watcher outlives renders)
-  const dataRef = useRef(expose.data);
-  useEffect(() => {
-    dataRef.current = expose.data;
-  }, [expose.data]);
-
   useEffect(() => {
     const sub = form.watch((values, { name }) => {
       if (!name) return;
       const def = defs.find((d) => d.name === name);
       if (!def) return;
       const patch = inputToPatch(def, values[name] ?? "");
-      if (!patch) return;
-      // changing the area unit converts the entered areas, so the property keeps its size
-      if (def.name === "area_unit") {
-        const data = dataRef.current;
-        const from = areaUnitOf(data);
-        const to: AreaUnit = values[name] === "sqft" ? "sqft" : "sqm";
-        const conv = (v: number | null | undefined) => (typeof v === "number" ? convertArea(v, from, to) : v);
-        update({ data: { ...patch, area_living: conv(data.area_living), area_plot: conv(data.area_plot) } });
-        return;
-      }
-      update({ data: patch });
+      if (patch) update({ data: patch });
     });
     return () => sub.unsubscribe();
   }, [form, defs, update]);
 
-  const currency = CURRENCY_SYMBOL[currencyOf(expose.data)];
-  const areaUnit = AREA_LABEL[areaUnitOf(expose.data)];
-  const unitFor = (d: FieldDef) =>
-    d.unit === "currency" ? currency : d.unit === "area" ? areaUnit : d.unit === "kwh" ? "kWh/m²a" : undefined;
-
   const optionsFor = (d: FieldDef, current: string): SelectOption[] => {
-    let opts: SelectOption[];
-    if (d.options === "energyClasses") {
-      opts = energyClassesOf(expose.data, region?.energy_classes).map((c) => ({ value: c, label: c }));
-    } else if (d.options === "marketing") {
-      opts = (OPTION_CODES.marketing as string[]).map((c) => ({ value: c, label: tx(`labels.marketing_${c}`) }));
-    } else {
-      opts = (OPTION_CODES[d.options ?? ""] ?? []).map((c) => ({ value: c, label: optionLabel(tx, d.options!, c) }));
-    }
+    const opts: SelectOption[] = (OPTION_CODES[d.options ?? ""] ?? []).map((c) => ({ value: c, label: optionLabel(tx, d.options!, c) }));
     if (current && !opts.some((o) => o.value === current)) opts.push({ value: current, label: current });
     return opts;
   };
@@ -155,7 +116,8 @@ export function DataFieldGroup({
             missing={missing}
             error={err}
             source={expose.field_sources[d.path]}
-            className={d.name === "title" || d.name === "street" || d.name === "commission" ? "sm:col-span-full" : undefined}
+            hint={t.has(`${d.name}Hint` as never) ? t(`${d.name}Hint` as never) : undefined}
+            className={d.wide ? "sm:col-span-full" : undefined}
           >
             {d.kind === "select" ? (
               <Controller
@@ -173,20 +135,31 @@ export function DataFieldGroup({
                   />
                 )}
               />
-            ) : d.kind === "number" || d.kind === "int" ? (
+            ) : d.kind === "int" ? (
               <UnitInput
                 id={id}
-                inputMode="decimal"
-                unit={unitFor(d)}
+                inputMode="numeric"
                 aria-invalid={!!err || undefined}
                 aria-describedby={err ? `${id}-error` : undefined}
                 className={cn(warn)}
                 {...form.register(d.name)}
               />
+            ) : d.kind === "textarea" ? (
+              <Textarea
+                id={id}
+                rows={4}
+                maxLength={2000}
+                placeholder={t.has(`${d.name}Placeholder` as never) ? t(`${d.name}Placeholder` as never) : undefined}
+                aria-invalid={!!err || undefined}
+                className={cn("min-h-24", warn)}
+                {...form.register(d.name)}
+              />
             ) : (
               <Input
                 id={id}
-                type={d.kind === "date" ? "date" : "text"}
+                // a time picker for HH:MM values; anything else an import brought ("after 3 pm") stays editable as text
+                type={d.kind === "time" && (TIME.test(form.getValues(d.name) ?? "") || !form.getValues(d.name)) ? "time" : "text"}
+                placeholder={t.has(`${d.name}Placeholder` as never) ? t(`${d.name}Placeholder` as never) : undefined}
                 autoComplete={d.autoComplete}
                 aria-invalid={!!err || undefined}
                 className={cn(warn)}

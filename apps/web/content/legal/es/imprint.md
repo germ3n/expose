@@ -1,6 +1,6 @@
 # Aviso legal
 
-> BORRADOR, 12 de octubre de 2026. Traducción de `../de/imprint.md`; la versión alemana es la vinculante. Los datos entre [corchetes] deben completarse.
+> BORRADOR, 14 de octubre de 2026, debe revisarlo un abogado antes de publicarse. Traducción de `../de/imprint.md`; la versión alemana es la vinculante. Los datos entre [corchetes] deben completarse. Suprima las secciones que no procedan.
 
 ## Información conforme al § 5 DDG (Ley alemana de servicios digitales)
 
@@ -41,6 +41,6 @@ No estamos dispuestos ni obligados a participar en procedimientos de resolución
 
 Somos responsables de nuestros propios contenidos en estas páginas conforme a las leyes generales. Nuestras páginas contienen enlaces a sitios web de terceros sobre cuyo contenido no tenemos influencia; el responsable es el proveedor correspondiente. Retiramos dichos enlaces sin demora en cuanto tenemos conocimiento de una infracción.
 
-## Dosieres de ejemplo
+## Libros de bienvenida de ejemplo
 
-Los dosieres de ejemplo que se muestran en este sitio web sirven de ilustración. Los inmuebles, precios y datos de contacto mostrados son [ficticios / se muestran con el consentimiento de sus titulares].
+Los libros de bienvenida de ejemplo que se muestran en este sitio web sirven de ilustración. Los alojamientos, anfitriones, datos de contacto, datos de wifi y códigos de acceso mostrados son [ficticios / se muestran con el consentimiento de sus titulares]. Los derechos sobre las fotos mostradas corresponden a [ORIGEN DE LAS FOTOS, p. ej. fotos propias / licenciante].

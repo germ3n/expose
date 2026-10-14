@@ -1,4 +1,4 @@
-"""Data minimisation before text leaves for the AI provider: contact and bank details are irrelevant for a property's
+"""Data minimisation before text leaves for the AI provider: contact and bank details are irrelevant for a rental's
 facts, so they are blanked. Names cannot be found reliably this way; the prompts tell the model not to output them."""
 import re
 

@@ -184,13 +184,13 @@
   --color-status-info-bg: var(--color-info-bg);
 
   /* Location categories */
-  --color-cat-shopping: var(--cat-einkaufen);
-  --color-cat-transit: var(--cat-oepnv);
-  --color-cat-education: var(--cat-bildung);
-  --color-cat-health: var(--cat-gesundheit);
-  --color-cat-sport: var(--cat-sport);
+  --color-cat-groceries: var(--cat-einkaufen);
   --color-cat-food: var(--cat-gastronomie);
+  --color-cat-transit: var(--cat-oepnv);
+  --color-cat-health: var(--cat-gesundheit);
+  --color-cat-sights: var(--cat-bildung);
   --color-cat-nature: var(--cat-natur);
+  --color-cat-nightlife: var(--cat-sport);
 
   /* Radii from tokens (xl = 10px, 2xl = 16px come straight from tokens.css) */
   --radius-sm: var(--radius-s);

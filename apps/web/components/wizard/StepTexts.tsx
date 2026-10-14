@@ -9,7 +9,7 @@ import { StepSection } from "./StepSection";
 import { TextEditor } from "./TextEditor";
 import { ContactTextEditor } from "./ContactTextEditor";
 
-/** Step 4: exposé language, generated object and location texts (editable). */
+/** Step 4: the book's language, the generated welcome message and neighbourhood guide (editable), the host note. */
 export function StepTexts() {
   const t = useTranslations("wizard.texts");
   const tl = useTranslations("locales");
@@ -27,11 +27,14 @@ export function StepTexts() {
           />
         </FormField>
       </StepSection>
-      <StepSection title={t("objectTitle")}>
-        <TextEditor kind="object" />
+      <StepSection title={t("welcomeTitle")} description={t("welcomeText")}>
+        <TextEditor kind="welcome" />
       </StepSection>
-      <StepSection title={t("locationTitle")}>
-        <TextEditor kind="location" disabledReason={expose.location ? undefined : t("needLocation")} />
+      <StepSection title={t("locationTitle")} description={t("locationText")}>
+        <TextEditor
+          kind="location"
+          disabledReason={expose.location || (expose.data.favourites ?? []).some((f) => f.name.trim()) ? undefined : t("needLocation")}
+        />
       </StepSection>
       <StepSection title={t("contactTitle")}>
         <ContactTextEditor />

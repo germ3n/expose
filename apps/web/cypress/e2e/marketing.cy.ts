@@ -16,7 +16,7 @@ describe("public pages", () => {
     cy.declineCookies();
     cy.visit("/en");
     cy.get("#pricing article").should("have.length", 4);
-    // plan prices come from the API, the single brochure price from the site config
+    // plan prices come from the API, the single book price from the site config
     cy.get("#pricing article").each(($card) => cy.wrap($card).contains(/[€£$]\s?\d|\d\s?[€£$]/));
     cy.get("#pricing").contains("button", t.pricing.yearly).click();
     cy.get("#pricing").contains(t.pricing.perYear);
@@ -30,7 +30,7 @@ describe("public pages", () => {
     }
     cy.visit("/en/examples");
     cy.get("h1").should("contain.text", t.examples.title);
-    cy.get(".xp-page, [class*='xp-']").should("exist"); // real brochure pages, not screenshots
+    cy.get(".xp-page, [class*='xp-']").should("exist"); // real book pages, not screenshots
   });
 
   it("answers unknown addresses with 404", () => {

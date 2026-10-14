@@ -270,11 +270,11 @@ Coupling rules the app also enforces when it scores a design:
 
 ### How to compose a design
 
-1. Read the brief: marketing type, property type, price tier, city, brand color, photo count.
+1. Read the brief: type of rental (apartment, house, villa, cabin, room), number of guests, city, brand color, photo count.
 2. Pick a family and write its id into `concept`. Decide the character in one sentence, then derive the
    parameters from it. Do not start from defaults and fill in.
 3. Choose **one** device and use it consistently.
-4. Anchor the palette on the brand color when given; otherwise on a hue that suits the property and the photos.
+4. Anchor the palette on the brand color when given; otherwise on a hue that suits the rental, its surroundings and the photos.
    One accent only, muted. Dark surfaces are tinted, never pure black.
 5. Pair type deliberately: a distinctive heading with a quiet body.
 6. Compose the **whole document** from the same idea: the cover, the page title style, the device, the image

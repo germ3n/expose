@@ -7,6 +7,15 @@ import { LocationDots } from "./LocationDots";
 import { FONT_PAIRS } from "@/lib/expose/font-pairs";
 import { PALETTE_PRESETS } from "@/lib/expose/palette";
 import { Section, SectionHead } from "./Section";
+import { demoDesign } from "./demo-design";
+
+/** Category of each demo row in the neighbourhood cell (its dot colour). */
+const NEARBY = [
+  ["l1", "groceries"],
+  ["l2", "transit"],
+  ["l3", "health"],
+  ["l4", "nature"],
+] as const;
 
 function Cell({ id, title, headline, text, className, children }: { id: string; title: string; headline: string; text: string; className?: string; children: React.ReactNode }) {
   return (
@@ -19,11 +28,12 @@ function Cell({ id, title, headline, text, className, children }: { id: string; 
   );
 }
 
-/** Six feature blocks with small product visuals (no screenshots, the real template and tokens). */
+/** Six feature blocks with small product visuals (no screenshots: the real book pages and tokens). */
 export function FeatureSections() {
   const t = useTranslations("landing.features");
   const tc = useTranslations("landing.features.demo");
-  const fields = ["f1", "f2", "f3", "f4"] as const;
+  // three imported values (marked like in the wizard) and one the PDF did not contain
+  const fields = ["f1", "f2", "f3"] as const;
   return (
     <Section id="features">
       <SectionHead eyebrow={t("eyebrow")} title={t("title")} />
@@ -35,14 +45,16 @@ export function FeatureSections() {
               {tc("pdf")}
             </div>
             <div className="grid grid-cols-2 gap-3">
-              {fields.map((f, i) => (
+              {fields.map((f) => (
                 <div key={f}>
                   <div className="mb-1 text-xs font-medium">{tc(`${f}.k`)}</div>
-                  <div className={`flex h-9 items-center rounded-lg border px-2.5 text-sm ${i === 3 ? "border-status-warning bg-status-warning-bg/50 text-neutral-400" : "border-border shadow-[0_0_0_3px_var(--color-info-bg)]"}`}>
-                    {i === 3 ? tc("missing") : tc(`${f}.v`)}
-                  </div>
+                  <div className="flex h-9 items-center rounded-lg border border-border px-2.5 text-sm shadow-[0_0_0_3px_var(--color-info-bg)]">{tc(`${f}.v`)}</div>
                 </div>
               ))}
+              <div>
+                <div className="mb-1 text-xs font-medium">{tc("f4.k")}</div>
+                <div className="flex h-9 items-center rounded-lg border border-status-warning bg-status-warning-bg/50 px-2.5 text-sm text-neutral-400">{tc("missing")}</div>
+              </div>
             </div>
           </div>
         </Cell>
@@ -50,10 +62,10 @@ export function FeatureSections() {
           <div className="grid gap-3 sm:grid-cols-[1.3fr_1fr]">
             <LocationDots />
             <ul className="flex flex-col text-sm">
-              {(["l1", "l2", "l3", "l4"] as const).map((k, i) => (
+              {NEARBY.map(([k, cat], i) => (
                 <RevealItem key={k} index={i + 1} className="flex items-center justify-between gap-3 border-b border-border py-2 last:border-0">
                   <span className="flex items-center gap-2">
-                    <span className="size-2.5 rounded-full" style={{ background: CATEGORY_COLOR_VAR[(["transit", "shopping", "education", "nature"] as const)[i]] }} />
+                    <span className="size-2.5 rounded-full" style={{ background: CATEGORY_COLOR_VAR[cat] }} />
                     {tc(`${k}.k`)}
                   </span>
                   <span className="font-mono text-xs text-neutral-500">{tc(`${k}.v`)}</span>
@@ -84,23 +96,20 @@ export function FeatureSections() {
             </div>
           </div>
         </Cell>
-        <Cell id="f-live" title={t("live.title")} headline={t("live.headline")} text={t("live.text")} className="lg:col-span-3">
+        <Cell id="f-wifi" title={t("wifi.title")} headline={t("wifi.headline")} text={t("wifi.text")} className="lg:col-span-3">
           <div className="grid max-w-xs grid-cols-2 gap-3">
-            <SamplePage layout="minimal" kind="cover" />
-            <SamplePage layout="minimal" kind="facts" />
+            <SamplePage layout="elegant" kind="facts" design={demoDesign("heritage")} />
+            <SamplePage layout="elegant" kind="arrival" design={demoDesign("heritage")} />
           </div>
         </Cell>
-        <Cell id="f-law" title={t("law.title")} headline={t("law.headline")} text={t("law.text")} className="lg:col-span-3">
+        <Cell id="f-rules" title={t("rules.title")} headline={t("rules.headline")} text={t("rules.text")} className="lg:col-span-3">
           <div className="flex flex-col gap-2">
-            {(["c1", "c2", "c3"] as const).map((k, i) => (
+            {(["r1", "r2", "r3"] as const).map((k) => (
               <div key={k} className="flex items-center gap-3 rounded-lg bg-background p-3 text-sm shadow-sm">
                 <span className="grid size-5 place-items-center rounded-full bg-emph text-emph-foreground">
                   <Check className="size-3" aria-hidden="true" />
                 </span>
-                {tc(`${k}`)}
-                <span className={`ml-auto rounded-full px-2 py-0.5 font-mono text-[11px] ${i === 2 ? "bg-status-warning-bg text-status-warning" : "bg-status-success-bg text-status-success"}`}>
-                  {i === 2 ? tc("open") : tc("ok")}
-                </span>
+                {tc(k)}
               </div>
             ))}
           </div>

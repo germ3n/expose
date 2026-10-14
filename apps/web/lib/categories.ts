@@ -1,23 +1,20 @@
 import type { LocationCategoryKey } from "./types";
 
-/** CSS variable (from brand tokens) per location category: used for pins and chips. */
-export const CATEGORY_COLOR_VAR: Record<LocationCategoryKey, string> = {
-  shopping: "var(--cat-einkaufen)",
-  transit: "var(--cat-oepnv)",
-  sport: "var(--cat-sport)",
-  education: "var(--cat-bildung)",
-  health: "var(--cat-gesundheit)",
-  food: "var(--cat-gastronomie)",
-  nature: "var(--cat-natur)",
+/*
+ * Colour per neighbourhood category, used for pins and chips. The brand tokens still carry the names of the
+ * brochure's categories; the mapping below reuses them (amber, pink, blue, red, violet, green, teal).
+ */
+export const CATEGORY_TOKEN: Record<LocationCategoryKey, string> = {
+  groceries: "--cat-einkaufen",
+  food: "--cat-gastronomie",
+  transit: "--cat-oepnv",
+  health: "--cat-gesundheit",
+  sights: "--cat-bildung",
+  nature: "--cat-natur",
+  nightlife: "--cat-sport",
 };
 
-/** Token names (without var()) for reading the computed value, e.g. for Google Maps markers. */
-export const CATEGORY_TOKEN: Record<LocationCategoryKey, string> = {
-  shopping: "--cat-einkaufen",
-  transit: "--cat-oepnv",
-  sport: "--cat-sport",
-  education: "--cat-bildung",
-  health: "--cat-gesundheit",
-  food: "--cat-gastronomie",
-  nature: "--cat-natur",
-};
+/** CSS variable per category (var(--token)). */
+export const CATEGORY_COLOR_VAR = Object.fromEntries(
+  Object.entries(CATEGORY_TOKEN).map(([k, token]) => [k, `var(${token})`]),
+) as Record<LocationCategoryKey, string>;

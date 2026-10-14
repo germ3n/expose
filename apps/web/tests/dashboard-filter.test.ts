@@ -16,9 +16,9 @@ const base: ExposeSummary = {
 const make = (o: Partial<ExposeSummary>): ExposeSummary => ({ ...base, ...o });
 
 const list = [
-  make({ id: "a", title: "Loft Mitte", city: "Berlin", property_type: "apartment", marketing_type: "rent", status: "downloaded", created_at: "2026-09-10T12:00:00Z", updated_at: "2026-09-20T12:00:00Z" }),
-  make({ id: "b", title: "Villa am See", city: "München", property_type: "house", marketing_type: "sale", status: "purchased", region: "DE", created_at: "2026-10-05T12:00:00Z", updated_at: "2026-10-06T12:00:00Z" }),
-  make({ id: "c", title: null, city: "Madrid", property_type: "apartment", marketing_type: "sale", region: "ES", created_at: "2026-10-09T12:00:00Z", updated_at: "2026-10-09T12:00:00Z" }),
+  make({ id: "a", title: "Loft Mitte", city: "Berlin", property_type: "apartment", status: "downloaded", created_at: "2026-09-10T12:00:00Z", updated_at: "2026-09-20T12:00:00Z" }),
+  make({ id: "b", title: "Villa am See", city: "München", property_type: "house", status: "purchased", region: "DE", created_at: "2026-10-05T12:00:00Z", updated_at: "2026-10-06T12:00:00Z" }),
+  make({ id: "c", title: null, city: "Madrid", property_type: "apartment", region: "ES", created_at: "2026-10-09T12:00:00Z", updated_at: "2026-10-09T12:00:00Z" }),
 ];
 const ids = (l: ExposeSummary[]) => l.map((e) => e.id);
 
@@ -31,9 +31,9 @@ describe("filterExposes", () => {
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, query: "madrid" }))).toEqual(["c"]);
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, query: "wohnung" }, (c) => (c === "apartment" ? "Wohnung" : c)))).toEqual(["c", "a"]);
   });
-  it("combines status, property type, marketing, city and region", () => {
+  it("combines status, rental type, city and region", () => {
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, status: "downloaded" }))).toEqual(["a"]);
-    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, propertyType: "apartment", marketing: "sale" }))).toEqual(["c"]);
+    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, propertyType: "apartment", region: "ES" }))).toEqual(["c"]);
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, city: "berlin" }))).toEqual(["a"]);
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, region: "ES" }))).toEqual(["c"]);
     expect(filterExposes(list, { ...EMPTY_FILTERS, status: "draft", region: "DE" })).toEqual([]);

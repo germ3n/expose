@@ -1,6 +1,6 @@
 import type { Expose, ExposeData } from "../types";
 
-/** Read a dotted path like "energy.class" from the exposé data. */
+/** Read a dotted path like "address.city" from the welcome-book data. */
 export function getByPath(obj: unknown, path: string): unknown {
   let cur: unknown = obj;
   for (const part of path.split(".")) {
@@ -22,12 +22,11 @@ export function isFilled(value: unknown): boolean {
 /** Group keys a region config may list; they expand to sub-fields that must all be set. */
 const GROUPS: Record<string, string[]> = {
   address: ["street", "zip", "city"],
-  energy: ["certificate_type", "value", "carrier", "class"],
 };
 
 /**
  * Compute which required fields are missing. `required` contains dotted paths
- * ("price", "energy.class") or group names ("energy"). The result keeps the key
+ * ("checkin_from", "address.city") or group names ("address"). The result keeps the key
  * as listed in `required`.
  */
 export function computeMissing(data: ExposeData | null | undefined, required: string[]): string[] {
@@ -44,16 +43,16 @@ export function isMissingKey(missing: string[], key: string): boolean {
   return missing.some((m) => m === key || (GROUPS[m] && key.startsWith(`${m}.`)));
 }
 
-/** Convert a dotted path into a message key suffix: "energy.class" -> "energy_class". */
+/** Convert a dotted path into a message key suffix: "address.city" -> "address_city". */
 export function fieldMessageKey(path: string): string {
   return path.replace(/\./g, "_");
 }
 
-/** Which wizard step edits a given required field (all data fields live in step 1). */
+/** Which wizard step edits a given field (the address and the favourites live in step 2, the neighbourhood). */
 export function stepForField(path: string): number {
   if (path.startsWith("texts.")) return 4;
   if (path.startsWith("files.")) return 3;
-  if (path.startsWith("location")) return 2;
+  if (path.startsWith("location") || path.startsWith("address") || path === "favourites") return 2;
   return 1;
 }
 
@@ -61,16 +60,18 @@ export interface Completeness {
   /** Missing required data fields (block the purchase). */
   missingRequired: string[];
   /** Recommended items that are not blocking. */
-  hints: { id: "cover" | "objectText" | "locationText" | "location"; step: number }[];
+  hints: { id: "cover" | "welcomeText" | "locationText" | "location" | "wifi" | "favourites"; step: number }[];
   complete: boolean;
 }
 
 export function computeCompleteness(expose: Expose, required: string[]): Completeness {
   const missingRequired = computeMissing(expose.data, required);
   const hints: Completeness["hints"] = [];
+  if (!isFilled(expose.data.wifi_name)) hints.push({ id: "wifi", step: 1 });
   if (!expose.files.some((f) => f.kind === "photo")) hints.push({ id: "cover", step: 3 });
   if (!expose.location) hints.push({ id: "location", step: 2 });
-  if (!isFilled(expose.texts.object)) hints.push({ id: "objectText", step: 4 });
+  if (!isFilled(expose.data.favourites)) hints.push({ id: "favourites", step: 2 });
+  if (!isFilled(expose.texts.welcome)) hints.push({ id: "welcomeText", step: 4 });
   if (expose.location && !isFilled(expose.texts.location)) hints.push({ id: "locationText", step: 4 });
   return { missingRequired, hints, complete: missingRequired.length === 0 };
 }
@@ -85,7 +86,7 @@ export function computeStepStates(expose: Expose, required: string[]): Record<nu
     1: c.missingRequired.length > 0 ? "warn" : "done",
     2: expose.location ? "done" : "todo",
     3: has("cover") ? "todo" : "done",
-    4: has("objectText") || has("locationText") ? "todo" : "done",
+    4: has("welcomeText") || has("locationText") ? "todo" : "done",
     5: "done",
     6: c.complete ? "done" : "warn",
   };

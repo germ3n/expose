@@ -1,8 +1,8 @@
-import type { ExposeModel, Fact } from "@/lib/expose/model";
+import type { ExposeModel } from "@/lib/expose/model";
 import { leadAndBody } from "@/lib/expose/text";
 import type { DesignSpec } from "@/lib/types";
 
-/** Photo from the exposé's pool; `offset` rotates so neighbouring pages do not repeat the same picture. */
+/** Photo from the book's pool; `offset` rotates so neighbouring pages do not repeat the same picture. */
 export function pickPhoto(model: ExposeModel, offset: number): string | null {
   const n = model.photoUrls.length;
   if (n === 0) return null;
@@ -10,26 +10,15 @@ export function pickPhoto(model: ExposeModel, offset: number): string | null {
   return model.photoUrls[1 + (Math.abs(offset) % (n - 1))];
 }
 
-/** The figures that deserve big numerals (at most three), and the rest. */
-export function pickStats(model: ExposeModel): { stats: Fact[]; rest: Fact[] } {
-  const order = ["area_living", "rooms", "bedrooms", "year_built", "area_plot", "bathrooms"];
-  const stats: Fact[] = [];
-  for (const k of order) {
-    const f = model.facts.find((x) => x.key === k);
-    if (f && stats.length < 3) stats.push(f);
-  }
-  const used = new Set(stats.map((s) => s.key));
-  return { stats, rest: model.facts.filter((f) => !used.has(f.key)) };
-}
+const CHAPTERS = ["description", "facts", "arrival", "features", "gallery", "floorplan", "location", "picks"];
 
-
-/** Chapter number ("01", "02", ...) of the first facts / description / features / gallery / location page. */
+/** Chapter number ("01", "02", ...) of the first page of each chapter (welcome, essentials, arrival, ...). */
 export function chapterNumber(model: ExposeModel, pageNo: number): string | null {
   const seen = new Set<string>();
   let n = 0;
   for (let i = 0; i < model.pages.length; i++) {
     const k = model.pages[i].kind;
-    if (!["facts", "description", "features", "gallery", "floorplan", "location"].includes(k)) continue;
+    if (!CHAPTERS.includes(k)) continue;
     if (seen.has(k)) continue;
     seen.add(k);
     n++;
@@ -76,18 +65,18 @@ export function blocksOf(model: ExposeModel, kind: string, text?: string, compos
   const photo = model.photoUrls.length > 0 && (compose === "hero" || compose === "statement");
   const withPhoto = (blocks: string[]) => (!photo ? blocks : compose === "hero" ? ["photo", ...blocks] : [...blocks, "photo"]);
   switch (kind) {
-    case "facts": {
-      const { stats, rest } = pickStats(model);
-      return withPhoto([model.price ? "price" : "", stats.length ? "stats" : "", rest.length ? "facts" : ""].filter(Boolean));
-    }
+    case "facts":
+      return withPhoto([model.wifi ? "wifi" : "", model.stats.length ? "stats" : "", model.facts.length ? "facts" : ""].filter(Boolean));
+    case "arrival":
+      return withPhoto([model.checkinLine || model.checkinNotes ? "checkin" : "", model.checkoutLine || model.checkoutNotes ? "checkout" : ""].filter(Boolean));
+    case "picks":
+      return withPhoto(["picks"]);
     case "description":
       return withPhoto([text && leadAndBody(text).lead ? "lead" : "", "body"].filter(Boolean));
     case "features":
-      return withPhoto([model.features.length ? "features" : "", model.extra.length ? "details" : ""].filter(Boolean));
+      return withPhoto([model.rules.length ? "features" : "", model.extra.length ? "details" : ""].filter(Boolean));
     case "location":
       return [model.location ? "map" : "", model.locationText ? "body" : "", model.locationGroups.length ? "groups" : ""].filter(Boolean);
-    case "legal":
-      return [model.energy ? "energy" : "", model.commission ? "commission" : "", model.legalNote ? "legal" : "", model.brand.imprint ? "imprint" : ""].filter(Boolean);
     default:
       return [];
   }

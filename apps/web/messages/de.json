@@ -26,18 +26,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Immobilien-Exposé erstellen in Minuten – %brand%",
-    "homeDescription": "Exposé aus Objektdaten: PDF hochladen, %brand% liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet es in Ihrem Branding. Erstes Exposé gratis.",
+    "homeTitle": "Gästemappe für Ferienwohnungen erstellen in Minuten – %brand%",
+    "homeDescription": "Gästemappe für Ihre Ferienunterkunft: Hausinfo hochladen, %brand% findet, was in der Nähe ist, schreibt die Texte und gestaltet eine druckfertige PDF mit WLAN-QR-Code. Erste Mappe gratis.",
     "loginTitle": "Anmelden",
     "registerTitle": "Konto erstellen",
     "forgotTitle": "Passwort vergessen",
     "resetTitle": "Neues Passwort",
     "verifyTitle": "E-Mail bestätigen",
-    "dashboardTitle": "Meine Exposés",
+    "dashboardTitle": "Meine Gästemappen",
     "profileTitle": "Profil",
     "billingTitle": "Abo und Rechnungen",
-    "examplesTitle": "Beispiel-Exposés",
-    "examplesDescription": "Sechs Designrichtungen im Überblick, von minimalistisch bis markant. Mit Musterdaten dargestellt."
+    "examplesTitle": "Beispiel-Gästemappen",
+    "examplesDescription": "Sechs Designrichtungen für Gästemappen im Überblick, von ruhig bis markant. Mit Musterdaten dargestellt."
   },
   "locales": {
     "label": "Sprache wählen",
@@ -60,12 +60,12 @@
     "pricing": "Preise",
     "faq": "FAQ",
     "login": "Anmelden",
-    "cta": "Jetzt Exposé erstellen",
+    "cta": "Gästemappe erstellen",
     "ctaShort": "Jetzt starten",
     "dashboard": "Dashboard",
     "profile": "Profil",
     "billing": "Abo & Rechnungen",
-    "createExpose": "Jetzt Exposé erstellen",
+    "createExpose": "Gästemappe erstellen",
     "account": "Konto",
     "logout": "Abmelden"
   },
@@ -74,14 +74,14 @@
     "oauth_no_email": "Facebook hat keine E-Mail-Adresse übermittelt. Erlauben Sie bei Facebook die Weitergabe der E-Mail-Adresse oder registrieren Sie sich stattdessen mit Ihrer E-Mail-Adresse.",
     "captcha_required": "Die Bot-Prüfung konnte nicht ausgeführt werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut; möglicherweise verhindert ein Inhaltsblocker die Prüfung.",
     "captcha_failed": "Die Bot-Prüfung wurde nicht bestanden. Bitte versuchen Sie es erneut.",
-    "expose_rate_limited": "Zu viele neue Exposés in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "expose_rate_limited": "Zu viele neue Gästemappen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "ai_rate_limited": "Zu viele KI-Anfragen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "email_not_verified": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
-    "import_blocked": "Diese Website lässt keinen automatischen Abruf zu. Speichern Sie das Inserat als PDF und laden Sie es oben hoch.",
+    "import_blocked": "Diese Website lässt keinen automatischen Abruf zu (Airbnb zum Beispiel). Speichern Sie Ihre Hausinfo oder Ihr Inserat als PDF und laden Sie es oben hoch, oder füllen Sie das Formular aus.",
     "import_failed": "Die Seite konnte nicht geladen werden. Bitte prüfen Sie den Link.",
-    "import_empty": "Auf dieser Seite wurden keine Objektdaten gefunden.",
+    "import_empty": "Auf dieser Seite wurden keine Angaben zur Unterkunft gefunden.",
     "import_url_invalid": "Bitte geben Sie einen gültigen Link ein (https://…).",
-    "import_limit_reached": "Das Limit für Importe dieses Exposés ist erreicht.",
+    "import_limit_reached": "Das Limit für Importe dieser Gästemappe ist erreicht.",
     "signup_limit_reached": "Von diesem Anschluss wurden zu viele Konten angelegt. Bitte versuchen Sie es später erneut.",
     "unknown_error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "network_error": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
@@ -91,28 +91,28 @@
     "invalid_credentials": "E-Mail oder Passwort ist falsch.",
     "email_taken": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
     "invalid_reset_token": "Der Link zum Zurücksetzen ist ungültig oder abgelaufen.",
-    "invalid_verification_token": "Der Bestätigungslink ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
+    "invalid_verification_token": "Der Bestätigungslink ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.",
     "validation_error": "Bitte prüfen Sie Ihre Eingaben.",
     "rate_limited": "Zu viele Versuche. Bitte warten Sie einen Moment.",
     "csrf_origin_mismatch": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
-    "expose_not_found": "Dieses Exposé wurde nicht gefunden.",
-    "expose_locked": "Dieses Exposé wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
-    "location_limit_reached": "Die maximale Zahl von 2 Lage-Analysen für dieses Exposé ist erreicht.",
+    "expose_not_found": "Diese Gästemappe wurde nicht gefunden.",
+    "expose_locked": "Diese Gästemappe wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
+    "location_limit_reached": "Die maximale Zahl von 2 Umgebungssuchen für diese Gästemappe ist erreicht.",
     "address_required": "Bitte geben Sie zuerst eine Adresse an.",
     "address_not_found": "Die Adresse wurde nicht gefunden. Bitte prüfen Sie Straße und Ort.",
-    "location_required": "Bitte führen Sie zuerst die Lage-Analyse durch.",
+    "location_required": "Bitte suchen Sie zuerst nach Orten in der Nähe oder tragen Sie einen Lieblingsort ein.",
     "text_manually_edited": "Dieser Text wurde von Ihnen bearbeitet.",
-    "text_generation_limit_reached": "Das Limit für Textgenerierungen dieses Exposés ist erreicht.",
+    "text_generation_limit_reached": "Das Limit für Textgenerierungen dieser Gästemappe ist erreicht.",
     "payment_required": "Für den Download ist eine Zahlung nötig.",
     "missing_required_fields": "Es fehlen noch Pflichtangaben. Bitte ergänzen Sie diese zuerst.",
-    "already_purchased": "Dieses Exposé wurde bereits bezahlt.",
+    "already_purchased": "Diese Gästemappe wurde bereits bezahlt.",
     "already_subscribed": "Sie haben bereits ein Abo.",
     "plan_unavailable": "Dieser Tarif ist noch nicht verfügbar.",
-    "no_active_subscription": "Du hast kein aktives Abo.",
-    "already_on_plan": "Du hast diesen Tarif bereits.",
-    "payment_failed": "Die Zahlung wurde abgelehnt. Bitte prüfe deine Zahlungsdaten.",
-    "billing_unavailable": "Die Abrechnung ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
-    "expose_not_downloaded": "Dieses Exposé wurde noch nicht heruntergeladen.",
+    "no_active_subscription": "Sie haben kein aktives Abo.",
+    "already_on_plan": "Sie haben diesen Tarif bereits.",
+    "payment_failed": "Die Zahlung wurde abgelehnt. Bitte prüfen Sie Ihre Zahlungsdaten.",
+    "billing_unavailable": "Die Abrechnung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
+    "expose_not_downloaded": "Diese Gästemappe wurde noch nicht heruntergeladen.",
     "file_too_large": "Die Datei ist zu groß.",
     "unsupported_file_type": "Dieser Dateityp wird nicht unterstützt.",
     "invalid_image": "Das Bild konnte nicht gelesen werden.",
@@ -147,7 +147,7 @@
     "htmlButton": "Als HTML exportieren",
     "htmlStarted": "Die HTML-Datei wurde erstellt.",
     "confirmTitle": "PDF jetzt herunterladen?",
-    "confirmText": "Mit dem ersten Download ist Ihr Exposé abgeschlossen. Danach kann es nicht mehr bearbeitet werden. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neues Exposé).",
+    "confirmText": "Mit dem ersten Download ist Ihre Gästemappe abgeschlossen. Danach kann sie nicht mehr bearbeitet werden. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neue Gästemappe).",
     "confirm": "Herunterladen und sperren",
     "cancel": "Abbrechen"
   },
@@ -158,7 +158,7 @@
   },
   "auth": {
     "side": {
-      "title": "Ihr nächstes Exposé ist in Minuten fertig.",
+      "title": "Ihre Gästemappe ist in Minuten fertig.",
       "point1": "Kostenlos starten, keine Kreditkarte nötig",
       "point2": "Live-Vorschau bei jedem Schritt",
       "point3": "Bezahlt wird erst beim Download"
@@ -172,10 +172,10 @@
     "passwordHint": "Mindestens 8 Zeichen.",
     "language": "Sprache",
     "region": "Region",
-    "regionHint": "Bestimmt Pflichtangaben im Exposé.",
+    "regionHint": "Bestimmt Notrufnummer, Einheiten und Formate in der Mappe.",
     "register": {
       "title": "Konto erstellen",
-      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihr Exposé wird automatisch gespeichert.",
+      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihre Gästemappe wird automatisch gespeichert.",
       "submit": "Konto erstellen & loslegen",
       "legal": "Keine Kreditkarte nötig. Mit der Registrierung akzeptieren Sie unsere <terms>AGB</terms>. Wie wir Ihre Daten verarbeiten, steht in der <privacy>Datenschutzerklärung</privacy>.",
       "haveAccount": "Bereits registriert?"
@@ -196,19 +196,19 @@
     },
     "verify": {
       "title": "E-Mail wird bestätigt",
-      "subtitle": "Einen Moment, wir prüfen deinen Link.",
-      "done": "Deine E-Mail-Adresse ist bestätigt. Danke!",
-      "missingToken": "Der Link ist unvollständig. Bitte fordere in deinem Konto einen neuen an.",
-      "toApp": "Zu meinen Exposés",
+      "subtitle": "Einen Moment, wir prüfen Ihren Link.",
+      "done": "Ihre E-Mail-Adresse ist bestätigt. Danke!",
+      "missingToken": "Der Link ist unvollständig. Bitte fordern Sie in Ihrem Konto einen neuen an.",
+      "toApp": "Zu meinen Gästemappen",
       "retry": "Zurück zur Anmeldung"
     },
     "verifyRequired": {
-      "title": "Prüfe dein Postfach",
-      "text": "Wir haben einen Bestätigungslink an {email} gesendet. Bitte öffne ihn, um fortzufahren.",
+      "title": "Prüfen Sie Ihr Postfach",
+      "text": "Wir haben einen Bestätigungslink an {email} gesendet. Bitte öffnen Sie ihn, um fortzufahren.",
       "resend": "E-Mail erneut senden",
-      "sent": "E-Mail gesendet. Bitte prüfe dein Postfach.",
+      "sent": "E-Mail gesendet. Bitte prüfen Sie Ihr Postfach.",
       "check": "Ich habe bestätigt",
-      "notYet": "Noch nicht bestätigt. Bitte öffne den Link in der E-Mail.",
+      "notYet": "Noch nicht bestätigt. Bitte öffnen Sie den Link in der E-Mail.",
       "logout": "Abmelden"
     },
     "reset": {
@@ -221,11 +221,11 @@
     }
   },
   "dashboard": {
-    "title": "Meine Exposés",
-    "subtitle": "Alle Entwürfe und fertigen Exposés an einem Ort.",
-    "new": "Neues Exposé",
-    "emptyTitle": "Noch kein Exposé",
-    "emptyText": "Laden Sie eine PDF mit Objektdaten hoch und sehen Sie in wenigen Minuten Ihr erstes Exposé.",
+    "title": "Meine Gästemappen",
+    "subtitle": "Alle Entwürfe und fertigen Gästemappen an einem Ort.",
+    "new": "Neue Gästemappe",
+    "emptyTitle": "Noch keine Gästemappe",
+    "emptyText": "Laden Sie Ihre Hausinfo hoch oder füllen Sie ein kurzes Formular aus, und sehen Sie in wenigen Minuten Ihre erste Gästemappe.",
     "untitled": "Ohne Titel",
     "noCover": "Kein Titelbild",
     "locked": "Gesperrt",
@@ -244,27 +244,23 @@
     "filters": {
       "title": "Suche und Filter",
       "search": "Suche",
-      "searchPlaceholder": "Titel, Ort oder Objektart suchen",
+      "searchPlaceholder": "Name, Ort oder Art suchen",
       "sort": "Sortieren nach",
       "filters": "Filter",
       "clear": "Filter zurücksetzen",
       "status": "Status",
       "allStatuses": "Alle Status",
-      "propertyType": "Objektart",
-      "allTypes": "Alle Objektarten",
-      "marketing": "Angebot",
-      "allMarketing": "Kauf und Miete",
-      "sale": "Zu verkaufen",
-      "rent": "Zu vermieten",
+      "propertyType": "Art der Unterkunft",
+      "allTypes": "Alle Arten",
       "city": "Ort",
       "allCities": "Alle Orte",
       "country": "Land",
       "allCountries": "Alle Länder",
       "createdFrom": "Erstellt ab",
       "createdTo": "Erstellt bis",
-      "results": "{shown} von {total} Exposés",
-      "noResultsTitle": "Kein Exposé gefunden",
-      "noResultsText": "Versuche andere Suchbegriffe oder setze die Filter zurück.",
+      "results": "{shown} von {total} Gästemappen",
+      "noResultsTitle": "Keine Gästemappe gefunden",
+      "noResultsText": "Versuchen Sie andere Suchbegriffe oder setzen Sie die Filter zurück.",
       "sorts": {
         "updated": "Zuletzt geändert",
         "newest": "Neueste zuerst",
@@ -273,22 +269,22 @@
       }
     },
     "plan": {
-      "noneTitle": "Einzelkauf: 30 € netto pro Exposé",
-      "noneText": "Sie zahlen erst beim Download. Für regelmäßige Vermarktung lohnt sich ein Abo mit monatlichem Kontingent.",
-      "freeTitle": "Ihr erstes Exposé ist kostenlos",
-      "freeText": "Erstellen und laden Sie ein Exposé kostenlos herunter. Danach zahlen Sie pro Exposé (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
+      "noneTitle": "Einzelkauf: 30 € netto pro Gästemappe",
+      "noneText": "Sie zahlen erst beim Download. Wenn Sie mehrere Unterkünfte vermieten, lohnt sich ein Abo mit monatlichem Kontingent.",
+      "freeTitle": "Ihre erste Gästemappe ist kostenlos",
+      "freeText": "Erstellen und laden Sie eine Gästemappe kostenlos herunter. Danach zahlen Sie pro Mappe (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
       "compare": "Abos ansehen",
       "title": "Ihr Tarif: {plan}",
       "renews": "Verlängert sich am {date}",
       "quotaLabel": "Verbrauchtes Monatskontingent",
-      "quota": "{left} von {total} Exposés übrig",
-      "expires": "Nicht genutzte Exposés verfallen am Ende des Zeitraums."
+      "quota": "{left} von {total} Gästemappen übrig",
+      "expires": "Nicht genutzte Gästemappen verfallen am Ende des Zeitraums."
     }
   },
   "pricing": {
     "eyebrow": "Preise",
     "title": "Zahlen Sie nur, wenn Sie zufrieden sind.",
-    "subtitle": "Ihr erstes Exposé ist inklusive PDF kostenlos. Danach sehen Sie jedes Exposé kostenlos in der Live-Vorschau und zahlen erst beim Download.",
+    "subtitle": "Ihre erste Gästemappe ist inklusive PDF kostenlos. Danach sehen Sie jede Mappe kostenlos in der Live-Vorschau und zahlen erst beim Download.",
     "monthly": "Monatlich",
     "yearly": "Jährlich",
     "yearlyHint": "Bei jährlicher Zahlung 2 Monate gratis",
@@ -296,14 +292,13 @@
     "tbd": "TBD",
     "perMonth": "netto / Monat",
     "perYear": "netto / Jahr",
-    "perExpose": "Ca. {price} pro Exposé",
-    "perExpose": "Ca. {price} pro Exposé",
-    "perExposeTbd": "Preis pro Exposé: TBD",
-    "quotaTbd": "TBD Exposés pro Monat",
-    "quota": "{n} Exposés pro Monat",
-    "expiresNote": "Nicht genutzte Exposés verfallen am Monatsende",
+    "perExpose": "Ca. {price} pro Gästemappe",
+    "perExposeTbd": "Preis pro Gästemappe: TBD",
+    "quotaTbd": "TBD Gästemappen pro Monat",
+    "quota": "{n} Gästemappen pro Monat",
+    "expiresNote": "Nicht genutzte Gästemappen verfallen am Monatsende",
     "storageSub": "Dauerhafte Speicherung, solange das Abo aktiv ist",
-    "featuresCommon": "Lageanalyse, KI-Texte, DE / EN / ES, Hausstil",
+    "featuresCommon": "Umgebungskarte, KI-Texte, WLAN-QR-Code, DE / EN / ES",
     "recommended": "Empfohlen",
     "planCta": "Jetzt starten",
     "below1": "Keine Kreditkarte für den Start",
@@ -311,22 +306,22 @@
     "below3": "Rechnung mit ausgewiesener MwSt.",
     "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt.",
     "single": {
-      "name": "Einzel-Exposé",
-      "audience": "Für gelegentliche Vermarktung",
-      "note": "netto pro Exposé",
-      "per": "Erstes Exposé kostenlos, danach Bezahlung beim Download",
+      "name": "Einzelne Gästemappe",
+      "audience": "Für eine Ferienunterkunft",
+      "note": "netto pro Gästemappe",
+      "per": "Erste Gästemappe kostenlos, danach Bezahlung beim Download",
       "f1": "Speicherung bis 6 Monate Inaktivität",
       "f2": "1 Nutzer",
       "f3": "Kein Abo, keine Bindung",
-      "cta": "Exposé erstellen"
+      "cta": "Gästemappe erstellen"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "Für Einzelmakler mit wenigen Objekten" },
+      "audience": "Für Gastgeber mit wenigen Unterkünften" },
       "pro": { "name": "Pro",
-      "audience": "Für aktive Makler und kleine Büros" },
+      "audience": "Für Gastgeber mit mehreren Unterkünften" },
       "ultra": { "name": "Ultra",
-      "audience": "Für Teams und Agenturen mit hohem Volumen" }
+      "audience": "Für Vermietungsagenturen mit vielen Unterkünften" }
     }
   },
   "billing": {
@@ -336,7 +331,7 @@
     "checkoutSuccess": "Vielen Dank, Ihr Abo ist aktiv.",
     "checkoutCancel": "Der Bezahlvorgang wurde abgebrochen.",
     "currentPlan": "Aktueller Tarif: {plan}",
-    "currentDetails": "{left} von {total} Exposés übrig. Verlängert sich am {date}.",
+    "currentDetails": "{left} von {total} Gästemappen übrig. Verlängert sich am {date}.",
     "plans": "Tarife",
     "active": "Aktueller Tarif",
     "unavailable": "Bald verfügbar",
@@ -346,25 +341,25 @@
     "confirmCta": "Wechsel bestätigen",
     "cancelCta": "Abbrechen",
     "confirmUpgradeTitle": "Auf {plan} upgraden?",
-    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Du zahlst jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute und bereits genutzte Exposés des bisherigen Tarifs zählen nicht mit.",
+    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Sie zahlen jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute und bereits genutzte Gästemappen des bisherigen Tarifs zählen nicht mit.",
     "confirmSwitchTitle": "Zu {plan} wechseln?",
-    "confirmSwitchBody": "Dein aktueller Tarif und sein Kontingent bleiben bis zum Ende des laufenden Zeitraums ({date}) bestehen. Danach gilt der neue Tarif. Es gibt keine Gutschrift und keine Zusatzkosten.",
+    "confirmSwitchBody": "Ihr aktueller Tarif und sein Kontingent bleiben bis zum Ende des laufenden Zeitraums ({date}) bestehen. Danach gilt der neue Tarif. Es gibt keine Gutschrift und keine Zusatzkosten.",
     "planScheduled": "Erledigt. Der neue Tarif startet am {date}.",
-    "pendingNotice": "Dein Tarif wechselt am {date} zu {plan} ({interval}). Bis dahin behältst du dein aktuelles Kontingent.",
+    "pendingNotice": "Ihr Tarif wechselt am {date} zu {plan} ({interval}). Bis dahin behalten Sie Ihr aktuelles Kontingent.",
     "keepCurrent": "Aktuellen Tarif behalten",
     "scheduled": "Startet am {date}",
     "cancelSubscription": "Abo kündigen",
     "confirmCancelTitle": "Abo kündigen?",
-    "confirmCancelBody": "Du kannst deinen Tarif und deine übrigen Exposés bis zum {date} weiter nutzen. Danach endet das Abo und es wird nichts mehr abgebucht. Für den laufenden Zeitraum gibt es keine Erstattung.",
+    "confirmCancelBody": "Sie können Ihren Tarif und Ihre übrigen Gästemappen bis zum {date} weiter nutzen. Danach endet das Abo und es wird nichts mehr abgebucht. Für den laufenden Zeitraum gibt es keine Erstattung.",
     "confirmCancelCta": "Abo kündigen",
     "keepIt": "Behalten",
-    "cancelNotice": "Dein Abo endet am {date}. Bis dahin kannst du deinen Tarif nutzen.",
+    "cancelNotice": "Ihr Abo endet am {date}. Bis dahin können Sie Ihren Tarif nutzen.",
     "resume": "Abo fortsetzen",
-    "canceledToast": "Dein Abo endet am {date}.",
-    "resumedToast": "Dein Abo läuft weiter.",
+    "canceledToast": "Ihr Abo endet am {date}.",
+    "resumedToast": "Ihr Abo läuft weiter.",
     "monthly": "monatlich",
     "yearly": "jährlich",
-    "planChanged": "Dein Tarif wurde geändert.",
+    "planChanged": "Ihr Tarif wurde geändert.",
     "invoices": "Rechnungen",
     "noInvoices": "Noch keine Rechnungen.",
     "col": {
@@ -387,27 +382,27 @@
       "copied": "Link kopiert.",
       "signups": "Registrierungen",
       "customers": "Zahlende Kunden",
-      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenloses Exposé} other {# kostenlose Exposés}}.",
-      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenloses Exposé} other {# kostenlose Exposés}}.",
-      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzliches kostenloses Exposé} other {# zusätzliche kostenlose Exposés}}.",
+      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenlose Gästemappe} other {# kostenlose Gästemappen}}.",
+      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenlose Gästemappe} other {# kostenlose Gästemappen}}.",
+      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzliche kostenlose Gästemappe} other {# zusätzliche kostenlose Gästemappen}}.",
       "rewardCap": "Bisher belohnt: {done} von {cap} Registrierungen."
     },
     "title": "Profil",
-    "subtitle": "Diese Angaben werden automatisch in jedes neue Exposé übernommen.",
-    "brokerData": "Maklerdaten",
-    "company": "Firma",
-    "name": "Name",
-    "phone": "Telefon",
-    "emailPublic": "E-Mail für Interessenten",
+    "subtitle": "Diese Angaben erscheinen auf der Gastgeberseite jeder neuen Gästemappe.",
+    "brokerData": "Gastgeberdaten",
+    "company": "Name Ihrer Vermietung (optional)",
+    "name": "Ihr Name, wie Gäste ihn sehen",
+    "phone": "Telefon für Gäste",
+    "emailPublic": "E-Mail für Gäste",
     "website": "Webseite",
-    "address": "Anschrift",
-    "imprint": "Impressum",
-    "imprintHint": "Erscheint auf der Seite mit den rechtlichen Hinweisen im Exposé.",
+    "address": "Postanschrift",
+    "imprint": "Impressum (optional)",
+    "imprintHint": "Nur falls Sie gewerblich vermieten und eines benötigen. Die Gästemappe druckt es derzeit nicht ab.",
     "branding": "Marke",
     "brandColor": "Brand Color",
     "brandColorHint": "Daraus kann im Design-Schritt eine passende Palette erzeugt werden.",
     "logo": "Logo",
-    "photo": "Foto",
+    "photo": "Foto (Gastgeberseite)",
     "logoAlt": "Ihr Logo",
     "photoAlt": "Ihr Foto",
     "replace": "Ersetzen",
@@ -419,45 +414,31 @@
     "fonts": "Schrift",
     "clearHouseStyle": "Hausstil entfernen",
     "clearHouseStyleTitle": "Hausstil entfernen?",
-    "clearHouseStyleText": "Neue Exposés starten dann wieder mit dem Standardstil. Bestehende Exposés bleiben unverändert.",
+    "clearHouseStyleText": "Neue Gästemappen starten dann wieder mit dem Standardstil. Bestehende Mappen bleiben unverändert.",
     "houseStyleCleared": "Hausstil entfernt.",
     "noHouseStyle": "Noch kein Hausstil gespeichert. Sie können ihn im Wizard (Schritt Design) speichern.",
     "preferences": "Einstellungen",
     "uiLanguage": "Oberflächensprache",
     "region": "Region",
-    "regionHint": "Bestimmt Pflichtangaben und Hinweise im Exposé.",
+    "regionHint": "Bestimmt Notrufnummer, Einheiten und Formate in der Mappe.",
     "save": "Speichern",
     "saved": "Profil gespeichert.",
     "cancel": "Abbrechen",
     "exportData": "Ihre Daten",
-    "exportDataText": "Laden Sie eine Kopie aller Daten herunter, die wir zu Ihrem Konto speichern: Konto- und Profilangaben, Exposés mit ihren Daten und Texten, Bestellungen, Rechnungen und Support-Nachrichten, als JSON-Datei. Hochgeladene Dateien sind aufgelistet, aber nicht enthalten; Sie können sie beim Support anfordern.",
+    "exportDataText": "Laden Sie eine Kopie aller Daten herunter, die wir zu Ihrem Konto speichern: Konto- und Profilangaben, Gästemappen mit ihren Daten und Texten, Bestellungen, Rechnungen und Support-Nachrichten, als JSON-Datei. Hochgeladene Dateien sind aufgelistet, aber nicht enthalten; Sie können sie beim Support anfordern.",
     "exportDataButton": "Meine Daten herunterladen",
     "dangerZone": "Konto löschen",
     "deleteAccount": "Konto löschen",
     "deleteAccountTitle": "Konto wirklich löschen?",
-    "deleteAccountText": "Ihr Konto samt aller Exposés und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
+    "deleteAccountText": "Ihr Konto samt aller Gästemappen und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
   },
   "wizard": {
-    "stepsLabel": "Schritte des Exposé-Assistenten",
+    "stepsLabel": "Schritte des Gästemappen-Assistenten",
     "stepOf": "Schritt {n} von {total}",
     "stepMissing": "Pflichtangaben fehlen",
     "stepDone": "vollständig",
-    "steps": {
-      "1": "Eckdaten",
-      "2": "Lage",
-      "3": "Bilder",
-      "4": "Texte",
-      "5": "Layout",
-      "6": "Prüfen & Kaufen"
-    },
-    "intro": {
-      "1": "Laden Sie eine PDF mit den Objektdaten hoch oder tragen Sie die Daten selbst ein. Erkannte Felder sind markiert.",
-      "2": "Prüfen Sie die Adresse und lassen Sie das Umfeld analysieren. Die Karte erscheint auch im Exposé.",
-      "3": "Fügen Sie Fotos und Grundrisse hinzu, legen Sie die Reihenfolge fest und wählen Sie das Titelbild.",
-      "4": "Wählen Sie die Sprache des Exposés und lassen Sie Objekt- und Lagebeschreibung formulieren.",
-      "5": "Ihr Design steht fest. Öffnen Sie eine Gruppe nur, wenn Sie etwas ändern möchten; jede Änderung erscheint sofort in der Vorschau.",
-      "6": "Blättern Sie durch das fertige Exposé, prüfen Sie die Vollständigkeit und laden Sie es herunter."
-    },
+    "steps": {"1": "Das Wichtigste", "2": "Umgebung", "3": "Fotos", "4": "Texte", "5": "Layout", "6": "Prüfen & Kaufen"},
+    "intro": {"1": "Übernehmen Sie Ihre Hausinfo oder Ihr Inserat, oder füllen Sie das Formular aus: Anreise, WLAN, Hausregeln und was Gäste wissen sollten.", "2": "Prüfen Sie die Adresse und lassen Sie Einkauf, Apotheken, Nahverkehr und Sehenswertes in der Nähe suchen. Danach ergänzen Sie Ihre eigenen Lieblingsorte.", "3": "Fügen Sie Fotos der Unterkunft hinzu, legen Sie die Reihenfolge fest und wählen Sie das Titelbild.", "4": "Wählen Sie die Sprache der Mappe und lassen Sie Begrüßung und Umgebungstipps formulieren.", "5": "Ihr Design steht fest. Öffnen Sie eine Gruppe nur, wenn Sie etwas ändern möchten; jede Änderung erscheint sofort in der Vorschau.", "6": "Blättern Sie durch die fertige Gästemappe, prüfen Sie, ob etwas fehlt, und laden Sie sie herunter."},
     "back": "Zurück",
     "next": "Weiter",
     "close": "Zum Dashboard",
@@ -500,18 +481,20 @@
         "body": "Text",
         "quote": "Zitat",
         "caption": "Bildunterschrift",
-        "price": "Preis",
-        "stats": "Kennzahlen",
-        "facts": "Eckdaten",
-        "extras": "Details",
-        "details": "Details",
-        "features": "Ausstattung",
+        "stats": "Auf einen Blick",
+        "facts": "Das Wichtigste",
+        "extras": "Gut zu wissen",
+        "details": "Gut zu wissen",
+        "features": "Hausregeln",
         "groups": "Orte in der Nähe",
-        "energy": "Energieausweis",
-        "commission": "Provision",
         "contact": "Kontaktdaten",
-        "legal": "Rechtliche Hinweise",
-        "imprint": "Impressum"
+        "wifi": "WLAN",
+        "checkin": "Check-in",
+        "checkout": "Check-out",
+        "picks": "Lieblingsorte",
+        "emergency": "Im Notfall",
+        "person": "Gastgeber",
+        "mark": "Logo / Name"
       }
     },
     "arrange": {
@@ -527,13 +510,13 @@
       "creating": "Neuer Entwurf wird angelegt …",
       "stage": "Schritt {n} von {total}",
       "paletteTitle": "Ihre Farben",
-      "paletteText": "Wählen Sie die Farben Ihres Exposés. Ihre eigenen Farben stehen an erster Stelle; jede Palette lässt sich Farbe für Farbe anpassen. Die Designs im nächsten Schritt verwenden genau diese Farben.",
+      "paletteText": "Wählen Sie die Farben Ihrer Gästemappe. Ihre eigenen Farben stehen an erster Stelle; jede Palette lässt sich Farbe für Farbe anpassen. Die Designs im nächsten Schritt verwenden genau diese Farben.",
       "paletteOwn": "Ihre Farben",
       "paletteAdjust": "Farben anpassen",
       "paletteContinue": "Designs in diesen Farben zeigen",
       "paletteBack": "Farben ändern",
       "layoutTitle": "Wählen Sie Ihr Design",
-      "layoutText": "Sechs Designs in Ihren Farben, jedes mit eigenem Titelblatt und Seitenaufbau. Noch nicht das Richtige? Lassen Sie sich neue Vorschläge zeigen. Die Auswahl gilt für das gesamte Exposé.",
+      "layoutText": "Sechs Designs in Ihren Farben, jedes mit eigenem Titelblatt und Seitenaufbau. Noch nicht das Richtige? Lassen Sie sich neue Vorschläge zeigen. Die Auswahl gilt für die gesamte Gästemappe.",
       "moreDesigns": "Neue Vorschläge",
       "useDesign": "Dieses Design verwenden",
       "pickFirst": "Wählen Sie ein Design, um fortzufahren.",
@@ -549,7 +532,7 @@
       "locked": "Gesperrt"
     },
     "locked": {
-      "text": "Dieses Exposé wurde heruntergeladen und ist gesperrt. Sie können es ansehen, erneut herunterladen oder als neuen Entwurf duplizieren.",
+      "text": "Diese Gästemappe wurde heruntergeladen und ist gesperrt. Sie können sie ansehen, erneut herunterladen oder als neuen Entwurf duplizieren.",
       "duplicate": "Duplizieren"
     },
     "source": {
@@ -557,96 +540,92 @@
       "webHint": "Aus Ihrem Inserat übernommen. Bitte prüfen.",
       "pdf": "PDF",
       "ai": "KI",
-      "pdfHint": "Aus Ihrer PDF erkannt. Bitte prüfen.",
+      "pdfHint": "Aus Ihrer PDF übernommen. Bitte prüfen.",
       "aiHint": "Von der KI erzeugt. Bitte prüfen.",
       "missing": "Pflichtangabe fehlt"
     },
     "fields": {
-      "currency": "Währung",
-      "area_unit": "Flächeneinheit",
       "choose": "Auswählen",
-      "title": "Titel des Exposés",
-      "property_type": "Objektart",
-      "marketing_type": "Vermarktungsart",
-      "price": "Preis",
-      "area_living": "Wohnfläche",
-      "area_plot": "Grundstücksfläche",
-      "rooms": "Zimmer",
+      "title": "Name der Unterkunft",
+      "property_type": "Art",
       "bedrooms": "Schlafzimmer",
       "bathrooms": "Badezimmer",
-      "floor": "Etage",
-      "year_built": "Baujahr",
-      "condition": "Zustand",
-      "heating": "Heizungsart",
-      "available_from": "Verfügbar ab",
-      "additional_costs": "Nebenkosten",
-      "service_charge": "Hausgeld",
-      "commission": "Provision (Käuferprovision)",
       "street": "Straße",
       "number": "Hausnummer",
       "zip": "PLZ",
       "city": "Ort",
       "country": "Land",
-      "energy_certificate_type": "Art des Energieausweises",
-      "energy_value": "Energiekennwert",
-      "energy_carrier": "Wesentlicher Energieträger",
-      "energy_class": "Energieeffizienzklasse",
       "address": "Adresse",
-      "energy": "Energieausweis"
+      "titlePlaceholder": "z. B. Altbauwohnung am Kanal",
+      "guests": "Max. Gäste",
+      "checkin_from": "Check-in ab",
+      "checkin_until": "Check-in bis",
+      "checkout_by": "Check-out bis",
+      "checkin_notes": "So kommen Sie hinein",
+      "checkin_notesPlaceholder": "Wo die Schlüssel sind, Tür- oder Schlüsselkasten-Code, welches Stockwerk, wo man zum Ausladen hält …",
+      "checkout_notes": "Vor der Abreise",
+      "checkout_notesPlaceholder": "Geschirr, Müll, Fenster, wohin mit den Schlüsseln …",
+      "wifi_name": "WLAN-Name",
+      "wifi_password": "WLAN-Passwort",
+      "parking": "Parken",
+      "parkingPlaceholder": "z. B. Kostenlos an der Straße, oder Stellplatz 4 im Hof",
+      "emergency": "Notrufnummer",
+      "emergencyHint": "Leer lassen für die Standardnummer Ihres Landes (z. B. 112)."
     },
     "data": {
-      "urlTitle": "Aus bestehendem Inserat übernehmen",
-      "urlText": "Fügen Sie den Link zu Ihrem Inserat ein. Wir übernehmen Eckdaten und Fotos.",
+      "urlTitle": "Aus Ihrem Inserat übernehmen",
+      "urlText": "Fügen Sie den Link zu Ihrem Inserat ein. Wir übernehmen, was dort steht, und auf Wunsch die Fotos.",
       "url": {
         "label": "Link zum Inserat",
-        "placeholder": "https://www.beispiel-portal.de/expose/123",
+        "placeholder": "https://www.beispiel.de/unterkunft/123",
         "submit": "Importieren",
         "reading": "Inserat wird gelesen …",
         "images": "Fotos mit übernehmen",
-        "hint": "Nur für eigene Inserate: Sie benötigen die Rechte an Texten und Fotos. Manche Portale (z. B. ImmoScout24) sperren den automatischen Abruf; nutzen Sie dann den PDF-Import.",
+        "hint": "Nur für eigene Inserate: Sie benötigen die Rechte an Texten und Fotos. Manche Plattformen (z. B. Airbnb) sperren den automatischen Abruf; nutzen Sie dann den PDF-Import oder das Formular.",
         "done": "Das Inserat wurde übernommen. Bitte prüfen Sie die markierten Werte."
       },
-      "pdfTitle": "Objektdaten aus PDF",
-      "pdfText": "Wir lesen die Eckdaten automatisch aus. Alternativ füllen Sie das Formular direkt aus.",
+      "pdfTitle": "Hausinfo übernehmen",
+      "pdfText": "Laden Sie die PDF hoch, die Ihre Gäste heute bekommen, oder Ihre Notizen als PDF. Wir übernehmen Zeiten, WLAN, Regeln und Tipps.",
       "pdf": {
         "label": "PDF hierher ziehen oder auswählen",
         "uploading": "Wird hochgeladen …",
         "reading": "Daten werden ausgelesen …",
-        "hint": "Exposé-Daten, Exporte aus Ihrer Maklersoftware. Bilder aus der PDF werden als Fotos übernommen.",
+        "hint": "Hausinfo, Willkommensbrief oder Notizen. Bilder aus der PDF werden als Fotos übernommen.",
         "done": "Die Daten wurden ausgelesen.",
         "found": "{n} Felder aus der PDF übernommen. Bitte prüfen Sie die markierten Werte."
       },
-      "basics": "Grunddaten",
-      "sizes": "Flächen und Räume",
-      "conditionTitle": "Zustand und Verfügbarkeit",
-      "addressTitle": "Adresse",
-      "energyTitle": "Energieausweis",
-      "costsTitle": "Provision und Kosten",
-      "moreTitle": "Ausstattung und weitere Angaben",
-      "features": "Ausstattung",
-      "removeFeature": "{name} entfernen",
-      "addFeaturePlaceholder": "Weitere Ausstattung",
-      "addFeature": "Hinzufügen",
-      "extra": "Weitere Angaben",
+      "basics": "Die Unterkunft",
       "removeExtra": "{name} entfernen",
-      "extraLabel": "Bezeichnung",
-      "extraValue": "Wert",
-      "addExtra": "Hinzufügen"
+      "extraLabel": "Thema, z. B. Heizung",
+      "extraValue": "Was Gäste wissen sollten",
+      "addExtra": "Hinzufügen",
+      "arrivalTitle": "Anreise und Abreise",
+      "arrivalText": "Zeiten und Schritt-für-Schritt-Anleitung. Sie werden genau so gedruckt, wie Sie sie schreiben.",
+      "essentialsTitle": "WLAN, Parken, Notfall",
+      "essentialsText": "Das WLAN bekommt in der Mappe einen QR-Code: Gäste scannen ihn und sind online. Ohne eigene Notrufnummer drucken wir die Ihres Landes.",
+      "rulesTitle": "Hausregeln",
+      "rulesText": "Wählen Sie die üblichen aus oder schreiben Sie eigene. Jede Regel am besten in einem kurzen Satz.",
+      "rules": "Regeln",
+      "removeRule": "{name} entfernen",
+      "addRulePlaceholder": "Weitere Regel, z. B. Strandtücher liegen im Flur",
+      "addRule": "Hinzufügen",
+      "extraTitle": "Gut zu wissen",
+      "extraText": "Heizung, Müll, Waschmaschine, die klemmende Haustür: alles, wonach Gäste Sie fragen."
     },
     "location": {
       "addressTitle": "Adresse",
-      "addressText": "Die Adresse aus Schritt 1. Änderungen gelten für das ganze Exposé.",
-      "hideAddress": "Genaue Adresse im Exposé nicht anzeigen",
-      "hideAddressHint": "Die Adresse wird nur für die Analyse verwendet. Im Exposé erscheint nur der Ort und ein ungefährer Bereich auf der Karte.",
-      "analysisTitle": "Umfeld-Analyse",
-      "analysisText": "Wir suchen Einkauf, Verkehr, Sport, Bildung, Gesundheit, Gastronomie und Natur in der Umgebung.",
-      "analyze": "Lage analysieren",
+      "addressText": "Die Adresse der Unterkunft. Sie steht auf der Seite „Das Wichtigste“ und dient der Suche in der Umgebung.",
+      "hideAddress": "Genaue Adresse nicht drucken",
+      "hideAddressHint": "Die Adresse wird nur für die Analyse verwendet. In der Mappe erscheinen nur der Ort und ein ungefährer Bereich auf der Karte.",
+      "analysisTitle": "Was in der Nähe ist",
+      "analysisText": "Wir suchen Einkauf, Restaurants, Nahverkehr, Apotheken, Sehenswertes, Parks und Bars rund um die Unterkunft.",
+      "analyze": "Umgebung suchen",
       "reanalyze": "Erneut analysieren",
       "analyzing": "Analysiere …",
       "remaining": "{left} von {max} Analysen übrig",
       "needAddress": "Bitte tragen Sie zuerst mindestens Ort oder Straße ein.",
-      "limitReached": "Sie haben alle Analysen dieses Exposés genutzt. Das Ergebnis bleibt gespeichert.",
-      "done": "Die Lage wurde analysiert.",
+      "limitReached": "Sie haben alle Suchen dieser Mappe genutzt. Das Ergebnis bleibt gespeichert.",
+      "done": "Die Umgebung wurde analysiert.",
       "resultTitle": "Ergebnis",
       "removePlace": "{name} entfernen",
       "addedByHand": "manuell ergänzt",
@@ -658,19 +637,30 @@
       "addUnit": "Einheit",
       "addButton": "Ort hinzufügen",
       "editHint": "Entfernen Sie Orte, die nicht passen, oder ergänzen Sie Orte, die die Analyse nicht gefunden hat. Ihre Änderungen bleiben bei einer erneuten Analyse erhalten.",
-      "nothingFound": "In der Umgebung wurden keine Einrichtungen gefunden.",
-      "mapLabel": "Karte mit Objekt und Einrichtungen",
+      "nothingFound": "In der Nähe wurde nichts gefunden.",
+      "mapLabel": "Karte mit Unterkunft und Orten in der Nähe",
       "mapCredit": "Kartendaten © Google",
       "mapConsentButton": "Google-Karte laden",
       "mapConsentText": "Die interaktive Karte kommt von Google. Beim Laden wird Ihre IP-Adresse an Google übertragen. Im PDF ist die Karte immer enthalten.",
       "mapConsentRevoke": "Google-Karte in diesem Browser wieder deaktivieren",
-      "approx": "Ungefähre Lage"
+      "approx": "Ungefähre Lage",
+      "favouritesTitle": "Ihre Lieblingsorte",
+      "favouritesText": "Ihre eigenen Tipps bekommen eine eigene Seite: das Lieblingscafé, der schönste Strand, der Spaziergang zum Sonnenuntergang. Bis zu 10.",
+      "favouritesEmpty": "Noch keine Lieblingsorte.",
+      "favouritesMax": "Mehr als {max} Orte gehen nicht.",
+      "favouriteAdd": "Ort hinzufügen",
+      "favouriteName": "Name des Orts",
+      "favouriteCategory": "Art des Orts",
+      "favouriteNote": "Ihr Tipp, z. B. Samstags früh kommen, nebenan ist Markt",
+      "favouriteUp": "{name} nach oben",
+      "favouriteDown": "{name} nach unten",
+      "favouriteRemove": "{name} entfernen"
     },
     "images": {
-      "photosTitle": "Objektfotos",
+      "photosTitle": "Fotos der Unterkunft",
       "photosText": "Das erste Foto oder das mit Stern markierte ist das Titelbild.",
       "plansTitle": "Grundrisse",
-      "plansText": "Grundrisse werden im Exposé als solche gekennzeichnet.",
+      "plansText": "Grundrisse bekommen in der Gästemappe eine eigene Seite.",
       "uploadPhotos": "Fotos hierher ziehen oder auswählen",
       "uploadPlans": "Grundrisse hierher ziehen oder auswählen",
       "hint": "JPG oder PNG",
@@ -682,39 +672,36 @@
       "delete": "Löschen"
     },
     "texts": {
-      "languageTitle": "Sprache des Exposés",
-      "languageText": "Gilt für die generierten Texte und alle festen Texte im Exposé. Sie kann von der Oberflächensprache abweichen.",
-      "language": "Exposé-Sprache",
-      "objectTitle": "Objektbeschreibung",
-      "locationTitle": "Lagebeschreibung",
-      "object": {
-        "label": "Objektbeschreibung",
-        "placeholder": "Noch kein Text. Lassen Sie ihn generieren oder schreiben Sie selbst."
-      },
-      "location": {
-        "label": "Lagebeschreibung",
-        "placeholder": "Noch kein Text. Führen Sie zuerst die Lage-Analyse durch."
-      },
+      "languageTitle": "Sprache der Mappe",
+      "languageText": "Gilt für die generierten Texte und alle festen Texte der Mappe. Sie kann von der Sprache der Oberfläche abweichen.",
+      "language": "Sprache der Mappe",
+      "locationTitle": "Tipps für die Umgebung",
+      "location": {"label": "Tipps für die Umgebung", "placeholder": "Noch kein Text. Suchen Sie zuerst die Umgebung oder tragen Sie Lieblingsorte ein (Schritt 2)."},
       "generate": "Text generieren",
       "regenerate": "Neu generieren",
       "generated": "Der Text wurde erstellt.",
       "drop": "Legen Sie hier eine .txt- oder .md-Datei ab, um ihren Text zu übernehmen.",
       "dropBad": "Hier können nur Textdateien (.txt, .md) abgelegt werden.",
       "editHint": "Sie können jeden Satz anpassen.",
-      "contactTitle": "Text der Kontaktseite",
+      "contactTitle": "Satz auf der letzten Seite",
       "contactLabel": "Satz über Ihren Kontaktdaten",
       "contactReset": "Standardsatz verwenden",
       "contactHint": "Wird auf der letzten Seite angezeigt. Leer lassen für den Standardsatz. Bis zu {max} Zeichen.",
-      "needLocation": "Für die Lagebeschreibung brauchen wir zuerst die Lage-Analyse (Schritt 2).",
+      "needLocation": "Für die Umgebungstipps brauchen wir Orte in der Nähe oder mindestens einen Lieblingsort (Schritt 2).",
       "overwriteTitle": "Eigenen Text überschreiben?",
       "overwriteText": "Sie haben diesen Text bearbeitet. Wenn Sie neu generieren, geht Ihre Fassung verloren.",
       "overwrite": "Überschreiben",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "welcomeTitle": "Begrüßung",
+      "welcomeText": "Die erste Seite, die Gäste lesen. Geschrieben aus Ihren Angaben und Fotos; WLAN-Passwort, Codes und Anreisehinweise gehen dafür nicht an die KI.",
+      "welcome": {
+        "label": "Begrüßung",
+        "placeholder": "Noch kein Text. Lassen Sie ihn generieren oder schreiben Sie selbst."
+      },
+      "locationText": "Geschrieben aus den Orten in der Nähe und Ihren Lieblingsorten."
     },
     "design": {
       "arrange": {
-        "title": "Seitenreihenfolge",
-        "text": "Blenden Sie optionale Seiten aus, sortieren Sie Seiten und die Blöcke einer Seite um oder lassen Sie eine Seite automatisch neu anordnen. Farben, Schrift und Gestaltung des Dokuments bleiben erhalten. Das Titelblatt bleibt vorn, der Kontakt hinten.",
         "up": "Nach oben",
         "down": "Nach unten",
         "hide": "Seite ausblenden",
@@ -726,39 +713,37 @@
         "layoutDefault": "Wie das Dokument",
         "blocks": {
           "photo": "Foto",
-          "price": "Preis",
-          "stats": "Kennzahlen",
-          "facts": "Eckdaten",
+          "stats": "Auf einen Blick",
+          "facts": "Das Wichtigste",
           "lead": "Einleitung",
           "body": "Text",
-          "features": "Ausstattung",
-          "details": "Details",
+          "features": "Hausregeln",
+          "details": "Gut zu wissen",
           "map": "Karte",
           "groups": "Orte in der Nähe",
-          "energy": "Energieausweis",
-          "commission": "Provision",
-          "legal": "Rechtliche Hinweise",
-          "imprint": "Impressum"
+          "wifi": "WLAN",
+          "checkin": "Check-in",
+          "checkout": "Check-out",
+          "picks": "Lieblingsorte"
         },
         "resetOrder": "Ursprüngliche Reihenfolge",
         "kinds": {
           "cover": "Titelblatt",
-          "facts": "Eckdaten",
-          "description": "Beschreibung",
-          "features": "Ausstattung",
+          "facts": "Das Wichtigste",
+          "description": "Willkommen",
+          "features": "Hausregeln",
           "gallery": "Galerie",
           "floorplan": "Grundriss",
-          "location": "Lage",
-          "legal": "Rechtliche Hinweise",
-          "contact": "Kontakt",
+          "location": "Umgebung",
+          "contact": "Gastgeber & Notfall",
           "statement": "Leitsatz",
           "photo": "Foto",
-          "opener": "Kapitelauftakt"
+          "opener": "Kapitelauftakt",
+          "arrival": "Anreise & Abreise",
+          "picks": "Lieblingsorte"
         }
       },
       "tweaks": {
-        "title": "Farben und Schriften",
-        "text": "Passen Sie das generierte Design an. Kontrast und Schriftkombination werden automatisch geprüft, damit die Broschüre lesbar bleibt.",
         "colors": {
           "accent": "Akzent",
           "ink": "Text",
@@ -770,13 +755,6 @@
         "body": "Schrift für Fließtext",
         "bodyHint": "Angezeigt werden nur Schriften, die zur Überschrift passen.",
         "reset": "Zurück zum generierten Design",
-        "groups": {
-          "colors": "Farben",
-          "type": "Schrift",
-          "frame": "Seitenlayout",
-          "families": "Seitenfamilien",
-          "cover": "Titelblatt"
-        },
         "fields": {
           "type_scale": "Überschriftengröße",
           "type_body": "Textgröße (pt)",
@@ -798,10 +776,10 @@
           "frame_background": "Seitenhintergrund",
           "pages_compose": "Seitenfamilie",
           "pages_rhythm": "Rhythmus",
-          "pages_facts": "Eckdaten",
-          "pages_features": "Ausstattung",
+          "pages_facts": "Das Wichtigste",
+          "pages_features": "Hausregeln",
           "pages_gallery": "Galerie",
-          "cover_mark": "Logo / Firmenname auf dem Titelblatt zeigen",
+          "cover_mark": "Logo / Name auf dem Titelblatt zeigen",
           "cover_variant": "Titelblatt-Layout",
           "cover_tone": "Farbe des Titelblatts",
           "cover_align": "Ausrichtung"
@@ -900,75 +878,35 @@
         }
       },
       "groups": {
-        "colors": { "title": "Farben", "hint": "Die fünf Farben des Exposés" },
+        "colors": { "title": "Farben", "hint": "Die fünf Farben der Gästemappe" },
         "type": { "title": "Schriften", "hint": "Schriftarten, Größen und Abstände" },
         "frame": { "title": "Allgemeines Layout", "hint": "Ränder, Ecken, Kopf- und Fußzeile" },
-        "families": { "title": "Seiteninhalt", "hint": "Anordnung von Fotos, Eckdaten, Ausstattung und Galerie" },
+        "families": { "title": "Seiteninhalt", "hint": "Anordnung von Fotos, dem Wichtigsten, Hausregeln und Galerie" },
         "cover": { "title": "Titelblatt", "hint": "Aufbau und Farbe der ersten Seite" },
         "order": { "title": "Seitenreihenfolge", "hint": "Seiten und ihre Blöcke umsortieren oder ausblenden" },
-        "branding": { "title": "Logo und Kontakt", "hint": "Ihre Logos und die Kontaktdaten im Exposé" },
-        "house": { "title": "Hausstil", "hint": "Neue Exposés mit diesem Aussehen beginnen" }
+        "branding": { "title": "Logo und Kontakt", "hint": "Ihre Logos und Ihre Kontaktdaten in der Gästemappe" },
+        "house": { "title": "Hausstil", "hint": "Neue Gästemappen mit diesem Aussehen beginnen" }
       },
-      "designFonts": "Schrift: {heading} + {body}",
-      "layoutTitle": "Layout-Stil",
-      "layoutText": "Passend zu Ihrem Objekt schlagen wir einen Stil vor. Sie können jederzeit wechseln.",
-      "suggested": "Empfohlen",
-      "suggestionNote": "Für dieses Objekt empfehlen wir „{style}“.",
-      "applySuggestion": "Übernehmen",
       "layouts": {
-        "minimal": { "name": "Minimalistisch", "text": "Viel Weißraum, klare Linien, ruhige Typografie." },
-        "elegant": { "name": "Elegant", "text": "Serifen-Überschriften, zentrierte Titelseite, feine Details." },
-        "luxury": { "name": "Hochwertig", "text": "Dunkle Flächen, Vollbild-Titelfoto, goldene Akzente." },
-        "modern": { "name": "Modern", "text": "Farbblöcke, kräftige Typografie, auffälliger Preis." }
+        "minimal": { "name": "Minimalistisch" },
+        "elegant": { "name": "Elegant" },
+        "luxury": { "name": "Hochwertig" },
+        "modern": { "name": "Modern" }
       },
-      "colorsTitle": "Farben",
-      "colors": {
-        "mode": "Art der Farbwahl",
-        "preset": "Fertige Palette",
-        "brand": "Aus Brand Color",
-        "custom": "Einzeln festlegen",
-        "brandColor": "Brand Color",
-        "brandHint": "Aus Ihrer Farbe erzeugen wir automatisch eine passende Palette.",
-        "presets": {
-          "graphite": "Graphit",
-          "forest": "Wald",
-          "navy": "Marine",
-          "bordeaux": "Bordeaux",
-          "stone": "Stein",
-          "azure": "Azur"
-        },
-        "keys": {
-          "primary": "Hauptfarbe",
-          "secondary": "Zweitfarbe",
-          "accent": "Akzent",
-          "background": "Hintergrund",
-          "text": "Text"
-        }
-      },
-      "fontsTitle": "Schrift",
-      "fontsText": "Ausgewählte, seriöse Schriftkombinationen aus Überschrift und Fließtext.",
-      "fonts": {
-        "label": "Schriftkombination",
-        "sampleHeading": "Helle Altbauwohnung",
-        "sampleBody": "Ä Ö Ü ß ñ ¿ ¡ – Die Wohnung liegt zentral und ruhig."
-      },
-      "brandingTitle": "Branding und Kontakt",
       "branding": {
         "logo": "Logo",
-        "logoHint": "Erscheint auf dem Titelblatt und der Kontaktseite. Es stammt aus Ihrem Profil.",
+        "logoHint": "Erscheint auf dem Titelblatt und der Gastgeberseite. Es stammt aus Ihrem Profil.",
         "footerLogo": "Logo für die Fußzeile (optional)",
-        "footerLogoHint": "Nur für dieses Exposé: erscheint in der Fußzeile jeder Innenseite. Ohne eigenes Logo wird dort ebenfalls Ihr Profil-Logo verwendet.",
+        "footerLogoHint": "Nur für diese Gästemappe: erscheint in der Fußzeile jeder Innenseite. Ohne eigenes Logo wird dort ebenfalls Ihr Profil-Logo verwendet.",
         "footerLogoRemove": "Fußzeilen-Logo entfernen",
-        "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Exposés.",
+        "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Gästemappen.",
         "toProfile": "Zum Profil"
       },
-      "houseStyleTitle": "Hausstil",
-      "houseStyleText": "Speichern Sie Layout, Farben und Schrift. Neue Exposés starten dann mit diesem Stil.",
       "saveHouseStyle": "Als Hausstil speichern",
       "houseStyleSaved": "Hausstil gespeichert."
     },
     "review": {
-      "previewTitle": "Ihr Exposé",
+      "previewTitle": "Ihre Gästemappe",
       "previewText": "Alle Seiten in der Vorschau. Bis zur Zahlung trägt die Vorschau ein Wasserzeichen; danach nicht mehr.",
       "previewTextPaid": "Alle Seiten in der Vorschau, ohne Wasserzeichen.",
       "complete": {
@@ -978,219 +916,330 @@
         "goToStep": "Zu Schritt {n}",
         "hints": {
           "cover": "Es ist noch kein Foto hinterlegt.",
-          "location": "Die Lage wurde noch nicht analysiert.",
-          "objectText": "Die Objektbeschreibung fehlt noch.",
-          "locationText": "Die Lagebeschreibung fehlt noch."
+          "location": "Die Umgebung wurde noch nicht gesucht.",
+          "locationText": "Die Umgebungstipps fehlen noch.",
+          "welcomeText": "Die Begrüßung fehlt noch.",
+          "wifi": "Noch keine WLAN-Daten.",
+          "favourites": "Sie haben noch keine Lieblingsorte eingetragen."
         }
       },
       "buy": {
-        "title": "Exposé kaufen",
+        "title": "Gästemappe kaufen",
         "net": "netto",
         "vat": "zzgl. {vat} % MwSt. ({gross} brutto)",
         "quotaTitle": "Abo-Kontingent nutzen",
-        "quotaText": "Es werden 1 von {left} verbleibenden Exposés (von {total}) verbraucht.",
+        "quotaText": "Es wird 1 von {left} verbleibenden Gästemappen (von {total}) verbraucht.",
         "useQuota": "Kontingent nutzen",
         "pay": "Jetzt bezahlen",
         "blocked": "Bitte ergänzen Sie zuerst die fehlenden Pflichtangaben.",
         "watermarkNote": "Nach der Zahlung verschwindet das Wasserzeichen: in der Vorschau und im PDF.",
         "lockWarningTitle": "Danach nicht mehr bearbeitbar",
-        "lockWarningText": "Mit dem ersten Download ist das Exposé abgeschlossen. Danach können Sie es nicht mehr ändern. Prüfen Sie jetzt alle Seiten.",
-        "paid": "Bezahlt. Sie können das Exposé jetzt herunterladen.",
+        "lockWarningText": "Mit dem ersten Download ist die Gästemappe abgeschlossen. Danach können Sie sie nicht mehr ändern. Prüfen Sie jetzt alle Seiten.",
+        "paid": "Bezahlt. Sie können die Gästemappe jetzt herunterladen.",
         "paidToast": "Zahlung erfolgreich.",
         "cancelledToast": "Die Zahlung wurde abgebrochen.",
-        "quotaUsed": "Ein Exposé aus Ihrem Kontingent wurde verbraucht.",
-        "freeTitle": "Ihr erstes Exposé ist kostenlos",
-        "freeText": "Dieses Exposé schenken wir Ihnen. Danach kostet jedes Exposé 30 € netto, oder Sie wählen ein Abo.",
-        "useFree": "Kostenloses Exposé einlösen",
-        "freeUsed": "Kostenloses Exposé eingelöst. Sie können es jetzt herunterladen.",
+        "quotaUsed": "Eine Gästemappe aus Ihrem Kontingent wurde verbraucht.",
+        "freeTitle": "Ihre erste Gästemappe ist kostenlos",
+        "freeText": "Diese Gästemappe schenken wir Ihnen. Danach kostet jede Mappe 30 € netto, oder Sie wählen ein Abo.",
+        "useFree": "Kostenlose Gästemappe einlösen",
+        "freeUsed": "Kostenlose Gästemappe eingelöst. Sie können sie jetzt herunterladen.",
         "lockedTitle": "Gesperrt",
-        "lockedText": "Dieses Exposé wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können es beliebig oft erneut herunterladen.",
+        "lockedText": "Diese Gästemappe wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können sie beliebig oft erneut herunterladen.",
         "duplicate": "Als neuen Entwurf duplizieren",
         "duplicated": "Kopie als neuer Entwurf angelegt.",
-        "duplicateHint": "Das Duplikat zählt als neues Exposé (neuer Kauf bzw. Kontingent)."
+        "duplicateHint": "Das Duplikat zählt als neue Gästemappe (neuer Kauf bzw. Kontingent)."
       }
     }
   },
   "landing": {
     "hero": {
-      "eyebrow": "Für Immobilienmakler",
-      "title": "Aus Ihren Eckdaten wird in 10 Minuten ein Immobilien-Exposé, das verkauft.",
-      "subtitle": "Immobilien-Exposé erstellen ohne Layout-Arbeit: Laden Sie einfach Ihre PDF mit den Objektdaten hoch. %brand% liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
-      "ctaPrimary": "Jetzt Exposé erstellen",
+      "eyebrow": "Für Gastgeber von Ferienunterkünften",
+      "title": "Eine Gästemappe, die Ihre Gäste wirklich lesen. Fertig in Minuten.",
+      "subtitle": "Übernehmen Sie Ihre Hausinfo als PDF oder füllen Sie ein kurzes Formular aus. %brand% sucht, was in der Nähe ist, schreibt Begrüßung und Umgebungstipps und gestaltet eine druckfertige PDF mit WLAN-QR-Code. Sie sehen jede Seite live.",
+      "ctaPrimary": "Jetzt Gästemappe erstellen",
       "ctaSecondary": "Beispiele ansehen",
       "ctaSecondaryShort": "Beispiele",
-      "micro1": "Erstes Exposé inkl. PDF kostenlos",
+      "micro1": "Erste Gästemappe inkl. PDF kostenlos",
       "micro2": "Keine Kreditkarte nötig",
       "micro3": "Sie zahlen erst, wenn Ihnen das Ergebnis gefällt",
-      "stageLabel": "Aus einer Daten-PDF wird ein gestaltetes Exposé",
-      "pdfName": "Objektdaten.pdf",
+      "stageLabel": "Aus einer Hausinfo wird eine gestaltete Gästemappe",
+      "pdfName": "Hausinfo.pdf",
       "pdfStatus": "Wird ausgelesen …",
       "live": "Live-Vorschau"
     },
     "problem": {
       "eyebrow": "Kennen Sie das?",
-      "title": "Ein gutes Exposé kostet Sie Stunden, die Sie lieber mit Kunden verbringen würden.",
+      "title": "Bei jedem Aufenthalt dieselben Fragen: Wie lautet das WLAN-Passwort, wo kann ich parken, wo ist die nächste Apotheke?",
       "p1": {
-        "title": "Stunden in Word und InDesign",
-        "text": "Texte formulieren, Bilder einpassen, Layout zurechtschieben. Pro Objekt geht schnell viel Zeit verloren."
+        "title": "Nachrichten um 23 Uhr",
+        "text": "Gäste schreiben wegen WLAN, Schlüsselkasten oder Heizung, oft gerade dann, wenn Sie beschäftigt sind oder schlafen."
       },
       "p2": {
-        "title": "Teure Agenturen, lange Wartezeiten",
-        "text": "Ein professionell gestaltetes Exposé von der Agentur kostet Geld und braucht Zeit. Bis dahin ist das Objekt nicht online."
+        "title": "Eine Mappe, die keiner aufschlägt",
+        "text": "Ein ausgedrucktes Word-Dokument mit alten Tipps und einem unscharfen Foto vom Router lädt niemanden zum Lesen ein."
       },
       "p3": {
-        "title": "Exposés, die aussehen wie alle anderen",
-        "text": "Standard-Vorlagen aus der Maklersoftware machen Ihr Objekt austauschbar und Ihre Marke unsichtbar."
+        "title": "Tipps überall verstreut",
+        "text": "Ihre besten Empfehlungen stecken in alten Chats, Notizen und Ihrem Kopf, und Sie tippen sie für jeden Gast neu."
       },
-      "bridge": "Dabei ist das Exposé oft der erste Eindruck, den ein Käufer von Ihnen und Ihrem Objekt bekommt."
+      "bridge": "Eine klare Gästemappe beantwortet diese Fragen, bevor sie gestellt werden, und ist das Erste, was Ihre Gäste in den Händen halten."
     },
     "beforeAfter": {
-      "title": "Von der Datenliste zum Verkaufsdokument.",
+      "title": "Von der Notiz zur Gästemappe.",
       "before": "Vorher",
       "after": "Nachher",
       "slider": "Regler zwischen Vorher und Nachher",
-      "sheetTitle": "Objektdaten",
-      "caption": "Dieselben Daten. Ein fertiges Exposé.",
+      "sheetTitle": "Hausinfo",
+      "caption": "Dieselben Angaben. Eine fertige Gästemappe.",
       "rows": {
-        "r1": { "k": "Objekt", "v": "3-Zimmer-Wohnung" },
-        "r2": { "k": "Fläche", "v": "94,5 m²" },
-        "r3": { "k": "Preis", "v": "489.000 €" },
-        "r4": { "k": "Baujahr", "v": "1998" },
-        "r5": { "k": "Etage", "v": "3. OG" },
-        "r6": { "k": "Energieklasse", "v": "C" }
+        "r1": {
+          "k": "WLAN",
+          "v": "Stadtpark-Gast · sonnenbalkon24"
+        },
+        "r2": {
+          "k": "Check-in",
+          "v": "15:00–22:00"
+        },
+        "r3": {
+          "k": "Check-out",
+          "v": "bis 11:00"
+        },
+        "r4": {
+          "k": "Schlüssel",
+          "v": "Schlüsselkasten rechts neben der Tür"
+        },
+        "r5": {
+          "k": "Parken",
+          "v": "Seitenstraße, kostenlos"
+        },
+        "r6": {
+          "k": "Müll",
+          "v": "Tonnen im Hof"
+        }
       }
     },
     "how": {
       "eyebrow": "So funktioniert's",
       "title": "Drei Schritte. Kein Design-Wissen nötig.",
       "s1": {
-        "title": "PDF hochladen",
-        "text": "Laden Sie Ihre Objektdaten hoch. Wir lesen Preis, Fläche, Zimmer, Energieausweis und alles Weitere automatisch aus. Fehlendes ergänzen Sie mit wenigen Klicks."
+        "title": "Übernehmen oder ausfüllen",
+        "text": "Laden Sie Ihre Hausinfo als PDF hoch, fügen Sie den Link zu Ihrem Inserat ein oder nutzen Sie das Formular: Anreise, WLAN, Parken, Hausregeln und was Gäste wissen sollten. Übernommene Werte sind zum Prüfen markiert."
       },
       "s2": {
-        "title": "Anpassen & live ansehen",
-        "text": "Bilder hinzufügen, Stil wählen, Farben und Logo festlegen. Die Lage wird automatisch analysiert, die Texte schreibt die KI. Jede Änderung sehen Sie sofort in der Vorschau."
+        "title": "Prüfen & live ansehen",
+        "text": "Fügen Sie Fotos und Ihre Lieblingsorte hinzu. Wir suchen in der Umgebung nach Einkauf, Restaurants, Nahverkehr, Apotheken und Sehenswertem, die KI schreibt Begrüßung und Umgebungstipps. Jede Änderung sehen Sie sofort in der Vorschau."
       },
       "s3": {
         "title": "Herunterladen",
-        "text": "Gefällt Ihnen das Ergebnis? Dann laden Sie Ihr Exposé als druckfertige PDF herunter."
+        "text": "Gefällt Ihnen das Ergebnis? Dann laden Sie eine druckfertige A4-PDF herunter, zum Auslegen in der Unterkunft oder zum Verschicken vor der Anreise."
       },
-      "cta": "Jetzt Exposé erstellen",
-      "micro": "Der erste Entwurf ist kostenlos."
+      "cta": "Jetzt Gästemappe erstellen",
+      "micro": "Die erste Gästemappe ist kostenlos."
     },
     "features": {
       "eyebrow": "Funktionen",
-      "title": "Alles, was ein starkes Exposé braucht. Automatisch.",
+      "title": "Alles, was eine gute Gästemappe braucht. Automatisch.",
       "read": {
-        "title": "Automatisches Auslesen",
-        "headline": "Schluss mit Abtippen.",
-        "text": "Unsere KI liest Ihre PDF und füllt alle Felder vor. Pflichtangaben, die fehlen, werden markiert, damit nichts vergessen wird."
+        "title": "Übernahme",
+        "headline": "Starten Sie mit dem, was Sie schon haben.",
+        "text": "Laden Sie Ihre Hausinfo oder Ihren Begrüßungsbrief als PDF hoch, und das Formular füllt sich. Inserat-Links funktionieren bei vielen Seiten; Airbnb blockiert den automatischen Abruf, dort sind PDF oder Formular der verlässliche Weg. Übernommene Werte sind zum Prüfen markiert."
       },
       "location": {
-        "title": "Lageanalyse mit Karte",
-        "headline": "Die Lage verkauft. Wir zeigen sie.",
-        "text": "Geben Sie die Adresse ein. Wir finden Supermärkte, Schulen, Bahnhöfe, Ärzte, Fitnessstudios und Parks in der Umgebung und zeigen sie auf einer übersichtlichen Karte im Exposé. Auf Wunsch ohne genaue Adresse."
+        "title": "Umgebung mit Karte",
+        "headline": "Was in der Nähe ist, auf einer Seite.",
+        "text": "Geben Sie die Adresse ein. Wir finden Einkauf, Restaurants, Nahverkehr, Apotheken, Sehenswertes, Parks und Bars in der Nähe und zeigen sie auf einer übersichtlichen Karte in der Mappe. Auf Wunsch ohne genaue Adresse."
       },
       "texts": {
         "title": "Texte",
-        "headline": "Objektbeschreibung auf Knopfdruck.",
-        "text": "Die KI schreibt eine ansprechende Objekt- und Lagebeschreibung auf Basis Ihrer Daten. Sie können jeden Satz anpassen oder neu generieren lassen."
+        "headline": "Begrüßung und Umgebungstipps, für Sie formuliert.",
+        "text": "Die KI schreibt eine herzliche Begrüßung und Tipps für die Umgebung aus Ihren Angaben, den Orten in der Nähe und Ihren Lieblingsorten. Sie können jeden Satz anpassen oder neu schreiben lassen. Ihr WLAN-Passwort und Türcodes sieht die KI dabei nie."
       },
       "brand": {
-        "title": "Branding",
-        "headline": "Jedes Exposé unverwechselbar Ihres.",
-        "text": "Logo, Markenfarbe und Schrift einmal festlegen, und alle künftigen Exposés sehen einheitlich aus. Wählen Sie aus Stilen wie Minimalistisch, Elegant oder Hochwertig. Wir schlagen Ihnen den passenden Stil zu Ihrem Objekt vor."
+        "title": "Design",
+        "headline": "Jede Mappe mit eigenem Design.",
+        "text": "Jede Gästemappe bekommt ein eigens erzeugtes Design: Farben, Schriften und Seitenaufbau. Passen Sie es nach Geschmack an, fügen Sie Ihr Logo hinzu und speichern Sie einen Hausstil für alle Ihre Unterkünfte."
       },
-      "live": {
-        "title": "Live-Vorschau",
-        "headline": "Sie sehen, was Sie bekommen.",
-        "text": "Jede Eingabe erscheint sofort in der Vorschau. Keine Überraschungen beim Download."
+      "wifi": {
+        "title": "Das Wichtigste",
+        "headline": "Mit einem Scan im WLAN.",
+        "text": "Das WLAN bekommt einen QR-Code: Gäste halten die Handykamera darauf und sind verbunden. Check-in und Check-out, Parken und die Notrufnummer stehen gleich dabei."
       },
-      "law": {
-        "title": "Pflichtangaben",
-        "headline": "Pflichtangaben inklusive.",
-        "text": "Energieausweis-Angaben und Provisionshinweise je nach Region sind fest eingebaut. Das Tool erinnert Sie, wenn etwas fehlt."
+      "rules": {
+        "title": "Hausregeln & Tipps",
+        "headline": "Regeln und Tipps, die Gäste finden.",
+        "text": "Wählen Sie die üblichen Hausregeln oder schreiben Sie eigene, ergänzen Sie, was Gäste immer fragen, und bis zu 10 eigene Lieblingsorte, jeweils mit Ihrem persönlichen Tipp."
       },
       "demo": {
-        "pdf": "Objektdaten.pdf",
+        "pdf": "Hausinfo.pdf",
         "missing": "Fehlt",
-        "open": "Offen",
-        "ok": "Ok",
-        "f1": { "k": "Preis", "v": "489.000 €" },
-        "f2": { "k": "Fläche", "v": "94,5 m²" },
-        "f3": { "k": "Zimmer", "v": "3" },
-        "f4": { "k": "Energieklasse", "v": "–" },
-        "l1": { "k": "U-Bahn", "v": "450 m" },
-        "l2": { "k": "Supermarkt", "v": "220 m" },
-        "l3": { "k": "Grundschule", "v": "640 m" },
-        "l4": { "k": "Stadtpark", "v": "700 m" },
-        "sampleText": "Diese helle 3-Zimmer-Wohnung überzeugt durch ihren durchdachten Grundriss und große Fensterflächen, die viel Tageslicht in die Räume bringen.",
-        "c1": "Energieausweis-Angaben",
-        "c2": "Provisionshinweis",
-        "c3": "Energieeffizienzklasse"
+        "f1": {
+          "k": "Check-in",
+          "v": "15:00"
+        },
+        "f2": {
+          "k": "Check-out",
+          "v": "11:00"
+        },
+        "f3": {
+          "k": "WLAN",
+          "v": "Stadtpark-Gast"
+        },
+        "f4": {
+          "k": "Parken"
+        },
+        "l1": {
+          "k": "Supermarkt",
+          "v": "220 m"
+        },
+        "l2": {
+          "k": "Bushaltestelle",
+          "v": "120 m"
+        },
+        "l3": {
+          "k": "Apotheke",
+          "v": "310 m"
+        },
+        "l4": {
+          "k": "Stadtpark",
+          "v": "700 m"
+        },
+        "sampleText": "Herzlich willkommen in der Altbauwohnung am Stadtpark! Wir freuen uns, dass Sie Ihre Tage in München bei uns verbringen. Alles Wichtige für Ihre Ankunft finden Sie auf den nächsten Seiten.",
+        "r1": "Nichtraucher-Unterkunft",
+        "r2": "Nachtruhe ab 22 Uhr",
+        "r3": "Bitte Müll trennen"
       }
     },
     "styles": {
-      "eyebrow": "Stile",
+      "eyebrow": "Designs",
       "title": "Finden Sie Ihren Stil.",
-      "lead": "Jedes Exposé bekommt sein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihre Immobilie zusammengestellt.",
-      "sampleNote": "Musterobjekt mit Beispieldaten.",
+      "lead": "Jede Gästemappe bekommt ihr eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihre Unterkunft zusammengestellt.",
+      "sampleNote": "Musterunterkunft mit Beispieldaten.",
       "cta": "Mit diesem Design starten"
     },
     "compare": {
-      "title": "Was kostet Sie ein Exposé heute?",
+      "title": "Wie entsteht Ihre Gästemappe heute?",
       "criterion": "Kriterium",
-      "diy": "Selbst gemacht",
-      "agency": "Agentur / Grafiker",
+      "diy": "Word / Canva",
+      "template": "Gekaufte Vorlage",
       "rows": {
-        "time": { "label": "Zeitaufwand", "diy": "Hoch", "agency": "Mit Wartezeit", "us": "Wenige Minuten" },
-        "cost": { "label": "Kosten", "diy": "Ihre Arbeitszeit", "agency": "Je nach Auftrag", "us": "Ab 30 € netto" },
-        "design": { "label": "Professionelles Design", "diy": "Je nach Talent", "agency": "Ja", "us": "Ja" },
-        "location": { "label": "Lageanalyse mit Karte", "diy": "Manuell", "agency": "Meist extra", "us": "Inklusive" },
-        "texts": { "label": "Texte", "diy": "Selbst schreiben", "agency": "Teilweise", "us": "KI-generiert, editierbar" },
-        "brand": { "label": "Ihr Branding", "diy": "Aufwendig", "agency": "Ja", "us": "Hausstil speichern" },
-        "changes": { "label": "Änderungen", "diy": "Jederzeit, aber mühsam", "agency": "Kostenpflichtig", "us": "Bis zum Download beliebig oft" }
+        "time": {
+          "label": "Zeitaufwand",
+          "diy": "Hoch",
+          "template": "Mittel",
+          "us": "Wenige Minuten"
+        },
+        "cost": {
+          "label": "Kosten",
+          "diy": "Ihre Arbeitszeit",
+          "template": "Vorlage plus Ihre Zeit",
+          "us": "Erste Mappe kostenlos, dann 30 € netto"
+        },
+        "design": {
+          "label": "Design",
+          "diy": "Je nach Talent",
+          "template": "Dieselbe wie bei anderen Käufern",
+          "us": "Eigenes Design je Mappe"
+        },
+        "location": {
+          "label": "Karte mit Orten in der Nähe",
+          "diy": "Von Hand",
+          "template": "Von Hand",
+          "us": "Inklusive"
+        },
+        "texts": {
+          "label": "Begrüßung & Umgebungstipps",
+          "diy": "Selbst schreiben",
+          "template": "Selbst schreiben",
+          "us": "KI-generiert, editierbar"
+        },
+        "wifi": {
+          "label": "WLAN-QR-Code",
+          "diy": "Mit extra Tool",
+          "template": "Mit extra Tool",
+          "us": "Eingebaut"
+        },
+        "changes": {
+          "label": "Änderungen",
+          "diy": "Jederzeit, aber mühsam",
+          "template": "Jederzeit, aber mühsam",
+          "us": "Bis zum Download beliebig oft"
+        }
       }
     },
     "faq": {
       "title": "Häufige Fragen",
       "items": {
-        "pay": { "q": "Muss ich vorher bezahlen?", "a": "Nein. Ihr erstes Exposé ist inklusive PDF-Download kostenlos. Danach erstellen Sie jedes Exposé kostenlos und sehen es vollständig in der Vorschau. Bezahlt wird erst beim Download." },
-        "pdf": { "q": "Welche PDFs kann ich hochladen?", "a": "Jede PDF mit Objektdaten, zum Beispiel Exporte aus Ihrer Maklersoftware. Sie können die Daten auch direkt eintippen." },
-        "wrong": { "q": "Was, wenn Daten falsch erkannt werden?", "a": "Alle Felder sind editierbar. Automatisch erkannte Werte sind markiert, damit Sie sie schnell prüfen können." },
-        "edit": { "q": "Kann ich das Exposé nach dem Kauf noch ändern?", "a": "Bis zum Download können Sie Ihr Exposé beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist es abgeschlossen und nicht mehr änderbar. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an." },
-        "address": { "q": "Muss die genaue Adresse im Exposé stehen?", "a": "Nein. Die Adresse wird für die Lageanalyse genutzt. Im Exposé können Sie sie ausblenden und nur Ort bzw. Stadtteil anzeigen." },
-        "legal": { "q": "Sind die Pflichtangaben enthalten?", "a": "Ja. Energieausweis-Angaben und Provisionsangaben sind je nach Region fester Bestandteil. Das Tool markiert fehlende Pflichtangaben." },
-        "storage": { "q": "Wie lange werden meine Exposés gespeichert?", "a": "Abonnenten: dauerhaft. Endet das Abo, werden Exposés und Dateien einen Monat später gelöscht, vorher erinnern wir Sie per E-Mail. Einzelkäufer: Nach 6 Monaten ohne Anmeldung erinnern wir Sie per E-Mail, einen Monat später wird das Konto gelöscht, sofern Sie sich nicht anmelden." },
-        "cancel": { "q": "Kann ich mein Abo kündigen?", "a": "Ja, jederzeit. Die Kündigung verwalten Sie in Ihrem Konto." },
-        "invoice": { "q": "Gibt es eine Rechnung?", "a": "Ja, jede Zahlung erzeugt automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto." }
+        "pay": {
+          "q": "Muss ich vorher bezahlen?",
+          "a": "Nein. Ihre erste Gästemappe ist inklusive PDF-Download kostenlos. Danach erstellen Sie jede Mappe kostenlos und sehen sie vollständig in der Vorschau. Bezahlt wird erst beim Download."
+        },
+        "pdf": {
+          "q": "Was kann ich übernehmen?",
+          "a": "Jede PDF mit Informationen zu Ihrer Unterkunft: Hausinfo, Begrüßungsbrief oder Ihre Notizen. Bilder aus der PDF werden als Fotos übernommen. Sie können auch den Link zu Ihrem Inserat einfügen; manche Plattformen, darunter Airbnb, blockieren den automatischen Abruf, dort sind PDF oder Formular der verlässliche Weg. Oder Sie tragen einfach alles ins Formular ein."
+        },
+        "wrong": {
+          "q": "Was, wenn etwas falsch erkannt wird?",
+          "a": "Alle Felder sind editierbar. Übernommene Werte sind markiert, damit Sie sie schnell prüfen können."
+        },
+        "secrets": {
+          "q": "Sieht die KI mein WLAN-Passwort und meine Türcodes?",
+          "a": "Nicht beim Schreiben Ihrer Texte. WLAN-Passwort, Anreise- und Abreisehinweise (dort stehen meist Tür- und Schlüsselkasten-Codes) und die Notrufnummer werden weggelassen, bevor Begrüßung und Umgebungstipps geschrieben werden; gedruckt werden sie genau so, wie Sie sie eingeben. Wenn Sie eine PDF oder ein Inserat übernehmen, liest die KI dessen Text einmal, um das Formular zu füllen; E-Mail-Adressen und Telefonnummern werden vorher entfernt. Wenn Sie das nicht möchten, tragen Sie diese Angaben direkt ins Formular ein."
+        },
+        "edit": {
+          "q": "Kann ich die Gästemappe nach dem Kauf noch ändern?",
+          "a": "Bis zum Download können Sie Ihre Mappe beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist sie abgeschlossen und nicht mehr änderbar. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an, etwa für die nächste Saison (sie zählt als neue Gästemappe)."
+        },
+        "address": {
+          "q": "Muss die genaue Adresse in der Mappe stehen?",
+          "a": "Nein. Die Adresse wird genutzt, um Orte in der Nähe zu finden. Sie können sie ausblenden; die Mappe zeigt dann nur den Ort und einen ungefähren Bereich auf der Karte."
+        },
+        "languages": {
+          "q": "In welchen Sprachen kann ich die Mappe erstellen?",
+          "a": "Deutsch, Englisch und Spanisch. Die Sprache der Mappe kann von der Sprache der Oberfläche abweichen. Für Gäste aus mehreren Ländern legen Sie je Sprache eine Kopie an (jede zählt als eigene Gästemappe)."
+        },
+        "print": {
+          "q": "Kann ich die Mappe drucken oder an Gäste schicken?",
+          "a": "Beides. Sie erhalten eine druckfertige A4-PDF: zum Ausdrucken für die Unterkunft oder zum Verschicken vor der Anreise."
+        },
+        "storage": {
+          "q": "Wie lange werden meine Gästemappen gespeichert?",
+          "a": "Abonnenten: dauerhaft. Endet das Abo, werden Mappen und Dateien einen Monat später gelöscht, vorher erinnern wir Sie per E-Mail. Einzelkäufer: Nach 6 Monaten ohne Anmeldung erinnern wir Sie per E-Mail, einen Monat später wird das Konto gelöscht, sofern Sie sich nicht anmelden."
+        },
+        "cancel": {
+          "q": "Kann ich mein Abo kündigen?",
+          "a": "Ja, jederzeit. Die Kündigung verwalten Sie in Ihrem Konto."
+        },
+        "invoice": {
+          "q": "Gibt es eine Rechnung?",
+          "a": "Ja, jede Zahlung erzeugt automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto."
+        }
       }
     },
     "final": {
-      "title": "Ihr nächstes Objekt verdient ein besseres Exposé.",
-      "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie das Ergebnis.",
-      "cta": "Jetzt Exposé erstellen",
-      "micro": "Keine Kreditkarte nötig · Erstes Exposé inkl. PDF kostenlos"
+      "title": "Ihre Gäste verdienen einen besseren Empfang.",
+      "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie Ihre Gästemappe.",
+      "cta": "Jetzt Gästemappe erstellen",
+      "micro": "Keine Kreditkarte nötig · Erste Gästemappe inkl. PDF kostenlos"
     }
   },
   "showcase": {
-    "gallery": { "name": "Galerie", "text": "Stiller Luxus: viel Weißraum, feine Typografie und Fotografie im Mittelpunkt. Mit ganzseitigen Bildseiten getaktet." },
-    "slate": { "name": "Schiefer", "text": "Klar und souverän: deutliche Spalten, kräftige Linien und schmale Schrift. Für Gewerbe- und Anlageobjekte." },
+    "gallery": { "name": "Galerie", "text": "Ruhig und hell: viel Weißraum, feine Typografie und Fotos im Mittelpunkt. Mit ganzseitigen Bildseiten getaktet." },
+    "slate": { "name": "Schiefer", "text": "Klar strukturiert: deutliche Spalten, kräftige Linien und schmale Schrift. Passt zu Stadtwohnungen und modernen Lofts." },
     "editorial": { "name": "Editorial", "text": "Magazin-Anmutung: Zitate, große Ziffern und asymmetrisches Bildspiel mit bewusstem Rhythmus." },
-    "heritage": { "name": "Heritage", "text": "Für Anwesen und Altbauten: Display-Serifen, feine Rahmen und wohldosierter Schmuck." },
+    "heritage": { "name": "Heritage", "text": "Für Landhäuser, Fincas und Altbauten: Display-Serifen, feine Rahmen und wohldosierter Schmuck." },
     "nocturne": { "name": "Nocturne", "text": "Dunkle Seiten, ein warmer Akzent und große Fotografie. Filmisch, mit Kapitelseiten." },
     "graphic": { "name": "Grafisch", "text": "Kräftig und direkt: große Versalien, dicke Linien, versetzte Bilder und ein gesetztes Titelblatt." }
   },
   "examples": {
-    "title": "Beispiel-Exposés",
-    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihr Exposé bekommt ein eigens zusammengestelltes Design.",
-    "sampleNote": "Alle Beispiele zeigen ein Musterobjekt mit erfundenen Beispieldaten.",
+    "title": "Beispiel-Gästemappen",
+    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihre Gästemappe bekommt ein eigens zusammengestelltes Design.",
+    "sampleNote": "Alle Beispiele zeigen eine Musterunterkunft mit erfundenen Beispieldaten.",
     "cta": "Mit diesem Design starten"
   },
   "support": {
     "title": "Support",
     "subtitle": "Fragen, Probleme oder Feedback? Schreiben Sie uns. Wir antworten per E-Mail.",
-    "metaDescription": "Kontakt zum Support von %brand%: Fragen zu Exposés, Abrechnung und Technik.",
+    "metaDescription": "Kontakt zum Support von %brand%: Fragen zu Gästemappen, Abrechnung und Technik.",
     "name": "Name",
     "email": "E-Mail",
     "topic": "Thema",
@@ -1212,7 +1261,7 @@
   },
   "footer": {
     "support": "Support & Kontakt",
-    "tagline": "Professionelle Immobilien-Exposés in Minuten.",
+    "tagline": "Gästemappen für Ferienunterkünfte, fertig in Minuten.",
     "product": "Produkt",
     "features": "Funktionen",
     "legal": "Rechtliches",

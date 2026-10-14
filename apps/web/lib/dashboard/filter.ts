@@ -1,13 +1,12 @@
-import type { ExposeStatus, ExposeSummary, MarketingType, RegionCode } from "../types";
+import type { ExposeStatus, ExposeSummary, RegionCode } from "../types";
 
 export type SortKey = "updated" | "newest" | "oldest" | "title";
 
 export interface ExposeFilters {
-  /** Free text: matches the title, the city and the property type label. */
+  /** Free text: matches the title, the city and the rental type label. */
   query: string;
   status: ExposeStatus | "";
   propertyType: string;
-  marketing: MarketingType | "";
   city: string;
   region: RegionCode | "";
   /** Inclusive creation date range, "YYYY-MM-DD" (empty = open). */
@@ -20,7 +19,6 @@ export const EMPTY_FILTERS: ExposeFilters = {
   query: "",
   status: "",
   propertyType: "",
-  marketing: "",
   city: "",
   region: "",
   createdFrom: "",
@@ -30,7 +28,7 @@ export const EMPTY_FILTERS: ExposeFilters = {
 
 /** Number of narrowing filters in use (sorting does not count). */
 export function activeFilterCount(f: ExposeFilters): number {
-  return [f.query.trim(), f.status, f.propertyType, f.marketing, f.city, f.region, f.createdFrom, f.createdTo].filter(
+  return [f.query.trim(), f.status, f.propertyType, f.city, f.region, f.createdFrom, f.createdTo].filter(
     Boolean,
   ).length;
 }
@@ -47,7 +45,7 @@ function dayEnd(day: string): number {
   return new Date(y, m - 1, d, 23, 59, 59, 999).getTime();
 }
 
-/** `propertyLabel` maps a property type code to its translated name, so the text search finds "Apartment". */
+/** `propertyLabel` maps a rental type code to its translated name, so the text search finds "Apartment". */
 export function filterExposes(
   list: ExposeSummary[],
   f: ExposeFilters,
@@ -59,7 +57,6 @@ export function filterExposes(
   const out = list.filter((e) => {
     if (f.status && e.status !== f.status) return false;
     if (f.propertyType && e.property_type !== f.propertyType) return false;
-    if (f.marketing && e.marketing_type !== f.marketing) return false;
     if (f.city && norm(e.city) !== norm(f.city)) return false;
     if (f.region && e.region !== f.region) return false;
     const created = new Date(e.created_at).getTime();

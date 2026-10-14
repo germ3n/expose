@@ -10,7 +10,7 @@ import { SelectField, type SelectOption } from "@/components/common/SelectField"
 import { EMPTY_FILTERS, activeFilterCount, type ExposeFilters, type SortKey } from "@/lib/dashboard/filter";
 import { optionLabel, PROPERTY_TYPES } from "@/lib/expose/strings";
 import { useExposeStrings } from "@/lib/use-expose-strings";
-import type { ExposeStatus, MarketingType, RegionCode } from "@/lib/types";
+import type { ExposeStatus, RegionCode } from "@/lib/types";
 
 const ALL = "__all__";
 const SORTS: SortKey[] = ["updated", "newest", "oldest", "title"];
@@ -102,14 +102,6 @@ export function DashboardFilters({
               value={value.propertyType || ALL}
               onChange={(v) => set("propertyType", pick(v))}
               options={[all(t("allTypes")), ...types.map((p) => ({ value: p, label: optionLabel(tx, "propertyTypes", p) }))]}
-            />
-          </Field>
-          <Field id="dash-marketing" label={t("marketing")}>
-            <SelectField
-              id="dash-marketing"
-              value={value.marketing || ALL}
-              onChange={(v) => set("marketing", pick(v) as MarketingType | "")}
-              options={[all(t("allMarketing")), { value: "sale", label: t("sale") }, { value: "rent", label: t("rent") }]}
             />
           </Field>
           <Field id="dash-city" label={t("city")}>

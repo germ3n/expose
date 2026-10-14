@@ -2,7 +2,7 @@
 extraction as the PDF import, and optionally take over its photos.
 
 Deliberately a plain, honest HTTP client: it identifies itself, sends no cookies, and does not try to get around
-bot protection. Portals that block automated access (ImmoScout24 usually does) end in `import_blocked`, and the
+bot protection. Platforms that block automated access (Airbnb often does) end in `import_blocked`, and the
 user is pointed to the PDF import instead.
 
 The URL comes from a user, so every hop is checked against private/internal addresses and the connection is
@@ -28,7 +28,7 @@ from app.models import Expose, Job, User
 from app.repositories import exposes as repo
 from app.repositories import users as users_repo
 from app.services import exposes as expose_service
-from app.services import extraction, jobs, prompts, regions
+from app.services import extraction, jobs, prompts
 from app.services import files as files_service
 from app.services.redact import redact
 
@@ -49,7 +49,7 @@ _NOT_PHOTOS = re.compile(r"logo|icon|sprite|avatar|placeholder|badge|flag|pixel|
 
 def user_agent() -> str:
     s = get_settings()
-    return f"expose-ai-importer/1.0 (+https://{s.app_domain}; listing import requested by the listing's owner)"
+    return f"{s.app_domain.split('.')[0]}-importer/1.0 (+https://{s.app_domain}; listing import requested by the listing's owner)"
 
 
 # ---- safe fetching -------------------------------------------------------------------------------------
@@ -283,8 +283,7 @@ def run(db: Session, job: Job) -> None:
     if ctype and "html" not in ctype:
         raise ApiError(422, "import_empty")
     text, image_urls = read_page(body.decode("utf-8", errors="replace"), final_url)
-    cfg = regions.get_region(e.region)
-    system = prompts.render("extract_web", currency=cfg.currency, area_unit=cfg.area_unit)
+    system = prompts.render("extract_web")
     result = get_integrations().ai.extract(system=system, text=redact(text))
     flat, inferred = extraction.extracted_to_flat(result, e.region)
     if not flat:

@@ -79,7 +79,7 @@ describe("budget", () => {
 
   it("long descriptions are split over pages sized from the design", () => {
     const e = sampleExpose({ language: "de" }, "elegant");
-    e.texts = { object: Array.from({ length: 30 }, () => "Ein langer Absatz mit viel Text über das Objekt, seine Lage und die Ausstattung.").join("\n\n"), location: null };
+    e.texts = { welcome: Array.from({ length: 30 }, () => "Ein langer Absatz mit viel Text über das Objekt, seine Lage und die Ausstattung.").join("\n\n"), location: null };
     e.style = { ...e.style, design: spec };
     const m = buildExposeModel(e, { brand: DEMO_BRAND });
     expect(m.pages.filter((p) => p.kind === "description").length).toBeGreaterThan(1);
@@ -119,7 +119,7 @@ describe("page sequence of generated designs", () => {
   it("the statement never repeats the lead sentence of the description", () => {
     const m = withRhythm("paced");
     const statement = m.pages.find((p) => p.kind === "statement");
-    const first = (m.objectText ?? "").split(/\n+/)[0];
+    const first = (m.welcomeText ?? "").split(/\n+/)[0];
     expect(statement && "text" in statement && first.startsWith(statement.text.replace(/…$/, ""))).toBe(false);
   });
 });

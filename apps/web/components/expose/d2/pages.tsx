@@ -2,15 +2,14 @@ import type { CSSProperties } from "react";
 import type { ExposeFile } from "@/lib/types";
 import type { ExposeModel } from "@/lib/expose/model";
 import { CATEGORY_COLOR_VAR } from "@/lib/categories";
+import { qrPath } from "@/lib/expose/wifi";
 import { Heading } from "../Heading";
 import { Photo } from "../Photo";
-import { PriceBlock } from "../PriceBlock";
 import { BrokerMark } from "../BrokerMark";
-import { EnergyScale } from "../EnergyScale";
 import { ExposeMap } from "../ExposeMap";
 import { Frame } from "./Frame";
 import { ContentPage, FactList, Ph, Stats } from "./parts";
-import { leadAndBody, lengthClass, pageDesign, pickPhoto, pickStats } from "./helpers";
+import { leadAndBody, lengthClass, pageDesign, pickPhoto } from "./helpers";
 import { budgetOf, descriptionCapacity, factsNeed, featuresNeed, headingWidth, leadScale, mapHeight, sparseFeatures } from "@/lib/expose/budget";
 
 interface Common {
@@ -44,7 +43,7 @@ export function Cover({ model, pageNo, total, watermark }: Common) {
         <div className="x2-c-text">
           <div className="x2-c-top">
             <span className="x2-c-eyebrow" data-b="eyebrow">
-              {model.marketingLabel}
+              {model.bookLabel}
               {place ? ` · ${place}` : ""}
             </span>
             <Heading as="h1" className="x2-c-title" data-b="title">
@@ -53,14 +52,9 @@ export function Cover({ model, pageNo, total, watermark }: Common) {
           </div>
           <div className="x2-c-bottom">
             <div className="x2-c-rule" />
-            {model.price ? (
-              <div className="x2-c-price" data-b="price" style={{ "--n": (model.price.length * headingWidth(d)).toFixed(1) } as CSSProperties}>
-                {model.price}
-              </div>
-            ) : null}
-            {model.coverFacts.length > 0 ? (
+            {model.stats.length > 0 ? (
               <div className="x2-c-facts" data-b="stats">
-                {model.coverFacts.map((f) => (
+                {model.stats.map((f) => (
                   <div key={f.key}>
                     <b>{f.value}</b>
                     <span>{f.label}</span>
@@ -80,13 +74,13 @@ export function Cover({ model, pageNo, total, watermark }: Common) {
   );
 }
 
-/* ---------- facts ---------- */
+/* ---------- essentials (facts) ---------- */
 export function Facts({ model, pageNo, total, watermark }: Common) {
   const { tx } = model;
-  const { stats, rest } = pickStats(model);
   const pd = pageDesign(model, pageNo);
   const b = budgetOf(pd);
-  const need = factsNeed(pd, b, { facts: rest.length, stats: stats.length, price: !!model.price });
+  // the Wi-Fi card is budgeted like the price block of the brochure, plus its QR code
+  const need = factsNeed(pd, b, { facts: model.facts.length, stats: model.stats.length, price: !!model.wifi }) + (model.wifi ? 22 : 0);
   const photo = pd.pages.compose !== "overlay" && need + b.photo > b.body ? null : pickPhoto(model, pageNo);
   return (
     <ContentPage
@@ -96,34 +90,99 @@ export function Facts({ model, pageNo, total, watermark }: Common) {
       total={total}
       watermark={watermark}
       label={tx("sections.facts")}
-      eyebrow={model.marketingLabel}
+      eyebrow={model.title || model.bookLabel}
       title={tx("sections.facts")}
       photo={photo}
       chapter
     >
-      {model.price ? (
-        <div data-b="price">
-          <PriceBlockX2 model={model} />
+      {model.wifi ? (
+        <div data-b="wifi">
+          <WifiCard model={model} />
         </div>
       ) : null}
-      <Stats stats={stats} />
-      <FactList facts={rest} />
+      <Stats stats={model.stats} />
+      <FactList facts={model.facts} />
     </ContentPage>
   );
 }
 
-function PriceBlockX2({ model }: { model: ExposeModel }) {
+function WifiCard({ model }: { model: ExposeModel }) {
+  const { tx } = model;
+  const wifi = model.wifi!;
+  const qr = qrPath(wifi.qr);
   return (
-    <div className="x2-price">
-      <span className="x2-price-label">{model.priceLabel}</span>
-      <span className="x2-price-value" style={{ "--n": ((model.price ?? "").length * headingWidth(model.design!)).toFixed(1) } as CSSProperties}>
-        {model.price}
-      </span>
-      {model.priceSuffix ? <span className="x2-price-suffix">{model.priceSuffix}</span> : null}
+    <div className="x2-wifi">
+      <div className="x2-wifi-text">
+        <span className="x2-price-label">{tx("labels.wifi")}</span>
+        <dl>
+          <div>
+            <dt>{tx("labels.wifi_name")}</dt>
+            <dd>{wifi.name}</dd>
+          </div>
+          {wifi.password ? (
+            <div>
+              <dt>{tx("labels.wifi_password")}</dt>
+              <dd className="x2-wifi-pass" style={{ "--n": (wifi.password.length * headingWidth(model.design)).toFixed(1) } as CSSProperties}>
+                {wifi.password}
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+      </div>
+      <figure className="x2-wifi-qr">
+        <svg viewBox={`-2 -2 ${qr.size + 4} ${qr.size + 4}`} role="img" aria-label={tx("misc.wifi_scan")} shapeRendering="crispEdges">
+          <rect x={-2} y={-2} width={qr.size + 4} height={qr.size + 4} fill="#fff" />
+          <path d={qr.d} fill="#000" />
+        </svg>
+        <figcaption>{tx("misc.wifi_scan")}</figcaption>
+      </figure>
     </div>
   );
 }
-void PriceBlock;
+
+/* ---------- arrival & departure ---------- */
+export function Arrival({ model, pageNo, total, watermark, part }: Common & { part: "both" | "in" | "out" }) {
+  const { tx } = model;
+  const showIn = part !== "out" && (model.checkinLine || model.checkinNotes);
+  const showOut = part !== "in" && (model.checkoutLine || model.checkoutNotes);
+  const notes = (part === "in" ? model.checkinNotes?.length : part === "out" ? model.checkoutNotes?.length : (model.checkinNotes?.length ?? 0) + (model.checkoutNotes?.length ?? 0)) ?? 0;
+  const pd = pageDesign(model, pageNo);
+  const photo = notes < 700 || pd.pages.compose === "overlay" ? pickPhoto(model, pageNo + 3) : null;
+  const title = part === "out" ? tx("sections.departure") : tx("sections.arrival");
+  const block = (key: "checkin" | "checkout", line: string | null, text: string | null) => (
+    <div className="x2-block x2-step" data-b={key}>
+      <h3 className="x2-h3">
+        {tx(`labels.${key}`)}
+        {line ? <span className="x2-step-time">{line}</span> : null}
+      </h3>
+      {text ? (
+        <div className="x2-text">
+          {text.split(/\n+/).map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+  return (
+    <ContentPage
+      model={model}
+      kind="arrival"
+      pageNo={pageNo}
+      total={total}
+      watermark={watermark}
+      label={title}
+      eyebrow={model.title || model.bookLabel}
+      title={title}
+      photo={photo}
+      chapter={part !== "out"}
+      fill={notes < 300 ? "sparse" : undefined}
+    >
+      {showIn ? block("checkin", model.checkinLine, model.checkinNotes) : null}
+      {showOut ? block("checkout", model.checkoutLine, model.checkoutNotes) : null}
+    </ContentPage>
+  );
+}
 
 /* ---------- description ---------- */
 export function Description({ model, pageNo, total, watermark, text, part }: Common & { text: string; part: number }) {
@@ -142,7 +201,7 @@ export function Description({ model, pageNo, total, watermark, text, part }: Com
       total={total}
       watermark={watermark}
       label={tx("sections.description")}
-      eyebrow={model.title || model.marketingLabel}
+      eyebrow={model.title || model.bookLabel}
       title={tx("sections.description")}
       photo={photoOk ? pickPhoto(model, pageNo + 1) : null}
       chapter={part === 0}
@@ -170,7 +229,7 @@ export function Features({
   const pd = pageDesign(model, pageNo);
   const b = budgetOf(pd);
   // long lists run over several pages: this page shows its share
-  const features = fr ? model.features.slice(fr[0], fr[1]) : model.features;
+  const features = fr ? model.rules.slice(fr[0], fr[1]) : model.rules;
   const extra = xr ? model.extra.slice(xr[0], xr[1]) : model.extra;
   const need = featuresNeed(pd, b, features, extra);
   const photo = pd.pages.compose !== "overlay" && need + b.photo > b.body ? null : pickPhoto(model, pageNo + 2);
@@ -182,7 +241,7 @@ export function Features({
       total={total}
       watermark={watermark}
       label={tx("sections.features")}
-      eyebrow={model.title || model.marketingLabel}
+      eyebrow={model.title || model.bookLabel}
       title={tx("sections.features")}
       photo={photo}
       chapter
@@ -210,7 +269,7 @@ export function Gallery({ model, pageNo, total, watermark, files }: Common & { f
   const { tx } = model;
   return (
     <Frame model={model} kind="gallery" pageNo={pageNo} total={total} watermark={watermark} label={tx("sections.gallery")}>
-      <TitleOnly model={model} pageNo={pageNo} eyebrow={model.title || model.marketingLabel} title={tx("sections.gallery")} />
+      <TitleOnly model={model} pageNo={pageNo} eyebrow={model.title || model.bookLabel} title={tx("sections.gallery")} />
       <div className="x2-gallery" data-n={Math.min(files.length, 4)} data-b="gallery">
         {files.map((f) => (
           <figure key={f.id}>
@@ -235,7 +294,7 @@ export function Floorplan({ model, pageNo, total, watermark, file }: Common & { 
   const { tx } = model;
   return (
     <Frame model={model} kind="floorplan" pageNo={pageNo} total={total} watermark={watermark} label={tx("sections.floorplan")}>
-      <TitleOnly model={model} pageNo={pageNo} eyebrow={model.title || model.marketingLabel} title={tx("sections.floorplan")} />
+      <TitleOnly model={model} pageNo={pageNo} eyebrow={model.title || model.bookLabel} title={tx("sections.floorplan")} />
       <div className="x2-plan" data-b="plan">
         <div className="x2-plan-frame">
           { }
@@ -259,7 +318,7 @@ export function Location({
   const groups = part === 0 ? model.locationGroups : [];
   return (
     <Frame model={model} kind="location" pageNo={pageNo} total={total} watermark={watermark} label={tx("sections.location")}>
-      <TitleOnly model={model} pageNo={pageNo} eyebrow={place || model.title || model.marketingLabel} title={tx("sections.location")} />
+      <TitleOnly model={model} pageNo={pageNo} eyebrow={place || model.title || model.bookLabel} title={tx("sections.location")} />
       {location ? (
         <div className="x2-map" data-b="map" style={{ minHeight: `${mapHeight(shown?.length ?? 0, groups.length)}mm` }}>
           <div className="xp-map">
@@ -303,58 +362,43 @@ export function Location({
   );
 }
 
-/* ---------- legal ---------- */
-export function Legal({ model, pageNo, total, watermark }: Common) {
-  const { tx, energy } = model;
-  const rows = energy
-    ? ([
-        [tx("labels.energy_certificate_type"), energy.certificateType],
-        [tx("labels.energy_value"), energy.value],
-        [tx("labels.energy_carrier"), energy.carrier],
-        [tx("labels.energy_class"), energy.cls],
-      ].filter((r) => !!r[1]) as [string, string][])
-    : [];
+/* ---------- the host's favourite places ---------- */
+export function Picks({ model, pageNo, total, watermark, range }: Common & { range: [number, number] }) {
+  const { tx } = model;
+  const picks = model.picks.slice(range[0], range[1]);
+  const chars = picks.reduce((n, p) => n + p.name.length + (p.note?.length ?? 0), 0);
+  const pd = pageDesign(model, pageNo);
+  const photo = (picks.length <= 3 && chars < 600) || pd.pages.compose === "overlay" ? pickPhoto(model, pageNo + 4) : null;
   return (
-    <Frame model={model} kind="legal" pageNo={pageNo} total={total} watermark={watermark} label={tx("sections.legal")}>
-      <TitleBlockPlain eyebrow={model.title || model.marketingLabel} title={tx("sections.legal")} />
-      {energy ? (
-        <div className="x2-block" data-b="energy">
-          <h3 className="x2-h3">{tx("sections.energy")}</h3>
-          {model.energyClasses.length > 0 && energy.cls ? (
-            <EnergyScale classes={model.energyClasses} active={energy.cls} label={tx("misc.energy_scale")} />
-          ) : null}
-          <dl className="x2-facts">
-            {rows.map(([label, value]) => (
-              <div key={label} className="x2-fact">
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      ) : null}
-      {model.commission ? (
-        <div className="x2-block" data-b="commission">
-          <h3 className="x2-h3">{tx("sections.commission")}</h3>
-          <p>{model.commission}</p>
-        </div>
-      ) : null}
-      {model.legalNote ? (
-        <p className="x2-legal-text" data-b="legal">
-          {model.legalNote}
-        </p>
-      ) : null}
-      {model.brand.imprint ? (
-        <p className="x2-legal-text" data-b="imprint">
-          {model.brand.imprint}
-        </p>
-      ) : null}
-    </Frame>
+    <ContentPage
+      model={model}
+      kind="picks"
+      pageNo={pageNo}
+      total={total}
+      watermark={watermark}
+      label={tx("sections.picks")}
+      eyebrow={model.cityLine || model.title || model.bookLabel}
+      title={tx("sections.picks")}
+      photo={photo}
+      chapter={range[0] === 0}
+      fill={picks.length <= 3 && chars < 400 ? "sparse" : undefined}
+    >
+      <ol className="x2-picks" data-b="picks">
+        {picks.map((p) => (
+          <li key={p.no} className="x2-pick">
+            <span className="x2-pick-no">{String(p.no).padStart(2, "0")}</span>
+            <div>
+              <span className="x2-pick-cat">{p.categoryLabel}</span>
+              <Heading as="h3" className="x2-pick-name">
+                {p.name}
+              </Heading>
+              {p.note ? <p>{p.note}</p> : null}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </ContentPage>
   );
-}
-
-function TitleBlockPlain({ eyebrow, title }: { eyebrow?: string | null; title: string }) {
-  return <TitleBlock eyebrow={eyebrow} title={title} no={null} />;
 }
 
 /* ---------- contact ---------- */
@@ -364,7 +408,6 @@ export function Contact({ model, pageNo, total, watermark }: Common) {
     [tx("misc.phone"), brand.phone],
     [tx("misc.email"), brand.email],
     [tx("misc.web"), brand.website],
-    [tx("labels.address"), brand.address],
   ];
   return (
     <Frame model={model} kind="contact" pageNo={pageNo} total={total} watermark={watermark} label={tx("sections.contact")} tone="dark">
@@ -403,6 +446,21 @@ export function Contact({ model, pageNo, total, watermark }: Common) {
               </div>
             ))}
         </dl>
+        <div className="x2-emergency" data-b="emergency">
+          <h3 className="x2-h3">{tx("sections.emergency")}</h3>
+          <dl className="x2-contact-list">
+            <div>
+              <dt>{tx("labels.emergency")}</dt>
+              <dd>{model.emergency}</dd>
+            </div>
+            {model.nearestHealth.map((h) => (
+              <div key={h.name}>
+                <dt>{h.distance}</dt>
+                <dd>{h.name}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         <div data-b="mark" style={{ marginTop: "auto" }}>
           <BrokerMark brand={brand} />
         </div>

@@ -45,7 +45,7 @@ def run_job(job_id: str) -> None:
         "extract_pdf": extraction.run,
         "import_url": listing_import.run,
         "location": location.run,
-        "text_object": texts.run,
+        "text_welcome": texts.run,
         "text_location": texts.run,
         "text_contact": texts.run,
     }

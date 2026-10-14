@@ -7,15 +7,9 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk, useErrorMessage } from "@/lib/queries";
 import { useWizard } from "@/lib/wizard/context";
-import { suggestStyle } from "@/lib/expose/suggest";
-import { LAYOUT_STYLES } from "@/lib/types";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/common/Spinner";
-import { StepSection } from "./StepSection";
-import { StyleCard } from "./StyleCard";
-import { PalettePicker } from "./PalettePicker";
-import { FontPairPicker } from "./FontPairPicker";
 import { BrandingForm } from "./BrandingForm";
 import { DesignTweaks, TWEAK_SECTIONS } from "./DesignTweaks";
 import { PageOrder } from "./PageOrder";
@@ -44,7 +38,6 @@ export function StepDesign() {
   const qc = useQueryClient();
   const { expose, brand, readOnly, update } = useWizard();
   const [saving, setSaving] = useState(false);
-  const suggestion = suggestStyle(expose.data);
   const style = expose.style;
   const design = style.design ?? null;
   const [original] = useState(design);
@@ -102,46 +95,6 @@ export function StepDesign() {
         </div>
       ) : null}
 
-      {/* Legacy preset pickers: only for exposés that predate generated designs. */}
-      {!design ? (
-        <>
-          <StepSection title={t("layoutTitle")} description={t("layoutText")}>
-            <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label={t("layoutTitle")}>
-              {LAYOUT_STYLES.map((l) => (
-                <StyleCard
-                  key={l}
-                  layout={l}
-                  palette={style.palette}
-                  fonts={style.fonts}
-                  selected={style.layout === l}
-                  suggested={suggestion === l}
-                  disabled={readOnly}
-                  onSelect={() => update({ style: { layout: l } })}
-                />
-              ))}
-            </div>
-            {suggestion !== style.layout && !readOnly ? (
-              <p className="text-sm text-muted-foreground">
-                {t("suggestionNote", { style: t(`layouts.${suggestion}.name`) })}{" "}
-                <button type="button" className="font-medium underline underline-offset-2" onClick={() => update({ style: { layout: suggestion } })}>
-                  {t("applySuggestion")}
-                </button>
-              </p>
-            ) : null}
-          </StepSection>
-          <StepSection title={t("colorsTitle")}>
-            <PalettePicker
-              palette={style.palette}
-              brandColor={brand?.brand_color}
-              disabled={readOnly}
-              onChange={(palette) => update({ style: { palette } })}
-            />
-          </StepSection>
-          <StepSection title={t("fontsTitle")} description={t("fontsText")}>
-            <FontPairPicker value={style.fonts} disabled={readOnly} onChange={(fonts) => update({ style: { fonts } })} />
-          </StepSection>
-        </>
-      ) : null}
     </div>
   );
 }

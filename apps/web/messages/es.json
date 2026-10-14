@@ -26,18 +26,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Crear dosieres inmobiliarios en minutos – %brand%",
-    "homeDescription": "Convierta sus datos del inmueble en un dosier: %brand% los lee, analiza la ubicación, redacta los textos y lo diseña con su marca. Primer dosier gratis.",
+    "homeTitle": "Guías de bienvenida para alquiler vacacional en minutos – %brand%",
+    "homeDescription": "Cree la guía de bienvenida de su alojamiento: importe su manual de la casa, %brand% busca lo que hay cerca, redacta los textos y diseña un PDF listo para imprimir con código QR del wifi. Primera guía gratis.",
     "loginTitle": "Iniciar sesión",
     "registerTitle": "Crear cuenta",
     "forgotTitle": "Contraseña olvidada",
     "resetTitle": "Nueva contraseña",
     "verifyTitle": "Confirmar correo",
-    "dashboardTitle": "Mis dosieres",
+    "dashboardTitle": "Mis guías de bienvenida",
     "profileTitle": "Perfil",
     "billingTitle": "Plan y facturas",
-    "examplesTitle": "Dosieres de ejemplo",
-    "examplesDescription": "Seis estilos de diseño de un vistazo, de minimalista a atrevido. Con datos de ejemplo."
+    "examplesTitle": "Guías de bienvenida de ejemplo",
+    "examplesDescription": "Seis direcciones de diseño para guías de bienvenida, de sobrias a llamativas. Con datos de ejemplo."
   },
   "locales": {
     "label": "Elegir idioma",
@@ -60,12 +60,12 @@
     "pricing": "Precios",
     "faq": "Preguntas",
     "login": "Iniciar sesión",
-    "cta": "Crear dosier ahora",
+    "cta": "Crear guía de bienvenida",
     "ctaShort": "Empezar",
     "dashboard": "Panel",
     "profile": "Perfil",
     "billing": "Plan y facturas",
-    "createExpose": "Crear dosier ahora",
+    "createExpose": "Crear guía de bienvenida",
     "account": "Cuenta",
     "logout": "Cerrar sesión"
   },
@@ -74,14 +74,14 @@
     "oauth_no_email": "Facebook no ha compartido ninguna dirección de correo electrónico. Permita en Facebook compartir el correo o regístrese con su dirección de correo electrónico.",
     "captcha_required": "No se ha podido ejecutar la comprobación antibots. Recargue la página e inténtelo de nuevo; es posible que un bloqueador de contenido la esté impidiendo.",
     "captcha_failed": "No se ha superado la comprobación antibots. Inténtelo de nuevo.",
-    "expose_rate_limited": "Demasiados dosieres nuevos en poco tiempo. Inténtelo de nuevo más tarde.",
+    "expose_rate_limited": "Demasiadas guías nuevas en poco tiempo. Inténtelo de nuevo más tarde.",
     "ai_rate_limited": "Demasiadas solicitudes de IA en poco tiempo. Inténtelo de nuevo más tarde.",
     "email_not_verified": "Confirme primero su dirección de correo electrónico.",
-    "import_blocked": "Este sitio web no permite el acceso automático. Guarde el anuncio como PDF y súbalo arriba.",
+    "import_blocked": "Esta web no permite el acceso automático (Airbnb, por ejemplo). Guarde su manual de la casa o su anuncio como PDF y súbalo arriba, o rellene el formulario.",
     "import_failed": "No se pudo cargar la página. Compruebe el enlace.",
-    "import_empty": "No se encontraron datos del inmueble en esta página.",
+    "import_empty": "No se encontraron datos del alojamiento en esta página.",
     "import_url_invalid": "Introduzca un enlace válido (https://…).",
-    "import_limit_reached": "Se ha alcanzado el límite de importaciones de este dosier.",
+    "import_limit_reached": "Se ha alcanzado el límite de importaciones de esta guía.",
     "signup_limit_reached": "Se han creado demasiadas cuentas desde esta red. Inténtelo de nuevo más tarde.",
     "unknown_error": "Algo ha salido mal. Inténtelo de nuevo.",
     "network_error": "No hay conexión con el servidor. Compruebe su conexión a internet.",
@@ -91,28 +91,28 @@
     "invalid_credentials": "El correo o la contraseña no son correctos.",
     "email_taken": "Ya existe una cuenta con este correo electrónico.",
     "invalid_reset_token": "El enlace para restablecer no es válido o ha caducado.",
-    "invalid_verification_token": "El enlace de confirmación no es válido o ha caducado. Solicita uno nuevo.",
+    "invalid_verification_token": "El enlace de confirmación no es válido o ha caducado. Solicite uno nuevo.",
     "validation_error": "Revise sus datos, por favor.",
     "rate_limited": "Demasiados intentos. Espere un momento.",
     "csrf_origin_mismatch": "La solicitud se ha rechazado por motivos de seguridad.",
-    "expose_not_found": "No se ha encontrado este dosier.",
-    "expose_locked": "Este dosier ya se ha descargado y no se puede editar.",
-    "location_limit_reached": "Se ha alcanzado el máximo de 2 análisis de ubicación para este dosier.",
+    "expose_not_found": "No se ha encontrado esta guía.",
+    "expose_locked": "Esta guía ya se ha descargado y no se puede editar.",
+    "location_limit_reached": "Se ha alcanzado el máximo de 2 búsquedas de lugares cercanos para esta guía.",
     "address_required": "Indique primero una dirección.",
     "address_not_found": "No se ha encontrado la dirección. Revise calle y localidad.",
-    "location_required": "Realice primero el análisis de ubicación.",
+    "location_required": "Primero busque lugares cercanos o añada un lugar favorito.",
     "text_manually_edited": "Usted ha editado este texto.",
-    "text_generation_limit_reached": "Se ha alcanzado el límite de generaciones de texto de este dosier.",
+    "text_generation_limit_reached": "Se ha alcanzado el límite de generaciones de texto de esta guía.",
     "payment_required": "Para la descarga es necesario el pago.",
     "missing_required_fields": "Faltan datos obligatorios. Complételos primero.",
-    "already_purchased": "Este dosier ya está pagado.",
+    "already_purchased": "Esta guía ya está pagada.",
     "already_subscribed": "Ya tiene una suscripción.",
     "plan_unavailable": "Este plan aún no está disponible.",
-    "no_active_subscription": "No tienes una suscripción activa.",
-    "already_on_plan": "Ya tienes este plan.",
-    "payment_failed": "El pago fue rechazado. Revisa tus datos de pago.",
+    "no_active_subscription": "No tiene una suscripción activa.",
+    "already_on_plan": "Ya tiene este plan.",
+    "payment_failed": "El pago fue rechazado. Revise sus datos de pago.",
     "billing_unavailable": "La facturación no está disponible temporalmente. Inténtalo más tarde.",
-    "expose_not_downloaded": "Este dosier aún no se ha descargado.",
+    "expose_not_downloaded": "Esta guía aún no se ha descargado.",
     "file_too_large": "El archivo es demasiado grande.",
     "unsupported_file_type": "Este tipo de archivo no es compatible.",
     "invalid_image": "No se ha podido leer la imagen.",
@@ -147,7 +147,7 @@
     "htmlButton": "Exportar como HTML",
     "htmlStarted": "Se ha creado el archivo HTML.",
     "confirmTitle": "¿Descargar el PDF ahora?",
-    "confirmText": "Con la primera descarga su dosier queda finalizado. Después ya no se puede editar. Con «Duplicar» puede crear una copia como nuevo borrador (cuenta como nuevo dosier).",
+    "confirmText": "Con la primera descarga su guía queda finalizada. Después ya no se puede editar. Con «Duplicar» puede crear una copia como nuevo borrador (cuenta como una guía nueva).",
     "confirm": "Descargar y bloquear",
     "cancel": "Cancelar"
   },
@@ -158,7 +158,7 @@
   },
   "auth": {
     "side": {
-      "title": "Su próximo dosier estará listo en minutos.",
+      "title": "Su guía de bienvenida, lista en minutos.",
       "point1": "Empiece gratis, sin tarjeta de crédito",
       "point2": "Vista previa en directo en cada paso",
       "point3": "Solo paga al descargar"
@@ -172,10 +172,10 @@
     "passwordHint": "Al menos 8 caracteres.",
     "language": "Idioma",
     "region": "Región",
-    "regionHint": "Determina los datos obligatorios del dosier.",
+    "regionHint": "Determina el número de emergencias, las unidades y los formatos de la guía.",
     "register": {
       "title": "Crear cuenta",
-      "subtitle": "Cree su cuenta gratuita. Su dosier se guarda automáticamente.",
+      "subtitle": "Cree su cuenta gratuita. Su guía se guarda automáticamente.",
       "submit": "Crear cuenta y empezar",
       "legal": "Sin tarjeta de crédito. Al registrarse acepta nuestras <terms>condiciones</terms>. Cómo tratamos sus datos se explica en la <privacy>política de privacidad</privacy>.",
       "haveAccount": "¿Ya está registrado?"
@@ -195,20 +195,20 @@
       "back": "Volver a iniciar sesión"
     },
     "verify": {
-      "title": "Confirmando tu correo",
-      "subtitle": "Un momento, estamos comprobando tu enlace.",
-      "done": "Tu dirección de correo está confirmada. ¡Gracias!",
-      "missingToken": "El enlace está incompleto. Solicita uno nuevo desde tu cuenta.",
-      "toApp": "Ir a mis dosieres",
+      "title": "Confirmando su correo",
+      "subtitle": "Un momento, estamos comprobando su enlace.",
+      "done": "Su dirección de correo está confirmada. ¡Gracias!",
+      "missingToken": "El enlace está incompleto. Solicite uno nuevo desde su cuenta.",
+      "toApp": "Ir a mis guías",
       "retry": "Volver a iniciar sesión"
     },
     "verifyRequired": {
-      "title": "Revisa tu bandeja de entrada",
-      "text": "Hemos enviado un enlace de confirmación a {email}. Ábrelo para continuar.",
+      "title": "Revise su bandeja de entrada",
+      "text": "Hemos enviado un enlace de confirmación a {email}. Ábralo para continuar.",
       "resend": "Reenviar correo",
-      "sent": "Correo enviado. Revisa tu bandeja de entrada.",
+      "sent": "Correo enviado. Revise su bandeja de entrada.",
       "check": "Ya he confirmado",
-      "notYet": "Aún sin confirmar. Abre el enlace del correo.",
+      "notYet": "Aún sin confirmar. Abra el enlace del correo.",
       "logout": "Cerrar sesión"
     },
     "reset": {
@@ -221,11 +221,11 @@
     }
   },
   "dashboard": {
-    "title": "Mis dosieres",
-    "subtitle": "Todos los borradores y dosieres terminados en un solo lugar.",
-    "new": "Nuevo dosier",
-    "emptyTitle": "Aún no hay dosieres",
-    "emptyText": "Suba un PDF con los datos del inmueble y vea su primer dosier en pocos minutos.",
+    "title": "Mis guías de bienvenida",
+    "subtitle": "Todos los borradores y guías terminadas en un solo lugar.",
+    "new": "Nueva guía",
+    "emptyTitle": "Aún no hay guías",
+    "emptyText": "Importe su manual de la casa o rellene un breve formulario y vea su primera guía en pocos minutos.",
     "untitled": "Sin título",
     "noCover": "Sin imagen de portada",
     "locked": "Bloqueado",
@@ -244,27 +244,23 @@
     "filters": {
       "title": "Búsqueda y filtros",
       "search": "Buscar",
-      "searchPlaceholder": "Buscar por título, ciudad o tipo",
+      "searchPlaceholder": "Buscar por nombre, localidad o tipo",
       "sort": "Ordenar por",
       "filters": "Filtros",
       "clear": "Borrar filtros",
       "status": "Estado",
       "allStatuses": "Todos los estados",
-      "propertyType": "Tipo de inmueble",
+      "propertyType": "Tipo de alojamiento",
       "allTypes": "Todos los tipos",
-      "marketing": "Oferta",
-      "allMarketing": "Venta y alquiler",
-      "sale": "En venta",
-      "rent": "En alquiler",
       "city": "Ubicación",
       "allCities": "Todas las ubicaciones",
       "country": "País",
       "allCountries": "Todos los países",
       "createdFrom": "Creado desde",
       "createdTo": "Creado hasta",
-      "results": "{shown} de {total} dosieres",
-      "noResultsTitle": "Ningún dosier coincide",
-      "noResultsText": "Prueba con otros términos o borra los filtros.",
+      "results": "{shown} de {total} guías",
+      "noResultsTitle": "Ninguna guía coincide",
+      "noResultsText": "Pruebe con otros términos o borre los filtros.",
       "sorts": {
         "updated": "Último cambio",
         "newest": "Más recientes primero",
@@ -273,22 +269,22 @@
       }
     },
     "plan": {
-      "noneTitle": "Compra individual: 30 € netos por dosier",
-      "noneText": "Solo paga al descargar. Para una comercialización regular compensa un plan con cupo mensual.",
-      "freeTitle": "Tu primer dosier es gratis",
-      "freeText": "Crea y descarga un dosier sin coste. Después pagas por dosier (30 € netos) o eliges un plan con cupo mensual.",
+      "noneTitle": "Compra individual: 30 € netos por guía",
+      "noneText": "Solo paga al descargar. Si gestiona varios alojamientos, le compensa un plan con cupo mensual.",
+      "freeTitle": "Su primera guía es gratis",
+      "freeText": "Cree y descargue una guía sin coste. Después paga por guía (30 € netos) o elige un plan con cupo mensual.",
       "compare": "Ver planes",
       "title": "Su plan: {plan}",
       "renews": "Se renueva el {date}",
       "quotaLabel": "Cupo mensual utilizado",
-      "quota": "Quedan {left} de {total} dosieres",
-      "expires": "Los dosieres no utilizados caducan al final del periodo."
+      "quota": "Quedan {left} de {total} guías",
+      "expires": "Las guías no utilizadas caducan al final del periodo."
     }
   },
   "pricing": {
     "eyebrow": "Precios",
     "title": "Pague solo si está satisfecho.",
-    "subtitle": "Su primer dosier, con PDF incluido, es gratis. Después ve cada dosier gratis en la vista previa y solo paga al descargar.",
+    "subtitle": "Su primera guía, con PDF incluido, es gratis. Después ve cada guía gratis en la vista previa y solo paga al descargar.",
     "monthly": "Mensual",
     "yearly": "Anual",
     "yearlyHint": "2 meses gratis con pago anual",
@@ -296,14 +292,13 @@
     "tbd": "TBD",
     "perMonth": "neto / mes",
     "perYear": "neto / año",
-    "perExpose": "Aprox. {price} por dosier",
-    "perExpose": "Aprox. {price} por dosier",
-    "perExposeTbd": "Precio por dosier: TBD",
-    "quotaTbd": "TBD dosieres al mes",
-    "quota": "{n} dosieres al mes",
-    "expiresNote": "Los dosieres no utilizados caducan a final de mes",
+    "perExpose": "Aprox. {price} por guía",
+    "perExposeTbd": "Precio por guía: TBD",
+    "quotaTbd": "TBD guías al mes",
+    "quota": "{n} guías al mes",
+    "expiresNote": "Las guías no utilizadas caducan a final de mes",
     "storageSub": "Almacenamiento permanente mientras el plan esté activo",
-    "featuresCommon": "Análisis de ubicación, textos con IA, DE / EN / ES, estilo propio",
+    "featuresCommon": "Mapa del entorno, textos con IA, QR del wifi, DE / EN / ES",
     "recommended": "Recomendado",
     "planCta": "Empezar ahora",
     "below1": "Sin tarjeta de crédito para empezar",
@@ -311,22 +306,22 @@
     "below3": "Factura con IVA desglosado",
     "vatNote": "Todos los precios son netos, más {vat} % de IVA.",
     "single": {
-      "name": "Dosier individual",
-      "audience": "Para comercialización ocasional",
-      "note": "neto por dosier",
-      "per": "Primer dosier gratis, después pago al descargar",
+      "name": "Guía individual",
+      "audience": "Para un alojamiento",
+      "note": "neto por guía",
+      "per": "Primera guía gratis, después pago al descargar",
       "f1": "Almacenado hasta 6 meses de inactividad",
       "f2": "1 usuario",
       "f3": "Sin plan ni compromiso",
-      "cta": "Crear dosier"
+      "cta": "Crear guía"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "Para agentes individuales con pocos inmuebles" },
+      "audience": "Para anfitriones con pocos alojamientos" },
       "pro": { "name": "Pro",
-      "audience": "Para agentes activos y oficinas pequeñas" },
+      "audience": "Para anfitriones con varios alojamientos" },
       "ultra": { "name": "Ultra",
-      "audience": "Para equipos y agencias con mucho volumen" }
+      "audience": "Para agencias de alquiler con muchos alojamientos" }
     }
   },
   "billing": {
@@ -336,7 +331,7 @@
     "checkoutSuccess": "Gracias, su plan está activo.",
     "checkoutCancel": "Se ha cancelado el pago.",
     "currentPlan": "Plan actual: {plan}",
-    "currentDetails": "Quedan {left} de {total} dosieres. Se renueva el {date}.",
+    "currentDetails": "Quedan {left} de {total} guías. Se renueva el {date}.",
     "plans": "Planes",
     "active": "Plan actual",
     "unavailable": "Próximamente",
@@ -346,25 +341,25 @@
     "confirmCta": "Confirmar cambio",
     "cancelCta": "Cancelar",
     "confirmUpgradeTitle": "¿Mejorar a {plan}?",
-    "confirmUpgradeBody": "El nuevo plan empieza hoy con su cupo completo. Pagas ahora el precio completo del nuevo plan, hoy comienza un nuevo período de facturación y los dosieres usados en tu plan actual no cuentan.",
+    "confirmUpgradeBody": "El nuevo plan empieza hoy con su cupo completo. Paga ahora el precio completo del nuevo plan, hoy comienza un nuevo período de facturación y las guías usadas en su plan actual no cuentan.",
     "confirmSwitchTitle": "¿Cambiar a {plan}?",
-    "confirmSwitchBody": "Tu plan actual y su cupo se mantienen hasta el final del período en curso ({date}). Después pasas al nuevo plan. No hay abono ni cargo adicional.",
+    "confirmSwitchBody": "Su plan actual y su cupo se mantienen hasta el final del período en curso ({date}). Después pasa al nuevo plan. No hay abono ni cargo adicional.",
     "planScheduled": "Listo. El nuevo plan empieza el {date}.",
-    "pendingNotice": "Tu plan cambiará a {plan} ({interval}) el {date}. Hasta entonces conservas tu cupo actual.",
+    "pendingNotice": "Su plan cambiará a {plan} ({interval}) el {date}. Hasta entonces conserva su cupo actual.",
     "keepCurrent": "Mantener el plan actual",
     "scheduled": "Empieza el {date}",
     "cancelSubscription": "Cancelar suscripción",
-    "confirmCancelTitle": "¿Cancelar tu suscripción?",
-    "confirmCancelBody": "Puedes seguir usando tu plan y los dosieres restantes hasta el {date}. Después la suscripción termina y no se te cobrará más. No hay reembolso del período en curso.",
+    "confirmCancelTitle": "¿Cancelar su suscripción?",
+    "confirmCancelBody": "Puede seguir usando su plan y las guías restantes hasta el {date}. Después la suscripción termina y no se le cobrará más. No hay reembolso del período en curso.",
     "confirmCancelCta": "Cancelar suscripción",
     "keepIt": "Mantener",
-    "cancelNotice": "Tu suscripción termina el {date}. Puedes usar tu plan hasta entonces.",
+    "cancelNotice": "Su suscripción termina el {date}. Puede usar su plan hasta entonces.",
     "resume": "Reanudar suscripción",
-    "canceledToast": "Tu suscripción terminará el {date}.",
-    "resumedToast": "Tu suscripción continúa.",
+    "canceledToast": "Su suscripción terminará el {date}.",
+    "resumedToast": "Su suscripción continúa.",
     "monthly": "mensual",
     "yearly": "anual",
-    "planChanged": "Tu plan ha sido cambiado.",
+    "planChanged": "Su plan ha sido cambiado.",
     "invoices": "Facturas",
     "noInvoices": "Aún no hay facturas.",
     "col": {
@@ -387,27 +382,27 @@
       "copied": "Enlace copiado.",
       "signups": "Registros",
       "customers": "Clientes de pago",
-      "rewardInviter": "Por cada persona que se registre con su enlace y confirme su correo electrónico, usted recibe {n, plural, one {# dosier gratuito} other {# dosieres gratuitos}}.",
-      "rewardInviterPaid": "Por cada persona que se registre con su enlace y se convierta en cliente de pago, usted recibe {n, plural, one {# dosier gratuito} other {# dosieres gratuitos}}.",
-      "rewardInvitee": "La nueva persona recibe también {n, plural, one {# dosier gratuito adicional} other {# dosieres gratuitos adicionales}}.",
+      "rewardInviter": "Por cada persona que se registre con su enlace y confirme su correo electrónico, usted recibe {n, plural, one {# guía gratuita} other {# guías gratuitas}}.",
+      "rewardInviterPaid": "Por cada persona que se registre con su enlace y se convierta en cliente de pago, usted recibe {n, plural, one {# guía gratuita} other {# guías gratuitas}}.",
+      "rewardInvitee": "La nueva persona recibe también {n, plural, one {# guía gratuita adicional} other {# guías gratuitas adicionales}}.",
       "rewardCap": "Recompensados hasta ahora: {done} de {cap} registros."
     },
     "title": "Perfil",
-    "subtitle": "Estos datos se aplican automáticamente a cada nuevo dosier.",
-    "brokerData": "Datos del agente",
-    "company": "Empresa",
-    "name": "Nombre",
-    "phone": "Teléfono",
-    "emailPublic": "Correo para interesados",
+    "subtitle": "Estos datos aparecen en la página del anfitrión de cada nueva guía.",
+    "brokerData": "Datos del anfitrión",
+    "company": "Nombre comercial (opcional)",
+    "name": "Su nombre, tal como lo verán los huéspedes",
+    "phone": "Teléfono para huéspedes",
+    "emailPublic": "Correo para huéspedes",
     "website": "Sitio web",
-    "address": "Dirección",
-    "imprint": "Aviso legal",
-    "imprintHint": "Aparece en la página de avisos legales del dosier.",
+    "address": "Dirección postal",
+    "imprint": "Aviso legal (opcional)",
+    "imprintHint": "Solo si alquila de forma profesional y lo necesita. La guía no lo imprime por ahora.",
     "branding": "Marca",
     "brandColor": "Color de marca",
     "brandColorHint": "En el paso de diseño se puede generar una paleta a juego.",
     "logo": "Logotipo",
-    "photo": "Foto",
+    "photo": "Foto (página del anfitrión)",
     "logoAlt": "Su logotipo",
     "photoAlt": "Su foto",
     "replace": "Reemplazar",
@@ -419,45 +414,31 @@
     "fonts": "Tipografía",
     "clearHouseStyle": "Quitar estilo propio",
     "clearHouseStyleTitle": "¿Quitar el estilo propio?",
-    "clearHouseStyleText": "Los nuevos dosieres volverán a empezar con el estilo predeterminado. Los existentes no cambian.",
+    "clearHouseStyleText": "Las guías nuevas volverán a empezar con el estilo predeterminado. Las existentes no cambian.",
     "houseStyleCleared": "Estilo propio eliminado.",
     "noHouseStyle": "Aún no hay estilo propio guardado. Puede guardarlo en el asistente (paso Diseño).",
     "preferences": "Ajustes",
     "uiLanguage": "Idioma de la interfaz",
     "region": "Región",
-    "regionHint": "Determina los datos obligatorios y avisos del dosier.",
+    "regionHint": "Determina el número de emergencias, las unidades y los formatos de la guía.",
     "save": "Guardar",
     "saved": "Perfil guardado.",
     "cancel": "Cancelar",
     "exportData": "Sus datos",
-    "exportDataText": "Descargue una copia de todo lo que guardamos sobre su cuenta: datos de la cuenta y del perfil, dosieres con sus datos y textos, pedidos, facturas y mensajes de soporte, en un archivo JSON. Los archivos subidos aparecen en la lista, pero no se incluyen; puede solicitarlos al soporte.",
+    "exportDataText": "Descargue una copia de todo lo que guardamos sobre su cuenta: datos de la cuenta y del perfil, guías de bienvenida con sus datos y textos, pedidos, facturas y mensajes de soporte, en un archivo JSON. Los archivos subidos aparecen en la lista, pero no se incluyen; puede solicitarlos al soporte.",
     "exportDataButton": "Descargar mis datos",
     "dangerZone": "Eliminar cuenta",
     "deleteAccount": "Eliminar cuenta",
     "deleteAccountTitle": "¿Eliminar realmente su cuenta?",
-    "deleteAccountText": "Su cuenta con todos los dosieres y archivos se eliminará definitivamente. Si tiene un plan activo, cancélelo primero."
+    "deleteAccountText": "Su cuenta con todas las guías y archivos se eliminará definitivamente. Si tiene un plan activo, cancélelo primero."
   },
   "wizard": {
-    "stepsLabel": "Pasos del asistente de dosieres",
+    "stepsLabel": "Pasos del asistente de guías",
     "stepOf": "Paso {n} de {total}",
     "stepMissing": "faltan datos obligatorios",
     "stepDone": "completo",
-    "steps": {
-      "1": "Datos",
-      "2": "Ubicación",
-      "3": "Imágenes",
-      "4": "Textos",
-      "5": "Maquetación",
-      "6": "Revisar y comprar"
-    },
-    "intro": {
-      "1": "Suba un PDF con los datos del inmueble o introdúzcalos usted mismo. Los campos detectados están marcados.",
-      "2": "Revise la dirección y deje que se analice el entorno. El mapa también aparece en el dosier.",
-      "3": "Añada fotos y planos, defina el orden y elija la imagen de portada.",
-      "4": "Elija el idioma del dosier y deje que se redacten las descripciones del inmueble y de la ubicación.",
-      "5": "Su diseño ya está elegido. Abra un grupo solo si quiere cambiar algo; cada cambio se ve al instante en la vista previa.",
-      "6": "Hojee el dosier terminado, compruebe que esté completo y descárguelo."
-    },
+    "steps": {"1": "Lo esencial", "2": "Entorno", "3": "Fotos", "4": "Textos", "5": "Maquetación", "6": "Revisar y comprar"},
+    "intro": {"1": "Importe su manual de la casa o su anuncio, o rellene el formulario: llegada, wifi, normas de la casa y lo que sus huéspedes deben saber.", "2": "Revise la dirección y deje que busquemos tiendas, farmacias, transporte y lugares de interés cercanos. Después añada sus lugares favoritos.", "3": "Añada fotos del alojamiento, defina el orden y elija la imagen de portada.", "4": "Elija el idioma de la guía y deje que se redacten la bienvenida y la guía del barrio.", "5": "Su diseño ya está elegido. Abra un grupo solo si quiere cambiar algo; cada cambio se ve al instante en la vista previa.", "6": "Hojee la guía de bienvenida terminada, compruebe que no falte nada y descárguela."},
     "back": "Atrás",
     "next": "Siguiente",
     "close": "Al panel",
@@ -500,18 +481,20 @@
         "body": "Texto",
         "quote": "Cita",
         "caption": "Pie de foto",
-        "price": "Precio",
-        "stats": "Cifras clave",
-        "facts": "Datos",
-        "extras": "Detalles",
-        "details": "Detalles",
-        "features": "Equipamiento",
+        "stats": "De un vistazo",
+        "facts": "Lo esencial",
+        "extras": "Información útil",
+        "details": "Información útil",
+        "features": "Normas de la casa",
         "groups": "Lugares cercanos",
-        "energy": "Certificado energético",
-        "commission": "Comisión",
         "contact": "Datos de contacto",
-        "legal": "Avisos legales",
-        "imprint": "Aviso legal"
+        "wifi": "Wifi",
+        "checkin": "Entrada",
+        "checkout": "Salida",
+        "picks": "Lugares favoritos",
+        "emergency": "En caso de emergencia",
+        "person": "Anfitrión",
+        "mark": "Logotipo / nombre"
       }
     },
     "arrange": {
@@ -527,13 +510,13 @@
       "creating": "Creando un nuevo borrador …",
       "stage": "Paso {n} de {total}",
       "paletteTitle": "Sus colores",
-      "paletteText": "Elija los colores de su dosier. Sus propios colores aparecen primero; cada paleta puede ajustarse color por color. Los diseños del siguiente paso usan exactamente estos colores.",
+      "paletteText": "Elija los colores de su guía. Sus propios colores aparecen primero; cada paleta puede ajustarse color por color. Los diseños del siguiente paso usan exactamente estos colores.",
       "paletteOwn": "Sus colores",
       "paletteAdjust": "Ajustar colores",
       "paletteContinue": "Ver diseños con estos colores",
       "paletteBack": "Cambiar colores",
       "layoutTitle": "Elija su diseño",
-      "layoutText": "Seis diseños con sus colores, cada uno con una portada y una estructura de páginas distintas. ¿Aún no es el adecuado? Pida nuevas propuestas. La elección se aplica a todo el dosier.",
+      "layoutText": "Seis diseños con sus colores, cada uno con una portada y una estructura de páginas distintas. ¿Aún no es el adecuado? Pida nuevas propuestas. La elección se aplica a toda la guía.",
       "moreDesigns": "Nuevas propuestas",
       "useDesign": "Usar este diseño",
       "pickFirst": "Elija un diseño para continuar.",
@@ -549,7 +532,7 @@
       "locked": "Bloqueado"
     },
     "locked": {
-      "text": "Este dosier se ha descargado y está bloqueado. Puede verlo, descargarlo de nuevo o duplicarlo como nuevo borrador.",
+      "text": "Esta guía se ha descargado y está bloqueada. Puede verla, descargarla de nuevo o duplicarla como nuevo borrador.",
       "duplicate": "Duplicar"
     },
     "source": {
@@ -557,96 +540,92 @@
       "webHint": "Tomado de su anuncio. Compruébelo.",
       "pdf": "PDF",
       "ai": "IA",
-      "pdfHint": "Detectado en su PDF. Revíselo.",
+      "pdfHint": "Tomado de su PDF. Compruébelo.",
       "aiHint": "Generado por IA. Revíselo.",
       "missing": "Falta un dato obligatorio"
     },
     "fields": {
-      "currency": "Moneda",
-      "area_unit": "Unidad de superficie",
       "choose": "Seleccionar",
-      "title": "Título del dosier",
-      "property_type": "Tipo de inmueble",
-      "marketing_type": "Tipo de operación",
-      "price": "Precio",
-      "area_living": "Superficie útil",
-      "area_plot": "Superficie de parcela",
-      "rooms": "Habitaciones",
+      "title": "Nombre del alojamiento",
+      "property_type": "Tipo",
       "bedrooms": "Dormitorios",
       "bathrooms": "Baños",
-      "floor": "Planta",
-      "year_built": "Año de construcción",
-      "condition": "Estado",
-      "heating": "Calefacción",
-      "available_from": "Disponible desde",
-      "additional_costs": "Gastos adicionales",
-      "service_charge": "Gastos de comunidad",
-      "commission": "Comisión (a cargo del comprador)",
       "street": "Calle",
       "number": "Número",
       "zip": "Código postal",
       "city": "Localidad",
       "country": "País",
-      "energy_certificate_type": "Tipo de certificado energético",
-      "energy_value": "Valor energético",
-      "energy_carrier": "Fuente de energía principal",
-      "energy_class": "Clase de eficiencia energética",
       "address": "Dirección",
-      "energy": "Certificado energético"
+      "titlePlaceholder": "p. ej. Ático con vistas al mar en Alfama",
+      "guests": "Máx. huéspedes",
+      "checkin_from": "Entrada desde",
+      "checkin_until": "Entrada hasta",
+      "checkout_by": "Salida hasta",
+      "checkin_notes": "Cómo entrar",
+      "checkin_notesPlaceholder": "Dónde están las llaves, códigos de puerta o caja de llaves, qué planta, dónde parar para descargar …",
+      "checkout_notes": "Antes de irse",
+      "checkout_notesPlaceholder": "Platos, basura, ventanas, dónde dejar las llaves …",
+      "wifi_name": "Red wifi",
+      "wifi_password": "Contraseña del wifi",
+      "parking": "Aparcamiento",
+      "parkingPlaceholder": "p. ej. Gratis en la calle, o plaza n.º 4 en el patio",
+      "emergency": "Número de emergencias",
+      "emergencyHint": "Déjelo vacío para el número estándar de su país (p. ej. 112)."
     },
     "data": {
-      "urlTitle": "Importar desde un anuncio existente",
-      "urlText": "Pegue el enlace de su anuncio. Tomamos los datos clave y las fotos.",
+      "urlTitle": "Importar desde su anuncio",
+      "urlText": "Pegue el enlace de su anuncio. Tomamos lo que indica y, si lo desea, las fotos.",
       "url": {
         "label": "Enlace del anuncio",
-        "placeholder": "https://www.portal-ejemplo.es/anuncio/123",
+        "placeholder": "https://www.ejemplo.es/alojamiento/123",
         "submit": "Importar",
         "reading": "Leyendo el anuncio …",
         "images": "Importar también las fotos",
-        "hint": "Solo para sus propios anuncios: necesita los derechos sobre los textos y las fotos. Algunos portales (p. ej. ImmoScout24) bloquean el acceso automático; en ese caso use la importación de PDF.",
+        "hint": "Solo para sus propios anuncios: necesita los derechos sobre los textos y las fotos. Algunas plataformas (p. ej. Airbnb) bloquean el acceso automático; en ese caso use la importación de PDF o el formulario.",
         "done": "El anuncio se ha importado. Compruebe los valores marcados."
       },
-      "pdfTitle": "Datos del inmueble desde PDF",
-      "pdfText": "Leemos los datos principales automáticamente. También puede rellenar el formulario directamente.",
+      "pdfTitle": "Importar su manual de la casa",
+      "pdfText": "Suba el PDF que entrega hoy a sus huéspedes, o sus notas en PDF. Tomamos horarios, wifi, normas y recomendaciones.",
       "pdf": {
         "label": "Arrastre un PDF aquí o selecciónelo",
         "uploading": "Subiendo …",
         "reading": "Leyendo datos …",
-        "hint": "Datos del inmueble, exportaciones de su software. Las imágenes del PDF se añaden como fotos.",
+        "hint": "Manual de la casa, carta de bienvenida o notas. Las imágenes del PDF se añaden como fotos.",
         "done": "Los datos se han leído.",
         "found": "{n} campos tomados del PDF. Revise los valores marcados."
       },
-      "basics": "Datos básicos",
-      "sizes": "Superficies y habitaciones",
-      "conditionTitle": "Estado y disponibilidad",
-      "addressTitle": "Dirección",
-      "energyTitle": "Certificado energético",
-      "costsTitle": "Comisión y costes",
-      "moreTitle": "Equipamiento y más datos",
-      "features": "Equipamiento",
-      "removeFeature": "Quitar {name}",
-      "addFeaturePlaceholder": "Otro equipamiento",
-      "addFeature": "Añadir",
-      "extra": "Más datos",
+      "basics": "El alojamiento",
       "removeExtra": "Quitar {name}",
-      "extraLabel": "Denominación",
-      "extraValue": "Valor",
-      "addExtra": "Añadir"
+      "extraLabel": "Tema, p. ej. Calefacción",
+      "extraValue": "Lo que deben saber",
+      "addExtra": "Añadir",
+      "arrivalTitle": "Llegada y salida",
+      "arrivalText": "Horarios e instrucciones paso a paso. Se imprimen tal como las escriba.",
+      "essentialsTitle": "Wifi, aparcamiento, emergencias",
+      "essentialsText": "El wifi lleva un código QR en la guía: los huéspedes lo escanean y se conectan. Sin número de emergencias propio imprimimos el de su país.",
+      "rulesTitle": "Normas de la casa",
+      "rulesText": "Elija las habituales o escriba las suyas. Mejor una frase corta por norma.",
+      "rules": "Normas",
+      "removeRule": "Quitar {name}",
+      "addRulePlaceholder": "Otra norma, p. ej. Las toallas de playa están en el pasillo",
+      "addRule": "Añadir",
+      "extraTitle": "Información útil",
+      "extraText": "Calefacción, basura, lavadora, la puerta que se atasca: todo lo que sus huéspedes le preguntan."
     },
     "location": {
       "addressTitle": "Dirección",
-      "addressText": "La dirección del paso 1. Los cambios valen para todo el dosier.",
-      "hideAddress": "No mostrar la dirección exacta en el dosier",
-      "hideAddressHint": "La dirección solo se usa para el análisis. En el dosier solo aparece la localidad y una zona aproximada en el mapa.",
-      "analysisTitle": "Análisis del entorno",
-      "analysisText": "Buscamos comercios, transporte, deporte, educación, salud, gastronomía y naturaleza cercanos.",
-      "analyze": "Analizar ubicación",
+      "addressText": "La dirección del alojamiento. Se imprime en la página de lo esencial y sirve para buscar lo que hay cerca.",
+      "hideAddress": "No imprimir la dirección exacta",
+      "hideAddressHint": "La dirección solo se usa para el análisis. En la guía solo aparecen la localidad y una zona aproximada en el mapa.",
+      "analysisTitle": "Qué hay cerca",
+      "analysisText": "Buscamos supermercados, restaurantes, transporte público, farmacias, lugares de interés, parques y bares alrededor del alojamiento.",
+      "analyze": "Buscar lugares cercanos",
       "reanalyze": "Analizar de nuevo",
       "analyzing": "Analizando …",
       "remaining": "Quedan {left} de {max} análisis",
       "needAddress": "Introduzca primero al menos la localidad o la calle.",
-      "limitReached": "Ha usado todos los análisis de este dosier. El resultado permanece guardado.",
-      "done": "La ubicación se ha analizado.",
+      "limitReached": "Ha usado todas las búsquedas de esta guía. El resultado permanece guardado.",
+      "done": "Se ha analizado el entorno.",
       "resultTitle": "Resultado",
       "removePlace": "Quitar {name}",
       "addedByHand": "añadido a mano",
@@ -658,19 +637,30 @@
       "addUnit": "Unidad",
       "addButton": "Añadir lugar",
       "editHint": "Quite los lugares que no encajen o añada los que el análisis no encontró. Sus cambios se conservan al analizar de nuevo.",
-      "nothingFound": "No se han encontrado instalaciones cercanas.",
-      "mapLabel": "Mapa con el inmueble y las instalaciones",
+      "nothingFound": "No se encontró nada cerca.",
+      "mapLabel": "Mapa con el alojamiento y lugares cercanos",
       "mapCredit": "Datos del mapa © Google",
       "mapConsentButton": "Cargar mapa de Google",
       "mapConsentText": "El mapa interactivo procede de Google. Al cargarlo, su dirección IP se transmite a Google. El PDF siempre incluye el mapa.",
       "mapConsentRevoke": "Volver a desactivar el mapa de Google en este navegador",
-      "approx": "Ubicación aproximada"
+      "approx": "Ubicación aproximada",
+      "favouritesTitle": "Sus lugares favoritos",
+      "favouritesText": "Sus recomendaciones tienen una página propia: su café preferido, la mejor playa, el paseo al atardecer. Hasta 10.",
+      "favouritesEmpty": "Aún no hay favoritos.",
+      "favouritesMax": "El máximo son {max} lugares.",
+      "favouriteAdd": "Añadir lugar",
+      "favouriteName": "Nombre del lugar",
+      "favouriteCategory": "Tipo de lugar",
+      "favouriteNote": "Su recomendación, p. ej. Vaya temprano los sábados, al lado hay mercado",
+      "favouriteUp": "Subir {name}",
+      "favouriteDown": "Bajar {name}",
+      "favouriteRemove": "Quitar {name}"
     },
     "images": {
-      "photosTitle": "Fotos del inmueble",
+      "photosTitle": "Fotos del alojamiento",
       "photosText": "La primera foto, o la marcada con una estrella, es la imagen de portada.",
       "plansTitle": "Planos",
-      "plansText": "Los planos se identifican como tales en el dosier.",
+      "plansText": "Los planos tienen su propia página en la guía.",
       "uploadPhotos": "Arrastre fotos aquí o selecciónelas",
       "uploadPlans": "Arrastre planos aquí o selecciónelos",
       "hint": "JPG o PNG",
@@ -682,39 +672,36 @@
       "delete": "Eliminar"
     },
     "texts": {
-      "languageTitle": "Idioma del dosier",
-      "languageText": "Se aplica a los textos generados y a todos los textos fijos del dosier. Puede ser distinto del idioma de la interfaz.",
-      "language": "Idioma del dosier",
-      "objectTitle": "Descripción del inmueble",
-      "locationTitle": "Descripción de la ubicación",
-      "object": {
-        "label": "Descripción del inmueble",
-        "placeholder": "Aún no hay texto. Genérelo o escríbalo usted mismo."
-      },
-      "location": {
-        "label": "Descripción de la ubicación",
-        "placeholder": "Aún no hay texto. Realice primero el análisis de ubicación."
-      },
+      "languageTitle": "Idioma de la guía",
+      "languageText": "Se aplica a los textos generados y a todos los textos fijos de la guía. Puede ser distinto del idioma de la interfaz.",
+      "language": "Idioma de la guía",
+      "locationTitle": "Guía del barrio",
+      "location": {"label": "Guía del barrio", "placeholder": "Aún no hay texto. Busque primero lugares cercanos o añada sus favoritos (paso 2)."},
       "generate": "Generar texto",
       "regenerate": "Generar de nuevo",
       "generated": "El texto se ha creado.",
       "drop": "Suelte aquí un archivo .txt o .md para usar su texto.",
       "dropBad": "Aquí solo se pueden soltar archivos de texto (.txt, .md).",
       "editHint": "Puede ajustar cada frase.",
-      "contactTitle": "Texto de la página de contacto",
+      "contactTitle": "Frase de la última página",
       "contactLabel": "Frase sobre sus datos de contacto",
       "contactReset": "Usar la frase estándar",
       "contactHint": "Se muestra en la última página. Déjelo vacío para la frase estándar. Hasta {max} caracteres.",
-      "needLocation": "Para la descripción de la ubicación necesitamos primero el análisis de ubicación (paso 2).",
+      "needLocation": "Para la guía del barrio necesitamos lugares cercanos o al menos uno de sus favoritos (paso 2).",
       "overwriteTitle": "¿Sobrescribir su propio texto?",
       "overwriteText": "Ha editado este texto. Si lo genera de nuevo, se perderá su versión.",
       "overwrite": "Sobrescribir",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "welcomeTitle": "Mensaje de bienvenida",
+      "welcomeText": "La primera página que leen sus huéspedes. Redactado con sus datos y fotos; la contraseña del wifi, los códigos y las instrucciones de llegada no se envían a la IA para ello.",
+      "welcome": {
+        "label": "Mensaje de bienvenida",
+        "placeholder": "Aún no hay texto. Genérelo o escríbalo usted mismo."
+      },
+      "locationText": "Redactada con los lugares cercanos encontrados y sus favoritos."
     },
     "design": {
       "arrange": {
-        "title": "Orden de las páginas",
-        "text": "Oculte páginas opcionales, reordene páginas y los bloques de una página, o deje que una página se reorganice automáticamente. Se mantienen los colores, la tipografía y el diseño del documento. La portada queda primera y el contacto última.",
         "up": "Subir",
         "down": "Bajar",
         "hide": "Ocultar página",
@@ -726,39 +713,37 @@
         "layoutDefault": "Como el documento",
         "blocks": {
           "photo": "Foto",
-          "price": "Precio",
-          "stats": "Cifras clave",
-          "facts": "Datos",
+          "stats": "De un vistazo",
+          "facts": "Lo esencial",
           "lead": "Introducción",
           "body": "Texto",
-          "features": "Equipamiento",
-          "details": "Detalles",
+          "features": "Normas de la casa",
+          "details": "Información útil",
           "map": "Mapa",
           "groups": "Lugares cercanos",
-          "energy": "Certificado energético",
-          "commission": "Comisión",
-          "legal": "Avisos legales",
-          "imprint": "Aviso legal"
+          "wifi": "Wifi",
+          "checkin": "Entrada",
+          "checkout": "Salida",
+          "picks": "Lugares favoritos"
         },
         "resetOrder": "Orden original",
         "kinds": {
           "cover": "Portada",
-          "facts": "Datos",
-          "description": "Descripción",
-          "features": "Equipamiento",
+          "facts": "Lo esencial",
+          "description": "Bienvenida",
+          "features": "Normas de la casa",
           "gallery": "Galería",
           "floorplan": "Plano",
-          "location": "Ubicación",
-          "legal": "Avisos legales",
-          "contact": "Contacto",
+          "location": "El barrio",
+          "contact": "Anfitrión y emergencias",
           "statement": "Frase destacada",
           "photo": "Foto",
-          "opener": "Apertura de capítulo"
+          "opener": "Apertura de capítulo",
+          "arrival": "Llegada y salida",
+          "picks": "Lugares favoritos"
         }
       },
       "tweaks": {
-        "title": "Colores y tipografías",
-        "text": "Ajuste el diseño generado. El contraste y las combinaciones se comprueban automáticamente para que el folleto siga siendo legible.",
         "colors": {
           "accent": "Acento",
           "ink": "Texto",
@@ -770,13 +755,6 @@
         "body": "Tipografía del texto",
         "bodyHint": "Solo se muestran las tipografías que combinan con la de los títulos.",
         "reset": "Volver al diseño generado",
-        "groups": {
-          "colors": "Colores",
-          "type": "Tipografía",
-          "frame": "Diseño de página",
-          "families": "Familias de página",
-          "cover": "Portada"
-        },
         "fields": {
           "type_scale": "Tamaño de títulos",
           "type_body": "Tamaño del texto (pt)",
@@ -798,10 +776,10 @@
           "frame_background": "Fondo de página",
           "pages_compose": "Familia de página",
           "pages_rhythm": "Ritmo",
-          "pages_facts": "Datos",
-          "pages_features": "Equipamiento",
+          "pages_facts": "Lo esencial",
+          "pages_features": "Normas de la casa",
           "pages_gallery": "Galería",
-          "cover_mark": "Mostrar logotipo / nombre de empresa en la portada",
+          "cover_mark": "Mostrar logotipo / nombre en la portada",
           "cover_variant": "Diseño de portada",
           "cover_tone": "Color de portada",
           "cover_align": "Alineación"
@@ -900,75 +878,35 @@
         }
       },
       "groups": {
-        "colors": { "title": "Colores", "hint": "Los cinco colores del dosier" },
+        "colors": { "title": "Colores", "hint": "Los cinco colores de la guía" },
         "type": { "title": "Tipografías", "hint": "Tipos de letra, tamaños y espaciado" },
         "frame": { "title": "Maquetación general", "hint": "Márgenes, esquinas, encabezado y pie de página" },
-        "families": { "title": "Contenido de las páginas", "hint": "Disposición de fotos, datos, equipamiento y galería" },
+        "families": { "title": "Contenido de las páginas", "hint": "Disposición de fotos, lo esencial, normas de la casa y galería" },
         "cover": { "title": "Portada", "hint": "Estructura y color de la primera página" },
         "order": { "title": "Orden de las páginas", "hint": "Reordenar u ocultar páginas y sus bloques" },
-        "branding": { "title": "Logotipo y contacto", "hint": "Sus logotipos y los datos de contacto del dosier" },
-        "house": { "title": "Estilo propio", "hint": "Empezar los nuevos dosieres con este aspecto" }
+        "branding": { "title": "Logotipo y contacto", "hint": "Sus logotipos y sus datos de contacto en la guía" },
+        "house": { "title": "Estilo propio", "hint": "Empezar las guías nuevas con este aspecto" }
       },
-      "designFonts": "Tipografía: {heading} + {body}",
-      "layoutTitle": "Estilo de diseño",
-      "layoutText": "Le sugerimos un estilo acorde con su inmueble. Puede cambiarlo en cualquier momento.",
-      "suggested": "Sugerido",
-      "suggestionNote": "Para este inmueble sugerimos «{style}».",
-      "applySuggestion": "Aplicar",
       "layouts": {
-        "minimal": { "name": "Minimalista", "text": "Mucho espacio en blanco, líneas limpias, tipografía serena." },
-        "elegant": { "name": "Elegante", "text": "Títulos con serifa, portada centrada, detalles finos." },
-        "luxury": { "name": "Premium", "text": "Superficies oscuras, foto de portada a sangre, acentos dorados." },
-        "modern": { "name": "Moderno", "text": "Bloques de color, tipografía contundente, precio destacado." }
+        "minimal": { "name": "Minimalista" },
+        "elegant": { "name": "Elegante" },
+        "luxury": { "name": "Premium" },
+        "modern": { "name": "Moderno" }
       },
-      "colorsTitle": "Colores",
-      "colors": {
-        "mode": "Cómo elegir los colores",
-        "preset": "Paleta predefinida",
-        "brand": "Desde color de marca",
-        "custom": "Definir uno a uno",
-        "brandColor": "Color de marca",
-        "brandHint": "A partir de su color generamos automáticamente una paleta a juego.",
-        "presets": {
-          "graphite": "Grafito",
-          "forest": "Bosque",
-          "navy": "Marino",
-          "bordeaux": "Burdeos",
-          "stone": "Piedra",
-          "azure": "Azur"
-        },
-        "keys": {
-          "primary": "Principal",
-          "secondary": "Secundario",
-          "accent": "Acento",
-          "background": "Fondo",
-          "text": "Texto"
-        }
-      },
-      "fontsTitle": "Tipografía",
-      "fontsText": "Combinaciones seleccionadas y profesionales de tipografía de títulos y de texto.",
-      "fonts": {
-        "label": "Combinación tipográfica",
-        "sampleHeading": "Luminoso piso señorial",
-        "sampleBody": "Ä Ö Ü ß ñ ¿ ¡ – El piso es céntrico y tranquilo."
-      },
-      "brandingTitle": "Marca y contacto",
       "branding": {
         "logo": "Logotipo",
-        "logoHint": "Aparece en la portada y en la página de contacto. Procede de su perfil.",
+        "logoHint": "Aparece en la portada y en la página del anfitrión. Procede de su perfil.",
         "footerLogo": "Logotipo del pie de página (opcional)",
-        "footerLogoHint": "Solo para este dosier: aparece en el pie de cada página interior. Sin él, allí también se usa el logotipo de su perfil.",
+        "footerLogoHint": "Solo para esta guía: aparece en el pie de cada página interior. Sin él, allí también se usa el logotipo de su perfil.",
         "footerLogoRemove": "Quitar el logotipo del pie",
-        "profileHint": "Los cambios también se aplican a su perfil y a todos los nuevos dosieres.",
+        "profileHint": "Los cambios también se aplican a su perfil y a todas las guías nuevas.",
         "toProfile": "Al perfil"
       },
-      "houseStyleTitle": "Estilo propio",
-      "houseStyleText": "Guarde diseño, colores y tipografía. Los nuevos dosieres empezarán con este estilo.",
       "saveHouseStyle": "Guardar como estilo propio",
       "houseStyleSaved": "Estilo propio guardado."
     },
     "review": {
-      "previewTitle": "Su dosier",
+      "previewTitle": "Su guía de bienvenida",
       "previewText": "Todas las páginas en vista previa. Hasta el pago la vista previa lleva marca de agua; después ya no.",
       "previewTextPaid": "Todas las páginas en vista previa, sin marca de agua.",
       "complete": {
@@ -978,219 +916,330 @@
         "goToStep": "Ir al paso {n}",
         "hints": {
           "cover": "Aún no hay ninguna foto.",
-          "location": "La ubicación aún no se ha analizado.",
-          "objectText": "Aún falta la descripción del inmueble.",
-          "locationText": "Aún falta la descripción de la ubicación."
+          "location": "Aún no se han buscado lugares cercanos.",
+          "locationText": "Falta la guía del barrio.",
+          "welcomeText": "Falta el mensaje de bienvenida.",
+          "wifi": "Aún no hay datos del wifi.",
+          "favourites": "Aún no ha añadido lugares favoritos."
         }
       },
       "buy": {
-        "title": "Comprar dosier",
+        "title": "Comprar guía",
         "net": "neto",
         "vat": "más {vat} % de IVA ({gross} brutos)",
         "quotaTitle": "Usar cupo del plan",
-        "quotaText": "Se consumirá 1 de los {left} dosieres restantes (de {total}).",
+        "quotaText": "Se consumirá 1 de las {left} guías restantes (de {total}).",
         "useQuota": "Usar cupo",
         "pay": "Pagar ahora",
         "blocked": "Complete primero los datos obligatorios que faltan.",
         "watermarkNote": "Tras el pago la marca de agua desaparece: en la vista previa y en el PDF.",
         "lockWarningTitle": "Después no se puede editar",
-        "lockWarningText": "Con la primera descarga el dosier queda finalizado. Después no podrá modificarlo. Revise ahora todas las páginas.",
-        "paid": "Pagado. Ya puede descargar el dosier.",
+        "lockWarningText": "Con la primera descarga la guía queda finalizada. Después no podrá modificarla. Revise ahora todas las páginas.",
+        "paid": "Pagada. Ya puede descargar la guía.",
         "paidToast": "Pago realizado.",
         "cancelledToast": "Se ha cancelado el pago.",
-        "quotaUsed": "Se ha consumido un dosier de su cupo.",
-        "freeTitle": "Tu primer dosier es gratis",
-        "freeText": "Este dosier corre de nuestra cuenta. Después, cada dosier cuesta 30 € netos, o puedes elegir un plan.",
-        "useFree": "Usar mi dosier gratis",
-        "freeUsed": "Dosier gratis utilizado. Ya puedes descargarlo.",
+        "quotaUsed": "Se ha consumido una guía de su cupo.",
+        "freeTitle": "Su primera guía es gratis",
+        "freeText": "Esta guía corre de nuestra cuenta. Después, cada guía cuesta 30 € netos, o puede elegir un plan.",
+        "useFree": "Usar mi guía gratis",
+        "freeUsed": "Guía gratis utilizada. Ya puede descargarla.",
         "lockedTitle": "Bloqueado",
-        "lockedText": "Este dosier se ha descargado y ya no se puede editar. Puede descargarlo de nuevo cuantas veces quiera.",
+        "lockedText": "Esta guía se ha descargado y ya no se puede editar. Puede descargarla de nuevo cuantas veces quiera.",
         "duplicate": "Duplicar como nuevo borrador",
         "duplicated": "Copia creada como nuevo borrador.",
-        "duplicateHint": "El duplicado cuenta como un nuevo dosier (nueva compra o cupo)."
+        "duplicateHint": "El duplicado cuenta como una guía nueva (nueva compra o cupo)."
       }
     }
   },
   "landing": {
     "hero": {
-      "eyebrow": "Para agentes inmobiliarios",
-      "title": "De sus datos a un dosier que vende, en 10 minutos.",
-      "subtitle": "Suba simplemente su PDF con los datos del inmueble. %brand% lo lee todo, analiza la ubicación, redacta los textos y diseña un dosier de alta calidad con su imagen de marca. Verá cada paso en directo.",
-      "ctaPrimary": "Crear dosier ahora",
+      "eyebrow": "Para anfitriones de alquiler vacacional",
+      "title": "Una guía de bienvenida que sus huéspedes sí leen. Lista en minutos.",
+      "subtitle": "Importe su manual de la casa en PDF o rellene un breve formulario. %brand% busca lo que hay cerca, redacta la bienvenida y una guía del barrio y diseña un PDF listo para imprimir con código QR del wifi. Usted ve cada página en directo.",
+      "ctaPrimary": "Crear guía de bienvenida",
       "ctaSecondary": "Ver ejemplos",
       "ctaSecondaryShort": "Ejemplos",
-      "micro1": "Primer dosier con PDF gratis",
+      "micro1": "Primera guía con PDF gratis",
       "micro2": "Sin tarjeta de crédito",
-      "micro3": "Solo paga cuando le guste el resultado",
-      "stageLabel": "Un PDF de datos se convierte en un dosier diseñado",
-      "pdfName": "Datos-inmueble.pdf",
+      "micro3": "Solo paga si le gusta el resultado",
+      "stageLabel": "Un manual de la casa se convierte en una guía de bienvenida diseñada",
+      "pdfName": "Manual-de-la-casa.pdf",
       "pdfStatus": "Leyendo …",
       "live": "Vista previa en directo"
     },
     "problem": {
       "eyebrow": "¿Le suena?",
-      "title": "Un buen dosier le cuesta horas que preferiría dedicar a sus clientes.",
+      "title": "En cada estancia, las mismas preguntas: ¿cuál es la contraseña del wifi, dónde aparco, dónde está la farmacia más cercana?",
       "p1": {
-        "title": "Horas en Word e InDesign",
-        "text": "Redactar textos, encajar imágenes, ajustar el diseño. Por inmueble se pierde mucho tiempo enseguida."
+        "title": "Mensajes a las 11 de la noche",
+        "text": "Los huéspedes le escriben por el wifi, la caja de llaves o la calefacción, a menudo justo cuando está ocupado o durmiendo."
       },
       "p2": {
-        "title": "Agencias caras, esperas largas",
-        "text": "Un dosier diseñado profesionalmente por una agencia cuesta dinero y lleva tiempo. Hasta entonces, el inmueble no está online."
+        "title": "Una carpeta que nadie abre",
+        "text": "Un Word impreso con consejos antiguos y una foto borrosa del router no invita a nadie a leer."
       },
       "p3": {
-        "title": "Dosieres que se parecen a todos los demás",
-        "text": "Las plantillas estándar del software inmobiliario hacen su inmueble intercambiable y su marca invisible."
+        "title": "Consejos dispersos por todas partes",
+        "text": "Sus mejores recomendaciones están en chats antiguos, notas y su cabeza, y las vuelve a escribir para cada huésped."
       },
-      "bridge": "Y, sin embargo, el dosier suele ser la primera impresión que un comprador se lleva de usted y de su inmueble."
+      "bridge": "Una guía de bienvenida clara responde a estas preguntas antes de que se hagan, y es lo primero que sus huéspedes tienen en las manos."
     },
     "beforeAfter": {
-      "title": "De la lista de datos al documento de venta.",
+      "title": "De las notas a la guía de bienvenida.",
       "before": "Antes",
       "after": "Después",
-      "slider": "Control entre antes y después",
-      "sheetTitle": "Datos del inmueble",
-      "caption": "Los mismos datos. Un dosier terminado.",
+      "slider": "Control deslizante entre antes y después",
+      "sheetTitle": "Notas de la casa",
+      "caption": "Los mismos datos. Una guía de bienvenida terminada.",
       "rows": {
-        "r1": { "k": "Inmueble", "v": "Piso de 3 habitaciones" },
-        "r2": { "k": "Superficie", "v": "94,5 m²" },
-        "r3": { "k": "Precio", "v": "489.000 €" },
-        "r4": { "k": "Año", "v": "1998" },
-        "r5": { "k": "Planta", "v": "3.ª" },
-        "r6": { "k": "Clase energética", "v": "C" }
+        "r1": {
+          "k": "Wifi",
+          "v": "Stadtpark-Gast · sonnenbalkon24"
+        },
+        "r2": {
+          "k": "Entrada",
+          "v": "15:00–22:00"
+        },
+        "r3": {
+          "k": "Salida",
+          "v": "hasta las 11:00"
+        },
+        "r4": {
+          "k": "Llaves",
+          "v": "Caja de llaves a la derecha de la puerta"
+        },
+        "r5": {
+          "k": "Aparcamiento",
+          "v": "Calle lateral, gratis"
+        },
+        "r6": {
+          "k": "Basura",
+          "v": "Contenedores en el patio"
+        }
       }
     },
     "how": {
       "eyebrow": "Cómo funciona",
       "title": "Tres pasos. Sin conocimientos de diseño.",
       "s1": {
-        "title": "Subir PDF",
-        "text": "Suba los datos de su inmueble. Leemos precio, superficie, habitaciones, certificado energético y todo lo demás automáticamente. Lo que falte lo añade en unos clics."
+        "title": "Importar o rellenar",
+        "text": "Suba su manual de la casa en PDF, pegue el enlace de su anuncio o use el formulario: llegada, wifi, aparcamiento, normas de la casa y lo que sus huéspedes deben saber. Los valores importados quedan marcados para que los revise."
       },
       "s2": {
-        "title": "Ajustar y ver en directo",
-        "text": "Añada imágenes, elija el estilo, defina colores y logotipo. La ubicación se analiza automáticamente y la IA redacta los textos. Cada cambio se ve al instante en la vista previa."
+        "title": "Revisar y ver en directo",
+        "text": "Añada fotos y sus lugares favoritos. Buscamos supermercados, restaurantes, transporte, farmacias y lugares de interés en la zona, y la IA redacta la bienvenida y la guía del barrio. Cada cambio se ve al instante en la vista previa."
       },
       "s3": {
         "title": "Descargar",
-        "text": "¿Le gusta el resultado? Entonces descargue su dosier como PDF listo para imprimir."
+        "text": "¿Le gusta el resultado? Descargue un PDF A4 listo para imprimir, para dejarlo en el alojamiento o enviarlo a sus huéspedes antes de la llegada."
       },
-      "cta": "Crear dosier ahora",
-      "micro": "El primer borrador es gratis."
+      "cta": "Crear guía de bienvenida",
+      "micro": "La primera guía de bienvenida es gratis."
     },
     "features": {
       "eyebrow": "Funciones",
-      "title": "Todo lo que necesita un dosier sólido. Automáticamente.",
+      "title": "Todo lo que necesita una buena guía de bienvenida. Automáticamente.",
       "read": {
-        "title": "Lectura automática",
-        "headline": "Se acabó teclear datos.",
-        "text": "Nuestra IA lee su PDF y rellena todos los campos. Los datos obligatorios que faltan se marcan para que no se olvide nada."
+        "title": "Importación",
+        "headline": "Empiece con lo que ya tiene.",
+        "text": "Suba su manual de la casa o su carta de bienvenida en PDF y el formulario se rellena solo. Los enlaces de anuncios funcionan con muchas webs; Airbnb bloquea el acceso automático, así que allí el PDF o el formulario son la vía fiable. Los valores importados quedan marcados para que los revise."
       },
       "location": {
-        "title": "Análisis de ubicación con mapa",
-        "headline": "La ubicación vende. Nosotros la mostramos.",
-        "text": "Introduzca la dirección. Encontramos supermercados, colegios, estaciones, médicos, gimnasios y parques cercanos y los mostramos en un mapa claro dentro del dosier. Si lo prefiere, sin la dirección exacta."
+        "title": "Entorno con mapa",
+        "headline": "Lo que hay cerca, en una página.",
+        "text": "Introduzca la dirección. Encontramos supermercados, restaurantes, transporte público, farmacias, lugares de interés, parques y bares cercanos y los mostramos en un mapa claro en la guía. Sin la dirección exacta si lo prefiere."
       },
       "texts": {
         "title": "Textos",
-        "headline": "La descripción del inmueble con un clic.",
-        "text": "La IA redacta una descripción atractiva del inmueble y de la ubicación a partir de sus datos. Puede ajustar cada frase o regenerarla."
+        "headline": "Una bienvenida y una guía del barrio, redactadas para usted.",
+        "text": "La IA redacta un cálido mensaje de bienvenida y una guía del barrio a partir de sus datos, los lugares cercanos y sus favoritos. Puede ajustar cada frase o pedir una nueva versión. Al redactar, la IA nunca ve la contraseña del wifi ni los códigos de la puerta."
       },
       "brand": {
-        "title": "Marca",
-        "headline": "Cada dosier inconfundiblemente suyo.",
-        "text": "Defina una vez logotipo, color de marca y tipografía, y todos los dosieres futuros tendrán un aspecto coherente. Elija entre estilos como Minimalista, Elegante o Premium. Le sugerimos el estilo adecuado para su inmueble."
+        "title": "Diseño",
+        "headline": "Cada guía con su propio diseño.",
+        "text": "Cada guía de bienvenida recibe un diseño generado para ella: colores, tipografías y maquetación. Ajústelo a su gusto, añada su logotipo y guarde un estilo propio para todos sus alojamientos."
       },
-      "live": {
-        "title": "Vista previa en directo",
-        "headline": "Ve lo que obtiene.",
-        "text": "Cada dato aparece al instante en la vista previa. Sin sorpresas al descargar."
+      "wifi": {
+        "title": "Lo esencial",
+        "headline": "Conectados con un escaneo.",
+        "text": "El wifi lleva un código QR: los huéspedes apuntan con la cámara del móvil y se conectan. La entrada y la salida, el aparcamiento y el número de emergencias están a mano."
       },
-      "law": {
-        "title": "Datos obligatorios",
-        "headline": "Datos obligatorios incluidos.",
-        "text": "Los datos del certificado energético y los avisos de comisión están integrados según la región. La herramienta le avisa cuando falta algo."
+      "rules": {
+        "title": "Normas y consejos",
+        "headline": "Normas y consejos fáciles de encontrar.",
+        "text": "Elija las normas de la casa habituales o escriba las suyas, añada lo que los huéspedes siempre preguntan y hasta 10 lugares favoritos, cada uno con su consejo personal."
       },
       "demo": {
-        "pdf": "Datos-inmueble.pdf",
+        "pdf": "Manual-de-la-casa.pdf",
         "missing": "Falta",
-        "open": "Abierto",
-        "ok": "Ok",
-        "f1": { "k": "Precio", "v": "489.000 €" },
-        "f2": { "k": "Superficie", "v": "94,5 m²" },
-        "f3": { "k": "Habitaciones", "v": "3" },
-        "f4": { "k": "Clase energética", "v": "–" },
-        "l1": { "k": "Metro", "v": "450 m" },
-        "l2": { "k": "Supermercado", "v": "220 m" },
-        "l3": { "k": "Colegio", "v": "640 m" },
-        "l4": { "k": "Parque", "v": "700 m" },
-        "sampleText": "Este luminoso piso de 3 habitaciones destaca por su distribución bien pensada y sus grandes ventanales, que llenan de luz las estancias.",
-        "c1": "Datos del certificado energético",
-        "c2": "Aviso de comisión",
-        "c3": "Clase de eficiencia energética"
+        "f1": {
+          "k": "Entrada",
+          "v": "15:00"
+        },
+        "f2": {
+          "k": "Salida",
+          "v": "11:00"
+        },
+        "f3": {
+          "k": "Wifi",
+          "v": "Stadtpark-Gast"
+        },
+        "f4": {
+          "k": "Aparcamiento"
+        },
+        "l1": {
+          "k": "Supermercado",
+          "v": "220 m"
+        },
+        "l2": {
+          "k": "Parada de autobús",
+          "v": "120 m"
+        },
+        "l3": {
+          "k": "Farmacia",
+          "v": "310 m"
+        },
+        "l4": {
+          "k": "Parque",
+          "v": "700 m"
+        },
+        "sampleText": "¡Bienvenidos al piso clásico junto al parque! Nos alegra que pasen sus días en Múnich con nosotros. Todo lo necesario para su llegada está en las páginas siguientes.",
+        "r1": "Prohibido fumar",
+        "r2": "Silencio a partir de las 22:00",
+        "r3": "Por favor, separe la basura"
       }
     },
     "styles": {
-      "eyebrow": "Estilos",
+      "eyebrow": "Diseños",
       "title": "Encuentre su estilo.",
-      "lead": "Cada dosier recibe su propio diseño para todo el documento. Estas seis direcciones muestran la variedad; el suyo se compone para su inmueble.",
-      "sampleNote": "Inmueble de ejemplo con datos ficticios.",
+      "lead": "Cada guía de bienvenida recibe su propio diseño para todo el documento. Estas seis direcciones muestran la variedad; el suyo se compone para su alojamiento.",
+      "sampleNote": "Alojamiento de muestra con datos de ejemplo.",
       "cta": "Empezar con este diseño"
     },
     "compare": {
-      "title": "¿Cuánto le cuesta hoy un dosier?",
+      "title": "¿Cómo hace hoy su guía de bienvenida?",
       "criterion": "Criterio",
-      "diy": "Por su cuenta",
-      "agency": "Agencia / diseñador",
+      "diy": "Word / Canva",
+      "template": "Plantilla comprada",
       "rows": {
-        "time": { "label": "Tiempo necesario", "diy": "Alto", "agency": "Con espera", "us": "Pocos minutos" },
-        "cost": { "label": "Coste", "diy": "Su tiempo de trabajo", "agency": "Según el encargo", "us": "Desde 30 € netos" },
-        "design": { "label": "Diseño profesional", "diy": "Según el talento", "agency": "Sí", "us": "Sí" },
-        "location": { "label": "Análisis de ubicación con mapa", "diy": "Manual", "agency": "Normalmente aparte", "us": "Incluido" },
-        "texts": { "label": "Textos", "diy": "Escribirlos usted", "agency": "En parte", "us": "Generados por IA, editables" },
-        "brand": { "label": "Su marca", "diy": "Laborioso", "agency": "Sí", "us": "Guardar estilo propio" },
-        "changes": { "label": "Cambios", "diy": "Siempre, pero tedioso", "agency": "De pago", "us": "Ilimitados hasta la descarga" }
+        "time": {
+          "label": "Tiempo necesario",
+          "diy": "Alto",
+          "template": "Medio",
+          "us": "Unos minutos"
+        },
+        "cost": {
+          "label": "Coste",
+          "diy": "Su tiempo de trabajo",
+          "template": "Plantilla más su tiempo",
+          "us": "Primera guía gratis, luego 30 € netos"
+        },
+        "design": {
+          "label": "Diseño",
+          "diy": "Según el talento",
+          "template": "La misma que otros compradores",
+          "us": "Diseño propio para cada guía"
+        },
+        "location": {
+          "label": "Mapa con lugares cercanos",
+          "diy": "A mano",
+          "template": "A mano",
+          "us": "Incluido"
+        },
+        "texts": {
+          "label": "Bienvenida y guía del barrio",
+          "diy": "Escribirlas usted",
+          "template": "Escribirlas usted",
+          "us": "Redactadas por IA, editables"
+        },
+        "wifi": {
+          "label": "Código QR del wifi",
+          "diy": "Con otra herramienta",
+          "template": "Con otra herramienta",
+          "us": "Integrado"
+        },
+        "changes": {
+          "label": "Cambios",
+          "diy": "Cuando quiera, pero laborioso",
+          "template": "Cuando quiera, pero laborioso",
+          "us": "Ilimitados hasta la descarga"
+        }
       }
     },
     "faq": {
       "title": "Preguntas frecuentes",
       "items": {
-        "pay": { "q": "¿Tengo que pagar por adelantado?", "a": "No. Su primer dosier es gratis, con descarga del PDF incluida. Después crea cada dosier gratis y lo ve completo en la vista previa. Solo se paga al descargar." },
-        "pdf": { "q": "¿Qué PDF puedo subir?", "a": "Cualquier PDF con datos del inmueble, por ejemplo exportaciones de su software inmobiliario. También puede introducir los datos directamente." },
-        "wrong": { "q": "¿Y si se reconocen mal los datos?", "a": "Todos los campos son editables. Los valores detectados automáticamente están marcados para que los revise rápido." },
-        "edit": { "q": "¿Puedo cambiar el dosier después de comprarlo?", "a": "Hasta la descarga puede cambiar su dosier tantas veces como quiera y verlo en el navegador con marca de agua. Tras la primera descarga queda finalizado y no se puede cambiar. Con «Duplicar» crea una copia como nuevo borrador." },
-        "address": { "q": "¿Tiene que aparecer la dirección exacta en el dosier?", "a": "No. La dirección se usa para el análisis de ubicación. En el dosier puede ocultarla y mostrar solo la localidad o el barrio." },
-        "legal": { "q": "¿Se incluyen los datos obligatorios?", "a": "Sí. Los datos del certificado energético y de la comisión forman parte del dosier según la región. La herramienta marca los datos obligatorios que faltan." },
-        "storage": { "q": "¿Cuánto tiempo se guardan mis dosieres?", "a": "Suscriptores: de forma permanente. Si el plan termina, los dosieres y archivos se eliminan un mes después, y le avisamos antes por correo. Compradores individuales: tras 6 meses sin iniciar sesión le avisamos por correo y un mes después se elimina la cuenta, salvo que inicie sesión." },
-        "cancel": { "q": "¿Puedo cancelar mi plan?", "a": "Sí, en cualquier momento. La cancelación se gestiona en su cuenta." },
-        "invoice": { "q": "¿Recibo una factura?", "a": "Sí, cada pago genera automáticamente una factura con IVA desglosado en su cuenta." }
+        "pay": {
+          "q": "¿Tengo que pagar por adelantado?",
+          "a": "No. Su primera guía de bienvenida es gratis, con la descarga del PDF incluida. Después crea cada guía gratis y la ve completa en la vista previa. Solo paga al descargarla."
+        },
+        "pdf": {
+          "q": "¿Qué puedo importar?",
+          "a": "Cualquier PDF con información de su alojamiento: un manual de la casa, una carta de bienvenida o sus notas. Las imágenes del PDF se añaden como fotos. También puede pegar el enlace de su anuncio; algunas plataformas, entre ellas Airbnb, bloquean el acceso automático, así que allí el PDF o el formulario son la vía fiable. O simplemente rellene el formulario."
+        },
+        "wrong": {
+          "q": "¿Y si algo se lee mal?",
+          "a": "Todos los campos se pueden editar. Los valores importados están marcados para que pueda revisarlos rápidamente."
+        },
+        "secrets": {
+          "q": "¿Ve la IA la contraseña del wifi y los códigos de la puerta?",
+          "a": "No cuando redacta sus textos. La contraseña del wifi, las instrucciones de llegada y salida (donde suelen estar los códigos de la puerta y de la caja de llaves) y el número de emergencias se omiten antes de redactar la bienvenida y la guía del barrio; se imprimen tal como los introdujo. Si importa un PDF o un anuncio, la IA lee su texto una vez para rellenar el formulario, tras eliminar direcciones de correo y números de teléfono. Si lo prefiere, introduzca esos datos directamente en el formulario."
+        },
+        "edit": {
+          "q": "¿Puedo cambiar la guía después de comprarla?",
+          "a": "Hasta la descarga puede modificar su guía tantas veces como quiera y verla en el navegador con marca de agua. Tras la primera descarga queda finalizada y ya no se puede cambiar. Con «Duplicar» crea una copia como nuevo borrador, por ejemplo para la próxima temporada (cuenta como una guía nueva)."
+        },
+        "address": {
+          "q": "¿Tiene que aparecer la dirección exacta?",
+          "a": "No. La dirección sirve para encontrar lugares cercanos. Puede ocultarla; la guía muestra entonces solo la localidad y una zona aproximada en el mapa."
+        },
+        "languages": {
+          "q": "¿En qué idiomas puedo crear la guía?",
+          "a": "Alemán, inglés y español. El idioma de la guía puede ser distinto del de la interfaz. Para huéspedes de varios países, cree una copia por idioma (cada una cuenta como una guía propia)."
+        },
+        "print": {
+          "q": "¿Puedo imprimir la guía o enviarla a mis huéspedes?",
+          "a": "Ambas cosas. Recibe un PDF A4 listo para imprimir: para dejarlo impreso en el alojamiento o para enviarlo antes de la llegada."
+        },
+        "storage": {
+          "q": "¿Cuánto tiempo se guardan mis guías?",
+          "a": "Suscriptores: de forma permanente. Si el plan termina, las guías y los archivos se eliminan un mes después, y le avisamos antes por correo. Compradores individuales: tras 6 meses sin iniciar sesión le avisamos por correo y un mes después se elimina la cuenta, salvo que inicie sesión."
+        },
+        "cancel": {
+          "q": "¿Puedo cancelar mi plan?",
+          "a": "Sí, en cualquier momento. La cancelación se gestiona en su cuenta."
+        },
+        "invoice": {
+          "q": "¿Recibo una factura?",
+          "a": "Sí, cada pago genera automáticamente una factura con IVA desglosado en su cuenta."
+        }
       }
     },
     "final": {
-      "title": "Su próximo inmueble merece un mejor dosier.",
-      "subtitle": "Empiece gratis ahora. En pocos minutos verá el resultado.",
-      "cta": "Crear dosier ahora",
-      "micro": "Sin tarjeta de crédito · Primer dosier con PDF gratis"
+      "title": "Sus huéspedes merecen una bienvenida mejor.",
+      "subtitle": "Empiece gratis ahora. En pocos minutos verá su guía de bienvenida.",
+      "cta": "Crear guía de bienvenida",
+      "micro": "Sin tarjeta de crédito · Primera guía con PDF gratis"
     }
   },
   "showcase": {
-    "gallery": { "name": "Galería", "text": "Lujo discreto: mucho espacio en blanco, tipografía fina y fotografía protagonista. Con páginas de imagen a sangre." },
-    "slate": { "name": "Pizarra", "text": "Estructurado y seguro: columnas claras, líneas firmes y tipografía condensada. Para inmuebles comerciales y de inversión." },
+    "gallery": { "name": "Galería", "text": "Tranquilo y luminoso: mucho espacio en blanco, tipografía fina y las fotos en primer plano. Con páginas de imagen completas." },
+    "slate": { "name": "Pizarra", "text": "Estructurado y claro: columnas definidas, líneas marcadas y tipografía estrecha. Ideal para pisos urbanos y lofts modernos." },
     "editorial": { "name": "Editorial", "text": "Aire de revista: citas destacadas, grandes cifras y juego asimétrico de imágenes con ritmo." },
-    "heritage": { "name": "Heritage", "text": "Para fincas y edificios históricos: serifas de exhibición, marcos finos y adornos medidos." },
+    "heritage": { "name": "Heritage", "text": "Para casas de campo, fincas y casas con historia: serifas expresivas, marcos finos y ornamento medido." },
     "nocturne": { "name": "Nocturne", "text": "Páginas oscuras, un acento cálido y fotografía grande. Cinematográfico, con páginas de capítulo." },
     "graphic": { "name": "Gráfico", "text": "Contundente y directo: grandes mayúsculas, líneas gruesas, imágenes desplazadas y portada tipográfica." }
   },
   "examples": {
-    "title": "Dosieres de ejemplo",
-    "lead": "Seis direcciones de diseño, una plantilla. Cada página se genera en directo a partir de los datos, igual que en su PDF final, y su dosier recibe un diseño compuesto a medida.",
-    "sampleNote": "Todos los ejemplos muestran un inmueble de muestra con datos ficticios.",
+    "title": "Guías de bienvenida de ejemplo",
+    "lead": "Seis direcciones de diseño, un mismo motor. Cada página se genera en directo a partir de los datos, exactamente como en su PDF final, y su guía recibe un diseño compuesto solo para ella.",
+    "sampleNote": "Todos los ejemplos muestran un alojamiento de muestra con datos inventados.",
     "cta": "Empezar con este diseño"
   },
   "support": {
     "title": "Soporte",
     "subtitle": "¿Preguntas, problemas o comentarios? Escríbanos. Respondemos por correo electrónico.",
-    "metaDescription": "Contacto con el soporte de %brand%: preguntas sobre dosieres, facturación y cuestiones técnicas.",
+    "metaDescription": "Contacto con el soporte de %brand%: preguntas sobre guías de bienvenida, facturación y cuestiones técnicas.",
     "name": "Nombre",
     "email": "Correo electrónico",
     "topic": "Tema",
@@ -1212,7 +1261,7 @@
   },
   "footer": {
     "support": "Soporte y contacto",
-    "tagline": "Dosieres inmobiliarios profesionales en minutos.",
+    "tagline": "Guías de bienvenida para alquileres vacacionales, listas en minutos.",
     "product": "Producto",
     "features": "Funciones",
     "legal": "Legal",

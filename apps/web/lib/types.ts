@@ -166,17 +166,14 @@ export interface ExposeSummary {
   created_at: string;
   updated_at: string;
   locked: boolean;
-  property_type?: string | null;
-  marketing_type?: MarketingType | null;
+  property_type?: PropertyType | null;
   city?: string | null;
+  guests?: number | null;
   /** For the dashboard card preview (rendered cover page when there is no cover photo). */
-  price?: number | null;
-  area_living?: number | null;
-  rooms?: number | null;
   design?: DesignSpec | null;
 }
 
-export type MarketingType = "sale" | "rent";
+export type PropertyType = "apartment" | "house" | "villa" | "cabin" | "room" | "other";
 
 export interface Address {
   street?: string | null;
@@ -186,39 +183,43 @@ export interface Address {
   country?: string | null;
 }
 
-export interface Energy {
-  certificate_type?: string | null;
-  value?: number | null;
-  carrier?: string | null;
-  class?: string | null;
+export type FavouriteCategory = "food" | "cafe" | "bar" | "shop" | "sight" | "nature" | "activity" | "other";
+export const FAVOURITE_CATEGORIES: FavouriteCategory[] = ["food", "cafe", "bar", "shop", "sight", "nature", "activity", "other"];
+
+/** One of the host's own recommendations. */
+export interface Favourite {
+  name: string;
+  category: FavouriteCategory;
+  note?: string | null;
 }
 
+/** The welcome book of one rental. */
 export interface ExposeData {
+  /** Name of the place, e.g. "Sea-view loft in Alfama". */
   title?: string | null;
-  property_type?: string | null;
-  marketing_type?: MarketingType | null;
-  price?: number | null;
-  area_living?: number | null;
-  area_plot?: number | null;
-  /** Currency of the price fields (unset: EUR, or the country's currency). */
-  currency?: "EUR" | "GBP" | "USD" | "CHF" | null;
-  /** Unit of the area fields (unset: square metres). */
-  area_unit?: "sqm" | "sqft" | null;
-  rooms?: number | null;
+  property_type?: PropertyType | null;
+  address?: Address | null;
+  guests?: number | null;
   bedrooms?: number | null;
   bathrooms?: number | null;
-  floor?: number | null;
-  year_built?: number | null;
-  condition?: string | null;
-  heating?: string | null;
-  features?: string[] | null;
-  address?: Address | null;
-  energy?: Energy | null;
-  commission?: string | null;
-  additional_costs?: number | null;
-  service_charge?: number | null;
-  available_from?: string | null;
+  /** Free text, usually a time ("15:00"). */
+  checkin_from?: string | null;
+  checkin_until?: string | null;
+  checkout_by?: string | null;
+  wifi_name?: string | null;
+  wifi_password?: string | null;
+  parking?: string | null;
+  /** Emergency number(s); empty = the region's standard number. */
+  emergency?: string | null;
+  /** How to get in: keys, codes, directions. */
+  checkin_notes?: string | null;
+  /** What to do before leaving. */
+  checkout_notes?: string | null;
+  /** House rules: known codes (see lib/expose/strings RULE_KEYS) or free text. */
+  rules?: string[] | null;
+  /** "Good to know": label -> value. */
   extra?: Record<string, string | number> | null;
+  favourites?: Favourite[] | null;
 }
 
 export type FieldSource = "pdf" | "web" | "manual" | "ai";
@@ -231,23 +232,16 @@ export interface ExposeFile {
   is_cover: boolean;
 }
 
-export type LocationCategoryKey =
-  | "shopping"
-  | "transit"
-  | "sport"
-  | "education"
-  | "health"
-  | "food"
-  | "nature";
+export type LocationCategoryKey = "groceries" | "food" | "transit" | "health" | "sights" | "nature" | "nightlife";
 
 export const LOCATION_CATEGORY_KEYS: LocationCategoryKey[] = [
-  "shopping",
-  "transit",
-  "sport",
-  "education",
-  "health",
+  "groceries",
   "food",
+  "transit",
+  "health",
+  "sights",
   "nature",
+  "nightlife",
 ];
 
 export interface LocationItem {
@@ -274,15 +268,17 @@ export interface LocationResult {
 }
 
 export interface ExposeTexts {
-  object: string | null;
+  /** Welcome message at the start of the book. */
+  welcome: string | null;
+  /** Neighbourhood guide. */
   location: string | null;
-  /** The line on the contact page; empty = the standard sentence. */
+  /** The host's note on the last page; empty = the standard sentence. */
   contact?: string | null;
 }
 
 export interface Expose extends ExposeSummary {
   data: ExposeData;
-  /** Keys are dotted field paths (e.g. "price", "energy.class"). */
+  /** Keys are dotted field paths (e.g. "wifi_name", "address.city"). */
   field_sources: Record<string, FieldSource>;
   missing_required: string[];
   style: Style;
@@ -329,13 +325,10 @@ export interface PreviewResponse {
 export interface RegionConfig {
   code: RegionCode;
   currency: string;
-  area_unit: string;
+  /** Printed in the book when the host gives no emergency number of their own. */
+  emergency_number: string;
   required_fields: string[];
   optional_fields: string[];
-  energy_classes: string[];
-  legal_notes: Record<Locale, string>;
-  /** true when the region rules are only placeholders (not legally reviewed). */
-  todo_legal_review?: boolean;
 }
 
 export interface PlanPrice {

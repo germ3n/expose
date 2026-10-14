@@ -21,7 +21,7 @@ def limits(monkeypatch):
     get_settings.cache_clear()
 
 
-def _text(client, eid, kind="object"):
+def _text(client, eid, kind="welcome"):
     return client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": kind, "force": True})
 
 
@@ -66,12 +66,12 @@ def test_daily_budget(client, user, db, limits):
 def test_concurrent_jobs_are_capped_and_stuck_jobs_expire(client, user, db, limits):
     limits(concurrent=2)
     e = create_expose(client, DE_FULL)
-    for kind in ("text_object", "text_contact"):
+    for kind in ("text_welcome", "text_contact"):
         db.add(Job(user_id=user["id"], expose_id=e["id"], kind=kind, status="running", created_at=utcnow()))
     db.add(Job(user_id=user["id"], expose_id=e["id"], kind="location", status="running", created_at=utcnow()))  # not AI
     db.commit()
     assert _text(client, e["id"]).status_code == 429
-    stuck = db.query(Job).filter_by(kind="text_object").one()
+    stuck = db.query(Job).filter_by(kind="text_welcome").one()
     stuck.created_at = utcnow() - timedelta(minutes=11)
     db.commit()
     assert _text(client, e["id"]).status_code == 200
@@ -101,14 +101,14 @@ def test_rapid_calls_hit_the_default_limits(client, user, db, monkeypatch):
     s = get_settings()
     assert (s.ai_jobs_max_concurrent, s.ai_jobs_per_minute) == (3, 6)
     exposes = [create_expose(client, DE_FULL) for _ in range(4)]
-    codes = [_text(client, exposes[n % 4]["id"], ("object", "contact")[n % 2]).status_code for n in range(10)]
+    codes = [_text(client, exposes[n % 4]["id"], ("welcome", "contact")[n % 2]).status_code for n in range(10)]
     assert codes == [200] * 6 + [429] * 4  # per minute; the inline test queue finishes each job at once
     assert db.query(Job).count() == 6
 
     # parallel: three jobs still running block the fourth right away, well inside the minute budget
     db.query(Job).delete()
     for _ in range(3):
-        db.add(Job(user_id=user["id"], expose_id=exposes[0]["id"], kind="text_object", status="pending", created_at=utcnow()))
+        db.add(Job(user_id=user["id"], expose_id=exposes[0]["id"], kind="text_welcome", status="pending", created_at=utcnow()))
     db.commit()
     assert _text(client, exposes[1]["id"]).status_code == 429
     get_settings.cache_clear()

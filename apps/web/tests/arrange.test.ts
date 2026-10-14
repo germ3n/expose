@@ -7,9 +7,9 @@ describe("arrange", () => {
   });
 
   it("keeps cover first and contact last, appends unknown pages after known ones", () => {
-    const ids = ["cover", "facts", "description", "features", "legal", "contact"];
-    const r = orderPages(ids, ids, ["legal", "description", "cover", "contact", "facts"]);
-    expect(r.ids).toEqual(["cover", "legal", "description", "facts", "features", "contact"]);
+    const ids = ["cover", "facts", "description", "features", "arrival", "contact"];
+    const r = orderPages(ids, ids, ["arrival", "description", "cover", "contact", "facts"]);
+    expect(r.ids).toEqual(["cover", "arrival", "description", "facts", "features", "contact"]);
   });
 
   it("is a no-op without an order", () => {

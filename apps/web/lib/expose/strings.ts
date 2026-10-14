@@ -6,8 +6,8 @@ import enUsMessages from "@/messages/expose/en-US.json";
 import type { Locale } from "../types";
 
 /**
- * Fixed texts inside the exposé (headings, labels, option names). They live in
- * messages/expose/<lang>.json and follow the EXPOSÉ language, not the UI language.
+ * Fixed texts inside the welcome book (headings, labels, option names). They live in
+ * messages/expose/<lang>.json and follow the BOOK's language, not the UI language.
  */
 const MESSAGES = { de: deMessages, en: enMessages, es: esMessages } as const;
 
@@ -30,8 +30,8 @@ function merge<T extends Record<string, unknown>>(base: T, over: Record<string, 
 }
 
 /**
- * Translator for the fixed exposé texts. `variant` picks American English ("US") over the British base for
- * English exposés (vocabulary such as lift / elevator, cellar / basement, to let / for rent).
+ * Translator for the fixed book texts. `variant` picks American English ("US") over the British base for
+ * English books (vocabulary such as rubbish / trash, holiday / vacation).
  */
 export function exposeTranslator(lang: Locale, variant?: "GB" | "US"): Tx {
   const base = MESSAGES[lang] ?? MESSAGES.de;
@@ -46,33 +46,26 @@ export function exposeTranslator(lang: Locale, variant?: "GB" | "US"): Tx {
   return tx;
 }
 
-/** Label for a coded option (property type, heating, ...). Unknown values are shown as-is. */
+/** Label for a coded option (rental type, house rule, ...). Unknown values are shown as-is. */
 export function optionLabel(tx: Tx, group: string, value: string | null | undefined): string {
   if (!value) return "";
   const key = `${group}.${value}`;
   return tx.has(key) ? tx(key) : value;
 }
 
-export const PROPERTY_TYPES = ["apartment", "house", "plot", "commercial", "other"] as const;
-export const CONDITIONS = ["new", "first_occupancy", "refurbished", "well_kept", "needs_renovation"] as const;
-export const HEATING_TYPES = ["gas", "oil", "district_heating", "electric", "heat_pump", "pellets", "solar"] as const;
-export const ENERGY_CARRIERS = ["gas", "oil", "district_heating", "electricity", "heat_pump", "pellets", "solar"] as const;
-export const CERTIFICATE_TYPES = ["demand", "consumption"] as const;
-export const FEATURE_KEYS = [
-  "balcony",
-  "terrace",
-  "garden",
-  "elevator",
-  "cellar",
-  "parking",
-  "garage",
-  "fitted_kitchen",
-  "parquet",
-  "floor_heating",
-  "fireplace",
-  "guest_toilet",
-  "barrier_free",
-  "air_conditioning",
-  "pool",
-  "sauna",
+export const PROPERTY_TYPES = ["apartment", "house", "villa", "cabin", "room", "other"] as const;
+/** House rules offered as one-click chips; anything else is free text. */
+export const RULE_KEYS = [
+  "no_smoking",
+  "no_parties",
+  "quiet_hours",
+  "no_pets",
+  "pets_welcome",
+  "no_shoes",
+  "no_visitors",
+  "children_welcome",
+  "recycling",
+  "save_energy",
+  "lock_doors",
+  "report_damage",
 ] as const;

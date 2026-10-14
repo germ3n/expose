@@ -1,4 +1,4 @@
-"""AI text generation (object / location) in the expose language using versioned prompts."""
+"""AI text generation (welcome message, neighbourhood guide, host note) in the book's language."""
 import io
 import json
 import logging
@@ -16,7 +16,7 @@ from app.repositories import users as users_repo
 from app.schemas import TextGenerateIn
 from app.services import exposes as expose_service
 from app.services import jobs, prompts
-from app.services.units import area_unit_of, currency_of, english_variant
+from app.services.units import english_variant
 
 
 def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn) -> str:
@@ -24,7 +24,7 @@ def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn)
     existing = repo.get_texts(db, e.id).get(body.kind)
     if existing and existing.is_manual_edit and not body.force:
         raise ApiError(409, "text_manually_edited", "set force=true to overwrite the manually edited text")
-    if body.kind == "location" and not repo.get_location_items(db, e.id):
+    if body.kind == "location" and not repo.get_location_items(db, e.id) and not (e.data or {}).get("favourites"):
         raise ApiError(422, "location_required")
     if repo.count_jobs(db, e.id, f"text_{body.kind}") >= get_settings().text_generation_max_per_expose:
         raise ApiError(429, "text_generation_limit_reached")
@@ -32,30 +32,35 @@ def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn)
     return jobs.create_and_enqueue(db, user_id=user.id, expose_id=e.id, kind=f"text_{body.kind}").id
 
 
+# never sent to the model: printed in the book as they are, and of no use for writing a text
+PRIVATE_FIELDS = ("wifi_password", "checkin_notes", "checkout_notes", "emergency")
+
+
 def build_facts(db: Session, e: Expose, kind: str) -> dict:
     data = json.loads(json.dumps(e.data or {}))
+    for k in PRIVATE_FIELDS:
+        data.pop(k, None)
     if e.hide_address and isinstance(data.get("address"), dict):
         data["address"].pop("street", None)
         data["address"].pop("number", None)
-    # the exposé's own currency and unit (the account's region only decides legal rules)
-    facts: dict = {"hide_address": e.hide_address, "currency": currency_of(data), "area_unit": area_unit_of(data)}
-    if kind == "object":
+    profile = users_repo.get_profile(db, e.user_id)
+    host = {"name": profile.name if profile else None, "company": profile.company if profile else None}
+    facts: dict = {"hide_address": e.hide_address, "host": host}
+    if kind == "welcome":
         facts["data"] = data
     elif kind == "contact":
-        profile = users_repo.get_profile(db, e.user_id)
-        facts["marketing_type"] = data.get("marketing_type")
-        facts["property_type"] = data.get("property_type")
+        facts["title"] = data.get("title")
         facts["city"] = (data.get("address") or {}).get("city")
-        facts["broker"] = {"name": profile.name if profile else None, "company": profile.company if profile else None}
     else:
         loc = expose_service.location_out(db, e, public=True)
         facts["city"] = (data.get("address") or {}).get("city")
-        facts["location"] = {
+        facts["nearby"] = {
             "categories": [
                 {"key": c.key, "items": [{"name": i.name, "distance_m": i.distance_m} for i in c.items]}
                 for c in (loc.categories if loc else [])
             ]
         }
+        facts["favourites"] = data.get("favourites") or []
     return facts
 
 
@@ -64,7 +69,7 @@ PHOTO_SIDE = 1024  # px; enough for the model to see rooms and finishes, small e
 
 
 def photos_for_prompt(db: Session, e: Expose) -> list[bytes]:
-    """The exposé's photos (cover first, then gallery order) as small JPEGs for the description prompt."""
+    """The rental's photos (cover first, then gallery order) as small JPEGs for the welcome prompt."""
     limit = get_settings().text_photos_max
     if limit <= 0:
         return []
@@ -84,7 +89,7 @@ def photos_for_prompt(db: Session, e: Expose) -> list[bytes]:
 
 
 def run(db: Session, job: Job) -> None:
-    kind = job.kind.removeprefix("text_")  # object | location | contact
+    kind = job.kind.removeprefix("text_")  # welcome | location | contact
     e = repo.get(db, job.expose_id or "")
     if e is None:
         raise ApiError(404, "expose_not_found")
@@ -94,12 +99,11 @@ def run(db: Session, job: Job) -> None:
     values = dict(
         language_name=prompts.language_name(e.language, english_variant(e.data or {}, e.region)),
         language_code=e.language,
-        tone=prompts.TONES.get((e.style or {}).get("layout", "elegant"), "refined"),
-        currency=facts["currency"], area_unit=facts["area_unit"],
+        tone=prompts.TONES.get((e.style or {}).get("layout", "elegant"), "warm"),
     )
     system = prompts.render("system", **values)
-    images = photos_for_prompt(db, e) if kind == "object" else []
-    photo_note = prompts.render("object_photos", count=str(len(images))) if images else ""
+    images = photos_for_prompt(db, e) if kind == "welcome" else []
+    photo_note = prompts.render("welcome_photos", count=str(len(images))) if images else ""
     user = prompts.render(kind, facts_json=json.dumps(facts, ensure_ascii=False, indent=2), photo_note=photo_note,
                           **values)
     text = get_integrations().ai.generate_text(system=system, user=user, facts=facts, kind=kind, language=e.language,
