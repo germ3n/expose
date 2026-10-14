@@ -8,7 +8,7 @@ const me = () => cy.api<Me>("GET", "/api/auth/me");
 describe("paying", () => {
   beforeEach(() => cy.declineCookies());
 
-  it("charges for the second planning packet and issues an invoice", () => {
+  it("charges for the second travel guide and issues an invoice", () => {
     cy.signUp();
     cy.createExpose().then(({ id }) => cy.api("POST", `/api/exposes/${id}/checkout`)); // uses the free one
     me().its("free_exposes_remaining").should("eq", 0);
@@ -32,7 +32,7 @@ describe("paying", () => {
     });
   });
 
-  it("does not let an unpaid planning packet be downloaded", () => {
+  it("does not let an unpaid travel guide be downloaded", () => {
     cy.signUp();
     cy.createExpose().then(({ id }) => cy.api("POST", `/api/exposes/${id}/checkout`));
     cy.createExpose().then(({ id }) => {
@@ -42,7 +42,7 @@ describe("paying", () => {
     });
   });
 
-  it("starts a plan and takes planning packets from its allowance", () => {
+  it("starts a plan and takes travel guides from its allowance", () => {
     cy.signUp();
     cy.visit("/en/billing");
     cy.contains("button", t.billing.subscribe).first().click();
@@ -58,7 +58,7 @@ describe("paying", () => {
       cy.contains("button", buy.useQuota).should("be.enabled").click();
       cy.contains(buy.paid).should("be.visible");
       me().its("plan.quota_used").should("eq", 1);
-      me().its("free_exposes_remaining").should("eq", 1); // the plan is used before the free book
+      me().its("free_exposes_remaining").should("eq", 1); // the plan is used before the free guide
     });
   });
 });

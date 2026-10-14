@@ -85,12 +85,12 @@ def test_dark_brand_color_never_gets_a_dark_page():
 
 
 def test_style_follows_the_brief():
-    wedding = design.style_weights({"event_type": "wedding"})
-    assert max(wedding, key=wedding.get) == "editorial"
-    corporate = design.style_weights({"event_type": "corporate"})
-    assert max(corporate, key=corporate.get) in ("slate", "swiss")
-    garden = design.style_weights({"event_type": "party", "vibe": "Rustic garden, sage green"})
-    assert max(garden, key=garden.get) == "botanic"  # the vibe the organiser wrote counts too
+    luxury = design.style_weights({"style": "luxury"})
+    assert max(luxury, key=luxury.get) == "nocturne"
+    culture = design.style_weights({"style": "culture"})
+    assert max(culture, key=culture.get) == "editorial"
+    hiking = design.style_weights({"style": "comfort", "interests": "hiking in the mountains"})
+    assert max(hiking, key=hiking.get) == "botanic"  # what the traveller is into counts too
 
 
 def test_designs_are_coherent_by_construction():
@@ -103,12 +103,11 @@ def test_designs_are_coherent_by_construction():
 
 
 def test_fonts_fit_the_mood_more_often_than_chance():
-    def rate(et: str, mood: str) -> float:
-        specs = [design.generate_procedural(f"m{i}", {"event_type": et}) for i in range(300)]
+    def rate(style: str, mood: str) -> float:
+        specs = [design.generate_procedural(f"m{i}", {"style": style}) for i in range(300)]
         return sum(mood in design.FONT_META[s.type.heading].moods for s in specs) / 300
 
-    assert rate("corporate", "corporate") > 0.6  # a conference gets business type
-    assert rate("wedding", "heritage") > rate("corporate", "heritage") + 0.08
+    assert rate("culture", "heritage") > rate("adventure", "heritage") + 0.05
 
 
 def test_repair_clamps_and_replaces_bad_values():

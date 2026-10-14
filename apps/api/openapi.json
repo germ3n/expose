@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "eventdraft.app API",
+    "title": "traveldraft.app API",
     "version": "0.1.0"
   },
   "paths": {
@@ -2684,10 +2684,10 @@
     "/api/exposes/{expose_id}/plan/generate": {
       "post": {
         "tags": [
-          "events"
+          "trips"
         ],
         "summary": "Generate Plan",
-        "description": "Planning timeline, run-of-show, budget split and vendor inquiries (replaces the earlier ones of this event).",
+        "description": "Day plans, places, phrases, safety tips, packing list and budget split (replaces the earlier ones).",
         "operationId": "generate_plan",
         "parameters": [
           {
@@ -2750,550 +2750,6 @@
               }
             },
             "description": "Too Many Requests"
-          }
-        }
-      }
-    },
-    "/api/exposes/{expose_id}/guests": {
-      "get": {
-        "tags": [
-          "events"
-        ],
-        "summary": "List Guests",
-        "operationId": "list_guests",
-        "parameters": [
-          {
-            "name": "expose_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Expose Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/GuestOut"
-                  },
-                  "title": "Response List Guests"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Conflict"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "events"
-        ],
-        "summary": "Add Guests",
-        "description": "One guest or a pasted list. Works on downloaded packets too: the guest list keeps changing until the day.",
-        "operationId": "add_guests",
-        "parameters": [
-          {
-            "name": "expose_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Expose Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GuestsIn"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/GuestOut"
-                  },
-                  "title": "Response Add Guests"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Unprocessable Entity"
-          }
-        }
-      }
-    },
-    "/api/exposes/{expose_id}/guests/{guest_id}": {
-      "patch": {
-        "tags": [
-          "events"
-        ],
-        "summary": "Update Guest",
-        "operationId": "update_guest",
-        "parameters": [
-          {
-            "name": "expose_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Expose Id"
-            }
-          },
-          {
-            "name": "guest_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Guest Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GuestPatch"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GuestOut"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Conflict"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "events"
-        ],
-        "summary": "Delete Guest",
-        "operationId": "delete_guest",
-        "parameters": [
-          {
-            "name": "expose_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Expose Id"
-            }
-          },
-          {
-            "name": "guest_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Guest Id"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Conflict"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/exposes/{expose_id}/rsvp-link": {
-      "put": {
-        "tags": [
-          "events"
-        ],
-        "summary": "Create Rsvp Link",
-        "description": "The event's public RSVP link (premium: needs an active plan). Asking again returns the same link.",
-        "operationId": "create_rsvp_link",
-        "parameters": [
-          {
-            "name": "expose_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Expose Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RsvpLinkOut"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Conflict"
-          },
-          "402": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Payment Required"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "events"
-        ],
-        "summary": "Delete Rsvp Link",
-        "operationId": "delete_rsvp_link",
-        "parameters": [
-          {
-            "name": "expose_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Expose Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RsvpLinkOut"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Conflict"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/rsvp/{token}": {
-      "get": {
-        "tags": [
-          "events"
-        ],
-        "summary": "Rsvp Event",
-        "description": "Public: what the RSVP page shows about the event.",
-        "operationId": "rsvp_event",
-        "parameters": [
-          {
-            "name": "token",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Token"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RsvpEventOut"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "events"
-        ],
-        "summary": "Rsvp Answer",
-        "description": "Public: a guest's answer. Lands in the organiser's guest list.",
-        "operationId": "rsvp_answer",
-        "parameters": [
-          {
-            "name": "token",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Token"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RsvpIn"
-              }
-            }
-          }
-        },
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Bad Request"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Not Found"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Too Many Requests"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
           }
         }
       }
@@ -4261,6 +3717,43 @@
         ],
         "title": "CheckoutOut"
       },
+      "DayPlan": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Title",
+            "default": ""
+          },
+          "date": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Date",
+            "default": ""
+          },
+          "plan": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Plan",
+            "default": ""
+          },
+          "tip": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tip"
+          }
+        },
+        "type": "object",
+        "title": "DayPlan",
+        "description": "One day of the trip. `plan` holds one stop per line (\"09:00 Castle\"); the date is set from the start date."
+      },
       "DesignArrange": {
         "properties": {
           "order": {
@@ -5003,27 +4496,7 @@
             ],
             "title": "Title"
           },
-          "event_type": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "wedding",
-                  "birthday",
-                  "anniversary",
-                  "corporate",
-                  "conference",
-                  "party",
-                  "other"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Event Type"
-          },
-          "hosts": {
+          "destination": {
             "anyOf": [
               {
                 "type": "string",
@@ -5033,9 +4506,9 @@
                 "type": "null"
               }
             ],
-            "title": "Hosts"
+            "title": "Destination"
           },
-          "date": {
+          "start_date": {
             "anyOf": [
               {
                 "type": "string",
@@ -5045,44 +4518,81 @@
                 "type": "null"
               }
             ],
-            "title": "Date"
+            "title": "Start Date"
           },
-          "start_time": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 32
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Start Time"
-          },
-          "end_time": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 32
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "End Time"
-          },
-          "guests": {
+          "days": {
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 5000.0,
+                "maximum": 60.0,
                 "minimum": 1.0
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Guests"
+            "title": "Days"
+          },
+          "travellers": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 50.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Travellers"
+          },
+          "style": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "budget",
+                  "comfort",
+                  "luxury",
+                  "family",
+                  "adventure",
+                  "culture",
+                  "relax"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Style"
+          },
+          "pace": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "relaxed",
+                  "balanced",
+                  "packed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pace"
+          },
+          "interests": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interests"
           },
           "budget": {
             "anyOf": [
@@ -5114,19 +4624,7 @@
             ],
             "title": "Currency"
           },
-          "vibe": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 400
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Vibe"
-          },
-          "venue_name": {
+          "stay_name": {
             "anyOf": [
               {
                 "type": "string",
@@ -5136,7 +4634,7 @@
                 "type": "null"
               }
             ],
-            "title": "Venue Name"
+            "title": "Stay Name"
           },
           "address": {
             "anyOf": [
@@ -5148,18 +4646,40 @@
               }
             ]
           },
-          "table_size": {
+          "dietary": {
             "anyOf": [
               {
-                "type": "integer",
-                "maximum": 30.0,
-                "minimum": 2.0
+                "type": "string",
+                "maxLength": 300
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Table Size"
+            "title": "Dietary"
+          },
+          "mobility": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mobility"
+          },
+          "sensitive_consent": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sensitive Consent"
           },
           "key_dates": {
             "anyOf": [
@@ -5176,26 +4696,11 @@
             ],
             "title": "Key Dates"
           },
-          "vendors": {
+          "day_plans": {
             "anyOf": [
               {
                 "items": {
-                  "$ref": "#/components/schemas/VendorPref"
-                },
-                "type": "array",
-                "maxItems": 30
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Vendors"
-          },
-          "timeline": {
-            "anyOf": [
-              {
-                "items": {
-                  "$ref": "#/components/schemas/TimelineItem"
+                  "$ref": "#/components/schemas/DayPlan"
                 },
                 "type": "array",
                 "maxItems": 60
@@ -5204,22 +4709,68 @@
                 "type": "null"
               }
             ],
-            "title": "Timeline"
+            "title": "Day Plans"
           },
-          "schedule": {
+          "places": {
             "anyOf": [
               {
                 "items": {
-                  "$ref": "#/components/schemas/ScheduleItem"
+                  "$ref": "#/components/schemas/TripPlace"
                 },
                 "type": "array",
-                "maxItems": 60
+                "maxItems": 80
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Schedule"
+            "title": "Places"
+          },
+          "phrases": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Phrase"
+                },
+                "type": "array",
+                "maxItems": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phrases"
+          },
+          "safety": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safety"
+          },
+          "packing": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PackItem"
+                },
+                "type": "array",
+                "maxItems": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Packing"
           },
           "budget_split": {
             "anyOf": [
@@ -5235,26 +4786,11 @@
               }
             ],
             "title": "Budget Split"
-          },
-          "inquiries": {
-            "anyOf": [
-              {
-                "items": {
-                  "$ref": "#/components/schemas/Inquiry"
-                },
-                "type": "array",
-                "maxItems": 12
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Inquiries"
           }
         },
         "type": "object",
         "title": "ExposeData",
-        "description": "The planning packet of one event (stored in exposes.data). The guests live in their own table (EventGuest),\nso the guest list and the RSVPs keep changing after the packet was downloaded."
+        "description": "The travel guide of one trip (stored in exposes.data)."
       },
       "ExposeOut": {
         "properties": {
@@ -5327,7 +4863,7 @@
             "type": "boolean",
             "title": "Locked"
           },
-          "event_type": {
+          "destination": {
             "anyOf": [
               {
                 "type": "string"
@@ -5336,9 +4872,9 @@
                 "type": "null"
               }
             ],
-            "title": "Event Type"
+            "title": "Destination"
           },
-          "date": {
+          "travel_style": {
             "anyOf": [
               {
                 "type": "string"
@@ -5347,9 +4883,9 @@
                 "type": "null"
               }
             ],
-            "title": "Date"
+            "title": "Travel Style"
           },
-          "city": {
+          "start_date": {
             "anyOf": [
               {
                 "type": "string"
@@ -5358,9 +4894,9 @@
                 "type": "null"
               }
             ],
-            "title": "City"
+            "title": "Start Date"
           },
-          "guests": {
+          "days": {
             "anyOf": [
               {
                 "type": "integer"
@@ -5369,7 +4905,7 @@
                 "type": "null"
               }
             ],
-            "title": "Guests"
+            "title": "Days"
           },
           "design": {
             "anyOf": [
@@ -5449,25 +4985,6 @@
           "can_download": {
             "type": "boolean",
             "title": "Can Download"
-          },
-          "guest_list": {
-            "items": {
-              "$ref": "#/components/schemas/GuestOut"
-            },
-            "type": "array",
-            "title": "Guest List",
-            "default": []
-          },
-          "rsvp_link": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Rsvp Link"
           }
         },
         "type": "object",
@@ -5629,7 +5146,7 @@
             "type": "boolean",
             "title": "Locked"
           },
-          "event_type": {
+          "destination": {
             "anyOf": [
               {
                 "type": "string"
@@ -5638,9 +5155,9 @@
                 "type": "null"
               }
             ],
-            "title": "Event Type"
+            "title": "Destination"
           },
-          "date": {
+          "travel_style": {
             "anyOf": [
               {
                 "type": "string"
@@ -5649,9 +5166,9 @@
                 "type": "null"
               }
             ],
-            "title": "Date"
+            "title": "Travel Style"
           },
-          "city": {
+          "start_date": {
             "anyOf": [
               {
                 "type": "string"
@@ -5660,9 +5177,9 @@
                 "type": "null"
               }
             ],
-            "title": "City"
+            "title": "Start Date"
           },
-          "guests": {
+          "days": {
             "anyOf": [
               {
                 "type": "integer"
@@ -5671,7 +5188,7 @@
                 "type": "null"
               }
             ],
-            "title": "Guests"
+            "title": "Days"
           },
           "design": {
             "anyOf": [
@@ -5788,307 +5305,6 @@
         ],
         "title": "ForgotIn"
       },
-      "GuestIn": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Name"
-          },
-          "email": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 254
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Email"
-          },
-          "group": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 80
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Group"
-          },
-          "plus_ones": {
-            "type": "integer",
-            "maximum": 5.0,
-            "minimum": 0.0,
-            "title": "Plus Ones",
-            "default": 0
-          },
-          "dietary": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Dietary"
-          },
-          "rsvp": {
-            "type": "string",
-            "enum": [
-              "pending",
-              "yes",
-              "no"
-            ],
-            "title": "Rsvp",
-            "default": "pending"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 400
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "name"
-        ],
-        "title": "GuestIn"
-      },
-      "GuestOut": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Name"
-          },
-          "email": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 254
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Email"
-          },
-          "group": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 80
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Group"
-          },
-          "plus_ones": {
-            "type": "integer",
-            "maximum": 5.0,
-            "minimum": 0.0,
-            "title": "Plus Ones",
-            "default": 0
-          },
-          "dietary": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Dietary"
-          },
-          "rsvp": {
-            "type": "string",
-            "enum": [
-              "pending",
-              "yes",
-              "no"
-            ],
-            "title": "Rsvp",
-            "default": "pending"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 400
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
-          "source": {
-            "type": "string",
-            "enum": [
-              "manual",
-              "rsvp"
-            ],
-            "title": "Source",
-            "default": "manual"
-          },
-          "dietary_consent": {
-            "type": "boolean",
-            "title": "Dietary Consent",
-            "default": false
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Updated At"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "name",
-          "id",
-          "updated_at"
-        ],
-        "title": "GuestOut"
-      },
-      "GuestPatch": {
-        "properties": {
-          "name": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 120,
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Name"
-          },
-          "email": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 254
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Email"
-          },
-          "group": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 80
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Group"
-          },
-          "plus_ones": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "maximum": 5.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Plus Ones"
-          },
-          "dietary": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Dietary"
-          },
-          "rsvp": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "pending",
-                  "yes",
-                  "no"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Rsvp"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 400
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "title": "GuestPatch"
-      },
-      "GuestsIn": {
-        "properties": {
-          "guests": {
-            "items": {
-              "$ref": "#/components/schemas/GuestIn"
-            },
-            "type": "array",
-            "maxItems": 500,
-            "title": "Guests"
-          }
-        },
-        "type": "object",
-        "required": [
-          "guests"
-        ],
-        "title": "GuestsIn"
-      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -6120,31 +5336,6 @@
         ],
         "title": "HtmlExportOut",
         "description": "Short-lived access to the unwatermarked render route; the browser inlines it into one HTML file."
-      },
-      "Inquiry": {
-        "properties": {
-          "category": {
-            "type": "string",
-            "maxLength": 40,
-            "title": "Category",
-            "default": ""
-          },
-          "subject": {
-            "type": "string",
-            "maxLength": 200,
-            "title": "Subject",
-            "default": ""
-          },
-          "body": {
-            "type": "string",
-            "maxLength": 3000,
-            "title": "Body",
-            "default": ""
-          }
-        },
-        "type": "object",
-        "title": "Inquiry",
-        "description": "An e-mail template for asking a vendor about availability and prices."
       },
       "InvoiceOut": {
         "properties": {
@@ -6269,20 +5460,20 @@
         },
         "type": "object",
         "title": "KeyDate",
-        "description": "A fixed date on the way to the event (save-the-date out, RSVP deadline, final numbers to the caterer)."
+        "description": "A booking or reminder on the way: flight out, hotel check-in, a tour, the train back."
       },
       "LocationCategory": {
         "properties": {
           "key": {
             "type": "string",
             "enum": [
-              "lodging",
-              "florists",
-              "bakeries",
-              "beauty",
-              "restaurants",
+              "sights",
+              "museums",
+              "food",
+              "cafes",
+              "nature",
               "transit",
-              "parking"
+              "pharmacy"
             ],
             "title": "Key"
           },
@@ -6358,13 +5549,13 @@
           "category": {
             "type": "string",
             "enum": [
-              "lodging",
-              "florists",
-              "bakeries",
-              "beauty",
-              "restaurants",
+              "sights",
+              "museums",
+              "food",
+              "cafes",
+              "nature",
               "transit",
-              "parking"
+              "pharmacy"
             ],
             "title": "Category"
           },
@@ -6496,6 +5687,29 @@
           "palette"
         ],
         "title": "NamedPalette"
+      },
+      "PackItem": {
+        "properties": {
+          "item": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Item",
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Category",
+            "default": ""
+          },
+          "packed": {
+            "type": "boolean",
+            "title": "Packed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "PackItem"
       },
       "PaletteModel": {
         "properties": {
@@ -6629,6 +5843,36 @@
           "interval"
         ],
         "title": "PendingPlan"
+      },
+      "Phrase": {
+        "properties": {
+          "phrase": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Phrase",
+            "default": ""
+          },
+          "translation": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Translation",
+            "default": ""
+          },
+          "pronunciation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pronunciation"
+          }
+        },
+        "type": "object",
+        "title": "Phrase"
       },
       "PlanOut": {
         "properties": {
@@ -7239,252 +6483,6 @@
         ],
         "title": "ResetIn"
       },
-      "RsvpEventOut": {
-        "properties": {
-          "title": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Title"
-          },
-          "event_type": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Event Type"
-          },
-          "hosts": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Hosts"
-          },
-          "date": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Date"
-          },
-          "start_time": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Start Time"
-          },
-          "venue_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Venue Name"
-          },
-          "city": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "City"
-          },
-          "language": {
-            "type": "string",
-            "enum": [
-              "de",
-              "en",
-              "es"
-            ],
-            "title": "Language"
-          },
-          "accent": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Accent"
-          }
-        },
-        "type": "object",
-        "required": [
-          "title",
-          "event_type",
-          "hosts",
-          "date",
-          "start_time",
-          "venue_name",
-          "city",
-          "language"
-        ],
-        "title": "RsvpEventOut",
-        "description": "What the public RSVP page shows about the event (no guest data, no address details)."
-      },
-      "RsvpIn": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Name"
-          },
-          "email": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 254
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Email"
-          },
-          "attending": {
-            "type": "boolean",
-            "title": "Attending"
-          },
-          "plus_ones": {
-            "type": "integer",
-            "maximum": 5.0,
-            "minimum": 0.0,
-            "title": "Plus Ones",
-            "default": 0
-          },
-          "dietary": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 200
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Dietary"
-          },
-          "dietary_consent": {
-            "type": "boolean",
-            "title": "Dietary Consent",
-            "default": false
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 400
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "captcha": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 4096
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Captcha"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "name",
-          "attending"
-        ],
-        "title": "RsvpIn"
-      },
-      "RsvpLinkOut": {
-        "properties": {
-          "path": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Path"
-          }
-        },
-        "type": "object",
-        "required": [
-          "path"
-        ],
-        "title": "RsvpLinkOut"
-      },
-      "ScheduleItem": {
-        "properties": {
-          "time": {
-            "type": "string",
-            "maxLength": 32,
-            "title": "Time",
-            "default": ""
-          },
-          "item": {
-            "type": "string",
-            "maxLength": 300,
-            "title": "Item",
-            "default": ""
-          },
-          "who": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 120
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Who"
-          }
-        },
-        "type": "object",
-        "title": "ScheduleItem",
-        "description": "One line of the run-of-show on the day."
-      },
       "StyleModel": {
         "properties": {
           "layout": {
@@ -7795,28 +6793,43 @@
         "type": "object",
         "title": "TextsPatch"
       },
-      "TimelineItem": {
+      "TripPlace": {
         "properties": {
-          "when": {
+          "name": {
             "type": "string",
-            "maxLength": 60,
-            "title": "When",
+            "maxLength": 120,
+            "title": "Name",
             "default": ""
           },
-          "task": {
-            "type": "string",
-            "maxLength": 300,
-            "title": "Task",
-            "default": ""
+          "day": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 60.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
           },
-          "done": {
-            "type": "boolean",
-            "title": "Done",
-            "default": false
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
           }
         },
         "type": "object",
-        "title": "TimelineItem"
+        "title": "TripPlace",
+        "description": "A place the plan visits, with the day it belongs to: printed with a link to the map."
       },
       "UrlOut": {
         "properties": {
@@ -7936,59 +6949,6 @@
           "type"
         ],
         "title": "ValidationError"
-      },
-      "VendorPref": {
-        "properties": {
-          "category": {
-            "type": "string",
-            "enum": [
-              "venue",
-              "catering",
-              "photo",
-              "video",
-              "music",
-              "flowers",
-              "cake",
-              "attire",
-              "beauty",
-              "decor",
-              "transport",
-              "stationery",
-              "rentals",
-              "officiant",
-              "lodging",
-              "other"
-            ],
-            "title": "Category",
-            "default": "other"
-          },
-          "name": {
-            "type": "string",
-            "maxLength": 120,
-            "title": "Name",
-            "default": ""
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 400
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "booked": {
-            "type": "boolean",
-            "title": "Booked",
-            "default": false
-          }
-        },
-        "type": "object",
-        "title": "VendorPref",
-        "description": "A vendor the organiser has in mind or has booked, and what they want from them. An empty row is one the\norganiser is still filling in: stored (the editor saves as they type) but never printed."
       },
       "VerifyEmailIn": {
         "properties": {

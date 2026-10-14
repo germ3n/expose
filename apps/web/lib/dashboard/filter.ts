@@ -3,10 +3,10 @@ import type { ExposeStatus, ExposeSummary, RegionCode } from "../types";
 export type SortKey = "updated" | "newest" | "oldest" | "title";
 
 export interface ExposeFilters {
-  /** Free text: matches the title, the city and the event type label. */
+  /** Free text: matches the title, the destination and the travel style label. */
   query: string;
   status: ExposeStatus | "";
-  eventType: string;
+  travelStyle: string;
   city: string;
   region: RegionCode | "";
   /** Inclusive creation date range, "YYYY-MM-DD" (empty = open). */
@@ -18,7 +18,7 @@ export interface ExposeFilters {
 export const EMPTY_FILTERS: ExposeFilters = {
   query: "",
   status: "",
-  eventType: "",
+  travelStyle: "",
   city: "",
   region: "",
   createdFrom: "",
@@ -28,7 +28,7 @@ export const EMPTY_FILTERS: ExposeFilters = {
 
 /** Number of narrowing filters in use (sorting does not count). */
 export function activeFilterCount(f: ExposeFilters): number {
-  return [f.query.trim(), f.status, f.eventType, f.city, f.region, f.createdFrom, f.createdTo].filter(
+  return [f.query.trim(), f.status, f.travelStyle, f.city, f.region, f.createdFrom, f.createdTo].filter(
     Boolean,
   ).length;
 }
@@ -45,7 +45,7 @@ function dayEnd(day: string): number {
   return new Date(y, m - 1, d, 23, 59, 59, 999).getTime();
 }
 
-/** `typeLabel` maps an event type code to its translated name, so the text search finds "Wedding". */
+/** `typeLabel` maps a travel style code to its translated name, so the text search finds "Family". */
 export function filterExposes(
   list: ExposeSummary[],
   f: ExposeFilters,
@@ -56,14 +56,14 @@ export function filterExposes(
   const to = f.createdTo ? dayEnd(f.createdTo) : null;
   const out = list.filter((e) => {
     if (f.status && e.status !== f.status) return false;
-    if (f.eventType && e.event_type !== f.eventType) return false;
-    if (f.city && norm(e.city) !== norm(f.city)) return false;
+    if (f.travelStyle && e.travel_style !== f.travelStyle) return false;
+    if (f.city && norm(e.destination) !== norm(f.city)) return false;
     if (f.region && e.region !== f.region) return false;
     const created = new Date(e.created_at).getTime();
     if (from !== null && created < from) return false;
     if (to !== null && created > to) return false;
     if (q) {
-      const hay = [e.title, e.city, e.event_type ? typeLabel(e.event_type) : ""].map(norm).join(" ");
+      const hay = [e.title, e.destination, e.travel_style ? typeLabel(e.travel_style) : ""].map(norm).join(" ");
       if (!hay.includes(q)) return false;
     }
     return true;

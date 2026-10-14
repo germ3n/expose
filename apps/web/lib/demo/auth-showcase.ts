@@ -3,8 +3,8 @@ import type { PageKind } from "../expose/model";
 import { AUTH_DESIGNS } from "./auth-designs";
 
 /**
- * The planning packets beside the sign-in / register form. Each card = one fixed-seed design (auth-designs.ts,
- * regenerate with apps/api/scripts/gen_auth_showcase.py) + a made-up event + the page to show.
+ * The travel guides beside the sign-in / register form. Each card = one fixed-seed design (auth-designs.ts,
+ * regenerate with apps/api/scripts/gen_auth_showcase.py) + a made-up trip + the page to show.
  *
  * FILL IN IMAGES LATER: put the files in apps/web/public/auth/ and list their URLs in `photos`
  * (first one is the cover; 3 to 6 are plenty). Cards without `photos` show the neutral demo illustrations.
@@ -12,9 +12,9 @@ import { AUTH_DESIGNS } from "./auth-designs";
 export interface AuthCard {
   /** key of AUTH_DESIGNS (style family) */
   design: keyof typeof AUTH_DESIGNS;
-  /** which page of the packet is shown */
+  /** which page of the guide is shown */
   kind: PageKind;
-  /** event data of this card (everything else comes from the demo packet) */
+  /** trip data of this card (everything else comes from the demo guide) */
   data: Partial<Expose["data"]>;
   /** image URLs for this card, e.g. ["/auth/villa-1.webp", "/auth/villa-2.webp"]. Empty = demo illustrations. */
   photos: string[];
@@ -25,48 +25,48 @@ export const AUTH_CARDS: AuthCard[] = [
     design: "gallery",
     kind: "cover",
     photos: [],
-    data: { title: "Hochzeit Anna & Ben", event_type: "wedding", guests: 80, date: "2027-06-12", address: { city: "Potsdam", country: "DE" } },
+    data: { title: "Fünf Tage Lissabon", destination: "Lissabon", style: "culture", days: 5, start_date: "2027-05-10" },
   },
   {
     design: "nocturne",
-    kind: "budget",
+    kind: "day",
     photos: [],
-    data: { title: "Jubiläumsgala 25 Jahre Nordlicht", event_type: "anniversary", guests: 150, date: "2027-09-18", address: { city: "Hamburg", country: "DE" } },
+    data: { title: "Wochenende in Wien", destination: "Wien", style: "luxury", days: 3, start_date: "2027-03-12" },
   },
   {
     design: "heritage",
     kind: "cover",
     photos: [],
-    data: { title: "Goldene Hochzeit Inge & Karl", event_type: "anniversary", guests: 60, date: "2027-05-08", address: { city: "Dresden", country: "DE" } },
+    data: { title: "Toskana mit Kindern", destination: "Florenz", style: "family", days: 8, start_date: "2027-07-20" },
   },
   {
     design: "graphic",
-    kind: "schedule",
+    kind: "places",
     photos: [],
-    data: { title: "Sommerfest der Werkstatt", event_type: "party", guests: 120, date: "2027-07-03", address: { city: "Köln", country: "DE" } },
+    data: { title: "Roadtrip Norwegen", destination: "Bergen", style: "adventure", days: 10, start_date: "2027-06-02" },
   },
   {
     design: "coastal",
     kind: "cover",
     photos: [],
-    data: { title: "Hochzeit am Strand", event_type: "wedding", guests: 50, date: "2027-08-21", address: { city: "Sylt", country: "DE" } },
+    data: { title: "Sommer auf Mallorca", destination: "Palma", style: "relax", days: 7, start_date: "2027-08-14" },
   },
   {
     design: "swiss",
-    kind: "schedule",
+    kind: "day",
     photos: [],
-    data: { title: "Produkttag 2027", event_type: "conference", guests: 200, date: "2027-04-15", address: { city: "Berlin", country: "DE" } },
+    data: { title: "Messe und Stadt: Mailand", destination: "Mailand", style: "comfort", days: 4, start_date: "2027-04-08" },
   },
   {
     design: "editorial",
     kind: "cover",
     photos: [],
-    data: { title: "Lenas 40. Geburtstag", event_type: "birthday", guests: 45, date: "2027-02-20", address: { city: "Bad Tölz", country: "DE" } },
+    data: { title: "Kyoto im Herbst", destination: "Kyoto", style: "culture", days: 12, start_date: "2027-11-03" },
   },
   {
     design: "slate",
-    kind: "facts",
+    kind: "phrases",
     photos: [],
-    data: { title: "Kick-off Vertrieb", event_type: "corporate", guests: 90, date: "2027-01-28", address: { city: "Freiburg", country: "DE" } },
+    data: { title: "Barcelona mit Freunden", destination: "Barcelona", style: "budget", days: 4, start_date: "2027-05-27" },
   },
 ];

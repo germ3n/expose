@@ -6,7 +6,7 @@ describe("account area", () => {
     cy.task("clearDir", Cypress.config("downloadsFolder"));
   });
 
-  it("saves the organiser details and uses them in a planning packet", () => {
+  it("saves the profile details and uses them in a travel guide", () => {
     cy.signUp();
     cy.visit("/en/profile");
     cy.get("#company").type("Nordlicht Ferienwohnungen");
@@ -23,17 +23,17 @@ describe("account area", () => {
     });
   });
 
-  it("lists, finds, duplicates and deletes planning packets on the dashboard", () => {
+  it("lists, finds, duplicates and deletes travel guides on the dashboard", () => {
     cy.signUp();
-    cy.createExpose({ data: { title: "Townhouse by the canal" } });
-    cy.createExpose({ data: { title: "Loft above the harbour" } });
+    cy.createExpose({ data: { title: "Weekend in Porto" } });
+    cy.createExpose({ data: { title: "Hiking the Dolomites" } });
     cy.visit("/en/dashboard");
-    cy.get("a[aria-label='Townhouse by the canal']").should("exist");
-    cy.get("a[aria-label='Loft above the harbour']").should("exist");
+    cy.get("a[aria-label='Weekend in Porto']").should("exist");
+    cy.get("a[aria-label='Hiking the Dolomites']").should("exist");
 
-    cy.get("#dash-search").type("loft");
-    cy.get("a[aria-label='Townhouse by the canal']").should("not.exist");
-    cy.get("a[aria-label='Loft above the harbour']").should("exist");
+    cy.get("#dash-search").type("dolomites");
+    cy.get("a[aria-label='Weekend in Porto']").should("not.exist");
+    cy.get("a[aria-label='Hiking the Dolomites']").should("exist");
     cy.get("#dash-search").clear();
 
     cy.get(`button[aria-label='${t.dashboard.moreActions}']`).first().click();

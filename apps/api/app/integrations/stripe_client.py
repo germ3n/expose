@@ -132,7 +132,7 @@ class RealStripeGateway(StripeGateway):
                     "currency": "eur",
                     "unit_amount": s.expose_price_cents,  # net price
                     "tax_behavior": "exclusive",
-                    "product_data": {"name": "Planning packet", "tax_code": "txcd_10000000"},
+                    "product_data": {"name": "Travel guide", "tax_code": "txcd_10000000"},
                 },
             }
         params = dict(

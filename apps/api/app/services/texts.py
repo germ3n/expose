@@ -32,8 +32,9 @@ def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn)
     return jobs.create_and_enqueue(db, user_id=user.id, expose_id=e.id, kind=f"text_{body.kind}").id
 
 
-# not needed for writing a text: the plan lists (long, and written by the model itself) and the inquiry e-mails
-PRIVATE_FIELDS = ("timeline", "schedule", "budget_split", "inquiries")
+# not sent for the texts: the plan lists (long, and written by the model itself) and the health-related needs
+PRIVATE_FIELDS = ("day_plans", "places", "phrases", "safety", "packing", "budget_split", "dietary", "mobility",
+                  "sensitive_consent")
 
 
 def build_facts(db: Session, e: Expose, kind: str) -> dict:

@@ -99,12 +99,11 @@ def user(client):
 
 
 DE_FULL = {
-    "title": "Anna & Ben's wedding", "event_type": "wedding", "hosts": "Anna & Ben", "date": "2027-06-12",
-    "start_time": "14:00", "end_time": "01:00", "guests": 80, "budget": 25000, "currency": "EUR",
-    "vibe": "Relaxed garden party, sage green and cream", "venue_name": "Gut Lindenhof",
-    "address": {"street": "Musterstrasse", "number": "12", "zip": "10115", "city": "Berlin", "country": "DE"},
-    "key_dates": [{"date": "2027-03-01", "label": "RSVP deadline"}],
-    "vendors": [{"category": "photo", "name": "", "note": "Documentary style", "booked": False}],
+    "title": "Five days in Lisbon", "destination": "Lisbon", "start_date": "2027-05-10", "days": 5, "travellers": 2,
+    "style": "culture", "pace": "balanced", "interests": "architecture, food, viewpoints", "budget": 2500,
+    "currency": "EUR", "stay_name": "Casa do Rio",
+    "address": {"street": "Musterstrasse", "number": "12", "zip": "1100-441", "city": "Lisbon", "country": "PT"},
+    "key_dates": [{"date": "2027-05-10", "label": "Flight to Lisbon, 10:15"}],
 }
 
 
@@ -119,7 +118,7 @@ def create_expose(c: TestClient, data: dict | None = None, language: str | None 
     return e
 
 
-def make_pdf(text="Wedding brief. Anna and Ben, 12 June 2027 near Potsdam, about 80 guests, budget 25000 EUR.") -> bytes:
+def make_pdf(text="Booking confirmation. Casa do Rio, Lisbon, 10-15 May 2027, 2 guests. Flight TP 553 10:15.") -> bytes:
     from reportlab.pdfgen import canvas
 
     buf = io.BytesIO()

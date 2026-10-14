@@ -8,18 +8,17 @@ import httpx
 
 log = logging.getLogger("maps")
 
-# What an organiser looks for around the venue: rooms for guests, the usual local vendors, and how guests get there.
-# (Photographers, DJs and caterers have no reliable Places type; the organiser lists them as vendor wishes.)
-CATEGORIES = ["lodging", "florists", "bakeries", "beauty", "restaurants", "transit", "parking"]
+# What a traveller looks for around where they stay
+CATEGORIES = ["sights", "museums", "food", "cafes", "nature", "transit", "pharmacy"]
 
 PLACE_TYPES = {
-    "lodging": ["hotel", "lodging", "bed_and_breakfast", "guest_house"],
-    "florists": ["florist"],
-    "bakeries": ["bakery"],
-    "beauty": ["beauty_salon", "hair_care", "barber_shop"],
-    "restaurants": ["restaurant"],
-    "transit": ["train_station", "bus_station", "taxi_stand", "subway_station"],
-    "parking": ["parking"],
+    "sights": ["tourist_attraction", "historical_landmark", "monument", "church"],
+    "museums": ["museum", "art_gallery"],
+    "food": ["restaurant"],
+    "cafes": ["cafe", "bakery"],
+    "nature": ["park", "beach", "hiking_area", "garden"],
+    "transit": ["train_station", "subway_station", "bus_station", "light_rail_station"],
+    "pharmacy": ["pharmacy", "hospital"],
 }
 
 
@@ -94,13 +93,13 @@ _BASE = {"DE": (52.52, 13.405), "ES": (40.4168, -3.7038), "GB": (51.5074, -0.127
          "US": (40.7128, -74.006), "AU": (-33.8688, 151.2093)}
 
 _NAMES = {
-    "lodging": ["Hotel am Park", "Landhaus Linde", "City Inn", "Guesthouse Rose"],
-    "florists": ["Blumen Mira", "Petal & Stem", "Flower Corner", "Garden Florist"],
-    "bakeries": ["Bakery Sunrise", "Cake Atelier", "Corner Bakery", "Sweet Layers"],
-    "beauty": ["Salon Belle", "Hair Studio 12", "Beauty Room", "The Barber"],
-    "restaurants": ["Bistro Central", "Trattoria Roma", "Harbour Grill", "Cafe Corner"],
-    "transit": ["Central Station", "Main Street Stop", "Taxi Rank Market", "Bus Terminal"],
-    "parking": ["Car Park Centre", "Parking Lindenweg", "Station Car Park", "P+R North"],
+    "sights": ["Old Town Square", "Castle Hill", "Cathedral", "City Gate"],
+    "museums": ["City Museum", "Art Gallery", "Maritime Museum", "Design Museum"],
+    "food": ["Bistro Central", "Trattoria Roma", "Harbour Grill", "Tasca do Bairro"],
+    "cafes": ["Cafe Corner", "Bakery Sunrise", "Pastelaria Nova", "Coffee Lab"],
+    "nature": ["City Park", "Riverside Green", "Botanical Garden", "Beach North"],
+    "transit": ["Central Station", "Main Street Stop", "Metro Stop North", "Bus Terminal"],
+    "pharmacy": ["Central Pharmacy", "City Hospital", "Night Pharmacy", "Health Center"],
 }
 
 

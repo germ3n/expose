@@ -22,7 +22,7 @@ interface Common {
 /* ---------- cover ---------- */
 export function Cover({ model, pageNo, total, watermark }: Common) {
   const d = model.design!;
-  const place = model.venueLine ?? model.cityLine;
+  const place = [model.destination, model.dateLine].filter(Boolean).join(" · ") || null;
   const title = model.title || model.tx("misc.no_data");
   const photo2 = d.cover.variant === "type" ? (model.coverUrl ?? model.photoUrls[0] ?? null) : model.coverUrl;
   return (
@@ -79,7 +79,7 @@ export function Facts({ model, pageNo, total, watermark }: Common) {
   const { tx } = model;
   const pd = pageDesign(model, pageNo);
   const b = budgetOf(pd);
-  const need = factsNeed(pd, b, { facts: model.facts.length, stats: model.stats.length, price: false }) + (model.vibe ? 30 : 0);
+  const need = factsNeed(pd, b, { facts: model.facts.length, stats: model.stats.length, price: false }) + model.keyDates.length * 7 + (model.interests ? 24 : 0);
   const photo = pd.pages.compose !== "overlay" && need + b.photo > b.body ? null : pickPhoto(model, pageNo);
   return (
     <ContentPage
@@ -96,37 +96,15 @@ export function Facts({ model, pageNo, total, watermark }: Common) {
     >
       <Stats stats={model.stats} />
       <FactList facts={model.facts} />
-      {model.vibe ? (
-        <div className="x2-block" data-b="vibe">
-          <h3 className="x2-h3">{tx("labels.vibe")}</h3>
-          <p className="x2-lead">{model.vibe}</p>
+      {model.interests ? (
+        <div className="x2-block" data-b="interests">
+          <h3 className="x2-h3">{tx("labels.interests")}</h3>
+          <p>{model.interests}</p>
         </div>
       ) : null}
-    </ContentPage>
-  );
-}
-
-/* ---------- planning timeline ---------- */
-export function Timeline({ model, pageNo, total, watermark, range }: Common & { range: [number, number] }) {
-  const { tx } = model;
-  const items = model.timeline.slice(range[0], range[1]);
-  const first = range[0] === 0;
-  return (
-    <ContentPage
-      model={model}
-      kind="timeline"
-      pageNo={pageNo}
-      total={total}
-      watermark={watermark}
-      label={tx("sections.timeline")}
-      eyebrow={model.dateLine || model.title || model.bookLabel}
-      title={tx("sections.timeline")}
-      photo={null}
-      chapter={first}
-    >
-      {first && model.keyDates.length ? (
-        <div className="x2-block" data-b="keydates">
-          <h3 className="x2-h3">{tx("sections.key_dates")}</h3>
+      {model.keyDates.length ? (
+        <div className="x2-block" data-b="bookings">
+          <h3 className="x2-h3">{tx("sections.bookings")}</h3>
           <dl className="x2-keydates">
             {model.keyDates.map((k, i) => (
               <div key={i}>
@@ -137,17 +115,191 @@ export function Timeline({ model, pageNo, total, watermark, range }: Common & { 
           </dl>
         </div>
       ) : null}
-      {items.length ? (
-        <ol className="x2-checklist" data-b="checklist">
-          {items.map((t, i) => (
-            <li key={i} data-done={t.done ? "" : undefined}>
-              <span className="x2-check" aria-hidden="true" />
-              <span className="x2-when">{t.when}</span>
-              <span>{t.task}</span>
-            </li>
-          ))}
-        </ol>
-      ) : null}
+    </ContentPage>
+  );
+}
+
+/* ---------- a day (or two short ones) ---------- */
+export function Day({ model, pageNo, total, watermark, range }: Common & { range: [number, number] }) {
+  const { tx } = model;
+  const days = model.days.slice(range[0], range[1]);
+  const first = days[0];
+  const single = days.length === 1;
+  const pd = pageDesign(model, pageNo);
+  const chars = days.reduce((n, d) => n + d.stops.reduce((m, s) => m + s.text.length + 40, 0), 0);
+  const photo = single && (chars < 700 || pd.pages.compose === "overlay") ? pickPhoto(model, pageNo + first.no) : null;
+  return (
+    <ContentPage
+      model={model}
+      kind="day"
+      pageNo={pageNo}
+      total={total}
+      watermark={watermark}
+      label={tx("sections.days")}
+      eyebrow={single ? first.dateLine || tx("misc.day_no", { n: first.no }) : model.destination || model.bookLabel}
+      title={single ? first.title || tx("misc.day_no", { n: first.no }) : tx("misc.days_range", { from: first.no, to: days[days.length - 1].no })}
+      photo={photo}
+      chapter={range[0] === 0}
+    >
+      {days.map((d) => (
+        <section key={d.no} className="x2-day" data-b={`day${d.no}`}>
+          {!single ? (
+            <header className="x2-day-head">
+              <span className="x2-when">{[tx("misc.day_no", { n: d.no }), d.dateLine].filter(Boolean).join(" · ")}</span>
+              <h3 className="x2-h3">{d.title}</h3>
+            </header>
+          ) : null}
+          <ol className="x2-stops">
+            {d.stops.map((s, i) => (
+              <li key={i}>
+                <span className="x2-time">{s.time ?? ""}</span>
+                <span>{s.text}</span>
+              </li>
+            ))}
+          </ol>
+          {d.tip ? <p className="x2-tip">{d.tip}</p> : null}
+          {d.places.length ? (
+            <p className="x2-day-places">
+              {d.places.map((p, i) => (
+                <a key={i} href={p.url}>
+                  {p.name}
+                </a>
+              ))}
+            </p>
+          ) : null}
+        </section>
+      ))}
+    </ContentPage>
+  );
+}
+
+/* ---------- places with map links ---------- */
+export function Places({ model, pageNo, total, watermark, range }: Common & { range: [number, number] }) {
+  const { tx } = model;
+  const places = model.places.slice(range[0], range[1]);
+  return (
+    <ContentPage
+      model={model}
+      kind="places"
+      pageNo={pageNo}
+      total={total}
+      watermark={watermark}
+      label={tx("sections.places")}
+      eyebrow={model.destination || model.bookLabel}
+      title={tx("sections.places")}
+      photo={null}
+      chapter={range[0] === 0}
+    >
+      {range[0] === 0 ? <p className="x2-note">{tx("misc.places_note")}</p> : null}
+      <ol className="x2-places" data-b="places">
+        {places.map((p, i) => (
+          <li key={i}>
+            <span className="x2-when">{p.day ? tx("misc.day_no", { n: p.day }) : ""}</span>
+            <span>
+              <a href={p.url} className="x2-place-name">
+                {p.name}
+              </a>
+              {p.note ? <span className="x2-place-note">{p.note}</span> : null}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </ContentPage>
+  );
+}
+
+/* ---------- phrases ---------- */
+export function Phrases({ model, pageNo, total, watermark }: Common) {
+  const { tx } = model;
+  return (
+    <ContentPage
+      model={model}
+      kind="phrases"
+      pageNo={pageNo}
+      total={total}
+      watermark={watermark}
+      label={tx("sections.phrases")}
+      eyebrow={model.destination || model.bookLabel}
+      title={tx("sections.phrases")}
+      photo={null}
+      chapter
+    >
+      <dl className="x2-phrases" data-b="phrases">
+        {model.phrases.map((p, i) => (
+          <div key={i}>
+            <dt>
+              {p.phrase}
+              {p.pronunciation ? <span className="x2-say">{p.pronunciation}</span> : null}
+            </dt>
+            <dd>{p.translation}</dd>
+          </div>
+        ))}
+      </dl>
+    </ContentPage>
+  );
+}
+
+/* ---------- safety ---------- */
+export function Safety({ model, pageNo, total, watermark }: Common) {
+  const { tx } = model;
+  return (
+    <ContentPage
+      model={model}
+      kind="safety"
+      pageNo={pageNo}
+      total={total}
+      watermark={watermark}
+      label={tx("sections.safety")}
+      eyebrow={model.destination || model.bookLabel}
+      title={tx("sections.safety")}
+      photo={pickPhoto(model, pageNo)}
+      chapter
+    >
+      <ul className="x2-features" data-b="safety">
+        {model.safety.map((x, i) => (
+          <li key={i}>{x}</li>
+        ))}
+      </ul>
+      <p className="x2-note">{tx("misc.safety_note")}</p>
+    </ContentPage>
+  );
+}
+
+/* ---------- packing list ---------- */
+export function Packing({ model, pageNo, total, watermark, range }: Common & { range: [number, number] }) {
+  const { tx } = model;
+  const items = model.packing.slice(range[0], range[1]);
+  const groups = [...new Set(items.map((x) => x.category.trim() || "-"))];
+  return (
+    <ContentPage
+      model={model}
+      kind="packing"
+      pageNo={pageNo}
+      total={total}
+      watermark={watermark}
+      label={tx("sections.packing")}
+      eyebrow={model.destination || model.bookLabel}
+      title={tx("sections.packing")}
+      photo={null}
+      chapter={range[0] === 0}
+    >
+      <div className="x2-packing" data-b="packing">
+        {groups.map((g) => (
+          <section key={g}>
+            {g !== "-" ? <h3 className="x2-h3">{optionLabel(tx, "packCategories", g)}</h3> : null}
+            <ul className="x2-checklist">
+              {items
+                .filter((x) => (x.category.trim() || "-") === g)
+                .map((x, i) => (
+                  <li key={i} data-done={x.packed ? "" : undefined}>
+                    <span className="x2-check" aria-hidden="true" />
+                    <span>{x.item}</span>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </ContentPage>
   );
 }
@@ -230,140 +382,6 @@ export function BudgetPage({ model, pageNo, total, watermark }: Common) {
             ))}
           </tbody>
         </table>
-      </div>
-    </ContentPage>
-  );
-}
-
-/* ---------- run-of-show ---------- */
-export function Schedule({ model, pageNo, total, watermark, range }: Common & { range: [number, number] }) {
-  const { tx } = model;
-  const items = model.schedule.slice(range[0], range[1]);
-  return (
-    <ContentPage
-      model={model}
-      kind="schedule"
-      pageNo={pageNo}
-      total={total}
-      watermark={watermark}
-      label={tx("sections.schedule")}
-      eyebrow={model.dateLine || model.title || model.bookLabel}
-      title={tx("sections.schedule")}
-      photo={null}
-      chapter={range[0] === 0}
-    >
-      <ol className="x2-schedule" data-b="schedule">
-        {items.map((x, i) => (
-          <li key={i}>
-            <span className="x2-time">{x.time}</span>
-            <span className="x2-item">{x.item}</span>
-            {x.who ? <span className="x2-who">{x.who}</span> : null}
-          </li>
-        ))}
-      </ol>
-    </ContentPage>
-  );
-}
-
-/* ---------- vendors and inquiries ---------- */
-export function Vendors({ model, pageNo, total, watermark, range, part }: Common & { range: [number, number]; part: number }) {
-  const { tx } = model;
-  const inquiries = model.inquiries.slice(range[0], range[1]);
-  return (
-    <ContentPage
-      model={model}
-      kind="vendors"
-      pageNo={pageNo}
-      total={total}
-      watermark={watermark}
-      label={tx("sections.vendors")}
-      eyebrow={model.title || model.bookLabel}
-      title={tx("sections.vendors")}
-      photo={null}
-      chapter={part === 0}
-    >
-      {part === 0 && model.vendors.length ? (
-        <ul className="x2-vendors" data-b="vendors">
-          {model.vendors.map((v, i) => (
-            <li key={i}>
-              <span className="x2-when">{v.category}</span>
-              <span>
-                <b>{v.name ?? tx("misc.vendor_open")}</b>
-                {v.note ? ` · ${v.note}` : ""}
-              </span>
-              <span className="x2-tag" data-on={v.booked ? "" : undefined}>
-                {v.booked ? tx("misc.booked") : tx("misc.open")}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      {inquiries.length ? (
-        <div className="x2-inquiries" data-b="inquiries">
-          {part === 0 ? <h3 className="x2-h3">{tx("sections.inquiries")}</h3> : null}
-          {inquiries.map((x, i) => (
-            <article key={i} className="x2-inquiry">
-              <p className="x2-when">{optionLabel(tx, "vendorCategories", x.category)}</p>
-              <p className="x2-subject">{x.subject}</p>
-              {x.body.split(/\n+/).map((para, j) => (
-                <p key={j}>{para}</p>
-              ))}
-            </article>
-          ))}
-        </div>
-      ) : null}
-    </ContentPage>
-  );
-}
-
-/* ---------- seating chart ---------- */
-export function Seating({ model, pageNo, total, watermark, range, part }: Common & { range: [number, number]; part: number }) {
-  const { tx, counts } = model;
-  const tables = model.tables.slice(range[0], range[1]);
-  const named = model.guests.length > 0;
-  return (
-    <ContentPage
-      model={model}
-      kind="seating"
-      pageNo={pageNo}
-      total={total}
-      watermark={watermark}
-      label={tx("sections.seating")}
-      eyebrow={model.title || model.bookLabel}
-      title={tx("sections.seating")}
-      photo={null}
-      chapter={part === 0}
-    >
-      {part === 0 ? (
-        <p className="x2-note" data-b="summary">
-          {named
-            ? tx("misc.seating_summary", { seats: counts.seats, tables: model.tables.length, yes: counts.yes, pending: counts.pending })
-            : tx("misc.seating_draft", { seats: model.tables.reduce((n, t) => n + t.seats.length, 0), tables: model.tables.length })}
-          {counts.dietary.length ? ` ${tx("misc.dietary")}: ${counts.dietary.map((x) => `${x.label} (${x.count})`).join(", ")}.` : ""}
-        </p>
-      ) : null}
-      <div className="x2-tables" data-b="tables" data-named={named ? "" : undefined}>
-        {tables.map((t) => (
-          <figure key={t.no} className="x2-table">
-            <div className="x2-table-ring">
-              <span>{t.no}</span>
-            </div>
-            {named ? (
-              <ul>
-                {t.seats.map((s, i) => (
-                  <li key={i}>{s.label}</li>
-                ))}
-                {Array.from({ length: t.capacity - t.seats.length }, (_, i) => (
-                  <li key={`free-${i}`} className="x2-free">
-                    {tx("misc.free_seat")}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <figcaption>{tx("misc.seats", { n: t.seats.length })}</figcaption>
-            )}
-          </figure>
-        ))}
       </div>
     </ContentPage>
   );

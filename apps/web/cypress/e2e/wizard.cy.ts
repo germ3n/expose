@@ -2,7 +2,7 @@ import { PROPERTY, t, until } from "../support/commands";
 
 const buy = t.wizard.review.buy;
 
-describe("planning packet wizard", () => {
+describe("travel guide wizard", () => {
   beforeEach(() => {
     cy.declineCookies();
     cy.task("clearDir", Cypress.config("downloadsFolder"));
@@ -30,34 +30,31 @@ describe("planning packet wizard", () => {
 
       // step 1: a typed value is saved without a save button
       cy.get("#f-title").type(PROPERTY.title);
-      cy.get("#f-guests").type("80").blur();
+      cy.get("#f-days").type("5").blur();
       cy.get("aside").contains(PROPERTY.title).should("exist"); // live preview next to the form
       until(expose, (e) => e.data.title === PROPERTY.title);
-      // the remaining required fields (address, times) are filled through the API to keep this short
+      // the remaining fields (destination, stay, bookings) are filled through the API to keep this short
       cy.api("PATCH", `/api/exposes/${id}`, { data: PROPERTY });
 
-      // step 2: photo upload (below the venue)
+      // step 2: photo upload (below the stay)
       cy.visit(`/en/wizard/${id}/2`);
       cy.get("main input[type='file']").first().selectFile("cypress/fixtures/house.jpg", { force: true });
       cy.get("main img[src*='/api/files/']").should("be.visible");
       expose().its("files").should("have.length", 1);
 
-      // step 3: a pasted guest list, seated at once
+      // step 3: the AI plans the days; a day can be edited by hand
       cy.visit(`/en/wizard/${id}/3`);
-      cy.get("textarea").first().type("Inge Weber +1, Family\nJonas Hahn, Friends");
-      cy.contains("button", t.wizard.guests.add.replace("{n}", "2")).click();
-      cy.get("table tbody tr").should("have.length", 2);
-      cy.contains(t.wizard.guests.seatingSummary.replace("{seats}", "3").replace("{tables}", "1")).should("be.visible");
-
-      // step 4: the AI plan, then the introduction
-      cy.visit(`/en/wizard/${id}/4`);
       cy.contains("button", t.wizard.plan.generate).click();
       cy.contains(t.wizard.plan.done, { timeout: 30000 }).should("be.visible");
-      expose().its("data.timeline").should("have.length.at.least", 3);
-      cy.contains("button", "Generate text").first().click();
+      expose().its("data.day_plans").should("have.length", 5);
+      expose().its("data.places").should("have.length.at.least", 3);
+
+      // step 4: the introduction
+      cy.visit(`/en/wizard/${id}/4`);
+      cy.contains("button", t.wizard.texts.generate).first().click();
       cy.get("#text-welcome", { timeout: 30000 }).should(($el) => expect(($el.val() as string).length).to.be.greaterThan(20));
 
-      // step 6: the first packet is free; downloading locks it
+      // step 6: the first guide is free; downloading locks it
       cy.visit(`/en/wizard/${id}/6`);
       cy.contains("button", buy.useFree).should("be.enabled").click();
       cy.contains(buy.paid).should("be.visible");
@@ -75,7 +72,7 @@ describe("planning packet wizard", () => {
       cy.contains(buy.lockedTitle).should("be.visible");
       expose().its("status").should("eq", "downloaded");
 
-      // a locked packet can no longer be changed
+      // a locked guide can no longer be changed
       cy.request({ method: "PATCH", url: `/api/exposes/${id}`, body: { data: { title: "changed" } }, headers: { Origin: Cypress.config("baseUrl") as string }, failOnStatusCode: false })
         .its("status")
         .should("be.oneOf", [403, 409, 423]);
@@ -93,7 +90,7 @@ describe("planning packet wizard", () => {
       cy.get("#f-title").should("have.value", "");
       cy.get("main input[type='file']").first().selectFile("cypress/fixtures/property.pdf", { force: true });
       // which fields come back depends on the model behind the import; a handful of them must be filled
-      const fields = ["title", "hosts", "date", "start_time", "guests", "budget"];
+      const fields = ["title", "destination", "start_date", "days", "travellers", "budget"];
       cy.get("main", { timeout: 90000 }).should(($main) => {
         const filled = fields.filter((f) => ($main.find(`#f-${f}`).val() as string | undefined)?.length);
         expect(filled.length, `filled of ${fields.join(", ")}`).to.be.at.least(3);
@@ -113,7 +110,7 @@ describe("planning packet wizard", () => {
     });
   });
 
-  it("keeps one customer's book away from another", () => {
+  it("keeps one customer's guide away from another", () => {
     cy.signUp();
     cy.createExpose().then(({ id }) => {
       cy.clearCookies();

@@ -42,6 +42,6 @@ We are neither willing nor obliged to take part in dispute resolution proceeding
 
 We are responsible for our own content on these pages under the general laws. Our pages contain links to third-party websites whose content we cannot influence; the respective provider is responsible for it. We remove such links without delay when we learn of an infringement.
 
-## Sample planning packets
+## Sample travel guides
 
-The sample planning packets shown on this website are for illustration. The events, hosts, guests, seating charts, vendors, venues, budgets and contact details shown are [fictitious / shown with the consent of those entitled]. Any resemblance to real persons is unintended. The rights to the photos shown lie with [PHOTO SOURCE, e.g. own photos / licensor].
+The sample travel guides shown on this website are for illustration. The trips, travellers, accommodation, bookings, budgets and contact details shown are [fictitious / shown with the consent of those entitled]. Any resemblance to real persons is unintended. Day plans, opening hours, prices and safety tips in the samples are not up to date and must not be used for planning a trip. The rights to the photos shown lie with [PHOTO SOURCE, e.g. own photos / licensor].

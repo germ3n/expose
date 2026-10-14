@@ -51,7 +51,7 @@ def _stored_pdf(db: Session, e: Expose) -> ExposeFile | None:
 
 def download(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
     storage = get_integrations().storage
-    filename = f"event-plan-{e.id[:8]}.pdf"
+    filename = f"travel-guide-{e.id[:8]}.pdf"
     if e.status == "downloaded":
         stored = _stored_pdf(db, e)
         if stored and storage.exists(stored.storage_key):
@@ -113,4 +113,4 @@ def html_export(e: Expose) -> HtmlExportOut:
     quota nor locks the exposé: the clean document only leaves the API once it has been paid for."""
     if not is_paid(e):
         raise ApiError(402, "payment_required")
-    return HtmlExportOut(token=make_render_token(e.id), filename=f"event-plan-{e.id[:8]}.html")
+    return HtmlExportOut(token=make_render_token(e.id), filename=f"travel-guide-{e.id[:8]}.html")

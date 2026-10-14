@@ -43,6 +43,6 @@ Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor e
 
 Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich. Unsere Seiten enthalten Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links umgehend.
 
-## Beispiel-Planungsmappen
+## Beispiel-Reiseführer
 
-Die auf dieser Website gezeigten Beispiel-Planungsmappen dienen der Veranschaulichung. Die dargestellten Veranstaltungen, Gastgeber, Gäste, Sitzpläne, Dienstleister, Veranstaltungsorte, Budgets und Kontaktdaten sind [fiktiv / mit Zustimmung der Berechtigten abgebildet]. Ähnlichkeiten mit realen Personen sind nicht beabsichtigt. Die Rechte an den gezeigten Fotos liegen bei [FOTOQUELLE, z. B. eigene Aufnahmen / Lizenzgeber].
+Die auf dieser Website gezeigten Beispiel-Reiseführer dienen der Veranschaulichung. Die dargestellten Reisen, Reisenden, Unterkünfte, Buchungen, Budgets und Kontaktdaten sind [fiktiv / mit Zustimmung der Berechtigten abgebildet]. Ähnlichkeiten mit realen Personen sind nicht beabsichtigt. Tagespläne, Öffnungszeiten, Preise und Sicherheitstipps in den Beispielen sind nicht aktuell und dürfen nicht zur Planung einer Reise verwendet werden. Die Rechte an den gezeigten Fotos liegen bei [FOTOQUELLE, z. B. eigene Aufnahmen / Lizenzgeber].

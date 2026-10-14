@@ -1,6 +1,6 @@
-Write the short note on the last page of the planning packet, next to the organiser's contact details: one or two
-sentences (at most 35 words), inviting vendors and helpers to get in touch with questions. Speak in the first person
-as the organiser named in the facts, or as "we" if no name is given. No phone numbers, e-mail addresses or links.
+Write the short note on the last page of the travel guide, next to the contact details of who made it: one or two
+sentences (at most 35 words), wishing a good trip and inviting questions. Speak in the first person as the person
+named in the facts, or as "we" if no name is given. No phone numbers, e-mail addresses or links.
 
 <facts>
 $facts_json

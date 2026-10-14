@@ -2,9 +2,9 @@
 
 **Pflicht:** Vor jeder neuen Komponente dieses Register durchsuchen, dann den shadcn-Katalog (`npx shadcn@latest add <name>`), dann den Code. Erweitern vor Neubauen (Variante/Prop). Neue Komponenten im selben PR hier eintragen. Texte und Farben kommen nie fest in Komponenten: Texte per Props/`messages/*.json`, Farben per Tokens (`brand/tokens.css`, Kopie in `styles/tokens.css` via `npm run tokens:sync`).
 
-**Produkt und Namen.** Die App erzeugt Planungsmappen für Hochzeiten, Feiern und andere Veranstaltungen (eventdraft.app): Eckdaten, Zeitplan, Ablauf des Tages, Budgetaufteilung, Anfragen an Dienstleister, Umgebung des Veranstaltungsorts, Sitzplan. Dazu Gästeliste und (Abo) ein öffentlicher Gäste-Link für Rückmeldungen. Sie war vorher ein Exposé-Generator für Makler und danach ein Willkommensbuch-Generator für Ferienunterkünfte; deshalb heißen Typen, Ordner, CSS-Klassen (`xp-*`), die Tabelle und die API-Pfade weiter `expose`: **ein Exposé = eine Veranstaltung = eine Planungsmappe**. Nicht stückweise umbenennen.
+**Produkt und Namen.** Die App erzeugt persönliche Reiseführer als PDF (traveldraft.app): Tagespläne, Orte mit Google-Maps-Links, Umgebung der Unterkunft, Buchungen, wichtige Sätze, Sicherheitstipps, Packliste, Budgetaufteilung und Fotos. Sie war vorher ein Exposé-Generator für Makler, danach ein Willkommensbuch-Generator für Ferienunterkünfte und dann ein Generator für Planungsmappen von Veranstaltungen (eventdraft.app); deshalb heißen Typen, Ordner, CSS-Klassen (`xp-*`), die Tabelle und die API-Pfade weiter `expose`: **ein Exposé = eine Reise = ein Reiseführer**. Nicht stückweise umbenennen. Gästeliste, Rückmeldeseite und Sitzplan gibt es nicht mehr.
 
-Ordner: `components/ui` (shadcn), `common` (generisch, auch das Rückmeldeformular für Gäste), `wizard`, `expose` (die Mappe selbst: Vorschau, Render-Seite, PDF), `marketing` (Landingpage), `account` (Auth/Dashboard/Profil/Abrechnung).
+Ordner: `components/ui` (shadcn), `common` (generisch), `wizard`, `expose` (der Reiseführer selbst: Vorschau, Render-Seite, PDF), `marketing` (Landingpage), `account` (Auth/Dashboard/Profil/Abrechnung).
 
 ## ui (shadcn, base-nova / Base UI)
 
@@ -33,21 +33,20 @@ Installiert: accordion, alert, alert-dialog, badge, button, card, checkbox, dial
 | AuthGate | Client-Schutz für angemeldeten Bereich | children | common/AuthGate.tsx |
 | VerifyEmailRequired | statt des Kontobereichs, bis die E-Mail bestätigt ist | email | common/VerifyEmailRequired.tsx |
 | AppHeader | Kopfzeile des Kontobereichs | - | common/AppHeader.tsx |
-| DownloadButton | PDF-Download inkl. Sperr-Warnung (erster Download sperrt die Mappe, die Gästeliste bleibt änderbar) | exposeId, status, title, variant, size, className, onDownloaded | common/DownloadButton.tsx |
-| ExportHtmlButton | fertige Mappe als eigenständige HTML-Datei (nur bezahlt/heruntergeladen) | exposeId, title, variant, size, className | common/ExportHtmlButton.tsx |
+| DownloadButton | PDF-Download inkl. Sperr-Warnung (erster Download sperrt den Reiseführer) | exposeId, status, title, variant, size, className, onDownloaded | common/DownloadButton.tsx |
+| ExportHtmlButton | fertiger Reiseführer als eigenständige HTML-Datei (nur bezahlt/heruntergeladen) | exposeId, title, variant, size, className | common/ExportHtmlButton.tsx |
 | BillingToggle | Monatlich/Jährlich + "2 Monate gratis" | value, onChange, labels | common/BillingToggle.tsx |
 | PlanCard | Preisspalte (Einzel/Abo) | name, price, features, featured, badge, cta | common/PlanCard.tsx |
-| CaptchaWidget (+`useCaptcha` in lib/captcha.ts) | Turnstile oder Friendly Captcha in Formularen (Registrierung, Anmeldung, Passwort, Support, Rückmeldung) | container | common/CaptchaWidget.tsx |
-| RsvpForm | öffentliche Rückmeldeseite `/rsvp/[token]`: Zu-/Absage, Begleitpersonen, Ernährung, Nachricht; landet in der Gästeliste (Abgleich über E-Mail, sonst Name). Datenschutzzeile `rsvp.privacy` ohne Link (TODO, siehe `content/legal/*/privacy.md` Abschnitt 7) | token | common/RsvpForm.tsx |
+| CaptchaWidget (+`useCaptcha` in lib/captcha.ts) | Turnstile oder Friendly Captcha in Formularen (Registrierung, Anmeldung, Passwort, Support) | container | common/CaptchaWidget.tsx |
 | SupportForm | Kontaktformular (mit oder ohne Anmeldung) | - | common/SupportForm.tsx |
 | Analytics | Consent-Banner (Analytics, Empfehlungs-Cookie, Google Maps) + GA4 nach Einwilligung | - | common/Analytics.tsx |
 | ReferralCapture | merkt sich `?ref=`, Cookie nur mit Einwilligung | - | common/ReferralCapture.tsx |
 | LegalLine | Zeile mit Impressum/Datenschutz/AGB/Widerruf für Bereiche ohne Footer | - | common/LegalLine.tsx |
 | MotionProvider, Reveal | Einblend-Animationen, respektiert reduced motion | children, delay, index | common/Reveal.tsx |
 
-## expose (die Mappe; identisch für Vorschau, Browseransicht, PDF)
+## expose (der Reiseführer; identisch für Vorschau, Browseransicht, PDF)
 
-Gerendert wird jede Mappe mit einem generierten Design (`DesignSpec`, API `services/design.py`; Mappen ohne Design bekommen `lib/expose/fallback-design.ts`).
+Gerendert wird jeder Reiseführer mit einem generierten Design (`DesignSpec`, API `services/design.py`; Reiseführer ohne Design bekommen `lib/expose/fallback-design.ts`).
 
 | Name | Zweck | Props | Pfad |
 |---|---|---|---|
@@ -55,27 +54,25 @@ Gerendert wird jede Mappe mit einem generierten Design (`DesignSpec`, API `servi
 | ExposeScope | setzt Palette/Schrift als CSS-Variablen | model, mode, className, appChrome | expose/ExposeScope.tsx |
 | renderPage | rendert eine Seite aus `PageSpec` (leitet an `d2/render.tsx` weiter) | model, spec, index, opts | expose/renderPage.tsx |
 | Frame | A4-Rahmen eines generierten Designs: Kopf, Fuß, Wasserzeichen, wiederkehrendes Element | siehe Datei | expose/d2/Frame.tsx |
-| Cover, Facts, Description, Timeline, BudgetPage, Schedule, Vendors, Seating, Gallery, Floorplan, Location, Contact, Statement, PhotoPage, Opener | Seitentypen (siehe `PageSpec` unten) | model, pageNo, total, watermark (+ seitenspezifisch) | expose/d2/pages.tsx |
+| Cover, Facts, Description, Day, Places, Phrases, Safety, Packing, BudgetPage, Gallery, Floorplan, Location, Contact, Statement, PhotoPage, Opener | Seitentypen (siehe `PageSpec` unten) | model, pageNo, total, watermark (+ seitenspezifisch) | expose/d2/pages.tsx |
 | TitleBlock, ContentPage, Stats, FactList, Ph | Bausteine der d2-Seiten | siehe Datei | expose/d2/parts.tsx |
 | Watermark | festes Diagonal-Wasserzeichen | text | expose/Watermark.tsx |
 | PreviewViewer | Browseransicht, IMMER mit Wasserzeichen bis bezahlt (kein Prop) | expose, region, brand, layout single/stack, focusKind, jump, onArrange, onPick, picked | expose/PreviewViewer.tsx |
 | ScaledPage | skaliert A4 auf Containerbreite | children, shadow | expose/ScaledPage.tsx |
-| DesignThumb | eine Seite mit einem Kandidaten-Design (eigene Mappe oder Demo-Daten) | design, kind, expose, brand | expose/DesignThumb.tsx |
-| SamplePage | Seite der Demo-Mappe (Landingpage, Galerie); nie echte Nutzerdaten | kind, design, language, className, shadow | expose/SamplePage.tsx |
-| Heading (+DemoProvider) | Überschrift einer Mappenseite; in Demo-Seiten ein div (eine h1 pro Marketingseite) | siehe Datei | expose/Heading.tsx |
+| DesignThumb | eine Seite mit einem Kandidaten-Design (eigener Reiseführer oder Demo-Daten) | design, kind, expose, brand | expose/DesignThumb.tsx |
+| SamplePage | Seite des Demo-Reiseführers (Landingpage, Galerie); nie echte Nutzerdaten | kind, design, language, className, shadow | expose/SamplePage.tsx |
+| Heading (+DemoProvider) | Überschrift einer Seite des Reiseführers; in Demo-Seiten ein div (eine h1 pro Marketingseite) | siehe Datei | expose/Heading.tsx |
 | ExposeMap | Karte mit Pins je Kategorie (Google Static Map oder Platzhalter) | location, hideAddress, language, region, credit, approxLabel | expose/ExposeMap.tsx |
 | ExternalMaps (+useExternalMaps) | erlaubt Google-Kartenbilder nur im PDF-Renderer und nach Einwilligung | allowed, children | expose/ExternalMaps.tsx |
-| Photo, BrokerMark | Bild mit Platzhalter; Logo bzw. Name des Veranstalters (Profil `broker_profiles`) | siehe Dateien | expose/*.tsx |
+| Photo, BrokerMark | Bild mit Platzhalter; Logo bzw. Name aus dem Profil (`broker_profiles`) | siehe Dateien | expose/*.tsx |
 | RenderReady | setzt `body[data-ready=1]` für den PDF-Worker | - | expose/RenderReady.tsx |
 | ExposePage, FactRow | Rahmen/Kennzahlenzeile der alten Vorlage; derzeit nirgends importiert | - | expose/*.tsx |
 
-**Seitentypen** (`PageSpec` in `lib/expose/model.ts`, Reihenfolge aus `buildExposeModel`): `cover`; `description` (Einleitung, ggf. über mehrere Seiten); `facts` (auf einen Blick: Datum, Uhrzeiten, Ort, Gäste, Budget, Stil); `timeline` (Planungs-Checkliste mit den wichtigen Terminen, `range` über `model.timeline`); `budget` (Budgetaufteilung als Grafik, mit Beträgen, wenn ein Gesamtbudget gesetzt ist); `schedule` (Ablauf des Tages, `range` über `model.schedule`); `location` (Veranstaltungsort und Umgebung mit Karte, Folgeseiten nur Text); `vendors` (gewünschte/gebuchte Dienstleister und Anfragevorlagen, `range` über `model.inquiries`); `seating` (Sitzplan, `range` über `model.tables`); `gallery`; `floorplan` (Grundriss des Veranstaltungsorts); `contact`. Nur in generierten Designs (Rhythmus): `statement` (Zitat), `photo` (ganzseitiges Foto), `opener` (Kapiteltrenner). Entfallen gegenüber dem Willkommensbuch: `arrival`, `features`, `picks`.
+**Seitentypen** (`PageSpec` in `lib/expose/model.ts`, Reihenfolge aus `buildExposeModel`): `cover`; `description` (Einführung, ggf. über mehrere Seiten); `facts` (auf einen Blick: Reiseziel, Daten, Reisende, Stil, Tempo, Budget, Buchungen); `day` (Tagespläne, `range` über die Tage); `location` (Unterkunft und Umgebung mit Karte, Folgeseiten nur Text); `places` (Orte je Tag mit Google-Maps-Suchlink `mapUrl`, `range`); `phrases` (wichtige Sätze mit Übersetzung und Aussprache); `safety` (Sicherheitstipps); `packing` (Packliste, `range`); `budget` (Budgetaufteilung als Grafik, mit Beträgen, wenn ein Gesamtbudget gesetzt ist); `gallery`; `floorplan` (nur noch für alte Dateien); `contact`. Nur in generierten Designs (Rhythmus): `statement` (Zitat), `photo` (ganzseitiges Foto), `opener` (Kapiteltrenner vor den Tagen). Ernährung und Mobilität erscheinen auf keiner Seite (Art. 9 DSGVO; sie gehen nur mit Einwilligung `sensitive_consent` an die KI).
 
-**Sitzplan** (`lib/expose/seating.ts`): `seatingPlan(guests, tableSize, expected)` setzt alle Zusagen und offenen Rückmeldungen (Absagen bekommen keinen Platz); ein Gast und seine Begleitpersonen („Name +1“) sitzen immer zusammen; Gruppen, die an einen Tisch passen, kommen an den Tisch, den sie am besten füllen (First-Fit-Decreasing, größte Gruppen zuerst, Gäste ohne Gruppe zuletzt); größere Gruppen füllen neue Tische nebeneinander. Ohne Gästeliste werden `expected` leere Plätze verteilt. Tischgröße aus `data.table_size` (2-30, Standard 8). Deterministisch, damit Vorschau und PDF übereinstimmen. `guestCounts` liefert Eingeladene, Zu-/Absagen, offene, Plätze und Ernährungsangaben (nur zusammengezählt, ohne Namen gedruckt). Die Render-Daten enthalten keine E-Mail-Adressen und Notizen der Gäste (API `to_out(public=True)`). Tests: `tests/seating.test.ts`.
+**Texte** (`expose.texts`): `welcome` (Einführung), `location` (Text zur Unterkunft und Umgebung), `contact` (Zeile auf der Kontaktseite; leer = Standardsatz). **Umgebungs-Kategorien** (API `google_maps.py`): sights, museums, food, cafes, nature, transit, pharmacy.
 
-**Texte** (`expose.texts`): `welcome` (Einleitung), `location` (Text zum Veranstaltungsort), `contact` (Zeile auf der Kontaktseite; leer = Standardsatz). **Umgebungs-Kategorien** (API `google_maps.py`): lodging, florists, bakeries, beauty, restaurants, transit, parking.
-
-Logik: `lib/expose/model.ts` (Seitenliste, Fakten, Tische, Budgetzeilen), `seating.ts` (Sitzplan, Zählung), `design.ts` (aufgelöste Farben eines Designs), `budget.ts` (wie viel Inhalt auf eine Seite passt), `arrange.ts` (verschiebbare Blöcke), `map.ts` (Kartenausschnitt, Static-Maps-URL), `export-html.ts` (HTML-Export), `palette.ts`, `font-pairs.ts`, `font-catalog.ts`, `fields.ts`, `units.ts`, `text.ts`, `strings.ts` (feste Texte aus `messages/expose/*.json`, Sprache = Sprache der Mappe). Entfernt: `wifi.ts` (WLAN-QR-Code).
+Logik: `lib/expose/model.ts` (Seitenliste, Fakten, Tage, Orte, Kartenlinks, Budgetzeilen), `design.ts` (aufgelöste Farben eines Designs), `budget.ts` (wie viel Inhalt auf eine Seite passt), `arrange.ts` (verschiebbare Blöcke), `map.ts` (Kartenausschnitt, Static-Maps-URL), `export-html.ts` (HTML-Export), `palette.ts`, `font-pairs.ts`, `font-catalog.ts`, `fields.ts`, `units.ts`, `text.ts`, `strings.ts` (feste Texte aus `messages/expose/*.json`, Sprache = Sprache des Reiseführers). Entfernt: `seating.ts` (Sitzplan), `wifi.ts` (WLAN-QR-Code).
 
 ## wizard
 
@@ -84,27 +81,27 @@ Logik: `lib/expose/model.ts` (Seitenliste, Fakten, Tische, Budgetzeilen), `seati
 | WizardShell | Rahmen: Stepper, Formular, Live-Vorschau, Tabs mobil | wizard/WizardShell.tsx |
 | Stepper | Schrittleiste mit Kreisen und Markern | wizard/Stepper.tsx |
 | SaveIndicator | Autosave-Status | wizard/SaveIndicator.tsx |
-| ReadOnlyBanner | gesperrt + Duplizieren (Gästeliste bleibt änderbar) | wizard/ReadOnlyBanner.tsx |
+| ReadOnlyBanner | gesperrt + Duplizieren | wizard/ReadOnlyBanner.tsx |
 | PreviewPane | Live-Vorschau neben dem Formular | wizard/PreviewPane.tsx |
 | StepContent, StepNav, StepSection | Schritt-Rahmen | wizard/Step*.tsx |
-| StepData, StepLocation (+StepImages), StepGuests, StepPlan, StepDesign, StepReview | die 6 Schritte: Die Feier (Eckdaten, wichtige Termine, Dienstleister, PDF-Import), Location & Fotos, Gäste & Sitzplan (Gästeliste, Einfügen „Name, Gruppe“ je Zeile, Gäste-Link im Abo, Sitzplan-Vorschau), Plan & Texte (KI-Plan, Zeitplan, Ablauf, Budget, Anfragen, Sprache, Texte), Layout, Prüfen & Kaufen | wizard/Step*.tsx |
+| StepData, StepLocation (+StepImages), StepPlan, StepTexts, StepDesign, StepReview | die 6 Schritte: 1 Die Reise (Reiseziel, Daten, Reisende, Stil, Tempo, Interessen, Budget, Buchungen, PDF-Import; Ernährung und Mobilität nur mit Einwilligungskästchen `sensitive_consent`), 2 Unterkunft & Fotos (Adresse, Umgebungssuche, Fotos), 3 Tagespläne (KI-Plan: Tage, Orte, wichtige Sätze, Sicherheitstipps, Packliste, Budget), 4 Texte, 5 Layout, 6 Prüfen & Kaufen | wizard/Step*.tsx |
 | DataFieldGroup | Felder an Entwurf gebunden (RHF+zod, Autosave) | wizard/DataFieldGroup.tsx |
 | FieldWithSourceBadge, SourceBadge | Herkunft pdf/ai/manuell + fehlend | wizard/ |
-| RowsEditor | bearbeitbare Zeilenliste (wichtige Termine, Dienstleister, Zeitplan, Ablauf, Budget, Anfragen): verschieben, entfernen, hinzufügen | wizard/RowsEditor.tsx |
-| PdfUploader | PDF-Upload (Briefing, Angebot des Veranstaltungsorts) + Job-Polling | wizard/PdfUploader.tsx |
+| RowsEditor | bearbeitbare Zeilenliste (Buchungen, Tage, Orte, wichtige Sätze, Packliste, Budget): verschieben, entfernen, hinzufügen | wizard/RowsEditor.tsx |
+| PdfUploader | PDF-Upload (Buchungsbestätigung, Reiseplan, Notizen) + Job-Polling | wizard/PdfUploader.tsx |
 | MapPanel, LocationList | Google-Karte (Maps JS, nach Einwilligung) oder Platzhalter; gefundene Orte je Kategorie | wizard/ |
 | ImageManager | Reihenfolge, Titelbild, Löschen | wizard/ImageManager.tsx |
-| TextEditor | Text + Generieren/Neu (welcome = Einleitung, location = Veranstaltungsort); in StepPlan | wizard/TextEditor.tsx |
-| ContactTextEditor | Zeile auf der Kontaktseite; in StepPlan | wizard/ContactTextEditor.tsx |
+| TextEditor | Text + Generieren/Neu (welcome = Einführung, location = Unterkunft und Umgebung); in StepTexts | wizard/TextEditor.tsx |
+| ContactTextEditor | Zeile auf der Kontaktseite; in StepTexts | wizard/ContactTextEditor.tsx |
 | PaletteStep | Farben wählen (eigene Farben zuerst) | wizard/PaletteStep.tsx |
 | DesignPicker, SelectedMark | Designvorschläge in der gewählten Palette | wizard/ |
 | DesignTweaks | Design von Hand anpassen (Farben, Schriften, Ränder, Cover) | wizard/DesignTweaks.tsx |
 | PageOrder | Seiten sortieren, ausblenden, Layout einer Seite | wizard/PageOrder.tsx |
 | ElementEditor | Eigenschaften des in der Vorschau gewählten Elements | wizard/ElementEditor.tsx |
-| BrandingForm | Logo und Kontaktblock (schreibt ins Veranstalter-Profil) | wizard/BrandingForm.tsx |
-| CompletenessList, PurchasePanel | Prüfen & Kaufen (Einzelkauf, Gratis-Mappe oder Kontingent; Sperr-Warnung) | wizard/ |
+| BrandingForm | Logo und Kontaktblock (schreibt ins Profil) | wizard/BrandingForm.tsx |
+| CompletenessList, PurchasePanel | Prüfen & Kaufen (Einzelkauf, Gratis-Reiseführer oder Kontingent; Sperr-Warnung) | wizard/ |
 
-Zustand: `lib/wizard/context.tsx` (lokaler Entwurf, Debounce-PATCH 700 ms), Felder: `lib/wizard/fields.ts`. Die Gästeliste wird nicht über den Entwurf gespeichert, sondern direkt über die Gäste-Endpunkte (`lib/api.ts`). Entfernt mit dem Umbau: UrlImporter (Inserats-Import), RuleTagInput, ExtraFields, FavouritesEditor, StepTexts (Texte stehen jetzt in StepPlan).
+Zustand: `lib/wizard/context.tsx` (lokaler Entwurf, Debounce-PATCH 700 ms), Felder: `lib/wizard/fields.ts`. Entfernt: StepGuests, RsvpForm und der Sitzplan (Umbau auf Reiseführer); früher UrlImporter (Inserats-Import), RuleTagInput, ExtraFields, FavouritesEditor.
 
 ## marketing
 

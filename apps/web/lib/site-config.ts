@@ -6,13 +6,13 @@
 export const siteConfig = {
   /** Brand name shown everywhere (logo, titles, texts, structured data). Change it here or set NEXT_PUBLIC_APP_NAME
    *  at build time. A "." in the name is drawn in the accent colour in the logo. The domain is separate (`domain`). */
-  name: process.env.NEXT_PUBLIC_APP_NAME || "eventdraft.app",
+  name: process.env.NEXT_PUBLIC_APP_NAME || "traveldraft.app",
   /** Public origin; set NEXT_PUBLIC_APP_URL at build time (deploy.sh passes the Terraform `domain`). */
-  domain: process.env.NEXT_PUBLIC_APP_URL ?? "https://eventdraft.app",
+  domain: process.env.NEXT_PUBLIC_APP_URL ?? "https://traveldraft.app",
   showTrustBar: false,
   showTestimonials: false,
   showAnnouncement: false,
-  /** Net price of a single planning packet in EUR. */
+  /** Net price of a single travel guide in EUR. */
   singlePriceNet: 30,
   vatPercent: 19,
   /** Free months on yearly billing. */

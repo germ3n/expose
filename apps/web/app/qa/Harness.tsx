@@ -27,32 +27,17 @@ type Fixture = { name: string; expose: Expose; brand: Partial<Profile> };
 const brand = (over: Partial<Profile> = {}): Partial<Profile> => ({ ...DEMO_BRAND, ...over });
 
 /** Content that stresses the layouts in different directions. Extend it when a new kind of defect shows up. */
-const manyGuests = (n: number) =>
-  Array.from({ length: n }, (_, i) => ({
-    id: `g${i}`,
-    name: `Gast mit langem Namen Nummer ${i + 1}`,
-    group: ["Familie", "Freunde", "Kollegen", "Nachbarn"][i % 4],
-    plus_ones: i % 3 === 0 ? 1 : 0,
-    rsvp: (["yes", "pending", "no"] as const)[i % 3],
-    dietary: i % 5 === 0 ? "vegetarisch" : null,
-    email: null,
-    note: null,
-    source: "manual" as const,
-    updated_at: "",
-  }));
-
 /** Content that stresses the layouts in different directions. Extend it when a new kind of defect shows up. */
 export const FIXTURES: Fixture[] = [
   { name: "default", expose: sampleExpose(), brand: brand() },
   {
     name: "minimal",
     expose: sampleExpose({
-      data: { title: "Feier", event_type: "party", date: "2027-06-12", guests: 20 },
+      data: { title: "Reise", destination: "Rom", days: 2 },
       texts: { welcome: null, location: null },
       files: [],
       location: null,
       cover_url: null,
-      guest_list: [],
     }),
     brand: { company: "M", name: null, phone: null, email_public: null, website: null, address: null, imprint: null, logo_url: null, photo_url: null },
   },
@@ -60,30 +45,31 @@ export const FIXTURES: Fixture[] = [
     name: "very-long",
     expose: sampleExpose({
       data: {
-        title: "Außergewöhnlich große Sommerhochzeit mit Trauung im Garten, Empfang in der Scheune und Party bis zum Morgen",
-        guests: 240,
-        budget: 125000,
-        vibe: "Ein langes, ausführlich beschriebenes Thema mit vielen Farben, Materialien und Wünschen für die Dekoration, das Licht und die Musik. ".repeat(3).trim(),
-        key_dates: Array.from({ length: 20 }, (_, i) => ({ date: `2027-0${(i % 9) + 1}-1${i % 9}`, label: `Wichtiger Termin Nummer ${i + 1} mit längerer Beschreibung` })),
-        vendors: Array.from({ length: 16 }, (_, i) => ({ category: "photo" as const, name: `Dienstleister ${i + 1}`, note: "Ein ausführlicher Wunsch mit vielen Details zum Stil und Ablauf", booked: i % 2 === 0 })),
-        timeline: Array.from({ length: 40 }, (_, i) => ({ when: `${40 - i} Wochen vorher`, task: `Aufgabe Nummer ${i + 1} mit einer längeren Beschreibung dessen, was zu tun ist`, done: i < 5 })),
-        schedule: Array.from({ length: 40 }, (_, i) => ({ time: `${10 + Math.floor(i / 3)}:${(i % 3) * 20 || "00"}`, item: `Programmpunkt Nummer ${i + 1} mit längerer Beschreibung`, who: "Verantwortliche Person" })),
+        title: "Außergewöhnlich lange Rundreise durch Portugal, Spanien und Marokko mit vielen Stationen und Umwegen",
+        days: 30,
+        budget: 12500,
+        interests: "Architektur, Essen, Märkte, Wandern, Strände, Museen, Musik und alles, was man unterwegs entdecken kann. ".repeat(3).trim(),
+        key_dates: Array.from({ length: 20 }, (_, i) => ({ date: `2027-0${(i % 9) + 1}-1${i % 9}`, label: `Buchung Nummer ${i + 1} mit längerer Beschreibung und Uhrzeit 10:15` })),
+        day_plans: Array.from({ length: 30 }, (_, i) => ({
+          title: `Tag ${i + 1} mit einem langen Titel für die Etappe`,
+          date: "",
+          plan: Array.from({ length: 8 }, (_, j) => `${9 + j}:00 Programmpunkt ${j + 1} mit einer längeren Beschreibung des Orts und des Wegs dorthin`).join("\n"),
+          tip: "Ein ausführlicher Tipp für diesen Tag mit vielen Hinweisen zu Tickets, Wegen und Pausen.",
+        })),
+        places: Array.from({ length: 60 }, (_, i) => ({ name: `Ort mit langem Namen Nummer ${i + 1}`, day: (i % 30) + 1, note: "Eine längere Notiz zum Ort" })),
+        phrases: Array.from({ length: 40 }, (_, i) => ({ phrase: `Ein längerer Satz in der Landessprache Nummer ${i + 1}`, translation: `Übersetzung ${i + 1}`, pronunciation: "aus-spra-che" })),
+        safety: Array.from({ length: 20 }, (_, i) => `Sicherheitstipp Nummer ${i + 1} mit einer längeren Erklärung, worauf zu achten ist.`),
+        packing: Array.from({ length: 80 }, (_, i) => ({ item: `Gegenstand Nummer ${i + 1}`, category: ["documents", "clothes", "toiletries", "tech"][i % 4], packed: i % 3 === 0 })),
         budget_split: Array.from({ length: 16 }, (_, i) => ({ category: `Budgetposten Nummer ${i + 1}`, percent: 6.25, note: "Eine längere Notiz zum Posten" })),
-        inquiries: Array.from({ length: 8 }, (_, i) => ({ category: "catering", subject: `Anfrage Nummer ${i + 1} für unsere große Feier`, body: "Guten Tag,\n\n" + "wir planen eine große Feier und hätten gern ein Angebot. ".repeat(10) + "\n\nViele Grüße" })),
       },
-      texts: { welcome: LONG, location: (DEMO_TEXT_LOCATION + " ").repeat(8).trim(), contact: "Bei Fragen zur Planung sind wir jederzeit für Sie da und helfen gern weiter. ".repeat(3).trim() },
+      texts: { welcome: LONG, location: (DEMO_TEXT_LOCATION + " ").repeat(8).trim(), contact: "Gute Reise! Bei Fragen sind wir jederzeit für Sie da und helfen gern weiter. ".repeat(3).trim() },
       files: [...photos(20), ...plans(3)],
-      guest_list: manyGuests(240),
     }),
-    brand: brand({ company: "Hochzeits- und Eventplanung Müller, Schneider & Partner GmbH", name: "Dr. Maximilian-Alexander von Hohenstein-Wittgenstein", logo_url: LOGO }),
+    brand: brand({ company: "Reisebüro Müller, Schneider & Partner Reiseplanung GmbH", name: "Dr. Maximilian-Alexander von Hohenstein-Wittgenstein", logo_url: LOGO }),
   },
   {
-    name: "conference",
-    expose: sampleExpose({
-      data: { title: "Produkttag 2027", event_type: "conference", guests: 200, table_size: 10, vibe: "Klar, modern, Markenfarben" },
-      files: [...photos(12), ...plans(2)],
-      guest_list: manyGuests(60),
-    }),
+    name: "family",
+    expose: sampleExpose({ data: { title: "Toskana mit Kindern", destination: "Florenz", style: "family", days: 8, travellers: 4 }, files: [...photos(12), ...plans(2)] }),
     brand: brand({ logo_url: LOGO }),
   },
   { name: "no-photos", expose: sampleExpose({ files: [], cover_url: null }), brand: brand() },
@@ -92,12 +78,12 @@ export const FIXTURES: Fixture[] = [
     expose: sampleExpose({
       data: {
         title: `${WORD} am Grundstücksverkehrsgenehmigungszuständigkeitsamt`,
-        venue_name: WORD.slice(0, 60),
-        vendors: [{ category: "decor", name: WORD.slice(0, 60), note: WORD, booked: false }],
+        stay_name: WORD.slice(0, 60),
+        places: [{ name: WORD.slice(0, 100), day: 1, note: WORD.slice(0, 200) }],
       },
       texts: { welcome: `${WORD} ${WORD} ${DEMO_TEXT_WELCOME}`, location: DEMO_TEXT_LOCATION },
     }),
-    brand: brand({ company: "Veranstaltungsplanungsgesellschaft" }),
+    brand: brand({ company: "Reiseveranstaltungsplanungsgesellschaft" }),
   },
   {
     name: "en-one-photo",
@@ -105,24 +91,23 @@ export const FIXTURES: Fixture[] = [
       language: "en",
       region: "GB",
       hide_address: true,
-      data: { title: "Tom's 40th", event_type: "birthday", guests: 35, currency: "GBP", budget: 3000, inquiries: [], vendors: [] },
-      texts: { welcome: "Welcome to the plans for Tom's 40th. " + "A relaxed evening with good food and music. ".repeat(3), location: "A pub with a garden close to the station." },
+      data: { title: "A weekend in Edinburgh", destination: "Edinburgh", days: 2, currency: "GBP", budget: 600, start_date: null, phrases: [] },
+      texts: { welcome: "Welcome to a weekend in Edinburgh. " + "Old town walks, good food and a hill with a view. ".repeat(3), location: "A flat close to the Royal Mile." },
       files: photos(1),
-      guest_list: [],
     }),
     brand: brand({ logo_url: LOGO }),
   },
   {
-    name: "wedding-es",
+    name: "trip-es",
     expose: sampleExpose({
       language: "es",
       region: "ES",
-      data: { title: "Boda de Ana y Benito", event_type: "wedding", guests: 120, budget: 30000 },
+      data: { title: "Una semana en Japón", destination: "Kioto", style: "culture", days: 7, budget: 3500 },
       texts: { welcome: (DEMO_TEXT_WELCOME + " ").repeat(3).trim(), location: null },
       files: photos(6),
       location: DEMO_LOCATION,
     }),
-    brand: brand({ company: "BODAS DEL MAR ORGANIZACIÓN DE EVENTOS", logo_url: LOGO }),
+    brand: brand({ company: "VIAJES DEL MAR ORGANIZACIÓN DE VIAJES", logo_url: LOGO }),
   },
 ];
 
@@ -262,8 +247,8 @@ function measure(): Issue[] {
     }
 
     // a page that is mostly empty
-    // (statement and budget pages are short by nature)
-    if (!/^(cover|photo|opener|statement|budget)/.test(pid)) {
+    // (statement, budget and safety pages are short by nature)
+    if (!/^(cover|photo|opener|statement|budget|safety)/.test(pid)) {
       const used = blocks.filter((b) => !blocks.some((o) => o !== b && o.contains(b))).reduce((s, b) => s + b.getBoundingClientRect().width * b.getBoundingClientRect().height, 0);
       if (used / (P.width * P.height) < 0.06) add("nearly-empty-page", `${((used / (P.width * P.height)) * 100).toFixed(0)}% used`);
     }

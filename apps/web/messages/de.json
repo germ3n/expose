@@ -26,18 +26,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Hochzeit & Feier planen: Ihre Planungsmappe in Minuten – %brand%",
-    "homeDescription": "Hochzeit, Geburtstag oder Firmenfeier planen: %brand% entwirft Zeitplan, Ablauf, Budgetaufteilung und Anfragen an Dienstleister, findet Orte rund um die Location und gestaltet eine druckfertige PDF mit Sitzplan. Erste Mappe gratis.",
+    "homeTitle": "Reise planen: Ihr illustrierter Reiseführer in Minuten – %brand%",
+    "homeDescription": "Städtereise, Rundreise oder Familienurlaub planen: %brand% plant jeden Tag mit Orten und Google-Maps-Links, schreibt wichtige Sätze, Sicherheitstipps, eine Packliste und eine Budgetaufteilung, findet, was rund um Ihre Unterkunft liegt, und gestaltet ein druckfertiges PDF. Erster Reiseführer kostenlos.",
     "loginTitle": "Anmelden",
     "registerTitle": "Konto erstellen",
     "forgotTitle": "Passwort vergessen",
     "resetTitle": "Neues Passwort",
     "verifyTitle": "E-Mail bestätigen",
-    "dashboardTitle": "Meine Planungsmappen",
+    "dashboardTitle": "Meine Reiseführer",
     "profileTitle": "Profil",
     "billingTitle": "Abo und Rechnungen",
-    "examplesTitle": "Beispiel-Planungsmappen",
-    "examplesDescription": "Sechs Designrichtungen für Planungsmappen im Überblick, von ruhig bis markant. Am Beispiel einer Musterhochzeit."
+    "examplesTitle": "Beispiel-Reiseführer",
+    "examplesDescription": "Sechs Designrichtungen für Reiseführer im Überblick, von ruhig bis markant. Am Beispiel einer Reise nach Lissabon."
   },
   "locales": {
     "label": "Sprache wählen",
@@ -60,12 +60,12 @@
     "pricing": "Preise",
     "faq": "FAQ",
     "login": "Anmelden",
-    "cta": "Planungsmappe erstellen",
+    "cta": "Reiseführer erstellen",
     "ctaShort": "Jetzt starten",
     "dashboard": "Dashboard",
     "profile": "Profil",
     "billing": "Abo & Rechnungen",
-    "createExpose": "Planungsmappe erstellen",
+    "createExpose": "Reiseführer erstellen",
     "account": "Konto",
     "logout": "Abmelden"
   },
@@ -74,7 +74,7 @@
     "oauth_no_email": "Facebook hat keine E-Mail-Adresse übermittelt. Erlauben Sie bei Facebook die Weitergabe der E-Mail-Adresse oder registrieren Sie sich stattdessen mit Ihrer E-Mail-Adresse.",
     "captcha_required": "Die Bot-Prüfung konnte nicht ausgeführt werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut; möglicherweise verhindert ein Inhaltsblocker die Prüfung.",
     "captcha_failed": "Die Bot-Prüfung wurde nicht bestanden. Bitte versuchen Sie es erneut.",
-    "expose_rate_limited": "Zu viele neue Planungsmappen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "expose_rate_limited": "Zu viele neue Reiseführer in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "ai_rate_limited": "Zu viele KI-Anfragen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "email_not_verified": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
     "signup_limit_reached": "Von diesem Anschluss wurden zu viele Konten angelegt. Bitte versuchen Sie es später erneut.",
@@ -90,24 +90,24 @@
     "validation_error": "Bitte prüfen Sie Ihre Eingaben.",
     "rate_limited": "Zu viele Versuche. Bitte warten Sie einen Moment.",
     "csrf_origin_mismatch": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
-    "expose_not_found": "Diese Planungsmappe wurde nicht gefunden.",
-    "expose_locked": "Diese Planungsmappe wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
-    "location_limit_reached": "Für diese Mappe wurde das Maximum von 2 Suchen rund um die Location erreicht.",
+    "expose_not_found": "Dieser Reiseführer wurde nicht gefunden.",
+    "expose_locked": "Dieser Reiseführer wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
+    "location_limit_reached": "Für diesen Reiseführer wurde das Maximum von 2 Suchen rund um die Unterkunft erreicht.",
     "address_required": "Bitte geben Sie zuerst eine Adresse an.",
     "address_not_found": "Die Adresse wurde nicht gefunden. Bitte prüfen Sie Straße und Ort.",
-    "location_required": "Bitte suchen Sie zuerst rund um die Location oder fügen Sie einen Ort hinzu.",
+    "location_required": "Bitte suchen Sie zuerst rund um die Unterkunft oder fügen Sie einen Ort hinzu.",
     "text_manually_edited": "Dieser Text wurde von Ihnen bearbeitet.",
-    "text_generation_limit_reached": "Das Limit für Textgenerierungen dieser Mappe ist erreicht.",
+    "text_generation_limit_reached": "Das Limit für Textgenerierungen dieses Reiseführers ist erreicht.",
     "payment_required": "Für den Download ist eine Zahlung nötig.",
     "missing_required_fields": "Es fehlen noch Pflichtangaben. Bitte ergänzen Sie diese zuerst.",
-    "already_purchased": "Diese Planungsmappe wurde bereits bezahlt.",
+    "already_purchased": "Dieser Reiseführer wurde bereits bezahlt.",
     "already_subscribed": "Sie haben bereits ein Abo.",
     "plan_unavailable": "Dieser Tarif ist noch nicht verfügbar.",
     "no_active_subscription": "Sie haben kein aktives Abo.",
     "already_on_plan": "Sie haben diesen Tarif bereits.",
     "payment_failed": "Die Zahlung wurde abgelehnt. Bitte prüfen Sie Ihre Zahlungsdaten.",
     "billing_unavailable": "Die Abrechnung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
-    "expose_not_downloaded": "Diese Planungsmappe wurde noch nicht heruntergeladen.",
+    "expose_not_downloaded": "Dieser Reiseführer wurde noch nicht heruntergeladen.",
     "file_too_large": "Die Datei ist zu groß.",
     "unsupported_file_type": "Dieser Dateityp wird nicht unterstützt.",
     "invalid_image": "Das Bild konnte nicht gelesen werden.",
@@ -131,16 +131,11 @@
       "email_taken": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
       "too_long": "Zu lang"
     },
-    "plan_needs_basics": "Für den Plan brauchen wir die Art des Anlasses und das Datum (Schritt 1).",
-    "plan_limit_reached": "Das Limit für Planungen dieser Mappe ist erreicht. Jede Zeile können Sie weiterhin von Hand ändern.",
-    "plan_required": "Gäste-Links gehören zu den Abos. Wählen Sie ein Abo, um einen Link zu teilen.",
-    "too_many_guests": "Diese Gästeliste hat das Maximum von 1.000 Gästen erreicht.",
-    "guest_not_found": "Dieser Gast steht nicht mehr auf der Liste.",
-    "rsvp_not_found": "Dieser Gäste-Link ist nicht aktiv.",
-    "rsvp_rate_limited": "Zu viele Antworten in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "plan_needs_basics": "Für den Plan brauchen wir das Reiseziel und die Anzahl der Tage (Schritt 1).",
+    "plan_limit_reached": "Das Limit für Planungen dieses Reiseführers ist erreicht. Jede Zeile können Sie weiterhin von Hand ändern.",
     "ai_empty_response": "Die KI hat kein Ergebnis geliefert. Bitte versuchen Sie es erneut.",
     "render_failed": "Die PDF konnte nicht erstellt werden. Bitte versuchen Sie es später erneut.",
-    "too_many_files": "Diese Mappe hat die maximale Anzahl an Dateien erreicht."
+    "too_many_files": "Dieser Reiseführer hat die maximale Anzahl an Dateien erreicht."
   },
   "status": {
     "draft": "Entwurf",
@@ -153,7 +148,7 @@
     "htmlButton": "Als HTML exportieren",
     "htmlStarted": "Die HTML-Datei wurde erstellt.",
     "confirmTitle": "PDF jetzt herunterladen?",
-    "confirmText": "Mit dem ersten Download ist Ihre Planungsmappe abgeschlossen. Danach kann sie nicht mehr bearbeitet werden; die Gästeliste bleibt offen. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neue Mappe).",
+    "confirmText": "Mit dem ersten Download ist Ihr Reiseführer abgeschlossen. Danach kann er nicht mehr bearbeitet werden. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neuer Reiseführer).",
     "confirm": "Herunterladen und sperren",
     "cancel": "Abbrechen"
   },
@@ -164,7 +159,7 @@
   },
   "auth": {
     "side": {
-      "title": "Ihre Planungsmappe ist in Minuten fertig.",
+      "title": "Ihr Reiseführer ist in Minuten fertig.",
       "point1": "Kostenlos starten, keine Kreditkarte nötig",
       "point2": "Live-Vorschau bei jedem Schritt",
       "point3": "Bezahlt wird erst beim Download"
@@ -178,10 +173,10 @@
     "passwordHint": "Mindestens 8 Zeichen.",
     "language": "Sprache",
     "region": "Region",
-    "regionHint": "Bestimmt Standardwährung, Einheiten und Datumsformate in der Mappe.",
+    "regionHint": "Bestimmt Standardwährung, Einheiten und Datumsformate im Reiseführer.",
     "register": {
       "title": "Konto erstellen",
-      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihre Planungsmappe wird automatisch gespeichert.",
+      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihr Reiseführer wird automatisch gespeichert.",
       "submit": "Konto erstellen & loslegen",
       "legal": "Keine Kreditkarte nötig. Mit der Registrierung akzeptieren Sie unsere <terms>AGB</terms>. Wie wir Ihre Daten verarbeiten, steht in der <privacy>Datenschutzerklärung</privacy>.",
       "haveAccount": "Bereits registriert?"
@@ -205,7 +200,7 @@
       "subtitle": "Einen Moment, wir prüfen Ihren Link.",
       "done": "Ihre E-Mail-Adresse ist bestätigt. Danke!",
       "missingToken": "Der Link ist unvollständig. Bitte fordern Sie in Ihrem Konto einen neuen an.",
-      "toApp": "Zu meinen Planungsmappen",
+      "toApp": "Zu meinen Reiseführern",
       "retry": "Zurück zur Anmeldung"
     },
     "verifyRequired": {
@@ -227,11 +222,11 @@
     }
   },
   "dashboard": {
-    "title": "Meine Planungsmappen",
-    "subtitle": "Alle Entwürfe und fertigen Planungsmappen an einem Ort.",
-    "new": "Neue Planungsmappe",
-    "emptyTitle": "Noch keine Planungsmappe",
-    "emptyText": "Geben Sie die Eckdaten Ihres Festes ein oder laden Sie Ihre Notizen als PDF hoch, und sehen Sie in wenigen Minuten Ihre erste Planungsmappe.",
+    "title": "Meine Reiseführer",
+    "subtitle": "Alle Entwürfe und fertigen Reiseführer an einem Ort.",
+    "new": "Neuer Reiseführer",
+    "emptyTitle": "Noch kein Reiseführer",
+    "emptyText": "Geben Sie Reiseziel und Reisedaten ein oder laden Sie eine Buchung als PDF hoch, und sehen Sie in wenigen Minuten Ihren ersten Reiseführer.",
     "untitled": "Ohne Titel",
     "noCover": "Kein Titelbild",
     "locked": "Gesperrt",
@@ -250,21 +245,21 @@
     "filters": {
       "title": "Suche und Filter",
       "search": "Suche",
-      "searchPlaceholder": "Name, Ort oder Art suchen",
+      "searchPlaceholder": "Name, Ort oder Reisestil suchen",
       "sort": "Sortieren nach",
       "filters": "Filter",
       "clear": "Filter zurücksetzen",
       "status": "Status",
       "allStatuses": "Alle Status",
-      "allTypes": "Alle Arten",
+      "allTypes": "Alle Reisestile",
       "city": "Ort",
       "allCities": "Alle Orte",
       "country": "Land",
       "allCountries": "Alle Länder",
       "createdFrom": "Erstellt ab",
       "createdTo": "Erstellt bis",
-      "results": "{shown} von {total} Planungsmappen",
-      "noResultsTitle": "Keine Planungsmappe gefunden",
+      "results": "{shown} von {total} Reiseführern",
+      "noResultsTitle": "Kein Reiseführer gefunden",
       "noResultsText": "Versuchen Sie andere Suchbegriffe oder setzen Sie die Filter zurück.",
       "sorts": {
         "updated": "Zuletzt geändert",
@@ -272,25 +267,25 @@
         "oldest": "Älteste zuerst",
         "title": "Titel A bis Z"
       },
-      "eventType": "Anlass"
+      "travelStyle": "Reisestil"
     },
     "plan": {
-      "noneTitle": "Einzelkauf: 30 € netto pro Planungsmappe",
-      "noneText": "Sie zahlen erst beim Download. Wenn Sie mehrere Feste planen oder Gäste per Gäste-Link online antworten lassen möchten, lohnt sich ein Abo.",
-      "freeTitle": "Ihre erste Planungsmappe ist kostenlos",
-      "freeText": "Erstellen und laden Sie eine Planungsmappe kostenlos herunter. Danach zahlen Sie pro Mappe (30 € netto) oder wählen ein Abo mit monatlichem Kontingent und Gäste-Links.",
+      "noneTitle": "Einzelkauf: 30 € netto pro Reiseführer",
+      "noneText": "Sie zahlen erst beim Download. Wenn Sie oft reisen oder Reisen für andere planen, lohnt sich ein Abo mit monatlichem Kontingent.",
+      "freeTitle": "Ihr erster Reiseführer ist kostenlos",
+      "freeText": "Erstellen und laden Sie einen Reiseführer kostenlos herunter. Danach zahlen Sie pro Reiseführer (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
       "compare": "Abos ansehen",
       "title": "Ihr Tarif: {plan}",
       "renews": "Verlängert sich am {date}",
       "quotaLabel": "Verbrauchtes Monatskontingent",
-      "quota": "{left} von {total} Planungsmappen übrig",
-      "expires": "Nicht genutzte Planungsmappen verfallen am Ende des Zeitraums."
+      "quota": "{left} von {total} Reiseführern übrig",
+      "expires": "Nicht genutzte Reiseführer verfallen am Ende des Zeitraums."
     }
   },
   "pricing": {
     "eyebrow": "Preise",
     "title": "Zahlen Sie nur, wenn Sie zufrieden sind.",
-    "subtitle": "Ihre erste Planungsmappe ist inklusive PDF kostenlos. Danach sehen Sie jede Mappe kostenlos in der Live-Vorschau und zahlen erst beim Download.",
+    "subtitle": "Ihr erster Reiseführer ist inklusive PDF kostenlos. Danach sehen Sie jeden Reiseführer kostenlos in der Live-Vorschau und zahlen erst beim Download.",
     "monthly": "Monatlich",
     "yearly": "Jährlich",
     "yearlyHint": "Bei jährlicher Zahlung 2 Monate gratis",
@@ -298,13 +293,13 @@
     "tbd": "TBD",
     "perMonth": "netto / Monat",
     "perYear": "netto / Jahr",
-    "perExpose": "Ca. {price} pro Mappe",
-    "perExposeTbd": "Preis pro Mappe: TBD",
-    "quotaTbd": "TBD Mappen pro Monat",
-    "quota": "{n} Planungsmappen pro Monat",
-    "expiresNote": "Nicht genutzte Mappen verfallen am Monatsende",
+    "perExpose": "Ca. {price} pro Reiseführer",
+    "perExposeTbd": "Preis pro Reiseführer: TBD",
+    "quotaTbd": "TBD Reiseführer pro Monat",
+    "quota": "{n} Reiseführer pro Monat",
+    "expiresNote": "Nicht genutzte Reiseführer verfallen am Monatsende",
     "storageSub": "Dauerhafte Speicherung, solange das Abo aktiv ist",
-    "featuresCommon": "Plan, Budgetdiagramm, Sitzplan, Umgebungskarte, DE / EN / ES",
+    "featuresCommon": "Tagespläne, Kartenlinks, Sätze, Packliste, Budgetdiagramm, DE / EN / ES",
     "recommended": "Empfohlen",
     "planCta": "Jetzt starten",
     "below1": "Keine Kreditkarte für den Start",
@@ -312,24 +307,23 @@
     "below3": "Rechnung mit ausgewiesener MwSt.",
     "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt.",
     "single": {
-      "name": "Einzelne Planungsmappe",
-      "audience": "Für ein Fest",
-      "note": "netto pro Mappe",
-      "per": "Erste Mappe kostenlos, danach Bezahlung beim Download",
+      "name": "Einzelner Reiseführer",
+      "audience": "Für eine Reise",
+      "note": "netto pro Reiseführer",
+      "per": "Erster Reiseführer kostenlos, danach Bezahlung beim Download",
       "f1": "Speicherung bis 6 Monate Inaktivität",
       "f2": "1 Nutzer",
       "f3": "Kein Abo, keine Bindung",
-      "cta": "Planungsmappe erstellen"
+      "cta": "Reiseführer erstellen"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "Für Paare und Familien" },
+      "audience": "Für alle, die oft reisen" },
       "pro": { "name": "Pro",
-      "audience": "Für freie Planerinnen, Planer und Locations" },
+      "audience": "Für Reiseberater und Gastgeber von Ferienunterkünften" },
       "ultra": { "name": "Ultra",
-      "audience": "Für Agenturen und Event-Teams" }
-    },
-    "guestLink": "Gäste-Link: Gäste antworten online"
+      "audience": "Für Reisebüros und Reiseveranstalter" }
+    }
   },
   "billing": {
     "title": "Abo und Rechnungen",
@@ -338,7 +332,7 @@
     "checkoutSuccess": "Vielen Dank, Ihr Abo ist aktiv.",
     "checkoutCancel": "Der Bezahlvorgang wurde abgebrochen.",
     "currentPlan": "Aktueller Tarif: {plan}",
-    "currentDetails": "{left} von {total} Planungsmappen übrig. Verlängert sich am {date}.",
+    "currentDetails": "{left} von {total} Reiseführern übrig. Verlängert sich am {date}.",
     "plans": "Tarife",
     "active": "Aktueller Tarif",
     "unavailable": "Bald verfügbar",
@@ -348,7 +342,7 @@
     "confirmCta": "Wechsel bestätigen",
     "cancelCta": "Abbrechen",
     "confirmUpgradeTitle": "Auf {plan} upgraden?",
-    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Sie zahlen jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute und bereits genutzte Planungsmappen des bisherigen Tarifs zählen nicht mit.",
+    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Sie zahlen jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute, und Reiseführer, die Sie im bisherigen Tarif genutzt haben, werden nicht angerechnet.",
     "confirmSwitchTitle": "Zu {plan} wechseln?",
     "confirmSwitchBody": "Ihr aktueller Tarif und sein Kontingent bleiben bis zum Ende des laufenden Zeitraums ({date}) bestehen. Danach gilt der neue Tarif. Es gibt keine Gutschrift und keine Zusatzkosten.",
     "planScheduled": "Erledigt. Der neue Tarif startet am {date}.",
@@ -357,7 +351,7 @@
     "scheduled": "Startet am {date}",
     "cancelSubscription": "Abo kündigen",
     "confirmCancelTitle": "Abo kündigen?",
-    "confirmCancelBody": "Sie können Ihren Tarif und Ihre übrigen Planungsmappen bis zum {date} weiter nutzen. Danach endet das Abo und es wird nichts mehr abgebucht. Für den laufenden Zeitraum gibt es keine Erstattung.",
+    "confirmCancelBody": "Sie können Ihren Tarif und Ihre übrigen Reiseführer bis zum {date} weiter nutzen. Danach endet das Abo und es wird nichts mehr abgebucht. Für den laufenden Zeitraum gibt es keine Erstattung.",
     "confirmCancelCta": "Abo kündigen",
     "keepIt": "Behalten",
     "cancelNotice": "Ihr Abo endet am {date}. Bis dahin können Sie Ihren Tarif nutzen.",
@@ -389,22 +383,22 @@
       "copied": "Link kopiert.",
       "signups": "Registrierungen",
       "customers": "Zahlende Kunden",
-      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenlose Planungsmappe} other {# kostenlose Planungsmappen}}.",
-      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenlose Planungsmappe} other {# kostenlose Planungsmappen}}.",
-      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzliche kostenlose Planungsmappe} other {# zusätzliche kostenlose Planungsmappen}}.",
+      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenlosen Reiseführer} other {# kostenlose Reiseführer}}.",
+      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenlosen Reiseführer} other {# kostenlose Reiseführer}}.",
+      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzlichen kostenlosen Reiseführer} other {# zusätzliche kostenlose Reiseführer}}.",
       "rewardCap": "Bisher belohnt: {done} von {cap} Registrierungen."
     },
     "title": "Profil",
-    "subtitle": "Diese Angaben erscheinen auf der Kontaktseite jeder neuen Planungsmappe.",
-    "brokerData": "Kontaktdaten für die Mappe",
-    "company": "Firma oder Planungsbüro (optional)",
-    "name": "Ihr Name, wie er in der Mappe steht",
+    "subtitle": "Diese Angaben erscheinen auf der Kontaktseite jedes neuen Reiseführers.",
+    "brokerData": "Kontaktdaten",
+    "company": "Firma oder Reisebüro (optional)",
+    "name": "Ihr Name, wie er im Reiseführer steht",
     "phone": "Telefon (Kontaktseite)",
     "emailPublic": "E-Mail (Kontaktseite)",
     "website": "Webseite",
     "address": "Postanschrift",
     "imprint": "Impressum (optional)",
-    "imprintHint": "Nur falls Sie gewerblich Events planen und eines benötigen. Die Mappe druckt es derzeit nicht ab.",
+    "imprintHint": "Nur falls Sie Reiseführer gewerblich erstellen und eines benötigen. Der Reiseführer druckt es derzeit nicht ab.",
     "branding": "Marke",
     "brandColor": "Brand Color",
     "brandColorHint": "Daraus kann im Design-Schritt eine passende Palette erzeugt werden.",
@@ -421,31 +415,31 @@
     "fonts": "Schrift",
     "clearHouseStyle": "Hausstil entfernen",
     "clearHouseStyleTitle": "Hausstil entfernen?",
-    "clearHouseStyleText": "Neue Planungsmappen starten dann wieder mit dem Standardstil. Bestehende Mappen bleiben unverändert.",
+    "clearHouseStyleText": "Neue Reiseführer starten dann wieder mit dem Standardstil. Bestehende Reiseführer bleiben unverändert.",
     "houseStyleCleared": "Hausstil entfernt.",
     "noHouseStyle": "Noch kein Hausstil gespeichert. Sie können ihn im Wizard (Schritt Design) speichern.",
     "preferences": "Einstellungen",
     "uiLanguage": "Oberflächensprache",
     "region": "Region",
-    "regionHint": "Bestimmt Standardwährung, Einheiten und Datumsformate in der Mappe.",
+    "regionHint": "Bestimmt Standardwährung, Einheiten und Datumsformate im Reiseführer.",
     "save": "Speichern",
     "saved": "Profil gespeichert.",
     "cancel": "Abbrechen",
     "exportData": "Ihre Daten",
-    "exportDataText": "Laden Sie eine Kopie aller Daten herunter, die wir zu Ihrem Konto speichern: Konto- und Profilangaben, Planungsmappen mit ihren Daten, Plänen und Texten, Bestellungen, Rechnungen und Support-Nachrichten, als JSON-Datei. Hochgeladene Dateien sind aufgelistet, aber nicht enthalten; Sie können sie beim Support anfordern.",
+    "exportDataText": "Laden Sie eine Kopie aller Daten herunter, die wir zu Ihrem Konto speichern: Konto- und Profilangaben, Reiseführer mit ihren Daten, Tagesplänen und Texten, Bestellungen, Rechnungen und Support-Nachrichten, als JSON-Datei. Hochgeladene Dateien sind aufgelistet, aber nicht enthalten; Sie können sie beim Support anfordern.",
     "exportDataButton": "Meine Daten herunterladen",
     "dangerZone": "Konto löschen",
     "deleteAccount": "Konto löschen",
     "deleteAccountTitle": "Konto wirklich löschen?",
-    "deleteAccountText": "Ihr Konto samt aller Planungsmappen, Gästelisten und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
+    "deleteAccountText": "Ihr Konto samt aller Reiseführer und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
   },
   "wizard": {
-    "stepsLabel": "Schritte des Assistenten für die Planungsmappe",
+    "stepsLabel": "Schritte des Assistenten für den Reiseführer",
     "stepOf": "Schritt {n} von {total}",
     "stepMissing": "Pflichtangaben fehlen",
     "stepDone": "vollständig",
-    "steps": {"1": "Die Feier", "2": "Location & Fotos", "3": "Gäste & Sitzplan", "4": "Plan & Texte", "5": "Layout", "6": "Prüfen & Kaufen"},
-    "intro": {"1": "Übernehmen Sie ein Briefing oder Angebot als PDF, oder füllen Sie das Formular aus: das Wichtigste, die Stimmung, wichtige Termine und die gewünschten Dienstleister.", "2": "Wo gefeiert wird. Wir suchen Hotels für Gäste, Floristen, Bäckereien, Friseure, Restaurants, Anreise und Parken in der Nähe. Fügen Sie Fotos der Location oder ein Moodboard hinzu.", "3": "Fügen Sie Ihre Gästeliste ein, verfolgen Sie die Rückmeldungen und sehen Sie, wie der Sitzplan entsteht. Mit einem Gäste-Link können Gäste online zusagen.", "4": "Lassen Sie die KI Zeitplan, Ablauf des Tages, Budgetaufteilung und Anfragen an Dienstleister planen. Danach Einführung und Text zur Location.", "5": "Ihr Design steht fest. Öffnen Sie eine Gruppe nur, wenn Sie etwas ändern möchten; jede Änderung erscheint sofort in der Vorschau.", "6": "Blättern Sie durch die fertige Planungsmappe, prüfen Sie, ob etwas fehlt, und laden Sie sie herunter."},
+    "steps": {"1": "Die Reise", "2": "Unterkunft & Fotos", "3": "Tagespläne", "4": "Texte", "5": "Layout", "6": "Prüfen & kaufen"},
+    "intro": {"1": "Importieren Sie eine Buchung oder Notizen als PDF oder füllen Sie das Formular aus: Reiseziel, Daten, Reisestil, Interessen und Ihre Buchungen.", "2": "Wo Sie wohnen. Wir suchen Sehenswürdigkeiten, Museen, Restaurants, Cafés, Parks, Verkehrsmittel und Apotheken in der Nähe. Fügen Sie Fotos vom Reiseziel hinzu.", "3": "Lassen Sie die KI jeden Tag planen, mit Orten und Kartenlinks, wichtigen Sätzen, Sicherheitstipps, Packliste und Budgetaufteilung. Danach können Sie alles anpassen.", "4": "Die Einführung und der Text über Ihre Unterkunft, geschrieben aus Ihren Angaben.", "5": "Ihr Design steht. Öffnen Sie eine Gruppe nur, wenn Sie etwas ändern möchten; jede Änderung erscheint sofort in der Vorschau.", "6": "Blättern Sie durch den fertigen Reiseführer, prüfen Sie, ob nichts fehlt, und laden Sie ihn herunter."},
     "back": "Zurück",
     "next": "Weiter",
     "close": "Zum Dashboard",
@@ -492,17 +486,19 @@
         "facts": "Eckdaten",
         "groups": "Orte in der Nähe",
         "contact": "Kontaktdaten",
-        "person": "Ansprechperson",
+        "person": "Kontaktperson",
         "mark": "Logo / Name",
-        "vibe": "Stimmung",
-        "keydates": "Wichtige Termine",
-        "checklist": "Checkliste",
         "chart": "Budgetdiagramm",
-        "schedule": "Ablauf des Tages",
-        "vendors": "Dienstleister",
-        "inquiries": "Vorlagen für Anfragen",
-        "summary": "Übersicht",
-        "tables": "Tische"
+        "interests": "Interessen",
+        "bookings": "Buchungen",
+        "places": "Orte",
+        "phrases": "Wichtige Sätze",
+        "safety": "Sicherheitstipps",
+        "packing": "Packliste",
+        "map": "Karte",
+        "photo": "Foto",
+        "gallery": "Fotos",
+        "plan": "Karte oder Plan"
       }
     },
     "arrange": {
@@ -518,13 +514,13 @@
       "creating": "Neuer Entwurf wird angelegt …",
       "stage": "Schritt {n} von {total}",
       "paletteTitle": "Ihre Farben",
-      "paletteText": "Wählen Sie die Farben Ihrer Planungsmappe. Ihre eigenen Farben stehen an erster Stelle; jede Palette lässt sich Farbe für Farbe anpassen. Die Designs im nächsten Schritt verwenden genau diese Farben.",
+      "paletteText": "Wählen Sie die Farben Ihres Reiseführers. Ihre eigenen Farben stehen an erster Stelle; jede Palette lässt sich Farbe für Farbe anpassen. Die Designs im nächsten Schritt verwenden alle diese Farben.",
       "paletteOwn": "Ihre Farben",
       "paletteAdjust": "Farben anpassen",
       "paletteContinue": "Designs in diesen Farben zeigen",
       "paletteBack": "Farben ändern",
       "layoutTitle": "Wählen Sie Ihr Design",
-      "layoutText": "Sechs Designs in Ihren Farben, jedes mit eigenem Titelblatt und Seitenaufbau. Noch nicht das Richtige? Lassen Sie sich neue Vorschläge zeigen. Die Auswahl gilt für die gesamte Planungsmappe.",
+      "layoutText": "Sechs Designs in Ihren Farben, jedes mit eigenem Titelblatt und Seitenaufbau. Noch nicht das Richtige? Lassen Sie sich neue Vorschläge zeigen. Die Auswahl gilt für den ganzen Reiseführer.",
       "moreDesigns": "Neue Vorschläge",
       "useDesign": "Dieses Design verwenden",
       "pickFirst": "Wählen Sie ein Design, um fortzufahren.",
@@ -540,7 +536,7 @@
       "locked": "Gesperrt"
     },
     "locked": {
-      "text": "Diese Planungsmappe wurde heruntergeladen und ist gesperrt. Sie können sie ansehen, erneut herunterladen oder als neuen Entwurf duplizieren. Die Gästeliste bleibt offen.",
+      "text": "Dieser Reiseführer wurde heruntergeladen und ist gesperrt. Sie können ihn ansehen, erneut herunterladen oder als neuen Entwurf duplizieren.",
       "duplicate": "Duplizieren"
     },
     "source": {
@@ -554,72 +550,70 @@
     },
     "fields": {
       "choose": "Auswählen",
-      "title": "Name der Feier",
+      "title": "Name der Reise",
       "street": "Straße",
       "number": "Hausnummer",
       "zip": "PLZ",
       "city": "Ort",
       "country": "Land",
       "address": "Adresse",
-      "titlePlaceholder": "z. B. Hochzeit Anna & Ben",
-      "guests": "Erwartete Gäste",
-      "event_type": "Anlass",
-      "hosts": "Gastgeber",
-      "date": "Datum",
-      "start_time": "Beginn",
-      "end_time": "Ende",
+      "titlePlaceholder": "z. B. Fünf Tage Lissabon",
       "budget": "Gesamtbudget",
       "currency": "Währung",
-      "vibe": "Thema und Stimmung",
-      "vibePlaceholder": "z. B. Entspanntes Gartenfest in Salbeigrün und Creme, lange Tafeln, viele Kerzen",
-      "venue_name": "Location",
-      "venue_namePlaceholder": "z. B. Gut Lindenhof",
-      "table_size": "Plätze pro Tisch",
-      "table_sizeHint": "Ohne Angabe: 8."
+      "destination": "Reiseziel",
+      "destinationPlaceholder": "z. B. Lissabon & Sintra",
+      "start_date": "Erster Tag",
+      "days": "Tage",
+      "travellers": "Reisende",
+      "style": "Reisestil",
+      "pace": "Tempo",
+      "interests": "Interessen",
+      "interestsPlaceholder": "z. B. Architektur, Märkte, Aussichtspunkte, keine langen Museumstage",
+      "dietary": "Ernährung",
+      "dietaryPlaceholder": "z. B. vegetarisch, keine Nüsse",
+      "mobility": "Mobilität",
+      "mobilityPlaceholder": "z. B. keine langen Anstiege, rollstuhlgerecht",
+      "stay_name": "Unterkunft",
+      "stay_namePlaceholder": "z. B. Casa do Rio"
     },
     "data": {
-      "pdfTitle": "Briefing oder Angebot übernehmen",
-      "pdfText": "Laden Sie Ihre Notizen, ein Angebot der Location oder einen bestehenden Plan als PDF hoch. Wir übernehmen Datum, Gäste, Budget, Location, Termine und Dienstleister.",
+      "pdfTitle": "Buchung oder Notizen importieren",
+      "pdfText": "Laden Sie eine Buchungsbestätigung, einen Reiseplan oder Ihre Notizen als PDF hoch. Wir übernehmen Reiseziel, Daten, Reisende, Unterkunft und Ihre Buchungen.",
       "pdf": {
         "label": "PDF hierher ziehen oder auswählen",
         "uploading": "Wird hochgeladen …",
         "reading": "Daten werden ausgelesen …",
-        "hint": "Notizen, Angebot der Location, bestehender Plan. Bilder aus der PDF werden als Fotos übernommen.",
+        "hint": "Buchungsbestätigung, Reiseplan, Notizen. Bilder im PDF werden als Fotos übernommen.",
         "done": "Die Daten wurden ausgelesen.",
         "found": "{n} Felder aus der PDF übernommen. Bitte prüfen Sie die markierten Werte."
       },
       "basics": "Das Wichtigste",
-      "vibeTitle": "Die Stimmung",
-      "vibeText": "Thema, Stil, Farben, Atmosphäre. Sie prägt das Design der Mappe und den Plan der KI.",
-      "keyDatesTitle": "Wichtige Termine",
-      "keyDatesText": "Fristen und Meilensteine auf dem Weg: Save-the-Date, Rückmeldefrist, finale Gästezahl an das Catering.",
-      "keyDatesEmpty": "Noch keine Termine.",
-      "addKeyDate": "Termin hinzufügen",
-      "keyDateDate": "Datum {n}",
-      "keyDateLabel": "Was an Termin {n} passiert",
-      "keyDatePlaceholder": "z. B. Rückmeldefrist",
-      "vendorsTitle": "Dienstleister",
-      "vendorsText": "Wen Sie gebucht haben und wen Sie noch brauchen, mit Ihren Wünschen. Für die offenen schreibt die KI Anfragen.",
-      "vendorsEmpty": "Noch keine Dienstleister.",
-      "addVendor": "Dienstleister hinzufügen",
-      "vendorCategory": "Art des Dienstleisters {n}",
-      "vendorName": "Name (falls bekannt)",
-      "vendorNote": "Ihre Wünsche, z. B. Reportagestil, keine gestellten Gruppenfotos",
-      "vendorBooked": "Gebucht"
+      "interestsTitle": "Was Ihnen gefällt",
+      "interestsText": "Interessen, Pflichtprogramm, was Sie lieber auslassen. Das prägt die Tagespläne der KI und das Design des Reiseführers.",
+      "needsTitle": "Ernährung und Mobilität",
+      "needsText": "Freiwillig. Hilft der KI, passende Restaurants und Wege vorzuschlagen. Diese Angaben werden nie im Reiseführer gedruckt.",
+      "needsConsent": "Ich willige ein, dass meine Angaben zu Ernährung und Mobilität gespeichert und zur Planung dieser Reise an die KI übermittelt werden. Dazu können Gesundheitsdaten gehören. Ich kann die Einwilligung jederzeit durch Abwählen widerrufen; die Angaben werden dann gelöscht.",
+      "bookingsTitle": "Buchungen",
+      "bookingsText": "Flüge, Züge, Hotels, Tickets mit Zeitfenster. Sie erscheinen im Reiseführer, und die KI plant um sie herum.",
+      "bookingsEmpty": "Noch keine Buchungen.",
+      "addBooking": "Buchung hinzufügen",
+      "bookingDate": "Datum der Buchung {n}",
+      "bookingLabel": "Buchung {n}",
+      "bookingPlaceholder": "z. B. Flug LH 1172, 10:15"
     },
     "location": {
-      "addressTitle": "Die Location",
-      "addressText": "Name und Adresse. Sie stehen in der Mappe und dienen der Suche in der Umgebung.",
+      "addressTitle": "Wo Sie wohnen",
+      "addressText": "Name und Adresse Ihrer Unterkunft. Damit suchen wir, was in der Nähe ist; auf Wunsch steht sie im Reiseführer.",
       "hideAddress": "Genaue Adresse nicht drucken",
-      "hideAddressHint": "Die Adresse wird nur für die Suche verwendet. In der Mappe erscheinen nur der Ort und ein ungefährer Bereich auf der Karte.",
+      "hideAddressHint": "Die Adresse wird nur für die Suche verwendet. Der Reiseführer zeigt nur den Ort und eine ungefähre Lage auf der Karte.",
       "analysisTitle": "Was in der Nähe ist",
-      "analysisText": "Wir suchen Hotels für Ihre Gäste, Floristen, Bäckereien, Friseure und Kosmetik, Restaurants, Anreise und Parken rund um die Location.",
-      "analyze": "Umgebung der Location suchen",
+      "analysisText": "Wir suchen Sehenswürdigkeiten, Museen, Restaurants, Cafés, Parks, Verkehrsmittel und Apotheken rund um Ihre Unterkunft.",
+      "analyze": "Umgebung der Unterkunft suchen",
       "reanalyze": "Erneut analysieren",
       "analyzing": "Analysiere …",
       "remaining": "{left} von {max} Analysen übrig",
       "needAddress": "Bitte tragen Sie zuerst mindestens Ort oder Straße ein.",
-      "limitReached": "Sie haben alle Suchen dieser Mappe genutzt. Das Ergebnis bleibt gespeichert.",
+      "limitReached": "Sie haben alle Suchen für diesen Reiseführer verbraucht. Das Ergebnis bleibt gespeichert.",
       "done": "Die Umgebung wurde gesucht.",
       "resultTitle": "Ergebnis",
       "removePlace": "{name} entfernen",
@@ -627,13 +621,13 @@
       "addTitle": "Ort ergänzen",
       "addCategory": "Kategorie",
       "addName": "Name",
-      "addNamePlaceholder": "z. B. Bäckerei an der Ecke",
+      "addNamePlaceholder": "z. B. Café an der Ecke",
       "addDistance": "Entfernung",
       "addUnit": "Einheit",
       "addButton": "Ort hinzufügen",
       "editHint": "Entfernen Sie Orte, die nicht passen, oder ergänzen Sie Orte, die die Analyse nicht gefunden hat. Ihre Änderungen bleiben bei einer erneuten Analyse erhalten.",
       "nothingFound": "In der Nähe wurde nichts gefunden.",
-      "mapLabel": "Karte mit Location und Orten in der Nähe",
+      "mapLabel": "Karte mit Ihrer Unterkunft und Orten in der Nähe",
       "mapCredit": "Kartendaten © Google",
       "mapConsentButton": "Google-Karte laden",
       "mapConsentText": "Die interaktive Karte kommt von Google. Beim Laden wird Ihre IP-Adresse an Google übertragen. Im PDF ist die Karte immer enthalten.",
@@ -641,12 +635,12 @@
       "approx": "Ungefähre Lage"
     },
     "images": {
-      "photosTitle": "Fotos & Moodboard",
-      "photosText": "Die Location, Inspiration, Farben. Das erste Foto oder das mit Stern ist das Titelbild.",
-      "plansTitle": "Grundrisse der Location",
-      "plansText": "Hilfreich für Sitzplan und Aufbau. Sie erscheinen auf eigenen Seiten.",
+      "photosTitle": "Fotos",
+      "photosText": "Das Reiseziel, Ihre Unterkunft, Inspiration. Das erste Foto oder das mit Stern ist das Titelbild.",
+      "plansTitle": "Karten und Pläne",
+      "plansText": "Zum Beispiel eine Routenkarte oder der Grundriss Ihrer Unterkunft. Sie erscheinen auf eigenen Seiten.",
       "uploadPhotos": "Fotos hierher ziehen oder auswählen",
-      "uploadPlans": "Grundrisse hierher ziehen oder auswählen",
+      "uploadPlans": "Karten oder Pläne hierher ziehen oder auswählen",
       "hint": "JPG oder PNG",
       "noPhotos": "Noch keine Fotos. Ohne Titelbild bleibt das Titelblatt leer.",
       "cover": "Titel",
@@ -656,11 +650,11 @@
       "delete": "Löschen"
     },
     "texts": {
-      "languageTitle": "Sprache der Mappe",
-      "languageText": "Gilt für die generierten Texte und alle festen Texte der Mappe. Sie kann von der Sprache der Oberfläche abweichen.",
-      "language": "Sprache der Mappe",
-      "locationTitle": "Die Location und ihre Umgebung",
-      "location": {"label": "Die Location und ihre Umgebung", "placeholder": "Noch kein Text. Suchen Sie zuerst die Umgebung der Location (Schritt 2)."},
+      "languageTitle": "Sprache des Reiseführers",
+      "languageText": "Gilt für die erzeugten Texte und alle festen Texte im Reiseführer. Sie kann von der Sprache der Oberfläche abweichen.",
+      "language": "Sprache des Reiseführers",
+      "locationTitle": "Ihre Unterkunft und die Umgebung",
+      "location": {"label": "Ihre Unterkunft und die Umgebung", "placeholder": "Noch kein Text. Suchen Sie zuerst in der Umgebung Ihrer Unterkunft (Schritt 2)."},
       "generate": "Text generieren",
       "regenerate": "Neu generieren",
       "generated": "Der Text wurde erstellt.",
@@ -668,18 +662,18 @@
       "dropBad": "Hier können nur Textdateien (.txt, .md) abgelegt werden.",
       "editHint": "Sie können jeden Satz anpassen.",
       "contactTitle": "Satz auf der letzten Seite",
-      "contactLabel": "Satz über Ihren Kontaktdaten",
+      "contactLabel": "Satz über den Kontaktdaten",
       "contactReset": "Standardsatz verwenden",
       "contactHint": "Wird auf der letzten Seite angezeigt. Leer lassen für den Standardsatz. Bis zu {max} Zeichen.",
-      "needLocation": "Für diesen Text brauchen wir die Suche rund um die Location (Schritt 2).",
+      "needLocation": "Für diesen Text brauchen wir die Suche in der Umgebung Ihrer Unterkunft (Schritt 2).",
       "overwriteTitle": "Eigenen Text überschreiben?",
       "overwriteText": "Sie haben diesen Text bearbeitet. Wenn Sie neu generieren, geht Ihre Fassung verloren.",
       "overwrite": "Überschreiben",
       "cancel": "Abbrechen",
       "welcomeTitle": "Einführung",
-      "welcomeText": "Die erste Seite der Mappe. Geschrieben aus Ihren Angaben und Fotos.",
+      "welcomeText": "Die erste Seite des Reiseführers. Geschrieben aus Ihren Angaben und Fotos.",
       "welcome": {"label": "Einführung", "placeholder": "Noch kein Text. Lassen Sie ihn generieren oder schreiben Sie selbst."},
-      "locationText": "Geschrieben aus den Orten rund um die Location: Hotels, Anreise, Parken, Dienstleister vor Ort."
+      "locationText": "Geschrieben aus den Orten rund um Ihre Unterkunft: Sehenswürdigkeiten, Essen, Verkehr, Apotheken."
     },
     "design": {
       "arrange": {
@@ -700,31 +694,29 @@
           "body": "Text",
           "map": "Karte",
           "groups": "Orte in der Nähe",
-          "vibe": "Stimmung",
-          "keydates": "Wichtige Termine",
-          "checklist": "Checkliste",
-          "vendors": "Dienstleister",
-          "inquiries": "Vorlagen für Anfragen",
-          "summary": "Übersicht",
-          "tables": "Tische"
+          "interests": "Interessen",
+          "bookings": "Buchungen",
+          "places": "Orte",
+          "phrases": "Wichtige Sätze"
         },
         "resetOrder": "Ursprüngliche Reihenfolge",
         "kinds": {
           "cover": "Titelblatt",
           "facts": "Auf einen Blick",
-          "description": "Einführung",
-          "gallery": "Fotos & Moodboard",
-          "floorplan": "Grundriss",
-          "location": "Die Location",
+          "description": "Einleitung",
+          "gallery": "Fotos",
+          "floorplan": "Karte oder Plan",
+          "location": "Ihre Unterkunft und Umgebung",
           "contact": "Kontakt",
           "statement": "Leitsatz",
           "photo": "Foto",
           "opener": "Kapitelauftakt",
-          "timeline": "Zeitplan",
+          "day": "Tagespläne",
+          "places": "Orte",
           "budget": "Budget",
-          "schedule": "Ablauf des Tages",
-          "vendors": "Dienstleister & Anfragen",
-          "seating": "Sitzplan"
+          "phrases": "Wichtige Sätze",
+          "safety": "Sicherheitstipps",
+          "packing": "Packliste"
         }
       },
       "tweaks": {
@@ -862,14 +854,14 @@
         }
       },
       "groups": {
-        "colors": { "title": "Farben", "hint": "Die fünf Farben der Planungsmappe" },
+        "colors": { "title": "Farben", "hint": "Die fünf Farben des Reiseführers" },
         "type": { "title": "Schriften", "hint": "Schriftarten, Größen und Abstände" },
         "frame": { "title": "Allgemeines Layout", "hint": "Ränder, Ecken, Kopf- und Fußzeile" },
         "families": { "title": "Seiteninhalt", "hint": "Anordnung von Fotos, „Auf einen Blick“ und Galerie" },
         "cover": { "title": "Titelblatt", "hint": "Aufbau und Farbe der ersten Seite" },
         "order": { "title": "Seitenreihenfolge", "hint": "Seiten und ihre Blöcke umsortieren oder ausblenden" },
-        "branding": { "title": "Logo und Kontakt", "hint": "Ihre Logos und Ihre Kontaktdaten in der Planungsmappe" },
-        "house": { "title": "Hausstil", "hint": "Neue Planungsmappen mit diesem Aussehen beginnen" }
+        "branding": { "title": "Logo und Kontakt", "hint": "Ihre Logos und Ihre Kontaktdaten im Reiseführer" },
+        "house": { "title": "Hausstil", "hint": "Neue Reiseführer mit diesem Aussehen beginnen" }
       },
       "layouts": {
         "minimal": { "name": "Minimalistisch" },
@@ -881,16 +873,16 @@
         "logo": "Logo",
         "logoHint": "Erscheint auf dem Titelblatt und der Kontaktseite. Es stammt aus Ihrem Profil.",
         "footerLogo": "Logo für die Fußzeile (optional)",
-        "footerLogoHint": "Nur für diese Planungsmappe: erscheint in der Fußzeile jeder Innenseite. Ohne eigenes Logo wird dort ebenfalls Ihr Profil-Logo verwendet.",
+        "footerLogoHint": "Nur für diesen Reiseführer: erscheint in der Fußzeile jeder Innenseite. Ohne eigenes Logo wird dort ebenfalls Ihr Profil-Logo verwendet.",
         "footerLogoRemove": "Fußzeilen-Logo entfernen",
-        "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Planungsmappen.",
+        "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Reiseführer.",
         "toProfile": "Zum Profil"
       },
       "saveHouseStyle": "Als Hausstil speichern",
       "houseStyleSaved": "Hausstil gespeichert."
     },
     "review": {
-      "previewTitle": "Ihre Planungsmappe",
+      "previewTitle": "Ihr Reiseführer",
       "previewText": "Alle Seiten in der Vorschau. Bis zur Zahlung trägt die Vorschau ein Wasserzeichen; danach nicht mehr.",
       "previewTextPaid": "Alle Seiten in der Vorschau, ohne Wasserzeichen.",
       "complete": {
@@ -899,125 +891,89 @@
         "missing": "Pflichtangabe fehlt: {field}.",
         "goToStep": "Zu Schritt {n}",
         "hints": {
-          "cover": "Es ist noch kein Foto hinterlegt.",
-          "location": "Die Umgebung der Location wurde noch nicht gesucht.",
-          "locationText": "Der Text zur Location fehlt noch.",
+          "cover": "Es wurde noch kein Foto hinzugefügt.",
+          "location": "Die Umgebung Ihrer Unterkunft wurde noch nicht gesucht.",
+          "locationText": "Der Text über Ihre Unterkunft fehlt noch.",
           "welcomeText": "Die Einführung fehlt noch.",
-          "plan": "Der Plan (Zeitplan, Ablauf, Budget) ist noch nicht geschrieben.",
-          "guests": "Die Gästeliste ist noch leer."
+          "plan": "Die Tagespläne wurden noch nicht geschrieben."
         }
       },
       "buy": {
-        "title": "Planungsmappe kaufen",
+        "title": "Reiseführer kaufen",
         "net": "netto",
         "vat": "zzgl. {vat} % MwSt. ({gross} brutto)",
         "quotaTitle": "Abo-Kontingent nutzen",
-        "quotaText": "Es wird 1 von {left} verbleibenden Planungsmappen (von {total}) verbraucht.",
+        "quotaText": "Es wird 1 von {left} verbleibenden Reiseführern (von {total}) verbraucht.",
         "useQuota": "Kontingent nutzen",
         "pay": "Jetzt bezahlen",
         "blocked": "Bitte ergänzen Sie zuerst die fehlenden Pflichtangaben.",
         "watermarkNote": "Nach der Zahlung verschwindet das Wasserzeichen: in der Vorschau und im PDF.",
         "lockWarningTitle": "Danach nicht mehr bearbeitbar",
-        "lockWarningText": "Mit dem ersten Download ist die Planungsmappe abgeschlossen. Danach können Sie sie nicht mehr ändern; die Gästeliste bleibt offen. Prüfen Sie jetzt alle Seiten.",
-        "paid": "Bezahlt. Sie können die Planungsmappe jetzt herunterladen.",
+        "lockWarningText": "Mit dem ersten Download ist der Reiseführer abgeschlossen. Danach können Sie ihn nicht mehr ändern. Prüfen Sie jetzt alle Seiten.",
+        "paid": "Bezahlt. Sie können den Reiseführer jetzt herunterladen.",
         "paidToast": "Zahlung erfolgreich.",
         "cancelledToast": "Die Zahlung wurde abgebrochen.",
-        "quotaUsed": "Eine Planungsmappe aus Ihrem Kontingent wurde verbraucht.",
-        "freeTitle": "Ihre erste Planungsmappe ist kostenlos",
-        "freeText": "Diese Planungsmappe schenken wir Ihnen. Danach kostet jede Mappe 30 € netto, oder Sie wählen ein Abo.",
-        "useFree": "Kostenlose Planungsmappe einlösen",
-        "freeUsed": "Kostenlose Planungsmappe eingelöst. Sie können sie jetzt herunterladen.",
+        "quotaUsed": "Ein Reiseführer aus Ihrem Kontingent wurde verbraucht.",
+        "freeTitle": "Ihr erster Reiseführer ist kostenlos",
+        "freeText": "Diesen Reiseführer schenken wir Ihnen. Danach kostet jeder Reiseführer 30 € netto, oder Sie wählen ein Abo.",
+        "useFree": "Kostenlosen Reiseführer einlösen",
+        "freeUsed": "Kostenloser Reiseführer eingelöst. Sie können ihn jetzt herunterladen.",
         "lockedTitle": "Gesperrt",
-        "lockedText": "Diese Planungsmappe wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können sie beliebig oft erneut herunterladen.",
+        "lockedText": "Dieser Reiseführer wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können ihn beliebig oft erneut herunterladen.",
         "duplicate": "Als neuen Entwurf duplizieren",
         "duplicated": "Kopie als neuer Entwurf angelegt.",
-        "duplicateHint": "Das Duplikat zählt als neue Planungsmappe (neuer Kauf bzw. Kontingent)."
+        "duplicateHint": "Das Duplikat zählt als neuer Reiseführer (neuer Kauf bzw. Kontingent)."
       }
     },
-    "guests": {
-      "summaryTitle": "Rückmeldungen bisher",
-      "counts": {
-        "invited": "Eingeladen",
-        "yes": "Zusagen",
-        "pending": "Offen",
-        "no": "Absagen"
-      },
-      "dietary": "Ernährung",
-      "rsvpTitle": "Gäste-Link (Rückmeldung)",
-      "rsvpText": "Teilen Sie einen Link: Gäste sagen zu oder ab, mit wie vielen Personen und was sie essen. Die Antworten landen hier, auch nach dem Download.",
-      "rsvpCreate": "Gäste-Link erstellen",
-      "rsvpLink": "Gäste-Link",
-      "rsvpOff": "Ausschalten",
-      "rsvpHint": "Jeder mit dem Link kann antworten. Beim Ausschalten bleiben die Antworten; ein neuer Link bekommt eine neue Adresse.",
-      "rsvpNeedsPlan": "Gäste-Links gehören zu den Abos. Bei einzelnen Mappen pflegen Sie die Gästeliste selbst.",
-      "rsvpPlans": "Zu den Abos",
-      "copy": "Kopieren",
-      "copied": "Kopiert.",
-      "copyFailed": "Kopieren hat nicht funktioniert. Markieren Sie den Link und kopieren Sie ihn von Hand.",
-      "listTitle": "Gästeliste",
-      "listText": "Namen bleiben privat: Die KI sieht nur Zahlen und Gruppen.",
-      "paste": "Gäste hinzufügen",
-      "pastePlaceholder": "Ein Gast pro Zeile: Name, Gruppe\nInge Weber +1, Familie\nJonas Hahn, Freunde",
-      "pasteHint": "Einfügen aus einer Tabelle geht auch. “+1” hinter dem Namen fügt eine Begleitung hinzu.",
-      "add": "Gäste hinzufügen ({n})",
-      "name": "Name",
-      "group": "Gruppe",
-      "plusOnes": "+",
-      "dietaryShort": "Ernährung",
-      "rsvp": "Antwort",
-      "status": {
-        "pending": "Offen",
-        "yes": "Zusage",
-        "no": "Absage"
-      },
-      "viaLink": "über den Gäste-Link",
-      "remove": "{name} entfernen",
-      "empty": "Noch keine Gäste.",
-      "seatingTitle": "Sitzplan",
-      "seatingText": "Ein erster Entwurf: Alle Zusagen und offenen Rückmeldungen bekommen einen Platz, Gruppen sitzen zusammen. Er wächst mit der Liste.",
-      "seatingSummary": "{seats} Plätze an {tables} Tischen.",
-      "seatingDraft": "Ohne Gästeliste: {tables} Tische für die erwarteten Gäste.",
-      "seatingNone": "Noch kein Sitzplan: Fügen Sie Gäste hinzu oder geben Sie in Schritt 1 die erwarteten Gäste an.",
-      "dietaryNotice": "Angaben zur Ernährung können etwas über Gesundheit oder Religion verraten. Tragen Sie nur ein, was Gäste Ihnen für das Catering gesagt haben. Antworten über den Gäste-Link kommen mit der Einwilligung des Gastes.",
-      "consented": "Einwilligung über Link"
-    },
     "plan": {
-      "aiTitle": "Ihr Plan",
-      "aiText": "Die KI schreibt Zeitplan, Ablauf des Tages, Budgetaufteilung und Anfragen an die noch fehlenden Dienstleister, aus allem in Schritt 1. Namen von Gästen werden nie übertragen.",
-      "generate": "Feier planen lassen",
+      "aiTitle": "Ihre Tagespläne",
+      "aiText": "Die KI plant jeden Tag mit Orten und Kartenlinks und schreibt wichtige Sätze, Sicherheitstipps, eine Packliste und die Budgetaufteilung, aus allem in Schritt 1. Ernährung und Mobilität werden nur mit Ihrer Einwilligung verwendet.",
+      "generate": "Reise planen",
       "regenerate": "Neu planen",
-      "generating": "Wird geplant … (etwa eine Minute)",
-      "done": "Ihr Plan ist fertig.",
-      "needBasics": "Braucht den Anlass und das Datum (Schritt 1).",
+      "generating": "Plane … (etwa eine Minute)",
+      "done": "Ihre Reise ist geplant.",
+      "needBasics": "Dafür fehlen Reiseziel und Anzahl der Tage (Schritt 1).",
       "overwriteTitle": "Neu planen?",
-      "overwriteText": "Zeitplan, Ablauf, Budgetaufteilung und Anfragen werden ersetzt, auch Ihre eigenen Änderungen.",
+      "overwriteText": "Tagespläne, Orte, Sätze, Sicherheitstipps, Packliste und Budgetaufteilung werden ersetzt, auch Ihre eigenen Änderungen.",
       "empty": "Noch nichts eingetragen.",
-      "timelineTitle": "Zeitplan",
-      "timelineText": "Was bis zum Tag wann zu tun ist. Haken Sie Erledigtes ab.",
-      "addTask": "Aufgabe hinzufügen",
-      "taskDone": "Aufgabe {n} erledigt",
-      "when": "Wann",
-      "whenPlaceholder": "z. B. 6 Wochen vorher",
-      "task": "Aufgabe {n}",
-      "scheduleTitle": "Ablauf des Tages",
-      "scheduleText": "Der Tag, Stunde für Stunde, mit Zuständigkeit.",
-      "addItem": "Zeile hinzufügen",
-      "time": "Uhrzeit {n}",
-      "item": "Was passiert {n}",
-      "who": "Wer",
+      "addItem": "Gegenstand hinzufügen",
+      "item": "Gegenstand {n}",
       "budgetTitle": "Budgetaufteilung",
-      "budgetText": "Anteile am Gesamtbudget; die Mappe zeigt sie als Grafik mit Beträgen.",
+      "budgetText": "Anteile am Gesamtbudget; der Reiseführer zeigt sie mit den Beträgen.",
       "addBudget": "Posten hinzufügen",
-      "category": "Posten {n}",
+      "category": "Kategorie von Gegenstand {n}",
       "percent": "Anteil von Posten {n} in %",
       "note": "Notiz",
       "sum": "Zusammen {sum} %",
-      "inquiriesTitle": "Vorlagen für Anfragen",
-      "inquiriesText": "E-Mails an Dienstleister. Kopieren Sie sie oder drucken Sie sie mit der Mappe.",
-      "addInquiry": "Anfrage hinzufügen",
-      "inquiryCategory": "Dienstleister von Anfrage {n}",
-      "subject": "Betreff",
-      "body": "Text von Anfrage {n}"
+      "daysTitle": "Tag für Tag",
+      "daysText": "Ein Programmpunkt pro Zeile, z. B. „09:30 Burg“ oder „Mittag: Markthalle“.",
+      "addDay": "Tag hinzufügen",
+      "dayNo": "Tag {n}",
+      "dayTitle": "Titel",
+      "dayPlan": "Plan für Tag {n}",
+      "planPlaceholder": "09:30 Altstadtrundgang\nMittag: Markthalle\n15:00 Museum",
+      "tip": "Tipp des Tages",
+      "placesTitle": "Orte",
+      "placesText": "Jeder Ort bekommt im Reiseführer einen Link zu Google Maps.",
+      "addPlace": "Ort hinzufügen",
+      "placeName": "Ort {n}",
+      "day": "Tag",
+      "placeDay": "Tag von Ort {n}",
+      "phrasesTitle": "Wichtige Sätze",
+      "phrasesText": "Nützliche Sätze in der Landessprache, mit Aussprache.",
+      "addPhrase": "Satz hinzufügen",
+      "phrase": "Satz",
+      "phraseN": "Satz {n}",
+      "translation": "Übersetzung",
+      "pronunciation": "Aussprache",
+      "safetyTitle": "Sicherheitstipps",
+      "safetyText": "Kurze, praktische Hinweise zum Reiseziel. Kein Ersatz für die offiziellen Reise- und Sicherheitshinweise.",
+      "addSafety": "Tipp hinzufügen",
+      "safetyN": "Sicherheitstipp {n}",
+      "packingTitle": "Packliste",
+      "packingText": "Haken Sie ab, was schon gepackt ist.",
+      "packed": "Gegenstand {n} gepackt",
+      "budgetCategory": "Budgetposten {n}"
     },
     "rows": {
       "up": "Zeile {n} nach oben",
@@ -1028,191 +984,183 @@
   },
   "landing": {
     "hero": {
-      "eyebrow": "Für Hochzeiten, Geburtstage und Firmenfeiern",
-      "title": "Ihr Fest in einer Planungsmappe. Fertig in Minuten.",
-      "subtitle": "Geben Sie die Eckdaten ein oder laden Sie Ihre Notizen als PDF hoch. %brand% plant Zeitplan, Ablauf des Tages und Budgetaufteilung, findet Hotels, Floristen und Anreise rund um die Location, entwirft Anfragen an Dienstleister und gestaltet eine druckfertige PDF mit Sitzplan. Sie sehen jede Seite live.",
-      "ctaPrimary": "Planungsmappe erstellen",
+      "eyebrow": "Für Städtereisen, Rundreisen und Familienurlaub",
+      "title": "Ihre Reise als illustrierter Reiseführer. Fertig in Minuten.",
+      "subtitle": "Geben Sie Reiseziel, Reisedaten und Ihre Interessen ein oder laden Sie eine Buchung als PDF hoch. %brand% plant jeden Tag mit Orten und Kartenlinks, schreibt wichtige Sätze, Sicherheitstipps, eine Packliste und eine Budgetaufteilung, findet, was rund um Ihre Unterkunft liegt, und gestaltet ein druckfertiges PDF. Jede Seite sehen Sie live.",
+      "ctaPrimary": "Reiseführer erstellen",
       "ctaSecondary": "Beispiele ansehen",
       "ctaSecondaryShort": "Beispiele",
-      "micro1": "Erste Planungsmappe inkl. PDF gratis",
+      "micro1": "Erster Reiseführer inkl. PDF gratis",
       "micro2": "Keine Kreditkarte nötig",
       "micro3": "Sie zahlen erst, wenn Ihnen das Ergebnis gefällt",
-      "stageLabel": "Aus Planungsnotizen wird eine gestaltete Planungsmappe",
-      "pdfName": "Angebot-Location.pdf",
+      "stageLabel": "Aus Reisenotizen wird ein gestalteter Reiseführer",
+      "pdfName": "Buchungsbestaetigung.pdf",
       "pdfStatus": "Wird ausgelesen …",
       "live": "Live-Vorschau"
     },
     "problem": {
       "eyebrow": "Kennen Sie das?",
-      "title": "Zwölf offene Tabs, drei Tabellen und immer noch keine Ahnung, wer eine Begleitung mitbringt.",
+      "title": "Zwanzig offene Tabs, ein Screenshot von jeder Buchung und noch immer kein Plan für Dienstag.",
       "p1": {
-        "title": "Listen überall",
-        "text": "Aufgaben in einer App, das Budget in einer Tabelle, Angebote im Postfach. Nichts zeigt das ganze Bild."
+        "title": "Notizen überall",
+        "text": "Gespeicherte Orte in einer App, Buchungen im Postfach, Tipps von Freunden im Chat. Nichts zeigt die ganze Reise."
       },
       "p2": {
-        "title": "Antworten hinterherlaufen",
-        "text": "Wer kommt, wer isst vegetarisch, wer hat noch nicht geantwortet? Antworten kommen per Nachricht, am Telefon und zwischen Tür und Angel."
+        "title": "Jeden Tag von vorn",
+        "text": "Was liegt nah beieinander, an welchem Tag ins Museum, wo isst man in der Nähe? Sie überlegen es jeden Morgen neu."
       },
       "p3": {
-        "title": "Zehnmal dieselbe E-Mail",
-        "text": "Floristin, Fotograf und Caterer brauchen jeweils Datum, Gästezahl und Ihre Wünsche, jedes Mal neu getippt."
+        "title": "Der Reiseführer kennt Sie nicht",
+        "text": "Ein gedruckter Reiseführer deckt das ganze Land ab, nicht Ihre fünf Tage, Ihr Tempo und Ihre Unterkunft."
       },
-      "bridge": "Eine Planungsmappe bringt Zeitplan, Budget, Ablauf und Gäste auf Papier, damit alle Beteiligten nach demselben Plan arbeiten."
+      "bridge": "Ein Reiseführer bringt Ihre Tage, Orte, Buchungen und das Wichtigste auf Papier, damit alle Mitreisenden nach demselben Plan unterwegs sind."
     },
     "beforeAfter": {
-      "title": "Von verstreuten Notizen zur Planungsmappe.",
+      "title": "Von verstreuten Notizen zum Reiseführer.",
       "before": "Vorher",
       "after": "Nachher",
       "slider": "Regler zwischen Vorher und Nachher",
-      "sheetTitle": "Notizen Hochzeit",
-      "caption": "Dieselben Notizen. Eine fertige Planungsmappe.",
+      "sheetTitle": "Notizen Lissabon",
+      "caption": "Dieselben Notizen. Ein fertiger Reiseführer.",
       "rows": {
         "r1": {
-          "k": "Datum",
-          "v": "12.06.2027"
+          "k": "Reisedaten",
+          "v": "10.–14. Mai 2027"
         },
         "r2": {
-          "k": "Gäste",
-          "v": "ca. 80"
+          "k": "Reisende",
+          "v": "2"
         },
         "r3": {
           "k": "Budget",
-          "v": "25.000 €"
+          "v": "2.500 €"
         },
         "r4": {
-          "k": "Location",
-          "v": "Gut Lindenhof, Potsdam"
+          "k": "Unterkunft",
+          "v": "Casa do Rio, Alfama"
         },
         "r5": {
-          "k": "Fotograf",
-          "v": "noch offen!"
+          "k": "Ausflug nach Sintra",
+          "v": "welcher Tag?"
         },
         "r6": {
-          "k": "Rückmeldung bis",
-          "v": "01.03."
+          "k": "Flug",
+          "v": "10. Mai, 10:15"
         }
       }
     },
     "how": {
       "eyebrow": "So funktioniert's",
-      "title": "Drei Schritte. Ohne Planungserfahrung.",
+      "title": "Drei Schritte. Ohne Recherche-Marathon.",
       "s1": {
         "title": "Eingeben oder importieren",
-        "text": "Tragen Sie die Eckdaten ein: Art des Anlasses, Datum, Gäste, Budget, Location und die gewünschte Stimmung. Oder laden Sie Ihre Notizen oder ein Angebot der Location als PDF hoch; übernommene Werte sind zum Prüfen markiert."
+        "text": "Tragen Sie die Eckdaten ein: Reiseziel, Reisedaten, Reisende, Reisestil, Tempo, Interessen, Budget und Ihre Unterkunft. Oder laden Sie eine Buchungsbestätigung oder Ihre Notizen als PDF hoch; übernommene Werte sind zur Prüfung markiert."
       },
       "s2": {
         "title": "Planen und live mitsehen",
-        "text": "Mit einem Klick entwirft die KI Zeitplan, Ablauf des Tages, Budgetaufteilung und Anfragen an Dienstleister. Fügen Sie Ihre Gästeliste ein, suchen Sie rund um die Location und sehen Sie jede Änderung sofort in der Vorschau."
+        "text": "Mit einem Klick plant die KI jeden Tag mit Orten, wichtigen Sätzen, Sicherheitstipps, einer Packliste und einer Budgetaufteilung. Suchen Sie rund um Ihre Unterkunft, fügen Sie Fotos hinzu und sehen Sie jede Änderung sofort in der Vorschau."
       },
       "s3": {
         "title": "Herunterladen",
-        "text": "Zufrieden? Laden Sie eine druckfertige A4-PDF herunter, für sich, die Familie, die Location oder das Team, das am Tag hilft."
+        "text": "Zufrieden? Laden Sie ein druckfertiges A4-PDF herunter, für sich und alle Mitreisenden, zum Ausdrucken oder für das Handy."
       },
-      "cta": "Planungsmappe erstellen",
-      "micro": "Die erste Planungsmappe ist kostenlos."
+      "cta": "Reiseführer erstellen",
+      "micro": "Der erste Reiseführer ist kostenlos."
     },
     "features": {
       "eyebrow": "Funktionen",
-      "title": "Alles, was Ihr Plan braucht. Für Sie entworfen.",
+      "title": "Alles, was Ihre Reise braucht. Für Sie entworfen.",
       "read": {
         "title": "Import",
         "headline": "Starten Sie mit dem, was Sie schon haben.",
-        "text": "Laden Sie Notizen, ein Angebot der Location oder einen bestehenden Plan als PDF hoch, und das Formular füllt sich: Datum, Gäste, Budget, Location, wichtige Termine und Dienstleister. Bilder aus der PDF werden zu Fotos. Übernommene Werte sind zum Prüfen markiert."
+        "text": "Laden Sie eine Buchungsbestätigung, einen Reiseplan oder Ihre Notizen als PDF hoch, und das Formular füllt sich: Reiseziel, Reisedaten, Reisende, Unterkunft und Buchungen. Bilder im PDF werden zu Fotos. Übernommene Werte sind zur Prüfung markiert."
       },
       "location": {
-        "title": "Location mit Karte",
-        "headline": "Was Ihre Gäste rund um die Location brauchen.",
-        "text": "Geben Sie die Adresse der Location ein. Wir finden Hotels für Gäste, Floristen, Bäckereien, Friseure und Kosmetik, Restaurants, Anreise und Parkplätze in der Nähe und zeigen sie auf einer Karte in der Mappe. Entfernen Sie, was nicht passt, und ergänzen Sie, was fehlt."
+        "title": "Unterkunft mit Karte",
+        "headline": "Was gleich um die Ecke liegt.",
+        "text": "Geben Sie die Adresse Ihrer Unterkunft ein. Wir finden Sehenswürdigkeiten, Museen, Restaurants, Cafés, Parks, Verkehrsmittel und Apotheken in der Nähe und zeigen sie auf einer Karte im Reiseführer. Entfernen Sie, was nicht passt, ergänzen Sie, was fehlt."
       },
       "plan": {
-        "title": "Der Plan",
-        "headline": "Zeitplan, Budget und der Tag, in einem Zug entworfen.",
-        "text": "Aus Ihren Angaben schreibt die KI eine Checkliste bis zum Tag, einen Ablauf Stunde für Stunde mit Zuständigkeiten und eine Budgetaufteilung, die die Mappe als Ringdiagramm mit Beträgen zeigt. Jede Zeile lässt sich ändern, Erledigtes abhaken oder alles neu planen."
+        "title": "Tagespläne",
+        "headline": "Jeder Tag geplant, mit Orten und Budget.",
+        "text": "Aus Ihren Angaben plant die KI jeden Tag Station für Station mit einem Tipp des Tages, listet die Orte mit dem Tag, an dem Sie sie besuchen, und teilt Ihr Budget in ein Diagramm mit Beträgen auf. Ändern Sie jede Zeile oder planen Sie neu."
       },
-      "guests": {
-        "title": "Gäste & Sitzplan",
-        "headline": "Antworten im Blick, Tische entworfen.",
-        "text": "Fügen Sie Ihre Gästeliste ein und halten Sie fest, wer kommt und was gegessen wird. Ein Sitzplan-Entwurf setzt Gruppen zusammen und lässt Absagen weg. Namen bleiben privat: Die KI sieht nur Zahlen und Gruppen."
+      "phrases": {
+        "title": "Sätze & Sicherheit",
+        "headline": "Grüßen, nach dem Weg fragen, sicher unterwegs.",
+        "text": "Wichtige Sätze in der Landessprache mit Aussprache, dazu kurze, praktische Sicherheitstipps für das Reiseziel. Sie ersetzen keine offiziellen Reisehinweise."
       },
-      "inquiries": {
-        "title": "Anfragen",
-        "headline": "Anfragen, fertig zum Abschicken.",
-        "text": "Für jeden Dienstleister, der noch fehlt, entwirft die KI eine E-Mail mit Datum, Gästezahl und Ihren Wünschen. Kopieren, anpassen oder mit der Mappe drucken."
+      "maps": {
+        "title": "Kartenlinks",
+        "headline": "Von der Seite auf die Karte.",
+        "text": "Jeder Ort im Reiseführer ist mit Google Maps verlinkt. Öffnen Sie das PDF auf dem Handy und tippen Sie auf einen Namen, um ihn zu finden."
       },
       "brand": {
         "title": "Design",
-        "headline": "Jede Mappe bekommt ihr eigenes Design.",
-        "text": "Farben, Schriften und Seitenaufbau werden für jede Mappe passend zur Stimmung erzeugt. Passen Sie alles nach Ihrem Geschmack an und fügen Sie Ihr Logo hinzu."
+        "headline": "Jeder Reiseführer bekommt sein eigenes Design.",
+        "text": "Farben, Schriften und Seitenaufbau werden für jeden Reiseführer passend zu Ihrer Reise erzeugt. Passen Sie alles nach Ihrem Geschmack an und fügen Sie Ihr Logo hinzu."
       },
       "demo": {
-        "pdf": "Angebot-Location.pdf",
+        "pdf": "Buchungsbestaetigung.pdf",
         "missing": "Fehlt",
         "f1": {
-          "k": "Datum",
-          "v": "12.06.2027"
+          "k": "Reiseziel",
+          "v": "Lissabon & Sintra"
         },
         "f2": {
-          "k": "Gäste",
-          "v": "80"
+          "k": "Erster Tag",
+          "v": "10. Mai 2027"
         },
         "f3": {
-          "k": "Budget",
-          "v": "25.000 €"
+          "k": "Reisende",
+          "v": "2"
         },
         "f4": {
-          "k": "Fotograf"
+          "k": "Budget"
         },
         "l1": {
-          "k": "Hotel am Park",
-          "v": "650 m"
+          "k": "Miradouro de Santa Luzia",
+          "v": "350 m"
         },
         "l2": {
-          "k": "Blumen Mira",
-          "v": "900 m"
+          "k": "Pastelaria Santo António",
+          "v": "300 m"
         },
         "l3": {
-          "k": "Tortenatelier",
-          "v": "1,2 km"
+          "k": "Farmácia Alfama",
+          "v": "400 m"
         },
         "l4": {
-          "k": "Bahnhof Potsdam",
-          "v": "2,1 km"
+          "k": "Metro Santa Apolónia",
+          "v": "700 m"
         },
-        "subject": "Hochzeitsreportage am 12. Juni 2027",
-        "sampleText": "Guten Tag, wir heiraten am 12. Juni 2027 auf Gut Lindenhof bei Potsdam, mit etwa 80 Gästen, und suchen eine Fotografin oder einen Fotografen im Reportagestil. Haben Sie an diesem Tag Zeit?"
-      }
-    },
-    "guestLink": {
-      "eyebrow": "In den Abos enthalten",
-      "title": "Gäste antworten online. Ihre Liste pflegt sich selbst.",
-      "lead": "Mit einem Abo bekommt jede Mappe auf Wunsch einen Gäste-Link. Teilen Sie ihn in der Einladung oder im Gruppenchat: Gäste sagen zu oder ab, mit wie vielen Personen und was sie essen.",
-      "p1": "Antworten landen in Ihrer Gästeliste, mit Begleitungen und Essenswünschen.",
-      "p2": "Auch nach dem Download: Die PDF ist abgeschlossen, die Gästeliste läuft weiter.",
-      "p3": "Gäste brauchen kein Konto. Den Link schalten Sie jederzeit ab; die Antworten bleiben.",
-      "p4": "Die Antworten sehen nur Sie. Namen von Gästen gehen nie an die KI.",
-      "note": "Auch eine einzelne Mappe hat die Gästeliste; die Antworten tragen Sie dort selbst ein.",
-      "toPricing": "Abos vergleichen",
-      "mockLabel": "Beispiel: die Rückmeldeseite, die Gäste sehen, und die Gästeliste, in der die Antwort landet",
-      "mockEvent": "Anna & Ben · 12.06.2027",
-      "listTitle": "Ihre Gästeliste",
-      "mockGuests": {
-        "g1": "Inge Weber +1",
-        "g2": "Jonas Hahn",
-        "g3": "Lena Brandt"
+        "mapsLink": "Google Maps",
+        "m1": {
+          "k": "Mosteiro dos Jerónimos",
+          "v": "Tag 2"
+        },
+        "m2": {
+          "k": "Palácio da Pena",
+          "v": "Tag 3"
+        },
+        "m3": {
+          "k": "LX Factory",
+          "v": "Tag 5"
+        }
       }
     },
     "styles": {
       "eyebrow": "Designs",
       "title": "Finden Sie Ihren Stil.",
-      "lead": "Jede Planungsmappe bekommt ein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihr Fest zusammengestellt.",
-      "sampleNote": "Musterhochzeit mit Beispieldaten.",
+      "lead": "Jeder Reiseführer bekommt ein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihre Reise zusammengestellt.",
+      "sampleNote": "Beispielreise mit Beispieldaten.",
       "cta": "Mit diesem Design starten"
     },
     "compare": {
-      "title": "Wie planen Sie Ihr Fest heute?",
+      "title": "Wie planen Sie Ihre Reise heute?",
       "criterion": "Kriterium",
-      "diy": "Tabellen & Notizen",
-      "template": "Planer-Vorlage",
+      "diy": "Notizen & Lesezeichen",
+      "template": "Gedruckter Reiseführer",
       "rows": {
         "time": {
           "label": "Zeitaufwand",
@@ -1223,44 +1171,44 @@
         "cost": {
           "label": "Kosten",
           "diy": "Ihre Arbeitszeit",
-          "template": "Vorlage plus Ihre Zeit",
-          "us": "Erste Mappe gratis, dann 30 € netto"
+          "template": "Buch plus Ihre Zeit",
+          "us": "Erster Reiseführer gratis, dann 30 € netto"
         },
         "plan": {
-          "label": "Zeitplan & Ablauf",
-          "diy": "Selbst schreiben",
-          "template": "Leere Seiten ausfüllen",
-          "us": "Für Ihr Fest entworfen, änderbar"
+          "label": "Tagespläne",
+          "diy": "Selbst zusammenstellen",
+          "template": "Routenvorschläge, nicht Ihre",
+          "us": "Für Ihre Tage geplant, bearbeitbar"
         },
         "budget": {
           "label": "Budgetaufteilung",
-          "diy": "Formeln selbst bauen",
-          "template": "Von Hand",
+          "diy": "Tabelle selbst bauen",
+          "template": "Grobe Preisniveaus",
           "us": "Aufgeteilt, mit Diagramm und Beträgen"
         },
-        "seating": {
-          "label": "Sitzplan",
-          "diy": "Von Hand",
-          "template": "Leerer Tischplan",
-          "us": "Entwurf aus Ihrer Gästeliste"
+        "phrases": {
+          "label": "Wichtige Sätze",
+          "diy": "Selbst nachschlagen",
+          "template": "Allgemeiner Sprachteil",
+          "us": "Für Ihr Reiseziel, mit Aussprache"
         },
         "location": {
-          "label": "Orte rund um die Location",
+          "label": "Orte rund um die Unterkunft",
           "diy": "Selbst suchen",
-          "template": "Selbst suchen",
+          "template": "Nicht für Ihre Adresse",
           "us": "Gefunden und auf einer Karte"
         },
-        "inquiries": {
-          "label": "Anfragen an Dienstleister",
-          "diy": "Jede selbst schreiben",
-          "template": "Jede selbst schreiben",
-          "us": "Pro Dienstleister entworfen"
+        "maps": {
+          "label": "Kartenlinks",
+          "diy": "Gespeicherte Pins in einer App",
+          "template": "Keine",
+          "us": "Bei jedem Ort im PDF"
         },
         "design": {
           "label": "Design",
           "diy": "Je nach Talent",
-          "template": "Wie bei allen anderen Käufern",
-          "us": "Eigenes Design pro Mappe"
+          "template": "Für alle Leser gleich",
+          "us": "Eigenes Design pro Reiseführer"
         }
       }
     },
@@ -1269,43 +1217,43 @@
       "items": {
         "pay": {
           "q": "Muss ich im Voraus bezahlen?",
-          "a": "Nein. Ihre erste Planungsmappe ist kostenlos, inklusive PDF-Download. Danach erstellen Sie jede Mappe kostenlos und sehen sie vollständig in der Vorschau. Bezahlt wird erst beim Download, oder über ein Abo."
+          "a": "Nein. Ihr erster Reiseführer ist kostenlos, inklusive PDF-Download. Danach erstellen Sie jeden Reiseführer kostenlos und sehen ihn vollständig in der Vorschau. Bezahlt wird erst beim Download, oder Sie nutzen ein Abo."
         },
         "pdf": {
           "q": "Was kann ich importieren?",
-          "a": "Jede PDF zu Ihrem Fest: Ihre Notizen, ein Angebot der Location oder einen bestehenden Plan. Übernommen werden Datum, Gäste, Budget, Location, wichtige Termine und Dienstleister; Bilder aus der PDF kommen als Fotos dazu. Oder Sie tippen alles ins Formular."
+          "a": "Jede PDF zu Ihrer Reise: eine Buchungsbestätigung, einen Reiseplan oder Ihre Notizen. Übernommen werden Reiseziel, Reisedaten, Reisende, Unterkunft und Buchungen; Bilder im PDF werden als Fotos hinzugefügt. Oder Sie tippen alles direkt ins Formular."
         },
         "wrong": {
           "q": "Was, wenn etwas falsch gelesen wird?",
-          "a": "Alle Felder sind bearbeitbar. Übernommene Werte sind markiert, damit Sie sie schnell prüfen können. Das gilt auch für den Plan: Jede Zeile von Zeitplan, Ablauf, Budget und Anfragen lässt sich ändern."
+          "a": "Alle Felder sind bearbeitbar. Übernommene Werte sind markiert, damit Sie sie schnell prüfen können. Das gilt auch für den Plan: Jeder Tag, Ort, Satz, Sicherheitstipp, jeder Eintrag der Packliste und jede Budgetzeile lässt sich ändern."
         },
-        "names": {
-          "q": "Sieht die KI die Namen meiner Gäste?",
-          "a": "Nein. Namen, die Sie in die Gästeliste tippen oder einfügen, werden nie an die KI gesendet; für den Plan bekommt sie nur Zahlen, Gruppen und wie viele Gäste Essenswünsche haben, nie welche. Wenn Sie eine PDF importieren, liest die KI deren Text einmal, um das Formular zu füllen, nachdem E-Mail-Adressen und Telefonnummern entfernt wurden. Lassen Sie Gästelisten daher besser aus der PDF heraus, die Sie importieren."
+        "health": {
+          "q": "Was passiert mit Ernährungswünschen und Angaben zur Mobilität?",
+          "a": "Beides ist freiwillig. Die Angaben werden nur gespeichert und an die KI gesendet, wenn Sie das Einwilligungsfeld ankreuzen, und nur, um diese Reise zu planen, etwa für passende Restaurants und Wege. Im Reiseführer werden sie nie abgedruckt. Entfernen Sie das Häkchen, werden die Angaben gelöscht."
         },
-        "guestLink": {
-          "q": "Wie funktioniert der Gäste-Link?",
-          "a": "Er ist Teil der Abos (Starter, Pro, Ultra). Im Schritt zu den Gästen erstellen Sie einen Link pro Fest und teilen ihn. Gäste öffnen ihn ohne Konto, sagen zu oder ab, mit wie vielen Personen und was sie essen, und die Antwort landet in Ihrer Gästeliste, auch nachdem die PDF heruntergeladen wurde. Sie können den Link jederzeit abschalten. Bei einer einzelnen Mappe pflegen Sie die Gästeliste selbst."
+        "maps": {
+          "q": "Sind die Orte mit einer Karte verlinkt?",
+          "a": "Ja. Jeder Ort in den Tagesplänen und in der Ortsliste ist mit einer Google-Maps-Suche nach diesem Ort an Ihrem Reiseziel verlinkt; im PDF sind die Namen Links. Die Karte Ihrer Unterkunft und der Orte in der Nähe ist ebenfalls im Reiseführer abgedruckt."
         },
         "edit": {
-          "q": "Kann ich die Mappe nach dem Kauf noch ändern?",
-          "a": "Bis zum Download können Sie Ihre Mappe beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist sie abgeschlossen und kann nicht mehr geändert werden; die Gästeliste bleibt offen. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an, etwa für eine zweite Fassung (zählt als neue Mappe)."
+          "q": "Kann ich den Reiseführer nach dem Kauf noch ändern?",
+          "a": "Bis zum Download können Sie Ihren Reiseführer beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist er abgeschlossen und kann nicht mehr geändert werden. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an, etwa für eine zweite Fassung (sie zählt als neuer Reiseführer)."
         },
-        "seating": {
-          "q": "Wie entsteht der Sitzplan?",
-          "a": "Aus Ihrer Gästeliste, ohne KI: Wer zugesagt oder noch nicht geantwortet hat, bekommt einen Platz, Gruppen sitzen zusammen, wer abgesagt hat, bekommt keinen. Die Plätze pro Tisch legen Sie fest (ohne Angabe 8). Es ist ein erster Entwurf zum Ausdrucken und Anpassen; ohne Gästeliste plant er Tische für die erwartete Gästezahl."
+        "safety": {
+          "q": "Kann ich mich auf die Sicherheitstipps verlassen?",
+          "a": "Es sind kurze, allgemeine Hinweise, die die KI für Ihr Reiseziel schreibt, und jeden davon können Sie ändern. Prüfen Sie sie, und folgen Sie für aktuelle Sicherheitsinformationen den offiziellen Reisehinweisen Ihres Landes."
         },
         "languages": {
-          "q": "In welchen Sprachen kann ich die Mappe erstellen?",
-          "a": "Deutsch, Englisch und Spanisch. Die Sprache der Mappe kann von der Sprache der Oberfläche abweichen. Für Familien aus mehreren Ländern legen Sie pro Sprache eine Kopie an (jede zählt als eigene Mappe)."
+          "q": "In welchen Sprachen kann ich den Reiseführer erstellen?",
+          "a": "Deutsch, Englisch und Spanisch. Die Sprache des Reiseführers kann von der Sprache der Oberfläche abweichen. Reisen Sie mit Menschen, die eine andere Sprache bevorzugen, legen Sie pro Sprache eine Kopie an (jede zählt als eigener Reiseführer)."
         },
         "print": {
-          "q": "Kann ich die Mappe drucken oder teilen?",
-          "a": "Beides. Sie erhalten eine druckfertige A4-PDF: Drucken Sie sie für die Location und Ihre Helfer aus, oder schicken Sie die Datei an alle Beteiligten."
+          "q": "Kann ich den Reiseführer drucken oder teilen?",
+          "a": "Beides. Sie erhalten ein druckfertiges A4-PDF: Drucken Sie es aus, speichern Sie es auf dem Handy oder schicken Sie die Datei an alle Mitreisenden."
         },
         "storage": {
-          "q": "Wie lange werden meine Planungsmappen gespeichert?",
-          "a": "Abonnenten: dauerhaft. Endet das Abo, werden Mappen und Dateien einen Monat später gelöscht, vorher erinnern wir Sie per E-Mail. Einzelkäufer: Nach 6 Monaten ohne Anmeldung erinnern wir Sie per E-Mail, einen Monat später wird das Konto gelöscht, sofern Sie sich nicht anmelden."
+          "q": "Wie lange werden meine Reiseführer gespeichert?",
+          "a": "Abonnenten: dauerhaft. Endet das Abo, werden Reiseführer und Dateien einen Monat später gelöscht, vorher erinnern wir Sie per E-Mail. Einzelkäufer: Nach 6 Monaten ohne Anmeldung erinnern wir Sie per E-Mail, und einen Monat später wird das Konto gelöscht, sofern Sie sich nicht anmelden."
         },
         "cancel": {
           "q": "Kann ich mein Abo kündigen?",
@@ -1318,30 +1266,30 @@
       }
     },
     "final": {
-      "title": "Ihr Fest verdient einen Plan, dem alle folgen können.",
-      "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie Ihre Planungsmappe.",
-      "cta": "Planungsmappe erstellen",
-      "micro": "Keine Kreditkarte nötig · Erste Planungsmappe inkl. PDF gratis"
+      "title": "Ihre Reise, Tag für Tag geplant, in einem Reiseführer.",
+      "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie Ihren Reiseführer.",
+      "cta": "Reiseführer erstellen",
+      "micro": "Keine Kreditkarte nötig · Erster Reiseführer inkl. PDF gratis"
     }
   },
   "showcase": {
     "gallery": { "name": "Galerie", "text": "Ruhig und hell: viel Weißraum, feine Typografie und Fotos im Mittelpunkt. Mit ganzseitigen Bildseiten getaktet." },
-    "slate": { "name": "Schiefer", "text": "Klar strukturiert: deutliche Spalten, kräftige Linien und schmale Schrift. Passt zu Stadt-Locations und Firmenfeiern." },
+    "slate": { "name": "Schiefer", "text": "Klar strukturiert: deutliche Spalten, kräftige Linien und schmale Schrift. Passt zu Städtereisen und Geschäftsreisen." },
     "editorial": { "name": "Editorial", "text": "Magazin-Anmutung: Zitate, große Ziffern und asymmetrisches Bildspiel mit bewusstem Rhythmus." },
-    "heritage": { "name": "Heritage", "text": "Für Gutshöfe, Scheunen und Schlösser: Display-Serifen, feine Rahmen und wohldosierter Schmuck." },
+    "heritage": { "name": "Heritage", "text": "Für Altstädte, Schlösser und langsames Reisen: Display-Serifen, feine Rahmen und wohldosierte Ornamente." },
     "nocturne": { "name": "Nocturne", "text": "Dunkle Seiten, ein warmer Akzent und große Fotografie. Filmisch, mit Kapitelseiten." },
     "graphic": { "name": "Grafisch", "text": "Kräftig und direkt: große Versalien, dicke Linien, versetzte Bilder und ein gesetztes Titelblatt." }
   },
   "examples": {
-    "title": "Beispiel-Planungsmappen",
-    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihre Planungsmappe bekommt ein eigens zusammengestelltes Design.",
-    "sampleNote": "Alle Beispiele zeigen eine Musterhochzeit mit erfundenen Beispieldaten.",
+    "title": "Beispiel-Reiseführer",
+    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihr Reiseführer bekommt ein eigens zusammengestelltes Design.",
+    "sampleNote": "Alle Beispiele zeigen eine Beispielreise nach Lissabon mit erfundenen Daten.",
     "cta": "Mit diesem Design starten"
   },
   "support": {
     "title": "Support",
     "subtitle": "Fragen, Probleme oder Feedback? Schreiben Sie uns. Wir antworten per E-Mail.",
-    "metaDescription": "Kontakt zum Support von %brand%: Fragen zu Planungsmappen, Abrechnung und Technik.",
+    "metaDescription": "Kontakt zum Support von %brand%: Fragen zu Reiseführern, Abrechnung und Technik.",
     "name": "Name",
     "email": "E-Mail",
     "topic": "Thema",
@@ -1363,7 +1311,7 @@
   },
   "footer": {
     "support": "Support & Kontakt",
-    "tagline": "Planungsmappen für Hochzeiten und Feste, fertig in Minuten.",
+    "tagline": "Illustrierte Reiseführer für Ihre Reise, fertig in Minuten.",
     "product": "Produkt",
     "features": "Funktionen",
     "legal": "Rechtliches",
@@ -1377,30 +1325,5 @@
     "privacy": { "title": "Datenschutz" },
     "terms": { "title": "AGB" },
     "withdrawal": { "title": "Widerrufsbelehrung" }
-  },
-  "rsvp": {
-    "metaTitle": "Ihre Rückmeldung",
-    "untitled": "Sie sind eingeladen",
-    "question": "Kommen Sie?",
-    "yes": "Ja, ich komme",
-    "no": "Leider kann ich nicht",
-    "name": "Ihr Name",
-    "email": "E-Mail (optional)",
-    "emailHint": "Nötig, wenn Sie Ihre Antwort später ändern möchten.",
-    "plusOnes": "Wie viele Personen bringen Sie mit?",
-    "dietary": "Gibt es etwas, das Sie nicht essen?",
-    "dietaryPlaceholder": "z. B. vegetarisch, keine Nüsse",
-    "note": "Eine Nachricht an die Gastgeber (optional)",
-    "send": "Antwort senden",
-    "thanksYes": "Vielen Dank! Die Gastgeber freuen sich auf Sie.",
-    "thanksNo": "Vielen Dank für Ihre Rückmeldung.",
-    "change": "Anders entschieden? Antworten Sie erneut mit derselben E-Mail-Adresse.",
-    "privacy": "Ihre Antwort landet in der Gästeliste der Gastgeber und dient der Planung dieser Feier.",
-    "error": "Ihre Antwort konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
-    "rateLimited": "Zu viele Antworten von hier in kurzer Zeit. Bitte versuchen Sie es später erneut.",
-    "missingTitle": "Dieser Link ist nicht aktiv",
-    "missingText": "Vielleicht haben die Gastgeber ihn ausgeschaltet. Bitten Sie sie um einen neuen Link.",
-    "privacyLink": "Datenschutzerklärung",
-    "dietaryConsent": "Ich bin einverstanden, dass diese Angabe gespeichert und an die Gastgeber weitergegeben wird, damit sie das Essen planen können. Sie kann etwas über meine Gesundheit oder Überzeugungen aussagen. Ich kann jederzeit widerrufen, indem ich ohne diese Angabe erneut antworte."
   }
 }

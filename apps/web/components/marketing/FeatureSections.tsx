@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { FileText, Mail } from "lucide-react";
+import { FileText, MapPin } from "lucide-react";
 import { SamplePage } from "@/components/expose/SamplePage";
 import { CATEGORY_COLOR_VAR } from "@/lib/categories";
 import { RevealArticle, RevealItem } from "@/components/common/Reveal";
@@ -9,16 +9,19 @@ import { PALETTE_PRESETS } from "@/lib/expose/palette";
 import { Section, SectionHead } from "./Section";
 import { demoDesign } from "./demo-design";
 
-/** Category of each demo row in the venue cell (its dot colour). */
+/** Category of each demo row in the stay cell (its dot colour). */
 const NEARBY = [
-  ["l1", "lodging"],
-  ["l2", "florists"],
-  ["l3", "bakeries"],
+  ["l1", "sights"],
+  ["l2", "cafes"],
+  ["l3", "pharmacy"],
   ["l4", "transit"],
 ] as const;
 
-/** The three planning pages the AI fills: checklist until the day, budget donut, run-of-show. */
-const PLAN_PAGES = ["timeline", "budget", "schedule"] as const;
+/** The three pages the AI plan fills: day plans, places with map links, budget donut. */
+const PLAN_PAGES = ["day", "places", "budget"] as const;
+
+/** Demo places of the map-links cell, as in the sample guide. */
+const MAP_PLACES = ["m1", "m2", "m3"] as const;
 
 function Cell({ id, title, headline, text, className, children }: { id: string; title: string; headline: string; text: string; className?: string; children: React.ReactNode }) {
   return (
@@ -31,7 +34,7 @@ function Cell({ id, title, headline, text, className, children }: { id: string; 
   );
 }
 
-/** Six feature blocks with small product visuals (no screenshots: the real packet pages and tokens). */
+/** Six feature blocks with small product visuals (no screenshots: the real guide pages and tokens). */
 export function FeatureSections() {
   const t = useTranslations("landing.features");
   const tc = useTranslations("landing.features.demo");
@@ -84,22 +87,26 @@ export function FeatureSections() {
             ))}
           </div>
         </Cell>
-        <Cell id="f-guests" title={t("guests.title")} headline={t("guests.headline")} text={t("guests.text")} className="lg:col-span-2">
+        <Cell id="f-phrases" title={t("phrases.title")} headline={t("phrases.headline")} text={t("phrases.text")} className="lg:col-span-2">
           <div className="max-w-[220px]">
-            <SamplePage layout="elegant" kind="seating" design={demoDesign("heritage")} />
+            <SamplePage layout="elegant" kind="phrases" design={demoDesign("heritage")} />
           </div>
         </Cell>
-        <Cell id="f-inquiries" title={t("inquiries.title")} headline={t("inquiries.headline")} text={t("inquiries.text")} className="lg:col-span-2">
-          <div className="flex flex-col gap-2 rounded-lg bg-background p-4 text-sm leading-relaxed text-neutral-800 shadow-sm">
-            <span className="flex items-center gap-2 font-medium">
-              <Mail className="size-4 text-neutral-500" aria-hidden="true" />
-              {tc("subject")}
-            </span>
-            <p>
-              {tc("sampleText")}
-              <span className="ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-0.5 animate-pulse bg-ziegel-500" aria-hidden="true" />
-            </p>
-          </div>
+        <Cell id="f-maps" title={t("maps.title")} headline={t("maps.headline")} text={t("maps.text")} className="lg:col-span-2">
+          <ul className="flex flex-col rounded-lg bg-background p-4 text-sm shadow-sm">
+            {MAP_PLACES.map((k, i) => (
+              <RevealItem key={k} index={i + 1} className="flex items-center justify-between gap-3 border-b border-border py-2 last:border-0">
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate font-medium underline decoration-ziegel-500 underline-offset-2">{tc(`${k}.k`)}</span>
+                  <span className="font-mono text-xs text-neutral-500">{tc(`${k}.v`)}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1 text-xs text-neutral-500">
+                  <MapPin className="size-3.5" aria-hidden="true" />
+                  {tc("mapsLink")}
+                </span>
+              </RevealItem>
+            ))}
+          </ul>
         </Cell>
         <Cell id="f-brand" title={t("brand.title")} headline={t("brand.headline")} text={t("brand.text")} className="lg:col-span-2">
           <div className="flex flex-col gap-3">

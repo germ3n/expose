@@ -166,25 +166,19 @@ export interface ExposeSummary {
   created_at: string;
   updated_at: string;
   locked: boolean;
-  event_type?: EventType | null;
-  /** The day of the event (ISO date from the form, or free text from an import). */
-  date?: string | null;
-  city?: string | null;
-  guests?: number | null;
+  destination?: string | null;
+  travel_style?: TravelStyle | null;
+  /** First day of the trip (ISO date from the form). */
+  start_date?: string | null;
+  days?: number | null;
   /** For the dashboard card preview (rendered cover page when there is no cover photo). */
   design?: DesignSpec | null;
 }
 
-export type EventType = "wedding" | "birthday" | "anniversary" | "corporate" | "conference" | "party" | "other";
-export const EVENT_TYPES: EventType[] = ["wedding", "birthday", "anniversary", "corporate", "conference", "party", "other"];
-
-export type VendorCategory =
-  | "venue" | "catering" | "photo" | "video" | "music" | "flowers" | "cake" | "attire" | "beauty" | "decor"
-  | "transport" | "stationery" | "rentals" | "officiant" | "lodging" | "other";
-export const VENDOR_CATEGORIES: VendorCategory[] = [
-  "venue", "catering", "photo", "video", "music", "flowers", "cake", "attire", "beauty", "decor", "transport",
-  "stationery", "rentals", "officiant", "lodging", "other",
-];
+export type TravelStyle = "budget" | "comfort" | "luxury" | "family" | "adventure" | "culture" | "relax";
+export const TRAVEL_STYLES: TravelStyle[] = ["budget", "comfort", "luxury", "family", "adventure", "culture", "relax"];
+export type Pace = "relaxed" | "balanced" | "packed";
+export const PACES: Pace[] = ["relaxed", "balanced", "packed"];
 
 export interface Address {
   street?: string | null;
@@ -194,30 +188,37 @@ export interface Address {
   country?: string | null;
 }
 
+/** A booking or reminder: flight out, hotel check-in, a tour. */
 export interface KeyDate {
   date: string;
   label: string;
 }
 
-/** A vendor the organiser has in mind or has booked. */
-export interface VendorPref {
-  category: VendorCategory;
+/** One day of the trip; `plan` has one stop per line ("09:00 Castle"). */
+export interface DayPlan {
+  title: string;
+  /** Set from the start date (ISO), "" without one. */
+  date: string;
+  plan: string;
+  tip?: string | null;
+}
+
+export interface TripPlace {
   name: string;
+  day?: number | null;
   note?: string | null;
-  booked: boolean;
 }
 
-export interface TimelineItem {
-  /** "12 months before", "6 weeks before", or a date. */
-  when: string;
-  task: string;
-  done: boolean;
+export interface Phrase {
+  phrase: string;
+  translation: string;
+  pronunciation?: string | null;
 }
 
-export interface ScheduleItem {
-  time: string;
+export interface PackItem {
   item: string;
-  who?: string | null;
+  category: string;
+  packed: boolean;
 }
 
 export interface BudgetLine {
@@ -226,88 +227,38 @@ export interface BudgetLine {
   note?: string | null;
 }
 
-export interface Inquiry {
-  category: string;
-  subject: string;
-  body: string;
-}
-
-/** The planning packet of one event. The guest list lives apart (Expose.guest_list). */
+/** The travel guide of one trip. */
 export interface ExposeData {
   title?: string | null;
-  event_type?: EventType | null;
-  hosts?: string | null;
+  destination?: string | null;
   /** ISO yyyy-mm-dd from the form. */
-  date?: string | null;
-  start_time?: string | null;
-  end_time?: string | null;
-  /** Expected guests (the guest list may not be complete yet). */
-  guests?: number | null;
+  start_date?: string | null;
+  days?: number | null;
+  travellers?: number | null;
+  style?: TravelStyle | null;
+  pace?: Pace | null;
+  interests?: string | null;
   budget?: number | null;
   currency?: Currency | null;
-  vibe?: string | null;
-  venue_name?: string | null;
+  stay_name?: string | null;
+  /** The base of the trip (accommodation, or the destination's centre). */
   address?: Address | null;
-  /** Seats per table for the seating chart (unset: 8). */
-  table_size?: number | null;
+  /** Health-related (Art. 9 GDPR): used for the plan only with `sensitive_consent`. */
+  dietary?: string | null;
+  mobility?: string | null;
+  sensitive_consent?: boolean | null;
   key_dates?: KeyDate[] | null;
-  vendors?: VendorPref[] | null;
   /* written by the AI plan, then edited by hand */
-  timeline?: TimelineItem[] | null;
-  schedule?: ScheduleItem[] | null;
+  day_plans?: DayPlan[] | null;
+  places?: TripPlace[] | null;
+  phrases?: Phrase[] | null;
+  safety?: string[] | null;
+  packing?: PackItem[] | null;
   budget_split?: BudgetLine[] | null;
-  inquiries?: Inquiry[] | null;
 }
 
 export type Currency = "EUR" | "GBP" | "USD" | "CHF";
 export const CURRENCIES: Currency[] = ["EUR", "GBP", "USD", "CHF"];
-
-export type Rsvp = "pending" | "yes" | "no";
-
-export interface Guest {
-  id: string;
-  name: string;
-  /** null in the render payload (never printed). */
-  email?: string | null;
-  group?: string | null;
-  plus_ones: number;
-  dietary?: string | null;
-  rsvp: Rsvp;
-  note?: string | null;
-  /** "rsvp": added by the guest through the RSVP link. */
-  source: "manual" | "rsvp";
-  /** The guest consented on the RSVP page to storing their dietary needs (health / religious data). */
-  dietary_consent?: boolean;
-  updated_at: string;
-}
-
-export type GuestInput = Omit<Guest, "id" | "source" | "updated_at" | "dietary_consent">;
-
-/** What the public RSVP page shows about the event. */
-export interface RsvpEvent {
-  title: string | null;
-  event_type: EventType | null;
-  hosts: string | null;
-  date: string | null;
-  start_time: string | null;
-  venue_name: string | null;
-  city: string | null;
-  language: Locale;
-  /** Accent colour of the packet's design. */
-  accent: string | null;
-}
-
-export interface RsvpAnswer {
-  name: string;
-  email?: string | null;
-  attending: boolean;
-  plus_ones: number;
-  dietary?: string | null;
-  /** Explicit consent (Art. 9 GDPR); required when `dietary` is given. */
-  dietary_consent: boolean;
-  note?: string | null;
-  captcha?: string | null;
-}
 
 export type FieldSource = "pdf" | "web" | "manual" | "ai";
 
@@ -319,17 +270,9 @@ export interface ExposeFile {
   is_cover: boolean;
 }
 
-export type LocationCategoryKey = "lodging" | "florists" | "bakeries" | "beauty" | "restaurants" | "transit" | "parking";
+export type LocationCategoryKey = "sights" | "museums" | "food" | "cafes" | "nature" | "transit" | "pharmacy";
 
-export const LOCATION_CATEGORY_KEYS: LocationCategoryKey[] = [
-  "lodging",
-  "florists",
-  "bakeries",
-  "beauty",
-  "restaurants",
-  "transit",
-  "parking",
-];
+export const LOCATION_CATEGORY_KEYS: LocationCategoryKey[] = ["sights", "museums", "food", "cafes", "nature", "transit", "pharmacy"];
 
 export interface LocationItem {
   /** Row id (remove by it). Demo data has none. */
@@ -355,11 +298,11 @@ export interface LocationResult {
 }
 
 export interface ExposeTexts {
-  /** Introduction at the start of the packet. */
+  /** Introduction at the start of the guide. */
   welcome: string | null;
-  /** The venue and its surroundings. */
+  /** Where the travellers stay and what is around it. */
   location: string | null;
-  /** The organiser's note on the last page; empty = the standard sentence. */
+  /** The note on the last page; empty = the standard sentence. */
   contact?: string | null;
 }
 
@@ -377,10 +320,6 @@ export interface Expose extends ExposeSummary {
   location: LocationResult | null;
   location_analyses_left: number;
   can_download: boolean;
-  /** The guest list (editable after the download too). */
-  guest_list: Guest[];
-  /** "/rsvp/<token>" while guests can answer online (premium); null otherwise. */
-  rsvp_link?: string | null;
 }
 
 export interface ExposePatch {

@@ -4,10 +4,10 @@ import { SamplePage } from "@/components/expose/SamplePage";
 import { Section } from "./Section";
 import { StartCta } from "./StartCta";
 
-/** Eight pages of the packet: cover, at a glance, timeline, budget, run-of-show, venue, vendors, seating chart. */
-const PAGES = ["cover", "facts", "timeline", "budget", "schedule", "location", "vendors", "seating"] as const;
+/** Eight pages of the guide: cover, at a glance, day plans, places, the base and its surroundings, key phrases, packing list, budget. */
+const PAGES = ["cover", "facts", "day", "places", "location", "phrases", "packing", "budget"] as const;
 
-/** Examples page: six generated design directions, each with eight pages of the demo wedding packet. */
+/** Examples page: six generated design directions, each with eight pages of the demo Lisbon guide. */
 export function ExamplesGallery() {
   const t = useTranslations("examples");
   const td = useTranslations("showcase");

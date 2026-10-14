@@ -8,10 +8,10 @@ import { StartCta } from "./StartCta";
 import { Section, SectionHead } from "./Section";
 import { cn } from "@/lib/utils";
 
-const PAGES = ["cover", "budget", "schedule"] as const;
+const PAGES = ["cover", "day", "places"] as const;
 
 /**
- * Design showcase with tabs: six generated designs, each shown as cover, budget and run-of-show page.
+ * Design showcase with tabs: six generated designs, each shown as cover, day plan and places page.
  * The CTA starts a draft with exactly this design.
  */
 export function StyleShowcase() {

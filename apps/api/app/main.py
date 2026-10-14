@@ -7,7 +7,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from app.config import get_settings
 from app.e2e import E2ETokenMiddleware
 from app.errors import install_error_handlers
-from app.routers import auth, events, exposes, internal, misc, profile
+from app.routers import auth, exposes, internal, misc, profile, trips
 from app.routers import e2e as e2e_router
 from app.security import CsrfOriginMiddleware
 
@@ -32,7 +32,7 @@ def create_app() -> FastAPI:
     app.add_middleware(CORSMiddleware, allow_origins=s.cors_origin_list, allow_credentials=True,
                        allow_methods=["*"], allow_headers=["*"])
     app.add_middleware(E2ETokenMiddleware)
-    for r in (auth.router, profile.router, exposes.router, events.router, misc.router, e2e_router.router):
+    for r in (auth.router, profile.router, exposes.router, trips.router, misc.router, e2e_router.router):
         app.include_router(r, prefix="/api")
     if s.service_role in ("worker", "all"):
         app.include_router(internal.router)

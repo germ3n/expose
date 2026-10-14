@@ -42,6 +42,6 @@ No estamos dispuestos ni obligados a participar en procedimientos de resolución
 
 Somos responsables de nuestros propios contenidos en estas páginas conforme a las leyes generales. Nuestras páginas contienen enlaces a sitios web de terceros sobre cuyo contenido no tenemos influencia; el responsable es el proveedor correspondiente. Retiramos dichos enlaces sin demora en cuanto tenemos conocimiento de una infracción.
 
-## Dosieres de planificación de ejemplo
+## Guías de viaje de ejemplo
 
-Los dosieres de planificación de ejemplo que se muestran en este sitio web sirven de ilustración. Los eventos, anfitriones, invitados, planos de mesas, proveedores, lugares, presupuestos y datos de contacto mostrados son [ficticios / se muestran con el consentimiento de sus titulares]. Cualquier parecido con personas reales no es intencionado. Los derechos sobre las fotos mostradas corresponden a [ORIGEN DE LAS FOTOS, p. ej. fotos propias / licenciante].
+Las guías de viaje de ejemplo que se muestran en este sitio web sirven de ilustración. Los viajes, viajeros, alojamientos, reservas, presupuestos y datos de contacto mostrados son [ficticios / se muestran con el consentimiento de sus titulares]. Cualquier parecido con personas reales no es intencionado. Los planes por día, horarios, precios y consejos de seguridad de los ejemplos no están actualizados y no deben utilizarse para planificar un viaje. Los derechos sobre las fotos mostradas corresponden a [ORIGEN DE LAS FOTOS, p. ej. fotos propias / licenciante].

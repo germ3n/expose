@@ -3,7 +3,7 @@ import base64
 import logging
 from abc import ABC, abstractmethod
 
-from app.extraction_schema import ExtractedAddress, ExtractedData, ExtractedKeyDate, ExtractedVendor
+from app.extraction_schema import ExtractedAddress, ExtractedData, ExtractedKeyDate
 from app.plan_schema import PlanDraft
 
 log = logging.getLogger("openai")
@@ -27,7 +27,7 @@ class AiClient(ABC):
 
     @abstractmethod
     def generate_plan(self, *, system: str, user: str) -> PlanDraft:
-        """Planning timeline, run-of-show, budget split and vendor inquiries for one event."""
+        """Day plans, places, phrases, safety tips, packing list and budget split for one trip."""
 
 
 class OpenAiClient(AiClient):
@@ -99,21 +99,15 @@ class FakeAiClient(AiClient):
 
     def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
         return ExtractedData(
-            title="Anna & Ben's wedding",
-            event_type="wedding",
-            hosts="Anna & Ben",
-            date="2027-06-12",
-            start_time="14:00",
-            end_time="01:00",
-            guests=80,
-            budget=25000,
-            currency="EUR",
-            vibe="Relaxed garden party, sage green and cream, lots of candles",
-            venue_name="Gut Lindenhof",
-            address=ExtractedAddress(street="Lindenweg", number="3", zip="14469", city="Potsdam", country="DE"),
-            key_dates=[ExtractedKeyDate(date="2027-03-01", label="RSVP deadline")],
-            vendors=[ExtractedVendor(category="photo", name=None, note="Documentary style, no posed group shots")],
-            inferred_fields=["event_type"],
+            title="Five days in Lisbon",
+            destination="Lisbon",
+            start_date="2027-05-10",
+            days=5,
+            travellers=2,
+            stay_name="Casa do Rio",
+            address=ExtractedAddress(street="Rua dos Remédios", number="12", zip="1100-441", city="Lisbon", country="PT"),
+            key_dates=[ExtractedKeyDate(date="2027-05-10", label="Flight TP 553 to Lisbon, 10:15")],
+            inferred_fields=["title"],
         )
 
     def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str,
@@ -123,58 +117,55 @@ class FakeAiClient(AiClient):
 
     def generate_plan(self, *, system: str, user: str) -> PlanDraft:
         self.last_plan_prompt = user  # lets tests see what would have been sent
+        days = [
+            {"title": "Arrival and Alfama", "plan": "Afternoon: check in\n17:00 Walk up to Miradouro de Santa Luzia\n"
+             "19:00 Dinner in Alfama", "tip": "Wear shoes with grip: the old streets are steep and slippery."},
+            {"title": "Belém", "plan": "09:30 Jerónimos Monastery\n11:30 Belém Tower\nLunch: pastries near the monastery\n"
+             "15:00 MAAT on the river", "tip": "Buy monastery tickets online to skip the queue."},
+            {"title": "Sintra", "plan": "08:30 Train from Rossio\n10:00 Pena Palace\n13:00 Lunch in the old town\n"
+             "15:00 Quinta da Regaleira", "tip": "Go early: Sintra fills up by noon."},
+            {"title": "Baixa and Chiado", "plan": "10:00 Praça do Comércio\n11:30 Santa Justa Lift\n"
+             "14:00 Chiado cafés\nEvening: fado in Bairro Alto", "tip": "The 28 tram is busy; walking is often faster."},
+            {"title": "Departure", "plan": "Morning: LX Factory\n12:00 Lunch\n15:00 Metro to the airport",
+             "tip": "Allow an hour for the metro and security."},
+        ]
         return PlanDraft.model_validate({
-            "timeline": [
-                {"when": "12 months before", "task": "Set the budget and the guest list"},
-                {"when": "10 months before", "task": "Book the venue and the caterer"},
-                {"when": "8 months before", "task": "Book photographer and music"},
-                {"when": "6 months before", "task": "Send save-the-dates"},
-                {"when": "3 months before", "task": "Send invitations"},
-                {"when": "6 weeks before", "task": "Final numbers to the caterer"},
-                {"when": "1 week before", "task": "Confirm all vendors and the run-of-show"},
-            ],
-            "schedule": [
-                {"time": "14:00", "item": "Guests arrive, welcome drinks", "who": "Venue"},
-                {"time": "14:30", "item": "Ceremony", "who": "Officiant"},
-                {"time": "15:30", "item": "Group photos", "who": "Photographer"},
-                {"time": "18:00", "item": "Dinner", "who": "Caterer"},
-                {"time": "21:00", "item": "First dance, party", "who": "DJ"},
-                {"time": "01:00", "item": "End", "who": "Venue"},
-            ],
-            "budget_split": [
-                {"category": "Venue & catering", "percent": 45, "note": "Food, drinks, service"},
-                {"category": "Photo & video", "percent": 12, "note": ""},
-                {"category": "Music", "percent": 8, "note": ""},
-                {"category": "Flowers & decor", "percent": 10, "note": ""},
-                {"category": "Attire & beauty", "percent": 10, "note": ""},
-                {"category": "Stationery & other", "percent": 5, "note": ""},
-                {"category": "Buffer", "percent": 10, "note": "For the unexpected"},
-            ],
-            "inquiries": [
-                {"category": "photo", "subject": "Wedding photography on 12 June 2027",
-                 "body": "Hello,\n\nwe are getting married on 12 June 2027 near Potsdam, with about 80 guests, and "
-                         "are looking for a documentary-style photographer from the ceremony at 14:30 until the "
-                         "first dance. Are you available on that date, and what would it cost?\n\nKind regards"},
-                {"category": "catering", "subject": "Catering for 80 guests on 12 June 2027",
-                 "body": "Hello,\n\nwe are planning a relaxed garden wedding for about 80 guests on 12 June 2027 "
-                         "and would like an offer for welcome drinks and dinner.\n\nKind regards"},
-            ],
+            "days": days,
+            "places": [{"name": "Miradouro de Santa Luzia", "day": 1, "note": "Viewpoint over Alfama"},
+                       {"name": "Jerónimos Monastery", "day": 2, "note": "Manueline masterpiece"},
+                       {"name": "Pena Palace", "day": 3, "note": "Romantic palace on a hilltop"},
+                       {"name": "Praça do Comércio", "day": 4, "note": "Grand square on the river"}],
+            "phrases": [{"phrase": "Olá", "translation": "Hello", "pronunciation": "oh-LAH"},
+                        {"phrase": "Obrigado / Obrigada", "translation": "Thank you", "pronunciation": "oh-bree-GAH-doo"},
+                        {"phrase": "A conta, por favor", "translation": "The bill, please", "pronunciation": "ah KOHN-tah"}],
+            "safety": ["Watch for pickpockets on tram 28 and in busy viewpoints.",
+                       "Tap water is safe to drink.",
+                       "The European emergency number 112 works here."],
+            "packing": [{"item": "Passport or ID card", "category": "documents"},
+                        {"item": "Comfortable walking shoes", "category": "clothes"},
+                        {"item": "Sunscreen", "category": "toiletries"},
+                        {"item": "Plug adapter (type F)", "category": "tech"}],
+            "budget_split": [{"category": "Accommodation", "percent": 40, "note": ""},
+                             {"category": "Food", "percent": 25, "note": "Cafés and dinners"},
+                             {"category": "Transport", "percent": 10, "note": "Metro, trains, trams"},
+                             {"category": "Activities", "percent": 15, "note": "Tickets, fado"},
+                             {"category": "Buffer", "percent": 10, "note": "For the unexpected"}],
         })
 
 
 _L = {
-    "de": {"intro": "Willkommen zur Planung von {t}. ", "date": "Der große Tag ist der {d}. ",
-           "rest": "In dieser Mappe finden Sie den Zeitplan, das Budget, den Ablauf des Tages, Anfragen an Dienstleister und den Sitzplan.",
-           "loc": "Rund um die Location: ", "none": "Zur Umgebung liegen keine Daten vor.",
-           "contact": "Bei Fragen zur Planung sind wir jederzeit für Sie da."},
-    "en": {"intro": "Welcome to the planning of {t}. ", "date": "The big day is {d}. ",
-           "rest": "This packet has the planning timeline, the budget, the run-of-show, vendor inquiries and the seating chart.",
-           "loc": "Around the venue: ", "none": "No data about the surroundings is available.",
-           "contact": "If you have any question about the plans, just get in touch."},
-    "es": {"intro": "Bienvenido a la planificación de {t}. ", "date": "El gran día es el {d}. ",
-           "rest": "Este dosier contiene el calendario, el presupuesto, el programa del día, las consultas a proveedores y el plano de mesas.",
-           "loc": "Alrededor del lugar: ", "none": "No hay datos del entorno disponibles.",
-           "contact": "Si tiene cualquier pregunta sobre la planificación, contáctenos."},
+    "de": {"intro": "Willkommen zu {t}. ", "date": "Die Reise beginnt am {d}. ",
+           "rest": "In diesem Reiseführer finden Sie einen Plan für jeden Tag, die Orte mit Kartenlinks, nützliche Sätze, Sicherheitstipps und eine Packliste.",
+           "loc": "Rund um Ihre Unterkunft: ", "none": "Zur Umgebung liegen keine Daten vor.",
+           "contact": "Gute Reise! Bei Fragen sind wir jederzeit für Sie da."},
+    "en": {"intro": "Welcome to {t}. ", "date": "The trip starts on {d}. ",
+           "rest": "This guide has a plan for every day, the places with map links, useful phrases, safety tips and a packing list.",
+           "loc": "Around where you stay: ", "none": "No data about the surroundings is available.",
+           "contact": "Have a wonderful trip! If you have any question, just get in touch."},
+    "es": {"intro": "Bienvenido a {t}. ", "date": "El viaje empieza el {d}. ",
+           "rest": "Esta guía contiene un plan para cada día, los lugares con enlaces al mapa, frases útiles, consejos de seguridad y una lista de equipaje.",
+           "loc": "Alrededor de su alojamiento: ", "none": "No hay datos del entorno disponibles.",
+           "contact": "¡Buen viaje! Si tiene cualquier pregunta, contáctenos."},
 }
 
 
@@ -183,8 +174,8 @@ def _fake_text(kind: str, language: str, facts: dict) -> str:
     if kind == "welcome":
         d = facts.get("data", {})
         out = t["intro"].format(t=d.get("title") or "-")
-        if d.get("date"):
-            out += t["date"].format(d=d["date"])
+        if d.get("start_date"):
+            out += t["date"].format(d=d["start_date"])
         return (out + t["rest"]).strip()
     if kind == "contact":
         return t["contact"]

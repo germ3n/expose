@@ -1,4 +1,4 @@
-"""Schema handed to the model for extraction from an event brief, venue offer or notes (all fields nullable)."""
+"""Schema handed to the model for extraction from booking confirmations, an itinerary or notes (all nullable)."""
 from pydantic import BaseModel, Field
 
 
@@ -15,28 +15,15 @@ class ExtractedKeyDate(BaseModel):
     label: str
 
 
-class ExtractedVendor(BaseModel):
-    category: str = Field(description="One of: venue, catering, photo, video, music, flowers, cake, attire, beauty, "
-                                      "decor, transport, stationery, rentals, officiant, lodging, other")
-    name: str | None = None
-    note: str | None = Field(None, description="What is wanted or agreed, as written")
-
-
 class ExtractedData(BaseModel):
-    title: str | None = Field(None, description="Name of the event, e.g. 'Anna & Ben's wedding'")
-    event_type: str | None = Field(None, description="One of: wedding, birthday, anniversary, corporate, conference, party, other")
-    hosts: str | None = Field(None, description="Who is celebrating or organising")
-    date: str | None = Field(None, description="Date of the event as YYYY-MM-DD")
-    start_time: str | None = Field(None, description="HH:MM (24 h)")
-    end_time: str | None = Field(None, description="HH:MM (24 h)")
-    guests: int | None = Field(None, description="Number of guests")
-    budget: float | None = Field(None, description="Total budget, digits only")
-    currency: str | None = Field(None, description="EUR, GBP, USD or CHF")
-    vibe: str | None = Field(None, description="Theme, style, colours, mood")
-    venue_name: str | None = None
+    title: str | None = Field(None, description="A short name for the trip, e.g. 'Ten days in Portugal'")
+    destination: str | None = Field(None, description="City or region, e.g. 'Lisbon & Sintra'")
+    start_date: str | None = Field(None, description="First day of the trip as YYYY-MM-DD")
+    days: int | None = Field(None, description="Number of days of the trip")
+    travellers: int | None = Field(None, description="Number of travellers")
+    stay_name: str | None = Field(None, description="Name of the booked accommodation")
     address: ExtractedAddress | None = None
     key_dates: list[ExtractedKeyDate] | None = None
-    vendors: list[ExtractedVendor] | None = None
     inferred_fields: list[str] = Field(
         default_factory=list,
         description="Dotted names of fields that are NOT literally stated in the document but inferred.",

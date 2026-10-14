@@ -3,29 +3,32 @@
   "currency": "EUR",
   "required_fields": [
     "title",
-    "event_type",
-    "date",
-    "guests"
+    "destination",
+    "days"
   ],
   "optional_fields": [
-    "hosts",
-    "start_time",
-    "end_time",
+    "start_date",
+    "travellers",
+    "style",
+    "pace",
+    "interests",
     "budget",
     "currency",
-    "vibe",
-    "venue_name",
+    "stay_name",
     "address.street",
     "address.number",
     "address.zip",
     "address.city",
     "address.country",
-    "table_size",
+    "dietary",
+    "mobility",
+    "sensitive_consent",
     "key_dates",
-    "vendors",
-    "timeline",
-    "schedule",
-    "budget_split",
-    "inquiries"
+    "day_plans",
+    "places",
+    "phrases",
+    "safety",
+    "packing",
+    "budget_split"
   ]
 }

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { SelectField, type SelectOption } from "@/components/common/SelectField";
 import { EMPTY_FILTERS, activeFilterCount, type ExposeFilters, type SortKey } from "@/lib/dashboard/filter";
 import { optionLabel } from "@/lib/expose/strings";
-import { EVENT_TYPES } from "@/lib/types";
+import { TRAVEL_STYLES } from "@/lib/types";
 import { useExposeStrings } from "@/lib/use-expose-strings";
 import type { ExposeStatus, RegionCode } from "@/lib/types";
 
@@ -23,13 +23,13 @@ export function DashboardFilters({
   onChange,
   cities,
   regions,
-  eventTypes,
+  travelStyles,
 }: {
   value: ExposeFilters;
   onChange: (next: ExposeFilters) => void;
   cities: string[];
   regions: RegionCode[];
-  eventTypes: string[];
+  travelStyles: string[];
 }) {
   const t = useTranslations("dashboard.filters");
   const ts = useTranslations("status");
@@ -41,8 +41,8 @@ export function DashboardFilters({
 
   const all = (label: string): SelectOption => ({ value: ALL, label });
   const pick = (v: string) => (v === ALL ? "" : v);
-  const types = EVENT_TYPES.filter((p) => eventTypes.includes(p)).concat(
-    eventTypes.filter((p) => !(EVENT_TYPES as readonly string[]).includes(p)) as never[],
+  const types = TRAVEL_STYLES.filter((p) => travelStyles.includes(p)).concat(
+    travelStyles.filter((p) => !(TRAVEL_STYLES as readonly string[]).includes(p)) as never[],
   );
 
   return (
@@ -97,12 +97,12 @@ export function DashboardFilters({
               options={[all(t("allStatuses")), ...STATUSES.map((s) => ({ value: s, label: ts(s) }))]}
             />
           </Field>
-          <Field id="dash-type" label={t("eventType")}>
+          <Field id="dash-type" label={t("travelStyle")}>
             <SelectField
               id="dash-type"
-              value={value.eventType || ALL}
-              onChange={(v) => set("eventType", pick(v))}
-              options={[all(t("allTypes")), ...types.map((p) => ({ value: p, label: optionLabel(tx, "eventTypes", p) }))]}
+              value={value.travelStyle || ALL}
+              onChange={(v) => set("travelStyle", pick(v))}
+              options={[all(t("allTypes")), ...types.map((p) => ({ value: p, label: optionLabel(tx, "styles", p) }))]}
             />
           </Field>
           <Field id="dash-city" label={t("city")}>

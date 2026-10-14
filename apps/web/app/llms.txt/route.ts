@@ -11,29 +11,28 @@ export function GET() {
   const base = siteConfig.domain.replace(/\/$/, "");
   const body = `# ${siteConfig.name}
 
-> Planungsmappen-Generator für Hochzeiten, Geburtstage, Jubiläen, Firmenfeiern und Konferenzen: Aus den Eckdaten (Formular oder PDF mit Notizen bzw. Angebot der Location) entsteht in Minuten eine gestaltete, druckfertige Planungsmappe (A4-PDF) mit Zeitplan bis zum Tag, Ablauf des Tages, Budgetaufteilung als Diagramm, Vorlagen für Anfragen an Dienstleister, Karte mit Orten rund um die Location (Hotels, Floristen, Bäckereien, Friseure, Restaurants, Anreise, Parken), Gästeliste und Sitzplan-Entwurf. Die erste Planungsmappe inklusive PDF ist kostenlos, bezahlt wird erst beim Download (30 € netto) oder über ein Abo. Abos enthalten einen Gäste-Link, über den Gäste online zu- oder absagen.
+> Generator für illustrierte Reiseführer: Aus den Eckdaten einer Reise (Formular oder PDF mit Buchungsbestätigung, Reiseplan oder Notizen) entsteht in Minuten ein gestalteter, druckfertiger Reiseführer (A4-PDF) mit Tagesplänen, Orten mit Google-Maps-Links, wichtigen Sätzen mit Aussprache, Sicherheitstipps, Packliste, Budgetaufteilung als Diagramm und einer Karte mit Orten rund um die Unterkunft (Sehenswürdigkeiten, Museen, Restaurants, Cafés, Natur, Verkehrsmittel, Apotheken). Der erste Reiseführer inklusive PDF ist kostenlos, bezahlt wird erst beim Download (30 € netto) oder über ein Abo.
 
 ## Seiten (Deutsch)
 
 - [Startseite](${base}/de): Überblick, Funktionen, Preise und häufige Fragen
-- [Beispiele](${base}/de/examples): Sechs Designrichtungen, dargestellt an einer Musterhochzeit
+- [Beispiele](${base}/de/examples): Sechs Designrichtungen, dargestellt an einer Beispielreise nach Lissabon
 
 ## English
 
 - [Home](${base}/en): Overview, features, pricing and FAQ
-- [Examples](${base}/en/examples): Six design directions shown with a sample wedding
+- [Examples](${base}/en/examples): Six design directions shown with a sample trip to Lisbon
 
 ## Español
 
 - [Inicio](${base}/es): Resumen, funciones, precios y preguntas frecuentes
-- [Ejemplos](${base}/es/examples): Seis estilos de diseño con una boda de muestra
+- [Ejemplos](${base}/es/examples): Seis estilos de diseño con un viaje de muestra a Lisboa
 
 ## Hinweise
 
 - Sprachen: Deutsch, Englisch, Spanisch. Regionen: Deutschland, Spanien, Großbritannien, USA, Australien.
-- Namen von Gästen werden nie an die KI gesendet; für den Plan erhält sie nur Zahlen, Gruppen und Essenswünsche.
-- Der Sitzplan wird ohne KI aus der Gästeliste berechnet.
-- Die App (Anmeldung, Editor, Dashboard) und die Rückmeldeseiten für Gäste sind nicht öffentlich indexierbar.
+- Angaben zu Ernährung und Mobilität sind freiwillig, werden nur mit ausdrücklicher Einwilligung verwendet und nie im Reiseführer abgedruckt.
+- Die App (Anmeldung, Editor, Dashboard) ist nicht öffentlich indexierbar.
 `;
   return new Response(body, {
     headers: {

@@ -1,11 +1,8 @@
 {
-  "sections": {
-    "schedule": "Run of show"
-  },
-  "vendorCategories": {
-    "beauty": "Hair & makeup"
-  },
-  "currencies": {
-    "GBP": "British pound (£)"
-  }
+ "currencies": {
+  "GBP": "British pound (£)"
+ },
+ "misc": {
+  "safety_note": "General advice, not a substitute for official travel advisories. Check the State Department's advisory for your destination before you go."
+ }
 }

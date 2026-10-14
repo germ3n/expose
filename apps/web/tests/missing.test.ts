@@ -14,10 +14,10 @@ describe("computeMissing", () => {
 
   it("detects filled and empty nested fields", () => {
     const missing = computeMissing(
-      { title: "x", date: "2027-01-01", address: { city: "Berlin", street: "", zip: "10115" } },
-      ["title", "date", "address.city", "address.street", "guests"],
+      { title: "x", start_date: "2027-01-01", address: { city: "Berlin", street: "", zip: "10115" } },
+      ["title", "start_date", "address.city", "address.street", "days"],
     );
-    expect(missing).toEqual(["address.street", "guests"]);
+    expect(missing).toEqual(["address.street", "days"]);
   });
 
   it("treats 0 as filled but empty string/whitespace as missing", () => {
@@ -34,7 +34,7 @@ describe("computeMissing", () => {
     expect(isMissingKey(["address.city"], "address.zip")).toBe(false);
   });
 
-  it("the sample packet is complete for DE, an empty one is not", () => {
+  it("the sample guide is complete for DE, an empty one is not", () => {
     expect(computeCompleteness(sampleExpose(), DE).complete).toBe(true);
     const e = sampleExpose();
     e.data = {};
@@ -55,11 +55,11 @@ describe("helpers", () => {
 
   it("builds nested PATCH fragments and clears with null", () => {
     expect(inputToPatch(FIELD_DEFS.city, "Berlin")).toEqual({ address: { city: "Berlin" } });
-    expect(inputToPatch(FIELD_DEFS.hosts, "")).toEqual({ hosts: null });
+    expect(inputToPatch(FIELD_DEFS.destination, "")).toEqual({ destination: null });
     expect(inputToPatch(FIELD_DEFS.budget, "12.500,50")).toEqual({ budget: 12500.5 });
-    expect(inputToPatch(FIELD_DEFS.guests, "12x")).toBeUndefined();
-    expect(inputToPatch(FIELD_DEFS.guests, "0")).toBeUndefined();
-    expect(inputToPatch(FIELD_DEFS.guests, "4")).toEqual({ guests: 4 });
+    expect(inputToPatch(FIELD_DEFS.travellers, "12x")).toBeUndefined();
+    expect(inputToPatch(FIELD_DEFS.travellers, "0")).toBeUndefined();
+    expect(inputToPatch(FIELD_DEFS.travellers, "4")).toEqual({ travellers: 4 });
   });
 
   it("deep merges patches", () => {

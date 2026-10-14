@@ -4,18 +4,17 @@ import { budgetOf, descriptionCapacity, locationCapacity } from "./budget";
 import { leadAndBody } from "./text";
 import type {
   BudgetLine,
+  DayPlan,
   DesignSpec,
   Expose,
   ExposeFile,
-  Guest,
-  Inquiry,
   LocationCategory,
   LocationResult,
+  PackItem,
+  Phrase,
   Profile,
   RegionConfig,
-  ScheduleItem,
   Style,
-  TimelineItem,
 } from "../types";
 import { formatCurrency, formatDistance, formatNumber } from "../format";
 import { regionConfigFor } from "../demo/regions";
@@ -23,7 +22,6 @@ import { isFilled } from "./fields";
 import { exposeTranslator, optionLabel, type Tx } from "./strings";
 import { designColors } from "./design";
 import { FALLBACK_DESIGN } from "./fallback-design";
-import { guestCounts, seatingPlan, type GuestCounts, type Table } from "./seating";
 
 export interface Fact {
   key: string;
@@ -40,7 +38,7 @@ export interface Brand {
   address: string | null;
   imprint: string | null;
   logoUrl: string | null;
-  /** Logo of the page footers: this packet's own one, else the profile logo. */
+  /** Logo of the page footers: this guide's own one, else the profile logo. */
   footerLogoUrl: string | null;
   photoUrl: string | null;
 }
@@ -52,30 +50,48 @@ export interface LocationGroup {
 }
 
 export interface BudgetRow extends BudgetLine {
-  /** The share in money, when the packet has a total budget. */
+  /** The share in money, when the guide has a total budget. */
   amount: string | null;
+}
+
+export interface Place {
+  name: string;
+  day: number | null;
+  note: string | null;
+  /** Google Maps search for the place at the destination (clickable in the PDF). */
+  url: string;
+}
+
+export interface DayPage {
+  no: number;
+  title: string;
+  /** "Monday, 10 May", or "" without a start date. */
+  dateLine: string;
+  /** One stop per line, split into a time ("09:00", "Lunch") and what to do. */
+  stops: { time: string | null; text: string }[];
+  tip: string | null;
+  places: Place[];
 }
 
 export type PageSpec =
   | { kind: "cover" }
-  /* at a glance: date, times, venue, guests, budget, vibe */
+  /* at a glance: dates, days, travellers, budget, where they stay, bookings */
   | { kind: "facts" }
   /* the introduction */
   | { kind: "description"; text: string; part: number; parts: number }
-  /* planning checklist with the key dates: range [from, to) of model.timeline */
-  | { kind: "timeline"; range: [number, number] }
+  /* day plans: range [from, to) of model.days (short days share a page) */
+  | { kind: "day"; range: [number, number] }
   | { kind: "budget" }
-  /* run-of-show on the day: range [from, to) of model.schedule */
-  | { kind: "schedule"; range: [number, number] }
-  | { kind: "gallery"; files: ExposeFile[]; part: number }
-  /* venue floor plan (e.g. for the seating) */
-  | { kind: "floorplan"; file: ExposeFile; part: number }
-  /* the venue and what is around it; `part` > 0 is a continuation page with text only */
+  /* where they stay and what is around it; `part` > 0 is a continuation page with text only */
   | { kind: "location"; text?: string | null; part?: number }
-  /* vendors wished for / booked, and the inquiry e-mails: range [from, to) of model.inquiries */
-  | { kind: "vendors"; range: [number, number]; part: number }
-  /* seating chart: range [from, to) of model.tables */
-  | { kind: "seating"; range: [number, number]; part: number }
+  /* every place of the plan with its map link: range [from, to) of model.places */
+  | { kind: "places"; range: [number, number] }
+  | { kind: "phrases" }
+  | { kind: "safety" }
+  /* packing list: range [from, to) of model.packing */
+  | { kind: "packing"; range: [number, number] }
+  | { kind: "gallery"; files: ExposeFile[]; part: number }
+  | { kind: "floorplan"; file: ExposeFile; part: number }
   | { kind: "contact" }
   /* rhythm pages (generated designs only) */
   | { kind: "statement"; text: string }
@@ -88,7 +104,7 @@ export interface ExposeModel {
   tx: Tx;
   style: Style;
   layout: Style["layout"];
-  /** The packet's design (generated; packets without one get the fallback design). */
+  /** The guide's design (generated; guides without one get the fallback design). */
   design: DesignSpec;
   colors: {
     primary: string;
@@ -100,37 +116,32 @@ export interface ExposeModel {
     onSecondary: string;
   };
   title: string;
-  /** "Wedding planning" etc. (the cover's and pages' eyebrow). */
+  /** "Travel guide" (the cover's and pages' eyebrow). */
   bookLabel: string;
-  typeLabel: string | null;
-  /** The day, written out ("Saturday, 12 June 2027"); the raw value when it is not an ISO date. */
+  destination: string | null;
+  /** "10–14 May 2027", or "5 days" without a start date. */
   dateLine: string | null;
-  timeLine: string | null;
-  venueLine: string | null;
   addressLine: string | null;
   cityLine: string | null;
   hideAddress: boolean;
-  /** At-a-glance list (venue, hosts, vibe...). */
+  /** At-a-glance list (destination, style, pace, stay...). */
   facts: Fact[];
-  /** Big figures: date, guests, budget. */
+  /** Big figures: start, days, travellers, budget. */
   stats: Fact[];
-  vibe: string | null;
+  interests: string | null;
   coverUrl: string | null;
   /** All photo urls (cover first), used by header bands of generated designs. */
   photoUrls: string[];
   keyDates: { date: string; label: string }[];
-  timeline: TimelineItem[];
-  schedule: ScheduleItem[];
+  days: DayPage[];
+  places: Place[];
+  phrases: Phrase[];
+  safety: string[];
+  packing: PackItem[];
   budget: BudgetRow[];
   budgetTotal: string | null;
-  vendors: { category: string; name: string | null; note: string | null; booked: boolean }[];
-  inquiries: Inquiry[];
-  guests: Guest[];
-  counts: GuestCounts;
-  tables: Table[];
   welcomeText: string | null;
   locationText: string | null;
-  /** The organiser's note on the last page (null = the standard sentence). */
   contactText: string | null;
   location: LocationResult | null;
   locationGroups: LocationGroup[];
@@ -211,27 +222,8 @@ function paginate(text: string, design: DesignSpec, hasPhoto: boolean): string[]
 }
 
 const GALLERY_PER_PAGE = 4;
-const TIMELINE_PER_PAGE = 16;
-const SCHEDULE_PER_PAGE = 18;
-const TABLES_PER_PAGE = 12;
-
-/** Inquiry e-mails per page: about two long ones, or three short ones. */
-function splitInquiries(items: Inquiry[], first: number): [number, number][] {
-  const out: [number, number][] = [];
-  let from = 0;
-  let chars = first;
-  items.forEach((x, i) => {
-    const size = 160 + x.subject.length + x.body.length;
-    if (i > from && chars + size > 2000) {
-      out.push([from, i]);
-      from = i;
-      chars = 0;
-    }
-    chars += size;
-  });
-  if (from < items.length) out.push([from, items.length]);
-  return out;
-}
+const PLACES_PER_PAGE = 14;
+const PACKING_PER_PAGE = 48;
 
 function chunks(n: number, per: number): [number, number][] {
   const out: [number, number][] = [];
@@ -239,20 +231,70 @@ function chunks(n: number, per: number): [number, number][] {
   return out;
 }
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** Day plans per page: a long day gets a page of its own, two short ones share one. */
+function splitDays(days: DayPage[]): [number, number][] {
+  const size = (d: DayPage) => d.stops.reduce((n, s) => n + 40 + s.text.length, 0) + (d.tip?.length ?? 0) + 120;
+  const out: [number, number][] = [];
+  let i = 0;
+  while (i < days.length) {
+    if (i + 1 < days.length && size(days[i]) + size(days[i + 1]) < 900) {
+      out.push([i, i + 2]);
+      i += 2;
+    } else {
+      out.push([i, i + 1]);
+      i += 1;
+    }
+  }
+  return out;
+}
 
-/** "Saturday, 12 June 2027" in the packet's language (dates are calendar days: no time-zone shift). */
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const intlTag = (lang: string, region?: string) => (lang === "en" ? (region === "US" ? "en-US" : "en-GB") : lang === "es" ? "es-ES" : "de-DE");
+const day = (iso: string) => new Date(`${iso}T00:00:00Z`);
+
+/** "Saturday, 12 June 2027" in the guide's language (calendar days: no time-zone shift). */
 export function longDate(value: string, lang: string, region?: string): string {
   if (!ISO_DATE.test(value)) return value;
-  const tag = lang === "en" ? (region === "US" ? "en-US" : "en-GB") : lang === "es" ? "es-ES" : "de-DE";
-  return new Intl.DateTimeFormat(tag, { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
+  return new Intl.DateTimeFormat(intlTag(lang, region), { dateStyle: "full", timeZone: "UTC" }).format(day(value));
 }
 
 /** "12 Jun 2027" for list entries. */
 export function shortDate(value: string, lang: string, region?: string): string {
   if (!ISO_DATE.test(value)) return value;
-  const tag = lang === "en" ? (region === "US" ? "en-US" : "en-GB") : lang === "es" ? "es-ES" : "de-DE";
-  return new Intl.DateTimeFormat(tag, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
+  return new Intl.DateTimeFormat(intlTag(lang, region), { dateStyle: "medium", timeZone: "UTC" }).format(day(value));
+}
+
+/** "10 May" for the start figure (the year is in the date range). */
+export function dayMonth(value: string, lang: string, region?: string): string {
+  if (!ISO_DATE.test(value)) return value;
+  return new Intl.DateTimeFormat(intlTag(lang, region), { day: "numeric", month: "short", timeZone: "UTC" }).format(day(value));
+}
+
+/** "10–14 May 2027" for the trip. */
+export function dateRange(start: string, days: number, lang: string, region?: string): string {
+  if (!ISO_DATE.test(start)) return start;
+  const end = new Date(day(start).getTime() + (Math.max(1, days) - 1) * 86_400_000);
+  const f = new Intl.DateTimeFormat(intlTag(lang, region), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  if (days <= 1) return f.format(day(start));
+  // Node and browsers ship different ICU data that space the dash differently: one spelling, so the server render
+  // and hydration agree ("10–14 May 2027", "10 May – 2 June 2027")
+  return f
+    .formatRange(day(start), end)
+    .replace(/[\u2009\u202f\u00a0]/g, " ")
+    .replace(/\s*[–-]\s*/g, (_, i: number, all: string) => {
+      const left = all.slice(0, i).split(" ").pop() ?? "";
+      return /^\d{1,2}\.?$/.test(left) && /^\s*[–-]\s*\d/.test(all.slice(i)) ? "–" : " – ";
+    });
+}
+
+/** A stop line: "09:00 Castle" or "Lunch: market hall" -> time and text. */
+export function splitStop(line: string): { time: string | null; text: string } {
+  const m = line.match(/^\s*(\d{1,2}[:.]\d{2}|[^\d\s:][^:]{0,14}):\s*(.+)$/) ?? line.match(/^\s*(\d{1,2}[:.]\d{2})\s+(.+)$/);
+  return m ? { time: m[1].trim(), text: m[2].trim() } : { time: null, text: line.trim() };
+}
+
+export function mapUrl(place: string, destination: string | null): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([place, destination].filter(Boolean).join(", "))}`;
 }
 
 export interface BuildOptions {
@@ -271,43 +313,38 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const clean = (v: string | null | undefined) => v?.trim() || null;
   const regionTag = variant === "US" ? "US" : expose.region;
 
-  /* ---- address and venue */
+  /* ---- address (the base) */
   const a = d.address ?? {};
   const street = [a.street, a.number].filter(Boolean).join(" ");
   const cityPart = [a.zip, a.city].filter(Boolean).join(" ");
   const hideAddress = expose.hide_address;
   const addressLine = hideAddress ? null : [street, cityPart].filter(Boolean).join(", ") || null;
   const cityLine = hideAddress ? (a.city ?? null) : cityPart || null;
-  const venueLine = [clean(d.venue_name), a.city].filter(Boolean).join(", ") || null;
+  const destination = clean(d.destination) ?? a.city ?? null;
 
-  /* ---- the day, people, money */
-  const date = clean(d.date);
-  const dateLine = date ? longDate(date, lang, regionTag) : null;
-  const start = clean(d.start_time);
-  const end = clean(d.end_time);
-  const timeLine = start ? (end ? tx("misc.time_range", { from: start, until: end }) : tx("misc.time_from", { time: start })) : null;
+  /* ---- dates, people, money */
+  const start = clean(d.start_date);
+  const dayCount = typeof d.days === "number" ? d.days : null;
+  const dateLine = start ? dateRange(start, dayCount ?? 1, lang, regionTag) : dayCount ? tx("misc.days", { n: dayCount }) : null;
   const currency = d.currency ?? (expose.region === "GB" ? "GBP" : expose.region === "US" ? "USD" : "EUR");
   const money = (v: number) => formatCurrency(v, currency, lang, fmt, { maximumFractionDigits: 0 });
   const total = typeof d.budget === "number" && d.budget > 0 ? d.budget : null;
-
-  const guests = expose.guest_list ?? [];
-  const counts = guestCounts(guests);
   const stats: Fact[] = [];
-  if (date) stats.push({ key: "date", label: tx("labels.date"), value: shortDate(date, lang, regionTag) });
-  if (typeof d.guests === "number") stats.push({ key: "guests", label: tx("labels.guests"), value: formatNumber(d.guests, lang, fmt, 0) });
+  if (start) stats.push({ key: "start", label: tx("labels.start"), value: dayMonth(start, lang, regionTag) });
+  if (dayCount) stats.push({ key: "days", label: tx("labels.days"), value: formatNumber(dayCount, lang, fmt, 0) });
+  if (typeof d.travellers === "number") stats.push({ key: "travellers", label: tx("labels.travellers"), value: formatNumber(d.travellers, lang, fmt, 0) });
   if (total) stats.push({ key: "budget", label: tx("labels.budget"), value: money(total) });
 
   const facts: Fact[] = [];
   const add = (key: string, value: string | null | undefined | false) => {
     if (value) facts.push({ key, label: tx(`labels.${key}`), value });
   };
-  add("event_type", d.event_type ? optionLabel(tx, "eventTypes", d.event_type) : null);
-  add("hosts", clean(d.hosts));
-  add("day", dateLine);
-  add("time", timeLine);
-  add("venue", clean(d.venue_name));
+  add("destination", destination);
+  add("dates", start ? dateLine : null);
+  add("style", d.style ? optionLabel(tx, "styles", d.style) : null);
+  add("pace", d.pace ? optionLabel(tx, "paces", d.pace) : null);
+  add("stay", clean(d.stay_name));
   add("address", addressLine ?? cityLine);
-  if (guests.length) add("rsvp", tx("misc.rsvp_counts", { yes: counts.yes, pending: counts.pending, no: counts.no }));
 
   /* ---- files */
   const files = [...expose.files].sort((x, y) => x.position - y.position);
@@ -316,22 +353,31 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const galleryPhotos = photos.filter((f) => f.id !== cover?.id);
   const floorplans = files.filter((f) => f.kind === "floorplan");
 
-  /* ---- plan */
+  /* ---- the plan */
   const keyDates = (d.key_dates ?? [])
     .filter((k) => k.label?.trim())
     .map((k) => ({ date: k.date ? shortDate(k.date, lang, regionTag) : "", label: k.label.trim(), sort: k.date || "~" }))
     .sort((x, y) => x.sort.localeCompare(y.sort))
     .map(({ date: kd, label }) => ({ date: kd, label }));
-  const timeline = (d.timeline ?? []).filter((t) => t.task?.trim());
-  const schedule = (d.schedule ?? []).filter((t) => t.item?.trim());
+  const places: Place[] = (d.places ?? [])
+    .filter((p) => p.name?.trim())
+    .map((p) => ({ name: p.name.trim(), day: p.day ?? null, note: clean(p.note), url: mapUrl(p.name.trim(), destination) }));
+  const days: DayPage[] = (d.day_plans ?? [])
+    .filter((x: DayPlan) => x.plan?.trim() || x.title?.trim())
+    .map((x, i) => ({
+      no: i + 1,
+      title: x.title.trim(),
+      dateLine: x.date ? longDate(x.date, lang, regionTag) : "",
+      stops: x.plan.split(/\n+/).map((l) => l.trim()).filter(Boolean).map(splitStop),
+      tip: clean(x.tip),
+      places: places.filter((p) => p.day === i + 1),
+    }));
+  const phrases = (d.phrases ?? []).filter((p) => p.phrase?.trim());
+  const safety = (d.safety ?? []).map((x) => x.trim()).filter(Boolean);
+  const packing = (d.packing ?? []).filter((p) => p.item?.trim());
   const budget: BudgetRow[] = (d.budget_split ?? [])
-    .filter((b) => b.category?.trim() && b.percent > 0)
+    .filter((b: BudgetLine) => b.category?.trim() && b.percent > 0)
     .map((b) => ({ ...b, amount: total ? money((total * b.percent) / 100) : null }));
-  const vendors = (d.vendors ?? [])
-    .filter((v) => v.name?.trim() || v.note?.trim())
-    .map((v) => ({ category: optionLabel(tx, "vendorCategories", v.category), name: clean(v.name), note: clean(v.note), booked: v.booked }));
-  const inquiries = (d.inquiries ?? []).filter((x) => x.body?.trim());
-  const tables = seatingPlan(guests, d.table_size, d.guests);
 
   /* ---- location */
   const locationGroups: LocationGroup[] = (expose.location?.categories ?? [])
@@ -345,7 +391,7 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
         .map((i) => ({ name: i.name, distance: formatDistance(i.distance_m, lang), distance_m: i.distance_m })),
     }));
 
-  /* ---- brand (the organiser) */
+  /* ---- brand (who made the guide) */
   const b = opts.brand ?? {};
   const brand: Brand = {
     company: b.company ?? null,
@@ -377,23 +423,18 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     const parts = paginate(welcomeText, design, photoUrls.length > 0);
     parts.forEach((text, i) => pages.push({ kind: "description", text, part: i, parts: parts.length }));
   }
-  if (stats.length > 0 || facts.length > 0) pages.push({ kind: "facts" });
-  if (timeline.length || keyDates.length) {
-    // the key dates sit above the first page of the checklist
-    const first = Math.max(4, TIMELINE_PER_PAGE - Math.ceil(keyDates.length / 2) - (keyDates.length ? 2 : 0));
-    pages.push({ kind: "timeline", range: [0, Math.min(timeline.length, first)] });
-    for (const r of chunks(Math.max(0, timeline.length - first), TIMELINE_PER_PAGE)) pages.push({ kind: "timeline", range: [r[0] + first, r[1] + first] });
+  if (stats.length > 0 || facts.length > 0 || keyDates.length > 0) pages.push({ kind: "facts" });
+  if (rhythm === "editorial" && days.length && photoUrls.length > 0) {
+    pages.push({ kind: "opener", title: tx("sections.days"), number: "01", url: photoUrls[Math.min(2, photoUrls.length - 1)] ?? null, text: dateLine });
   }
-  if (budget.length || total) pages.push({ kind: "budget" });
+  splitDays(days).forEach((range, i) => {
+    pages.push({ kind: "day", range });
+    // a full-bleed photo between the days of a paced or editorial guide
+    if (rhythm !== "dense" && i === 1 && photoUrls.length >= 3) pages.push({ kind: "photo", url: photoUrls[1], caption: destination });
+  });
   if (rhythm === "paced" && statementText) pages.push({ kind: "statement", text: statementText });
-  for (const range of chunks(schedule.length, SCHEDULE_PER_PAGE)) pages.push({ kind: "schedule", range });
-  if (rhythm !== "dense" && photoUrls.length >= 3) pages.push({ kind: "photo", url: photoUrls[1], caption: venueLine });
-  if (rhythm === "editorial" && (expose.location || locationText) && photoUrls.length > 0) {
-    pages.push({ kind: "opener", title: tx("sections.location"), number: "01", url: photoUrls[photoUrls.length - 1] ?? null, text: venueLine });
-  }
   if (expose.location || locationText) {
     if (locationText) {
-      // a long text about the surroundings continues on text-only pages instead of running off the page
       const cap = locationCapacity(design, !!expose.location, locationText.length, locationGroups.map((g) => g.items.length));
       const head = cap.first >= locationText.length ? [locationText] : splitText(locationText, Math.max(200, cap.first));
       const first = cap.first < 200 && head.length > 1 ? null : head[0];
@@ -402,12 +443,11 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
       if (tail) splitText(tail, cap.rest).forEach((text, i) => pages.push({ kind: "location", text, part: i + 1 }));
     } else pages.push({ kind: "location" });
   }
-  if (vendors.length || inquiries.length) {
-    const ranges = splitInquiries(inquiries, vendors.length * 90);
-    if (!ranges.length) pages.push({ kind: "vendors", range: [0, 0], part: 0 });
-    ranges.forEach((range, i) => pages.push({ kind: "vendors", range, part: i }));
-  }
-  chunks(tables.length, TABLES_PER_PAGE).forEach((range, i) => pages.push({ kind: "seating", range, part: i }));
+  for (const range of chunks(places.length, PLACES_PER_PAGE)) pages.push({ kind: "places", range });
+  if (phrases.length) pages.push({ kind: "phrases" });
+  if (safety.length) pages.push({ kind: "safety" });
+  for (const range of chunks(packing.length, PACKING_PER_PAGE)) pages.push({ kind: "packing", range });
+  if (budget.length || total) pages.push({ kind: "budget" });
   for (let i = 0; i < galleryPhotos.length; i += GALLERY_PER_PAGE) {
     pages.push({ kind: "gallery", files: galleryPhotos.slice(i, i + GALLERY_PER_PAGE), part: i / GALLERY_PER_PAGE });
   }
@@ -423,29 +463,25 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     design,
     colors,
     title,
-    bookLabel: d.event_type ? tx(`misc.book.${d.event_type}`) : tx("misc.book.other"),
-    typeLabel: d.event_type ? optionLabel(tx, "eventTypes", d.event_type) : null,
+    bookLabel: tx("misc.travel_guide"),
+    destination,
     dateLine,
-    timeLine,
-    venueLine,
     addressLine,
     cityLine,
     hideAddress,
     facts,
     stats,
-    vibe: clean(d.vibe),
+    interests: clean(d.interests),
     coverUrl: cover?.url ?? null,
     photoUrls,
     keyDates,
-    timeline,
-    schedule,
+    days,
+    places,
+    phrases,
+    safety,
+    packing,
     budget,
     budgetTotal: total ? money(total) : null,
-    vendors,
-    inquiries,
-    guests,
-    counts,
-    tables,
     welcomeText,
     locationText,
     contactText,

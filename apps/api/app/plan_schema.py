@@ -1,5 +1,7 @@
-"""What the AI model fills when it plans an event (services/plan.py): plain required strings and lists, which every
-structured-output API accepts. `apply` turns the answer into the stored plan (app/schemas.py ExposeData)."""
+"""What the AI model fills when it plans a trip (services/plan.py): plain required strings and lists, which every
+structured-output API accepts. `to_values` turns the answer into the stored plan (app/schemas.py ExposeData)."""
+from datetime import date, timedelta
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -7,15 +9,27 @@ class _Draft(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class TimelineDraft(_Draft):
-    when: str
-    task: str
+class DayDraft(_Draft):
+    title: str
+    plan: str  # one stop per line
+    tip: str
 
 
-class ScheduleDraft(_Draft):
-    time: str
+class PlaceDraft(_Draft):
+    name: str
+    day: int
+    note: str
+
+
+class PhraseDraft(_Draft):
+    phrase: str
+    translation: str
+    pronunciation: str
+
+
+class PackDraft(_Draft):
     item: str
-    who: str
+    category: str
 
 
 class BudgetDraft(_Draft):
@@ -24,33 +38,39 @@ class BudgetDraft(_Draft):
     note: str
 
 
-class InquiryDraft(_Draft):
-    category: str
-    subject: str
-    body: str
-
-
 class PlanDraft(_Draft):
-    timeline: list[TimelineDraft]
-    schedule: list[ScheduleDraft]
+    days: list[DayDraft]
+    places: list[PlaceDraft]
+    phrases: list[PhraseDraft]
+    safety: list[str]
+    packing: list[PackDraft]
     budget_split: list[BudgetDraft]
-    inquiries: list[InquiryDraft]
 
-    def to_values(self) -> dict:
-        """The plan as data values, cut to the storage limits. Budget shares are scaled to add up to 100 %."""
+    def to_values(self, start: str | None, day_count: int | None) -> dict:
+        """The plan as data values, cut to the storage limits. Days get their dates from the start date; budget
+        shares are scaled to add up to 100 %."""
         def t(v: str, n: int) -> str:
             return v.strip()[:n]
 
+        try:
+            first = date.fromisoformat(start) if start else None
+        except ValueError:
+            first = None
+        days = [d for d in self.days if d.plan.strip()][: day_count or 60]
         lines = [b for b in self.budget_split if b.category.strip() and b.percent > 0][:16]
         total = sum(b.percent for b in lines) or 1
-        budget = [{"category": t(b.category, 80), "percent": round(b.percent * 100 / total, 1),
-                   "note": t(b.note, 300) or None} for b in lines]
         return {
-            "timeline": [{"when": t(x.when, 60), "task": t(x.task, 300), "done": False}
-                         for x in self.timeline if x.task.strip()][:60],
-            "schedule": [{"time": t(x.time, 32), "item": t(x.item, 300), "who": t(x.who, 120) or None}
-                         for x in self.schedule if x.item.strip()][:60],
-            "budget_split": budget,
-            "inquiries": [{"category": t(x.category, 40), "subject": t(x.subject, 200), "body": t(x.body, 3000)}
-                          for x in self.inquiries if x.body.strip()][:12],
+            "day_plans": [{"title": t(d.title, 120), "plan": t(d.plan, 2000), "tip": t(d.tip, 400) or None,
+                           "date": (first + timedelta(days=i)).isoformat() if first else ""}
+                          for i, d in enumerate(days)],
+            "places": [{"name": t(p.name, 120), "day": p.day if 1 <= p.day <= len(days) else None,
+                        "note": t(p.note, 300) or None} for p in self.places if p.name.strip()][:80],
+            "phrases": [{"phrase": t(p.phrase, 200), "translation": t(p.translation, 200),
+                         "pronunciation": t(p.pronunciation, 200) or None}
+                        for p in self.phrases if p.phrase.strip()][:40],
+            "safety": [t(s, 300) for s in self.safety if s.strip()][:20],
+            "packing": [{"item": t(p.item, 120), "category": t(p.category, 40), "packed": False}
+                        for p in self.packing if p.item.strip()][:80],
+            "budget_split": [{"category": t(b.category, 80), "percent": round(b.percent * 100 / total, 1),
+                              "note": t(b.note, 300) or None} for b in lines],
         }

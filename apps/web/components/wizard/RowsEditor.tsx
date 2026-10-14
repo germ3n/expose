@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
- * An editable list of rows of a packet (key dates, vendors, timeline, run-of-show, budget, inquiries): each row is
+ * An editable list of rows of a guide (bookings, places, phrases, packing, budget): each row is
  * rendered by `row`, and can be moved and removed; `blank` is what "Add" appends. Saving is the caller's (it writes
  * the whole list into the draft, which autosaves).
  */

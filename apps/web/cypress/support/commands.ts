@@ -4,20 +4,21 @@ import en from "../../messages/en.json";
 export const t = en;
 export const PASSWORD = "e2e-password-1";
 
-/** A complete planning packet: everything the rule set requires before it can be downloaded, plus the usual extras. */
+/** A complete travel guide: everything the rule set requires before it can be downloaded, plus the usual extras. */
 export const PROPERTY = {
-  title: "Wedding of Anna & Ben",
-  event_type: "wedding",
-  hosts: "Anna & Ben",
-  date: "2027-06-12",
-  start_time: "14:00",
-  guests: 80,
-  budget: 25000,
+  title: "Five days in Lisbon",
+  destination: "Lisbon",
+  start_date: "2027-05-10",
+  days: 5,
+  travellers: 2,
+  style: "culture",
+  pace: "relaxed",
+  interests: "Architecture, food markets, viewpoints",
+  budget: 2500,
   currency: "EUR",
-  venue_name: "Gut Lindenhof",
-  address: { street: "Lindenweg", number: "3", zip: "14469", city: "Potsdam" },
-  key_dates: [{ date: "2027-03-01", label: "RSVP deadline" }],
-  vendors: [{ category: "photo", name: "", note: "Documentary style", booked: false }],
+  stay_name: "Casa do Rio",
+  address: { street: "Rua dos Remédios", number: "12", zip: "1100-441", city: "Lisbon", country: "PT" },
+  key_dates: [{ date: "2027-05-10", label: "Flight TP 553, 10:15" }],
 };
 
 /** Repeats a request until its answer satisfies `ok` (for state that settles in the background). */

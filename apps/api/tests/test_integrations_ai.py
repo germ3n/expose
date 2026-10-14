@@ -36,10 +36,9 @@ def _blank(model) -> dict:
 
 _WIRE = _wire_model(ExtractedData)
 _WIRE_ANSWER = {
-    **_blank(_WIRE), "title": "Sommerfest", "guests": "80", "budget": "12000.50", "date": "2027-06-12",
-    "start_time": "lunchtime", "inferred_fields": ["guests"],
-    "key_dates": [{"date": "2027-03-01", "label": "RSVP"}],
-    "vendors": [{"category": "music", "name": "", "note": "Jazz trio"}],
+    **_blank(_WIRE), "title": "Lissabon", "days": "5", "travellers": "two", "start_date": "2027-05-10",
+    "stay_name": "Casa do Rio", "inferred_fields": ["days"],
+    "key_dates": [{"date": "2027-05-10", "label": "Flight 10:15"}],
     "address": {**_blank(_WIRE.model_fields["address"].annotation), "city": "Berlin"},
 }
 
@@ -76,11 +75,10 @@ def test_anthropic_client_request_shape():
     c = AnthropicAiClient("sk-ant-x", "m-extract", "m-text")
     c.client = SimpleNamespace(messages=_Messages())
     out = c.extract(system="sys", text="doc", images=[b"\x89PNG"])
-    assert out.title == "Sommerfest" and out.guests == 80 and out.budget == 12000.5 and out.date == "2027-06-12"
-    assert out.start_time == "lunchtime"  # free text stays text
-    assert out.vibe is None and out.address.city == "Berlin" and out.address.street is None
-    assert out.key_dates[0].label == "RSVP" and out.inferred_fields == ["guests"]
-    assert out.vendors[0].category == "music" and out.vendors[0].name is None
+    assert out.title == "Lissabon" and out.days == 5 and out.start_date == "2027-05-10"
+    assert out.travellers is None  # not a number: dropped instead of failing the whole extraction
+    assert out.stay_name == "Casa do Rio" and out.address.city == "Berlin" and out.address.street is None
+    assert out.key_dates[0].label == "Flight 10:15" and out.inferred_fields == ["days"]
     call = c.client.messages.calls[0]
     assert call["model"] == "m-extract" and call["system"].startswith("sys\n\n") and call["output_format"] is _WIRE
     blocks = call["messages"][0]["content"]
@@ -119,16 +117,13 @@ def test_short_texts_use_their_own_model_and_fall_back_to_the_text_model():
 
 
 def test_invalid_extracted_values_are_dropped_one_by_one():
-    """One bad value (a too long vendor note, an impossible guest count) must not cost the whole import."""
-    from app.extraction_schema import ExtractedVendor
+    """One bad value (a too long booking label, an impossible number of days) must not cost the whole import."""
+    from app.extraction_schema import ExtractedKeyDate
     from app.services.extraction import extracted_to_flat
 
-    x = ExtractedData(
-        title="Sommerfest", guests=50000, event_type="Gala", currency="yen",
-        vendors=[ExtractedVendor(category="music", note="x" * 900), ExtractedVendor(category="Flowers", note="Peonies")],
-    )
+    x = ExtractedData(title="Lissabon", days=500, travellers=2,
+                      key_dates=[ExtractedKeyDate(date="2027-05-10", label="x" * 900),
+                                 ExtractedKeyDate(date="2027-05-15", label="Flight back")])
     flat, _ = extracted_to_flat(x, "DE")
-    assert flat["title"] == "Sommerfest" and "guests" not in flat and "currency" not in flat
-    assert flat["event_type"] == "other"
-    assert flat["vendors"] == [{"category": "music", "name": "", "booked": False},  # only the too long note goes
-                               {"category": "flowers", "name": "", "note": "Peonies", "booked": False}]
+    assert flat["title"] == "Lissabon" and "days" not in flat and flat["travellers"] == 2
+    assert flat["key_dates"] == [{"date": "2027-05-10", "label": ""}, {"date": "2027-05-15", "label": "Flight back"}]

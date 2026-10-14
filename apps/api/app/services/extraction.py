@@ -1,5 +1,5 @@
-"""Event brief PDF upload (notes, a venue offer...) -> text extraction -> structured output -> merge with field
-sources."""
+"""Booking PDF upload (flight, hotel, an itinerary or notes) -> text extraction -> structured output -> merge with
+field sources."""
 import hashlib
 import io
 import logging
@@ -138,32 +138,12 @@ def _drop(raw: dict, loc: tuple) -> bool:
     return False
 
 
-_TYPES = {"wedding", "birthday", "anniversary", "corporate", "conference", "party", "other"}
-_VENDORS = {"venue", "catering", "photo", "video", "music", "flowers", "cake", "attire", "beauty", "decor",
-            "transport", "stationery", "rentals", "officiant", "lodging", "other"}
-
-
 def extracted_to_flat(x: ExtractedData, region: str) -> tuple[dict, set[str]]:
     """Converts the model output to validated flat dotted values. Invalid fields are dropped, not stored."""
     regions.get_region(region)
-    raw = x.model_dump(exclude={"inferred_fields", "vendors", "key_dates"}, exclude_none=True)
-    if x.vendors:
-        raw["vendors"] = [
-            {"category": c if (c := (v.category or "").strip().lower()) in _VENDORS else "other",
-             "name": (v.name or "").strip(), "note": v.note or None, "booked": False}
-            for v in x.vendors if (v.name or v.note or "").strip()
-        ][:30]
+    raw = x.model_dump(exclude={"inferred_fields", "key_dates"}, exclude_none=True)
     if x.key_dates:
         raw["key_dates"] = [{"date": k.date.strip(), "label": k.label.strip()} for k in x.key_dates if k.label.strip()][:20]
-    if isinstance(raw.get("event_type"), str):
-        et = raw["event_type"].strip().lower()
-        raw["event_type"] = et if et in _TYPES else "other"
-    if isinstance(raw.get("currency"), str):
-        cur = raw["currency"].strip().upper()
-        if cur in {"EUR", "GBP", "USD", "CHF"}:
-            raw["currency"] = cur
-        else:
-            raw.pop("currency")
     for _ in range(40):  # drop offending fields one by one
         try:
             ExposeData.model_validate(raw)

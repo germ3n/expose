@@ -20,10 +20,10 @@ import { MapPanel } from "./MapPanel";
 import { StepSection } from "./StepSection";
 import { StepImages } from "./StepImages";
 
-const ADDRESS = [F.venue_name, F.street, F.number, F.zip, F.city, F.country];
+const ADDRESS = [F.stay_name, F.street, F.number, F.zip, F.city, F.country];
 const MAX_ANALYSES = 2;
 
-/** Step 2, the venue: name and address, places nearby (max. 2 searches per packet), map, and photos or a moodboard. */
+/** Step 2, the base: where the travellers stay, places nearby (max. 2 searches per guide), map, and photos. */
 export function StepLocation() {
   const t = useTranslations("wizard.location");
   const errMsg = useErrorMessage();

@@ -23,12 +23,13 @@ import { useFieldErrorMessage } from "@/lib/queries";
 import { useExposeStrings } from "@/lib/use-expose-strings";
 import { optionLabel } from "@/lib/expose/strings";
 import { COUNTRIES } from "@/lib/expose/units";
-import { CURRENCIES, EVENT_TYPES } from "@/lib/types";
+import { CURRENCIES, PACES, TRAVEL_STYLES } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { FieldWithSourceBadge } from "./FieldWithSourceBadge";
 
 const OPTION_CODES: Record<string, readonly string[]> = {
-  eventTypes: EVENT_TYPES,
+  styles: TRAVEL_STYLES,
+  paces: PACES,
   countries: COUNTRIES,
   currencies: CURRENCIES,
 };
@@ -38,7 +39,7 @@ const TIME = /^\d{2}:\d{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
- * A group of event fields bound to the wizard draft (react-hook-form + zod).
+ * A group of trip fields bound to the wizard draft (react-hook-form + zod).
  * Every valid change updates the live preview immediately and is auto-saved.
  */
 export function DataFieldGroup({

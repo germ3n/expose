@@ -10,9 +10,9 @@ export function pickPhoto(model: ExposeModel, offset: number): string | null {
   return model.photoUrls[1 + (Math.abs(offset) % (n - 1))];
 }
 
-const CHAPTERS = ["description", "facts", "timeline", "budget", "schedule", "location", "vendors", "seating", "gallery", "floorplan"];
+const CHAPTERS = ["description", "facts", "day", "places", "budget", "location", "phrases", "safety", "packing", "gallery", "floorplan"];
 
-/** Chapter number ("01", "02", ...) of the first page of each chapter (introduction, at a glance, timeline, ...). */
+/** Chapter number ("01", "02", ...) of the first page of each chapter (introduction, at a glance, day plans, ...). */
 export function chapterNumber(model: ExposeModel, pageNo: number): string | null {
   const seen = new Set<string>();
   let n = 0;
@@ -65,13 +65,11 @@ export function blocksOf(model: ExposeModel, kind: string, text?: string, compos
   const withPhoto = (blocks: string[]) => (!photo ? blocks : compose === "hero" ? ["photo", ...blocks] : [...blocks, "photo"]);
   switch (kind) {
     case "facts":
-      return withPhoto([model.stats.length ? "stats" : "", model.facts.length ? "facts" : "", model.vibe ? "vibe" : ""].filter(Boolean));
-    case "timeline":
-      return [model.keyDates.length ? "keydates" : "", "checklist"].filter(Boolean);
-    case "vendors":
-      return [model.vendors.length ? "vendors" : "", model.inquiries.length ? "inquiries" : ""].filter(Boolean);
-    case "seating":
-      return ["summary", "tables"];
+      return withPhoto([model.stats.length ? "stats" : "", model.facts.length ? "facts" : "", model.interests ? "interests" : "", model.keyDates.length ? "bookings" : ""].filter(Boolean));
+    case "places":
+      return ["places"];
+    case "phrases":
+      return ["phrases"];
     case "description":
       return withPhoto([text && leadAndBody(text).lead ? "lead" : "", "body"].filter(Boolean));
     case "location":

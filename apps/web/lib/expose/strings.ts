@@ -6,7 +6,7 @@ import enUsMessages from "@/messages/expose/en-US.json";
 import type { Locale } from "../types";
 
 /**
- * Fixed texts inside the planning packet (headings, labels, option names). They live in
+ * Fixed texts inside the travel guide (headings, labels, option names). They live in
  * messages/expose/<lang>.json and follow the PACKET's language, not the UI language.
  */
 const MESSAGES = { de: deMessages, en: enMessages, es: esMessages } as const;
@@ -30,8 +30,8 @@ function merge<T extends Record<string, unknown>>(base: T, over: Record<string, 
 }
 
 /**
- * Translator for the fixed packet texts. `variant` picks American English ("US") over the British base for
- * English packets (spelling such as colour / color, programme / program).
+ * Translator for the fixed guide texts. `variant` picks American English ("US") over the British base for
+ * English guides (spelling such as colour / color, programme / program).
  */
 export function exposeTranslator(lang: Locale, variant?: "GB" | "US"): Tx {
   const base = MESSAGES[lang] ?? MESSAGES.de;

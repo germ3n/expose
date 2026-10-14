@@ -4,8 +4,8 @@ import { Section, SectionHead } from "./Section";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-const ROWS = ["time", "cost", "plan", "budget", "seating", "location", "inquiries", "design"] as const;
-/** The usual ways to plan an event on paper: spreadsheets and notes, or a bought planner template. */
+const ROWS = ["time", "cost", "plan", "budget", "phrases", "location", "maps", "design"] as const;
+/** The usual ways to plan a trip: your own notes and bookmarks, or a printed guidebook. */
 const OTHERS = ["diy", "template"] as const;
 
 // Phone view only: each alternative's wording reduced to a symbol. "no" = you do it by hand,
@@ -16,9 +16,9 @@ const RATINGS: Record<(typeof ROWS)[number], Record<(typeof OTHERS)[number], Rat
   cost: { diy: "partly", template: "partly" },
   plan: { diy: "no", template: "partly" },
   budget: { diy: "partly", template: "partly" },
-  seating: { diy: "no", template: "partly" },
+  phrases: { diy: "no", template: "partly" },
   location: { diy: "no", template: "no" },
-  inquiries: { diy: "no", template: "no" },
+  maps: { diy: "partly", template: "no" },
   design: { diy: "partly", template: "partly" },
 };
 const RATING_ICON = { yes: Check, partly: Minus, no: X } as const;

@@ -298,38 +298,42 @@ class AddressModel(BaseModel):
     country: str | None = Field(None, max_length=64)
 
 
-EventType = Literal["wedding", "birthday", "anniversary", "corporate", "conference", "party", "other"]
-VendorCategory = Literal["venue", "catering", "photo", "video", "music", "flowers", "cake", "attire", "beauty", "decor",
-                         "transport", "stationery", "rentals", "officiant", "lodging", "other"]
+TravelStyle = Literal["budget", "comfort", "luxury", "family", "adventure", "culture", "relax"]
+Pace = Literal["relaxed", "balanced", "packed"]
 Short = Annotated[str, StringConstraints(max_length=200)]
 
 
 class KeyDate(BaseModel):
-    """A fixed date on the way to the event (save-the-date out, RSVP deadline, final numbers to the caterer)."""
+    """A booking or reminder on the way: flight out, hotel check-in, a tour, the train back."""
     date: str = Field("", max_length=32)
     label: str = Field("", max_length=200)
 
 
-class VendorPref(BaseModel):
-    """A vendor the organiser has in mind or has booked, and what they want from them. An empty row is one the
-    organiser is still filling in: stored (the editor saves as they type) but never printed."""
-    category: VendorCategory = "other"
+class DayPlan(BaseModel):
+    """One day of the trip. `plan` holds one stop per line ("09:00 Castle"); the date is set from the start date."""
+    title: str = Field("", max_length=120)
+    date: str = Field("", max_length=32)
+    plan: str = Field("", max_length=2000)
+    tip: str | None = Field(None, max_length=400)
+
+
+class TripPlace(BaseModel):
+    """A place the plan visits, with the day it belongs to: printed with a link to the map."""
     name: str = Field("", max_length=120)
-    note: str | None = Field(None, max_length=400)
-    booked: bool = False
+    day: int | None = Field(None, ge=1, le=60)
+    note: str | None = Field(None, max_length=300)
 
 
-class TimelineItem(BaseModel):
-    when: str = Field("", max_length=60)  # "12 months before", "6 weeks before", or a date
-    task: str = Field("", max_length=300)
-    done: bool = False
+class Phrase(BaseModel):
+    phrase: str = Field("", max_length=200)  # in the local language
+    translation: str = Field("", max_length=200)  # in the guide's language
+    pronunciation: str | None = Field(None, max_length=200)
 
 
-class ScheduleItem(BaseModel):
-    """One line of the run-of-show on the day."""
-    time: str = Field("", max_length=32)
-    item: str = Field("", max_length=300)
-    who: str | None = Field(None, max_length=120)  # who is responsible
+class PackItem(BaseModel):
+    item: str = Field("", max_length=120)
+    category: str = Field("", max_length=40)
+    packed: bool = False
 
 
 class BudgetLine(BaseModel):
@@ -338,100 +342,34 @@ class BudgetLine(BaseModel):
     note: str | None = Field(None, max_length=300)
 
 
-class Inquiry(BaseModel):
-    """An e-mail template for asking a vendor about availability and prices."""
-    category: str = Field("", max_length=40)
-    subject: str = Field("", max_length=200)
-    body: str = Field("", max_length=3000)
-
-
 class ExposeData(BaseModel):
-    """The planning packet of one event (stored in exposes.data). The guests live in their own table (EventGuest),
-    so the guest list and the RSVPs keep changing after the packet was downloaded."""
+    """The travel guide of one trip (stored in exposes.data)."""
     model_config = ConfigDict(populate_by_name=True)
-    title: str | None = Field(None, max_length=255)  # "Anna & Ben's wedding"
-    event_type: EventType | None = None
-    hosts: str | None = Field(None, max_length=200)  # who is celebrating / organising
-    date: str | None = Field(None, max_length=32)  # the day of the event, ISO yyyy-mm-dd from the form
-    start_time: str | None = Field(None, max_length=32)
-    end_time: str | None = Field(None, max_length=32)
-    guests: int | None = Field(None, ge=1, le=5000)  # expected guests (the guest list may not be complete yet)
+    title: str | None = Field(None, max_length=255)  # "Ten days in Portugal"
+    destination: str | None = Field(None, max_length=200)  # "Lisbon & Sintra"
+    start_date: str | None = Field(None, max_length=32)  # ISO yyyy-mm-dd from the form
+    days: int | None = Field(None, ge=1, le=60)
+    travellers: int | None = Field(None, ge=1, le=50)
+    style: TravelStyle | None = None
+    pace: Pace | None = None
+    interests: str | None = Field(None, max_length=400)  # food, architecture, beaches...
     budget: float | None = Field(None, ge=0, le=1e9)
     currency: Literal["EUR", "GBP", "USD", "CHF"] | None = None
-    vibe: str | None = Field(None, max_length=400)  # theme, style, colours, mood
-    venue_name: str | None = Field(None, max_length=200)
-    address: AddressModel | None = None  # the venue
-    table_size: int | None = Field(None, ge=2, le=30)  # seats per table for the seating chart (unset: 8)
+    stay_name: str | None = Field(None, max_length=200)  # where the travellers stay
+    address: AddressModel | None = None  # the base of the trip (accommodation, or the destination's centre)
+    # Dietary needs and mobility can be health or religious data (Art. 9 GDPR). They are only used for the plan
+    # (and sent to the AI) when the traveller gave explicit consent: `sensitive_consent`.
+    dietary: str | None = Field(None, max_length=300)
+    mobility: str | None = Field(None, max_length=300)
+    sensitive_consent: bool | None = None
     key_dates: list[KeyDate] | None = Field(None, max_length=20)
-    vendors: list[VendorPref] | None = Field(None, max_length=30)
     # written by the AI (services/plan.py), then edited by hand
-    timeline: list[TimelineItem] | None = Field(None, max_length=60)
-    schedule: list[ScheduleItem] | None = Field(None, max_length=60)
+    day_plans: list[DayPlan] | None = Field(None, max_length=60)
+    places: list[TripPlace] | None = Field(None, max_length=80)
+    phrases: list[Phrase] | None = Field(None, max_length=40)
+    safety: list[Annotated[str, StringConstraints(max_length=300)]] | None = Field(None, max_length=20)
+    packing: list[PackItem] | None = Field(None, max_length=80)
     budget_split: list[BudgetLine] | None = Field(None, max_length=16)
-    inquiries: list[Inquiry] | None = Field(None, max_length=12)
-
-
-class GuestIn(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    name: str = Field(min_length=1, max_length=120)
-    email: str | None = Field(None, max_length=254)
-    group: str | None = Field(None, max_length=80)  # family, friends, colleagues... kept together at the tables
-    plus_ones: int = Field(0, ge=0, le=5)
-    dietary: str | None = Field(None, max_length=200)
-    rsvp: Literal["pending", "yes", "no"] = "pending"
-    note: str | None = Field(None, max_length=400)
-
-
-class GuestPatch(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    name: str | None = Field(None, min_length=1, max_length=120)
-    email: str | None = Field(None, max_length=254)
-    group: str | None = Field(None, max_length=80)
-    plus_ones: int | None = Field(None, ge=0, le=5)
-    dietary: str | None = Field(None, max_length=200)
-    rsvp: Literal["pending", "yes", "no"] | None = None
-    note: str | None = Field(None, max_length=400)
-
-
-class GuestOut(GuestIn):
-    id: str
-    source: Literal["manual", "rsvp"] = "manual"
-    dietary_consent: bool = False  # the guest consented to storing their dietary needs (RSVP page)
-    updated_at: datetime
-
-
-class GuestsIn(BaseModel):
-    guests: list[GuestIn] = Field(max_length=500)
-
-
-class RsvpLinkOut(BaseModel):
-    path: str | None  # "/rsvp/<token>", or None when there is no link
-
-
-class RsvpEventOut(BaseModel):
-    """What the public RSVP page shows about the event (no guest data, no address details)."""
-    title: str | None
-    event_type: str | None
-    hosts: str | None
-    date: str | None
-    start_time: str | None
-    venue_name: str | None
-    city: str | None
-    language: Locale
-    accent: str | None = None  # the packet design's accent colour, so the page looks like the invitation
-
-
-class RsvpIn(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    name: str = Field(min_length=1, max_length=120)
-    email: str | None = Field(None, max_length=254)
-    attending: bool
-    plus_ones: int = Field(0, ge=0, le=5)
-    dietary: str | None = Field(None, max_length=200)
-    # explicit consent (Art. 9 GDPR) to store and pass on the dietary needs; required when `dietary` is given
-    dietary_consent: bool = False
-    note: str | None = Field(None, max_length=400)
-    captcha: str | None = Field(None, max_length=4096)
 
 
 class TextsModel(BaseModel):
@@ -466,13 +404,13 @@ class LocationItem(BaseModel):
 
 class LocationItemIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    category: Literal["lodging", "florists", "bakeries", "beauty", "restaurants", "transit", "parking"]
+    category: Literal["sights", "museums", "food", "cafes", "nature", "transit", "pharmacy"]
     name: str = Field(min_length=1, max_length=120)
     distance_m: int = Field(ge=0, le=50000)
 
 
 class LocationCategory(BaseModel):
-    key: Literal["lodging", "florists", "bakeries", "beauty", "restaurants", "transit", "parking"]
+    key: Literal["sights", "museums", "food", "cafes", "nature", "transit", "pharmacy"]
     items: list[LocationItem]
 
 
@@ -492,11 +430,11 @@ class ExposeSummary(BaseModel):
     created_at: datetime
     updated_at: datetime
     locked: bool
-    # Taken from the event data, so the dashboard can filter without loading every packet
-    event_type: str | None = None
-    date: str | None = None
-    city: str | None = None
-    guests: int | None = None
+    # Taken from the trip data, so the dashboard can filter without loading every guide
+    destination: str | None = None
+    travel_style: str | None = None
+    start_date: str | None = None
+    days: int | None = None
     design: DesignSpec | None = None
 
 
@@ -514,8 +452,6 @@ class ExposeOut(ExposeSummary):
     location_analyses_left: int
     can_download: bool
     # the guest list (separate from the locked packet data); e-mail addresses are left out of the render payload
-    guest_list: list[GuestOut] = []
-    rsvp_link: str | None = None  # "/rsvp/<token>" while guests can answer online (premium)
 
 
 class ExposeCreate(BaseModel):

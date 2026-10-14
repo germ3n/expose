@@ -2,7 +2,7 @@ import pytest
 
 from tests.conftest import DE_FULL, confirm_email, create_expose
 
-REQUIRED = ["title", "event_type", "date", "guests"]
+REQUIRED = ["title", "destination", "days"]
 
 
 def test_all_regions_served(client):
@@ -20,13 +20,13 @@ def test_missing_required_computed_from_region(client):
     confirm_email("a@example.com")
     e = create_expose(client)
     assert e["missing_required"] == REQUIRED
-    e = create_expose(client, {"title": "T", "date": "2027-01-01"})
-    assert e["missing_required"] == ["event_type", "guests"]
+    e = create_expose(client, {"title": "T", "days": 3})
+    assert e["missing_required"] == ["destination"]
     e = create_expose(client, DE_FULL)
     assert e["missing_required"] == []
     # clearing a field with null makes it missing again and removes its source
-    r = client.patch(f"/api/exposes/{e['id']}", json={"data": {"date": None}}).json()
-    assert r["missing_required"] == ["date"] and "date" not in r["field_sources"]
+    r = client.patch(f"/api/exposes/{e['id']}", json={"data": {"destination": None}}).json()
+    assert r["missing_required"] == ["destination"] and "destination" not in r["field_sources"]
 
 
 @pytest.mark.parametrize("region", ["US", "GB"])
@@ -37,15 +37,14 @@ def test_every_region_needs_the_same_basics(client, region):
     assert e["region"] == region and e["missing_required"] == REQUIRED
 
 
-def test_event_fields_are_validated(client):
+def test_trip_fields_are_validated(client):
     client.post("/api/auth/register", json={"email": "g@example.com", "password": "correct-horse-1", "locale": "en", "region": "GB"})
     confirm_email("g@example.com")
     e = create_expose(client)
     url = f"/api/exposes/{e['id']}"
-    assert client.patch(url, json={"data": {"guests": 0}}).status_code == 422
-    assert client.patch(url, json={"data": {"event_type": "funeral-party"}}).status_code == 422
-    assert client.patch(url, json={"data": {"budget_split": [{"category": "x", "percent": 140}]}}).status_code == 422
-    assert client.patch(url, json={"data": {"vendors": [{"category": "photo"}] * 31}}).status_code == 422
-    r = client.patch(url, json={"data": {"vendors": [{"category": "flowers", "name": "Petal & Stem", "booked": True}]}})
-    assert r.status_code == 200
-    assert r.json()["data"]["vendors"] == [{"category": "flowers", "name": "Petal & Stem", "note": None, "booked": True}]
+    assert client.patch(url, json={"data": {"days": 0}}).status_code == 422
+    assert client.patch(url, json={"data": {"days": 61}}).status_code == 422
+    assert client.patch(url, json={"data": {"style": "backpacker-deluxe"}}).status_code == 422
+    assert client.patch(url, json={"data": {"places": [{"name": "x", "day": 0}]}}).status_code == 422
+    r = client.patch(url, json={"data": {"packing": [{"item": "Passport", "category": "documents"}]}})
+    assert r.status_code == 200 and r.json()["data"]["packing"] == [{"item": "Passport", "category": "documents", "packed": False}]

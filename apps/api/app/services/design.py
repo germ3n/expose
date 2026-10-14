@@ -144,12 +144,10 @@ def fingerprint(spec: DesignSpec | dict) -> str:
 def build_brief(expose: Any, *, brand_color: str | None = None, photo_count: int = 0, has_floorplan: bool = False,
                 legacy_layout: str | None = None) -> dict:
     d = expose.data or {}
-    addr = d.get("address") or {}
     return {
-        "event_type": d.get("event_type"),
-        "guests": d.get("guests"),
-        "vibe": d.get("vibe"),
-        "city": addr.get("city"),
+        "style": d.get("style"),
+        "interests": d.get("interests"),
+        "destination": d.get("destination"),
         "language": expose.language,
         "brand_color": brand_color,
         "photo_count": photo_count,
@@ -158,33 +156,39 @@ def build_brief(expose: Any, *, brand_color: str | None = None, photo_count: int
     }
 
 
-_ELEGANT = re.compile(r"elegan|classic|formal|black.?tie|gold|candle|vintage|romant|klassisch|festlich", re.I)
-_NATURE = re.compile(r"garden|rustic|boho|forest|barn|meadow|green|sage|garten|wald|scheune|jard", re.I)
-_BOLD = re.compile(r"modern|bold|colou?rful|neon|disco|pop art|bunt|retro", re.I)
+_COAST = re.compile(r"beach|coast|sea|island|surf|strand|meer|insel|playa|costa|isla", re.I)
+_NATURE = re.compile(r"hik|mountain|forest|nature|lake|wander|berg|wald|natur|see\b|montaña|naturaleza", re.I)
+_CITY = re.compile(r"architect|museum|art|design|city|food|market|kunst|stadt|arquitect|arte|ciudad", re.I)
 
 
 def style_weights(brief: dict) -> dict[str, float]:
-    """How well each style family suits the event (a prior; the seed still decides)."""
+    """How well each style family suits the trip (a prior; the seed still decides)."""
     w = {k: 1.0 for k in STYLES}
 
     def add(**kv: float) -> None:
         for k, v in kv.items():
             w[k] += v
 
-    et = str(brief.get("event_type") or "")
-    if et in ("wedding", "anniversary"):
-        add(editorial=2.5, heritage=2, botanic=2, nocturne=1.5, gallery=1)
-    elif et in ("corporate", "conference"):
-        add(swiss=3, slate=3, graphic=1)
-    elif et in ("birthday", "party"):
-        add(graphic=2.5, soft=2, loft=1.5, coastal=1)
-    vibe = str(brief.get("vibe") or "")
-    if _ELEGANT.search(vibe):
-        add(nocturne=2, heritage=1.5, editorial=1)
-    if _NATURE.search(vibe):
-        add(botanic=3, coastal=1)
-    if _BOLD.search(vibe):
-        add(graphic=2, loft=1.5)
+    style = str(brief.get("style") or "")
+    if style == "luxury":
+        add(nocturne=2.5, editorial=2, gallery=1.5)
+    elif style in ("budget", "adventure"):
+        add(graphic=2.5, loft=2, swiss=1)
+    elif style == "family":
+        add(soft=2.5, coastal=2, graphic=1)
+    elif style == "culture":
+        add(editorial=2.5, heritage=2, gallery=1.5)
+    elif style == "relax":
+        add(coastal=2.5, soft=1.5, botanic=1.5)
+    elif style == "comfort":
+        add(gallery=1.5, swiss=1.5, soft=1)
+    text = f"{brief.get('interests') or ''} {brief.get('destination') or ''}"
+    if _COAST.search(text):
+        add(coastal=2)
+    if _NATURE.search(text):
+        add(botanic=2.5)
+    if _CITY.search(text):
+        add(editorial=1, swiss=1)
     hint = str(brief.get("style_hint") or "")
     if hint == "minimal":
         add(gallery=2, swiss=2)

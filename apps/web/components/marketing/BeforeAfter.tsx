@@ -10,7 +10,7 @@ import { demoDesign } from "./demo-design";
 
 const ROWS = ["r1", "r2", "r3", "r4", "r5", "r6"] as const;
 
-/** Draggable before/after comparison: loose planning notes vs. the finished planning packet (cover and at a glance). */
+/** Draggable before/after comparison: loose travel notes vs. the finished travel guide (cover and at a glance). */
 export function BeforeAfter() {
   const t = useTranslations("landing.beforeAfter");
   const [pos, setPos] = useState(50);
@@ -41,7 +41,7 @@ export function BeforeAfter() {
         className="relative mx-auto aspect-[3/4] max-w-[1180px] overflow-hidden rounded-xl bg-background shadow-md select-none sm:aspect-[16/10]"
         style={{ ["--pos" as string]: `${pos}%` }}
       >
-        {/* before: loose planning notes */}
+        {/* before: loose travel notes */}
         <div className="absolute inset-0 grid place-items-center bg-neutral-200 p-[4%]">
           <div className="h-full w-full max-w-[420px] bg-background p-5 font-serif text-[13px] text-neutral-800 shadow-sm">
             <p className="mb-3 text-base font-bold">{t("sheetTitle")}</p>

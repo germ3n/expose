@@ -1,4 +1,4 @@
-Plan this event.
+Plan this trip.
 
 <facts>
 $facts_json

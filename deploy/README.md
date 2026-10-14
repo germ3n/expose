@@ -1,5 +1,8 @@
 # Deploying to Google Cloud
 
+This deploys traveldraft.app (personalised travel guides as PDF). The resource names still say `expose` (the
+product's original name, see `apps/api/README.md`); they are not product-specific and are not renamed.
+
 ```
 Internet ── Global HTTPS LB (managed cert, Cloud Armor, http→https)
              ├─ /api/*  → Cloud Run  expose-api     (ingress: LB only)
@@ -30,6 +33,30 @@ Cloud Tasks service accounts may call it. Chromium opens `https://<domain>/rende
    Cloud SQL Auth Proxy (`python -m app.cli set-plan …`).
 
 Every later release is just `deploy/deploy.sh`.
+
+## Running traveldraft.app next to the other products
+
+All resource names in `terraform/*.tf` and `deploy.sh` are fixed (`expose-api`, `expose-web`, `expose-worker`,
+`expose-migrate`, `expose-cleanup`, `expose-mysql`, secrets `expose-*`, Artifact Registry repo `expose`, queue `jobs`,
+LB and certificate `expose-*`), so a second product cannot share a GCP project with them. Use a **separate GCP project**
+and, before the first `terraform init`, a separate state location: the backend in `terraform/versions.tf` is
+hard-coded to the bucket `expose-ai-project-tfstate`, prefix `expose`. Pointing a new project at that state would
+make Terraform try to replace the existing deployment.
+
+Per deployment, set or create:
+
+- `terraform.tfvars`: `project_id`, `domain` (e.g. `traveldraft.app`), `MAIL_FROM` (e.g.
+  `traveldraft.app <noreply@traveldraft.app>`), `AI_PROVIDER` and the model names, `TELEGRAM_CHAT_ID`.
+  `APP_DOMAIN` comes from `domain`; `APP_NAME` and `NEXT_PUBLIC_APP_NAME` default to `traveldraft.app` in code.
+- Mail: verify the sender domain with the mail provider (SPF, DKIM); `SUPPORT_EMAIL` defaults to
+  `support@<domain>`, so that mailbox must exist.
+- Stripe: own products and prices (single guide `STRIPE_PRICE_ID_EXPOSE` or `EXPOSE_PRICE_CENTS`, plan prices in the
+  `plans` table), a webhook endpoint at the output `stripe_webhook_url` with its own `STRIPE_WEBHOOK_SECRET`. Prefer a
+  separate Stripe account: an endpoint receives every event of its account.
+- Google OAuth client (redirect URI from `google_oauth_redirect_uri`), Apple Services ID and Facebook app domains,
+  Google Maps key restricted to the new domain, Turnstile or Friendly Captcha site for the new domain.
+- The privacy policy names the AI provider (OpenAI): keep `AI_PROVIDER` in line with it or update
+  `apps/web/content/legal/*/privacy.md`.
 
 ## Things to verify after the first deploy
 

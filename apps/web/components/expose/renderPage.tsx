@@ -1,7 +1,7 @@
 import type { ExposeModel, PageSpec } from "@/lib/expose/model";
 import { renderPage2 } from "./d2/render";
 
-/** Render one page of the planning packet from its spec (always the generated-design renderer). */
+/** Render one page of the travel guide from its spec (always the generated-design renderer). */
 export function renderPage(
   model: ExposeModel,
   spec: PageSpec,

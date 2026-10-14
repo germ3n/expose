@@ -1,7 +1,7 @@
 import type { ExposeModel, PageSpec } from "@/lib/expose/model";
-import { BudgetPage, Contact, Cover, Description, Facts, Floorplan, Gallery, Location, Opener, PhotoPage, Schedule, Seating, Statement, Timeline, Vendors } from "./pages";
+import { BudgetPage, Contact, Cover, Day, Description, Facts, Floorplan, Gallery, Location, Opener, Packing, PhotoPage, Phrases, Places, Safety, Statement } from "./pages";
 
-/** Render one page of the planning packet from its generated design (v2). */
+/** Render one page of the travel guide from its generated design (v2). */
 export function renderPage2(
   model: ExposeModel,
   spec: PageSpec,
@@ -16,16 +16,18 @@ export function renderPage2(
       return <Facts key={index} {...common} />;
     case "description":
       return <Description key={index} {...common} text={spec.text} part={spec.part} />;
-    case "timeline":
-      return <Timeline key={index} {...common} range={spec.range} />;
+    case "day":
+      return <Day key={index} {...common} range={spec.range} />;
     case "budget":
       return <BudgetPage key={index} {...common} />;
-    case "schedule":
-      return <Schedule key={index} {...common} range={spec.range} />;
-    case "vendors":
-      return <Vendors key={index} {...common} range={spec.range} part={spec.part} />;
-    case "seating":
-      return <Seating key={index} {...common} range={spec.range} part={spec.part} />;
+    case "places":
+      return <Places key={index} {...common} range={spec.range} />;
+    case "phrases":
+      return <Phrases key={index} {...common} />;
+    case "safety":
+      return <Safety key={index} {...common} />;
+    case "packing":
+      return <Packing key={index} {...common} range={spec.range} />;
     case "statement":
       return <Statement key={index} {...common} text={spec.text} />;
     case "photo":

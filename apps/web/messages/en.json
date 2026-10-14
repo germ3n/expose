@@ -26,18 +26,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Event & Wedding Planner: Your Planning Packet in Minutes – %brand%",
-    "homeDescription": "Plan a wedding, birthday or company event: %brand% drafts the timeline, run-of-show, budget split and vendor inquiries, finds places near the venue and designs a print-ready PDF with a seating chart. First packet free.",
+    "homeTitle": "Travel Planner: Your Illustrated Travel Guide in Minutes – %brand%",
+    "homeDescription": "Plan a city break, a round trip or a family holiday: %brand% plans every day with places and Google Maps links, writes key phrases, safety tips, a packing list and a budget split, finds what is near your stay and designs a print-ready PDF. First guide free.",
     "loginTitle": "Sign in",
     "registerTitle": "Create account",
     "forgotTitle": "Forgot password",
     "resetTitle": "New password",
     "verifyTitle": "Confirm e-mail",
-    "dashboardTitle": "My planning packets",
+    "dashboardTitle": "My travel guides",
     "profileTitle": "Profile",
     "billingTitle": "Plan and invoices",
-    "examplesTitle": "Example planning packets",
-    "examplesDescription": "Six design directions for planning packets at a glance, from quiet to bold. Shown with a sample wedding."
+    "examplesTitle": "Example travel guides",
+    "examplesDescription": "Six design directions for travel guides at a glance, from quiet to bold. Shown with a sample trip to Lisbon."
   },
   "locales": {
     "label": "Choose language",
@@ -60,12 +60,12 @@
     "pricing": "Pricing",
     "faq": "FAQ",
     "login": "Sign in",
-    "cta": "Create planning packet",
+    "cta": "Create travel guide",
     "ctaShort": "Get started",
     "dashboard": "Dashboard",
     "profile": "Profile",
     "billing": "Plan & invoices",
-    "createExpose": "Create planning packet",
+    "createExpose": "Create travel guide",
     "account": "Account",
     "logout": "Sign out"
   },
@@ -74,7 +74,7 @@
     "oauth_no_email": "Facebook did not share an e-mail address. Allow the e-mail permission at Facebook, or sign up with your e-mail address instead.",
     "captcha_required": "The bot check could not run. Please reload the page and try again; a content blocker may be stopping it.",
     "captcha_failed": "The bot check did not pass. Please try again.",
-    "expose_rate_limited": "Too many new planning packets in a short time. Please try again later.",
+    "expose_rate_limited": "Too many new travel guides in a short time. Please try again later.",
     "ai_rate_limited": "Too many AI requests in a short time. Please try again later.",
     "email_not_verified": "Please confirm your email address first.",
     "signup_limit_reached": "Too many accounts were created from this network. Please try again later.",
@@ -90,24 +90,24 @@
     "validation_error": "Please check your input.",
     "rate_limited": "Too many attempts. Please wait a moment.",
     "csrf_origin_mismatch": "The request was rejected for security reasons.",
-    "expose_not_found": "This planning packet was not found.",
-    "expose_locked": "This planning packet has already been downloaded and can no longer be edited.",
-    "location_limit_reached": "The maximum of 2 searches around the venue has been reached for this packet.",
+    "expose_not_found": "This travel guide was not found.",
+    "expose_locked": "This travel guide has already been downloaded and can no longer be edited.",
+    "location_limit_reached": "The maximum of 2 searches around your stay has been reached for this guide.",
     "address_required": "Please enter an address first.",
     "address_not_found": "The address was not found. Please check street and city.",
-    "location_required": "Please search around the venue or add a place first.",
+    "location_required": "Please search around your stay or add a place first.",
     "text_manually_edited": "You have edited this text.",
-    "text_generation_limit_reached": "The text generation limit for this packet has been reached.",
+    "text_generation_limit_reached": "The text generation limit for this guide has been reached.",
     "payment_required": "Payment is required for the download.",
     "missing_required_fields": "Required details are still missing. Please complete them first.",
-    "already_purchased": "This planning packet has already been paid for.",
+    "already_purchased": "This travel guide has already been paid for.",
     "already_subscribed": "You already have a subscription.",
     "plan_unavailable": "This plan is not available yet.",
     "no_active_subscription": "You do not have an active subscription.",
     "already_on_plan": "You are already on this plan.",
     "payment_failed": "The payment was declined. Please check your payment details.",
     "billing_unavailable": "Billing is temporarily unavailable. Please try again later.",
-    "expose_not_downloaded": "This planning packet has not been downloaded yet.",
+    "expose_not_downloaded": "This travel guide has not been downloaded yet.",
     "file_too_large": "The file is too large.",
     "unsupported_file_type": "This file type is not supported.",
     "invalid_image": "The image could not be read.",
@@ -131,16 +131,11 @@
       "email_taken": "An account with this e-mail address already exists.",
       "too_long": "Too long"
     },
-    "plan_needs_basics": "For the plan we need the type of event and the date (step 1).",
-    "plan_limit_reached": "The planning limit for this packet has been reached. You can still edit every line by hand.",
-    "plan_required": "Guest links are part of the plans. Choose a plan to share one.",
-    "too_many_guests": "This guest list has reached the maximum of 1,000 guests.",
-    "guest_not_found": "This guest is no longer on the list.",
-    "rsvp_not_found": "This guest link is not active.",
-    "rsvp_rate_limited": "Too many answers in a short time. Please try again later.",
+    "plan_needs_basics": "For the plan we need the destination and the number of days (step 1).",
+    "plan_limit_reached": "The planning limit for this guide has been reached. You can still edit every line by hand.",
     "ai_empty_response": "The AI returned no result. Please try again.",
     "render_failed": "The PDF could not be created. Please try again later.",
-    "too_many_files": "This packet has reached the maximum number of files."
+    "too_many_files": "This guide has reached the maximum number of files."
   },
   "status": {
     "draft": "Draft",
@@ -153,7 +148,7 @@
     "htmlButton": "Export as HTML",
     "htmlStarted": "The HTML file has been created.",
     "confirmTitle": "Download the PDF now?",
-    "confirmText": "With the first download your planning packet is final. It can no longer be edited afterwards; the guest list stays open. Use “Duplicate” to create a copy as a new draft (counts as a new packet).",
+    "confirmText": "With the first download your travel guide is final. It can no longer be edited afterwards. Use “Duplicate” to create a copy as a new draft (counts as a new guide).",
     "confirm": "Download and lock",
     "cancel": "Cancel"
   },
@@ -164,7 +159,7 @@
   },
   "auth": {
     "side": {
-      "title": "Your planning packet is ready in minutes.",
+      "title": "Your travel guide is ready in minutes.",
       "point1": "Start for free, no credit card needed",
       "point2": "Live preview at every step",
       "point3": "You only pay when you download"
@@ -178,10 +173,10 @@
     "passwordHint": "At least 8 characters.",
     "language": "Language",
     "region": "Region",
-    "regionHint": "Sets the default currency, units and date formats in the packet.",
+    "regionHint": "Sets the default currency, units and date formats in the guide.",
     "register": {
       "title": "Create account",
-      "subtitle": "Create your free account. Your planning packet is saved automatically.",
+      "subtitle": "Create your free account. Your travel guide is saved automatically.",
       "submit": "Create account & get started",
       "legal": "No credit card needed. By registering you accept our <terms>terms</terms>. How we process your data is described in the <privacy>privacy policy</privacy>.",
       "haveAccount": "Already registered?"
@@ -205,7 +200,7 @@
       "subtitle": "One moment, we are checking your link.",
       "done": "Your e-mail address is confirmed. Thank you!",
       "missingToken": "The link is incomplete. Please request a new one from your account.",
-      "toApp": "Go to my planning packets",
+      "toApp": "Go to my travel guides",
       "retry": "Back to sign in"
     },
     "verifyRequired": {
@@ -227,11 +222,11 @@
     }
   },
   "dashboard": {
-    "title": "My planning packets",
-    "subtitle": "All drafts and finished planning packets in one place.",
-    "new": "New planning packet",
-    "emptyTitle": "No planning packet yet",
-    "emptyText": "Enter the basics of your event or import your notes as a PDF, and see your first planning packet in a few minutes.",
+    "title": "My travel guides",
+    "subtitle": "All drafts and finished travel guides in one place.",
+    "new": "New travel guide",
+    "emptyTitle": "No travel guide yet",
+    "emptyText": "Enter your destination and dates or import a booking as a PDF, and see your first travel guide in a few minutes.",
     "untitled": "Untitled",
     "noCover": "No cover image",
     "locked": "Locked",
@@ -250,21 +245,21 @@
     "filters": {
       "title": "Search and filters",
       "search": "Search",
-      "searchPlaceholder": "Search name, town or type",
+      "searchPlaceholder": "Search name, town or travel style",
       "sort": "Sort by",
       "filters": "Filters",
       "clear": "Clear filters",
       "status": "Status",
       "allStatuses": "All statuses",
-      "allTypes": "All types",
+      "allTypes": "All travel styles",
       "city": "Location",
       "allCities": "All locations",
       "country": "Country",
       "allCountries": "All countries",
       "createdFrom": "Created from",
       "createdTo": "Created until",
-      "results": "{shown} of {total} planning packets",
-      "noResultsTitle": "No planning packet matches",
+      "results": "{shown} of {total} travel guides",
+      "noResultsTitle": "No travel guide matches",
       "noResultsText": "Try other search terms or clear the filters.",
       "sorts": {
         "updated": "Last changed",
@@ -272,25 +267,25 @@
         "oldest": "Oldest first",
         "title": "Title A to Z"
       },
-      "eventType": "Type of event"
+      "travelStyle": "Travel style"
     },
     "plan": {
-      "noneTitle": "Single purchase: €30 net per planning packet",
-      "noneText": "You only pay at download. If you plan several events, or want guests to answer online with a guest link, a plan pays off.",
-      "freeTitle": "Your first planning packet is free",
-      "freeText": "Create and download one planning packet at no cost. After that you pay per packet (€30 net) or choose a plan with a monthly quota and guest links.",
+      "noneTitle": "Single purchase: €30 net per travel guide",
+      "noneText": "You only pay at download. If you travel often or plan trips for others, a plan with a monthly quota pays off.",
+      "freeTitle": "Your first travel guide is free",
+      "freeText": "Create and download one travel guide at no cost. After that you pay per guide (€30 net) or choose a plan with a monthly quota.",
       "compare": "View plans",
       "title": "Your plan: {plan}",
       "renews": "Renews on {date}",
       "quotaLabel": "Monthly quota used",
-      "quota": "{left} of {total} planning packets left",
-      "expires": "Unused planning packets expire at the end of the period."
+      "quota": "{left} of {total} travel guides left",
+      "expires": "Unused travel guides expire at the end of the period."
     }
   },
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Only pay when you are satisfied.",
-    "subtitle": "Your first planning packet, PDF included, is free. After that you see every packet for free in the live preview and only pay at download.",
+    "subtitle": "Your first travel guide, PDF included, is free. After that you see every guide for free in the live preview and only pay at download.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "yearlyHint": "2 months free when paid yearly",
@@ -298,13 +293,13 @@
     "tbd": "TBD",
     "perMonth": "net / month",
     "perYear": "net / year",
-    "perExpose": "About {price} per packet",
-    "perExposeTbd": "Price per packet: TBD",
-    "quotaTbd": "TBD packets per month",
-    "quota": "{n} planning packets per month",
-    "expiresNote": "Unused packets expire at the end of the month",
+    "perExpose": "About {price} per guide",
+    "perExposeTbd": "Price per guide: TBD",
+    "quotaTbd": "TBD guides per month",
+    "quota": "{n} travel guides per month",
+    "expiresNote": "Unused guides expire at the end of the month",
     "storageSub": "Permanent storage while the plan is active",
-    "featuresCommon": "Plan, budget chart, seating chart, venue map, DE / EN / ES",
+    "featuresCommon": "Day plans, map links, phrases, packing list, budget chart, DE / EN / ES",
     "recommended": "Recommended",
     "planCta": "Get started",
     "below1": "No credit card to start",
@@ -312,24 +307,23 @@
     "below3": "Invoice with VAT shown",
     "vatNote": "All prices net, plus {vat}% VAT.",
     "single": {
-      "name": "Single planning packet",
-      "audience": "For one event",
-      "note": "net per packet",
-      "per": "First packet free, then pay at download",
+      "name": "Single travel guide",
+      "audience": "For one trip",
+      "note": "net per guide",
+      "per": "First guide free, then pay at download",
       "f1": "Stored until 6 months of inactivity",
       "f2": "1 user",
       "f3": "No plan, no commitment",
-      "cta": "Create planning packet"
+      "cta": "Create travel guide"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "For couples and families" },
+      "audience": "For people who travel often" },
       "pro": { "name": "Pro",
-      "audience": "For freelance planners and venues" },
+      "audience": "For travel advisors and holiday rental hosts" },
       "ultra": { "name": "Ultra",
-      "audience": "For agencies and event teams" }
-    },
-    "guestLink": "Guest link: guests answer online (RSVP)"
+      "audience": "For agencies and tour operators" }
+    }
   },
   "billing": {
     "title": "Plan and invoices",
@@ -338,7 +332,7 @@
     "checkoutSuccess": "Thank you, your plan is active.",
     "checkoutCancel": "The checkout was cancelled.",
     "currentPlan": "Current plan: {plan}",
-    "currentDetails": "{left} of {total} planning packets left. Renews on {date}.",
+    "currentDetails": "{left} of {total} travel guides left. Renews on {date}.",
     "plans": "Plans",
     "active": "Current plan",
     "unavailable": "Coming soon",
@@ -348,7 +342,7 @@
     "confirmCta": "Confirm change",
     "cancelCta": "Cancel",
     "confirmUpgradeTitle": "Upgrade to {plan}?",
-    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and planning packets you used on your current plan do not count.",
+    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and travel guides you used on your current plan do not count.",
     "confirmSwitchTitle": "Switch to {plan}?",
     "confirmSwitchBody": "Your current plan and its allowance stay until the end of the current period ({date}). From then on you are on the new plan. No credit or extra charge applies.",
     "planScheduled": "Done. The new plan starts on {date}.",
@@ -357,7 +351,7 @@
     "scheduled": "Starts {date}",
     "cancelSubscription": "Cancel subscription",
     "confirmCancelTitle": "Cancel your subscription?",
-    "confirmCancelBody": "You can keep using your plan and your remaining planning packets until {date}. After that the subscription ends and you will not be charged again. There is no refund for the current period.",
+    "confirmCancelBody": "You can keep using your plan and your remaining travel guides until {date}. After that the subscription ends and you will not be charged again. There is no refund for the current period.",
     "confirmCancelCta": "Cancel subscription",
     "keepIt": "Keep it",
     "cancelNotice": "Your subscription ends on {date}. You can use your plan until then.",
@@ -389,22 +383,22 @@
       "copied": "Link copied.",
       "signups": "Sign-ups",
       "customers": "Paying customers",
-      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free planning packet} other {# free planning packets}}.",
-      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free planning packet} other {# free planning packets}}.",
-      "rewardInvitee": "They get {n, plural, one {# extra free planning packet} other {# extra free planning packets}} as well.",
+      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free travel guide} other {# free travel guides}}.",
+      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free travel guide} other {# free travel guides}}.",
+      "rewardInvitee": "They get {n, plural, one {# extra free travel guide} other {# extra free travel guides}} as well.",
       "rewardCap": "Rewarded so far: {done} of {cap} sign-ups."
     },
     "title": "Profile",
-    "subtitle": "These details appear on the contact page of every new planning packet.",
-    "brokerData": "Organiser details",
-    "company": "Company or planning studio (optional)",
-    "name": "Your name, as printed in the packet",
+    "subtitle": "These details appear on the contact page of every new travel guide.",
+    "brokerData": "Contact details",
+    "company": "Company or travel agency (optional)",
+    "name": "Your name, as printed in the guide",
     "phone": "Phone (contact page)",
     "emailPublic": "E-mail (contact page)",
     "website": "Website",
     "address": "Postal address",
     "imprint": "Legal notice (optional)",
-    "imprintHint": "Only if you plan events commercially and need one. The packet does not print it at the moment.",
+    "imprintHint": "Only if you create travel guides commercially and need one. The guide does not print it at the moment.",
     "branding": "Brand",
     "brandColor": "Brand colour",
     "brandColorHint": "A matching palette can be generated from it in the design step.",
@@ -421,31 +415,31 @@
     "fonts": "Typeface",
     "clearHouseStyle": "Remove house style",
     "clearHouseStyleTitle": "Remove house style?",
-    "clearHouseStyleText": "New planning packets will start with the default style again. Existing packets stay unchanged.",
+    "clearHouseStyleText": "New travel guides will start with the default style again. Existing guides stay unchanged.",
     "houseStyleCleared": "House style removed.",
     "noHouseStyle": "No house style saved yet. You can save it in the wizard (design step).",
     "preferences": "Preferences",
     "uiLanguage": "Interface language",
     "region": "Region",
-    "regionHint": "Sets the default currency, units and date formats in the packet.",
+    "regionHint": "Sets the default currency, units and date formats in the guide.",
     "save": "Save",
     "saved": "Profile saved.",
     "cancel": "Cancel",
     "exportData": "Your data",
-    "exportDataText": "Download a copy of everything we store about your account: account and profile details, planning packets with their data, plans and texts, orders, invoices and support messages, as a JSON file. Uploaded files are listed but not included; you can request them from support.",
+    "exportDataText": "Download a copy of everything we store about your account: account and profile details, travel guides with their data, day plans and texts, orders, invoices and support messages, as a JSON file. Uploaded files are listed but not included; you can request them from support.",
     "exportDataButton": "Download my data",
     "dangerZone": "Delete account",
     "deleteAccount": "Delete account",
     "deleteAccountTitle": "Really delete your account?",
-    "deleteAccountText": "Your account including all planning packets, guest lists and files will be deleted permanently. If you have an active plan, cancel it first."
+    "deleteAccountText": "Your account including all travel guides and files will be deleted permanently. If you have an active plan, cancel it first."
   },
   "wizard": {
-    "stepsLabel": "Steps of the planning packet wizard",
+    "stepsLabel": "Steps of the travel guide wizard",
     "stepOf": "Step {n} of {total}",
     "stepMissing": "required details missing",
     "stepDone": "complete",
-    "steps": {"1": "The event", "2": "Venue & photos", "3": "Guests & seating", "4": "Plan & texts", "5": "Layout", "6": "Review & buy"},
-    "intro": {"1": "Import a brief or offer as PDF, or fill in the form: the basics, the vibe, key dates and the vendors you want.", "2": "Where it takes place. We search hotels for guests, florists, bakeries, beauty, restaurants, transport and parking nearby. Add photos of the venue or a moodboard.", "3": "Paste your guest list, track answers, and see the seating chart take shape. Guests can answer online with an RSVP link.", "4": "Let the AI plan the timeline, the run-of-show, the budget split and the vendor inquiries. Then the introduction and the venue text.", "5": "Your design is set. Open a group only if you want to change something; every change shows in the preview at once.", "6": "Page through the finished planning packet, check that nothing is missing and download it."},
+    "steps": {"1": "The trip", "2": "Stay & photos", "3": "Day plans", "4": "Texts", "5": "Layout", "6": "Review & buy"},
+    "intro": {"1": "Import a booking or notes as PDF, or fill in the form: destination, dates, travel style, interests and your bookings.", "2": "Where you stay. We look for sights, museums, food, cafés, parks, transport and pharmacies nearby. Add photos of the destination.", "3": "Let the AI plan every day, with places and map links, key phrases, safety tips, a packing list and a budget split. Then adjust anything.", "4": "The introduction and the text about your base, written from your details.", "5": "Your design is set. Open a group only if you want to change something; every change shows in the preview at once.", "6": "Page through the finished travel guide, check that nothing is missing and download it."},
     "back": "Back",
     "next": "Next",
     "close": "To dashboard",
@@ -492,17 +486,19 @@
         "facts": "Key facts",
         "groups": "Nearby places",
         "contact": "Contact details",
-        "person": "Organiser",
+        "person": "Contact person",
         "mark": "Logo / name",
-        "vibe": "Theme and vibe",
-        "keydates": "Key dates",
-        "checklist": "Checklist",
         "chart": "Budget chart",
-        "schedule": "Run-of-show",
-        "vendors": "Vendors",
-        "inquiries": "Inquiry templates",
-        "summary": "Summary",
-        "tables": "Tables"
+        "interests": "Interests",
+        "bookings": "Bookings",
+        "places": "Places",
+        "phrases": "Key phrases",
+        "safety": "Safety tips",
+        "packing": "Packing list",
+        "map": "Map",
+        "photo": "Photo",
+        "gallery": "Photos",
+        "plan": "Map or plan"
       }
     },
     "arrange": {
@@ -518,13 +514,13 @@
       "creating": "Creating a new draft …",
       "stage": "Step {n} of {total}",
       "paletteTitle": "Your colours",
-      "paletteText": "Pick the colours of your planning packet. Your own colours come first; every palette can be adjusted colour by colour. The designs you see next all use them.",
+      "paletteText": "Pick the colours of your travel guide. Your own colours come first; every palette can be adjusted colour by colour. The designs you see next all use them.",
       "paletteOwn": "Your colours",
       "paletteAdjust": "Adjust colours",
       "paletteContinue": "Show designs in these colours",
       "paletteBack": "Change colours",
       "layoutTitle": "Choose your design",
-      "layoutText": "Six designs in your colours, each with a different cover and page structure. Not the right one yet? Ask for new suggestions. This choice applies to the whole planning packet.",
+      "layoutText": "Six designs in your colours, each with a different cover and page structure. Not the right one yet? Ask for new suggestions. This choice applies to the whole travel guide.",
       "moreDesigns": "New suggestions",
       "useDesign": "Use this design",
       "pickFirst": "Choose a design to continue.",
@@ -540,7 +536,7 @@
       "locked": "Locked"
     },
     "locked": {
-      "text": "This planning packet has been downloaded and is locked. You can view it, download it again or duplicate it as a new draft. The guest list stays open.",
+      "text": "This travel guide has been downloaded and is locked. You can view it, download it again or duplicate it as a new draft.",
       "duplicate": "Duplicate"
     },
     "source": {
@@ -554,72 +550,70 @@
     },
     "fields": {
       "choose": "Select",
-      "title": "Name of the event",
+      "title": "Name of the trip",
       "street": "Street",
       "number": "House number",
       "zip": "Postcode",
       "city": "City",
       "country": "Country",
       "address": "Address",
-      "titlePlaceholder": "e.g. Anna & Ben's wedding",
-      "guests": "Expected guests",
-      "event_type": "Type of event",
-      "hosts": "Hosts",
-      "date": "Date",
-      "start_time": "Starts",
-      "end_time": "Ends",
+      "titlePlaceholder": "e.g. Five days in Lisbon",
       "budget": "Total budget",
       "currency": "Currency",
-      "vibe": "Theme and vibe",
-      "vibePlaceholder": "e.g. Relaxed garden party, sage green and cream, long tables, lots of candles",
-      "venue_name": "Venue",
-      "venue_namePlaceholder": "e.g. Gut Lindenhof",
-      "table_size": "Seats per table",
-      "table_sizeHint": "Unset: 8."
+      "destination": "Destination",
+      "destinationPlaceholder": "e.g. Lisbon & Sintra",
+      "start_date": "First day",
+      "days": "Days",
+      "travellers": "Travellers",
+      "style": "Travel style",
+      "pace": "Pace",
+      "interests": "Interests",
+      "interestsPlaceholder": "e.g. Architecture, food markets, viewpoints, no long museum days",
+      "dietary": "Dietary needs",
+      "dietaryPlaceholder": "e.g. vegetarian, no nuts",
+      "mobility": "Mobility",
+      "mobilityPlaceholder": "e.g. no long climbs, wheelchair access",
+      "stay_name": "Accommodation",
+      "stay_namePlaceholder": "e.g. Casa do Rio"
     },
     "data": {
-      "pdfTitle": "Import a brief or an offer",
-      "pdfText": "Upload your notes, a venue offer or an existing plan as PDF. We take over date, guests, budget, venue, key dates and vendors.",
+      "pdfTitle": "Import a booking or notes",
+      "pdfText": "Upload a booking confirmation, an itinerary or your notes as PDF. We take over destination, dates, travellers, the stay and your bookings.",
       "pdf": {
         "label": "Drop a PDF here or select one",
         "uploading": "Uploading …",
         "reading": "Reading data …",
-        "hint": "Notes, venue offer, existing plan. Pictures in the PDF are added as photos.",
+        "hint": "Booking confirmation, itinerary, notes. Pictures in the PDF are added as photos.",
         "done": "The data has been read.",
         "found": "{n} fields taken from the PDF. Please check the marked values."
       },
       "basics": "The basics",
-      "vibeTitle": "The vibe",
-      "vibeText": "Theme, style, colours, mood. It shapes the design of the packet and the plan the AI writes.",
-      "keyDatesTitle": "Key dates",
-      "keyDatesText": "Deadlines and milestones on the way: save-the-dates, RSVP deadline, final numbers to the caterer.",
-      "keyDatesEmpty": "No key dates yet.",
-      "addKeyDate": "Add date",
-      "keyDateDate": "Date {n}",
-      "keyDateLabel": "What happens on date {n}",
-      "keyDatePlaceholder": "e.g. RSVP deadline",
-      "vendorsTitle": "Vendors",
-      "vendorsText": "Who you have booked and who you still need, with your wishes. The AI writes inquiries for the open ones.",
-      "vendorsEmpty": "No vendors yet.",
-      "addVendor": "Add vendor",
-      "vendorCategory": "Kind of vendor {n}",
-      "vendorName": "Name (if known)",
-      "vendorNote": "Your wishes, e.g. documentary style, no posed group shots",
-      "vendorBooked": "Booked"
+      "interestsTitle": "What you enjoy",
+      "interestsText": "Interests, must-sees, things to avoid. They shape the day plans the AI writes and the design of the guide.",
+      "needsTitle": "Dietary needs and mobility",
+      "needsText": "Optional. Helps the AI suggest suitable restaurants and routes. These details are never printed in the guide.",
+      "needsConsent": "I agree that my details on dietary needs and mobility are stored and sent to the AI to plan this trip. This may include health information. I can withdraw this at any time by unticking it; the details are then deleted.",
+      "bookingsTitle": "Bookings",
+      "bookingsText": "Flights, trains, hotels, tickets with a time slot. They appear in the guide and the AI plans around them.",
+      "bookingsEmpty": "No bookings yet.",
+      "addBooking": "Add booking",
+      "bookingDate": "Date of booking {n}",
+      "bookingLabel": "Booking {n}",
+      "bookingPlaceholder": "e.g. Flight LH 1172, 10:15"
     },
     "location": {
-      "addressTitle": "The venue",
-      "addressText": "Name and address. It is printed in the packet and used to find what is nearby.",
+      "addressTitle": "Where you stay",
+      "addressText": "Name and address of your accommodation. It is used to find what is nearby and can be printed in the guide.",
       "hideAddress": "Do not print the exact address",
-      "hideAddressHint": "The address is only used for the search. The packet shows only the town and an approximate area on the map.",
+      "hideAddressHint": "The address is only used for the search. The guide shows only the town and an approximate area on the map.",
       "analysisTitle": "What is nearby",
-      "analysisText": "We look for hotels for your guests, florists, bakeries, hair and beauty, restaurants, transport and parking around the venue.",
-      "analyze": "Search around the venue",
+      "analysisText": "We look for sights, museums, restaurants, cafés, parks, transport and pharmacies around your stay.",
+      "analyze": "Search around the stay",
       "reanalyze": "Analyse again",
       "analyzing": "Analysing …",
       "remaining": "{left} of {max} analyses left",
       "needAddress": "Please enter at least the city or street first.",
-      "limitReached": "You have used all searches for this packet. The result stays saved.",
+      "limitReached": "You have used all searches for this guide. The result stays saved.",
       "done": "The surroundings have been searched.",
       "resultTitle": "Result",
       "removePlace": "Remove {name}",
@@ -627,13 +621,13 @@
       "addTitle": "Add a place",
       "addCategory": "Category",
       "addName": "Name",
-      "addNamePlaceholder": "e.g. Corner bakery",
+      "addNamePlaceholder": "e.g. Corner café",
       "addDistance": "Distance",
       "addUnit": "Unit",
       "addButton": "Add place",
       "editHint": "Remove places that don't fit, or add ones the analysis missed. Your changes stay when you analyse again.",
       "nothingFound": "Nothing was found nearby.",
-      "mapLabel": "Map with the venue and places nearby",
+      "mapLabel": "Map with your stay and places nearby",
       "mapCredit": "Map data © Google",
       "mapConsentButton": "Load Google map",
       "mapConsentText": "The interactive map comes from Google. Loading it sends your IP address to Google. The PDF always contains the map.",
@@ -641,12 +635,12 @@
       "approx": "Approximate location"
     },
     "images": {
-      "photosTitle": "Photos & moodboard",
-      "photosText": "The venue, inspiration, colours. The first photo, or the one with a star, is the cover.",
-      "plansTitle": "Floor plans of the venue",
-      "plansText": "Helpful for the seating and the set-up. Printed on their own pages.",
+      "photosTitle": "Photos",
+      "photosText": "The destination, your stay, inspiration. The first photo, or the one with a star, is the cover.",
+      "plansTitle": "Maps and plans",
+      "plansText": "For example a route map or the floor plan of your stay. Printed on their own pages.",
       "uploadPhotos": "Drop photos here or select them",
-      "uploadPlans": "Drop floor plans here or select them",
+      "uploadPlans": "Drop maps or plans here or select them",
       "hint": "JPG or PNG",
       "noPhotos": "No photos yet. Without a cover image the cover page stays empty.",
       "cover": "Cover",
@@ -656,11 +650,11 @@
       "delete": "Delete"
     },
     "texts": {
-      "languageTitle": "Language of the packet",
-      "languageText": "Applies to the generated texts and all fixed texts in the packet. It can differ from the interface language.",
-      "language": "Language of the packet",
-      "locationTitle": "The venue and its surroundings",
-      "location": {"label": "The venue and its surroundings", "placeholder": "No text yet. Search around the venue first (step 2)."},
+      "languageTitle": "Language of the guide",
+      "languageText": "Applies to the generated texts and all fixed texts in the guide. It can differ from the interface language.",
+      "language": "Language of the guide",
+      "locationTitle": "Your base and its surroundings",
+      "location": {"label": "Your base and its surroundings", "placeholder": "No text yet. Search around your stay first (step 2)."},
       "generate": "Generate text",
       "regenerate": "Generate again",
       "generated": "The text has been created.",
@@ -668,18 +662,18 @@
       "dropBad": "Only text files (.txt, .md) can be dropped here.",
       "editHint": "You can adjust every sentence.",
       "contactTitle": "Note on the last page",
-      "contactLabel": "Sentence above your contact details",
+      "contactLabel": "Sentence above the contact details",
       "contactReset": "Use standard sentence",
       "contactHint": "Shown on the last page. Leave it empty for the standard sentence. Up to {max} characters.",
-      "needLocation": "For this text we need the search around the venue (step 2).",
+      "needLocation": "For this text we need the search around your stay (step 2).",
       "overwriteTitle": "Overwrite your own text?",
       "overwriteText": "You have edited this text. If you generate it again, your version is lost.",
       "overwrite": "Overwrite",
       "cancel": "Cancel",
       "welcomeTitle": "Introduction",
-      "welcomeText": "The first page of the packet. Written from your details and photos.",
+      "welcomeText": "The first page of the guide. Written from your details and photos.",
       "welcome": {"label": "Introduction", "placeholder": "No text yet. Generate one or write it yourself."},
-      "locationText": "Written from the places found around the venue: hotels, transport, parking, local vendors."
+      "locationText": "Written from the places found around your stay: sights, food, transport, pharmacies."
     },
     "design": {
       "arrange": {
@@ -700,31 +694,29 @@
           "body": "Text",
           "map": "Map",
           "groups": "Nearby places",
-          "vibe": "Theme and vibe",
-          "keydates": "Key dates",
-          "checklist": "Checklist",
-          "vendors": "Vendors",
-          "inquiries": "Inquiry templates",
-          "summary": "Summary",
-          "tables": "Tables"
+          "interests": "Interests",
+          "bookings": "Bookings",
+          "places": "Places",
+          "phrases": "Key phrases"
         },
         "resetOrder": "Original order",
         "kinds": {
           "cover": "Cover",
           "facts": "At a glance",
           "description": "Introduction",
-          "gallery": "Photos & moodboard",
-          "floorplan": "Floor plan",
-          "location": "The venue",
+          "gallery": "Photos",
+          "floorplan": "Map or plan",
+          "location": "Your base",
           "contact": "Contact",
           "statement": "Statement",
           "photo": "Photo",
           "opener": "Chapter opener",
-          "timeline": "Planning timeline",
+          "day": "Day plans",
+          "places": "Places",
           "budget": "Budget",
-          "schedule": "Run-of-show",
-          "vendors": "Vendors & inquiries",
-          "seating": "Seating chart"
+          "phrases": "Key phrases",
+          "safety": "Safety tips",
+          "packing": "Packing list"
         }
       },
       "tweaks": {
@@ -862,14 +854,14 @@
         }
       },
       "groups": {
-        "colors": { "title": "Colours", "hint": "The five colours of the planning packet" },
+        "colors": { "title": "Colours", "hint": "The five colours of the travel guide" },
         "type": { "title": "Fonts", "hint": "Typefaces, sizes and spacing" },
         "frame": { "title": "General layout", "hint": "Margins, corners, page header and footer" },
         "families": { "title": "Page content", "hint": "How photos, the at-a-glance page and the gallery are arranged" },
         "cover": { "title": "Cover", "hint": "Structure and colour of the front page" },
         "order": { "title": "Page order", "hint": "Reorder or hide pages and the blocks on a page" },
-        "branding": { "title": "Logo and contact", "hint": "Your logos and your contact details in the planning packet" },
-        "house": { "title": "House style", "hint": "Start new planning packets with this look" }
+        "branding": { "title": "Logo and contact", "hint": "Your logos and your contact details in the travel guide" },
+        "house": { "title": "House style", "hint": "Start new travel guides with this look" }
       },
       "layouts": {
         "minimal": { "name": "Minimal" },
@@ -881,16 +873,16 @@
         "logo": "Logo",
         "logoHint": "Shown on the cover and the contact page. It comes from your profile.",
         "footerLogo": "Footer logo (optional)",
-        "footerLogoHint": "Only for this planning packet: shown in the footer of every inner page. Without one, your profile logo is used there as well.",
+        "footerLogoHint": "Only for this travel guide: shown in the footer of every inner page. Without one, your profile logo is used there as well.",
         "footerLogoRemove": "Remove footer logo",
-        "profileHint": "Changes also apply to your profile and all new planning packets.",
+        "profileHint": "Changes also apply to your profile and all new travel guides.",
         "toProfile": "To profile"
       },
       "saveHouseStyle": "Save as house style",
       "houseStyleSaved": "House style saved."
     },
     "review": {
-      "previewTitle": "Your planning packet",
+      "previewTitle": "Your travel guide",
       "previewText": "All pages in preview. Until payment the preview carries a watermark; afterwards it does not.",
       "previewTextPaid": "All pages in preview, without a watermark.",
       "complete": {
@@ -900,124 +892,88 @@
         "goToStep": "Go to step {n}",
         "hints": {
           "cover": "No photo has been added yet.",
-          "location": "The surroundings of the venue have not been searched yet.",
-          "locationText": "The text about the venue is still missing.",
+          "location": "The surroundings of your stay have not been searched yet.",
+          "locationText": "The text about your base is still missing.",
           "welcomeText": "The introduction is still missing.",
-          "plan": "The plan (timeline, run-of-show, budget) has not been written yet.",
-          "guests": "The guest list is still empty."
+          "plan": "The day plans have not been written yet."
         }
       },
       "buy": {
-        "title": "Buy planning packet",
+        "title": "Buy travel guide",
         "net": "net",
         "vat": "plus {vat}% VAT ({gross} gross)",
         "quotaTitle": "Use plan quota",
-        "quotaText": "1 of your {left} remaining planning packets (of {total}) will be used.",
+        "quotaText": "1 of your {left} remaining travel guides (of {total}) will be used.",
         "useQuota": "Use quota",
         "pay": "Pay now",
         "blocked": "Please complete the missing required details first.",
         "watermarkNote": "After payment the watermark disappears: in the preview and in the PDF.",
         "lockWarningTitle": "Not editable afterwards",
-        "lockWarningText": "With the first download the planning packet is final. You cannot change it afterwards; the guest list stays open. Check all pages now.",
-        "paid": "Paid. You can now download the planning packet.",
+        "lockWarningText": "With the first download the travel guide is final. You cannot change it afterwards. Check all pages now.",
+        "paid": "Paid. You can now download the travel guide.",
         "paidToast": "Payment successful.",
         "cancelledToast": "The payment was cancelled.",
-        "quotaUsed": "One planning packet from your quota has been used.",
-        "freeTitle": "Your first planning packet is free",
-        "freeText": "This planning packet is on us. After this one, each packet costs €30 net, or you can pick a plan.",
-        "useFree": "Use my free planning packet",
-        "freeUsed": "Free planning packet used. You can download it now.",
+        "quotaUsed": "One travel guide from your quota has been used.",
+        "freeTitle": "Your first travel guide is free",
+        "freeText": "This travel guide is on us. After this one, each guide costs €30 net, or you can pick a plan.",
+        "useFree": "Use my free travel guide",
+        "freeUsed": "Free travel guide used. You can download it now.",
         "lockedTitle": "Locked",
-        "lockedText": "This planning packet has been downloaded and can no longer be edited. You can download it again as often as you like.",
+        "lockedText": "This travel guide has been downloaded and can no longer be edited. You can download it again as often as you like.",
         "duplicate": "Duplicate as new draft",
         "duplicated": "Copy created as a new draft.",
-        "duplicateHint": "The duplicate counts as a new planning packet (new purchase or quota)."
+        "duplicateHint": "The duplicate counts as a new travel guide (new purchase or quota)."
       }
     },
-    "guests": {
-      "summaryTitle": "Answers so far",
-      "counts": {
-        "invited": "Invited",
-        "yes": "Coming",
-        "pending": "Not answered",
-        "no": "Declined"
-      },
-      "dietary": "Dietary needs",
-      "rsvpTitle": "Guest link (RSVP)",
-      "rsvpText": "Share one link: guests say whether they come, with how many and what they eat. Answers land here, also after the download.",
-      "rsvpCreate": "Create guest link",
-      "rsvpLink": "Guest link",
-      "rsvpOff": "Switch off",
-      "rsvpHint": "Anyone with the link can answer. Switching it off keeps the answers; a new link gets a new address.",
-      "rsvpNeedsPlan": "Guest links are part of the plans. Single packets keep the guest list for you to fill in.",
-      "rsvpPlans": "See the plans",
-      "copy": "Copy",
-      "copied": "Copied.",
-      "copyFailed": "Copying did not work. Select the link and copy it by hand.",
-      "listTitle": "Guest list",
-      "listText": "Names stay private: the AI only ever sees numbers and groups.",
-      "paste": "Add guests",
-      "pastePlaceholder": "One guest per line: Name, Group\nInge Weber +1, Family\nJonas Hahn, Friends",
-      "pasteHint": "Paste from a spreadsheet works too. “+1” after a name adds a companion.",
-      "add": "Add guests ({n})",
-      "name": "Name",
-      "group": "Group",
-      "plusOnes": "+",
-      "dietaryShort": "Dietary",
-      "rsvp": "Answer",
-      "status": {
-        "pending": "Not answered",
-        "yes": "Coming",
-        "no": "Declined"
-      },
-      "viaLink": "via guest link",
-      "remove": "Remove {name}",
-      "empty": "No guests yet.",
-      "seatingTitle": "Seating chart",
-      "seatingText": "A first draft: everyone who has accepted or not answered gets a seat, groups sit together. It updates with the list.",
-      "seatingSummary": "{seats} seats at {tables} tables.",
-      "seatingDraft": "Without a guest list: {tables} tables for the expected guests.",
-      "seatingNone": "No seating chart yet: add guests, or the expected number of guests in step 1.",
-      "dietaryNotice": "Dietary needs can reveal health or religion. Only note what guests told you for the catering. Answers through the guest link come with the guest's consent.",
-      "consented": "consent via link"
-    },
     "plan": {
-      "aiTitle": "Your plan",
-      "aiText": "The AI writes the planning timeline, the run-of-show, the budget split and inquiries to the vendors you still need, from everything in step 1. Guest names are never sent.",
-      "generate": "Plan my event",
+      "aiTitle": "Your day plans",
+      "aiText": "The AI plans each day with places and map links, and writes key phrases, safety tips, a packing list and a budget split, from everything in step 1. Dietary needs and mobility are only used with your consent.",
+      "generate": "Plan my trip",
       "regenerate": "Plan again",
       "generating": "Planning … (about a minute)",
-      "done": "Your plan is ready.",
-      "needBasics": "Needs the type of event and the date (step 1).",
+      "done": "Your trip is planned.",
+      "needBasics": "Needs the destination and the number of days (step 1).",
       "overwriteTitle": "Plan again?",
-      "overwriteText": "The timeline, the run-of-show, the budget split and the inquiries are replaced, including your own changes.",
+      "overwriteText": "The day plans, places, phrases, safety tips, packing list and budget split are replaced, including your own changes.",
       "empty": "Nothing here yet.",
-      "timelineTitle": "Planning timeline",
-      "timelineText": "What to do when, until the day. Tick what is done.",
-      "addTask": "Add task",
-      "taskDone": "Task {n} done",
-      "when": "When",
-      "whenPlaceholder": "e.g. 6 weeks before",
-      "task": "Task {n}",
-      "scheduleTitle": "Run-of-show",
-      "scheduleText": "The day, hour by hour, with who is responsible.",
-      "addItem": "Add line",
-      "time": "Time {n}",
-      "item": "What happens {n}",
-      "who": "Who",
+      "addItem": "Add item",
+      "item": "Item {n}",
       "budgetTitle": "Budget split",
-      "budgetText": "Shares of the total budget; the packet shows them as a chart with the amounts.",
+      "budgetText": "Shares of the total budget; the guide shows them with the amounts.",
       "addBudget": "Add category",
-      "category": "Category {n}",
+      "category": "Category of item {n}",
       "percent": "Share of category {n} in %",
       "note": "Note",
       "sum": "Together {sum} %",
-      "inquiriesTitle": "Inquiry templates",
-      "inquiriesText": "E-mails to send to vendors. Copy them or print them with the packet.",
-      "addInquiry": "Add inquiry",
-      "inquiryCategory": "Vendor of inquiry {n}",
-      "subject": "Subject",
-      "body": "Text of inquiry {n}"
+      "daysTitle": "Day by day",
+      "daysText": "One stop per line, e.g. \"09:30 Castle\" or \"Lunch: market hall\".",
+      "addDay": "Add day",
+      "dayNo": "Day {n}",
+      "dayTitle": "Title",
+      "dayPlan": "Plan for day {n}",
+      "planPlaceholder": "09:30 Old town walk\nLunch: market hall\n15:00 Museum",
+      "tip": "Tip of the day",
+      "placesTitle": "Places",
+      "placesText": "Every place gets a Google Maps link in the guide.",
+      "addPlace": "Add place",
+      "placeName": "Place {n}",
+      "day": "Day",
+      "placeDay": "Day of place {n}",
+      "phrasesTitle": "Key phrases",
+      "phrasesText": "Useful sentences in the local language, with how to say them.",
+      "addPhrase": "Add phrase",
+      "phrase": "Phrase",
+      "phraseN": "Phrase {n}",
+      "translation": "Translation",
+      "pronunciation": "Pronunciation",
+      "safetyTitle": "Safety tips",
+      "safetyText": "Short, practical advice for the destination. Not a substitute for official travel advice.",
+      "addSafety": "Add tip",
+      "safetyN": "Safety tip {n}",
+      "packingTitle": "Packing list",
+      "packingText": "Tick what is already packed.",
+      "packed": "Item {n} packed",
+      "budgetCategory": "Budget category {n}"
     },
     "rows": {
       "up": "Move row {n} up",
@@ -1028,191 +984,183 @@
   },
   "landing": {
     "hero": {
-      "eyebrow": "For weddings, birthdays and company events",
-      "title": "Plan your event in one packet. Ready in minutes.",
-      "subtitle": "Enter the basics or import your notes as a PDF. %brand% plans the timeline, the run-of-show and the budget split, finds hotels, florists and transport near the venue, drafts inquiries to vendors and designs a print-ready PDF with a seating chart. You see every page live.",
-      "ctaPrimary": "Create your planning packet",
+      "eyebrow": "For city breaks, round trips and family holidays",
+      "title": "Your trip as an illustrated travel guide. Ready in minutes.",
+      "subtitle": "Enter destination, dates and what you enjoy, or import a booking as a PDF. %brand% plans every day with places and map links, writes key phrases, safety tips, a packing list and a budget split, finds what is near your stay and designs a print-ready PDF. You see every page live.",
+      "ctaPrimary": "Create your travel guide",
       "ctaSecondary": "View examples",
       "ctaSecondaryShort": "Examples",
-      "micro1": "First planning packet incl. PDF free",
+      "micro1": "First travel guide incl. PDF free",
       "micro2": "No credit card needed",
       "micro3": "You only pay when you like the result",
-      "stageLabel": "Planning notes become a designed planning packet",
-      "pdfName": "Venue-offer.pdf",
+      "stageLabel": "Travel notes become a designed travel guide",
+      "pdfName": "Booking-confirmation.pdf",
       "pdfStatus": "Reading …",
       "live": "Live preview"
     },
     "problem": {
       "eyebrow": "Sound familiar?",
-      "title": "Twelve browser tabs, three spreadsheets and still no idea who is bringing a plus-one.",
+      "title": "Twenty open tabs, a screenshot of every booking and still no plan for Tuesday.",
       "p1": {
-        "title": "Lists everywhere",
-        "text": "To-dos in one app, the budget in a spreadsheet, vendor offers in your inbox. Nothing shows the whole picture."
+        "title": "Notes everywhere",
+        "text": "Saved places in one app, bookings in your inbox, tips from friends in a chat. Nothing shows the whole trip."
       },
       "p2": {
-        "title": "Chasing answers",
-        "text": "Who is coming, who eats vegetarian, who has not replied yet? Answers arrive by message, by phone and in passing."
+        "title": "Every day from scratch",
+        "text": "What is close to what, which day for the museum, where to eat nearby? You work it out again each morning."
       },
       "p3": {
-        "title": "The same e-mail ten times",
-        "text": "Every florist, photographer and caterer needs the date, the number of guests and your wishes, typed out again each time."
+        "title": "The guidebook does not know you",
+        "text": "A printed guidebook covers the whole country, not your five days, your pace and where you stay."
       },
-      "bridge": "One planning packet puts the timeline, the budget, the day and the guests on paper, so everyone involved works from the same plan."
+      "bridge": "One travel guide puts your days, places, bookings and the essentials on paper, so everyone on the trip works from the same plan."
     },
     "beforeAfter": {
-      "title": "From scattered notes to planning packet.",
+      "title": "From scattered notes to travel guide.",
       "before": "Before",
       "after": "After",
       "slider": "Slider between before and after",
-      "sheetTitle": "Wedding notes",
-      "caption": "The same notes. A finished planning packet.",
+      "sheetTitle": "Lisbon notes",
+      "caption": "The same notes. A finished travel guide.",
       "rows": {
         "r1": {
-          "k": "Date",
-          "v": "12 June 2027"
+          "k": "Dates",
+          "v": "10–14 May 2027"
         },
         "r2": {
-          "k": "Guests",
-          "v": "about 80"
+          "k": "Travellers",
+          "v": "2"
         },
         "r3": {
           "k": "Budget",
-          "v": "€25,000"
+          "v": "€2,500"
         },
         "r4": {
-          "k": "Venue",
-          "v": "Gut Lindenhof, Potsdam"
+          "k": "Stay",
+          "v": "Casa do Rio, Alfama"
         },
         "r5": {
-          "k": "Photographer",
-          "v": "still open!"
+          "k": "Day trip to Sintra",
+          "v": "which day?"
         },
         "r6": {
-          "k": "RSVP by",
-          "v": "1 March"
+          "k": "Flight",
+          "v": "10 May, 10:15"
         }
       }
     },
     "how": {
       "eyebrow": "How it works",
-      "title": "Three steps. No planning experience needed.",
+      "title": "Three steps. No research marathon.",
       "s1": {
         "title": "Enter or import",
-        "text": "Fill in the basics: type of event, date, guests, budget, venue and the vibe you want. Or upload your notes or a venue offer as a PDF; imported values are marked for you to check."
+        "text": "Fill in the basics: destination, dates, travellers, travel style, pace, interests, budget and where you stay. Or upload a booking confirmation or your notes as a PDF; imported values are marked for you to check."
       },
       "s2": {
         "title": "Plan & watch live",
-        "text": "One click and the AI drafts the planning timeline, the run-of-show, the budget split and the vendor inquiries. Paste your guest list, search around the venue, and see every change in the preview at once."
+        "text": "One click and the AI plans every day with places, key phrases, safety tips, a packing list and a budget split. Search around your stay, add photos, and see every change in the preview at once."
       },
       "s3": {
         "title": "Download",
-        "text": "Happy with it? Download a print-ready A4 PDF for yourself, your family, the venue or the team that helps on the day."
+        "text": "Happy with it? Download a print-ready A4 PDF for yourself and everyone travelling with you, to print or to keep on your phone."
       },
-      "cta": "Create your planning packet",
-      "micro": "The first planning packet is free."
+      "cta": "Create your travel guide",
+      "micro": "The first travel guide is free."
     },
     "features": {
       "eyebrow": "Features",
-      "title": "Everything your plan needs. Drafted for you.",
+      "title": "Everything your trip needs. Drafted for you.",
       "read": {
         "title": "Import",
         "headline": "Start from what you already have.",
-        "text": "Upload your notes, a venue offer or an existing plan as a PDF and the form fills itself: date, guests, budget, venue, key dates and vendors. Pictures in the PDF become photos. Imported values are marked for you to check."
+        "text": "Upload a booking confirmation, an itinerary or your notes as a PDF and the form fills itself: destination, dates, travellers, the stay and your bookings. Pictures in the PDF become photos. Imported values are marked for you to check."
       },
       "location": {
-        "title": "Venue with map",
-        "headline": "What your guests need near the venue.",
-        "text": "Enter the venue's address. We find hotels for guests, florists, bakeries, hair and beauty, restaurants, transport and parking nearby and show them on a map in the packet. Remove what does not fit, add what is missing."
+        "title": "Your base with map",
+        "headline": "What is around the corner.",
+        "text": "Enter the address of your stay. We find sights, museums, restaurants, cafés, parks, transport and pharmacies nearby and show them on a map in the guide. Remove what does not fit, add what is missing."
       },
       "plan": {
-        "title": "The plan",
-        "headline": "Timeline, budget and the day, drafted in one go.",
-        "text": "From your details the AI writes a checklist until the day, a run-of-show hour by hour with who is responsible, and a budget split that the packet shows as a donut chart with the amounts. Edit every line, tick off what is done, or plan again."
+        "title": "Day plans",
+        "headline": "Every day planned, with places and a budget.",
+        "text": "From your details the AI plans each day stop by stop with a tip of the day, lists the places with the day you visit them, and splits your budget into a chart with the amounts. Edit every line or plan again."
       },
-      "guests": {
-        "title": "Guests & seating",
-        "headline": "Answers tracked, tables drafted.",
-        "text": "Paste your guest list and note who is coming and what they eat. A seating chart draft keeps groups together and leaves out those who declined. Names stay private: the AI only sees numbers and groups."
+      "phrases": {
+        "title": "Phrases & safety",
+        "headline": "Say hello, ask the way, stay safe.",
+        "text": "Key phrases in the local language with how to say them, and short, practical safety tips for the destination. They do not replace official travel advice."
       },
-      "inquiries": {
-        "title": "Vendor inquiries",
-        "headline": "Inquiries ready to send.",
-        "text": "For every vendor you still need, the AI drafts an e-mail with your date, guest count and wishes. Copy it, adjust it, or print it with the packet."
+      "maps": {
+        "title": "Map links",
+        "headline": "From the page to the map.",
+        "text": "Every place in the guide links to Google Maps. Open the PDF on your phone and tap a name to find it."
       },
       "brand": {
         "title": "Design",
-        "headline": "Every packet gets its own design.",
-        "text": "Colours, typefaces and page layouts are generated for each packet, to suit your vibe. Adjust them to your taste and add your logo."
+        "headline": "Every guide gets its own design.",
+        "text": "Colours, typefaces and page layouts are generated for each guide, to suit your trip. Adjust them to your taste and add your logo."
       },
       "demo": {
-        "pdf": "Venue-offer.pdf",
+        "pdf": "Booking-confirmation.pdf",
         "missing": "Missing",
         "f1": {
-          "k": "Date",
-          "v": "12 June 2027"
+          "k": "Destination",
+          "v": "Lisbon & Sintra"
         },
         "f2": {
-          "k": "Guests",
-          "v": "80"
+          "k": "First day",
+          "v": "10 May 2027"
         },
         "f3": {
-          "k": "Budget",
-          "v": "€25,000"
+          "k": "Travellers",
+          "v": "2"
         },
         "f4": {
-          "k": "Photographer"
+          "k": "Budget"
         },
         "l1": {
-          "k": "Hotel am Park",
-          "v": "650 m"
+          "k": "Miradouro de Santa Luzia",
+          "v": "350 m"
         },
         "l2": {
-          "k": "Blumen Mira",
-          "v": "900 m"
+          "k": "Pastelaria Santo António",
+          "v": "300 m"
         },
         "l3": {
-          "k": "Tortenatelier",
-          "v": "1.2 km"
+          "k": "Farmácia Alfama",
+          "v": "400 m"
         },
         "l4": {
-          "k": "Bahnhof Potsdam",
-          "v": "2.1 km"
+          "k": "Metro Santa Apolónia",
+          "v": "700 m"
         },
-        "subject": "Wedding photography on 12 June 2027",
-        "sampleText": "Hello, we are getting married on 12 June 2027 at Gut Lindenhof near Potsdam, with about 80 guests, and are looking for a photographer in documentary style. Are you available that day?"
-      }
-    },
-    "guestLink": {
-      "eyebrow": "Included in the plans",
-      "title": "Guests answer online. Your list keeps itself.",
-      "lead": "With a plan, every packet can have a guest link. Share it in your invitation or group chat: guests say whether they come, with how many people and what they eat.",
-      "p1": "Answers land in your guest list, with companions and dietary needs.",
-      "p2": "Also after the download: the PDF is final, the guest list keeps updating.",
-      "p3": "Guests need no account. Switch the link off at any time; the answers stay.",
-      "p4": "Only you see the answers. Guest names are never sent to the AI.",
-      "note": "A single packet has the guest list too; there you enter the answers yourself.",
-      "toPricing": "Compare plans",
-      "mockLabel": "Example: the RSVP page a guest sees, and the guest list the answer lands in",
-      "mockEvent": "Anna & Ben · 12 June 2027",
-      "listTitle": "Your guest list",
-      "mockGuests": {
-        "g1": "Inge Weber +1",
-        "g2": "Jonas Hahn",
-        "g3": "Lena Brandt"
+        "mapsLink": "Google Maps",
+        "m1": {
+          "k": "Mosteiro dos Jerónimos",
+          "v": "Day 2"
+        },
+        "m2": {
+          "k": "Palácio da Pena",
+          "v": "Day 3"
+        },
+        "m3": {
+          "k": "LX Factory",
+          "v": "Day 5"
+        }
       }
     },
     "styles": {
       "eyebrow": "Designs",
       "title": "Find your style.",
-      "lead": "Every planning packet gets its own design for the whole document. These six directions show the range; yours is composed for your event.",
-      "sampleNote": "Sample wedding with example data.",
+      "lead": "Every travel guide gets its own design for the whole document. These six directions show the range; yours is composed for your trip.",
+      "sampleNote": "Sample trip with example data.",
       "cta": "Start with this design"
     },
     "compare": {
-      "title": "How do you plan your event today?",
+      "title": "How do you plan your trip today?",
       "criterion": "Criterion",
-      "diy": "Spreadsheets & notes",
-      "template": "Planner template",
+      "diy": "Notes & bookmarks",
+      "template": "Printed guidebook",
       "rows": {
         "time": {
           "label": "Time required",
@@ -1223,44 +1171,44 @@
         "cost": {
           "label": "Cost",
           "diy": "Your working time",
-          "template": "Template plus your time",
-          "us": "First packet free, then €30 net"
+          "template": "Book plus your time",
+          "us": "First guide free, then €30 net"
         },
         "plan": {
-          "label": "Timeline & run-of-show",
-          "diy": "Write yourself",
-          "template": "Fill in blank pages",
-          "us": "Drafted for your event, editable"
+          "label": "Day plans",
+          "diy": "Piece together yourself",
+          "template": "Suggested routes, not yours",
+          "us": "Planned for your days, editable"
         },
         "budget": {
           "label": "Budget split",
-          "diy": "Build the formulas",
-          "template": "By hand",
+          "diy": "Build the spreadsheet",
+          "template": "Rough price levels",
           "us": "Split, with chart and amounts"
         },
-        "seating": {
-          "label": "Seating chart",
-          "diy": "By hand",
-          "template": "Blank table plan",
-          "us": "Draft from your guest list"
+        "phrases": {
+          "label": "Key phrases",
+          "diy": "Look up yourself",
+          "template": "General phrase section",
+          "us": "For your destination, with pronunciation"
         },
         "location": {
-          "label": "Places near the venue",
+          "label": "Places near your stay",
           "diy": "Search yourself",
-          "template": "Search yourself",
+          "template": "Not for your address",
           "us": "Found and shown on a map"
         },
-        "inquiries": {
-          "label": "Vendor inquiries",
-          "diy": "Write each one",
-          "template": "Write each one",
-          "us": "Drafted per vendor"
+        "maps": {
+          "label": "Map links",
+          "diy": "Pins saved in an app",
+          "template": "None",
+          "us": "On every place in the PDF"
         },
         "design": {
           "label": "Design",
           "diy": "Depends on talent",
-          "template": "The same as other buyers'",
-          "us": "Its own design per packet"
+          "template": "The same for every reader",
+          "us": "Its own design per guide"
         }
       }
     },
@@ -1269,43 +1217,43 @@
       "items": {
         "pay": {
           "q": "Do I have to pay in advance?",
-          "a": "No. Your first planning packet is free, PDF download included. After that you create every packet for free and see it completely in the preview. You only pay at download, or use a plan."
+          "a": "No. Your first travel guide is free, PDF download included. After that you create every guide for free and see it completely in the preview. You only pay at download, or use a plan."
         },
         "pdf": {
           "q": "What can I import?",
-          "a": "Any PDF about your event: your notes, a venue offer or an existing plan. We take over date, guests, budget, venue, key dates and vendors; pictures in the PDF are added as photos. Or simply type everything into the form."
+          "a": "Any PDF about your trip: a booking confirmation, an itinerary or your notes. We take over destination, dates, travellers, the stay and your bookings; pictures in the PDF are added as photos. Or simply type everything into the form."
         },
         "wrong": {
           "q": "What if something is read incorrectly?",
-          "a": "All fields are editable. Imported values are marked so you can check them quickly. The same goes for the plan: every line of the timeline, the run-of-show, the budget and the inquiries can be changed."
+          "a": "All fields are editable. Imported values are marked so you can check them quickly. The same goes for the plan: every day, place, phrase, safety tip, packing item and budget line can be changed."
         },
-        "names": {
-          "q": "Does the AI see my guests' names?",
-          "a": "No. Names you type or paste into the guest list are never sent to the AI; for the plan it only gets counts, groups and how many guests have dietary needs, never what they are. If you import a PDF, the AI reads its text once to fill in the form, with e-mail addresses and phone numbers removed first, so better leave guest lists out of the PDF you import."
+        "health": {
+          "q": "What happens with dietary needs and mobility?",
+          "a": "Both are optional. They are only stored and sent to the AI if you tick the consent box, and only to plan this trip, for example to suggest suitable restaurants and routes. They are never printed in the guide. Untick the box and the details are deleted."
         },
-        "guestLink": {
-          "q": "How does the guest link work?",
-          "a": "It is part of the plans (Starter, Pro, Ultra). In the guest step you create one link per event and share it. Guests open it without an account, say whether they come, with how many people and what they eat, and the answer lands in your guest list, also after the PDF was downloaded. You can switch the link off at any time. With a single packet you keep the guest list yourself."
+        "maps": {
+          "q": "Are the places linked to a map?",
+          "a": "Yes. Every place in the day plans and the list of places links to a Google Maps search for that place at your destination; in the PDF the names are links. The map of your stay and what is nearby is printed in the guide as well."
         },
         "edit": {
-          "q": "Can I still change the packet after purchase?",
-          "a": "Until download you can change your packet as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed; the guest list stays open. Use “Duplicate” to create a copy as a new draft, for example for a second version (it counts as a new packet)."
+          "q": "Can I still change the guide after purchase?",
+          "a": "Until download you can change your guide as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed. Use “Duplicate” to create a copy as a new draft, for example for a second version (it counts as a new guide)."
         },
-        "seating": {
-          "q": "How is the seating chart made?",
-          "a": "From your guest list, without AI: everyone who has accepted or not answered yet gets a seat, groups sit together, and guests who declined get none. You set the seats per table (8 if you leave it empty). It is a first draft to print and adjust; without a guest list it plans tables for the expected number of guests."
+        "safety": {
+          "q": "Can I rely on the safety tips?",
+          "a": "They are short, general tips that the AI writes for your destination, and you can edit every one. Check them, and for current safety information follow the official travel advice of your country."
         },
         "languages": {
-          "q": "In which languages can I create the packet?",
-          "a": "German, English and Spanish. The language of the packet can differ from the interface language. For a family from several countries, create a copy per language (each counts as a packet of its own)."
+          "q": "In which languages can I create the guide?",
+          "a": "German, English and Spanish. The language of the guide can differ from the interface language. If you travel with people who prefer another language, create a copy per language (each counts as a guide of its own)."
         },
         "print": {
-          "q": "Can I print the packet or share it?",
-          "a": "Both. You get a print-ready A4 PDF: print it for the venue and your helpers, or send the file to everyone involved."
+          "q": "Can I print the guide or share it?",
+          "a": "Both. You get a print-ready A4 PDF: print it, keep it on your phone, or send the file to everyone travelling with you."
         },
         "storage": {
-          "q": "How long are my planning packets stored?",
-          "a": "Subscribers: permanently. If the plan ends, packets and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in."
+          "q": "How long are my travel guides stored?",
+          "a": "Subscribers: permanently. If the plan ends, guides and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in."
         },
         "cancel": {
           "q": "Can I cancel my plan?",
@@ -1318,30 +1266,30 @@
       }
     },
     "final": {
-      "title": "Your event deserves a plan everyone can follow.",
-      "subtitle": "Start for free now. You will see your planning packet in a few minutes.",
-      "cta": "Create your planning packet",
-      "micro": "No credit card needed · First planning packet incl. PDF free"
+      "title": "Your trip, planned day by day, in one guide.",
+      "subtitle": "Start for free now. You will see your travel guide in a few minutes.",
+      "cta": "Create your travel guide",
+      "micro": "No credit card needed · First travel guide incl. PDF free"
     }
   },
   "showcase": {
     "gallery": { "name": "Gallery", "text": "Quiet and light: generous white space, fine type and photos that lead. Paced with full-page pictures." },
-    "slate": { "name": "Slate", "text": "Structured and clear: firm columns, strong rules and condensed type. Suits city venues and company events." },
+    "slate": { "name": "Slate", "text": "Structured and clear: firm columns, strong rules and condensed type. Suits city trips and business travel." },
     "editorial": { "name": "Editorial", "text": "Magazine feel: pull quotes, big numerals and asymmetric image play with a deliberate rhythm." },
-    "heritage": { "name": "Heritage", "text": "For country estates, barns and castles: display serifs, fine frames and considered ornament." },
+    "heritage": { "name": "Heritage", "text": "For old towns, castles and slow travel: display serifs, fine frames and considered ornament." },
     "nocturne": { "name": "Nocturne", "text": "Dark pages, one warm accent and big photography. Cinematic, with chapter openers." },
     "graphic": { "name": "Graphic", "text": "Bold and direct: big capitals, thick rules, offset images and a typeset cover." }
   },
   "examples": {
-    "title": "Example planning packets",
-    "lead": "Six design directions, one engine. Every page is rendered live from the data, exactly as in your finished PDF, and your own planning packet gets a design composed just for it.",
-    "sampleNote": "All examples show a sample wedding with made-up example data.",
+    "title": "Example travel guides",
+    "lead": "Six design directions, one engine. Every page is rendered live from the data, exactly as in your finished PDF, and your own travel guide gets a design composed just for it.",
+    "sampleNote": "All examples show a sample trip to Lisbon with made-up example data.",
     "cta": "Start with this design"
   },
   "support": {
     "title": "Support",
     "subtitle": "Questions, problems or feedback? Write to us. We reply by email.",
-    "metaDescription": "Contact %brand% support: questions about planning packets, billing and technical issues.",
+    "metaDescription": "Contact %brand% support: questions about travel guides, billing and technical issues.",
     "name": "Name",
     "email": "Email",
     "topic": "Topic",
@@ -1363,7 +1311,7 @@
   },
   "footer": {
     "support": "Support & contact",
-    "tagline": "Planning packets for weddings and events, ready in minutes.",
+    "tagline": "Illustrated travel guides for your trip, ready in minutes.",
     "product": "Product",
     "features": "Features",
     "legal": "Legal",
@@ -1377,30 +1325,5 @@
     "privacy": { "title": "Privacy policy" },
     "terms": { "title": "Terms and conditions" },
     "withdrawal": { "title": "Right of withdrawal" }
-  },
-  "rsvp": {
-    "metaTitle": "Your answer",
-    "untitled": "You are invited",
-    "question": "Will you come?",
-    "yes": "Yes, I will come",
-    "no": "Sorry, I can't come",
-    "name": "Your name",
-    "email": "E-mail (optional)",
-    "emailHint": "Needed if you want to change your answer later.",
-    "plusOnes": "How many people are you bringing?",
-    "dietary": "Anything you don't eat?",
-    "dietaryPlaceholder": "e.g. vegetarian, no nuts",
-    "note": "A note for the hosts (optional)",
-    "send": "Send my answer",
-    "thanksYes": "Thank you! The hosts look forward to seeing you.",
-    "thanksNo": "Thank you for letting the hosts know.",
-    "change": "Changed your mind? Answer again with the same e-mail address.",
-    "privacy": "Your answer goes to the hosts' guest list and is used to plan this event.",
-    "error": "Your answer could not be sent. Please try again.",
-    "rateLimited": "Too many answers from here in a short time. Please try again later.",
-    "missingTitle": "This link is not active",
-    "missingText": "The hosts may have switched it off. Please ask them for a new link.",
-    "privacyLink": "Privacy policy",
-    "dietaryConsent": "I agree that this information is stored and passed to the hosts so they can plan the food. It may say something about my health or beliefs. I can withdraw at any time by answering again without it."
   }
 }

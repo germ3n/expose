@@ -869,126 +869,128 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- run-of-show ---------- */
-.x2-schedule {
-  flex: none;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.x2-schedule li {
-  display: grid;
-  grid-template-columns: 18mm 1fr auto;
-  gap: 4mm;
-  align-items: baseline;
-  padding: 2.2mm 0;
-  border-bottom: 0.2mm solid var(--d-line);
-  break-inside: avoid;
-}
+/* ---------- a day ---------- */
 .x2-time {
   font-family: var(--x-font-heading);
   font-weight: var(--d-weight);
   color: var(--d-accent);
   font-variant-numeric: tabular-nums;
 }
-.x2-who {
-  font-size: 7.4pt;
-  color: var(--d-muted);
-  text-align: right;
+.x2-day {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--d-gap) * 0.7);
+  break-inside: avoid;
+}
+.x2-day + .x2-day {
+  padding-top: var(--d-gap);
+  border-top: 0.25mm solid var(--d-line);
+}
+.x2-day-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8mm;
+}
+.x2-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.x2-stops li {
+  display: grid;
+  grid-template-columns: 22mm 1fr;
+  gap: 4mm;
+  align-items: baseline;
+  padding: 2mm 0;
+  border-bottom: 0.2mm solid var(--d-line);
+  text-wrap: pretty;
+}
+.x2-tip {
+  padding: 2.6mm 3.4mm;
+  background: color-mix(in srgb, var(--d-accent) 8%, var(--d-surface));
+  border-left: 0.8mm solid var(--d-accent);
+  border-radius: var(--d-radius, 0);
+}
+.x2-day-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4mm 3mm;
+  font-size: 7.6pt;
+}
+.x2-day-places a,
+.x2-place-name {
+  color: var(--d-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.6mm;
 }
 
-/* ---------- vendors and inquiries ---------- */
-.x2-vendors {
+/* ---------- places ---------- */
+.x2-places {
   flex: none;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.x2-vendors li {
+.x2-places li {
   display: grid;
-  grid-template-columns: 28mm 1fr auto;
-  gap: 3mm;
+  grid-template-columns: 18mm 1fr;
+  gap: 4mm;
   align-items: baseline;
-  padding: 1.8mm 0;
+  padding: 2mm 0;
   border-bottom: 0.2mm solid var(--d-line);
-}
-.x2-tag {
-  font-size: 6.6pt;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.6mm 1.8mm;
-  border: 0.2mm solid var(--d-line);
-  border-radius: 999px;
-  color: var(--d-muted);
-}
-.x2-tag[data-on] {
-  background: var(--d-accent);
-  border-color: var(--d-accent);
-  color: var(--d-on-accent);
-}
-.x2-inquiries {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--d-gap) * 1.1);
-}
-.x2-inquiry {
-  padding: calc(var(--d-gap) * 0.8);
-  background: color-mix(in srgb, var(--d-accent) 6%, var(--d-surface));
-  border-radius: var(--d-radius, 0);
   break-inside: avoid;
 }
-.x2-inquiry p + p {
-  margin-top: 1.2mm;
-}
-.x2-subject {
+.x2-place-name {
   font-weight: 600;
 }
+.x2-place-note {
+  display: block;
+  color: var(--d-muted);
+  font-size: 0.92em;
+}
 
-/* ---------- seating chart ---------- */
-.x2-tables {
+/* ---------- phrases ---------- */
+.x2-phrases {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: calc(var(--d-gap) * 1.2) var(--d-gap);
+  grid-template-columns: repeat(auto-fill, minmax(72mm, 1fr));
+  gap: 0 var(--d-gap);
 }
-.x2-tables:not([data-named]) {
-  grid-template-columns: repeat(4, 1fr);
-}
-.x2-table {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.6mm;
+.x2-phrases > div {
+  padding: 2.2mm 0;
+  border-bottom: 0.2mm solid var(--d-line);
   break-inside: avoid;
 }
-.x2-table-ring {
-  width: 14mm;
-  height: 14mm;
-  border-radius: 50%;
-  border: 0.5mm solid var(--d-accent);
-  display: grid;
-  place-items: center;
+.x2-phrases dt {
   font-family: var(--x-font-heading);
   font-weight: var(--d-weight);
-  font-size: 11pt;
-  color: var(--d-accent);
+  font-size: calc(var(--d-body) * 1.2);
 }
-.x2-table ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  text-align: center;
-  font-size: 7.6pt;
-  line-height: 1.4;
-}
-.x2-table .x2-free {
-  color: var(--d-muted);
-  font-style: italic;
-}
-.x2-table figcaption {
+.x2-say {
+  display: block;
+  font-family: var(--x-font-body);
   font-size: 7.4pt;
+  font-style: italic;
   color: var(--d-muted);
+}
+.x2-phrases dd {
+  margin-top: 0.6mm;
+}
+
+/* ---------- packing list ---------- */
+.x2-packing {
+  flex: none;
+  columns: 2;
+  column-gap: calc(var(--d-gap) * 1.6);
+}
+.x2-packing section {
+  break-inside: avoid;
+  margin-bottom: var(--d-gap);
+}
+.x2-packing .x2-checklist li {
+  grid-template-columns: 5mm 1fr;
+  padding: 1.4mm 0;
 }
 
 /* ---------- contact (full dark page) ---------- */

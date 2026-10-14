@@ -104,7 +104,7 @@ def test_support_message_is_stored_and_mailed(client, db, mailer):
     row = db.query(SupportMessage).one()
     assert (row.email, row.topic, row.user_id, row.name) == ("anna@example.com", "billing", None, "Anna B")
     mail = mailer.outbox[-1]
-    assert mail["to"] == "support@eventdraft.app" and mail["reply_to"] == "anna@example.com"
+    assert mail["to"] == "support@traveldraft.app" and mail["reply_to"] == "anna@example.com"
     assert "Rechnung" in mail["body"]
 
 
