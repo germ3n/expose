@@ -56,7 +56,9 @@ export function fitView(points: MapPoint[], width: number, height: number, paddi
 export function toPixel(view: MapView, p: MapPoint): { x: number; y: number } {
   const c = project(view.center.lat, view.center.lng, view.zoom);
   const q = project(p.lat, p.lng, view.zoom);
-  return { x: view.width / 2 + (q.x - c.x), y: view.height / 2 + (q.y - c.y) };
+  // rounded: server and browser differ in the last digits of Math.sin/log, which broke hydration of the map
+  const r = (v: number) => Math.round(v * 100) / 100;
+  return { x: r(view.width / 2 + (q.x - c.x)), y: r(view.height / 2 + (q.y - c.y)) };
 }
 
 /** Deterministic pseudo random generator (for the stylized placeholder streets). */
