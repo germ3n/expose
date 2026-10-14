@@ -56,5 +56,5 @@ def render_data(e: Expose, *, token: str, watermark: bool) -> dict:
     """Payload for the render route / PDF renderer (CV + theme), under a render token. The photo URL carries the
     token, because the renderer has no session."""
     cv = normalise(get_cv(e))
-    return {"cv": cv.model_dump(mode="json"), "theme": cv.theme or DEFAULT_THEME, "language": e.language,
+    return {"kind": "cv", "cv": cv.model_dump(mode="json"), "theme": cv.theme or DEFAULT_THEME, "language": e.language,
             "photo_url": f"/api/files/{cv.photo}?token={token}" if cv.photo else None, "watermark": watermark}

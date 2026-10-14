@@ -5,7 +5,7 @@ import { routing, isLocale } from "./i18n/routing";
 const intl = createMiddleware(routing);
 
 /** Areas that need a signed-in user (optimistic check of the session cookie; the API enforces it). */
-const PROTECTED = /^\/(dashboard|cv|profile|billing)(\/|$)/;
+const PROTECTED = /^\/(dashboard|cv|kit|profile|billing)(\/|$)/;
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

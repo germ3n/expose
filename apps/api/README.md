@@ -6,6 +6,13 @@ Without any API keys everything runs on fakes (AI, Stripe, Google login, PDF ren
 The product is a CV generator. A CV is one row of the `exposes` table (the name is from the product's first
 version, a property-brochure generator); its content is `app/cv.py`, stored in the row's `data` column.
 
+An **application kit** (cover letter, 30-60-90 day plan, LinkedIn messages for one job) is its own row with
+`data.kind == "kit"` (`app/kit.py`): it keeps a copy of the CV it was made from, the job (ad text, optional company
+page read by `services/web_fetch.py`, which refuses private addresses), and the texts the AI wrote
+(`services/kit_svc.py`, prompts `kit_system` / `kit_generate`). Payment, download, lock and duplicate are shared with
+CVs; its price is `KIT_PRICE_CENTS` (0 = the CV price). Endpoints: `routers/kits.py`; the PDF renderer reads both
+kinds from `GET /exposes/{id}/render-data`.
+
 ## Run locally
 
 ```bash

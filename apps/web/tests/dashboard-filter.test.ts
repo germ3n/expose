@@ -7,6 +7,7 @@ const base: ExposeSummary = {
   title: null,
   status: "draft",
   language: "de",
+  kind: "cv",
   created_at: "2026-10-01T10:00:00Z",
   updated_at: "2026-10-01T10:00:00Z",
   locked: false,

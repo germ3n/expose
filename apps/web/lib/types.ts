@@ -100,13 +100,15 @@ export interface Profile {
 
 export type ExposeStatus = "draft" | "purchased" | "downloaded";
 
-/** One CV in the list (the API calls the documents "exposes", from the product's first version). */
+/** One document in the list: a CV, or an application kit (the API calls documents "exposes", from the product's
+ * first version). */
 export interface ExposeSummary {
   id: string;
-  /** The name on the CV. */
+  /** The name on the CV; for a kit "Company · Role". */
   title: string | null;
   status: ExposeStatus;
   language: Locale;
+  kind: "cv" | "kit";
   created_at: string;
   updated_at: string;
   /** Downloaded: final, no further edits. */

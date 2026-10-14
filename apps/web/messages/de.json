@@ -261,7 +261,9 @@
       "next": "Weiter",
       "preview": "Live-Vorschau",
       "filled": "Erledigt",
-      "empty": "Offen"
+      "empty": "Offen",
+      "kit": "Bewerbungspaket",
+      "kitHint": "Anschreiben, 30-60-90-Tage-Plan und LinkedIn-Nachrichten für eine Stelle, aus diesem Lebenslauf"
     },
     "sections": {
       "contact": {
@@ -410,7 +412,9 @@
       "quotaLabel": "Verbrauchtes Monatskontingent",
       "quota": "Noch {left} von {total} Lebensläufen",
       "expires": "Nicht genutzte Lebensläufe verfallen am Ende des Zeitraums."
-    }
+    },
+    "newKit": "Neues Bewerbungspaket",
+    "kitLabel": "Bewerbungspaket"
   },
   "pricing": {
     "eyebrow": "Preise",
@@ -590,7 +594,11 @@
         "edit": { "q": "Kann ich den Lebenslauf nach dem Download noch ändern?", "a": "Bis zum Download können Sie ihn beliebig oft ändern. Nach dem Download ist der Lebenslauf final; über „Duplizieren“ starten Sie eine neue Version, zum Beispiel für eine weitere Bewerbung." },
         "storage": { "q": "Wie lange werden meine Lebensläufe gespeichert?", "a": "Abonnenten: dauerhaft. Endet das Abo, werden Lebensläufe und Dateien einen Monat später gelöscht. Einzelne Lebensläufe bleiben erhalten, solange Ihr Konto aktiv ist." },
         "cancel": { "q": "Kann ich mein Abo kündigen?", "a": "Ja, jederzeit. Die Kündigung verwalten Sie in Ihrem Konto." },
-        "invoice": { "q": "Erhalte ich eine Rechnung?", "a": "Ja, zu jeder Zahlung wird automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto erstellt." }
+        "invoice": { "q": "Erhalte ich eine Rechnung?", "a": "Ja, zu jeder Zahlung wird automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto erstellt." },
+        "kit": {
+          "q": "Schreiben Sie auch mein Anschreiben?",
+          "a": "Ja. Erstellen Sie aus Ihrem Lebenslauf für jede Stelle ein Bewerbungspaket: Anschreiben, 30-60-90-Tage-Plan und vier LinkedIn-Nachrichten, auf die Anzeige zugeschnitten. Jedes Paket wird wie ein Lebenslauf bezahlt (einzeln oder aus Ihrem Abo), und Sie können vor dem Download alles bearbeiten."
+        }
       }
     },
     "final": {
@@ -598,6 +606,30 @@
       "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie das Ergebnis.",
       "cta": "Lebenslauf erstellen",
       "micro": "Keine Kreditkarte nötig · Erster Lebenslauf kostenlos"
+    },
+    "kit": {
+      "eyebrow": "Bewerbungspaket",
+      "title": "Ein Lebenslauf, für jede Stelle die passende Bewerbung.",
+      "lead": "Fügen Sie die Stellenanzeige oder die Seite des Unternehmens ein, wählen Sie einen Ton und erhalten Sie alles für genau diese Bewerbung, aus Ihrem Lebenslauf.",
+      "points": {
+        "letter": {
+          "title": "Anschreiben im Design Ihres Lebenslaufs",
+          "text": "Auf die Anzeige zugeschnitten, mit Ihren echten Ergebnissen aus dem Lebenslauf. Gleiches Layout, gleiche Farbe und Schriften."
+        },
+        "plan": {
+          "title": "30-60-90-Tage-Plan",
+          "text": "Was Sie in den ersten drei Monaten tun würden. Ein starkes Extra für das Gespräch."
+        },
+        "outreach": {
+          "title": "LinkedIn-Nachrichten",
+          "text": "Kontaktanfrage (innerhalb der 300 Zeichen von LinkedIn), Nachricht an die Führungskraft, Bitte um Empfehlung und Nachfassen."
+        },
+        "facts": {
+          "title": "Nur Fakten aus Ihrem Lebenslauf",
+          "text": "Die KI erfindet keine Erfahrung und keine Zahlen. Jede Zeile bleibt bearbeitbar."
+        }
+      },
+      "sampleNote": "Beispiel mit erfundener Person und erfundenem Unternehmen."
     }
   },
   "examples": {
@@ -667,5 +699,152 @@
     "privacy": { "title": "Datenschutz" },
     "terms": { "title": "AGB" },
     "withdrawal": { "title": "Widerrufsbelehrung" }
+  },
+  "kit": {
+    "creating": "Ihr Bewerbungspaket wird angelegt …",
+    "label": "Bewerbungspaket",
+    "untitled": "Neue Bewerbung",
+    "loadError": "Das Bewerbungspaket konnte nicht geladen werden.",
+    "saving": "Wird gespeichert …",
+    "saved": "Gespeichert",
+    "download": "PDF herunterladen",
+    "steps": "Teile",
+    "filled": "fertig",
+    "empty": "noch leer",
+    "stepOf": "Teil {n} von {total}",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "preview": "Vorschau",
+    "previewNeedsCv": "Wählen Sie zuerst einen Lebenslauf oder laden Sie Ihren hoch. Das Anschreiben erscheint in dessen Design.",
+    "page": {
+      "letter": "Anschreiben",
+      "plan": "30-60-90-Tage-Plan",
+      "outreach": "LinkedIn-Nachrichten"
+    },
+    "step": {
+      "job": {
+        "label": "Die Stelle",
+        "brief": "Ihr Lebenslauf, die Stellenanzeige oder die Seite des Unternehmens und wie Sie klingen möchten. Dann schreibt die KI alles in einem Durchgang."
+      },
+      "letter": {
+        "label": "Anschreiben",
+        "brief": "Auf diese Stelle zugeschnitten, nur mit dem, was Ihr Lebenslauf hergibt. Ändern Sie jede Zeile nach Belieben."
+      },
+      "plan": {
+        "label": "30-60-90-Tage-Plan",
+        "brief": "Was Sie in den ersten drei Monaten tun würden. Für das Gespräch oder als Anlage zur Bewerbung."
+      },
+      "outreach": {
+        "label": "LinkedIn-Nachrichten",
+        "brief": "Vier kurze Nachrichten zum Kopieren: Kontaktanfrage, Nachricht an die Führungskraft, Bitte um Empfehlung und Nachfassen."
+      }
+    },
+    "write": "Bewerbung schreiben lassen",
+    "rewrite": "Neu schreiben",
+    "writing": "Wird geschrieben … (etwa eine Minute)",
+    "writeHint": "Schreibt Anschreiben, Plan und Nachrichten in einem Durchgang, in der Sprache dieses Pakets.",
+    "writeNeeds": "Braucht einen Lebenslauf und die Stellenanzeige oder die Seite des Unternehmens.",
+    "written": "Ihr Bewerbungspaket ist geschrieben.",
+    "notWritten": "Noch nichts geschrieben. Füllen Sie die Stelle aus und klicken Sie auf „Bewerbung schreiben lassen“.",
+    "rewriteTitle": "Alles neu schreiben?",
+    "rewriteText": "Anschreiben, Plan und Nachrichten werden ersetzt, auch Ihre eigenen Änderungen.",
+    "sourceError": "Der Lebenslauf konnte nicht übernommen werden.",
+    "notReady": "Zum Herunterladen braucht das Paket einen Lebenslauf mit Ihrem Namen und ein geschriebenes Anschreiben.",
+    "downloadError": "Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "confirmText": "Nach dem ersten Download ist dieses Bewerbungspaket final und kann nicht mehr geändert werden. Sie können es jederzeit erneut herunterladen oder für die nächste Stelle duplizieren.",
+    "locked": "Dieses Bewerbungspaket wurde heruntergeladen und ist final. Die LinkedIn-Nachrichten können Sie weiterhin kopieren und das PDF erneut herunterladen.",
+    "payTitle": "Bewerbungspaket kaufen",
+    "payText": "Ihr kostenloses Dokument und Ihr Kontingent sind aufgebraucht. Dieses Paket kostet {net} netto ({gross} inkl. MwSt.).",
+    "pay": "Weiter zur Zahlung",
+    "payError": "Die Zahlungsseite konnte nicht geöffnet werden.",
+    "paid": "Bezahlt. Sie können Ihr Bewerbungspaket jetzt herunterladen.",
+    "payCancelled": "Die Zahlung wurde abgebrochen.",
+    "errors": {
+      "kit_needs_cv": "Wählen Sie zuerst einen Lebenslauf oder laden Sie Ihren hoch.",
+      "kit_needs_job": "Fügen Sie zuerst die Stellenanzeige ein oder geben Sie die Seite des Unternehmens an.",
+      "url_invalid": "Dieser Link kann nicht verwendet werden. Geben Sie die öffentliche Adresse der Stellen- oder Unternehmensseite an.",
+      "url_blocked": "Diese Seite erlaubt kein automatisches Lesen. Fügen Sie stattdessen die Stellenanzeige ein.",
+      "url_unreachable": "Die Seite war nicht erreichbar. Prüfen Sie den Link oder fügen Sie die Stellenanzeige ein.",
+      "url_empty": "Die Seite enthält keinen lesbaren Text. Fügen Sie stattdessen die Stellenanzeige ein.",
+      "ai_failed": "Die Texte konnten nicht geschrieben werden. Bitte versuchen Sie es erneut.",
+      "ai_rate_limited": "Zu viele KI-Anfragen in kurzer Zeit. Bitte warten Sie einen Moment."
+    },
+    "job": {
+      "cvTitle": "Ihr Lebenslauf",
+      "cvCurrent": "Verwendet: {name}",
+      "cvNone": "Noch kein Lebenslauf gewählt.",
+      "untitledCv": "Lebenslauf ohne Namen",
+      "cvPick": "Einen Ihrer Lebensläufe wählen",
+      "upload": "Lebenslauf hochladen (PDF)",
+      "cvHint": "Das Paket behält eine eigene Kopie; spätere Änderungen am Lebenslauf ändern es nicht. Wählen Sie ihn erneut, um es zu aktualisieren.",
+      "cvNew": "Neuen Lebenslauf erstellen",
+      "role": "Stelle",
+      "rolePlaceholder": "z. B. Senior Product Designer",
+      "company": "Unternehmen",
+      "companyPlaceholder": "z. B. Fabrikam",
+      "manager": "Ansprechperson",
+      "managerHint": "Wie in der Anzeige genannt. Leer lassen für eine neutrale Anrede.",
+      "url": "Stellen- oder Unternehmensseite",
+      "urlHint": "Optional. Wir lesen die Seite einmal, wenn das Paket geschrieben wird.",
+      "ad": "Stellenanzeige",
+      "adHint": "Fügen Sie die ganze Anzeige ein: Aufgaben, Anforderungen, Angebot.",
+      "adPlaceholder": "Stellenbeschreibung hier einfügen …",
+      "tone": "Ton",
+      "tones": {
+        "confident": {
+          "name": "Selbstbewusst",
+          "text": "Klare Aussagen, belegt mit Ihren Ergebnissen."
+        },
+        "concise": {
+          "name": "Knapp",
+          "text": "Kurz und direkt. Nur das Wichtige."
+        },
+        "technical": {
+          "name": "Fachlich",
+          "text": "Methoden, Werkzeuge und Zahlen im Vordergrund."
+        }
+      }
+    },
+    "letter": {
+      "recipient": "Empfänger",
+      "date": "Datum",
+      "subject": "Betreff",
+      "greeting": "Anrede",
+      "paragraphs": "Absätze",
+      "paragraph": "Absatz {n}",
+      "removeParagraph": "Absatz {n} entfernen",
+      "addParagraph": "Absatz hinzufügen",
+      "closing": "Grußformel"
+    },
+    "plan": {
+      "focus": "Schwerpunkt",
+      "days30": "Tag 1–30",
+      "days60": "Tag 31–60",
+      "days90": "Tag 61–90",
+      "item": "{phase}, Schritt {n}",
+      "removeItem": "{phase}, Schritt {n} entfernen",
+      "addItem": "Schritt hinzufügen"
+    },
+    "outreach": {
+      "copy": "Kopieren",
+      "copied": "Kopiert.",
+      "copyFailed": "Kopieren hat nicht funktioniert. Markieren Sie den Text und kopieren Sie ihn von Hand.",
+      "connection_note": {
+        "label": "Kontaktanfrage",
+        "hint": "Wird mit der Anfrage gesendet; LinkedIn erlaubt höchstens 300 Zeichen."
+      },
+      "hiring_manager": {
+        "label": "An die einstellende Führungskraft",
+        "hint": "Nach der Bewerbung, als Nachricht oder InMail."
+      },
+      "referral": {
+        "label": "Bitte um Empfehlung",
+        "hint": "An jemanden, der dort arbeitet. Ohne Druck."
+      },
+      "follow_up": {
+        "label": "Nachfassen",
+        "hint": "Etwa eine Woche nach der Bewerbung, falls Sie nichts gehört haben."
+      }
+    }
   }
 }

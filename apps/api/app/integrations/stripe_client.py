@@ -55,7 +55,8 @@ class StripeGateway(ABC):
 
     @abstractmethod
     def create_payment_checkout(
-        self, *, customer_id: str, expose_id: str, user_id: str, success_url: str, cancel_url: str, locale: str
+        self, *, customer_id: str, expose_id: str, user_id: str, success_url: str, cancel_url: str, locale: str,
+        amount_cents: int, product: str,
     ) -> CheckoutSession: ...
 
     @abstractmethod
@@ -121,18 +122,20 @@ class RealStripeGateway(StripeGateway):
             if getattr(exc, "code", None) != "resource_missing":  # already gone is fine
                 raise
 
-    def create_payment_checkout(self, *, customer_id, expose_id, user_id, success_url, cancel_url, locale):
+    def create_payment_checkout(self, *, customer_id, expose_id, user_id, success_url, cancel_url, locale,
+                                amount_cents, product):
         s = self.s
-        if s.stripe_price_id_expose:
+        # the configured Stripe price is the CV's; any other product (or price) goes inline
+        if s.stripe_price_id_expose and product == "CV" and amount_cents == s.expose_price_cents:
             line_item = {"price": s.stripe_price_id_expose, "quantity": 1}
         else:
             line_item = {
                 "quantity": 1,
                 "price_data": {
                     "currency": "eur",
-                    "unit_amount": s.expose_price_cents,  # net price
+                    "unit_amount": amount_cents,  # net price
                     "tax_behavior": "exclusive",
-                    "product_data": {"name": "Expose", "tax_code": "txcd_10000000"},
+                    "product_data": {"name": product, "tax_code": "txcd_10000000"},
                 },
             }
         params = dict(
@@ -278,7 +281,8 @@ class FakeStripeGateway(StripeGateway):
         self.sessions[sid] = meta
         return CheckoutSession(sid, f"{self.s.api_public_url.rstrip('/')}/api/dev/stripe/checkout/{sid}")
 
-    def create_payment_checkout(self, *, customer_id, expose_id, user_id, success_url, cancel_url, locale):
+    def create_payment_checkout(self, *, customer_id, expose_id, user_id, success_url, cancel_url, locale,
+                                amount_cents, product):
         return self._session({"mode": "payment", "customer": customer_id, "expose_id": expose_id,
                               "user_id": user_id, "success_url": success_url})
 

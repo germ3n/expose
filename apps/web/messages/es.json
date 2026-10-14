@@ -261,7 +261,9 @@
       "next": "Siguiente",
       "preview": "Vista previa",
       "filled": "Hecho",
-      "empty": "Pendiente"
+      "empty": "Pendiente",
+      "kit": "Paquete de candidatura",
+      "kitHint": "Carta de presentación, plan de 30-60-90 días y mensajes de LinkedIn para un puesto, a partir de este CV"
     },
     "sections": {
       "contact": {
@@ -410,7 +412,9 @@
       "quotaLabel": "Cupo mensual utilizado",
       "quota": "Quedan {left} de {total} currículums",
       "expires": "Los currículums no utilizados caducan al final del periodo."
-    }
+    },
+    "newKit": "Nuevo paquete de candidatura",
+    "kitLabel": "Paquete de candidatura"
   },
   "pricing": {
     "eyebrow": "Precios",
@@ -590,7 +594,11 @@
         "edit": { "q": "¿Puedo cambiar el currículum después de descargarlo?", "a": "Hasta que lo descargue, cámbielo tantas veces como quiera. Tras la descarga, el currículum es definitivo; use «Duplicar» para empezar una nueva versión, por ejemplo para otra candidatura." },
         "storage": { "q": "¿Cuánto tiempo se guardan mis currículums?", "a": "Suscriptores: de forma permanente. Si finaliza el plan, los currículums y archivos se eliminan un mes después. Los currículums individuales se conservan mientras su cuenta esté activa." },
         "cancel": { "q": "¿Puedo cancelar mi plan?", "a": "Sí, cuando quiera. Gestiona la cancelación en su cuenta." },
-        "invoice": { "q": "¿Recibo una factura?", "a": "Sí, cada pago genera automáticamente una factura con el IVA desglosado en su cuenta." }
+        "invoice": { "q": "¿Recibo una factura?", "a": "Sí, cada pago genera automáticamente una factura con el IVA desglosado en su cuenta." },
+        "kit": {
+          "q": "¿También redactan mi carta de presentación?",
+          "a": "Sí. Cree a partir de su CV un paquete de candidatura para cada puesto: carta de presentación, plan de 30-60-90 días y cuatro mensajes de LinkedIn, adaptados a la oferta. Cada paquete se paga como un CV (por paquete o con su plan), y puede editarlo todo antes de descargarlo."
+        }
       }
     },
     "final": {
@@ -598,6 +606,30 @@
       "subtitle": "Empiece gratis ahora. En pocos minutos verá el resultado.",
       "cta": "Crear currículum",
       "micro": "Sin tarjeta de crédito · Primer currículum gratis"
+    },
+    "kit": {
+      "eyebrow": "Paquete de candidatura",
+      "title": "Un CV, una candidatura a medida para cada puesto.",
+      "lead": "Pegue la oferta o la página de la empresa, elija un tono y obtenga todo lo necesario para esa candidatura, a partir de su CV.",
+      "points": {
+        "letter": {
+          "title": "Carta de presentación con el diseño de su CV",
+          "text": "Adaptada a la oferta, con sus resultados reales del CV. Mismo diseño, color y tipografías que su CV."
+        },
+        "plan": {
+          "title": "Plan de 30-60-90 días",
+          "text": "Lo que haría en sus tres primeros meses. Un buen extra para la entrevista."
+        },
+        "outreach": {
+          "title": "Mensajes de LinkedIn",
+          "text": "Solicitud de contacto (dentro de los 300 caracteres de LinkedIn), mensaje a la persona responsable, petición de recomendación y seguimiento."
+        },
+        "facts": {
+          "title": "Solo datos de su CV",
+          "text": "La IA no inventa experiencia ni cifras. Cada línea se puede editar."
+        }
+      },
+      "sampleNote": "Ejemplo con una persona y una empresa inventadas."
     }
   },
   "examples": {
@@ -667,5 +699,152 @@
     "privacy": { "title": "Política de privacidad" },
     "terms": { "title": "Condiciones generales" },
     "withdrawal": { "title": "Derecho de desistimiento" }
+  },
+  "kit": {
+    "creating": "Creando su paquete de candidatura …",
+    "label": "Paquete de candidatura",
+    "untitled": "Nueva candidatura",
+    "loadError": "No se pudo cargar el paquete de candidatura.",
+    "saving": "Guardando …",
+    "saved": "Guardado",
+    "download": "Descargar PDF",
+    "steps": "Partes",
+    "filled": "listo",
+    "empty": "aún vacío",
+    "stepOf": "Parte {n} de {total}",
+    "previous": "Atrás",
+    "next": "Siguiente",
+    "preview": "Vista previa",
+    "previewNeedsCv": "Elija primero un CV o suba el suyo. La carta se imprime con su diseño.",
+    "page": {
+      "letter": "Carta de presentación",
+      "plan": "Plan de 30-60-90 días",
+      "outreach": "Mensajes de LinkedIn"
+    },
+    "step": {
+      "job": {
+        "label": "El puesto",
+        "brief": "Su CV, la oferta o la página de la empresa, y el tono que desea. Después la IA lo redacta todo de una vez."
+      },
+      "letter": {
+        "label": "Carta de presentación",
+        "brief": "Adaptada a este puesto, solo con lo que dice su CV. Cambie cualquier línea."
+      },
+      "plan": {
+        "label": "Plan de 30-60-90 días",
+        "brief": "Lo que haría en sus tres primeros meses. Para la entrevista o como anexo a su candidatura."
+      },
+      "outreach": {
+        "label": "Mensajes de LinkedIn",
+        "brief": "Cuatro mensajes breves para copiar: solicitud de contacto, mensaje a la persona responsable, petición de recomendación y seguimiento."
+      }
+    },
+    "write": "Redactar mi candidatura",
+    "rewrite": "Redactar de nuevo",
+    "writing": "Redactando … (alrededor de un minuto)",
+    "writeHint": "Redacta la carta, el plan y los mensajes de una vez, en el idioma de este paquete.",
+    "writeNeeds": "Necesita un CV y la oferta o la página de la empresa.",
+    "written": "Su paquete de candidatura está redactado.",
+    "notWritten": "Aún no hay nada redactado. Complete el puesto y pulse «Redactar mi candidatura».",
+    "rewriteTitle": "¿Redactar todo de nuevo?",
+    "rewriteText": "Se sustituyen la carta, el plan y los mensajes, incluidos sus propios cambios.",
+    "sourceError": "No se pudo tomar el CV.",
+    "notReady": "Para descargarlo, el paquete necesita un CV con su nombre y una carta redactada.",
+    "downloadError": "La descarga ha fallado. Inténtelo de nuevo.",
+    "confirmText": "Tras la primera descarga, este paquete de candidatura es definitivo y ya no se puede modificar. Puede descargarlo de nuevo cuando quiera o duplicarlo para el siguiente puesto.",
+    "locked": "Este paquete de candidatura se ha descargado y es definitivo. Puede seguir copiando los mensajes de LinkedIn y descargar el PDF de nuevo.",
+    "payTitle": "Comprar este paquete de candidatura",
+    "payText": "Su documento gratuito y su cupo están agotados. Este paquete cuesta {net} netos ({gross} con IVA).",
+    "pay": "Continuar al pago",
+    "payError": "No se pudo abrir la página de pago.",
+    "paid": "Pagado. Ya puede descargar su paquete de candidatura.",
+    "payCancelled": "Se ha cancelado el pago.",
+    "errors": {
+      "kit_needs_cv": "Elija primero un CV o suba el suyo.",
+      "kit_needs_job": "Pegue primero la oferta o indique la página de la empresa.",
+      "url_invalid": "Ese enlace no se puede usar. Indique la dirección pública de la oferta o de la empresa.",
+      "url_blocked": "Ese sitio no permite la lectura automática. Pegue la oferta en su lugar.",
+      "url_unreachable": "No se pudo acceder a la página. Compruebe el enlace o pegue la oferta.",
+      "url_empty": "La página no tiene texto legible. Pegue la oferta en su lugar.",
+      "ai_failed": "No se pudieron redactar los textos. Inténtelo de nuevo.",
+      "ai_rate_limited": "Demasiadas solicitudes a la IA en poco tiempo. Espere un momento."
+    },
+    "job": {
+      "cvTitle": "Su CV",
+      "cvCurrent": "En uso: {name}",
+      "cvNone": "Aún no ha elegido ningún CV.",
+      "untitledCv": "CV sin nombre",
+      "cvPick": "Elija uno de sus CV",
+      "upload": "Subir CV (PDF)",
+      "cvHint": "El paquete guarda su propia copia; los cambios posteriores del CV no lo modifican. Vuelva a elegirlo para actualizarlo.",
+      "cvNew": "Crear un CV nuevo",
+      "role": "Puesto",
+      "rolePlaceholder": "p. ej. Senior Product Designer",
+      "company": "Empresa",
+      "companyPlaceholder": "p. ej. Fabrikam",
+      "manager": "Persona de contacto",
+      "managerHint": "Tal como aparece en la oferta. Déjelo vacío para un saludo neutro.",
+      "url": "Página de la oferta o de la empresa",
+      "urlHint": "Opcional. Leemos la página una vez al redactar el paquete.",
+      "ad": "Oferta de empleo",
+      "adHint": "Pegue la oferta completa: funciones, requisitos, lo que ofrecen.",
+      "adPlaceholder": "Pegue aquí la descripción del puesto …",
+      "tone": "Tono",
+      "tones": {
+        "confident": {
+          "name": "Seguro",
+          "text": "Afirmaciones claras, respaldadas por sus resultados."
+        },
+        "concise": {
+          "name": "Conciso",
+          "text": "Breve y directo. Solo lo importante."
+        },
+        "technical": {
+          "name": "Técnico",
+          "text": "Métodos, herramientas y cifras por delante."
+        }
+      }
+    },
+    "letter": {
+      "recipient": "Destinatario",
+      "date": "Fecha",
+      "subject": "Asunto",
+      "greeting": "Saludo",
+      "paragraphs": "Párrafos",
+      "paragraph": "Párrafo {n}",
+      "removeParagraph": "Quitar párrafo {n}",
+      "addParagraph": "Añadir párrafo",
+      "closing": "Despedida"
+    },
+    "plan": {
+      "focus": "Enfoque",
+      "days30": "Días 1–30",
+      "days60": "Días 31–60",
+      "days90": "Días 61–90",
+      "item": "{phase}, paso {n}",
+      "removeItem": "Quitar {phase}, paso {n}",
+      "addItem": "Añadir paso"
+    },
+    "outreach": {
+      "copy": "Copiar",
+      "copied": "Copiado.",
+      "copyFailed": "No se pudo copiar. Seleccione el texto y cópielo a mano.",
+      "connection_note": {
+        "label": "Solicitud de contacto",
+        "hint": "Se envía con la solicitud; LinkedIn permite como máximo 300 caracteres."
+      },
+      "hiring_manager": {
+        "label": "A la persona responsable de la contratación",
+        "hint": "Después de presentar la candidatura, como mensaje o InMail."
+      },
+      "referral": {
+        "label": "Pedir una recomendación",
+        "hint": "A alguien que trabaja allí. Sin presión."
+      },
+      "follow_up": {
+        "label": "Seguimiento",
+        "hint": "Una semana después de presentar la candidatura, si no ha recibido respuesta."
+      }
+    }
   }
 }

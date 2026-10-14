@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { Hero } from "@/components/marketing/Hero";
 import { HowItWorks } from "@/components/marketing/HowItWorks";
 import { CvThemes } from "@/components/marketing/CvThemes";
+import { KitSection } from "@/components/marketing/KitSection";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import { FaqSection, FAQ_ITEMS } from "@/components/marketing/FaqSection";
 import { FinalCta } from "@/components/marketing/FinalCta";
@@ -39,6 +40,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
       <Hero />
       <HowItWorks />
       <CvThemes />
+      <KitSection />
       <PricingSection />
       <FaqSection />
       <FinalCta />

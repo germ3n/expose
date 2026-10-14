@@ -135,7 +135,7 @@ def test_photo_is_private_and_reaches_the_renderer(client):
     eid = _cv(client)
     pid = client.put(f"/api/exposes/{eid}/cv/photo", files={"file": ("me.png", _png(), "image/png")}).json()["photo"]
     token = make_render_token(eid)
-    data = client.get(f"/api/exposes/{eid}/cv/render-data?token={token}").json()
+    data = client.get(f"/api/exposes/{eid}/render-data?token={token}").json()
     assert data["photo_url"] == f"/api/files/{pid}?token={token}"
     client.post("/api/auth/logout")
     assert client.get(f"/api/files/{pid}").status_code == 404           # no session, no token

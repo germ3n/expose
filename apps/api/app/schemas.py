@@ -102,6 +102,7 @@ class ExposeSummary(BaseModel):
     title: str | None          # the name on the CV
     status: Literal["draft", "purchased", "downloaded"]
     language: Locale
+    kind: Literal["cv", "kit"] = "cv"  # a CV, or an application kit made from one (app/kit.py)
     created_at: datetime
     updated_at: datetime
     locked: bool               # downloaded: final, no further edits
@@ -113,6 +114,15 @@ class ExposeOut(ExposeSummary):
 
 class ExposeCreate(BaseModel):
     language: Locale | None = None
+
+
+class KitCreateIn(BaseModel):
+    cv_id: str | None = Field(None, max_length=64)  # the CV to build the kit from (none: upload a resume next)
+    language: Locale | None = None
+
+
+class KitSourceIn(BaseModel):
+    cv_id: str = Field(max_length=64)
 
 
 class CvGenerateIn(BaseModel):

@@ -1,0 +1,157 @@
+/* Application kit pages (cover letter, 30-60-90 day plan, LinkedIn messages). They share the CV page base in
+   components/cv/cv.css (A4 in container units, theme variables) and add what a letter needs. */
+
+.kit-frame[data-mode="screen"] {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+.kit-frame[data-mode="screen"] .kit-page {
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+.kit-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-size: 1.72cqw;
+  line-height: 1.55;
+}
+/* designs with a coloured column on the CV keep it as a narrow band on the letter */
+.kit-page[data-band] {
+  padding-left: 10.2cqw;
+}
+.kit-page[data-band]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2.6cqw;
+  background: var(--cv-side-bg);
+}
+
+/* ---- letter ---- */
+.kit-head {
+  margin-bottom: 5cqw;
+}
+.kit-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 4cqw;
+  margin-bottom: 5cqw;
+}
+.kit-recipient {
+  white-space: pre-line;
+}
+.kit-date {
+  color: var(--cv-muted);
+  white-space: nowrap;
+}
+.kit-subject {
+  font-family: var(--cv-heading), serif;
+  font-size: 2.05cqw;
+  font-weight: 600;
+  margin-bottom: 3cqw;
+}
+.kit-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7cqw;
+}
+.kit-letter p {
+  text-wrap: pretty;
+}
+.kit-sign {
+  margin-top: 4cqw;
+  break-inside: avoid;
+}
+.kit-sign-name {
+  margin-top: 5cqw;
+  font-family: var(--cv-heading), serif;
+  font-weight: 600;
+}
+
+/* ---- plan and messages ---- */
+.kit-page-head {
+  margin-bottom: 5cqw;
+  padding-bottom: 2.6cqw;
+  border-bottom: 0.18cqw solid var(--cv-accent);
+}
+.kit-kicker {
+  font-size: 1.45cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+  font-weight: 600;
+  margin-bottom: 1cqw;
+}
+.kit-focus {
+  margin-top: 1.4cqw;
+  color: var(--cv-muted);
+  font-size: 1.95cqw;
+  text-wrap: pretty;
+}
+.kit-phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.4cqw;
+}
+.kit-phase {
+  border-top: 0.6cqw solid var(--cv-accent);
+  padding-top: 2cqw;
+}
+.kit-phase-when {
+  font-size: 1.4cqw;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cv-muted);
+}
+.kit-phase-name {
+  font-family: var(--cv-heading), serif;
+  font-size: 2.6cqw;
+  font-weight: 600;
+  margin: 0.4cqw 0 2cqw;
+}
+.kit-phase ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+}
+.kit-phase li {
+  position: relative;
+  padding-left: 2cqw;
+  text-wrap: pretty;
+}
+.kit-phase li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.8cqw;
+  height: 0.8cqw;
+  border-radius: 50%;
+  background: var(--cv-accent);
+}
+.kit-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+}
+.kit-message {
+  break-inside: avoid;
+}
+.kit-message p + p {
+  margin-top: 1cqw;
+}
+
+/* ---- print: one sheet per part ---- */
+.kit-frame[data-mode="print"] .kit-page {
+  min-height: 297mm;
+  break-after: page;
+}
+.kit-frame[data-mode="print"] .kit-page:last-child {
+  break-after: auto;
+}

@@ -1,4 +1,5 @@
 import type { CvData } from "./cv/types";
+import type { KitData, KitInput } from "./kit/types";
 import type {
   Affiliate,
   ApiErrorBody,
@@ -138,6 +139,18 @@ export const api = {
   },
 
   // ---- profile
+  // ---- application kits (cover letter, 30-60-90 day plan, LinkedIn messages)
+  createKit: (b: { cv_id?: string | null; language?: Locale } = {}) => request<Expose>("/kits", { method: "POST", ...json(b) }),
+  kit: (id: string) => request<KitData>(`/exposes/${id}/kit`),
+  kitSave: (id: string, b: KitInput) => request<KitData>(`/exposes/${id}/kit`, { method: "PUT", ...json(b) }),
+  kitSource: (id: string, cvId: string) => request<KitData>(`/exposes/${id}/kit/source`, { method: "PUT", ...json({ cv_id: cvId }) }),
+  kitResume: (id: string, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<KitData>(`/exposes/${id}/kit/resume`, { method: "POST", form });
+  },
+  kitGenerate: (id: string) => request<KitData>(`/exposes/${id}/kit/generate`, { method: "POST", ...json({}) }),
+
   profile: () => request<Profile>("/profile"),
   updateProfile: (b: Partial<Profile>) => request<Profile>("/profile", { method: "PATCH", ...json(b) }),
 

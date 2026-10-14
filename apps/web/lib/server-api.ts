@@ -3,6 +3,7 @@ import "server-only";
 const API_URL = (process.env.API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 
 export interface CvRenderData {
+  kind: "cv";
   cv: import("./cv/types").CvData;
   theme: string | null;
   language: string | null;
@@ -11,10 +12,19 @@ export interface CvRenderData {
   watermark: boolean;
 }
 
-/** CV + theme for the internal render route, authorised by a render token (apps/api/app/routers/cvs.py). */
-export async function fetchCvRenderData(id: string, token: string): Promise<CvRenderData | null> {
-  const res = await fetch(`${API_URL}/api/exposes/${encodeURIComponent(id)}/cv/render-data?token=${encodeURIComponent(token)}`, {
+export interface KitRenderData {
+  kind: "kit";
+  kit: import("./kit/types").KitData;
+  theme: string | null;
+  language: string | null;
+  watermark: boolean;
+}
+
+/** What the internal render route draws (a CV or an application kit), authorised by a render token
+ * (apps/api/app/routers/exposes.py). */
+export async function fetchRenderData(id: string, token: string): Promise<CvRenderData | KitRenderData | null> {
+  const res = await fetch(`${API_URL}/api/exposes/${encodeURIComponent(id)}/render-data?token=${encodeURIComponent(token)}`, {
     cache: "no-store",
   });
-  return res.ok ? ((await res.json()) as CvRenderData) : null;
+  return res.ok ? ((await res.json()) as CvRenderData | KitRenderData) : null;
 }

@@ -78,6 +78,8 @@ class Settings(BaseSettings):
     stripe_webhook_secret: str = "whsec_dev_fake"
     stripe_price_id_expose: str = ""  # optional; otherwise an inline price of expose_price_cents is used
     expose_price_cents: int = 3000  # net
+    # Net price of one application kit (cover letter, 30-60-90 day plan, LinkedIn messages); 0 = the CV price.
+    kit_price_cents: int = 0
     free_exposes_per_user: int = 1  # lifetime allowance; used only when no plan quota is available
     # Referral rewards: free exposés for the account that shared the link and for the new account. 0 = no reward.
     referral_free_exposes_inviter: int = 0
@@ -90,6 +92,7 @@ class Settings(BaseSettings):
     stripe_require_tos: bool = False
     # Redirect targets after Stripe Checkout / Portal (relative to APP_BASE_URL)
     checkout_expose_return_path: str = "/{locale}/cv/{expose_id}"
+    checkout_kit_return_path: str = "/{locale}/kit/{expose_id}"
     checkout_billing_return_path: str = "/{locale}/account/billing"
 
     # --- storage / mail / pdf / queue --------------------------------------------

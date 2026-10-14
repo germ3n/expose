@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { FilePlus2, SearchX } from "lucide-react";
+import { FilePlus2, Mail, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useExposes, useMe } from "@/lib/queries";
 import { EMPTY_FILTERS, activeFilterCount, filterExposes, type ExposeFilters } from "@/lib/dashboard/filter";
@@ -32,10 +32,18 @@ export function DashboardView() {
         title={t("title")}
         description={t("subtitle")}
         actions={
-          <LinkButton href="/cv/new">
-            <FilePlus2 aria-hidden="true" />
-            {t("new")}
-          </LinkButton>
+          <div className="flex flex-wrap gap-2">
+            {all.some((e) => e.kind === "cv") ? (
+              <LinkButton href="/kit/new" variant="outline">
+                <Mail aria-hidden="true" />
+                {t("newKit")}
+              </LinkButton>
+            ) : null}
+            <LinkButton href="/cv/new">
+              <FilePlus2 aria-hidden="true" />
+              {t("new")}
+            </LinkButton>
+          </div>
         }
       />
       {me.data ? <PlanQuota user={me.data} /> : null}

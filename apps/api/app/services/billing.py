@@ -12,6 +12,7 @@ from app.db import utcnow
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.integrations.stripe_client import BillingUnavailable, PaymentFailed
+from app.kit import is_kit
 from app.models import BrokerProfile, Expose, Invoice, Order, Plan, Subscription, User, WebhookEvent
 from app.repositories import billing as repo
 from app.repositories import users as users_repo
@@ -155,6 +156,12 @@ def _customer(db: Session, user: User) -> str:
 
 
 # ---- expose checkout ----------------------------------------------------------------------------------
+def price_cents(expose: Expose) -> int:
+    """Net price of one document: a CV, or an application kit (its own price when one is set)."""
+    s = get_settings()
+    return s.kit_price_cents if is_kit(expose.data) and s.kit_price_cents > 0 else s.expose_price_cents
+
+
 def checkout_expose(db: Session, user: User, expose: Expose, missing: list[str]) -> CheckoutOut:
     s = get_settings()
     if expose.status in ("purchased", "downloaded"):
@@ -173,13 +180,17 @@ def checkout_expose(db: Session, user: User, expose: Expose, missing: list[str])
         db.commit()
         return CheckoutOut(url=None, paid_with_plan=False, free=True)
     cid = _customer(db, user)
-    ret = _url(s.checkout_expose_return_path, locale=user.locale, expose_id=expose.id)
+    kit = is_kit(expose.data)
+    amount = price_cents(expose)
+    ret = _url(s.checkout_kit_return_path if kit else s.checkout_expose_return_path, locale=user.locale,
+               expose_id=expose.id)
     sess = get_integrations().stripe.create_payment_checkout(
-        customer_id=cid, expose_id=expose.id, user_id=user.id,
+        customer_id=cid, expose_id=expose.id, user_id=user.id, amount_cents=amount,
+        product="Application kit" if kit else "CV",
         success_url=ret + ("&" if "?" in ret else "?") + "checkout=success",
         cancel_url=ret + ("&" if "?" in ret else "?") + "checkout=cancel", locale=user.locale,
     )
-    db.add(Order(user_id=user.id, expose_id=expose.id, stripe_session_id=sess.id, amount=s.expose_price_cents,
+    db.add(Order(user_id=user.id, expose_id=expose.id, stripe_session_id=sess.id, amount=amount,
                  currency="EUR", status="pending"))
     db.commit()
     return CheckoutOut(url=sess.url, paid_with_plan=False)

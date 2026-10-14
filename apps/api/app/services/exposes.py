@@ -9,6 +9,7 @@ from app.config import get_settings
 from app.db import utcnow
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
+from app.kit import is_kit
 from app.models import Expose, ExposeFile, User
 from app.repositories import exposes as repo
 from app.schemas import ExposeOut, ExposeSummary
@@ -34,7 +35,7 @@ def is_locked(e: Expose) -> bool:
 
 def ensure_editable(e: Expose) -> None:
     if is_locked(e):
-        raise ApiError(409, "expose_locked", "the CV was downloaded and can no longer be changed")
+        raise ApiError(409, "expose_locked", "the document was downloaded and can no longer be changed")
 
 
 # ---- create / duplicate / delete ---------------------------------------------------------------------
@@ -93,6 +94,7 @@ def purge(db: Session, e: Expose) -> None:
 # ---- serialization --------------------------------------------------------------------------------------
 def summary(e: Expose) -> ExposeSummary:
     return ExposeSummary(id=e.id, title=e.title, status=e.status, language=e.language,  # type: ignore[arg-type]
+                         kind="kit" if is_kit(e.data) else "cv",
                          created_at=e.created_at, updated_at=e.updated_at, locked=is_locked(e))
 
 

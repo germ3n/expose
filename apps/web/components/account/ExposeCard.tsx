@@ -38,7 +38,23 @@ function CvThumb({ name }: { name: string }) {
   );
 }
 
-/** One CV in the dashboard list: thumbnail, title, status, and actions. */
+/** An application kit: a letter with a subject line and paragraphs. */
+function KitThumb({ name }: { name: string }) {
+  return (
+    <div className="grid size-full place-items-center bg-neutral-100 transition-transform duration-300 group-hover:scale-[1.03]" aria-hidden="true">
+      <div className="flex h-[86%] aspect-[210/297] flex-col gap-[5%] rounded-[3px] bg-white px-[7%] py-[8%] shadow-sm">
+        <span className="h-[3px] w-[45%] rounded-full bg-neutral-300" />
+        <span className="mt-[6%] truncate font-heading text-[10px] leading-none font-semibold text-neutral-950">{name}</span>
+        {[30, 0, 92, 88, 70, 0, 90, 84, 40].map((w, i) => (
+          <span key={i} className={cn("h-[3px] rounded-full", w ? "bg-neutral-200" : "bg-transparent")} style={{ width: `${w || 10}%` }} />
+        ))}
+        <span className="mt-auto h-px w-[35%] bg-ziegel-500" />
+      </div>
+    </div>
+  );
+}
+
+/** One document in the dashboard list (a CV or an application kit): thumbnail, title, status, and actions. */
 export function ExposeCard({ expose }: { expose: ExposeSummary }) {
   const t = useTranslations("dashboard");
   const ts = useTranslations("status");
@@ -53,7 +69,7 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
     onSuccess: (copy) => {
       qc.invalidateQueries({ queryKey: qk.exposes });
       toast.success(t("duplicated"));
-      router.push(`/cv/${copy.id}`);
+      router.push(`/${expose.kind === "kit" ? "kit" : "cv"}/${copy.id}`);
     },
     onError: (e) => toast.error(errMsg(e)),
   });
@@ -73,12 +89,13 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
 
   const title = expose.title?.trim() || t("untitled");
   const isDraft = expose.status === "draft";
-  const href = `/cv/${expose.id}`;
+  const kit = expose.kind === "kit";
+  const href = `/${kit ? "kit" : "cv"}/${expose.id}`;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl bg-card shadow-sm">
       <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-neutral-100" aria-label={title}>
-        <CvThumb name={title} />
+        {kit ? <KitThumb name={title} /> : <CvThumb name={title} />}
         {expose.locked ? (
           <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-emph px-2.5 py-1 text-xs font-medium text-emph-foreground">
             <Lock className="size-3" aria-hidden="true" />
@@ -89,6 +106,7 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
+            {kit ? <p className="font-mono text-[11px] tracking-[0.08em] text-ziegel-600 uppercase">{t("kitLabel")}</p> : null}
             <h3 className="truncate text-lg">{title}</h3>
             <p className="font-mono text-xs text-muted-foreground">
               {t("updated", { date: formatDateTime(expose.updated_at, locale) })}

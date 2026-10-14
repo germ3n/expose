@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { Check, ChevronLeft, ChevronRight, Download, Loader2 } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Download, Loader2, Mail } from "lucide-react";
 import { api, isApiError, saveBlob } from "@/lib/api";
 import { SECTIONS, cvIsEmpty, sectionFilled, type CvData, type Section } from "@/lib/cv/types";
 import { ACCENTS, CV_THEMES, FONTS, accentOf, themeById } from "@/lib/cv/themes";
@@ -15,6 +15,7 @@ import { Spinner } from "@/components/common/Spinner";
 import { ErrorBanner } from "@/components/common/ErrorBanner";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { Logo } from "@/components/common/Logo";
+import { LinkButton } from "@/components/common/LinkButton";
 import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
@@ -232,6 +233,10 @@ export function CvWizard({ id }: { id: string }) {
             {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Check className="size-3.5" />}
             {saving ? t("saving") : t("saved")}
           </span>
+          <LinkButton href={`/kit/new?cv=${id}`} variant="outline" className="shrink-0" title={t("kitHint")}>
+            <Mail aria-hidden="true" />
+            <span className="hidden sm:inline">{t("kit")}</span>
+          </LinkButton>
           <Button onClick={askDownload} disabled={downloading} className="shrink-0">
             {downloading ? <Spinner /> : <Download aria-hidden="true" />}
             <span className="hidden sm:inline">{t("download")}</span>

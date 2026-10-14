@@ -1095,6 +1095,56 @@
         }
       }
     },
+    "/api/exposes/{expose_id}/render-data": {
+      "get": {
+        "tags": [
+          "exposes"
+        ],
+        "summary": "Render Data",
+        "description": "Internal: the Chromium render route fetches what to draw (a CV, or an application kit) with a render token\n(no session). The route is only ever opened by the authorised PDF renderer, so it is always a clean render; the\npreview watermark belongs to the live preview, not the PDF.",
+        "operationId": "render_data",
+        "parameters": [
+          {
+            "name": "expose_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Expose Id"
+            }
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/exposes/{expose_id}/checkout": {
       "post": {
         "tags": [
@@ -1653,53 +1703,6 @@
         }
       }
     },
-    "/api/exposes/{expose_id}/cv/render-data": {
-      "get": {
-        "summary": "Cv Render Data",
-        "description": "Internal: the Chromium render route fetches the CV + theme with a render token (no session).",
-        "operationId": "cv_render_data",
-        "parameters": [
-          {
-            "name": "expose_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Expose Id"
-            }
-          },
-          {
-            "name": "token",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Token"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/exposes/{expose_id}/cv/upload": {
       "post": {
         "summary": "Upload Cv",
@@ -1913,6 +1916,450 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/kits": {
+      "post": {
+        "tags": [
+          "kits"
+        ],
+        "summary": "Create Kit",
+        "description": "A new application kit, made from one of the account's CVs (or empty, for an uploaded resume).",
+        "operationId": "create_kit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KitCreateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExposeOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exposes/{kit_id}/kit": {
+      "get": {
+        "tags": [
+          "kits"
+        ],
+        "summary": "Get Kit",
+        "operationId": "get_kit",
+        "parameters": [
+          {
+            "name": "kit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kit Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KitData"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "kits"
+        ],
+        "summary": "Put Kit",
+        "description": "Saves the job and the texts as edited. The CV snapshot is only changed by the source endpoints.",
+        "operationId": "put_kit",
+        "parameters": [
+          {
+            "name": "kit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kit Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KitIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KitData"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exposes/{kit_id}/kit/source": {
+      "put": {
+        "tags": [
+          "kits"
+        ],
+        "summary": "Set Source",
+        "description": "Takes a fresh copy of one of the account's CVs as the kit's CV.",
+        "operationId": "set_source",
+        "parameters": [
+          {
+            "name": "kit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kit Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KitSourceIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KitData"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exposes/{kit_id}/kit/resume": {
+      "post": {
+        "tags": [
+          "kits"
+        ],
+        "summary": "Upload Resume",
+        "description": "An existing resume as PDF: read into the kit's CV (it does not become a CV document of its own).",
+        "operationId": "upload_resume",
+        "parameters": [
+          {
+            "name": "kit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kit Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_resume"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KitData"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          }
+        }
+      }
+    },
+    "/api/exposes/{kit_id}/kit/generate": {
+      "post": {
+        "tags": [
+          "kits"
+        ],
+        "summary": "Generate",
+        "description": "Writes cover letter, 30-60-90 day plan and LinkedIn messages (replacing earlier texts of this kit).",
+        "operationId": "generate",
+        "parameters": [
+          {
+            "name": "kit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kit Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KitData"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
           }
         }
       }
@@ -2474,6 +2921,20 @@
         ],
         "title": "Body_upload_cv"
       },
+      "Body_upload_resume": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_resume"
+      },
       "CheckoutOut": {
         "properties": {
           "url": {
@@ -3011,6 +3472,15 @@
             ],
             "title": "Language"
           },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cv",
+              "kit"
+            ],
+            "title": "Kind",
+            "default": "cv"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -3077,6 +3547,15 @@
               "es"
             ],
             "title": "Language"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cv",
+              "kit"
+            ],
+            "title": "Kind",
+            "default": "cv"
           },
           "created_at": {
             "type": "string",
@@ -3235,6 +3714,255 @@
         ],
         "title": "InvoiceOut"
       },
+      "KitCreateIn": {
+        "properties": {
+          "cv_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Id"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "de",
+                  "en",
+                  "es"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          }
+        },
+        "type": "object",
+        "title": "KitCreateIn"
+      },
+      "KitData": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "kit",
+            "title": "Kind",
+            "default": "kit"
+          },
+          "cv": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CvData"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_cv_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Cv Id"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "hiring_manager": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hiring Manager"
+          },
+          "job_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 15000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Text"
+          },
+          "company_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Url"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "confident",
+              "concise",
+              "technical"
+            ],
+            "title": "Tone",
+            "default": "confident"
+          },
+          "letter": {
+            "$ref": "#/components/schemas/Letter"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "outreach": {
+            "$ref": "#/components/schemas/Outreach"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "KitData"
+      },
+      "KitIn": {
+        "properties": {
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "hiring_manager": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hiring Manager"
+          },
+          "job_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 15000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Text"
+          },
+          "company_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Url"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "confident",
+              "concise",
+              "technical"
+            ],
+            "title": "Tone",
+            "default": "confident"
+          },
+          "letter": {
+            "$ref": "#/components/schemas/Letter"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "outreach": {
+            "$ref": "#/components/schemas/Outreach"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "KitIn",
+        "description": "What the editor saves: the job and the texts. The CV snapshot is set by the server, never by the client."
+      },
+      "KitSourceIn": {
+        "properties": {
+          "cv_id": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Cv Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cv_id"
+        ],
+        "title": "KitSourceIn"
+      },
       "Language": {
         "properties": {
           "name": {
@@ -3261,6 +3989,82 @@
           "name"
         ],
         "title": "Language"
+      },
+      "Letter": {
+        "properties": {
+          "recipient": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "greeting": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Greeting"
+          },
+          "paragraphs": {
+            "items": {
+              "type": "string",
+              "maxLength": 1500
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Paragraphs"
+          },
+          "closing": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closing"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Letter"
       },
       "LoginIn": {
         "properties": {
@@ -3321,6 +4125,61 @@
         ],
         "title": "Money"
       },
+      "Outreach": {
+        "properties": {
+          "connection_note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connection Note"
+          },
+          "hiring_manager": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hiring Manager"
+          },
+          "referral": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referral"
+          },
+          "follow_up": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Outreach"
+      },
       "PendingPlan": {
         "properties": {
           "name": {
@@ -3347,6 +4206,53 @@
           "interval"
         ],
         "title": "PendingPlan"
+      },
+      "Plan": {
+        "properties": {
+          "focus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Focus"
+          },
+          "days30": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Days30"
+          },
+          "days60": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Days60"
+          },
+          "days90": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Days90"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Plan",
+        "description": "What the person would do in their first three months in the role."
       },
       "PlanOut": {
         "properties": {

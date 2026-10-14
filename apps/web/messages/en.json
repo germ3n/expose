@@ -261,7 +261,9 @@
       "next": "Next",
       "preview": "Live preview",
       "filled": "Done",
-      "empty": "To do"
+      "empty": "To do",
+      "kit": "Application kit",
+      "kitHint": "Cover letter, 30-60-90 day plan and LinkedIn messages for a job, made from this CV"
     },
     "sections": {
       "contact": {
@@ -410,7 +412,9 @@
       "quotaLabel": "Monthly quota used",
       "quota": "{left} of {total} CVs left",
       "expires": "Unused CVs expire at the end of the period."
-    }
+    },
+    "newKit": "New application kit",
+    "kitLabel": "Application kit"
   },
   "pricing": {
     "eyebrow": "Pricing",
@@ -590,7 +594,11 @@
         "edit": { "q": "Can I change the CV after I download it?", "a": "Until you download it, change it as often as you like. After the download the CV is final; use “Duplicate” to start a new version, for example for another application." },
         "storage": { "q": "How long are my CVs stored?", "a": "Subscribers: permanently. If the plan ends, CVs and files are deleted one month later. Single CVs are kept while your account is active." },
         "cancel": { "q": "Can I cancel my plan?", "a": "Yes, anytime. You manage cancellation in your account." },
-        "invoice": { "q": "Do I get an invoice?", "a": "Yes, every payment automatically creates an invoice with VAT shown in your account." }
+        "invoice": { "q": "Do I get an invoice?", "a": "Yes, every payment automatically creates an invoice with VAT shown in your account." },
+        "kit": {
+          "q": "Can you also write my cover letter?",
+          "a": "Yes. Create an application kit from your CV for each job: a cover letter, a 30-60-90 day plan and four LinkedIn messages, tailored to the ad. Each kit is paid for like a CV (per kit or from your plan), and you can edit everything before you download it."
+        }
       }
     },
     "final": {
@@ -598,6 +606,30 @@
       "subtitle": "Start for free now. You will see the result in a few minutes.",
       "cta": "Create a CV",
       "micro": "No credit card needed · First CV free"
+    },
+    "kit": {
+      "eyebrow": "Application kit",
+      "title": "One CV, a tailored application for every job.",
+      "lead": "Paste the job ad or the company's page, pick a tone, and get everything for that one application, made from your CV.",
+      "points": {
+        "letter": {
+          "title": "Cover letter in your CV's design",
+          "text": "Tailored to the ad, with your real results from the CV. Same layout, colour and fonts as your CV."
+        },
+        "plan": {
+          "title": "30-60-90 day plan",
+          "text": "What you would do in your first three months. A strong extra for the interview."
+        },
+        "outreach": {
+          "title": "LinkedIn messages",
+          "text": "Connection request (within LinkedIn's 300 characters), a note to the hiring manager, a referral request and a follow-up."
+        },
+        "facts": {
+          "title": "Only facts from your CV",
+          "text": "The AI does not invent experience or numbers. Every line stays editable."
+        }
+      },
+      "sampleNote": "Example with an invented person and company."
     }
   },
   "examples": {
@@ -667,5 +699,152 @@
     "privacy": { "title": "Privacy policy" },
     "terms": { "title": "Terms and conditions" },
     "withdrawal": { "title": "Right of withdrawal" }
+  },
+  "kit": {
+    "creating": "Creating your application kit …",
+    "label": "Application kit",
+    "untitled": "New application",
+    "loadError": "The application kit could not be loaded.",
+    "saving": "Saving …",
+    "saved": "Saved",
+    "download": "Download PDF",
+    "steps": "Parts",
+    "filled": "done",
+    "empty": "still empty",
+    "stepOf": "Part {n} of {total}",
+    "previous": "Back",
+    "next": "Next",
+    "preview": "Preview",
+    "previewNeedsCv": "Choose a CV or upload your resume first. The letter is printed in its design.",
+    "page": {
+      "letter": "Cover letter",
+      "plan": "30-60-90 day plan",
+      "outreach": "LinkedIn messages"
+    },
+    "step": {
+      "job": {
+        "label": "The job",
+        "brief": "Your CV, the job ad or the company's page, and how you want to sound. Then let the AI write everything at once."
+      },
+      "letter": {
+        "label": "Cover letter",
+        "brief": "Tailored to this job, using only what your CV says. Change any line you like."
+      },
+      "plan": {
+        "label": "30-60-90 day plan",
+        "brief": "What you would do in your first three months. Bring it to the interview or attach it to your application."
+      },
+      "outreach": {
+        "label": "LinkedIn messages",
+        "brief": "Four short messages to copy: a connection request, a note to the hiring manager, a referral request and a follow-up."
+      }
+    },
+    "write": "Write my application",
+    "rewrite": "Write again",
+    "writing": "Writing … (about a minute)",
+    "writeHint": "Writes the letter, the plan and the messages in one go, in the language of this kit.",
+    "writeNeeds": "Needs a CV and either the job ad or the company's page.",
+    "written": "Your application kit is written.",
+    "notWritten": "Nothing written yet. Fill in the job and press “Write my application”.",
+    "rewriteTitle": "Write everything again?",
+    "rewriteText": "The letter, the plan and the messages are replaced, including your own changes.",
+    "sourceError": "The CV could not be taken over.",
+    "notReady": "The kit needs a CV with your name and a written letter before it can be downloaded.",
+    "downloadError": "The download failed. Please try again.",
+    "confirmText": "After the first download this application kit is final and can no longer be changed. You can download it again at any time, or duplicate it for the next job.",
+    "locked": "This application kit has been downloaded and is final. You can still copy the LinkedIn messages and download the PDF again.",
+    "payTitle": "Buy this application kit",
+    "payText": "Your free document and plan allowance are used up. This kit costs {net} net ({gross} incl. VAT).",
+    "pay": "Continue to payment",
+    "payError": "The payment page could not be opened.",
+    "paid": "Paid. You can now download your application kit.",
+    "payCancelled": "The payment was cancelled.",
+    "errors": {
+      "kit_needs_cv": "Choose a CV or upload your resume first.",
+      "kit_needs_job": "Paste the job ad or enter the company's page first.",
+      "url_invalid": "That link cannot be used. Enter the public address of the job or company page.",
+      "url_blocked": "That site does not allow automatic reading. Paste the job ad instead.",
+      "url_unreachable": "That page could not be reached. Check the link or paste the job ad instead.",
+      "url_empty": "That page has no readable text. Paste the job ad instead.",
+      "ai_failed": "The texts could not be written. Please try again.",
+      "ai_rate_limited": "Too many AI requests in a short time. Please wait a moment."
+    },
+    "job": {
+      "cvTitle": "Your CV",
+      "cvCurrent": "Using: {name}",
+      "cvNone": "No CV chosen yet.",
+      "untitledCv": "Untitled CV",
+      "cvPick": "Choose one of your CVs",
+      "upload": "Upload resume (PDF)",
+      "cvHint": "The kit keeps its own copy, so later changes to the CV do not change it. Choose again to update it.",
+      "cvNew": "Create a new CV",
+      "role": "Role",
+      "rolePlaceholder": "e.g. Senior Product Designer",
+      "company": "Company",
+      "companyPlaceholder": "e.g. Fabrikam",
+      "manager": "Contact person",
+      "managerHint": "As named in the ad. Leave empty for a neutral greeting.",
+      "url": "Job or company page",
+      "urlHint": "Optional. We read the page once when the kit is written.",
+      "ad": "Job ad",
+      "adHint": "Paste the full ad: duties, requirements, what they offer.",
+      "adPlaceholder": "Paste the job description here …",
+      "tone": "Tone",
+      "tones": {
+        "confident": {
+          "name": "Confident",
+          "text": "Clear claims, backed by your results."
+        },
+        "concise": {
+          "name": "Concise",
+          "text": "Short and direct. Only what matters."
+        },
+        "technical": {
+          "name": "Technical",
+          "text": "Methods, tools and numbers up front."
+        }
+      }
+    },
+    "letter": {
+      "recipient": "Recipient",
+      "date": "Date",
+      "subject": "Subject",
+      "greeting": "Greeting",
+      "paragraphs": "Paragraphs",
+      "paragraph": "Paragraph {n}",
+      "removeParagraph": "Remove paragraph {n}",
+      "addParagraph": "Add paragraph",
+      "closing": "Closing"
+    },
+    "plan": {
+      "focus": "Focus",
+      "days30": "Days 1–30",
+      "days60": "Days 31–60",
+      "days90": "Days 61–90",
+      "item": "{phase}, step {n}",
+      "removeItem": "Remove {phase}, step {n}",
+      "addItem": "Add step"
+    },
+    "outreach": {
+      "copy": "Copy",
+      "copied": "Copied.",
+      "copyFailed": "Copying did not work. Select the text and copy it by hand.",
+      "connection_note": {
+        "label": "Connection request",
+        "hint": "Sent with the request; LinkedIn allows at most 300 characters."
+      },
+      "hiring_manager": {
+        "label": "To the hiring manager",
+        "hint": "After applying, as a message or InMail."
+      },
+      "referral": {
+        "label": "Asking for a referral",
+        "hint": "To someone who works there. Without pressure."
+      },
+      "follow_up": {
+        "label": "Follow-up",
+        "hint": "About a week after applying, if you have not heard back."
+      }
+    }
   }
 }

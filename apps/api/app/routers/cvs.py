@@ -9,9 +9,7 @@ from app.db import get_db
 from app.deps import FileUpload, read_upload, verified_user
 from app.errors import ApiError
 from app.models import User
-from app.repositories import exposes as repo
 from app.schemas import CvGenerateIn, CvSectionDraftIn, ErrorResponse
-from app.security import check_render_token
 from app.services import cv_gen, cv_svc, files
 from app.services import exposes as svc
 from app.services.pdf_text import pdf_text
@@ -63,17 +61,6 @@ def draft_section(expose_id: str, body: CvSectionDraftIn, user: User = Depends(v
 def set_theme(expose_id: str, theme: str = Query(max_length=32), user: User = Depends(verified_user),
               db: Session = Depends(get_db)):
     return cv_svc.set_theme(db, svc.get_owned(db, user, expose_id), theme)
-
-
-@router.get("/exposes/{expose_id}/cv/render-data")
-def cv_render_data(expose_id: str, token: str = Query(...), db: Session = Depends(get_db)):
-    """Internal: the Chromium render route fetches the CV + theme with a render token (no session)."""
-    e = repo.get(db, expose_id)
-    if e is None or not check_render_token(expose_id, token):
-        raise ApiError(404, "expose_not_found")
-    # the render route is only ever opened by the authorised PDF renderer (valid render token), so it is always
-    # a clean render; the preview watermark belongs to the live preview, not the PDF.
-    return cv_svc.render_data(e, token=token, watermark=False)
 
 
 @router.post("/exposes/{expose_id}/cv/upload", response_model=CvData, responses=AI_ERR)

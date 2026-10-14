@@ -4,7 +4,8 @@ from string import Template
 
 from app.config import get_settings
 
-PROMPT_VERSIONS = {"cv_system": "v1", "cv_generate": "v1", "cv_extract": "v1", "cv_section": "v1"}
+PROMPT_VERSIONS = {"cv_system": "v1", "cv_generate": "v1", "cv_extract": "v1", "cv_section": "v1",
+                   "kit_system": "v1", "kit_generate": "v1"}
 LANGUAGE_NAMES = {"de": "German", "en": "English", "es": "Spanish"}
 
 

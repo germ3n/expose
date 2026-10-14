@@ -70,6 +70,8 @@ class FakePdfRenderer(PdfRenderer):
     """Simple A4 document so the download flow works locally without Chromium."""
 
     def render(self, *, expose_id: str, token: str, payload: dict) -> bytes:
+        if payload.get("kind") == "kit":
+            return _fake_kit_pdf(payload)
         if "cv" in payload:
             return _fake_cv_pdf(payload)
         from reportlab.lib.pagesizes import A4
@@ -105,6 +107,32 @@ class FakePdfRenderer(PdfRenderer):
                 story.append(Paragraph(escape(text), styles["BodyText"]))
         doc.build(story)
         return buf.getvalue()
+
+
+def _fake_kit_pdf(payload: dict) -> bytes:
+    """A plain A4 cover letter and plan so the kit download works locally without Chromium."""
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer
+
+    kit = payload.get("kit", {})
+    cv, letter, plan = kit.get("cv") or {}, kit.get("letter") or {}, kit.get("plan") or {}
+    styles = getSampleStyleSheet()
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=A4, title=letter.get("subject") or "Cover letter")
+    story: list = [Paragraph(escape(cv.get("full_name") or ""), styles["Title"])]
+    for key in ("recipient", "date", "subject", "greeting"):
+        if letter.get(key):
+            story += [Spacer(1, 8), Paragraph(escape(letter[key]).replace("\n", "<br/>"), styles["Normal"])]
+    story += [p for para in letter.get("paragraphs") or [] for p in (Spacer(1, 8), Paragraph(escape(para), styles["BodyText"]))]
+    if letter.get("closing"):
+        story += [Spacer(1, 10), Paragraph(escape(letter["closing"]), styles["Normal"])]
+    story += [PageBreak(), Paragraph("30-60-90", styles["Title"])]
+    for key in ("days30", "days60", "days90"):
+        story += [Spacer(1, 8), Paragraph(key, styles["Heading3"])]
+        story += [Paragraph("- " + escape(x), styles["Normal"]) for x in plan.get(key) or []]
+    doc.build(story)
+    return buf.getvalue()
 
 
 def _fake_cv_pdf(payload: dict) -> bytes:

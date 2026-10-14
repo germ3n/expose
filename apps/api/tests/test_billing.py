@@ -17,8 +17,8 @@ from tests.conftest import (
 
 def test_render_data_needs_a_valid_render_token(client, user):
     e = create_expose(client, DE_FULL)
-    assert client.get(f"/api/exposes/{e['id']}/cv/render-data?token=bogus").status_code == 404
-    assert client.get(f"/api/exposes/{e['id']}/cv/render-data").status_code == 422
+    assert client.get(f"/api/exposes/{e['id']}/render-data?token=bogus").status_code == 404
+    assert client.get(f"/api/exposes/{e['id']}/render-data").status_code == 422
 
 
 def test_download_requires_payment(client, user):

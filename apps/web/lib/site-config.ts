@@ -14,6 +14,8 @@ export const siteConfig = {
   showAnnouncement: false,
   /** Net price of a single CV in EUR. */
   singlePriceNet: 30,
+  /** Net price of one application kit in EUR (API: KIT_PRICE_CENTS; keep both in step). */
+  kitPriceNet: 30,
   vatPercent: 19,
   /** Free months on yearly billing. */
   yearlyFreeMonths: 2,
