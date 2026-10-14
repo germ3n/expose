@@ -10,9 +10,9 @@ export function pickPhoto(model: ExposeModel, offset: number): string | null {
   return model.photoUrls[1 + (Math.abs(offset) % (n - 1))];
 }
 
-const CHAPTERS = ["description", "facts", "arrival", "features", "gallery", "floorplan", "location", "picks"];
+const CHAPTERS = ["description", "facts", "timeline", "budget", "schedule", "location", "vendors", "seating", "gallery", "floorplan"];
 
-/** Chapter number ("01", "02", ...) of the first page of each chapter (welcome, essentials, arrival, ...). */
+/** Chapter number ("01", "02", ...) of the first page of each chapter (introduction, at a glance, timeline, ...). */
 export function chapterNumber(model: ExposeModel, pageNo: number): string | null {
   const seen = new Set<string>();
   let n = 0;
@@ -51,7 +51,6 @@ export function pageDesign(model: ExposeModel, pageNo: number): DesignSpec {
   const pages = { ...d.pages, compose: base };
   if (layout.style) {
     if (kind === "facts" && (["list", "cards", "columns"] as string[]).includes(layout.style)) pages.facts = layout.style as typeof pages.facts;
-    if (kind === "features" && (["list", "chips", "columns"] as string[]).includes(layout.style)) pages.features = layout.style as typeof pages.features;
   }
   return { ...d, pages };
 }
@@ -66,15 +65,15 @@ export function blocksOf(model: ExposeModel, kind: string, text?: string, compos
   const withPhoto = (blocks: string[]) => (!photo ? blocks : compose === "hero" ? ["photo", ...blocks] : [...blocks, "photo"]);
   switch (kind) {
     case "facts":
-      return withPhoto([model.wifi ? "wifi" : "", model.stats.length ? "stats" : "", model.facts.length ? "facts" : ""].filter(Boolean));
-    case "arrival":
-      return withPhoto([model.checkinLine || model.checkinNotes ? "checkin" : "", model.checkoutLine || model.checkoutNotes ? "checkout" : ""].filter(Boolean));
-    case "picks":
-      return withPhoto(["picks"]);
+      return withPhoto([model.stats.length ? "stats" : "", model.facts.length ? "facts" : "", model.vibe ? "vibe" : ""].filter(Boolean));
+    case "timeline":
+      return [model.keyDates.length ? "keydates" : "", "checklist"].filter(Boolean);
+    case "vendors":
+      return [model.vendors.length ? "vendors" : "", model.inquiries.length ? "inquiries" : ""].filter(Boolean);
+    case "seating":
+      return ["summary", "tables"];
     case "description":
       return withPhoto([text && leadAndBody(text).lead ? "lead" : "", "body"].filter(Boolean));
-    case "features":
-      return withPhoto([model.rules.length ? "features" : "", model.extra.length ? "details" : ""].filter(Boolean));
     case "location":
       return [model.location ? "map" : "", model.locationText ? "body" : "", model.locationGroups.length ? "groups" : ""].filter(Boolean);
     default:

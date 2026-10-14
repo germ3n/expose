@@ -26,18 +26,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Guías de bienvenida para alquiler vacacional en minutos – %brand%",
-    "homeDescription": "Cree la guía de bienvenida de su alojamiento: importe su manual de la casa, %brand% busca lo que hay cerca, redacta los textos y diseña un PDF listo para imprimir con código QR del wifi. Primera guía gratis.",
+    "homeTitle": "Planificador de bodas y eventos: su dosier en minutos – %brand%",
+    "homeDescription": "Planifique una boda, un cumpleaños o un evento de empresa: %brand% redacta el calendario, el programa, el reparto del presupuesto y las consultas a proveedores, busca sitios cerca del lugar y diseña un PDF listo para imprimir con plano de mesas. Primer dosier gratis.",
     "loginTitle": "Iniciar sesión",
     "registerTitle": "Crear cuenta",
     "forgotTitle": "Contraseña olvidada",
     "resetTitle": "Nueva contraseña",
     "verifyTitle": "Confirmar correo",
-    "dashboardTitle": "Mis guías de bienvenida",
+    "dashboardTitle": "Mis dosieres",
     "profileTitle": "Perfil",
     "billingTitle": "Plan y facturas",
-    "examplesTitle": "Guías de bienvenida de ejemplo",
-    "examplesDescription": "Seis direcciones de diseño para guías de bienvenida, de sobrias a llamativas. Con datos de ejemplo."
+    "examplesTitle": "Dosieres de ejemplo",
+    "examplesDescription": "Seis direcciones de diseño para dosieres de planificación, de sobrias a llamativas. Con una boda de muestra."
   },
   "locales": {
     "label": "Elegir idioma",
@@ -60,12 +60,12 @@
     "pricing": "Precios",
     "faq": "Preguntas",
     "login": "Iniciar sesión",
-    "cta": "Crear guía de bienvenida",
+    "cta": "Crear dosier",
     "ctaShort": "Empezar",
     "dashboard": "Panel",
     "profile": "Perfil",
     "billing": "Plan y facturas",
-    "createExpose": "Crear guía de bienvenida",
+    "createExpose": "Crear dosier",
     "account": "Cuenta",
     "logout": "Cerrar sesión"
   },
@@ -74,14 +74,9 @@
     "oauth_no_email": "Facebook no ha compartido ninguna dirección de correo electrónico. Permita en Facebook compartir el correo o regístrese con su dirección de correo electrónico.",
     "captcha_required": "No se ha podido ejecutar la comprobación antibots. Recargue la página e inténtelo de nuevo; es posible que un bloqueador de contenido la esté impidiendo.",
     "captcha_failed": "No se ha superado la comprobación antibots. Inténtelo de nuevo.",
-    "expose_rate_limited": "Demasiadas guías nuevas en poco tiempo. Inténtelo de nuevo más tarde.",
+    "expose_rate_limited": "Demasiados dosieres nuevos en poco tiempo. Inténtelo más tarde.",
     "ai_rate_limited": "Demasiadas solicitudes de IA en poco tiempo. Inténtelo de nuevo más tarde.",
     "email_not_verified": "Confirme primero su dirección de correo electrónico.",
-    "import_blocked": "Esta web no permite el acceso automático (Airbnb, por ejemplo). Guarde su manual de la casa o su anuncio como PDF y súbalo arriba, o rellene el formulario.",
-    "import_failed": "No se pudo cargar la página. Compruebe el enlace.",
-    "import_empty": "No se encontraron datos del alojamiento en esta página.",
-    "import_url_invalid": "Introduzca un enlace válido (https://…).",
-    "import_limit_reached": "Se ha alcanzado el límite de importaciones de esta guía.",
     "signup_limit_reached": "Se han creado demasiadas cuentas desde esta red. Inténtelo de nuevo más tarde.",
     "unknown_error": "Algo ha salido mal. Inténtelo de nuevo.",
     "network_error": "No hay conexión con el servidor. Compruebe su conexión a internet.",
@@ -95,24 +90,24 @@
     "validation_error": "Revise sus datos, por favor.",
     "rate_limited": "Demasiados intentos. Espere un momento.",
     "csrf_origin_mismatch": "La solicitud se ha rechazado por motivos de seguridad.",
-    "expose_not_found": "No se ha encontrado esta guía.",
-    "expose_locked": "Esta guía ya se ha descargado y no se puede editar.",
-    "location_limit_reached": "Se ha alcanzado el máximo de 2 búsquedas de lugares cercanos para esta guía.",
+    "expose_not_found": "No se ha encontrado este dosier.",
+    "expose_locked": "Este dosier ya se ha descargado y ya no se puede editar.",
+    "location_limit_reached": "Se ha alcanzado el máximo de 2 búsquedas alrededor del lugar para este dosier.",
     "address_required": "Indique primero una dirección.",
     "address_not_found": "No se ha encontrado la dirección. Revise calle y localidad.",
-    "location_required": "Primero busque lugares cercanos o añada un lugar favorito.",
+    "location_required": "Busque primero alrededor del lugar o añada un sitio.",
     "text_manually_edited": "Usted ha editado este texto.",
-    "text_generation_limit_reached": "Se ha alcanzado el límite de generaciones de texto de esta guía.",
+    "text_generation_limit_reached": "Se ha alcanzado el límite de generación de textos de este dosier.",
     "payment_required": "Para la descarga es necesario el pago.",
     "missing_required_fields": "Faltan datos obligatorios. Complételos primero.",
-    "already_purchased": "Esta guía ya está pagada.",
+    "already_purchased": "Este dosier ya está pagado.",
     "already_subscribed": "Ya tiene una suscripción.",
     "plan_unavailable": "Este plan aún no está disponible.",
     "no_active_subscription": "No tiene una suscripción activa.",
     "already_on_plan": "Ya tiene este plan.",
     "payment_failed": "El pago fue rechazado. Revise sus datos de pago.",
     "billing_unavailable": "La facturación no está disponible temporalmente. Inténtalo más tarde.",
-    "expose_not_downloaded": "Esta guía aún no se ha descargado.",
+    "expose_not_downloaded": "Este dosier aún no se ha descargado.",
     "file_too_large": "El archivo es demasiado grande.",
     "unsupported_file_type": "Este tipo de archivo no es compatible.",
     "invalid_image": "No se ha podido leer la imagen.",
@@ -133,8 +128,19 @@
       "password_too_short": "La contraseña necesita al menos 8 caracteres.",
       "too_small": "Valor demasiado pequeño",
       "too_large": "Valor demasiado grande",
-      "email_taken": "Ya existe una cuenta con este correo electrónico."
-    }
+      "email_taken": "Ya existe una cuenta con este correo electrónico.",
+      "too_long": "Demasiado largo"
+    },
+    "plan_needs_basics": "Para el plan necesitamos el tipo de evento y la fecha (paso 1).",
+    "plan_limit_reached": "Se ha alcanzado el límite de planificaciones de este dosier. Puede seguir editando cada línea a mano.",
+    "plan_required": "Los enlaces para invitados forman parte de los planes. Elija un plan para compartir uno.",
+    "too_many_guests": "Esta lista de invitados ha alcanzado el máximo de 1.000 invitados.",
+    "guest_not_found": "Este invitado ya no está en la lista.",
+    "rsvp_not_found": "Este enlace para invitados no está activo.",
+    "rsvp_rate_limited": "Demasiadas respuestas en poco tiempo. Inténtelo más tarde.",
+    "ai_empty_response": "La IA no ha devuelto ningún resultado. Inténtelo de nuevo.",
+    "render_failed": "No se ha podido crear el PDF. Inténtelo más tarde.",
+    "too_many_files": "Este dosier ha alcanzado el número máximo de archivos."
   },
   "status": {
     "draft": "Borrador",
@@ -147,7 +153,7 @@
     "htmlButton": "Exportar como HTML",
     "htmlStarted": "Se ha creado el archivo HTML.",
     "confirmTitle": "¿Descargar el PDF ahora?",
-    "confirmText": "Con la primera descarga su guía queda finalizada. Después ya no se puede editar. Con «Duplicar» puede crear una copia como nuevo borrador (cuenta como una guía nueva).",
+    "confirmText": "Con la primera descarga su dosier queda finalizado. Después ya no se puede editar; la lista de invitados sigue abierta. Con «Duplicar» puede crear una copia como nuevo borrador (cuenta como un dosier nuevo).",
     "confirm": "Descargar y bloquear",
     "cancel": "Cancelar"
   },
@@ -158,7 +164,7 @@
   },
   "auth": {
     "side": {
-      "title": "Su guía de bienvenida, lista en minutos.",
+      "title": "Su dosier de planificación, listo en minutos.",
       "point1": "Empiece gratis, sin tarjeta de crédito",
       "point2": "Vista previa en directo en cada paso",
       "point3": "Solo paga al descargar"
@@ -172,10 +178,10 @@
     "passwordHint": "Al menos 8 caracteres.",
     "language": "Idioma",
     "region": "Región",
-    "regionHint": "Determina el número de emergencias, las unidades y los formatos de la guía.",
+    "regionHint": "Determina la moneda predeterminada, las unidades y los formatos de fecha del dosier.",
     "register": {
       "title": "Crear cuenta",
-      "subtitle": "Cree su cuenta gratuita. Su guía se guarda automáticamente.",
+      "subtitle": "Cree su cuenta gratuita. Su dosier se guarda automáticamente.",
       "submit": "Crear cuenta y empezar",
       "legal": "Sin tarjeta de crédito. Al registrarse acepta nuestras <terms>condiciones</terms>. Cómo tratamos sus datos se explica en la <privacy>política de privacidad</privacy>.",
       "haveAccount": "¿Ya está registrado?"
@@ -199,7 +205,7 @@
       "subtitle": "Un momento, estamos comprobando su enlace.",
       "done": "Su dirección de correo está confirmada. ¡Gracias!",
       "missingToken": "El enlace está incompleto. Solicite uno nuevo desde su cuenta.",
-      "toApp": "Ir a mis guías",
+      "toApp": "Ir a mis dosieres",
       "retry": "Volver a iniciar sesión"
     },
     "verifyRequired": {
@@ -221,11 +227,11 @@
     }
   },
   "dashboard": {
-    "title": "Mis guías de bienvenida",
-    "subtitle": "Todos los borradores y guías terminadas en un solo lugar.",
-    "new": "Nueva guía",
-    "emptyTitle": "Aún no hay guías",
-    "emptyText": "Importe su manual de la casa o rellene un breve formulario y vea su primera guía en pocos minutos.",
+    "title": "Mis dosieres",
+    "subtitle": "Todos los borradores y dosieres terminados en un solo lugar.",
+    "new": "Nuevo dosier",
+    "emptyTitle": "Aún no hay dosieres",
+    "emptyText": "Introduzca los datos básicos de su evento o importe sus notas en PDF y vea su primer dosier en pocos minutos.",
     "untitled": "Sin título",
     "noCover": "Sin imagen de portada",
     "locked": "Bloqueado",
@@ -250,7 +256,6 @@
       "clear": "Borrar filtros",
       "status": "Estado",
       "allStatuses": "Todos los estados",
-      "propertyType": "Tipo de alojamiento",
       "allTypes": "Todos los tipos",
       "city": "Ubicación",
       "allCities": "Todas las ubicaciones",
@@ -258,33 +263,34 @@
       "allCountries": "Todos los países",
       "createdFrom": "Creado desde",
       "createdTo": "Creado hasta",
-      "results": "{shown} de {total} guías",
-      "noResultsTitle": "Ninguna guía coincide",
+      "results": "{shown} de {total} dosieres",
+      "noResultsTitle": "Ningún dosier coincide",
       "noResultsText": "Pruebe con otros términos o borre los filtros.",
       "sorts": {
         "updated": "Último cambio",
         "newest": "Más recientes primero",
         "oldest": "Más antiguos primero",
         "title": "Título de A a Z"
-      }
+      },
+      "eventType": "Tipo de evento"
     },
     "plan": {
-      "noneTitle": "Compra individual: 30 € netos por guía",
-      "noneText": "Solo paga al descargar. Si gestiona varios alojamientos, le compensa un plan con cupo mensual.",
-      "freeTitle": "Su primera guía es gratis",
-      "freeText": "Cree y descargue una guía sin coste. Después paga por guía (30 € netos) o elige un plan con cupo mensual.",
+      "noneTitle": "Compra individual: 30 € netos por dosier",
+      "noneText": "Solo paga al descargar. Si organiza varios eventos o quiere que los invitados respondan en línea con un enlace, le compensa un plan.",
+      "freeTitle": "Su primer dosier es gratis",
+      "freeText": "Cree y descargue un dosier sin coste. Después paga por dosier (30 € netos) o elige un plan con cupo mensual y enlaces para invitados.",
       "compare": "Ver planes",
       "title": "Su plan: {plan}",
       "renews": "Se renueva el {date}",
       "quotaLabel": "Cupo mensual utilizado",
-      "quota": "Quedan {left} de {total} guías",
-      "expires": "Las guías no utilizadas caducan al final del periodo."
+      "quota": "Quedan {left} de {total} dosieres",
+      "expires": "Los dosieres no utilizados caducan al final del periodo."
     }
   },
   "pricing": {
     "eyebrow": "Precios",
     "title": "Pague solo si está satisfecho.",
-    "subtitle": "Su primera guía, con PDF incluido, es gratis. Después ve cada guía gratis en la vista previa y solo paga al descargar.",
+    "subtitle": "Su primer dosier, con PDF incluido, es gratis. Después ve cada dosier gratis en la vista previa y solo paga al descargar.",
     "monthly": "Mensual",
     "yearly": "Anual",
     "yearlyHint": "2 meses gratis con pago anual",
@@ -292,13 +298,13 @@
     "tbd": "TBD",
     "perMonth": "neto / mes",
     "perYear": "neto / año",
-    "perExpose": "Aprox. {price} por guía",
-    "perExposeTbd": "Precio por guía: TBD",
-    "quotaTbd": "TBD guías al mes",
-    "quota": "{n} guías al mes",
-    "expiresNote": "Las guías no utilizadas caducan a final de mes",
+    "perExpose": "Aprox. {price} por dosier",
+    "perExposeTbd": "Precio por dosier: TBD",
+    "quotaTbd": "TBD dosieres al mes",
+    "quota": "{n} dosieres al mes",
+    "expiresNote": "Los dosieres no utilizados caducan a final de mes",
     "storageSub": "Almacenamiento permanente mientras el plan esté activo",
-    "featuresCommon": "Mapa del entorno, textos con IA, QR del wifi, DE / EN / ES",
+    "featuresCommon": "Plan, gráfico de presupuesto, plano de mesas, mapa, DE / EN / ES",
     "recommended": "Recomendado",
     "planCta": "Empezar ahora",
     "below1": "Sin tarjeta de crédito para empezar",
@@ -306,23 +312,24 @@
     "below3": "Factura con IVA desglosado",
     "vatNote": "Todos los precios son netos, más {vat} % de IVA.",
     "single": {
-      "name": "Guía individual",
-      "audience": "Para un alojamiento",
-      "note": "neto por guía",
-      "per": "Primera guía gratis, después pago al descargar",
+      "name": "Dosier individual",
+      "audience": "Para un evento",
+      "note": "neto por dosier",
+      "per": "Primer dosier gratis, después pago al descargar",
       "f1": "Almacenado hasta 6 meses de inactividad",
       "f2": "1 usuario",
       "f3": "Sin plan ni compromiso",
-      "cta": "Crear guía"
+      "cta": "Crear dosier"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "Para anfitriones con pocos alojamientos" },
+      "audience": "Para parejas y familias" },
       "pro": { "name": "Pro",
-      "audience": "Para anfitriones con varios alojamientos" },
+      "audience": "Para organizadores independientes y espacios" },
       "ultra": { "name": "Ultra",
-      "audience": "Para agencias de alquiler con muchos alojamientos" }
-    }
+      "audience": "Para agencias y equipos de eventos" }
+    },
+    "guestLink": "Enlace para invitados: responden en línea"
   },
   "billing": {
     "title": "Plan y facturas",
@@ -331,7 +338,7 @@
     "checkoutSuccess": "Gracias, su plan está activo.",
     "checkoutCancel": "Se ha cancelado el pago.",
     "currentPlan": "Plan actual: {plan}",
-    "currentDetails": "Quedan {left} de {total} guías. Se renueva el {date}.",
+    "currentDetails": "Quedan {left} de {total} dosieres. Se renueva el {date}.",
     "plans": "Planes",
     "active": "Plan actual",
     "unavailable": "Próximamente",
@@ -341,7 +348,7 @@
     "confirmCta": "Confirmar cambio",
     "cancelCta": "Cancelar",
     "confirmUpgradeTitle": "¿Mejorar a {plan}?",
-    "confirmUpgradeBody": "El nuevo plan empieza hoy con su cupo completo. Paga ahora el precio completo del nuevo plan, hoy comienza un nuevo período de facturación y las guías usadas en su plan actual no cuentan.",
+    "confirmUpgradeBody": "El nuevo plan empieza hoy con su cupo completo. Paga ahora el precio completo del nuevo plan, hoy comienza un nuevo período de facturación y los dosieres usados en su plan actual no cuentan.",
     "confirmSwitchTitle": "¿Cambiar a {plan}?",
     "confirmSwitchBody": "Su plan actual y su cupo se mantienen hasta el final del período en curso ({date}). Después pasa al nuevo plan. No hay abono ni cargo adicional.",
     "planScheduled": "Listo. El nuevo plan empieza el {date}.",
@@ -350,7 +357,7 @@
     "scheduled": "Empieza el {date}",
     "cancelSubscription": "Cancelar suscripción",
     "confirmCancelTitle": "¿Cancelar su suscripción?",
-    "confirmCancelBody": "Puede seguir usando su plan y las guías restantes hasta el {date}. Después la suscripción termina y no se le cobrará más. No hay reembolso del período en curso.",
+    "confirmCancelBody": "Puede seguir usando su plan y los dosieres restantes hasta el {date}. Después la suscripción termina y no se le cobrará más. No hay reembolso del período en curso.",
     "confirmCancelCta": "Cancelar suscripción",
     "keepIt": "Mantener",
     "cancelNotice": "Su suscripción termina el {date}. Puede usar su plan hasta entonces.",
@@ -382,27 +389,27 @@
       "copied": "Enlace copiado.",
       "signups": "Registros",
       "customers": "Clientes de pago",
-      "rewardInviter": "Por cada persona que se registre con su enlace y confirme su correo electrónico, usted recibe {n, plural, one {# guía gratuita} other {# guías gratuitas}}.",
-      "rewardInviterPaid": "Por cada persona que se registre con su enlace y se convierta en cliente de pago, usted recibe {n, plural, one {# guía gratuita} other {# guías gratuitas}}.",
-      "rewardInvitee": "La nueva persona recibe también {n, plural, one {# guía gratuita adicional} other {# guías gratuitas adicionales}}.",
+      "rewardInviter": "Por cada persona que se registre con su enlace y confirme su correo electrónico, usted recibe {n, plural, one {# dosier gratuito} other {# dosieres gratuitos}}.",
+      "rewardInviterPaid": "Por cada persona que se registre con su enlace y se convierta en cliente de pago, usted recibe {n, plural, one {# dosier gratuito} other {# dosieres gratuitos}}.",
+      "rewardInvitee": "La nueva persona recibe también {n, plural, one {# dosier gratuito adicional} other {# dosieres gratuitos adicionales}}.",
       "rewardCap": "Recompensados hasta ahora: {done} de {cap} registros."
     },
     "title": "Perfil",
-    "subtitle": "Estos datos aparecen en la página del anfitrión de cada nueva guía.",
-    "brokerData": "Datos del anfitrión",
-    "company": "Nombre comercial (opcional)",
-    "name": "Su nombre, tal como lo verán los huéspedes",
-    "phone": "Teléfono para huéspedes",
-    "emailPublic": "Correo para huéspedes",
+    "subtitle": "Estos datos aparecen en la página de contacto de cada nuevo dosier.",
+    "brokerData": "Datos del organizador",
+    "company": "Empresa o estudio de organización (opcional)",
+    "name": "Su nombre, tal como aparece en el dosier",
+    "phone": "Teléfono (página de contacto)",
+    "emailPublic": "Correo (página de contacto)",
     "website": "Sitio web",
     "address": "Dirección postal",
     "imprint": "Aviso legal (opcional)",
-    "imprintHint": "Solo si alquila de forma profesional y lo necesita. La guía no lo imprime por ahora.",
+    "imprintHint": "Solo si organiza eventos de forma profesional y lo necesita. El dosier no lo imprime por ahora.",
     "branding": "Marca",
     "brandColor": "Color de marca",
     "brandColorHint": "En el paso de diseño se puede generar una paleta a juego.",
     "logo": "Logotipo",
-    "photo": "Foto (página del anfitrión)",
+    "photo": "Foto (página de contacto)",
     "logoAlt": "Su logotipo",
     "photoAlt": "Su foto",
     "replace": "Reemplazar",
@@ -414,31 +421,31 @@
     "fonts": "Tipografía",
     "clearHouseStyle": "Quitar estilo propio",
     "clearHouseStyleTitle": "¿Quitar el estilo propio?",
-    "clearHouseStyleText": "Las guías nuevas volverán a empezar con el estilo predeterminado. Las existentes no cambian.",
+    "clearHouseStyleText": "Los dosieres nuevos volverán a empezar con el estilo predeterminado. Los existentes no cambian.",
     "houseStyleCleared": "Estilo propio eliminado.",
     "noHouseStyle": "Aún no hay estilo propio guardado. Puede guardarlo en el asistente (paso Diseño).",
     "preferences": "Ajustes",
     "uiLanguage": "Idioma de la interfaz",
     "region": "Región",
-    "regionHint": "Determina el número de emergencias, las unidades y los formatos de la guía.",
+    "regionHint": "Determina la moneda predeterminada, las unidades y los formatos de fecha del dosier.",
     "save": "Guardar",
     "saved": "Perfil guardado.",
     "cancel": "Cancelar",
     "exportData": "Sus datos",
-    "exportDataText": "Descargue una copia de todo lo que guardamos sobre su cuenta: datos de la cuenta y del perfil, guías de bienvenida con sus datos y textos, pedidos, facturas y mensajes de soporte, en un archivo JSON. Los archivos subidos aparecen en la lista, pero no se incluyen; puede solicitarlos al soporte.",
+    "exportDataText": "Descargue una copia de todo lo que guardamos sobre su cuenta: datos de la cuenta y del perfil, dosieres con sus datos, planes y textos, pedidos, facturas y mensajes de soporte, en un archivo JSON. Los archivos subidos aparecen en la lista, pero no se incluyen; puede solicitarlos al soporte.",
     "exportDataButton": "Descargar mis datos",
     "dangerZone": "Eliminar cuenta",
     "deleteAccount": "Eliminar cuenta",
     "deleteAccountTitle": "¿Eliminar realmente su cuenta?",
-    "deleteAccountText": "Su cuenta con todas las guías y archivos se eliminará definitivamente. Si tiene un plan activo, cancélelo primero."
+    "deleteAccountText": "Su cuenta con todos los dosieres, listas de invitados y archivos se eliminará definitivamente. Si tiene un plan activo, cancélelo primero."
   },
   "wizard": {
-    "stepsLabel": "Pasos del asistente de guías",
+    "stepsLabel": "Pasos del asistente del dosier",
     "stepOf": "Paso {n} de {total}",
     "stepMissing": "faltan datos obligatorios",
     "stepDone": "completo",
-    "steps": {"1": "Lo esencial", "2": "Entorno", "3": "Fotos", "4": "Textos", "5": "Maquetación", "6": "Revisar y comprar"},
-    "intro": {"1": "Importe su manual de la casa o su anuncio, o rellene el formulario: llegada, wifi, normas de la casa y lo que sus huéspedes deben saber.", "2": "Revise la dirección y deje que busquemos tiendas, farmacias, transporte y lugares de interés cercanos. Después añada sus lugares favoritos.", "3": "Añada fotos del alojamiento, defina el orden y elija la imagen de portada.", "4": "Elija el idioma de la guía y deje que se redacten la bienvenida y la guía del barrio.", "5": "Su diseño ya está elegido. Abra un grupo solo si quiere cambiar algo; cada cambio se ve al instante en la vista previa.", "6": "Hojee la guía de bienvenida terminada, compruebe que no falte nada y descárguela."},
+    "steps": {"1": "El evento", "2": "Lugar y fotos", "3": "Invitados y mesas", "4": "Plan y textos", "5": "Maquetación", "6": "Revisar y comprar"},
+    "intro": {"1": "Importe un briefing u oferta en PDF, o rellene el formulario: lo básico, el ambiente, las fechas clave y los proveedores que desea.", "2": "Dónde se celebra. Buscamos hoteles para invitados, floristerías, pastelerías, peluquerías, restaurantes, transporte y aparcamiento cercanos. Añada fotos del lugar o un moodboard.", "3": "Pegue su lista de invitados, siga las respuestas y vea cómo se forma el plano de mesas. Con un enlace, los invitados confirman en línea.", "4": "Deje que la IA planifique el calendario, el programa del día, el reparto del presupuesto y las consultas a proveedores. Después, la introducción y el texto del lugar.", "5": "Su diseño ya está elegido. Abra un grupo solo si quiere cambiar algo; cada cambio se ve al instante en la vista previa.", "6": "Hojee el dosier de planificación terminado, compruebe que no falte nada y descárguelo."},
     "back": "Atrás",
     "next": "Siguiente",
     "close": "Al panel",
@@ -482,19 +489,20 @@
         "quote": "Cita",
         "caption": "Pie de foto",
         "stats": "De un vistazo",
-        "facts": "Lo esencial",
-        "extras": "Información útil",
-        "details": "Información útil",
-        "features": "Normas de la casa",
+        "facts": "Datos clave",
         "groups": "Lugares cercanos",
         "contact": "Datos de contacto",
-        "wifi": "Wifi",
-        "checkin": "Entrada",
-        "checkout": "Salida",
-        "picks": "Lugares favoritos",
-        "emergency": "En caso de emergencia",
-        "person": "Anfitrión",
-        "mark": "Logotipo / nombre"
+        "person": "Organizador",
+        "mark": "Logotipo / nombre",
+        "vibe": "Ambiente",
+        "keydates": "Fechas clave",
+        "checklist": "Lista de tareas",
+        "chart": "Gráfico del presupuesto",
+        "schedule": "Programa del día",
+        "vendors": "Proveedores",
+        "inquiries": "Plantillas de consulta",
+        "summary": "Resumen",
+        "tables": "Mesas"
       }
     },
     "arrange": {
@@ -510,13 +518,13 @@
       "creating": "Creando un nuevo borrador …",
       "stage": "Paso {n} de {total}",
       "paletteTitle": "Sus colores",
-      "paletteText": "Elija los colores de su guía. Sus propios colores aparecen primero; cada paleta puede ajustarse color por color. Los diseños del siguiente paso usan exactamente estos colores.",
+      "paletteText": "Elija los colores de su dosier. Sus propios colores aparecen primero; cada paleta puede ajustarse color por color. Los diseños del siguiente paso usan exactamente estos colores.",
       "paletteOwn": "Sus colores",
       "paletteAdjust": "Ajustar colores",
       "paletteContinue": "Ver diseños con estos colores",
       "paletteBack": "Cambiar colores",
       "layoutTitle": "Elija su diseño",
-      "layoutText": "Seis diseños con sus colores, cada uno con una portada y una estructura de páginas distintas. ¿Aún no es el adecuado? Pida nuevas propuestas. La elección se aplica a toda la guía.",
+      "layoutText": "Seis diseños con sus colores, cada uno con una portada y una estructura de páginas distintas. ¿Aún no es el adecuado? Pida nuevas propuestas. La elección se aplica a todo el dosier.",
       "moreDesigns": "Nuevas propuestas",
       "useDesign": "Usar este diseño",
       "pickFirst": "Elija un diseño para continuar.",
@@ -532,12 +540,12 @@
       "locked": "Bloqueado"
     },
     "locked": {
-      "text": "Esta guía se ha descargado y está bloqueada. Puede verla, descargarla de nuevo o duplicarla como nuevo borrador.",
+      "text": "Este dosier se ha descargado y está bloqueado. Puede verlo, descargarlo de nuevo o duplicarlo como nuevo borrador. La lista de invitados sigue abierta.",
       "duplicate": "Duplicar"
     },
     "source": {
       "web": "Web",
-      "webHint": "Tomado de su anuncio. Compruébelo.",
+      "webHint": "Tomado de una página web. Compruébelo.",
       "pdf": "PDF",
       "ai": "IA",
       "pdfHint": "Tomado de su PDF. Compruébelo.",
@@ -546,86 +554,73 @@
     },
     "fields": {
       "choose": "Seleccionar",
-      "title": "Nombre del alojamiento",
-      "property_type": "Tipo",
-      "bedrooms": "Dormitorios",
-      "bathrooms": "Baños",
+      "title": "Nombre del evento",
       "street": "Calle",
       "number": "Número",
       "zip": "Código postal",
       "city": "Localidad",
       "country": "País",
       "address": "Dirección",
-      "titlePlaceholder": "p. ej. Ático con vistas al mar en Alfama",
-      "guests": "Máx. huéspedes",
-      "checkin_from": "Entrada desde",
-      "checkin_until": "Entrada hasta",
-      "checkout_by": "Salida hasta",
-      "checkin_notes": "Cómo entrar",
-      "checkin_notesPlaceholder": "Dónde están las llaves, códigos de puerta o caja de llaves, qué planta, dónde parar para descargar …",
-      "checkout_notes": "Antes de irse",
-      "checkout_notesPlaceholder": "Platos, basura, ventanas, dónde dejar las llaves …",
-      "wifi_name": "Red wifi",
-      "wifi_password": "Contraseña del wifi",
-      "parking": "Aparcamiento",
-      "parkingPlaceholder": "p. ej. Gratis en la calle, o plaza n.º 4 en el patio",
-      "emergency": "Número de emergencias",
-      "emergencyHint": "Déjelo vacío para el número estándar de su país (p. ej. 112)."
+      "titlePlaceholder": "p. ej. Boda de Ana y Benito",
+      "guests": "Invitados previstos",
+      "event_type": "Tipo de evento",
+      "hosts": "Anfitriones",
+      "date": "Fecha",
+      "start_time": "Empieza",
+      "end_time": "Termina",
+      "budget": "Presupuesto total",
+      "currency": "Moneda",
+      "vibe": "Tema y ambiente",
+      "vibePlaceholder": "p. ej. Fiesta relajada en el jardín, verde salvia y crema, mesas largas, muchas velas",
+      "venue_name": "Lugar",
+      "venue_namePlaceholder": "p. ej. Finca Los Olivos",
+      "table_size": "Plazas por mesa",
+      "table_sizeHint": "Sin indicar: 8."
     },
     "data": {
-      "urlTitle": "Importar desde su anuncio",
-      "urlText": "Pegue el enlace de su anuncio. Tomamos lo que indica y, si lo desea, las fotos.",
-      "url": {
-        "label": "Enlace del anuncio",
-        "placeholder": "https://www.ejemplo.es/alojamiento/123",
-        "submit": "Importar",
-        "reading": "Leyendo el anuncio …",
-        "images": "Importar también las fotos",
-        "hint": "Solo para sus propios anuncios: necesita los derechos sobre los textos y las fotos. Algunas plataformas (p. ej. Airbnb) bloquean el acceso automático; en ese caso use la importación de PDF o el formulario.",
-        "done": "El anuncio se ha importado. Compruebe los valores marcados."
-      },
-      "pdfTitle": "Importar su manual de la casa",
-      "pdfText": "Suba el PDF que entrega hoy a sus huéspedes, o sus notas en PDF. Tomamos horarios, wifi, normas y recomendaciones.",
+      "pdfTitle": "Importar un briefing o una oferta",
+      "pdfText": "Suba sus notas, una oferta del lugar o un plan existente en PDF. Tomamos fecha, invitados, presupuesto, lugar, fechas clave y proveedores.",
       "pdf": {
         "label": "Arrastre un PDF aquí o selecciónelo",
         "uploading": "Subiendo …",
         "reading": "Leyendo datos …",
-        "hint": "Manual de la casa, carta de bienvenida o notas. Las imágenes del PDF se añaden como fotos.",
+        "hint": "Notas, oferta del lugar, plan existente. Las imágenes del PDF se añaden como fotos.",
         "done": "Los datos se han leído.",
         "found": "{n} campos tomados del PDF. Revise los valores marcados."
       },
-      "basics": "El alojamiento",
-      "removeExtra": "Quitar {name}",
-      "extraLabel": "Tema, p. ej. Calefacción",
-      "extraValue": "Lo que deben saber",
-      "addExtra": "Añadir",
-      "arrivalTitle": "Llegada y salida",
-      "arrivalText": "Horarios e instrucciones paso a paso. Se imprimen tal como las escriba.",
-      "essentialsTitle": "Wifi, aparcamiento, emergencias",
-      "essentialsText": "El wifi lleva un código QR en la guía: los huéspedes lo escanean y se conectan. Sin número de emergencias propio imprimimos el de su país.",
-      "rulesTitle": "Normas de la casa",
-      "rulesText": "Elija las habituales o escriba las suyas. Mejor una frase corta por norma.",
-      "rules": "Normas",
-      "removeRule": "Quitar {name}",
-      "addRulePlaceholder": "Otra norma, p. ej. Las toallas de playa están en el pasillo",
-      "addRule": "Añadir",
-      "extraTitle": "Información útil",
-      "extraText": "Calefacción, basura, lavadora, la puerta que se atasca: todo lo que sus huéspedes le preguntan."
+      "basics": "Lo básico",
+      "vibeTitle": "El ambiente",
+      "vibeText": "Tema, estilo, colores, atmósfera. Define el diseño del dosier y el plan que redacta la IA.",
+      "keyDatesTitle": "Fechas clave",
+      "keyDatesText": "Plazos e hitos: reserva la fecha, plazo de respuesta, cifras finales al catering.",
+      "keyDatesEmpty": "Aún no hay fechas.",
+      "addKeyDate": "Añadir fecha",
+      "keyDateDate": "Fecha {n}",
+      "keyDateLabel": "Qué ocurre en la fecha {n}",
+      "keyDatePlaceholder": "p. ej. Plazo de respuesta",
+      "vendorsTitle": "Proveedores",
+      "vendorsText": "A quién ha reservado y a quién aún necesita, con sus deseos. La IA redacta consultas para los pendientes.",
+      "vendorsEmpty": "Aún no hay proveedores.",
+      "addVendor": "Añadir proveedor",
+      "vendorCategory": "Tipo de proveedor {n}",
+      "vendorName": "Nombre (si lo sabe)",
+      "vendorNote": "Sus deseos, p. ej. estilo reportaje, sin fotos de grupo posadas",
+      "vendorBooked": "Reservado"
     },
     "location": {
-      "addressTitle": "Dirección",
-      "addressText": "La dirección del alojamiento. Se imprime en la página de lo esencial y sirve para buscar lo que hay cerca.",
+      "addressTitle": "El lugar",
+      "addressText": "Nombre y dirección. Se imprimen en el dosier y sirven para buscar lo que hay cerca.",
       "hideAddress": "No imprimir la dirección exacta",
-      "hideAddressHint": "La dirección solo se usa para el análisis. En la guía solo aparecen la localidad y una zona aproximada en el mapa.",
+      "hideAddressHint": "La dirección solo se usa para la búsqueda. En el dosier solo aparecen la localidad y una zona aproximada en el mapa.",
       "analysisTitle": "Qué hay cerca",
-      "analysisText": "Buscamos supermercados, restaurantes, transporte público, farmacias, lugares de interés, parques y bares alrededor del alojamiento.",
-      "analyze": "Buscar lugares cercanos",
+      "analysisText": "Buscamos hoteles para sus invitados, floristerías, pastelerías, peluquería y estética, restaurantes, transporte y aparcamiento alrededor del lugar.",
+      "analyze": "Buscar alrededor del lugar",
       "reanalyze": "Analizar de nuevo",
       "analyzing": "Analizando …",
       "remaining": "Quedan {left} de {max} análisis",
       "needAddress": "Introduzca primero al menos la localidad o la calle.",
-      "limitReached": "Ha usado todas las búsquedas de esta guía. El resultado permanece guardado.",
-      "done": "Se ha analizado el entorno.",
+      "limitReached": "Ha usado todas las búsquedas de este dosier. El resultado permanece guardado.",
+      "done": "Se ha buscado alrededor del lugar.",
       "resultTitle": "Resultado",
       "removePlace": "Quitar {name}",
       "addedByHand": "añadido a mano",
@@ -638,29 +633,18 @@
       "addButton": "Añadir lugar",
       "editHint": "Quite los lugares que no encajen o añada los que el análisis no encontró. Sus cambios se conservan al analizar de nuevo.",
       "nothingFound": "No se encontró nada cerca.",
-      "mapLabel": "Mapa con el alojamiento y lugares cercanos",
+      "mapLabel": "Mapa con el lugar y los sitios cercanos",
       "mapCredit": "Datos del mapa © Google",
       "mapConsentButton": "Cargar mapa de Google",
       "mapConsentText": "El mapa interactivo procede de Google. Al cargarlo, su dirección IP se transmite a Google. El PDF siempre incluye el mapa.",
       "mapConsentRevoke": "Volver a desactivar el mapa de Google en este navegador",
-      "approx": "Ubicación aproximada",
-      "favouritesTitle": "Sus lugares favoritos",
-      "favouritesText": "Sus recomendaciones tienen una página propia: su café preferido, la mejor playa, el paseo al atardecer. Hasta 10.",
-      "favouritesEmpty": "Aún no hay favoritos.",
-      "favouritesMax": "El máximo son {max} lugares.",
-      "favouriteAdd": "Añadir lugar",
-      "favouriteName": "Nombre del lugar",
-      "favouriteCategory": "Tipo de lugar",
-      "favouriteNote": "Su recomendación, p. ej. Vaya temprano los sábados, al lado hay mercado",
-      "favouriteUp": "Subir {name}",
-      "favouriteDown": "Bajar {name}",
-      "favouriteRemove": "Quitar {name}"
+      "approx": "Ubicación aproximada"
     },
     "images": {
-      "photosTitle": "Fotos del alojamiento",
-      "photosText": "La primera foto, o la marcada con una estrella, es la imagen de portada.",
-      "plansTitle": "Planos",
-      "plansText": "Los planos tienen su propia página en la guía.",
+      "photosTitle": "Fotos y moodboard",
+      "photosText": "El lugar, inspiración, colores. La primera foto, o la marcada con estrella, es la portada.",
+      "plansTitle": "Planos del lugar",
+      "plansText": "Útiles para las mesas y el montaje. Aparecen en páginas propias.",
       "uploadPhotos": "Arrastre fotos aquí o selecciónelas",
       "uploadPlans": "Arrastre planos aquí o selecciónelos",
       "hint": "JPG o PNG",
@@ -672,11 +656,11 @@
       "delete": "Eliminar"
     },
     "texts": {
-      "languageTitle": "Idioma de la guía",
-      "languageText": "Se aplica a los textos generados y a todos los textos fijos de la guía. Puede ser distinto del idioma de la interfaz.",
-      "language": "Idioma de la guía",
-      "locationTitle": "Guía del barrio",
-      "location": {"label": "Guía del barrio", "placeholder": "Aún no hay texto. Busque primero lugares cercanos o añada sus favoritos (paso 2)."},
+      "languageTitle": "Idioma del dosier",
+      "languageText": "Se aplica a los textos generados y a todos los textos fijos del dosier. Puede ser distinto del idioma de la interfaz.",
+      "language": "Idioma del dosier",
+      "locationTitle": "El lugar y sus alrededores",
+      "location": {"label": "El lugar y sus alrededores", "placeholder": "Aún no hay texto. Busque primero alrededor del lugar (paso 2)."},
       "generate": "Generar texto",
       "regenerate": "Generar de nuevo",
       "generated": "El texto se ha creado.",
@@ -687,18 +671,15 @@
       "contactLabel": "Frase sobre sus datos de contacto",
       "contactReset": "Usar la frase estándar",
       "contactHint": "Se muestra en la última página. Déjelo vacío para la frase estándar. Hasta {max} caracteres.",
-      "needLocation": "Para la guía del barrio necesitamos lugares cercanos o al menos uno de sus favoritos (paso 2).",
+      "needLocation": "Para este texto necesitamos la búsqueda alrededor del lugar (paso 2).",
       "overwriteTitle": "¿Sobrescribir su propio texto?",
       "overwriteText": "Ha editado este texto. Si lo genera de nuevo, se perderá su versión.",
       "overwrite": "Sobrescribir",
       "cancel": "Cancelar",
-      "welcomeTitle": "Mensaje de bienvenida",
-      "welcomeText": "La primera página que leen sus huéspedes. Redactado con sus datos y fotos; la contraseña del wifi, los códigos y las instrucciones de llegada no se envían a la IA para ello.",
-      "welcome": {
-        "label": "Mensaje de bienvenida",
-        "placeholder": "Aún no hay texto. Genérelo o escríbalo usted mismo."
-      },
-      "locationText": "Redactada con los lugares cercanos encontrados y sus favoritos."
+      "welcomeTitle": "Introducción",
+      "welcomeText": "La primera página del dosier. Redactada con sus datos y fotos.",
+      "welcome": {"label": "Introducción", "placeholder": "Aún no hay texto. Genérelo o escríbalo usted mismo."},
+      "locationText": "Redactado con los sitios encontrados alrededor del lugar: hoteles, transporte, aparcamiento, proveedores locales."
     },
     "design": {
       "arrange": {
@@ -714,33 +695,36 @@
         "blocks": {
           "photo": "Foto",
           "stats": "De un vistazo",
-          "facts": "Lo esencial",
+          "facts": "Datos clave",
           "lead": "Introducción",
           "body": "Texto",
-          "features": "Normas de la casa",
-          "details": "Información útil",
           "map": "Mapa",
           "groups": "Lugares cercanos",
-          "wifi": "Wifi",
-          "checkin": "Entrada",
-          "checkout": "Salida",
-          "picks": "Lugares favoritos"
+          "vibe": "Ambiente",
+          "keydates": "Fechas clave",
+          "checklist": "Lista de tareas",
+          "vendors": "Proveedores",
+          "inquiries": "Plantillas de consulta",
+          "summary": "Resumen",
+          "tables": "Mesas"
         },
         "resetOrder": "Orden original",
         "kinds": {
           "cover": "Portada",
-          "facts": "Lo esencial",
-          "description": "Bienvenida",
-          "features": "Normas de la casa",
-          "gallery": "Galería",
+          "facts": "De un vistazo",
+          "description": "Introducción",
+          "gallery": "Fotos y moodboard",
           "floorplan": "Plano",
-          "location": "El barrio",
-          "contact": "Anfitrión y emergencias",
+          "location": "El lugar",
+          "contact": "Contacto",
           "statement": "Frase destacada",
           "photo": "Foto",
           "opener": "Apertura de capítulo",
-          "arrival": "Llegada y salida",
-          "picks": "Lugares favoritos"
+          "timeline": "Calendario",
+          "budget": "Presupuesto",
+          "schedule": "Programa del día",
+          "vendors": "Proveedores y consultas",
+          "seating": "Plano de mesas"
         }
       },
       "tweaks": {
@@ -776,8 +760,8 @@
           "frame_background": "Fondo de página",
           "pages_compose": "Familia de página",
           "pages_rhythm": "Ritmo",
-          "pages_facts": "Lo esencial",
-          "pages_features": "Normas de la casa",
+          "pages_facts": "De un vistazo",
+          "pages_features": "Listas",
           "pages_gallery": "Galería",
           "cover_mark": "Mostrar logotipo / nombre en la portada",
           "cover_variant": "Diseño de portada",
@@ -878,14 +862,14 @@
         }
       },
       "groups": {
-        "colors": { "title": "Colores", "hint": "Los cinco colores de la guía" },
+        "colors": { "title": "Colores", "hint": "Los cinco colores del dosier" },
         "type": { "title": "Tipografías", "hint": "Tipos de letra, tamaños y espaciado" },
         "frame": { "title": "Maquetación general", "hint": "Márgenes, esquinas, encabezado y pie de página" },
-        "families": { "title": "Contenido de las páginas", "hint": "Disposición de fotos, lo esencial, normas de la casa y galería" },
+        "families": { "title": "Contenido de las páginas", "hint": "Disposición de fotos, «De un vistazo» y galería" },
         "cover": { "title": "Portada", "hint": "Estructura y color de la primera página" },
         "order": { "title": "Orden de las páginas", "hint": "Reordenar u ocultar páginas y sus bloques" },
-        "branding": { "title": "Logotipo y contacto", "hint": "Sus logotipos y sus datos de contacto en la guía" },
-        "house": { "title": "Estilo propio", "hint": "Empezar las guías nuevas con este aspecto" }
+        "branding": { "title": "Logotipo y contacto", "hint": "Sus logotipos y sus datos de contacto en el dosier" },
+        "house": { "title": "Estilo propio", "hint": "Empezar los dosieres nuevos con este aspecto" }
       },
       "layouts": {
         "minimal": { "name": "Minimalista" },
@@ -895,18 +879,18 @@
       },
       "branding": {
         "logo": "Logotipo",
-        "logoHint": "Aparece en la portada y en la página del anfitrión. Procede de su perfil.",
+        "logoHint": "Aparece en la portada y en la página de contacto. Procede de su perfil.",
         "footerLogo": "Logotipo del pie de página (opcional)",
-        "footerLogoHint": "Solo para esta guía: aparece en el pie de cada página interior. Sin él, allí también se usa el logotipo de su perfil.",
+        "footerLogoHint": "Solo para este dosier: aparece en el pie de cada página interior. Sin él, allí también se usa el logotipo de su perfil.",
         "footerLogoRemove": "Quitar el logotipo del pie",
-        "profileHint": "Los cambios también se aplican a su perfil y a todas las guías nuevas.",
+        "profileHint": "Los cambios también se aplican a su perfil y a todos los dosieres nuevos.",
         "toProfile": "Al perfil"
       },
       "saveHouseStyle": "Guardar como estilo propio",
       "houseStyleSaved": "Estilo propio guardado."
     },
     "review": {
-      "previewTitle": "Su guía de bienvenida",
+      "previewTitle": "Su dosier de planificación",
       "previewText": "Todas las páginas en vista previa. Hasta el pago la vista previa lleva marca de agua; después ya no.",
       "previewTextPaid": "Todas las páginas en vista previa, sin marca de agua.",
       "complete": {
@@ -916,253 +900,365 @@
         "goToStep": "Ir al paso {n}",
         "hints": {
           "cover": "Aún no hay ninguna foto.",
-          "location": "Aún no se han buscado lugares cercanos.",
-          "locationText": "Falta la guía del barrio.",
-          "welcomeText": "Falta el mensaje de bienvenida.",
-          "wifi": "Aún no hay datos del wifi.",
-          "favourites": "Aún no ha añadido lugares favoritos."
+          "location": "Aún no se ha buscado alrededor del lugar.",
+          "locationText": "Falta el texto sobre el lugar.",
+          "welcomeText": "Falta la introducción.",
+          "plan": "El plan (calendario, programa, presupuesto) aún no está redactado.",
+          "guests": "La lista de invitados está vacía."
         }
       },
       "buy": {
-        "title": "Comprar guía",
+        "title": "Comprar dosier",
         "net": "neto",
         "vat": "más {vat} % de IVA ({gross} brutos)",
         "quotaTitle": "Usar cupo del plan",
-        "quotaText": "Se consumirá 1 de las {left} guías restantes (de {total}).",
+        "quotaText": "Se consumirá 1 de los {left} dosieres restantes (de {total}).",
         "useQuota": "Usar cupo",
         "pay": "Pagar ahora",
         "blocked": "Complete primero los datos obligatorios que faltan.",
         "watermarkNote": "Tras el pago la marca de agua desaparece: en la vista previa y en el PDF.",
         "lockWarningTitle": "Después no se puede editar",
-        "lockWarningText": "Con la primera descarga la guía queda finalizada. Después no podrá modificarla. Revise ahora todas las páginas.",
-        "paid": "Pagada. Ya puede descargar la guía.",
+        "lockWarningText": "Con la primera descarga el dosier queda finalizado. Después no podrá modificarlo; la lista de invitados sigue abierta. Revise ahora todas las páginas.",
+        "paid": "Pagado. Ya puede descargar el dosier.",
         "paidToast": "Pago realizado.",
         "cancelledToast": "Se ha cancelado el pago.",
-        "quotaUsed": "Se ha consumido una guía de su cupo.",
-        "freeTitle": "Su primera guía es gratis",
-        "freeText": "Esta guía corre de nuestra cuenta. Después, cada guía cuesta 30 € netos, o puede elegir un plan.",
-        "useFree": "Usar mi guía gratis",
-        "freeUsed": "Guía gratis utilizada. Ya puede descargarla.",
+        "quotaUsed": "Se ha consumido un dosier de su cupo.",
+        "freeTitle": "Su primer dosier es gratis",
+        "freeText": "Este dosier corre de nuestra cuenta. Después, cada dosier cuesta 30 € netos, o puede elegir un plan.",
+        "useFree": "Usar mi dosier gratis",
+        "freeUsed": "Dosier gratis utilizado. Ya puede descargarlo.",
         "lockedTitle": "Bloqueado",
-        "lockedText": "Esta guía se ha descargado y ya no se puede editar. Puede descargarla de nuevo cuantas veces quiera.",
+        "lockedText": "Este dosier se ha descargado y ya no se puede editar. Puede descargarlo de nuevo cuantas veces quiera.",
         "duplicate": "Duplicar como nuevo borrador",
         "duplicated": "Copia creada como nuevo borrador.",
-        "duplicateHint": "El duplicado cuenta como una guía nueva (nueva compra o cupo)."
+        "duplicateHint": "El duplicado cuenta como un dosier nuevo (nueva compra o cupo)."
       }
+    },
+    "guests": {
+      "summaryTitle": "Respuestas hasta ahora",
+      "counts": {
+        "invited": "Invitados",
+        "yes": "Asisten",
+        "pending": "Sin respuesta",
+        "no": "No asisten"
+      },
+      "dietary": "Necesidades alimentarias",
+      "rsvpTitle": "Enlace para invitados (RSVP)",
+      "rsvpText": "Comparta un enlace: los invitados confirman si vienen, con cuántas personas y qué comen. Las respuestas llegan aquí, también después de la descarga.",
+      "rsvpCreate": "Crear enlace para invitados",
+      "rsvpLink": "Enlace para invitados",
+      "rsvpOff": "Desactivar",
+      "rsvpHint": "Cualquiera con el enlace puede responder. Al desactivarlo se conservan las respuestas; un enlace nuevo tiene una dirección nueva.",
+      "rsvpNeedsPlan": "Los enlaces para invitados forman parte de los planes. Con dosieres sueltos, usted mantiene la lista de invitados.",
+      "rsvpPlans": "Ver los planes",
+      "copy": "Copiar",
+      "copied": "Copiado.",
+      "copyFailed": "No se pudo copiar. Seleccione el enlace y cópielo a mano.",
+      "listTitle": "Lista de invitados",
+      "listText": "Los nombres son privados: la IA solo ve cifras y grupos.",
+      "paste": "Añadir invitados",
+      "pastePlaceholder": "Un invitado por línea: Nombre, Grupo\nInés Weber +1, Familia\nJonás Hahn, Amigos",
+      "pasteHint": "También puede pegar desde una hoja de cálculo. “+1” tras el nombre añade un acompañante.",
+      "add": "Añadir invitados ({n})",
+      "name": "Nombre",
+      "group": "Grupo",
+      "plusOnes": "+",
+      "dietaryShort": "Alimentación",
+      "rsvp": "Respuesta",
+      "status": {
+        "pending": "Sin respuesta",
+        "yes": "Asiste",
+        "no": "No asiste"
+      },
+      "viaLink": "por el enlace",
+      "remove": "Quitar a {name}",
+      "empty": "Aún no hay invitados.",
+      "seatingTitle": "Plano de mesas",
+      "seatingText": "Un primer borrador: todos los que han confirmado o aún no han respondido tienen plaza, los grupos se sientan juntos. Se actualiza con la lista.",
+      "seatingSummary": "{seats} plazas en {tables} mesas.",
+      "seatingDraft": "Sin lista de invitados: {tables} mesas para los invitados previstos.",
+      "seatingNone": "Aún no hay plano de mesas: añada invitados o indique los invitados previstos en el paso 1."
+    },
+    "plan": {
+      "aiTitle": "Su plan",
+      "aiText": "La IA redacta el calendario, el programa del día, el reparto del presupuesto y consultas a los proveedores que aún necesita, con todo lo del paso 1. Los nombres de los invitados nunca se envían.",
+      "generate": "Planificar mi evento",
+      "regenerate": "Planificar de nuevo",
+      "generating": "Planificando … (alrededor de un minuto)",
+      "done": "Su plan está listo.",
+      "needBasics": "Necesita el tipo de evento y la fecha (paso 1).",
+      "overwriteTitle": "¿Planificar de nuevo?",
+      "overwriteText": "Se sustituyen el calendario, el programa, el reparto del presupuesto y las consultas, incluidos sus propios cambios.",
+      "empty": "Aún no hay nada.",
+      "timelineTitle": "Calendario",
+      "timelineText": "Qué hacer y cuándo, hasta el día. Marque lo que esté hecho.",
+      "addTask": "Añadir tarea",
+      "taskDone": "Tarea {n} hecha",
+      "when": "Cuándo",
+      "whenPlaceholder": "p. ej. 6 semanas antes",
+      "task": "Tarea {n}",
+      "scheduleTitle": "Programa del día",
+      "scheduleText": "El día, hora a hora, con quién se encarga.",
+      "addItem": "Añadir línea",
+      "time": "Hora {n}",
+      "item": "Qué ocurre {n}",
+      "who": "Quién",
+      "budgetTitle": "Reparto del presupuesto",
+      "budgetText": "Porcentajes del presupuesto total; el dosier los muestra en un gráfico con los importes.",
+      "addBudget": "Añadir partida",
+      "category": "Partida {n}",
+      "percent": "Porcentaje de la partida {n}",
+      "note": "Nota",
+      "sum": "En total {sum} %",
+      "inquiriesTitle": "Plantillas de consulta",
+      "inquiriesText": "Correos para los proveedores. Cópielos o imprímalos con el dosier.",
+      "addInquiry": "Añadir consulta",
+      "inquiryCategory": "Proveedor de la consulta {n}",
+      "subject": "Asunto",
+      "body": "Texto de la consulta {n}"
+    },
+    "rows": {
+      "up": "Subir la fila {n}",
+      "down": "Bajar la fila {n}",
+      "remove": "Quitar la fila {n}",
+      "max": "El máximo es {max}."
     }
   },
   "landing": {
     "hero": {
-      "eyebrow": "Para anfitriones de alquiler vacacional",
-      "title": "Una guía de bienvenida que sus huéspedes sí leen. Lista en minutos.",
-      "subtitle": "Importe su manual de la casa en PDF o rellene un breve formulario. %brand% busca lo que hay cerca, redacta la bienvenida y una guía del barrio y diseña un PDF listo para imprimir con código QR del wifi. Usted ve cada página en directo.",
-      "ctaPrimary": "Crear guía de bienvenida",
+      "eyebrow": "Para bodas, cumpleaños y eventos de empresa",
+      "title": "Su evento en un solo dosier. Listo en minutos.",
+      "subtitle": "Introduzca los datos básicos o importe sus notas en PDF. %brand% planifica el calendario, el programa del día y el reparto del presupuesto, busca hoteles, floristerías y transporte cerca del lugar, redacta consultas a proveedores y diseña un PDF listo para imprimir con plano de mesas. Usted ve cada página en directo.",
+      "ctaPrimary": "Crear su dosier",
       "ctaSecondary": "Ver ejemplos",
       "ctaSecondaryShort": "Ejemplos",
-      "micro1": "Primera guía con PDF gratis",
+      "micro1": "Primer dosier con PDF gratis",
       "micro2": "Sin tarjeta de crédito",
       "micro3": "Solo paga si le gusta el resultado",
-      "stageLabel": "Un manual de la casa se convierte en una guía de bienvenida diseñada",
-      "pdfName": "Manual-de-la-casa.pdf",
+      "stageLabel": "Unas notas de planificación se convierten en un dosier diseñado",
+      "pdfName": "Oferta-finca.pdf",
       "pdfStatus": "Leyendo …",
       "live": "Vista previa en directo"
     },
     "problem": {
       "eyebrow": "¿Le suena?",
-      "title": "En cada estancia, las mismas preguntas: ¿cuál es la contraseña del wifi, dónde aparco, dónde está la farmacia más cercana?",
+      "title": "Doce pestañas abiertas, tres hojas de cálculo y todavía no sabe quién viene acompañado.",
       "p1": {
-        "title": "Mensajes a las 11 de la noche",
-        "text": "Los huéspedes le escriben por el wifi, la caja de llaves o la calefacción, a menudo justo cuando está ocupado o durmiendo."
+        "title": "Listas por todas partes",
+        "text": "Las tareas en una app, el presupuesto en una hoja de cálculo, las ofertas en el correo. Nada muestra el conjunto."
       },
       "p2": {
-        "title": "Una carpeta que nadie abre",
-        "text": "Un Word impreso con consejos antiguos y una foto borrosa del router no invita a nadie a leer."
+        "title": "Perseguir respuestas",
+        "text": "¿Quién viene, quién es vegetariano, quién no ha contestado aún? Las respuestas llegan por mensaje, por teléfono y de pasada."
       },
       "p3": {
-        "title": "Consejos dispersos por todas partes",
-        "text": "Sus mejores recomendaciones están en chats antiguos, notas y su cabeza, y las vuelve a escribir para cada huésped."
+        "title": "Diez veces el mismo correo",
+        "text": "Floristería, fotógrafo y catering necesitan la fecha, el número de invitados y sus deseos, escritos de nuevo cada vez."
       },
-      "bridge": "Una guía de bienvenida clara responde a estas preguntas antes de que se hagan, y es lo primero que sus huéspedes tienen en las manos."
+      "bridge": "Un dosier de planificación reúne en papel el calendario, el presupuesto, el programa y los invitados, para que todos trabajen con el mismo plan."
     },
     "beforeAfter": {
-      "title": "De las notas a la guía de bienvenida.",
+      "title": "De notas sueltas a dosier de planificación.",
       "before": "Antes",
       "after": "Después",
       "slider": "Control deslizante entre antes y después",
-      "sheetTitle": "Notas de la casa",
-      "caption": "Los mismos datos. Una guía de bienvenida terminada.",
+      "sheetTitle": "Notas de la boda",
+      "caption": "Las mismas notas. Un dosier terminado.",
       "rows": {
         "r1": {
-          "k": "Wifi",
-          "v": "Stadtpark-Gast · sonnenbalkon24"
+          "k": "Fecha",
+          "v": "12/06/2027"
         },
         "r2": {
-          "k": "Entrada",
-          "v": "15:00–22:00"
+          "k": "Invitados",
+          "v": "unos 80"
         },
         "r3": {
-          "k": "Salida",
-          "v": "hasta las 11:00"
+          "k": "Presupuesto",
+          "v": "25.000 €"
         },
         "r4": {
-          "k": "Llaves",
-          "v": "Caja de llaves a la derecha de la puerta"
+          "k": "Lugar",
+          "v": "Gut Lindenhof, Potsdam"
         },
         "r5": {
-          "k": "Aparcamiento",
-          "v": "Calle lateral, gratis"
+          "k": "Fotógrafo",
+          "v": "¡pendiente!"
         },
         "r6": {
-          "k": "Basura",
-          "v": "Contenedores en el patio"
+          "k": "Confirmar antes del",
+          "v": "1 de marzo"
         }
       }
     },
     "how": {
       "eyebrow": "Cómo funciona",
-      "title": "Tres pasos. Sin conocimientos de diseño.",
+      "title": "Tres pasos. Sin experiencia en organización.",
       "s1": {
-        "title": "Importar o rellenar",
-        "text": "Suba su manual de la casa en PDF, pegue el enlace de su anuncio o use el formulario: llegada, wifi, aparcamiento, normas de la casa y lo que sus huéspedes deben saber. Los valores importados quedan marcados para que los revise."
+        "title": "Introducir o importar",
+        "text": "Rellene lo básico: tipo de evento, fecha, invitados, presupuesto, lugar y el ambiente que busca. O suba sus notas o una oferta del lugar en PDF; los valores importados quedan marcados para revisarlos."
       },
       "s2": {
-        "title": "Revisar y ver en directo",
-        "text": "Añada fotos y sus lugares favoritos. Buscamos supermercados, restaurantes, transporte, farmacias y lugares de interés en la zona, y la IA redacta la bienvenida y la guía del barrio. Cada cambio se ve al instante en la vista previa."
+        "title": "Planificar y verlo en directo",
+        "text": "Con un clic la IA redacta el calendario, el programa del día, el reparto del presupuesto y las consultas a proveedores. Pegue su lista de invitados, busque alrededor del lugar y vea cada cambio al instante en la vista previa."
       },
       "s3": {
         "title": "Descargar",
-        "text": "¿Le gusta el resultado? Descargue un PDF A4 listo para imprimir, para dejarlo en el alojamiento o enviarlo a sus huéspedes antes de la llegada."
+        "text": "¿Le gusta? Descargue un PDF A4 listo para imprimir, para usted, la familia, el lugar o el equipo que ayuda ese día."
       },
-      "cta": "Crear guía de bienvenida",
-      "micro": "La primera guía de bienvenida es gratis."
+      "cta": "Crear su dosier",
+      "micro": "El primer dosier es gratis."
     },
     "features": {
       "eyebrow": "Funciones",
-      "title": "Todo lo que necesita una buena guía de bienvenida. Automáticamente.",
+      "title": "Todo lo que necesita su plan. Redactado para usted.",
       "read": {
-        "title": "Importación",
+        "title": "Importar",
         "headline": "Empiece con lo que ya tiene.",
-        "text": "Suba su manual de la casa o su carta de bienvenida en PDF y el formulario se rellena solo. Los enlaces de anuncios funcionan con muchas webs; Airbnb bloquea el acceso automático, así que allí el PDF o el formulario son la vía fiable. Los valores importados quedan marcados para que los revise."
+        "text": "Suba sus notas, una oferta del lugar o un plan existente en PDF y el formulario se rellena solo: fecha, invitados, presupuesto, lugar, fechas clave y proveedores. Las imágenes del PDF pasan a ser fotos. Los valores importados quedan marcados para revisarlos."
       },
       "location": {
-        "title": "Entorno con mapa",
-        "headline": "Lo que hay cerca, en una página.",
-        "text": "Introduzca la dirección. Encontramos supermercados, restaurantes, transporte público, farmacias, lugares de interés, parques y bares cercanos y los mostramos en un mapa claro en la guía. Sin la dirección exacta si lo prefiere."
+        "title": "Lugar con mapa",
+        "headline": "Lo que sus invitados necesitan cerca del lugar.",
+        "text": "Introduzca la dirección del lugar. Buscamos hoteles para invitados, floristerías, pastelerías, peluquería y estética, restaurantes, transporte y aparcamiento cerca y los mostramos en un mapa del dosier. Quite lo que no encaje y añada lo que falte."
       },
-      "texts": {
-        "title": "Textos",
-        "headline": "Una bienvenida y una guía del barrio, redactadas para usted.",
-        "text": "La IA redacta un cálido mensaje de bienvenida y una guía del barrio a partir de sus datos, los lugares cercanos y sus favoritos. Puede ajustar cada frase o pedir una nueva versión. Al redactar, la IA nunca ve la contraseña del wifi ni los códigos de la puerta."
+      "plan": {
+        "title": "El plan",
+        "headline": "Calendario, presupuesto y el día, redactados de una vez.",
+        "text": "Con sus datos la IA redacta una lista de tareas hasta el día, un programa hora a hora con responsables y un reparto del presupuesto que el dosier muestra como gráfico circular con los importes. Puede cambiar cada línea, marcar lo hecho o planificar de nuevo."
+      },
+      "guests": {
+        "title": "Invitados y mesas",
+        "headline": "Respuestas al día, mesas en borrador.",
+        "text": "Pegue su lista de invitados y anote quién viene y qué come. Un borrador del plano de mesas sienta juntos a los grupos y deja fuera a quien no viene. Los nombres son privados: la IA solo ve cifras y grupos."
+      },
+      "inquiries": {
+        "title": "Consultas",
+        "headline": "Consultas listas para enviar.",
+        "text": "Para cada proveedor que aún necesita, la IA redacta un correo con su fecha, el número de invitados y sus deseos. Cópielo, ajústelo o imprímalo con el dosier."
       },
       "brand": {
         "title": "Diseño",
-        "headline": "Cada guía con su propio diseño.",
-        "text": "Cada guía de bienvenida recibe un diseño generado para ella: colores, tipografías y maquetación. Ajústelo a su gusto, añada su logotipo y guarde un estilo propio para todos sus alojamientos."
-      },
-      "wifi": {
-        "title": "Lo esencial",
-        "headline": "Conectados con un escaneo.",
-        "text": "El wifi lleva un código QR: los huéspedes apuntan con la cámara del móvil y se conectan. La entrada y la salida, el aparcamiento y el número de emergencias están a mano."
-      },
-      "rules": {
-        "title": "Normas y consejos",
-        "headline": "Normas y consejos fáciles de encontrar.",
-        "text": "Elija las normas de la casa habituales o escriba las suyas, añada lo que los huéspedes siempre preguntan y hasta 10 lugares favoritos, cada uno con su consejo personal."
+        "headline": "Cada dosier tiene su propio diseño.",
+        "text": "Colores, tipografías y maquetación se generan para cada dosier, a juego con el ambiente. Ajústelos a su gusto y añada su logotipo."
       },
       "demo": {
-        "pdf": "Manual-de-la-casa.pdf",
+        "pdf": "Oferta-finca.pdf",
         "missing": "Falta",
         "f1": {
-          "k": "Entrada",
-          "v": "15:00"
+          "k": "Fecha",
+          "v": "12/06/2027"
         },
         "f2": {
-          "k": "Salida",
-          "v": "11:00"
+          "k": "Invitados",
+          "v": "80"
         },
         "f3": {
-          "k": "Wifi",
-          "v": "Stadtpark-Gast"
+          "k": "Presupuesto",
+          "v": "25.000 €"
         },
         "f4": {
-          "k": "Aparcamiento"
+          "k": "Fotógrafo"
         },
         "l1": {
-          "k": "Supermercado",
-          "v": "220 m"
+          "k": "Hotel am Park",
+          "v": "650 m"
         },
         "l2": {
-          "k": "Parada de autobús",
-          "v": "120 m"
+          "k": "Blumen Mira",
+          "v": "900 m"
         },
         "l3": {
-          "k": "Farmacia",
-          "v": "310 m"
+          "k": "Tortenatelier",
+          "v": "1,2 km"
         },
         "l4": {
-          "k": "Parque",
-          "v": "700 m"
+          "k": "Bahnhof Potsdam",
+          "v": "2,1 km"
         },
-        "sampleText": "¡Bienvenidos al piso clásico junto al parque! Nos alegra que pasen sus días en Múnich con nosotros. Todo lo necesario para su llegada está en las páginas siguientes.",
-        "r1": "Prohibido fumar",
-        "r2": "Silencio a partir de las 22:00",
-        "r3": "Por favor, separe la basura"
+        "subject": "Reportaje de boda el 12 de junio de 2027",
+        "sampleText": "Buenos días: nos casamos el 12 de junio de 2027 en Gut Lindenhof, cerca de Potsdam, con unos 80 invitados, y buscamos fotógrafo de estilo reportaje. ¿Está disponible ese día?"
+      }
+    },
+    "guestLink": {
+      "eyebrow": "Incluido en los planes",
+      "title": "Los invitados responden en línea. Su lista se actualiza sola.",
+      "lead": "Con un plan, cada dosier puede tener un enlace para invitados. Compártalo en la invitación o en el chat de grupo: los invitados confirman si vienen, con cuántas personas y qué comen.",
+      "p1": "Las respuestas llegan a su lista de invitados, con acompañantes y necesidades alimentarias.",
+      "p2": "También después de la descarga: el PDF queda cerrado, la lista de invitados sigue actualizándose.",
+      "p3": "Los invitados no necesitan cuenta. Puede desactivar el enlace en cualquier momento; las respuestas se conservan.",
+      "p4": "Solo usted ve las respuestas. Los nombres de los invitados nunca se envían a la IA.",
+      "note": "Un dosier suelto también incluye la lista de invitados; allí anota usted las respuestas.",
+      "toPricing": "Comparar planes",
+      "mockLabel": "Ejemplo: la página de respuesta que ve un invitado y la lista en la que llega su respuesta",
+      "mockEvent": "Anna y Ben · 12/06/2027",
+      "listTitle": "Su lista de invitados",
+      "mockGuests": {
+        "g1": "Inge Weber +1",
+        "g2": "Jonas Hahn",
+        "g3": "Lena Brandt"
       }
     },
     "styles": {
       "eyebrow": "Diseños",
       "title": "Encuentre su estilo.",
-      "lead": "Cada guía de bienvenida recibe su propio diseño para todo el documento. Estas seis direcciones muestran la variedad; el suyo se compone para su alojamiento.",
-      "sampleNote": "Alojamiento de muestra con datos de ejemplo.",
+      "lead": "Cada dosier recibe su propio diseño para todo el documento. Estas seis direcciones muestran el abanico; el suyo se compone para su evento.",
+      "sampleNote": "Boda de muestra con datos de ejemplo.",
       "cta": "Empezar con este diseño"
     },
     "compare": {
-      "title": "¿Cómo hace hoy su guía de bienvenida?",
+      "title": "¿Cómo planifica hoy su evento?",
       "criterion": "Criterio",
-      "diy": "Word / Canva",
-      "template": "Plantilla comprada",
+      "diy": "Hojas de cálculo y notas",
+      "template": "Plantilla de agenda",
       "rows": {
         "time": {
           "label": "Tiempo necesario",
           "diy": "Alto",
           "template": "Medio",
-          "us": "Unos minutos"
+          "us": "Unos minutos para el borrador"
         },
         "cost": {
           "label": "Coste",
           "diy": "Su tiempo de trabajo",
           "template": "Plantilla más su tiempo",
-          "us": "Primera guía gratis, luego 30 € netos"
+          "us": "Primer dosier gratis, después 30 € netos"
+        },
+        "plan": {
+          "label": "Calendario y programa",
+          "diy": "Escribirlo usted",
+          "template": "Rellenar páginas en blanco",
+          "us": "Redactado para su evento, editable"
+        },
+        "budget": {
+          "label": "Reparto del presupuesto",
+          "diy": "Fórmulas a mano",
+          "template": "A mano",
+          "us": "Repartido, con gráfico e importes"
+        },
+        "seating": {
+          "label": "Plano de mesas",
+          "diy": "A mano",
+          "template": "Plano en blanco",
+          "us": "Borrador a partir de su lista"
+        },
+        "location": {
+          "label": "Sitios cerca del lugar",
+          "diy": "Buscarlos usted",
+          "template": "Buscarlos usted",
+          "us": "Encontrados y en un mapa"
+        },
+        "inquiries": {
+          "label": "Consultas a proveedores",
+          "diy": "Escribir cada una",
+          "template": "Escribir cada una",
+          "us": "Redactadas por proveedor"
         },
         "design": {
           "label": "Diseño",
           "diy": "Según el talento",
-          "template": "La misma que otros compradores",
-          "us": "Diseño propio para cada guía"
-        },
-        "location": {
-          "label": "Mapa con lugares cercanos",
-          "diy": "A mano",
-          "template": "A mano",
-          "us": "Incluido"
-        },
-        "texts": {
-          "label": "Bienvenida y guía del barrio",
-          "diy": "Escribirlas usted",
-          "template": "Escribirlas usted",
-          "us": "Redactadas por IA, editables"
-        },
-        "wifi": {
-          "label": "Código QR del wifi",
-          "diy": "Con otra herramienta",
-          "template": "Con otra herramienta",
-          "us": "Integrado"
-        },
-        "changes": {
-          "label": "Cambios",
-          "diy": "Cuando quiera, pero laborioso",
-          "template": "Cuando quiera, pero laborioso",
-          "us": "Ilimitados hasta la descarga"
+          "template": "Igual que el de otros compradores",
+          "us": "Un diseño propio por dosier"
         }
       }
     },
@@ -1171,39 +1267,43 @@
       "items": {
         "pay": {
           "q": "¿Tengo que pagar por adelantado?",
-          "a": "No. Su primera guía de bienvenida es gratis, con la descarga del PDF incluida. Después crea cada guía gratis y la ve completa en la vista previa. Solo paga al descargarla."
+          "a": "No. Su primer dosier es gratis, con la descarga del PDF incluida. Después crea cada dosier gratis y lo ve completo en la vista previa. Solo paga al descargar, o con un plan."
         },
         "pdf": {
           "q": "¿Qué puedo importar?",
-          "a": "Cualquier PDF con información de su alojamiento: un manual de la casa, una carta de bienvenida o sus notas. Las imágenes del PDF se añaden como fotos. También puede pegar el enlace de su anuncio; algunas plataformas, entre ellas Airbnb, bloquean el acceso automático, así que allí el PDF o el formulario son la vía fiable. O simplemente rellene el formulario."
+          "a": "Cualquier PDF sobre su evento: sus notas, una oferta del lugar o un plan existente. Tomamos la fecha, los invitados, el presupuesto, el lugar, las fechas clave y los proveedores; las imágenes del PDF se añaden como fotos. O escriba todo en el formulario."
         },
         "wrong": {
           "q": "¿Y si algo se lee mal?",
-          "a": "Todos los campos se pueden editar. Los valores importados están marcados para que pueda revisarlos rápidamente."
+          "a": "Todos los campos se pueden editar. Los valores importados están marcados para que los revise rápido. Lo mismo vale para el plan: cada línea del calendario, el programa, el presupuesto y las consultas se puede cambiar."
         },
-        "secrets": {
-          "q": "¿Ve la IA la contraseña del wifi y los códigos de la puerta?",
-          "a": "No cuando redacta sus textos. La contraseña del wifi, las instrucciones de llegada y salida (donde suelen estar los códigos de la puerta y de la caja de llaves) y el número de emergencias se omiten antes de redactar la bienvenida y la guía del barrio; se imprimen tal como los introdujo. Si importa un PDF o un anuncio, la IA lee su texto una vez para rellenar el formulario, tras eliminar direcciones de correo y números de teléfono. Si lo prefiere, introduzca esos datos directamente en el formulario."
+        "names": {
+          "q": "¿Ve la IA los nombres de mis invitados?",
+          "a": "No. Los nombres que escribe o pega en la lista de invitados nunca se envían a la IA; para el plan solo recibe cifras, grupos y necesidades alimentarias. Si importa un PDF, la IA lee su texto una vez para rellenar el formulario, tras eliminar direcciones de correo y números de teléfono, así que es mejor no incluir listas de invitados en el PDF que importe."
+        },
+        "guestLink": {
+          "q": "¿Cómo funciona el enlace para invitados?",
+          "a": "Forma parte de los planes (Starter, Pro, Ultra). En el paso de invitados crea un enlace por evento y lo comparte. Los invitados lo abren sin cuenta, confirman si vienen, con cuántas personas y qué comen, y la respuesta llega a su lista de invitados, también después de descargar el PDF. Puede desactivar el enlace en cualquier momento. Con un dosier suelto, usted mantiene la lista de invitados."
         },
         "edit": {
-          "q": "¿Puedo cambiar la guía después de comprarla?",
-          "a": "Hasta la descarga puede modificar su guía tantas veces como quiera y verla en el navegador con marca de agua. Tras la primera descarga queda finalizada y ya no se puede cambiar. Con «Duplicar» crea una copia como nuevo borrador, por ejemplo para la próxima temporada (cuenta como una guía nueva)."
+          "q": "¿Puedo cambiar el dosier después de comprarlo?",
+          "a": "Hasta la descarga puede cambiarlo cuantas veces quiera y verlo en el navegador con marca de agua. Tras la primera descarga queda finalizado y ya no se puede modificar; la lista de invitados sigue abierta. Con «Duplicar» crea una copia como nuevo borrador, por ejemplo para una segunda versión (cuenta como un dosier nuevo)."
         },
-        "address": {
-          "q": "¿Tiene que aparecer la dirección exacta?",
-          "a": "No. La dirección sirve para encontrar lugares cercanos. Puede ocultarla; la guía muestra entonces solo la localidad y una zona aproximada en el mapa."
+        "seating": {
+          "q": "¿Cómo se hace el plano de mesas?",
+          "a": "A partir de su lista de invitados, sin IA: quien ha confirmado o aún no ha contestado tiene sitio, los grupos se sientan juntos y quien no viene no tiene sitio. Usted fija los asientos por mesa (8 si lo deja vacío). Es un primer borrador para imprimir y ajustar; sin lista de invitados planifica mesas para el número de invitados previsto."
         },
         "languages": {
-          "q": "¿En qué idiomas puedo crear la guía?",
-          "a": "Alemán, inglés y español. El idioma de la guía puede ser distinto del de la interfaz. Para huéspedes de varios países, cree una copia por idioma (cada una cuenta como una guía propia)."
+          "q": "¿En qué idiomas puedo crear el dosier?",
+          "a": "Alemán, inglés y español. El idioma del dosier puede ser distinto del de la interfaz. Para familias de varios países, cree una copia por idioma (cada una cuenta como un dosier propio)."
         },
         "print": {
-          "q": "¿Puedo imprimir la guía o enviarla a mis huéspedes?",
-          "a": "Ambas cosas. Recibe un PDF A4 listo para imprimir: para dejarlo impreso en el alojamiento o para enviarlo antes de la llegada."
+          "q": "¿Puedo imprimir el dosier o compartirlo?",
+          "a": "Ambas cosas. Recibe un PDF A4 listo para imprimir: imprímalo para el lugar y quienes le ayudan, o envíe el archivo a todos los implicados."
         },
         "storage": {
-          "q": "¿Cuánto tiempo se guardan mis guías?",
-          "a": "Suscriptores: de forma permanente. Si el plan termina, las guías y los archivos se eliminan un mes después, y le avisamos antes por correo. Compradores individuales: tras 6 meses sin iniciar sesión le avisamos por correo y un mes después se elimina la cuenta, salvo que inicie sesión."
+          "q": "¿Cuánto tiempo se guardan mis dosieres?",
+          "a": "Suscriptores: de forma permanente. Si el plan termina, los dosieres y los archivos se eliminan un mes después, y le avisamos antes por correo. Compradores individuales: tras 6 meses sin iniciar sesión le avisamos por correo y un mes después se elimina la cuenta, salvo que inicie sesión."
         },
         "cancel": {
           "q": "¿Puedo cancelar mi plan?",
@@ -1216,30 +1316,30 @@
       }
     },
     "final": {
-      "title": "Sus huéspedes merecen una bienvenida mejor.",
-      "subtitle": "Empiece gratis ahora. En pocos minutos verá su guía de bienvenida.",
-      "cta": "Crear guía de bienvenida",
-      "micro": "Sin tarjeta de crédito · Primera guía con PDF gratis"
+      "title": "Su evento merece un plan que todos puedan seguir.",
+      "subtitle": "Empiece gratis ahora. En pocos minutos verá su dosier de planificación.",
+      "cta": "Crear su dosier",
+      "micro": "Sin tarjeta de crédito · Primer dosier con PDF gratis"
     }
   },
   "showcase": {
     "gallery": { "name": "Galería", "text": "Tranquilo y luminoso: mucho espacio en blanco, tipografía fina y las fotos en primer plano. Con páginas de imagen completas." },
-    "slate": { "name": "Pizarra", "text": "Estructurado y claro: columnas definidas, líneas marcadas y tipografía estrecha. Ideal para pisos urbanos y lofts modernos." },
+    "slate": { "name": "Pizarra", "text": "Estructurado y claro: columnas definidas, líneas marcadas y tipografía estrecha. Ideal para espacios urbanos y eventos de empresa." },
     "editorial": { "name": "Editorial", "text": "Aire de revista: citas destacadas, grandes cifras y juego asimétrico de imágenes con ritmo." },
-    "heritage": { "name": "Heritage", "text": "Para casas de campo, fincas y casas con historia: serifas expresivas, marcos finos y ornamento medido." },
+    "heritage": { "name": "Heritage", "text": "Para fincas, masías y castillos: serifas expresivas, marcos finos y ornamento medido." },
     "nocturne": { "name": "Nocturne", "text": "Páginas oscuras, un acento cálido y fotografía grande. Cinematográfico, con páginas de capítulo." },
     "graphic": { "name": "Gráfico", "text": "Contundente y directo: grandes mayúsculas, líneas gruesas, imágenes desplazadas y portada tipográfica." }
   },
   "examples": {
-    "title": "Guías de bienvenida de ejemplo",
-    "lead": "Seis direcciones de diseño, un mismo motor. Cada página se genera en directo a partir de los datos, exactamente como en su PDF final, y su guía recibe un diseño compuesto solo para ella.",
-    "sampleNote": "Todos los ejemplos muestran un alojamiento de muestra con datos inventados.",
+    "title": "Dosieres de ejemplo",
+    "lead": "Seis direcciones de diseño, un mismo motor. Cada página se genera en directo a partir de los datos, exactamente como en su PDF final, y su dosier recibe un diseño compuesto solo para él.",
+    "sampleNote": "Todos los ejemplos muestran una boda de muestra con datos inventados.",
     "cta": "Empezar con este diseño"
   },
   "support": {
     "title": "Soporte",
     "subtitle": "¿Preguntas, problemas o comentarios? Escríbanos. Respondemos por correo electrónico.",
-    "metaDescription": "Contacto con el soporte de %brand%: preguntas sobre guías de bienvenida, facturación y cuestiones técnicas.",
+    "metaDescription": "Contacto con el soporte de %brand%: preguntas sobre dosieres de planificación, facturación y cuestiones técnicas.",
     "name": "Nombre",
     "email": "Correo electrónico",
     "topic": "Tema",
@@ -1261,7 +1361,7 @@
   },
   "footer": {
     "support": "Soporte y contacto",
-    "tagline": "Guías de bienvenida para alquileres vacacionales, listas en minutos.",
+    "tagline": "Dosieres de planificación para bodas y eventos, listos en minutos.",
     "product": "Producto",
     "features": "Funciones",
     "legal": "Legal",
@@ -1275,5 +1375,29 @@
     "privacy": { "title": "Política de privacidad" },
     "terms": { "title": "Condiciones generales" },
     "withdrawal": { "title": "Derecho de desistimiento" }
+  },
+  "rsvp": {
+    "metaTitle": "Su respuesta",
+    "untitled": "Está invitado",
+    "question": "¿Vendrá?",
+    "yes": "Sí, asistiré",
+    "no": "Lo siento, no puedo",
+    "name": "Su nombre",
+    "email": "Correo electrónico (opcional)",
+    "emailHint": "Necesario si quiere cambiar su respuesta más tarde.",
+    "plusOnes": "¿Cuántas personas le acompañan?",
+    "dietary": "¿Hay algo que no coma?",
+    "dietaryPlaceholder": "p. ej. vegetariano, sin frutos secos",
+    "note": "Un mensaje para los anfitriones (opcional)",
+    "send": "Enviar mi respuesta",
+    "thanksYes": "¡Gracias! Los anfitriones esperan verle.",
+    "thanksNo": "Gracias por avisar a los anfitriones.",
+    "change": "¿Ha cambiado de idea? Responda de nuevo con el mismo correo electrónico.",
+    "privacy": "Su respuesta va a la lista de invitados de los anfitriones y se usa para planificar este evento.",
+    "error": "No se pudo enviar su respuesta. Inténtelo de nuevo.",
+    "rateLimited": "Demasiadas respuestas desde aquí en poco tiempo. Inténtelo más tarde.",
+    "missingTitle": "Este enlace no está activo",
+    "missingText": "Puede que los anfitriones lo hayan desactivado. Pídales un enlace nuevo.",
+    "privacyLink": "Política de privacidad"
   }
 }

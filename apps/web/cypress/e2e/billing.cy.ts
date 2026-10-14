@@ -8,7 +8,7 @@ const me = () => cy.api<Me>("GET", "/api/auth/me");
 describe("paying", () => {
   beforeEach(() => cy.declineCookies());
 
-  it("charges for the second welcome book and issues an invoice", () => {
+  it("charges for the second planning packet and issues an invoice", () => {
     cy.signUp();
     cy.createExpose().then(({ id }) => cy.api("POST", `/api/exposes/${id}/checkout`)); // uses the free one
     me().its("free_exposes_remaining").should("eq", 0);
@@ -32,7 +32,7 @@ describe("paying", () => {
     });
   });
 
-  it("does not let an unpaid welcome book be downloaded", () => {
+  it("does not let an unpaid planning packet be downloaded", () => {
     cy.signUp();
     cy.createExpose().then(({ id }) => cy.api("POST", `/api/exposes/${id}/checkout`));
     cy.createExpose().then(({ id }) => {
@@ -42,7 +42,7 @@ describe("paying", () => {
     });
   });
 
-  it("starts a plan and takes welcome books from its allowance", () => {
+  it("starts a plan and takes planning packets from its allowance", () => {
     cy.signUp();
     cy.visit("/en/billing");
     cy.contains("button", t.billing.subscribe).first().click();

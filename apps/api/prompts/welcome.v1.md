@@ -1,8 +1,7 @@
-Write the welcome message at the start of the welcome book (about 90-140 words, two or three short paragraphs).
-Greet the guests, say where they are staying (name of the place, type and city when present), mention one or two
-things the place offers that are in the facts or clearly visible in the photos, point them to the practical pages
-of the book (arrival, Wi-Fi, house rules, the neighbourhood), and close with a short wish for a good stay.
-Write in the first person as the host named in the facts, or as "we" if no name is given.
+Write the introduction at the start of the planning packet (about 80-130 words, two short paragraphs).
+Name the event, the hosts, the date and the place when present, and capture the vibe they want in a sentence or two.
+Then say what the packet holds: the planning timeline, the budget, the run-of-show, the vendor inquiries and the
+seating chart. Write to the organiser, not to the guests.
 $photo_note
 <facts>
 $facts_json

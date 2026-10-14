@@ -166,14 +166,25 @@ export interface ExposeSummary {
   created_at: string;
   updated_at: string;
   locked: boolean;
-  property_type?: PropertyType | null;
+  event_type?: EventType | null;
+  /** The day of the event (ISO date from the form, or free text from an import). */
+  date?: string | null;
   city?: string | null;
   guests?: number | null;
   /** For the dashboard card preview (rendered cover page when there is no cover photo). */
   design?: DesignSpec | null;
 }
 
-export type PropertyType = "apartment" | "house" | "villa" | "cabin" | "room" | "other";
+export type EventType = "wedding" | "birthday" | "anniversary" | "corporate" | "conference" | "party" | "other";
+export const EVENT_TYPES: EventType[] = ["wedding", "birthday", "anniversary", "corporate", "conference", "party", "other"];
+
+export type VendorCategory =
+  | "venue" | "catering" | "photo" | "video" | "music" | "flowers" | "cake" | "attire" | "beauty" | "decor"
+  | "transport" | "stationery" | "rentals" | "officiant" | "lodging" | "other";
+export const VENDOR_CATEGORIES: VendorCategory[] = [
+  "venue", "catering", "photo", "video", "music", "flowers", "cake", "attire", "beauty", "decor", "transport",
+  "stationery", "rentals", "officiant", "lodging", "other",
+];
 
 export interface Address {
   street?: string | null;
@@ -183,43 +194,115 @@ export interface Address {
   country?: string | null;
 }
 
-export type FavouriteCategory = "food" | "cafe" | "bar" | "shop" | "sight" | "nature" | "activity" | "other";
-export const FAVOURITE_CATEGORIES: FavouriteCategory[] = ["food", "cafe", "bar", "shop", "sight", "nature", "activity", "other"];
+export interface KeyDate {
+  date: string;
+  label: string;
+}
 
-/** One of the host's own recommendations. */
-export interface Favourite {
+/** A vendor the organiser has in mind or has booked. */
+export interface VendorPref {
+  category: VendorCategory;
   name: string;
-  category: FavouriteCategory;
+  note?: string | null;
+  booked: boolean;
+}
+
+export interface TimelineItem {
+  /** "12 months before", "6 weeks before", or a date. */
+  when: string;
+  task: string;
+  done: boolean;
+}
+
+export interface ScheduleItem {
+  time: string;
+  item: string;
+  who?: string | null;
+}
+
+export interface BudgetLine {
+  category: string;
+  percent: number;
   note?: string | null;
 }
 
-/** The welcome book of one rental. */
+export interface Inquiry {
+  category: string;
+  subject: string;
+  body: string;
+}
+
+/** The planning packet of one event. The guest list lives apart (Expose.guest_list). */
 export interface ExposeData {
-  /** Name of the place, e.g. "Sea-view loft in Alfama". */
   title?: string | null;
-  property_type?: PropertyType | null;
-  address?: Address | null;
+  event_type?: EventType | null;
+  hosts?: string | null;
+  /** ISO yyyy-mm-dd from the form. */
+  date?: string | null;
+  start_time?: string | null;
+  end_time?: string | null;
+  /** Expected guests (the guest list may not be complete yet). */
   guests?: number | null;
-  bedrooms?: number | null;
-  bathrooms?: number | null;
-  /** Free text, usually a time ("15:00"). */
-  checkin_from?: string | null;
-  checkin_until?: string | null;
-  checkout_by?: string | null;
-  wifi_name?: string | null;
-  wifi_password?: string | null;
-  parking?: string | null;
-  /** Emergency number(s); empty = the region's standard number. */
-  emergency?: string | null;
-  /** How to get in: keys, codes, directions. */
-  checkin_notes?: string | null;
-  /** What to do before leaving. */
-  checkout_notes?: string | null;
-  /** House rules: known codes (see lib/expose/strings RULE_KEYS) or free text. */
-  rules?: string[] | null;
-  /** "Good to know": label -> value. */
-  extra?: Record<string, string | number> | null;
-  favourites?: Favourite[] | null;
+  budget?: number | null;
+  currency?: Currency | null;
+  vibe?: string | null;
+  venue_name?: string | null;
+  address?: Address | null;
+  /** Seats per table for the seating chart (unset: 8). */
+  table_size?: number | null;
+  key_dates?: KeyDate[] | null;
+  vendors?: VendorPref[] | null;
+  /* written by the AI plan, then edited by hand */
+  timeline?: TimelineItem[] | null;
+  schedule?: ScheduleItem[] | null;
+  budget_split?: BudgetLine[] | null;
+  inquiries?: Inquiry[] | null;
+}
+
+export type Currency = "EUR" | "GBP" | "USD" | "CHF";
+export const CURRENCIES: Currency[] = ["EUR", "GBP", "USD", "CHF"];
+
+export type Rsvp = "pending" | "yes" | "no";
+
+export interface Guest {
+  id: string;
+  name: string;
+  /** null in the render payload (never printed). */
+  email?: string | null;
+  group?: string | null;
+  plus_ones: number;
+  dietary?: string | null;
+  rsvp: Rsvp;
+  note?: string | null;
+  /** "rsvp": added by the guest through the RSVP link. */
+  source: "manual" | "rsvp";
+  updated_at: string;
+}
+
+export type GuestInput = Omit<Guest, "id" | "source" | "updated_at">;
+
+/** What the public RSVP page shows about the event. */
+export interface RsvpEvent {
+  title: string | null;
+  event_type: EventType | null;
+  hosts: string | null;
+  date: string | null;
+  start_time: string | null;
+  venue_name: string | null;
+  city: string | null;
+  language: Locale;
+  /** Accent colour of the packet's design. */
+  accent: string | null;
+}
+
+export interface RsvpAnswer {
+  name: string;
+  email?: string | null;
+  attending: boolean;
+  plus_ones: number;
+  dietary?: string | null;
+  note?: string | null;
+  captcha?: string | null;
 }
 
 export type FieldSource = "pdf" | "web" | "manual" | "ai";
@@ -232,16 +315,16 @@ export interface ExposeFile {
   is_cover: boolean;
 }
 
-export type LocationCategoryKey = "groceries" | "food" | "transit" | "health" | "sights" | "nature" | "nightlife";
+export type LocationCategoryKey = "lodging" | "florists" | "bakeries" | "beauty" | "restaurants" | "transit" | "parking";
 
 export const LOCATION_CATEGORY_KEYS: LocationCategoryKey[] = [
-  "groceries",
-  "food",
+  "lodging",
+  "florists",
+  "bakeries",
+  "beauty",
+  "restaurants",
   "transit",
-  "health",
-  "sights",
-  "nature",
-  "nightlife",
+  "parking",
 ];
 
 export interface LocationItem {
@@ -268,17 +351,17 @@ export interface LocationResult {
 }
 
 export interface ExposeTexts {
-  /** Welcome message at the start of the book. */
+  /** Introduction at the start of the packet. */
   welcome: string | null;
-  /** Neighbourhood guide. */
+  /** The venue and its surroundings. */
   location: string | null;
-  /** The host's note on the last page; empty = the standard sentence. */
+  /** The organiser's note on the last page; empty = the standard sentence. */
   contact?: string | null;
 }
 
 export interface Expose extends ExposeSummary {
   data: ExposeData;
-  /** Keys are dotted field paths (e.g. "wifi_name", "address.city"). */
+  /** Keys are dotted field paths (e.g. "date", "address.city"). */
   field_sources: Record<string, FieldSource>;
   missing_required: string[];
   style: Style;
@@ -290,6 +373,10 @@ export interface Expose extends ExposeSummary {
   location: LocationResult | null;
   location_analyses_left: number;
   can_download: boolean;
+  /** The guest list (editable after the download too). */
+  guest_list: Guest[];
+  /** "/rsvp/<token>" while guests can answer online (premium); null otherwise. */
+  rsvp_link?: string | null;
 }
 
 export interface ExposePatch {
@@ -325,8 +412,6 @@ export interface PreviewResponse {
 export interface RegionConfig {
   code: RegionCode;
   currency: string;
-  /** Printed in the book when the host gives no emergency number of their own. */
-  emergency_number: string;
   required_fields: string[];
   optional_fields: string[];
 }

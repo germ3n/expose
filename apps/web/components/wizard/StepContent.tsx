@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 import { useWizard } from "@/lib/wizard/context";
 import { StepData } from "./StepData";
 import { StepLocation } from "./StepLocation";
-import { StepImages } from "./StepImages";
-import { StepTexts } from "./StepTexts";
+import { StepGuests } from "./StepGuests";
+import { StepPlan } from "./StepPlan";
 import { StepDesign } from "./StepDesign";
 import { StepReview } from "./StepReview";
 import { StepNav } from "./StepNav";
@@ -23,8 +23,8 @@ export function StepContent({ step }: { step: number }) {
       </div>
       {step === 1 ? <StepData /> : null}
       {step === 2 ? <StepLocation /> : null}
-      {step === 3 ? <StepImages /> : null}
-      {step === 4 ? <StepTexts /> : null}
+      {step === 3 ? <StepGuests /> : null}
+      {step === 4 ? <StepPlan /> : null}
       {step === 5 ? <StepDesign /> : null}
       {step === 6 ? <StepReview /> : null}
       <StepNav exposeId={expose.id} step={step} />

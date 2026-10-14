@@ -8,17 +8,18 @@ import httpx
 
 log = logging.getLogger("maps")
 
-# What a guest looks for around a holiday rental
-CATEGORIES = ["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
+# What an organiser looks for around the venue: rooms for guests, the usual local vendors, and how guests get there.
+# (Photographers, DJs and caterers have no reliable Places type; the organiser lists them as vendor wishes.)
+CATEGORIES = ["lodging", "florists", "bakeries", "beauty", "restaurants", "transit", "parking"]
 
 PLACE_TYPES = {
-    "groceries": ["supermarket", "grocery_store", "convenience_store", "bakery"],
-    "food": ["restaurant", "cafe"],
-    "transit": ["train_station", "subway_station", "bus_station", "light_rail_station"],
-    "health": ["pharmacy", "hospital", "doctor"],
-    "sights": ["tourist_attraction", "museum", "historical_landmark", "art_gallery"],
-    "nature": ["park", "beach", "hiking_area", "national_park"],
-    "nightlife": ["bar", "night_club", "wine_bar"],
+    "lodging": ["hotel", "lodging", "bed_and_breakfast", "guest_house"],
+    "florists": ["florist"],
+    "bakeries": ["bakery"],
+    "beauty": ["beauty_salon", "hair_care", "barber_shop"],
+    "restaurants": ["restaurant"],
+    "transit": ["train_station", "bus_station", "taxi_stand", "subway_station"],
+    "parking": ["parking"],
 }
 
 
@@ -93,13 +94,13 @@ _BASE = {"DE": (52.52, 13.405), "ES": (40.4168, -3.7038), "GB": (51.5074, -0.127
          "US": (40.7128, -74.006), "AU": (-33.8688, 151.2093)}
 
 _NAMES = {
-    "groceries": ["Fresh Market", "Corner Grocery", "Bakery Sunrise", "Daily Supermarket"],
-    "food": ["Cafe Corner", "Bistro Central", "Trattoria Roma", "Harbour Grill"],
-    "transit": ["Central Station", "Main Street Stop", "Metro Stop North", "Bus Terminal"],
-    "health": ["Central Pharmacy", "City Hospital", "Health Center", "Night Pharmacy"],
-    "sights": ["Old Town Square", "City Museum", "Castle Hill", "Art Gallery"],
-    "nature": ["City Park", "Riverside Green", "Botanical Garden", "Forest Trail"],
-    "nightlife": ["The Lantern Bar", "Rooftop Lounge", "Wine Corner", "Jazz Cellar"],
+    "lodging": ["Hotel am Park", "Landhaus Linde", "City Inn", "Guesthouse Rose"],
+    "florists": ["Blumen Mira", "Petal & Stem", "Flower Corner", "Garden Florist"],
+    "bakeries": ["Bakery Sunrise", "Cake Atelier", "Corner Bakery", "Sweet Layers"],
+    "beauty": ["Salon Belle", "Hair Studio 12", "Beauty Room", "The Barber"],
+    "restaurants": ["Bistro Central", "Trattoria Roma", "Harbour Grill", "Cafe Corner"],
+    "transit": ["Central Station", "Main Street Stop", "Taxi Rank Market", "Bus Terminal"],
+    "parking": ["Car Park Centre", "Parking Lindenweg", "Station Car Park", "P+R North"],
 }
 
 

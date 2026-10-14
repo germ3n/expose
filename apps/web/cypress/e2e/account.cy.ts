@@ -6,7 +6,7 @@ describe("account area", () => {
     cy.task("clearDir", Cypress.config("downloadsFolder"));
   });
 
-  it("saves the host details and uses them in a welcome book", () => {
+  it("saves the organiser details and uses them in a planning packet", () => {
     cy.signUp();
     cy.visit("/en/profile");
     cy.get("#company").type("Nordlicht Ferienwohnungen");
@@ -23,7 +23,7 @@ describe("account area", () => {
     });
   });
 
-  it("lists, finds, duplicates and deletes welcome books on the dashboard", () => {
+  it("lists, finds, duplicates and deletes planning packets on the dashboard", () => {
     cy.signUp();
     cy.createExpose({ data: { title: "Townhouse by the canal" } });
     cy.createExpose({ data: { title: "Loft above the harbour" } });

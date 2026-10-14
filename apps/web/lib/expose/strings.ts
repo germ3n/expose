@@ -6,8 +6,8 @@ import enUsMessages from "@/messages/expose/en-US.json";
 import type { Locale } from "../types";
 
 /**
- * Fixed texts inside the welcome book (headings, labels, option names). They live in
- * messages/expose/<lang>.json and follow the BOOK's language, not the UI language.
+ * Fixed texts inside the planning packet (headings, labels, option names). They live in
+ * messages/expose/<lang>.json and follow the PACKET's language, not the UI language.
  */
 const MESSAGES = { de: deMessages, en: enMessages, es: esMessages } as const;
 
@@ -30,8 +30,8 @@ function merge<T extends Record<string, unknown>>(base: T, over: Record<string, 
 }
 
 /**
- * Translator for the fixed book texts. `variant` picks American English ("US") over the British base for
- * English books (vocabulary such as rubbish / trash, holiday / vacation).
+ * Translator for the fixed packet texts. `variant` picks American English ("US") over the British base for
+ * English packets (spelling such as colour / color, programme / program).
  */
 export function exposeTranslator(lang: Locale, variant?: "GB" | "US"): Tx {
   const base = MESSAGES[lang] ?? MESSAGES.de;
@@ -46,26 +46,9 @@ export function exposeTranslator(lang: Locale, variant?: "GB" | "US"): Tx {
   return tx;
 }
 
-/** Label for a coded option (rental type, house rule, ...). Unknown values are shown as-is. */
+/** Label for a coded option (event type, vendor category, ...). Unknown values are shown as-is. */
 export function optionLabel(tx: Tx, group: string, value: string | null | undefined): string {
   if (!value) return "";
   const key = `${group}.${value}`;
   return tx.has(key) ? tx(key) : value;
 }
-
-export const PROPERTY_TYPES = ["apartment", "house", "villa", "cabin", "room", "other"] as const;
-/** House rules offered as one-click chips; anything else is free text. */
-export const RULE_KEYS = [
-  "no_smoking",
-  "no_parties",
-  "quiet_hours",
-  "no_pets",
-  "pets_welcome",
-  "no_shoes",
-  "no_visitors",
-  "children_welcome",
-  "recycling",
-  "save_energy",
-  "lock_doors",
-  "report_damage",
-] as const;

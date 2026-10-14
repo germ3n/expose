@@ -16,7 +16,7 @@ def add(db: Session, job: Job) -> Job:
     return job
 
 
-AI_KINDS = ("extract_pdf", "import_url")  # plus every text_* kind
+AI_KINDS = ("extract_pdf", "plan")  # plus every text_* kind
 
 
 def count_ai_jobs(db: Session, user_id: str, since: datetime, *, active_only: bool = False) -> int:

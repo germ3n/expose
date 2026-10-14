@@ -11,7 +11,7 @@ import { FileDropzone } from "@/components/common/FileDropzone";
 import { ImageManager } from "./ImageManager";
 import { StepSection } from "./StepSection";
 
-/** Step 3: photos and floor plans: upload, order, cover, delete. */
+/** Photos (venue, moodboard) and floor plans of the venue: upload, order, cover, delete. Part of step 2. */
 export function StepImages() {
   const t = useTranslations("wizard.images");
   const errMsg = useErrorMessage();

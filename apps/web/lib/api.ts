@@ -25,6 +25,10 @@ import type {
   DesignSpec,
   User,
   UserPlan,
+  Guest,
+  GuestInput,
+  RsvpAnswer,
+  RsvpEvent,
 } from "./types";
 
 export const API_BASE = "/api";
@@ -180,9 +184,6 @@ export const api = {
     form.append("file", file);
     return upload<{ job_id: string }>(`/exposes/${id}/source-pdf`, form, onProgress);
   },
-  /** Read facts (and photos) from the public page of the user's own listing. */
-  importUrl: (id: string, url: string, images = true) =>
-    request<{ job_id: string }>(`/exposes/${id}/import-url`, { method: "POST", ...json({ url, images }) }),
   job: (jobId: string) => request<Job>(`/jobs/${jobId}`),
   analyzeLocation: (id: string) =>
     request<{ job_id: string }>(`/exposes/${id}/location/analyze`, { method: "POST" }),
@@ -190,6 +191,18 @@ export const api = {
     request<LocationItem>(`/exposes/${id}/location/items`, { method: "POST", ...json(item) }),
   removeLocationItem: (id: string, itemId: string) =>
     request<void>(`/exposes/${id}/location/items/${itemId}`, { method: "DELETE" }),
+  /** Planning timeline, run-of-show, budget split and vendor inquiries (a job, like the texts). */
+  generatePlan: (id: string) => request<{ job_id: string }>(`/exposes/${id}/plan/generate`, { method: "POST", ...json({}) }),
+  // ---- guests (editable after the download too) and the public RSVP link (premium)
+  guests: (id: string) => request<Guest[]>(`/exposes/${id}/guests`),
+  addGuests: (id: string, guests: GuestInput[]) => request<Guest[]>(`/exposes/${id}/guests`, { method: "POST", ...json({ guests }) }),
+  updateGuest: (id: string, guestId: string, b: Partial<GuestInput>) =>
+    request<Guest>(`/exposes/${id}/guests/${guestId}`, { method: "PATCH", ...json(b) }),
+  deleteGuest: (id: string, guestId: string) => request<void>(`/exposes/${id}/guests/${guestId}`, { method: "DELETE" }),
+  createRsvpLink: (id: string) => request<{ path: string | null }>(`/exposes/${id}/rsvp-link`, { method: "PUT", ...json({}) }),
+  deleteRsvpLink: (id: string) => request<{ path: string | null }>(`/exposes/${id}/rsvp-link`, { method: "DELETE" }),
+  rsvpEvent: (token: string) => request<RsvpEvent>(`/rsvp/${token}`),
+  rsvpAnswer: (token: string, b: RsvpAnswer) => request<void>(`/rsvp/${token}`, { method: "POST", ...json(b) }),
   generateText: (id: string, kind: "welcome" | "location" | "contact", force = false) =>
     request<{ job_id: string }>(`/exposes/${id}/texts/generate`, { method: "POST", ...json({ kind, force }) }),
   deleteAccount: () => request<void>("/account", { method: "DELETE" }),

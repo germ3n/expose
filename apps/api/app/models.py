@@ -100,6 +100,8 @@ class Expose(Base):
     lat: Mapped[float | None] = mapped_column(Double)
     lng: Mapped[float | None] = mapped_column(Double)
     location_analyses_count: Mapped[int] = mapped_column(Integer, default=0)
+    # public RSVP link of the event (premium); None = guests cannot answer online
+    rsvp_token: Mapped[str | None] = mapped_column(String(43), unique=True)
     paid_with_plan: Mapped[bool] = mapped_column(Boolean, default=False)
     purchased_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
     first_downloaded_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
@@ -111,6 +113,25 @@ class Expose(Base):
     )
     texts: Mapped[list["ExposeText"]] = relationship(cascade="all, delete-orphan")
     location_items: Mapped[list["LocationResult"]] = relationship(cascade="all, delete-orphan")
+    guests: Mapped[list["EventGuest"]] = relationship(cascade="all, delete-orphan", order_by="EventGuest.created_at")
+
+
+class EventGuest(Base):
+    """One invited guest (or party) of an event. Kept apart from exposes.data, which locks with the first download:
+    the guest list and the answers from the RSVP page keep changing until the day."""
+    __tablename__ = "event_guests"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    expose_id: Mapped[str] = mapped_column(ForeignKey("exposes.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str | None] = mapped_column(String(254))
+    group: Mapped[str | None] = mapped_column("guest_group", String(80))
+    plus_ones: Mapped[int] = mapped_column(Integer, default=0)
+    dietary: Mapped[str | None] = mapped_column(String(200))
+    rsvp: Mapped[str] = mapped_column(String(8), default="pending")  # pending | yes | no
+    note: Mapped[str | None] = mapped_column(String(400))
+    source: Mapped[str] = mapped_column(String(8), default="manual")  # manual | rsvp
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
 
 
 class ExposeFile(Base):
@@ -158,7 +179,7 @@ class Job(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     expose_id: Mapped[str | None] = mapped_column(ForeignKey("exposes.id", ondelete="CASCADE"), index=True)
-    kind: Mapped[str] = mapped_column(String(32))  # extract_pdf | import_url | location | text_*
+    kind: Mapped[str] = mapped_column(String(32))  # extract_pdf | location | plan | text_*
     status: Mapped[str] = mapped_column(String(16), default="pending")
     payload: Mapped[dict] = mapped_column(JSON, default=dict)
     error: Mapped[str | None] = mapped_column(Text)

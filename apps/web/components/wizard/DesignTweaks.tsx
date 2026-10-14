@@ -27,7 +27,6 @@ const CHOICES = [
   ["families", "pages_compose", "pages", "compose", ["hero", "split", "statement", "overlay"]],
   ["families", "pages_rhythm", "pages", "rhythm", ["dense", "paced", "editorial"]],
   ["families", "pages_facts", "pages", "facts", ["list", "cards", "columns"]],
-  ["families", "pages_features", "pages", "features", ["list", "chips", "columns"]],
   ["families", "pages_gallery", "pages", "gallery", ["grid", "mosaic", "strip"]],
   ["cover", "cover_variant", "cover", "variant", ["bleed", "split", "band", "frame", "type"]],
   ["cover", "cover_tone", "cover", "tone", ["dark", "paper", "accent", "panel"]],

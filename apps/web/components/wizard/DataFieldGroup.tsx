@@ -21,20 +21,24 @@ import {
 import { isMissingKey } from "@/lib/expose/fields";
 import { useFieldErrorMessage } from "@/lib/queries";
 import { useExposeStrings } from "@/lib/use-expose-strings";
-import { optionLabel, PROPERTY_TYPES } from "@/lib/expose/strings";
+import { optionLabel } from "@/lib/expose/strings";
 import { COUNTRIES } from "@/lib/expose/units";
+import { CURRENCIES, EVENT_TYPES } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { FieldWithSourceBadge } from "./FieldWithSourceBadge";
 
 const OPTION_CODES: Record<string, readonly string[]> = {
-  propertyTypes: PROPERTY_TYPES,
+  eventTypes: EVENT_TYPES,
   countries: COUNTRIES,
+  currencies: CURRENCIES,
 };
+const CURRENCY_SYMBOL: Record<string, string> = { EUR: "€", GBP: "£", USD: "$", CHF: "CHF" };
 
 const TIME = /^\d{2}:\d{2}$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
- * A group of welcome-book fields bound to the wizard draft (react-hook-form + zod).
+ * A group of event fields bound to the wizard draft (react-hook-form + zod).
  * Every valid change updates the live preview immediately and is auto-saved.
  */
 export function DataFieldGroup({
@@ -135,10 +139,11 @@ export function DataFieldGroup({
                   />
                 )}
               />
-            ) : d.kind === "int" ? (
+            ) : d.kind === "int" || d.kind === "number" ? (
               <UnitInput
                 id={id}
-                inputMode="numeric"
+                inputMode={d.kind === "int" ? "numeric" : "decimal"}
+                unit={d.money ? CURRENCY_SYMBOL[expose.data.currency ?? "EUR"] : undefined}
                 aria-invalid={!!err || undefined}
                 aria-describedby={err ? `${id}-error` : undefined}
                 className={cn(warn)}
@@ -158,7 +163,13 @@ export function DataFieldGroup({
               <Input
                 id={id}
                 // a time picker for HH:MM values; anything else an import brought ("after 3 pm") stays editable as text
-                type={d.kind === "time" && (TIME.test(form.getValues(d.name) ?? "") || !form.getValues(d.name)) ? "time" : "text"}
+                type={
+                  d.kind === "time" && (TIME.test(form.getValues(d.name) ?? "") || !form.getValues(d.name))
+                    ? "time"
+                    : d.kind === "date" && (DATE.test(form.getValues(d.name) ?? "") || !form.getValues(d.name))
+                      ? "date"
+                      : "text"
+                }
                 placeholder={t.has(`${d.name}Placeholder` as never) ? t(`${d.name}Placeholder` as never) : undefined}
                 autoComplete={d.autoComplete}
                 aria-invalid={!!err || undefined}

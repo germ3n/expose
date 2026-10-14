@@ -26,18 +26,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Gästemappe für Ferienwohnungen erstellen in Minuten – %brand%",
-    "homeDescription": "Gästemappe für Ihre Ferienunterkunft: Hausinfo hochladen, %brand% findet, was in der Nähe ist, schreibt die Texte und gestaltet eine druckfertige PDF mit WLAN-QR-Code. Erste Mappe gratis.",
+    "homeTitle": "Hochzeit & Feier planen: Ihre Planungsmappe in Minuten – %brand%",
+    "homeDescription": "Hochzeit, Geburtstag oder Firmenfeier planen: %brand% entwirft Zeitplan, Ablauf, Budgetaufteilung und Anfragen an Dienstleister, findet Orte rund um die Location und gestaltet eine druckfertige PDF mit Sitzplan. Erste Mappe gratis.",
     "loginTitle": "Anmelden",
     "registerTitle": "Konto erstellen",
     "forgotTitle": "Passwort vergessen",
     "resetTitle": "Neues Passwort",
     "verifyTitle": "E-Mail bestätigen",
-    "dashboardTitle": "Meine Gästemappen",
+    "dashboardTitle": "Meine Planungsmappen",
     "profileTitle": "Profil",
     "billingTitle": "Abo und Rechnungen",
-    "examplesTitle": "Beispiel-Gästemappen",
-    "examplesDescription": "Sechs Designrichtungen für Gästemappen im Überblick, von ruhig bis markant. Mit Musterdaten dargestellt."
+    "examplesTitle": "Beispiel-Planungsmappen",
+    "examplesDescription": "Sechs Designrichtungen für Planungsmappen im Überblick, von ruhig bis markant. Am Beispiel einer Musterhochzeit."
   },
   "locales": {
     "label": "Sprache wählen",
@@ -60,12 +60,12 @@
     "pricing": "Preise",
     "faq": "FAQ",
     "login": "Anmelden",
-    "cta": "Gästemappe erstellen",
+    "cta": "Planungsmappe erstellen",
     "ctaShort": "Jetzt starten",
     "dashboard": "Dashboard",
     "profile": "Profil",
     "billing": "Abo & Rechnungen",
-    "createExpose": "Gästemappe erstellen",
+    "createExpose": "Planungsmappe erstellen",
     "account": "Konto",
     "logout": "Abmelden"
   },
@@ -74,14 +74,9 @@
     "oauth_no_email": "Facebook hat keine E-Mail-Adresse übermittelt. Erlauben Sie bei Facebook die Weitergabe der E-Mail-Adresse oder registrieren Sie sich stattdessen mit Ihrer E-Mail-Adresse.",
     "captcha_required": "Die Bot-Prüfung konnte nicht ausgeführt werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut; möglicherweise verhindert ein Inhaltsblocker die Prüfung.",
     "captcha_failed": "Die Bot-Prüfung wurde nicht bestanden. Bitte versuchen Sie es erneut.",
-    "expose_rate_limited": "Zu viele neue Gästemappen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "expose_rate_limited": "Zu viele neue Planungsmappen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "ai_rate_limited": "Zu viele KI-Anfragen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "email_not_verified": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
-    "import_blocked": "Diese Website lässt keinen automatischen Abruf zu (Airbnb zum Beispiel). Speichern Sie Ihre Hausinfo oder Ihr Inserat als PDF und laden Sie es oben hoch, oder füllen Sie das Formular aus.",
-    "import_failed": "Die Seite konnte nicht geladen werden. Bitte prüfen Sie den Link.",
-    "import_empty": "Auf dieser Seite wurden keine Angaben zur Unterkunft gefunden.",
-    "import_url_invalid": "Bitte geben Sie einen gültigen Link ein (https://…).",
-    "import_limit_reached": "Das Limit für Importe dieser Gästemappe ist erreicht.",
     "signup_limit_reached": "Von diesem Anschluss wurden zu viele Konten angelegt. Bitte versuchen Sie es später erneut.",
     "unknown_error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "network_error": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
@@ -95,24 +90,24 @@
     "validation_error": "Bitte prüfen Sie Ihre Eingaben.",
     "rate_limited": "Zu viele Versuche. Bitte warten Sie einen Moment.",
     "csrf_origin_mismatch": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
-    "expose_not_found": "Diese Gästemappe wurde nicht gefunden.",
-    "expose_locked": "Diese Gästemappe wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
-    "location_limit_reached": "Die maximale Zahl von 2 Umgebungssuchen für diese Gästemappe ist erreicht.",
+    "expose_not_found": "Diese Planungsmappe wurde nicht gefunden.",
+    "expose_locked": "Diese Planungsmappe wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
+    "location_limit_reached": "Für diese Mappe wurde das Maximum von 2 Suchen rund um die Location erreicht.",
     "address_required": "Bitte geben Sie zuerst eine Adresse an.",
     "address_not_found": "Die Adresse wurde nicht gefunden. Bitte prüfen Sie Straße und Ort.",
-    "location_required": "Bitte suchen Sie zuerst nach Orten in der Nähe oder tragen Sie einen Lieblingsort ein.",
+    "location_required": "Bitte suchen Sie zuerst rund um die Location oder fügen Sie einen Ort hinzu.",
     "text_manually_edited": "Dieser Text wurde von Ihnen bearbeitet.",
-    "text_generation_limit_reached": "Das Limit für Textgenerierungen dieser Gästemappe ist erreicht.",
+    "text_generation_limit_reached": "Das Limit für Textgenerierungen dieser Mappe ist erreicht.",
     "payment_required": "Für den Download ist eine Zahlung nötig.",
     "missing_required_fields": "Es fehlen noch Pflichtangaben. Bitte ergänzen Sie diese zuerst.",
-    "already_purchased": "Diese Gästemappe wurde bereits bezahlt.",
+    "already_purchased": "Diese Planungsmappe wurde bereits bezahlt.",
     "already_subscribed": "Sie haben bereits ein Abo.",
     "plan_unavailable": "Dieser Tarif ist noch nicht verfügbar.",
     "no_active_subscription": "Sie haben kein aktives Abo.",
     "already_on_plan": "Sie haben diesen Tarif bereits.",
     "payment_failed": "Die Zahlung wurde abgelehnt. Bitte prüfen Sie Ihre Zahlungsdaten.",
     "billing_unavailable": "Die Abrechnung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
-    "expose_not_downloaded": "Diese Gästemappe wurde noch nicht heruntergeladen.",
+    "expose_not_downloaded": "Diese Planungsmappe wurde noch nicht heruntergeladen.",
     "file_too_large": "Die Datei ist zu groß.",
     "unsupported_file_type": "Dieser Dateityp wird nicht unterstützt.",
     "invalid_image": "Das Bild konnte nicht gelesen werden.",
@@ -133,8 +128,19 @@
       "password_too_short": "Das Passwort braucht mindestens 8 Zeichen.",
       "too_small": "Wert zu klein",
       "too_large": "Wert zu groß",
-      "email_taken": "Für diese E-Mail-Adresse existiert bereits ein Konto."
-    }
+      "email_taken": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
+      "too_long": "Zu lang"
+    },
+    "plan_needs_basics": "Für den Plan brauchen wir die Art des Anlasses und das Datum (Schritt 1).",
+    "plan_limit_reached": "Das Limit für Planungen dieser Mappe ist erreicht. Jede Zeile können Sie weiterhin von Hand ändern.",
+    "plan_required": "Gäste-Links gehören zu den Abos. Wählen Sie ein Abo, um einen Link zu teilen.",
+    "too_many_guests": "Diese Gästeliste hat das Maximum von 1.000 Gästen erreicht.",
+    "guest_not_found": "Dieser Gast steht nicht mehr auf der Liste.",
+    "rsvp_not_found": "Dieser Gäste-Link ist nicht aktiv.",
+    "rsvp_rate_limited": "Zu viele Antworten in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "ai_empty_response": "Die KI hat kein Ergebnis geliefert. Bitte versuchen Sie es erneut.",
+    "render_failed": "Die PDF konnte nicht erstellt werden. Bitte versuchen Sie es später erneut.",
+    "too_many_files": "Diese Mappe hat die maximale Anzahl an Dateien erreicht."
   },
   "status": {
     "draft": "Entwurf",
@@ -147,7 +153,7 @@
     "htmlButton": "Als HTML exportieren",
     "htmlStarted": "Die HTML-Datei wurde erstellt.",
     "confirmTitle": "PDF jetzt herunterladen?",
-    "confirmText": "Mit dem ersten Download ist Ihre Gästemappe abgeschlossen. Danach kann sie nicht mehr bearbeitet werden. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neue Gästemappe).",
+    "confirmText": "Mit dem ersten Download ist Ihre Planungsmappe abgeschlossen. Danach kann sie nicht mehr bearbeitet werden; die Gästeliste bleibt offen. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neue Mappe).",
     "confirm": "Herunterladen und sperren",
     "cancel": "Abbrechen"
   },
@@ -158,7 +164,7 @@
   },
   "auth": {
     "side": {
-      "title": "Ihre Gästemappe ist in Minuten fertig.",
+      "title": "Ihre Planungsmappe ist in Minuten fertig.",
       "point1": "Kostenlos starten, keine Kreditkarte nötig",
       "point2": "Live-Vorschau bei jedem Schritt",
       "point3": "Bezahlt wird erst beim Download"
@@ -172,10 +178,10 @@
     "passwordHint": "Mindestens 8 Zeichen.",
     "language": "Sprache",
     "region": "Region",
-    "regionHint": "Bestimmt Notrufnummer, Einheiten und Formate in der Mappe.",
+    "regionHint": "Bestimmt Standardwährung, Einheiten und Datumsformate in der Mappe.",
     "register": {
       "title": "Konto erstellen",
-      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihre Gästemappe wird automatisch gespeichert.",
+      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihre Planungsmappe wird automatisch gespeichert.",
       "submit": "Konto erstellen & loslegen",
       "legal": "Keine Kreditkarte nötig. Mit der Registrierung akzeptieren Sie unsere <terms>AGB</terms>. Wie wir Ihre Daten verarbeiten, steht in der <privacy>Datenschutzerklärung</privacy>.",
       "haveAccount": "Bereits registriert?"
@@ -199,7 +205,7 @@
       "subtitle": "Einen Moment, wir prüfen Ihren Link.",
       "done": "Ihre E-Mail-Adresse ist bestätigt. Danke!",
       "missingToken": "Der Link ist unvollständig. Bitte fordern Sie in Ihrem Konto einen neuen an.",
-      "toApp": "Zu meinen Gästemappen",
+      "toApp": "Zu meinen Planungsmappen",
       "retry": "Zurück zur Anmeldung"
     },
     "verifyRequired": {
@@ -221,11 +227,11 @@
     }
   },
   "dashboard": {
-    "title": "Meine Gästemappen",
-    "subtitle": "Alle Entwürfe und fertigen Gästemappen an einem Ort.",
-    "new": "Neue Gästemappe",
-    "emptyTitle": "Noch keine Gästemappe",
-    "emptyText": "Laden Sie Ihre Hausinfo hoch oder füllen Sie ein kurzes Formular aus, und sehen Sie in wenigen Minuten Ihre erste Gästemappe.",
+    "title": "Meine Planungsmappen",
+    "subtitle": "Alle Entwürfe und fertigen Planungsmappen an einem Ort.",
+    "new": "Neue Planungsmappe",
+    "emptyTitle": "Noch keine Planungsmappe",
+    "emptyText": "Geben Sie die Eckdaten Ihres Festes ein oder laden Sie Ihre Notizen als PDF hoch, und sehen Sie in wenigen Minuten Ihre erste Planungsmappe.",
     "untitled": "Ohne Titel",
     "noCover": "Kein Titelbild",
     "locked": "Gesperrt",
@@ -250,7 +256,6 @@
       "clear": "Filter zurücksetzen",
       "status": "Status",
       "allStatuses": "Alle Status",
-      "propertyType": "Art der Unterkunft",
       "allTypes": "Alle Arten",
       "city": "Ort",
       "allCities": "Alle Orte",
@@ -258,33 +263,34 @@
       "allCountries": "Alle Länder",
       "createdFrom": "Erstellt ab",
       "createdTo": "Erstellt bis",
-      "results": "{shown} von {total} Gästemappen",
-      "noResultsTitle": "Keine Gästemappe gefunden",
+      "results": "{shown} von {total} Planungsmappen",
+      "noResultsTitle": "Keine Planungsmappe gefunden",
       "noResultsText": "Versuchen Sie andere Suchbegriffe oder setzen Sie die Filter zurück.",
       "sorts": {
         "updated": "Zuletzt geändert",
         "newest": "Neueste zuerst",
         "oldest": "Älteste zuerst",
         "title": "Titel A bis Z"
-      }
+      },
+      "eventType": "Anlass"
     },
     "plan": {
-      "noneTitle": "Einzelkauf: 30 € netto pro Gästemappe",
-      "noneText": "Sie zahlen erst beim Download. Wenn Sie mehrere Unterkünfte vermieten, lohnt sich ein Abo mit monatlichem Kontingent.",
-      "freeTitle": "Ihre erste Gästemappe ist kostenlos",
-      "freeText": "Erstellen und laden Sie eine Gästemappe kostenlos herunter. Danach zahlen Sie pro Mappe (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
+      "noneTitle": "Einzelkauf: 30 € netto pro Planungsmappe",
+      "noneText": "Sie zahlen erst beim Download. Wenn Sie mehrere Feste planen oder Gäste per Gäste-Link online antworten lassen möchten, lohnt sich ein Abo.",
+      "freeTitle": "Ihre erste Planungsmappe ist kostenlos",
+      "freeText": "Erstellen und laden Sie eine Planungsmappe kostenlos herunter. Danach zahlen Sie pro Mappe (30 € netto) oder wählen ein Abo mit monatlichem Kontingent und Gäste-Links.",
       "compare": "Abos ansehen",
       "title": "Ihr Tarif: {plan}",
       "renews": "Verlängert sich am {date}",
       "quotaLabel": "Verbrauchtes Monatskontingent",
-      "quota": "{left} von {total} Gästemappen übrig",
-      "expires": "Nicht genutzte Gästemappen verfallen am Ende des Zeitraums."
+      "quota": "{left} von {total} Planungsmappen übrig",
+      "expires": "Nicht genutzte Planungsmappen verfallen am Ende des Zeitraums."
     }
   },
   "pricing": {
     "eyebrow": "Preise",
     "title": "Zahlen Sie nur, wenn Sie zufrieden sind.",
-    "subtitle": "Ihre erste Gästemappe ist inklusive PDF kostenlos. Danach sehen Sie jede Mappe kostenlos in der Live-Vorschau und zahlen erst beim Download.",
+    "subtitle": "Ihre erste Planungsmappe ist inklusive PDF kostenlos. Danach sehen Sie jede Mappe kostenlos in der Live-Vorschau und zahlen erst beim Download.",
     "monthly": "Monatlich",
     "yearly": "Jährlich",
     "yearlyHint": "Bei jährlicher Zahlung 2 Monate gratis",
@@ -292,13 +298,13 @@
     "tbd": "TBD",
     "perMonth": "netto / Monat",
     "perYear": "netto / Jahr",
-    "perExpose": "Ca. {price} pro Gästemappe",
-    "perExposeTbd": "Preis pro Gästemappe: TBD",
-    "quotaTbd": "TBD Gästemappen pro Monat",
-    "quota": "{n} Gästemappen pro Monat",
-    "expiresNote": "Nicht genutzte Gästemappen verfallen am Monatsende",
+    "perExpose": "Ca. {price} pro Mappe",
+    "perExposeTbd": "Preis pro Mappe: TBD",
+    "quotaTbd": "TBD Mappen pro Monat",
+    "quota": "{n} Planungsmappen pro Monat",
+    "expiresNote": "Nicht genutzte Mappen verfallen am Monatsende",
     "storageSub": "Dauerhafte Speicherung, solange das Abo aktiv ist",
-    "featuresCommon": "Umgebungskarte, KI-Texte, WLAN-QR-Code, DE / EN / ES",
+    "featuresCommon": "Plan, Budgetdiagramm, Sitzplan, Umgebungskarte, DE / EN / ES",
     "recommended": "Empfohlen",
     "planCta": "Jetzt starten",
     "below1": "Keine Kreditkarte für den Start",
@@ -306,23 +312,24 @@
     "below3": "Rechnung mit ausgewiesener MwSt.",
     "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt.",
     "single": {
-      "name": "Einzelne Gästemappe",
-      "audience": "Für eine Ferienunterkunft",
-      "note": "netto pro Gästemappe",
-      "per": "Erste Gästemappe kostenlos, danach Bezahlung beim Download",
+      "name": "Einzelne Planungsmappe",
+      "audience": "Für ein Fest",
+      "note": "netto pro Mappe",
+      "per": "Erste Mappe kostenlos, danach Bezahlung beim Download",
       "f1": "Speicherung bis 6 Monate Inaktivität",
       "f2": "1 Nutzer",
       "f3": "Kein Abo, keine Bindung",
-      "cta": "Gästemappe erstellen"
+      "cta": "Planungsmappe erstellen"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "Für Gastgeber mit wenigen Unterkünften" },
+      "audience": "Für Paare und Familien" },
       "pro": { "name": "Pro",
-      "audience": "Für Gastgeber mit mehreren Unterkünften" },
+      "audience": "Für freie Planerinnen, Planer und Locations" },
       "ultra": { "name": "Ultra",
-      "audience": "Für Vermietungsagenturen mit vielen Unterkünften" }
-    }
+      "audience": "Für Agenturen und Event-Teams" }
+    },
+    "guestLink": "Gäste-Link: Gäste antworten online"
   },
   "billing": {
     "title": "Abo und Rechnungen",
@@ -331,7 +338,7 @@
     "checkoutSuccess": "Vielen Dank, Ihr Abo ist aktiv.",
     "checkoutCancel": "Der Bezahlvorgang wurde abgebrochen.",
     "currentPlan": "Aktueller Tarif: {plan}",
-    "currentDetails": "{left} von {total} Gästemappen übrig. Verlängert sich am {date}.",
+    "currentDetails": "{left} von {total} Planungsmappen übrig. Verlängert sich am {date}.",
     "plans": "Tarife",
     "active": "Aktueller Tarif",
     "unavailable": "Bald verfügbar",
@@ -341,7 +348,7 @@
     "confirmCta": "Wechsel bestätigen",
     "cancelCta": "Abbrechen",
     "confirmUpgradeTitle": "Auf {plan} upgraden?",
-    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Sie zahlen jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute und bereits genutzte Gästemappen des bisherigen Tarifs zählen nicht mit.",
+    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Sie zahlen jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute und bereits genutzte Planungsmappen des bisherigen Tarifs zählen nicht mit.",
     "confirmSwitchTitle": "Zu {plan} wechseln?",
     "confirmSwitchBody": "Ihr aktueller Tarif und sein Kontingent bleiben bis zum Ende des laufenden Zeitraums ({date}) bestehen. Danach gilt der neue Tarif. Es gibt keine Gutschrift und keine Zusatzkosten.",
     "planScheduled": "Erledigt. Der neue Tarif startet am {date}.",
@@ -350,7 +357,7 @@
     "scheduled": "Startet am {date}",
     "cancelSubscription": "Abo kündigen",
     "confirmCancelTitle": "Abo kündigen?",
-    "confirmCancelBody": "Sie können Ihren Tarif und Ihre übrigen Gästemappen bis zum {date} weiter nutzen. Danach endet das Abo und es wird nichts mehr abgebucht. Für den laufenden Zeitraum gibt es keine Erstattung.",
+    "confirmCancelBody": "Sie können Ihren Tarif und Ihre übrigen Planungsmappen bis zum {date} weiter nutzen. Danach endet das Abo und es wird nichts mehr abgebucht. Für den laufenden Zeitraum gibt es keine Erstattung.",
     "confirmCancelCta": "Abo kündigen",
     "keepIt": "Behalten",
     "cancelNotice": "Ihr Abo endet am {date}. Bis dahin können Sie Ihren Tarif nutzen.",
@@ -382,27 +389,27 @@
       "copied": "Link kopiert.",
       "signups": "Registrierungen",
       "customers": "Zahlende Kunden",
-      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenlose Gästemappe} other {# kostenlose Gästemappen}}.",
-      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenlose Gästemappe} other {# kostenlose Gästemappen}}.",
-      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzliche kostenlose Gästemappe} other {# zusätzliche kostenlose Gästemappen}}.",
+      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenlose Planungsmappe} other {# kostenlose Planungsmappen}}.",
+      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenlose Planungsmappe} other {# kostenlose Planungsmappen}}.",
+      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzliche kostenlose Planungsmappe} other {# zusätzliche kostenlose Planungsmappen}}.",
       "rewardCap": "Bisher belohnt: {done} von {cap} Registrierungen."
     },
     "title": "Profil",
-    "subtitle": "Diese Angaben erscheinen auf der Gastgeberseite jeder neuen Gästemappe.",
-    "brokerData": "Gastgeberdaten",
-    "company": "Name Ihrer Vermietung (optional)",
-    "name": "Ihr Name, wie Gäste ihn sehen",
-    "phone": "Telefon für Gäste",
-    "emailPublic": "E-Mail für Gäste",
+    "subtitle": "Diese Angaben erscheinen auf der Kontaktseite jeder neuen Planungsmappe.",
+    "brokerData": "Kontaktdaten für die Mappe",
+    "company": "Firma oder Planungsbüro (optional)",
+    "name": "Ihr Name, wie er in der Mappe steht",
+    "phone": "Telefon (Kontaktseite)",
+    "emailPublic": "E-Mail (Kontaktseite)",
     "website": "Webseite",
     "address": "Postanschrift",
     "imprint": "Impressum (optional)",
-    "imprintHint": "Nur falls Sie gewerblich vermieten und eines benötigen. Die Gästemappe druckt es derzeit nicht ab.",
+    "imprintHint": "Nur falls Sie gewerblich Events planen und eines benötigen. Die Mappe druckt es derzeit nicht ab.",
     "branding": "Marke",
     "brandColor": "Brand Color",
     "brandColorHint": "Daraus kann im Design-Schritt eine passende Palette erzeugt werden.",
     "logo": "Logo",
-    "photo": "Foto (Gastgeberseite)",
+    "photo": "Foto (Kontaktseite)",
     "logoAlt": "Ihr Logo",
     "photoAlt": "Ihr Foto",
     "replace": "Ersetzen",
@@ -414,31 +421,31 @@
     "fonts": "Schrift",
     "clearHouseStyle": "Hausstil entfernen",
     "clearHouseStyleTitle": "Hausstil entfernen?",
-    "clearHouseStyleText": "Neue Gästemappen starten dann wieder mit dem Standardstil. Bestehende Mappen bleiben unverändert.",
+    "clearHouseStyleText": "Neue Planungsmappen starten dann wieder mit dem Standardstil. Bestehende Mappen bleiben unverändert.",
     "houseStyleCleared": "Hausstil entfernt.",
     "noHouseStyle": "Noch kein Hausstil gespeichert. Sie können ihn im Wizard (Schritt Design) speichern.",
     "preferences": "Einstellungen",
     "uiLanguage": "Oberflächensprache",
     "region": "Region",
-    "regionHint": "Bestimmt Notrufnummer, Einheiten und Formate in der Mappe.",
+    "regionHint": "Bestimmt Standardwährung, Einheiten und Datumsformate in der Mappe.",
     "save": "Speichern",
     "saved": "Profil gespeichert.",
     "cancel": "Abbrechen",
     "exportData": "Ihre Daten",
-    "exportDataText": "Laden Sie eine Kopie aller Daten herunter, die wir zu Ihrem Konto speichern: Konto- und Profilangaben, Gästemappen mit ihren Daten und Texten, Bestellungen, Rechnungen und Support-Nachrichten, als JSON-Datei. Hochgeladene Dateien sind aufgelistet, aber nicht enthalten; Sie können sie beim Support anfordern.",
+    "exportDataText": "Laden Sie eine Kopie aller Daten herunter, die wir zu Ihrem Konto speichern: Konto- und Profilangaben, Planungsmappen mit ihren Daten, Plänen und Texten, Bestellungen, Rechnungen und Support-Nachrichten, als JSON-Datei. Hochgeladene Dateien sind aufgelistet, aber nicht enthalten; Sie können sie beim Support anfordern.",
     "exportDataButton": "Meine Daten herunterladen",
     "dangerZone": "Konto löschen",
     "deleteAccount": "Konto löschen",
     "deleteAccountTitle": "Konto wirklich löschen?",
-    "deleteAccountText": "Ihr Konto samt aller Gästemappen und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
+    "deleteAccountText": "Ihr Konto samt aller Planungsmappen, Gästelisten und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
   },
   "wizard": {
-    "stepsLabel": "Schritte des Gästemappen-Assistenten",
+    "stepsLabel": "Schritte des Assistenten für die Planungsmappe",
     "stepOf": "Schritt {n} von {total}",
     "stepMissing": "Pflichtangaben fehlen",
     "stepDone": "vollständig",
-    "steps": {"1": "Das Wichtigste", "2": "Umgebung", "3": "Fotos", "4": "Texte", "5": "Layout", "6": "Prüfen & Kaufen"},
-    "intro": {"1": "Übernehmen Sie Ihre Hausinfo oder Ihr Inserat, oder füllen Sie das Formular aus: Anreise, WLAN, Hausregeln und was Gäste wissen sollten.", "2": "Prüfen Sie die Adresse und lassen Sie Einkauf, Apotheken, Nahverkehr und Sehenswertes in der Nähe suchen. Danach ergänzen Sie Ihre eigenen Lieblingsorte.", "3": "Fügen Sie Fotos der Unterkunft hinzu, legen Sie die Reihenfolge fest und wählen Sie das Titelbild.", "4": "Wählen Sie die Sprache der Mappe und lassen Sie Begrüßung und Umgebungstipps formulieren.", "5": "Ihr Design steht fest. Öffnen Sie eine Gruppe nur, wenn Sie etwas ändern möchten; jede Änderung erscheint sofort in der Vorschau.", "6": "Blättern Sie durch die fertige Gästemappe, prüfen Sie, ob etwas fehlt, und laden Sie sie herunter."},
+    "steps": {"1": "Die Feier", "2": "Location & Fotos", "3": "Gäste & Sitzplan", "4": "Plan & Texte", "5": "Layout", "6": "Prüfen & Kaufen"},
+    "intro": {"1": "Übernehmen Sie ein Briefing oder Angebot als PDF, oder füllen Sie das Formular aus: das Wichtigste, die Stimmung, wichtige Termine und die gewünschten Dienstleister.", "2": "Wo gefeiert wird. Wir suchen Hotels für Gäste, Floristen, Bäckereien, Friseure, Restaurants, Anreise und Parken in der Nähe. Fügen Sie Fotos der Location oder ein Moodboard hinzu.", "3": "Fügen Sie Ihre Gästeliste ein, verfolgen Sie die Rückmeldungen und sehen Sie, wie der Sitzplan entsteht. Mit einem Gäste-Link können Gäste online zusagen.", "4": "Lassen Sie die KI Zeitplan, Ablauf des Tages, Budgetaufteilung und Anfragen an Dienstleister planen. Danach Einführung und Text zur Location.", "5": "Ihr Design steht fest. Öffnen Sie eine Gruppe nur, wenn Sie etwas ändern möchten; jede Änderung erscheint sofort in der Vorschau.", "6": "Blättern Sie durch die fertige Planungsmappe, prüfen Sie, ob etwas fehlt, und laden Sie sie herunter."},
     "back": "Zurück",
     "next": "Weiter",
     "close": "Zum Dashboard",
@@ -482,19 +489,20 @@
         "quote": "Zitat",
         "caption": "Bildunterschrift",
         "stats": "Auf einen Blick",
-        "facts": "Das Wichtigste",
-        "extras": "Gut zu wissen",
-        "details": "Gut zu wissen",
-        "features": "Hausregeln",
+        "facts": "Eckdaten",
         "groups": "Orte in der Nähe",
         "contact": "Kontaktdaten",
-        "wifi": "WLAN",
-        "checkin": "Check-in",
-        "checkout": "Check-out",
-        "picks": "Lieblingsorte",
-        "emergency": "Im Notfall",
-        "person": "Gastgeber",
-        "mark": "Logo / Name"
+        "person": "Ansprechperson",
+        "mark": "Logo / Name",
+        "vibe": "Stimmung",
+        "keydates": "Wichtige Termine",
+        "checklist": "Checkliste",
+        "chart": "Budgetdiagramm",
+        "schedule": "Ablauf des Tages",
+        "vendors": "Dienstleister",
+        "inquiries": "Vorlagen für Anfragen",
+        "summary": "Übersicht",
+        "tables": "Tische"
       }
     },
     "arrange": {
@@ -510,13 +518,13 @@
       "creating": "Neuer Entwurf wird angelegt …",
       "stage": "Schritt {n} von {total}",
       "paletteTitle": "Ihre Farben",
-      "paletteText": "Wählen Sie die Farben Ihrer Gästemappe. Ihre eigenen Farben stehen an erster Stelle; jede Palette lässt sich Farbe für Farbe anpassen. Die Designs im nächsten Schritt verwenden genau diese Farben.",
+      "paletteText": "Wählen Sie die Farben Ihrer Planungsmappe. Ihre eigenen Farben stehen an erster Stelle; jede Palette lässt sich Farbe für Farbe anpassen. Die Designs im nächsten Schritt verwenden genau diese Farben.",
       "paletteOwn": "Ihre Farben",
       "paletteAdjust": "Farben anpassen",
       "paletteContinue": "Designs in diesen Farben zeigen",
       "paletteBack": "Farben ändern",
       "layoutTitle": "Wählen Sie Ihr Design",
-      "layoutText": "Sechs Designs in Ihren Farben, jedes mit eigenem Titelblatt und Seitenaufbau. Noch nicht das Richtige? Lassen Sie sich neue Vorschläge zeigen. Die Auswahl gilt für die gesamte Gästemappe.",
+      "layoutText": "Sechs Designs in Ihren Farben, jedes mit eigenem Titelblatt und Seitenaufbau. Noch nicht das Richtige? Lassen Sie sich neue Vorschläge zeigen. Die Auswahl gilt für die gesamte Planungsmappe.",
       "moreDesigns": "Neue Vorschläge",
       "useDesign": "Dieses Design verwenden",
       "pickFirst": "Wählen Sie ein Design, um fortzufahren.",
@@ -532,12 +540,12 @@
       "locked": "Gesperrt"
     },
     "locked": {
-      "text": "Diese Gästemappe wurde heruntergeladen und ist gesperrt. Sie können sie ansehen, erneut herunterladen oder als neuen Entwurf duplizieren.",
+      "text": "Diese Planungsmappe wurde heruntergeladen und ist gesperrt. Sie können sie ansehen, erneut herunterladen oder als neuen Entwurf duplizieren. Die Gästeliste bleibt offen.",
       "duplicate": "Duplizieren"
     },
     "source": {
       "web": "Web",
-      "webHint": "Aus Ihrem Inserat übernommen. Bitte prüfen.",
+      "webHint": "Von einer Webseite übernommen. Bitte prüfen.",
       "pdf": "PDF",
       "ai": "KI",
       "pdfHint": "Aus Ihrer PDF übernommen. Bitte prüfen.",
@@ -546,86 +554,73 @@
     },
     "fields": {
       "choose": "Auswählen",
-      "title": "Name der Unterkunft",
-      "property_type": "Art",
-      "bedrooms": "Schlafzimmer",
-      "bathrooms": "Badezimmer",
+      "title": "Name der Feier",
       "street": "Straße",
       "number": "Hausnummer",
       "zip": "PLZ",
       "city": "Ort",
       "country": "Land",
       "address": "Adresse",
-      "titlePlaceholder": "z. B. Altbauwohnung am Kanal",
-      "guests": "Max. Gäste",
-      "checkin_from": "Check-in ab",
-      "checkin_until": "Check-in bis",
-      "checkout_by": "Check-out bis",
-      "checkin_notes": "So kommen Sie hinein",
-      "checkin_notesPlaceholder": "Wo die Schlüssel sind, Tür- oder Schlüsselkasten-Code, welches Stockwerk, wo man zum Ausladen hält …",
-      "checkout_notes": "Vor der Abreise",
-      "checkout_notesPlaceholder": "Geschirr, Müll, Fenster, wohin mit den Schlüsseln …",
-      "wifi_name": "WLAN-Name",
-      "wifi_password": "WLAN-Passwort",
-      "parking": "Parken",
-      "parkingPlaceholder": "z. B. Kostenlos an der Straße, oder Stellplatz 4 im Hof",
-      "emergency": "Notrufnummer",
-      "emergencyHint": "Leer lassen für die Standardnummer Ihres Landes (z. B. 112)."
+      "titlePlaceholder": "z. B. Hochzeit Anna & Ben",
+      "guests": "Erwartete Gäste",
+      "event_type": "Anlass",
+      "hosts": "Gastgeber",
+      "date": "Datum",
+      "start_time": "Beginn",
+      "end_time": "Ende",
+      "budget": "Gesamtbudget",
+      "currency": "Währung",
+      "vibe": "Thema und Stimmung",
+      "vibePlaceholder": "z. B. Entspanntes Gartenfest in Salbeigrün und Creme, lange Tafeln, viele Kerzen",
+      "venue_name": "Location",
+      "venue_namePlaceholder": "z. B. Gut Lindenhof",
+      "table_size": "Plätze pro Tisch",
+      "table_sizeHint": "Ohne Angabe: 8."
     },
     "data": {
-      "urlTitle": "Aus Ihrem Inserat übernehmen",
-      "urlText": "Fügen Sie den Link zu Ihrem Inserat ein. Wir übernehmen, was dort steht, und auf Wunsch die Fotos.",
-      "url": {
-        "label": "Link zum Inserat",
-        "placeholder": "https://www.beispiel.de/unterkunft/123",
-        "submit": "Importieren",
-        "reading": "Inserat wird gelesen …",
-        "images": "Fotos mit übernehmen",
-        "hint": "Nur für eigene Inserate: Sie benötigen die Rechte an Texten und Fotos. Manche Plattformen (z. B. Airbnb) sperren den automatischen Abruf; nutzen Sie dann den PDF-Import oder das Formular.",
-        "done": "Das Inserat wurde übernommen. Bitte prüfen Sie die markierten Werte."
-      },
-      "pdfTitle": "Hausinfo übernehmen",
-      "pdfText": "Laden Sie die PDF hoch, die Ihre Gäste heute bekommen, oder Ihre Notizen als PDF. Wir übernehmen Zeiten, WLAN, Regeln und Tipps.",
+      "pdfTitle": "Briefing oder Angebot übernehmen",
+      "pdfText": "Laden Sie Ihre Notizen, ein Angebot der Location oder einen bestehenden Plan als PDF hoch. Wir übernehmen Datum, Gäste, Budget, Location, Termine und Dienstleister.",
       "pdf": {
         "label": "PDF hierher ziehen oder auswählen",
         "uploading": "Wird hochgeladen …",
         "reading": "Daten werden ausgelesen …",
-        "hint": "Hausinfo, Willkommensbrief oder Notizen. Bilder aus der PDF werden als Fotos übernommen.",
+        "hint": "Notizen, Angebot der Location, bestehender Plan. Bilder aus der PDF werden als Fotos übernommen.",
         "done": "Die Daten wurden ausgelesen.",
         "found": "{n} Felder aus der PDF übernommen. Bitte prüfen Sie die markierten Werte."
       },
-      "basics": "Die Unterkunft",
-      "removeExtra": "{name} entfernen",
-      "extraLabel": "Thema, z. B. Heizung",
-      "extraValue": "Was Gäste wissen sollten",
-      "addExtra": "Hinzufügen",
-      "arrivalTitle": "Anreise und Abreise",
-      "arrivalText": "Zeiten und Schritt-für-Schritt-Anleitung. Sie werden genau so gedruckt, wie Sie sie schreiben.",
-      "essentialsTitle": "WLAN, Parken, Notfall",
-      "essentialsText": "Das WLAN bekommt in der Mappe einen QR-Code: Gäste scannen ihn und sind online. Ohne eigene Notrufnummer drucken wir die Ihres Landes.",
-      "rulesTitle": "Hausregeln",
-      "rulesText": "Wählen Sie die üblichen aus oder schreiben Sie eigene. Jede Regel am besten in einem kurzen Satz.",
-      "rules": "Regeln",
-      "removeRule": "{name} entfernen",
-      "addRulePlaceholder": "Weitere Regel, z. B. Strandtücher liegen im Flur",
-      "addRule": "Hinzufügen",
-      "extraTitle": "Gut zu wissen",
-      "extraText": "Heizung, Müll, Waschmaschine, die klemmende Haustür: alles, wonach Gäste Sie fragen."
+      "basics": "Das Wichtigste",
+      "vibeTitle": "Die Stimmung",
+      "vibeText": "Thema, Stil, Farben, Atmosphäre. Sie prägt das Design der Mappe und den Plan der KI.",
+      "keyDatesTitle": "Wichtige Termine",
+      "keyDatesText": "Fristen und Meilensteine auf dem Weg: Save-the-Date, Rückmeldefrist, finale Gästezahl an das Catering.",
+      "keyDatesEmpty": "Noch keine Termine.",
+      "addKeyDate": "Termin hinzufügen",
+      "keyDateDate": "Datum {n}",
+      "keyDateLabel": "Was an Termin {n} passiert",
+      "keyDatePlaceholder": "z. B. Rückmeldefrist",
+      "vendorsTitle": "Dienstleister",
+      "vendorsText": "Wen Sie gebucht haben und wen Sie noch brauchen, mit Ihren Wünschen. Für die offenen schreibt die KI Anfragen.",
+      "vendorsEmpty": "Noch keine Dienstleister.",
+      "addVendor": "Dienstleister hinzufügen",
+      "vendorCategory": "Art des Dienstleisters {n}",
+      "vendorName": "Name (falls bekannt)",
+      "vendorNote": "Ihre Wünsche, z. B. Reportagestil, keine gestellten Gruppenfotos",
+      "vendorBooked": "Gebucht"
     },
     "location": {
-      "addressTitle": "Adresse",
-      "addressText": "Die Adresse der Unterkunft. Sie steht auf der Seite „Das Wichtigste“ und dient der Suche in der Umgebung.",
+      "addressTitle": "Die Location",
+      "addressText": "Name und Adresse. Sie stehen in der Mappe und dienen der Suche in der Umgebung.",
       "hideAddress": "Genaue Adresse nicht drucken",
-      "hideAddressHint": "Die Adresse wird nur für die Analyse verwendet. In der Mappe erscheinen nur der Ort und ein ungefährer Bereich auf der Karte.",
+      "hideAddressHint": "Die Adresse wird nur für die Suche verwendet. In der Mappe erscheinen nur der Ort und ein ungefährer Bereich auf der Karte.",
       "analysisTitle": "Was in der Nähe ist",
-      "analysisText": "Wir suchen Einkauf, Restaurants, Nahverkehr, Apotheken, Sehenswertes, Parks und Bars rund um die Unterkunft.",
-      "analyze": "Umgebung suchen",
+      "analysisText": "Wir suchen Hotels für Ihre Gäste, Floristen, Bäckereien, Friseure und Kosmetik, Restaurants, Anreise und Parken rund um die Location.",
+      "analyze": "Umgebung der Location suchen",
       "reanalyze": "Erneut analysieren",
       "analyzing": "Analysiere …",
       "remaining": "{left} von {max} Analysen übrig",
       "needAddress": "Bitte tragen Sie zuerst mindestens Ort oder Straße ein.",
       "limitReached": "Sie haben alle Suchen dieser Mappe genutzt. Das Ergebnis bleibt gespeichert.",
-      "done": "Die Umgebung wurde analysiert.",
+      "done": "Die Umgebung wurde gesucht.",
       "resultTitle": "Ergebnis",
       "removePlace": "{name} entfernen",
       "addedByHand": "manuell ergänzt",
@@ -638,29 +633,18 @@
       "addButton": "Ort hinzufügen",
       "editHint": "Entfernen Sie Orte, die nicht passen, oder ergänzen Sie Orte, die die Analyse nicht gefunden hat. Ihre Änderungen bleiben bei einer erneuten Analyse erhalten.",
       "nothingFound": "In der Nähe wurde nichts gefunden.",
-      "mapLabel": "Karte mit Unterkunft und Orten in der Nähe",
+      "mapLabel": "Karte mit Location und Orten in der Nähe",
       "mapCredit": "Kartendaten © Google",
       "mapConsentButton": "Google-Karte laden",
       "mapConsentText": "Die interaktive Karte kommt von Google. Beim Laden wird Ihre IP-Adresse an Google übertragen. Im PDF ist die Karte immer enthalten.",
       "mapConsentRevoke": "Google-Karte in diesem Browser wieder deaktivieren",
-      "approx": "Ungefähre Lage",
-      "favouritesTitle": "Ihre Lieblingsorte",
-      "favouritesText": "Ihre eigenen Tipps bekommen eine eigene Seite: das Lieblingscafé, der schönste Strand, der Spaziergang zum Sonnenuntergang. Bis zu 10.",
-      "favouritesEmpty": "Noch keine Lieblingsorte.",
-      "favouritesMax": "Mehr als {max} Orte gehen nicht.",
-      "favouriteAdd": "Ort hinzufügen",
-      "favouriteName": "Name des Orts",
-      "favouriteCategory": "Art des Orts",
-      "favouriteNote": "Ihr Tipp, z. B. Samstags früh kommen, nebenan ist Markt",
-      "favouriteUp": "{name} nach oben",
-      "favouriteDown": "{name} nach unten",
-      "favouriteRemove": "{name} entfernen"
+      "approx": "Ungefähre Lage"
     },
     "images": {
-      "photosTitle": "Fotos der Unterkunft",
-      "photosText": "Das erste Foto oder das mit Stern markierte ist das Titelbild.",
-      "plansTitle": "Grundrisse",
-      "plansText": "Grundrisse bekommen in der Gästemappe eine eigene Seite.",
+      "photosTitle": "Fotos & Moodboard",
+      "photosText": "Die Location, Inspiration, Farben. Das erste Foto oder das mit Stern ist das Titelbild.",
+      "plansTitle": "Grundrisse der Location",
+      "plansText": "Hilfreich für Sitzplan und Aufbau. Sie erscheinen auf eigenen Seiten.",
       "uploadPhotos": "Fotos hierher ziehen oder auswählen",
       "uploadPlans": "Grundrisse hierher ziehen oder auswählen",
       "hint": "JPG oder PNG",
@@ -675,8 +659,8 @@
       "languageTitle": "Sprache der Mappe",
       "languageText": "Gilt für die generierten Texte und alle festen Texte der Mappe. Sie kann von der Sprache der Oberfläche abweichen.",
       "language": "Sprache der Mappe",
-      "locationTitle": "Tipps für die Umgebung",
-      "location": {"label": "Tipps für die Umgebung", "placeholder": "Noch kein Text. Suchen Sie zuerst die Umgebung oder tragen Sie Lieblingsorte ein (Schritt 2)."},
+      "locationTitle": "Die Location und ihre Umgebung",
+      "location": {"label": "Die Location und ihre Umgebung", "placeholder": "Noch kein Text. Suchen Sie zuerst die Umgebung der Location (Schritt 2)."},
       "generate": "Text generieren",
       "regenerate": "Neu generieren",
       "generated": "Der Text wurde erstellt.",
@@ -687,18 +671,15 @@
       "contactLabel": "Satz über Ihren Kontaktdaten",
       "contactReset": "Standardsatz verwenden",
       "contactHint": "Wird auf der letzten Seite angezeigt. Leer lassen für den Standardsatz. Bis zu {max} Zeichen.",
-      "needLocation": "Für die Umgebungstipps brauchen wir Orte in der Nähe oder mindestens einen Lieblingsort (Schritt 2).",
+      "needLocation": "Für diesen Text brauchen wir die Suche rund um die Location (Schritt 2).",
       "overwriteTitle": "Eigenen Text überschreiben?",
       "overwriteText": "Sie haben diesen Text bearbeitet. Wenn Sie neu generieren, geht Ihre Fassung verloren.",
       "overwrite": "Überschreiben",
       "cancel": "Abbrechen",
-      "welcomeTitle": "Begrüßung",
-      "welcomeText": "Die erste Seite, die Gäste lesen. Geschrieben aus Ihren Angaben und Fotos; WLAN-Passwort, Codes und Anreisehinweise gehen dafür nicht an die KI.",
-      "welcome": {
-        "label": "Begrüßung",
-        "placeholder": "Noch kein Text. Lassen Sie ihn generieren oder schreiben Sie selbst."
-      },
-      "locationText": "Geschrieben aus den Orten in der Nähe und Ihren Lieblingsorten."
+      "welcomeTitle": "Einführung",
+      "welcomeText": "Die erste Seite der Mappe. Geschrieben aus Ihren Angaben und Fotos.",
+      "welcome": {"label": "Einführung", "placeholder": "Noch kein Text. Lassen Sie ihn generieren oder schreiben Sie selbst."},
+      "locationText": "Geschrieben aus den Orten rund um die Location: Hotels, Anreise, Parken, Dienstleister vor Ort."
     },
     "design": {
       "arrange": {
@@ -714,33 +695,36 @@
         "blocks": {
           "photo": "Foto",
           "stats": "Auf einen Blick",
-          "facts": "Das Wichtigste",
+          "facts": "Eckdaten",
           "lead": "Einleitung",
           "body": "Text",
-          "features": "Hausregeln",
-          "details": "Gut zu wissen",
           "map": "Karte",
           "groups": "Orte in der Nähe",
-          "wifi": "WLAN",
-          "checkin": "Check-in",
-          "checkout": "Check-out",
-          "picks": "Lieblingsorte"
+          "vibe": "Stimmung",
+          "keydates": "Wichtige Termine",
+          "checklist": "Checkliste",
+          "vendors": "Dienstleister",
+          "inquiries": "Vorlagen für Anfragen",
+          "summary": "Übersicht",
+          "tables": "Tische"
         },
         "resetOrder": "Ursprüngliche Reihenfolge",
         "kinds": {
           "cover": "Titelblatt",
-          "facts": "Das Wichtigste",
-          "description": "Willkommen",
-          "features": "Hausregeln",
-          "gallery": "Galerie",
+          "facts": "Auf einen Blick",
+          "description": "Einführung",
+          "gallery": "Fotos & Moodboard",
           "floorplan": "Grundriss",
-          "location": "Umgebung",
-          "contact": "Gastgeber & Notfall",
+          "location": "Die Location",
+          "contact": "Kontakt",
           "statement": "Leitsatz",
           "photo": "Foto",
           "opener": "Kapitelauftakt",
-          "arrival": "Anreise & Abreise",
-          "picks": "Lieblingsorte"
+          "timeline": "Zeitplan",
+          "budget": "Budget",
+          "schedule": "Ablauf des Tages",
+          "vendors": "Dienstleister & Anfragen",
+          "seating": "Sitzplan"
         }
       },
       "tweaks": {
@@ -776,8 +760,8 @@
           "frame_background": "Seitenhintergrund",
           "pages_compose": "Seitenfamilie",
           "pages_rhythm": "Rhythmus",
-          "pages_facts": "Das Wichtigste",
-          "pages_features": "Hausregeln",
+          "pages_facts": "Auf einen Blick",
+          "pages_features": "Listen",
           "pages_gallery": "Galerie",
           "cover_mark": "Logo / Name auf dem Titelblatt zeigen",
           "cover_variant": "Titelblatt-Layout",
@@ -878,14 +862,14 @@
         }
       },
       "groups": {
-        "colors": { "title": "Farben", "hint": "Die fünf Farben der Gästemappe" },
+        "colors": { "title": "Farben", "hint": "Die fünf Farben der Planungsmappe" },
         "type": { "title": "Schriften", "hint": "Schriftarten, Größen und Abstände" },
         "frame": { "title": "Allgemeines Layout", "hint": "Ränder, Ecken, Kopf- und Fußzeile" },
-        "families": { "title": "Seiteninhalt", "hint": "Anordnung von Fotos, dem Wichtigsten, Hausregeln und Galerie" },
+        "families": { "title": "Seiteninhalt", "hint": "Anordnung von Fotos, „Auf einen Blick“ und Galerie" },
         "cover": { "title": "Titelblatt", "hint": "Aufbau und Farbe der ersten Seite" },
         "order": { "title": "Seitenreihenfolge", "hint": "Seiten und ihre Blöcke umsortieren oder ausblenden" },
-        "branding": { "title": "Logo und Kontakt", "hint": "Ihre Logos und Ihre Kontaktdaten in der Gästemappe" },
-        "house": { "title": "Hausstil", "hint": "Neue Gästemappen mit diesem Aussehen beginnen" }
+        "branding": { "title": "Logo und Kontakt", "hint": "Ihre Logos und Ihre Kontaktdaten in der Planungsmappe" },
+        "house": { "title": "Hausstil", "hint": "Neue Planungsmappen mit diesem Aussehen beginnen" }
       },
       "layouts": {
         "minimal": { "name": "Minimalistisch" },
@@ -895,18 +879,18 @@
       },
       "branding": {
         "logo": "Logo",
-        "logoHint": "Erscheint auf dem Titelblatt und der Gastgeberseite. Es stammt aus Ihrem Profil.",
+        "logoHint": "Erscheint auf dem Titelblatt und der Kontaktseite. Es stammt aus Ihrem Profil.",
         "footerLogo": "Logo für die Fußzeile (optional)",
-        "footerLogoHint": "Nur für diese Gästemappe: erscheint in der Fußzeile jeder Innenseite. Ohne eigenes Logo wird dort ebenfalls Ihr Profil-Logo verwendet.",
+        "footerLogoHint": "Nur für diese Planungsmappe: erscheint in der Fußzeile jeder Innenseite. Ohne eigenes Logo wird dort ebenfalls Ihr Profil-Logo verwendet.",
         "footerLogoRemove": "Fußzeilen-Logo entfernen",
-        "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Gästemappen.",
+        "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Planungsmappen.",
         "toProfile": "Zum Profil"
       },
       "saveHouseStyle": "Als Hausstil speichern",
       "houseStyleSaved": "Hausstil gespeichert."
     },
     "review": {
-      "previewTitle": "Ihre Gästemappe",
+      "previewTitle": "Ihre Planungsmappe",
       "previewText": "Alle Seiten in der Vorschau. Bis zur Zahlung trägt die Vorschau ein Wasserzeichen; danach nicht mehr.",
       "previewTextPaid": "Alle Seiten in der Vorschau, ohne Wasserzeichen.",
       "complete": {
@@ -916,253 +900,365 @@
         "goToStep": "Zu Schritt {n}",
         "hints": {
           "cover": "Es ist noch kein Foto hinterlegt.",
-          "location": "Die Umgebung wurde noch nicht gesucht.",
-          "locationText": "Die Umgebungstipps fehlen noch.",
-          "welcomeText": "Die Begrüßung fehlt noch.",
-          "wifi": "Noch keine WLAN-Daten.",
-          "favourites": "Sie haben noch keine Lieblingsorte eingetragen."
+          "location": "Die Umgebung der Location wurde noch nicht gesucht.",
+          "locationText": "Der Text zur Location fehlt noch.",
+          "welcomeText": "Die Einführung fehlt noch.",
+          "plan": "Der Plan (Zeitplan, Ablauf, Budget) ist noch nicht geschrieben.",
+          "guests": "Die Gästeliste ist noch leer."
         }
       },
       "buy": {
-        "title": "Gästemappe kaufen",
+        "title": "Planungsmappe kaufen",
         "net": "netto",
         "vat": "zzgl. {vat} % MwSt. ({gross} brutto)",
         "quotaTitle": "Abo-Kontingent nutzen",
-        "quotaText": "Es wird 1 von {left} verbleibenden Gästemappen (von {total}) verbraucht.",
+        "quotaText": "Es wird 1 von {left} verbleibenden Planungsmappen (von {total}) verbraucht.",
         "useQuota": "Kontingent nutzen",
         "pay": "Jetzt bezahlen",
         "blocked": "Bitte ergänzen Sie zuerst die fehlenden Pflichtangaben.",
         "watermarkNote": "Nach der Zahlung verschwindet das Wasserzeichen: in der Vorschau und im PDF.",
         "lockWarningTitle": "Danach nicht mehr bearbeitbar",
-        "lockWarningText": "Mit dem ersten Download ist die Gästemappe abgeschlossen. Danach können Sie sie nicht mehr ändern. Prüfen Sie jetzt alle Seiten.",
-        "paid": "Bezahlt. Sie können die Gästemappe jetzt herunterladen.",
+        "lockWarningText": "Mit dem ersten Download ist die Planungsmappe abgeschlossen. Danach können Sie sie nicht mehr ändern; die Gästeliste bleibt offen. Prüfen Sie jetzt alle Seiten.",
+        "paid": "Bezahlt. Sie können die Planungsmappe jetzt herunterladen.",
         "paidToast": "Zahlung erfolgreich.",
         "cancelledToast": "Die Zahlung wurde abgebrochen.",
-        "quotaUsed": "Eine Gästemappe aus Ihrem Kontingent wurde verbraucht.",
-        "freeTitle": "Ihre erste Gästemappe ist kostenlos",
-        "freeText": "Diese Gästemappe schenken wir Ihnen. Danach kostet jede Mappe 30 € netto, oder Sie wählen ein Abo.",
-        "useFree": "Kostenlose Gästemappe einlösen",
-        "freeUsed": "Kostenlose Gästemappe eingelöst. Sie können sie jetzt herunterladen.",
+        "quotaUsed": "Eine Planungsmappe aus Ihrem Kontingent wurde verbraucht.",
+        "freeTitle": "Ihre erste Planungsmappe ist kostenlos",
+        "freeText": "Diese Planungsmappe schenken wir Ihnen. Danach kostet jede Mappe 30 € netto, oder Sie wählen ein Abo.",
+        "useFree": "Kostenlose Planungsmappe einlösen",
+        "freeUsed": "Kostenlose Planungsmappe eingelöst. Sie können sie jetzt herunterladen.",
         "lockedTitle": "Gesperrt",
-        "lockedText": "Diese Gästemappe wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können sie beliebig oft erneut herunterladen.",
+        "lockedText": "Diese Planungsmappe wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können sie beliebig oft erneut herunterladen.",
         "duplicate": "Als neuen Entwurf duplizieren",
         "duplicated": "Kopie als neuer Entwurf angelegt.",
-        "duplicateHint": "Das Duplikat zählt als neue Gästemappe (neuer Kauf bzw. Kontingent)."
+        "duplicateHint": "Das Duplikat zählt als neue Planungsmappe (neuer Kauf bzw. Kontingent)."
       }
+    },
+    "guests": {
+      "summaryTitle": "Rückmeldungen bisher",
+      "counts": {
+        "invited": "Eingeladen",
+        "yes": "Zusagen",
+        "pending": "Offen",
+        "no": "Absagen"
+      },
+      "dietary": "Ernährung",
+      "rsvpTitle": "Gäste-Link (Rückmeldung)",
+      "rsvpText": "Teilen Sie einen Link: Gäste sagen zu oder ab, mit wie vielen Personen und was sie essen. Die Antworten landen hier, auch nach dem Download.",
+      "rsvpCreate": "Gäste-Link erstellen",
+      "rsvpLink": "Gäste-Link",
+      "rsvpOff": "Ausschalten",
+      "rsvpHint": "Jeder mit dem Link kann antworten. Beim Ausschalten bleiben die Antworten; ein neuer Link bekommt eine neue Adresse.",
+      "rsvpNeedsPlan": "Gäste-Links gehören zu den Abos. Bei einzelnen Mappen pflegen Sie die Gästeliste selbst.",
+      "rsvpPlans": "Zu den Abos",
+      "copy": "Kopieren",
+      "copied": "Kopiert.",
+      "copyFailed": "Kopieren hat nicht funktioniert. Markieren Sie den Link und kopieren Sie ihn von Hand.",
+      "listTitle": "Gästeliste",
+      "listText": "Namen bleiben privat: Die KI sieht nur Zahlen und Gruppen.",
+      "paste": "Gäste hinzufügen",
+      "pastePlaceholder": "Ein Gast pro Zeile: Name, Gruppe\nInge Weber +1, Familie\nJonas Hahn, Freunde",
+      "pasteHint": "Einfügen aus einer Tabelle geht auch. “+1” hinter dem Namen fügt eine Begleitung hinzu.",
+      "add": "Gäste hinzufügen ({n})",
+      "name": "Name",
+      "group": "Gruppe",
+      "plusOnes": "+",
+      "dietaryShort": "Ernährung",
+      "rsvp": "Antwort",
+      "status": {
+        "pending": "Offen",
+        "yes": "Zusage",
+        "no": "Absage"
+      },
+      "viaLink": "über den Gäste-Link",
+      "remove": "{name} entfernen",
+      "empty": "Noch keine Gäste.",
+      "seatingTitle": "Sitzplan",
+      "seatingText": "Ein erster Entwurf: Alle Zusagen und offenen Rückmeldungen bekommen einen Platz, Gruppen sitzen zusammen. Er wächst mit der Liste.",
+      "seatingSummary": "{seats} Plätze an {tables} Tischen.",
+      "seatingDraft": "Ohne Gästeliste: {tables} Tische für die erwarteten Gäste.",
+      "seatingNone": "Noch kein Sitzplan: Fügen Sie Gäste hinzu oder geben Sie in Schritt 1 die erwarteten Gäste an."
+    },
+    "plan": {
+      "aiTitle": "Ihr Plan",
+      "aiText": "Die KI schreibt Zeitplan, Ablauf des Tages, Budgetaufteilung und Anfragen an die noch fehlenden Dienstleister, aus allem in Schritt 1. Namen von Gästen werden nie übertragen.",
+      "generate": "Feier planen lassen",
+      "regenerate": "Neu planen",
+      "generating": "Wird geplant … (etwa eine Minute)",
+      "done": "Ihr Plan ist fertig.",
+      "needBasics": "Braucht den Anlass und das Datum (Schritt 1).",
+      "overwriteTitle": "Neu planen?",
+      "overwriteText": "Zeitplan, Ablauf, Budgetaufteilung und Anfragen werden ersetzt, auch Ihre eigenen Änderungen.",
+      "empty": "Noch nichts eingetragen.",
+      "timelineTitle": "Zeitplan",
+      "timelineText": "Was bis zum Tag wann zu tun ist. Haken Sie Erledigtes ab.",
+      "addTask": "Aufgabe hinzufügen",
+      "taskDone": "Aufgabe {n} erledigt",
+      "when": "Wann",
+      "whenPlaceholder": "z. B. 6 Wochen vorher",
+      "task": "Aufgabe {n}",
+      "scheduleTitle": "Ablauf des Tages",
+      "scheduleText": "Der Tag, Stunde für Stunde, mit Zuständigkeit.",
+      "addItem": "Zeile hinzufügen",
+      "time": "Uhrzeit {n}",
+      "item": "Was passiert {n}",
+      "who": "Wer",
+      "budgetTitle": "Budgetaufteilung",
+      "budgetText": "Anteile am Gesamtbudget; die Mappe zeigt sie als Grafik mit Beträgen.",
+      "addBudget": "Posten hinzufügen",
+      "category": "Posten {n}",
+      "percent": "Anteil von Posten {n} in %",
+      "note": "Notiz",
+      "sum": "Zusammen {sum} %",
+      "inquiriesTitle": "Vorlagen für Anfragen",
+      "inquiriesText": "E-Mails an Dienstleister. Kopieren Sie sie oder drucken Sie sie mit der Mappe.",
+      "addInquiry": "Anfrage hinzufügen",
+      "inquiryCategory": "Dienstleister von Anfrage {n}",
+      "subject": "Betreff",
+      "body": "Text von Anfrage {n}"
+    },
+    "rows": {
+      "up": "Zeile {n} nach oben",
+      "down": "Zeile {n} nach unten",
+      "remove": "Zeile {n} entfernen",
+      "max": "Mehr als {max} gehen nicht."
     }
   },
   "landing": {
     "hero": {
-      "eyebrow": "Für Gastgeber von Ferienunterkünften",
-      "title": "Eine Gästemappe, die Ihre Gäste wirklich lesen. Fertig in Minuten.",
-      "subtitle": "Übernehmen Sie Ihre Hausinfo als PDF oder füllen Sie ein kurzes Formular aus. %brand% sucht, was in der Nähe ist, schreibt Begrüßung und Umgebungstipps und gestaltet eine druckfertige PDF mit WLAN-QR-Code. Sie sehen jede Seite live.",
-      "ctaPrimary": "Jetzt Gästemappe erstellen",
+      "eyebrow": "Für Hochzeiten, Geburtstage und Firmenfeiern",
+      "title": "Ihr Fest in einer Planungsmappe. Fertig in Minuten.",
+      "subtitle": "Geben Sie die Eckdaten ein oder laden Sie Ihre Notizen als PDF hoch. %brand% plant Zeitplan, Ablauf des Tages und Budgetaufteilung, findet Hotels, Floristen und Anreise rund um die Location, entwirft Anfragen an Dienstleister und gestaltet eine druckfertige PDF mit Sitzplan. Sie sehen jede Seite live.",
+      "ctaPrimary": "Planungsmappe erstellen",
       "ctaSecondary": "Beispiele ansehen",
       "ctaSecondaryShort": "Beispiele",
-      "micro1": "Erste Gästemappe inkl. PDF kostenlos",
+      "micro1": "Erste Planungsmappe inkl. PDF gratis",
       "micro2": "Keine Kreditkarte nötig",
       "micro3": "Sie zahlen erst, wenn Ihnen das Ergebnis gefällt",
-      "stageLabel": "Aus einer Hausinfo wird eine gestaltete Gästemappe",
-      "pdfName": "Hausinfo.pdf",
+      "stageLabel": "Aus Planungsnotizen wird eine gestaltete Planungsmappe",
+      "pdfName": "Angebot-Location.pdf",
       "pdfStatus": "Wird ausgelesen …",
       "live": "Live-Vorschau"
     },
     "problem": {
       "eyebrow": "Kennen Sie das?",
-      "title": "Bei jedem Aufenthalt dieselben Fragen: Wie lautet das WLAN-Passwort, wo kann ich parken, wo ist die nächste Apotheke?",
+      "title": "Zwölf offene Tabs, drei Tabellen und immer noch keine Ahnung, wer eine Begleitung mitbringt.",
       "p1": {
-        "title": "Nachrichten um 23 Uhr",
-        "text": "Gäste schreiben wegen WLAN, Schlüsselkasten oder Heizung, oft gerade dann, wenn Sie beschäftigt sind oder schlafen."
+        "title": "Listen überall",
+        "text": "Aufgaben in einer App, das Budget in einer Tabelle, Angebote im Postfach. Nichts zeigt das ganze Bild."
       },
       "p2": {
-        "title": "Eine Mappe, die keiner aufschlägt",
-        "text": "Ein ausgedrucktes Word-Dokument mit alten Tipps und einem unscharfen Foto vom Router lädt niemanden zum Lesen ein."
+        "title": "Antworten hinterherlaufen",
+        "text": "Wer kommt, wer isst vegetarisch, wer hat noch nicht geantwortet? Antworten kommen per Nachricht, am Telefon und zwischen Tür und Angel."
       },
       "p3": {
-        "title": "Tipps überall verstreut",
-        "text": "Ihre besten Empfehlungen stecken in alten Chats, Notizen und Ihrem Kopf, und Sie tippen sie für jeden Gast neu."
+        "title": "Zehnmal dieselbe E-Mail",
+        "text": "Floristin, Fotograf und Caterer brauchen jeweils Datum, Gästezahl und Ihre Wünsche, jedes Mal neu getippt."
       },
-      "bridge": "Eine klare Gästemappe beantwortet diese Fragen, bevor sie gestellt werden, und ist das Erste, was Ihre Gäste in den Händen halten."
+      "bridge": "Eine Planungsmappe bringt Zeitplan, Budget, Ablauf und Gäste auf Papier, damit alle Beteiligten nach demselben Plan arbeiten."
     },
     "beforeAfter": {
-      "title": "Von der Notiz zur Gästemappe.",
+      "title": "Von verstreuten Notizen zur Planungsmappe.",
       "before": "Vorher",
       "after": "Nachher",
       "slider": "Regler zwischen Vorher und Nachher",
-      "sheetTitle": "Hausinfo",
-      "caption": "Dieselben Angaben. Eine fertige Gästemappe.",
+      "sheetTitle": "Notizen Hochzeit",
+      "caption": "Dieselben Notizen. Eine fertige Planungsmappe.",
       "rows": {
         "r1": {
-          "k": "WLAN",
-          "v": "Stadtpark-Gast · sonnenbalkon24"
+          "k": "Datum",
+          "v": "12.06.2027"
         },
         "r2": {
-          "k": "Check-in",
-          "v": "15:00–22:00"
+          "k": "Gäste",
+          "v": "ca. 80"
         },
         "r3": {
-          "k": "Check-out",
-          "v": "bis 11:00"
+          "k": "Budget",
+          "v": "25.000 €"
         },
         "r4": {
-          "k": "Schlüssel",
-          "v": "Schlüsselkasten rechts neben der Tür"
+          "k": "Location",
+          "v": "Gut Lindenhof, Potsdam"
         },
         "r5": {
-          "k": "Parken",
-          "v": "Seitenstraße, kostenlos"
+          "k": "Fotograf",
+          "v": "noch offen!"
         },
         "r6": {
-          "k": "Müll",
-          "v": "Tonnen im Hof"
+          "k": "Rückmeldung bis",
+          "v": "01.03."
         }
       }
     },
     "how": {
       "eyebrow": "So funktioniert's",
-      "title": "Drei Schritte. Kein Design-Wissen nötig.",
+      "title": "Drei Schritte. Ohne Planungserfahrung.",
       "s1": {
-        "title": "Übernehmen oder ausfüllen",
-        "text": "Laden Sie Ihre Hausinfo als PDF hoch, fügen Sie den Link zu Ihrem Inserat ein oder nutzen Sie das Formular: Anreise, WLAN, Parken, Hausregeln und was Gäste wissen sollten. Übernommene Werte sind zum Prüfen markiert."
+        "title": "Eingeben oder importieren",
+        "text": "Tragen Sie die Eckdaten ein: Art des Anlasses, Datum, Gäste, Budget, Location und die gewünschte Stimmung. Oder laden Sie Ihre Notizen oder ein Angebot der Location als PDF hoch; übernommene Werte sind zum Prüfen markiert."
       },
       "s2": {
-        "title": "Prüfen & live ansehen",
-        "text": "Fügen Sie Fotos und Ihre Lieblingsorte hinzu. Wir suchen in der Umgebung nach Einkauf, Restaurants, Nahverkehr, Apotheken und Sehenswertem, die KI schreibt Begrüßung und Umgebungstipps. Jede Änderung sehen Sie sofort in der Vorschau."
+        "title": "Planen und live mitsehen",
+        "text": "Mit einem Klick entwirft die KI Zeitplan, Ablauf des Tages, Budgetaufteilung und Anfragen an Dienstleister. Fügen Sie Ihre Gästeliste ein, suchen Sie rund um die Location und sehen Sie jede Änderung sofort in der Vorschau."
       },
       "s3": {
         "title": "Herunterladen",
-        "text": "Gefällt Ihnen das Ergebnis? Dann laden Sie eine druckfertige A4-PDF herunter, zum Auslegen in der Unterkunft oder zum Verschicken vor der Anreise."
+        "text": "Zufrieden? Laden Sie eine druckfertige A4-PDF herunter, für sich, die Familie, die Location oder das Team, das am Tag hilft."
       },
-      "cta": "Jetzt Gästemappe erstellen",
-      "micro": "Die erste Gästemappe ist kostenlos."
+      "cta": "Planungsmappe erstellen",
+      "micro": "Die erste Planungsmappe ist kostenlos."
     },
     "features": {
       "eyebrow": "Funktionen",
-      "title": "Alles, was eine gute Gästemappe braucht. Automatisch.",
+      "title": "Alles, was Ihr Plan braucht. Für Sie entworfen.",
       "read": {
-        "title": "Übernahme",
+        "title": "Import",
         "headline": "Starten Sie mit dem, was Sie schon haben.",
-        "text": "Laden Sie Ihre Hausinfo oder Ihren Begrüßungsbrief als PDF hoch, und das Formular füllt sich. Inserat-Links funktionieren bei vielen Seiten; Airbnb blockiert den automatischen Abruf, dort sind PDF oder Formular der verlässliche Weg. Übernommene Werte sind zum Prüfen markiert."
+        "text": "Laden Sie Notizen, ein Angebot der Location oder einen bestehenden Plan als PDF hoch, und das Formular füllt sich: Datum, Gäste, Budget, Location, wichtige Termine und Dienstleister. Bilder aus der PDF werden zu Fotos. Übernommene Werte sind zum Prüfen markiert."
       },
       "location": {
-        "title": "Umgebung mit Karte",
-        "headline": "Was in der Nähe ist, auf einer Seite.",
-        "text": "Geben Sie die Adresse ein. Wir finden Einkauf, Restaurants, Nahverkehr, Apotheken, Sehenswertes, Parks und Bars in der Nähe und zeigen sie auf einer übersichtlichen Karte in der Mappe. Auf Wunsch ohne genaue Adresse."
+        "title": "Location mit Karte",
+        "headline": "Was Ihre Gäste rund um die Location brauchen.",
+        "text": "Geben Sie die Adresse der Location ein. Wir finden Hotels für Gäste, Floristen, Bäckereien, Friseure und Kosmetik, Restaurants, Anreise und Parkplätze in der Nähe und zeigen sie auf einer Karte in der Mappe. Entfernen Sie, was nicht passt, und ergänzen Sie, was fehlt."
       },
-      "texts": {
-        "title": "Texte",
-        "headline": "Begrüßung und Umgebungstipps, für Sie formuliert.",
-        "text": "Die KI schreibt eine herzliche Begrüßung und Tipps für die Umgebung aus Ihren Angaben, den Orten in der Nähe und Ihren Lieblingsorten. Sie können jeden Satz anpassen oder neu schreiben lassen. Ihr WLAN-Passwort und Türcodes sieht die KI dabei nie."
+      "plan": {
+        "title": "Der Plan",
+        "headline": "Zeitplan, Budget und der Tag, in einem Zug entworfen.",
+        "text": "Aus Ihren Angaben schreibt die KI eine Checkliste bis zum Tag, einen Ablauf Stunde für Stunde mit Zuständigkeiten und eine Budgetaufteilung, die die Mappe als Ringdiagramm mit Beträgen zeigt. Jede Zeile lässt sich ändern, Erledigtes abhaken oder alles neu planen."
+      },
+      "guests": {
+        "title": "Gäste & Sitzplan",
+        "headline": "Antworten im Blick, Tische entworfen.",
+        "text": "Fügen Sie Ihre Gästeliste ein und halten Sie fest, wer kommt und was gegessen wird. Ein Sitzplan-Entwurf setzt Gruppen zusammen und lässt Absagen weg. Namen bleiben privat: Die KI sieht nur Zahlen und Gruppen."
+      },
+      "inquiries": {
+        "title": "Anfragen",
+        "headline": "Anfragen, fertig zum Abschicken.",
+        "text": "Für jeden Dienstleister, der noch fehlt, entwirft die KI eine E-Mail mit Datum, Gästezahl und Ihren Wünschen. Kopieren, anpassen oder mit der Mappe drucken."
       },
       "brand": {
         "title": "Design",
-        "headline": "Jede Mappe mit eigenem Design.",
-        "text": "Jede Gästemappe bekommt ein eigens erzeugtes Design: Farben, Schriften und Seitenaufbau. Passen Sie es nach Geschmack an, fügen Sie Ihr Logo hinzu und speichern Sie einen Hausstil für alle Ihre Unterkünfte."
-      },
-      "wifi": {
-        "title": "Das Wichtigste",
-        "headline": "Mit einem Scan im WLAN.",
-        "text": "Das WLAN bekommt einen QR-Code: Gäste halten die Handykamera darauf und sind verbunden. Check-in und Check-out, Parken und die Notrufnummer stehen gleich dabei."
-      },
-      "rules": {
-        "title": "Hausregeln & Tipps",
-        "headline": "Regeln und Tipps, die Gäste finden.",
-        "text": "Wählen Sie die üblichen Hausregeln oder schreiben Sie eigene, ergänzen Sie, was Gäste immer fragen, und bis zu 10 eigene Lieblingsorte, jeweils mit Ihrem persönlichen Tipp."
+        "headline": "Jede Mappe bekommt ihr eigenes Design.",
+        "text": "Farben, Schriften und Seitenaufbau werden für jede Mappe passend zur Stimmung erzeugt. Passen Sie alles nach Ihrem Geschmack an und fügen Sie Ihr Logo hinzu."
       },
       "demo": {
-        "pdf": "Hausinfo.pdf",
+        "pdf": "Angebot-Location.pdf",
         "missing": "Fehlt",
         "f1": {
-          "k": "Check-in",
-          "v": "15:00"
+          "k": "Datum",
+          "v": "12.06.2027"
         },
         "f2": {
-          "k": "Check-out",
-          "v": "11:00"
+          "k": "Gäste",
+          "v": "80"
         },
         "f3": {
-          "k": "WLAN",
-          "v": "Stadtpark-Gast"
+          "k": "Budget",
+          "v": "25.000 €"
         },
         "f4": {
-          "k": "Parken"
+          "k": "Fotograf"
         },
         "l1": {
-          "k": "Supermarkt",
-          "v": "220 m"
+          "k": "Hotel am Park",
+          "v": "650 m"
         },
         "l2": {
-          "k": "Bushaltestelle",
-          "v": "120 m"
+          "k": "Blumen Mira",
+          "v": "900 m"
         },
         "l3": {
-          "k": "Apotheke",
-          "v": "310 m"
+          "k": "Tortenatelier",
+          "v": "1,2 km"
         },
         "l4": {
-          "k": "Stadtpark",
-          "v": "700 m"
+          "k": "Bahnhof Potsdam",
+          "v": "2,1 km"
         },
-        "sampleText": "Herzlich willkommen in der Altbauwohnung am Stadtpark! Wir freuen uns, dass Sie Ihre Tage in München bei uns verbringen. Alles Wichtige für Ihre Ankunft finden Sie auf den nächsten Seiten.",
-        "r1": "Nichtraucher-Unterkunft",
-        "r2": "Nachtruhe ab 22 Uhr",
-        "r3": "Bitte Müll trennen"
+        "subject": "Hochzeitsreportage am 12. Juni 2027",
+        "sampleText": "Guten Tag, wir heiraten am 12. Juni 2027 auf Gut Lindenhof bei Potsdam, mit etwa 80 Gästen, und suchen eine Fotografin oder einen Fotografen im Reportagestil. Haben Sie an diesem Tag Zeit?"
+      }
+    },
+    "guestLink": {
+      "eyebrow": "In den Abos enthalten",
+      "title": "Gäste antworten online. Ihre Liste pflegt sich selbst.",
+      "lead": "Mit einem Abo bekommt jede Mappe auf Wunsch einen Gäste-Link. Teilen Sie ihn in der Einladung oder im Gruppenchat: Gäste sagen zu oder ab, mit wie vielen Personen und was sie essen.",
+      "p1": "Antworten landen in Ihrer Gästeliste, mit Begleitungen und Essenswünschen.",
+      "p2": "Auch nach dem Download: Die PDF ist abgeschlossen, die Gästeliste läuft weiter.",
+      "p3": "Gäste brauchen kein Konto. Den Link schalten Sie jederzeit ab; die Antworten bleiben.",
+      "p4": "Die Antworten sehen nur Sie. Namen von Gästen gehen nie an die KI.",
+      "note": "Auch eine einzelne Mappe hat die Gästeliste; die Antworten tragen Sie dort selbst ein.",
+      "toPricing": "Abos vergleichen",
+      "mockLabel": "Beispiel: die Rückmeldeseite, die Gäste sehen, und die Gästeliste, in der die Antwort landet",
+      "mockEvent": "Anna & Ben · 12.06.2027",
+      "listTitle": "Ihre Gästeliste",
+      "mockGuests": {
+        "g1": "Inge Weber +1",
+        "g2": "Jonas Hahn",
+        "g3": "Lena Brandt"
       }
     },
     "styles": {
       "eyebrow": "Designs",
       "title": "Finden Sie Ihren Stil.",
-      "lead": "Jede Gästemappe bekommt ihr eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihre Unterkunft zusammengestellt.",
-      "sampleNote": "Musterunterkunft mit Beispieldaten.",
+      "lead": "Jede Planungsmappe bekommt ein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihr Fest zusammengestellt.",
+      "sampleNote": "Musterhochzeit mit Beispieldaten.",
       "cta": "Mit diesem Design starten"
     },
     "compare": {
-      "title": "Wie entsteht Ihre Gästemappe heute?",
+      "title": "Wie planen Sie Ihr Fest heute?",
       "criterion": "Kriterium",
-      "diy": "Word / Canva",
-      "template": "Gekaufte Vorlage",
+      "diy": "Tabellen & Notizen",
+      "template": "Planer-Vorlage",
       "rows": {
         "time": {
           "label": "Zeitaufwand",
           "diy": "Hoch",
           "template": "Mittel",
-          "us": "Wenige Minuten"
+          "us": "Wenige Minuten für den Entwurf"
         },
         "cost": {
           "label": "Kosten",
           "diy": "Ihre Arbeitszeit",
           "template": "Vorlage plus Ihre Zeit",
-          "us": "Erste Mappe kostenlos, dann 30 € netto"
+          "us": "Erste Mappe gratis, dann 30 € netto"
+        },
+        "plan": {
+          "label": "Zeitplan & Ablauf",
+          "diy": "Selbst schreiben",
+          "template": "Leere Seiten ausfüllen",
+          "us": "Für Ihr Fest entworfen, änderbar"
+        },
+        "budget": {
+          "label": "Budgetaufteilung",
+          "diy": "Formeln selbst bauen",
+          "template": "Von Hand",
+          "us": "Aufgeteilt, mit Diagramm und Beträgen"
+        },
+        "seating": {
+          "label": "Sitzplan",
+          "diy": "Von Hand",
+          "template": "Leerer Tischplan",
+          "us": "Entwurf aus Ihrer Gästeliste"
+        },
+        "location": {
+          "label": "Orte rund um die Location",
+          "diy": "Selbst suchen",
+          "template": "Selbst suchen",
+          "us": "Gefunden und auf einer Karte"
+        },
+        "inquiries": {
+          "label": "Anfragen an Dienstleister",
+          "diy": "Jede selbst schreiben",
+          "template": "Jede selbst schreiben",
+          "us": "Pro Dienstleister entworfen"
         },
         "design": {
           "label": "Design",
           "diy": "Je nach Talent",
-          "template": "Dieselbe wie bei anderen Käufern",
-          "us": "Eigenes Design je Mappe"
-        },
-        "location": {
-          "label": "Karte mit Orten in der Nähe",
-          "diy": "Von Hand",
-          "template": "Von Hand",
-          "us": "Inklusive"
-        },
-        "texts": {
-          "label": "Begrüßung & Umgebungstipps",
-          "diy": "Selbst schreiben",
-          "template": "Selbst schreiben",
-          "us": "KI-generiert, editierbar"
-        },
-        "wifi": {
-          "label": "WLAN-QR-Code",
-          "diy": "Mit extra Tool",
-          "template": "Mit extra Tool",
-          "us": "Eingebaut"
-        },
-        "changes": {
-          "label": "Änderungen",
-          "diy": "Jederzeit, aber mühsam",
-          "template": "Jederzeit, aber mühsam",
-          "us": "Bis zum Download beliebig oft"
+          "template": "Wie bei allen anderen Käufern",
+          "us": "Eigenes Design pro Mappe"
         }
       }
     },
@@ -1170,39 +1266,43 @@
       "title": "Häufige Fragen",
       "items": {
         "pay": {
-          "q": "Muss ich vorher bezahlen?",
-          "a": "Nein. Ihre erste Gästemappe ist inklusive PDF-Download kostenlos. Danach erstellen Sie jede Mappe kostenlos und sehen sie vollständig in der Vorschau. Bezahlt wird erst beim Download."
+          "q": "Muss ich im Voraus bezahlen?",
+          "a": "Nein. Ihre erste Planungsmappe ist kostenlos, inklusive PDF-Download. Danach erstellen Sie jede Mappe kostenlos und sehen sie vollständig in der Vorschau. Bezahlt wird erst beim Download, oder über ein Abo."
         },
         "pdf": {
-          "q": "Was kann ich übernehmen?",
-          "a": "Jede PDF mit Informationen zu Ihrer Unterkunft: Hausinfo, Begrüßungsbrief oder Ihre Notizen. Bilder aus der PDF werden als Fotos übernommen. Sie können auch den Link zu Ihrem Inserat einfügen; manche Plattformen, darunter Airbnb, blockieren den automatischen Abruf, dort sind PDF oder Formular der verlässliche Weg. Oder Sie tragen einfach alles ins Formular ein."
+          "q": "Was kann ich importieren?",
+          "a": "Jede PDF zu Ihrem Fest: Ihre Notizen, ein Angebot der Location oder einen bestehenden Plan. Übernommen werden Datum, Gäste, Budget, Location, wichtige Termine und Dienstleister; Bilder aus der PDF kommen als Fotos dazu. Oder Sie tippen alles ins Formular."
         },
         "wrong": {
-          "q": "Was, wenn etwas falsch erkannt wird?",
-          "a": "Alle Felder sind editierbar. Übernommene Werte sind markiert, damit Sie sie schnell prüfen können."
+          "q": "Was, wenn etwas falsch gelesen wird?",
+          "a": "Alle Felder sind bearbeitbar. Übernommene Werte sind markiert, damit Sie sie schnell prüfen können. Das gilt auch für den Plan: Jede Zeile von Zeitplan, Ablauf, Budget und Anfragen lässt sich ändern."
         },
-        "secrets": {
-          "q": "Sieht die KI mein WLAN-Passwort und meine Türcodes?",
-          "a": "Nicht beim Schreiben Ihrer Texte. WLAN-Passwort, Anreise- und Abreisehinweise (dort stehen meist Tür- und Schlüsselkasten-Codes) und die Notrufnummer werden weggelassen, bevor Begrüßung und Umgebungstipps geschrieben werden; gedruckt werden sie genau so, wie Sie sie eingeben. Wenn Sie eine PDF oder ein Inserat übernehmen, liest die KI dessen Text einmal, um das Formular zu füllen; E-Mail-Adressen und Telefonnummern werden vorher entfernt. Wenn Sie das nicht möchten, tragen Sie diese Angaben direkt ins Formular ein."
+        "names": {
+          "q": "Sieht die KI die Namen meiner Gäste?",
+          "a": "Nein. Namen, die Sie in die Gästeliste tippen oder einfügen, werden nie an die KI gesendet; für den Plan bekommt sie nur Zahlen, Gruppen und Essenswünsche. Wenn Sie eine PDF importieren, liest die KI deren Text einmal, um das Formular zu füllen, nachdem E-Mail-Adressen und Telefonnummern entfernt wurden. Lassen Sie Gästelisten daher besser aus der PDF heraus, die Sie importieren."
+        },
+        "guestLink": {
+          "q": "Wie funktioniert der Gäste-Link?",
+          "a": "Er ist Teil der Abos (Starter, Pro, Ultra). Im Schritt zu den Gästen erstellen Sie einen Link pro Fest und teilen ihn. Gäste öffnen ihn ohne Konto, sagen zu oder ab, mit wie vielen Personen und was sie essen, und die Antwort landet in Ihrer Gästeliste, auch nachdem die PDF heruntergeladen wurde. Sie können den Link jederzeit abschalten. Bei einer einzelnen Mappe pflegen Sie die Gästeliste selbst."
         },
         "edit": {
-          "q": "Kann ich die Gästemappe nach dem Kauf noch ändern?",
-          "a": "Bis zum Download können Sie Ihre Mappe beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist sie abgeschlossen und nicht mehr änderbar. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an, etwa für die nächste Saison (sie zählt als neue Gästemappe)."
+          "q": "Kann ich die Mappe nach dem Kauf noch ändern?",
+          "a": "Bis zum Download können Sie Ihre Mappe beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist sie abgeschlossen und kann nicht mehr geändert werden; die Gästeliste bleibt offen. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an, etwa für eine zweite Fassung (zählt als neue Mappe)."
         },
-        "address": {
-          "q": "Muss die genaue Adresse in der Mappe stehen?",
-          "a": "Nein. Die Adresse wird genutzt, um Orte in der Nähe zu finden. Sie können sie ausblenden; die Mappe zeigt dann nur den Ort und einen ungefähren Bereich auf der Karte."
+        "seating": {
+          "q": "Wie entsteht der Sitzplan?",
+          "a": "Aus Ihrer Gästeliste, ohne KI: Wer zugesagt oder noch nicht geantwortet hat, bekommt einen Platz, Gruppen sitzen zusammen, wer abgesagt hat, bekommt keinen. Die Plätze pro Tisch legen Sie fest (ohne Angabe 8). Es ist ein erster Entwurf zum Ausdrucken und Anpassen; ohne Gästeliste plant er Tische für die erwartete Gästezahl."
         },
         "languages": {
           "q": "In welchen Sprachen kann ich die Mappe erstellen?",
-          "a": "Deutsch, Englisch und Spanisch. Die Sprache der Mappe kann von der Sprache der Oberfläche abweichen. Für Gäste aus mehreren Ländern legen Sie je Sprache eine Kopie an (jede zählt als eigene Gästemappe)."
+          "a": "Deutsch, Englisch und Spanisch. Die Sprache der Mappe kann von der Sprache der Oberfläche abweichen. Für Familien aus mehreren Ländern legen Sie pro Sprache eine Kopie an (jede zählt als eigene Mappe)."
         },
         "print": {
-          "q": "Kann ich die Mappe drucken oder an Gäste schicken?",
-          "a": "Beides. Sie erhalten eine druckfertige A4-PDF: zum Ausdrucken für die Unterkunft oder zum Verschicken vor der Anreise."
+          "q": "Kann ich die Mappe drucken oder teilen?",
+          "a": "Beides. Sie erhalten eine druckfertige A4-PDF: Drucken Sie sie für die Location und Ihre Helfer aus, oder schicken Sie die Datei an alle Beteiligten."
         },
         "storage": {
-          "q": "Wie lange werden meine Gästemappen gespeichert?",
+          "q": "Wie lange werden meine Planungsmappen gespeichert?",
           "a": "Abonnenten: dauerhaft. Endet das Abo, werden Mappen und Dateien einen Monat später gelöscht, vorher erinnern wir Sie per E-Mail. Einzelkäufer: Nach 6 Monaten ohne Anmeldung erinnern wir Sie per E-Mail, einen Monat später wird das Konto gelöscht, sofern Sie sich nicht anmelden."
         },
         "cancel": {
@@ -1216,30 +1316,30 @@
       }
     },
     "final": {
-      "title": "Ihre Gäste verdienen einen besseren Empfang.",
-      "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie Ihre Gästemappe.",
-      "cta": "Jetzt Gästemappe erstellen",
-      "micro": "Keine Kreditkarte nötig · Erste Gästemappe inkl. PDF kostenlos"
+      "title": "Ihr Fest verdient einen Plan, dem alle folgen können.",
+      "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie Ihre Planungsmappe.",
+      "cta": "Planungsmappe erstellen",
+      "micro": "Keine Kreditkarte nötig · Erste Planungsmappe inkl. PDF gratis"
     }
   },
   "showcase": {
     "gallery": { "name": "Galerie", "text": "Ruhig und hell: viel Weißraum, feine Typografie und Fotos im Mittelpunkt. Mit ganzseitigen Bildseiten getaktet." },
-    "slate": { "name": "Schiefer", "text": "Klar strukturiert: deutliche Spalten, kräftige Linien und schmale Schrift. Passt zu Stadtwohnungen und modernen Lofts." },
+    "slate": { "name": "Schiefer", "text": "Klar strukturiert: deutliche Spalten, kräftige Linien und schmale Schrift. Passt zu Stadt-Locations und Firmenfeiern." },
     "editorial": { "name": "Editorial", "text": "Magazin-Anmutung: Zitate, große Ziffern und asymmetrisches Bildspiel mit bewusstem Rhythmus." },
-    "heritage": { "name": "Heritage", "text": "Für Landhäuser, Fincas und Altbauten: Display-Serifen, feine Rahmen und wohldosierter Schmuck." },
+    "heritage": { "name": "Heritage", "text": "Für Gutshöfe, Scheunen und Schlösser: Display-Serifen, feine Rahmen und wohldosierter Schmuck." },
     "nocturne": { "name": "Nocturne", "text": "Dunkle Seiten, ein warmer Akzent und große Fotografie. Filmisch, mit Kapitelseiten." },
     "graphic": { "name": "Grafisch", "text": "Kräftig und direkt: große Versalien, dicke Linien, versetzte Bilder und ein gesetztes Titelblatt." }
   },
   "examples": {
-    "title": "Beispiel-Gästemappen",
-    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihre Gästemappe bekommt ein eigens zusammengestelltes Design.",
-    "sampleNote": "Alle Beispiele zeigen eine Musterunterkunft mit erfundenen Beispieldaten.",
+    "title": "Beispiel-Planungsmappen",
+    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihre Planungsmappe bekommt ein eigens zusammengestelltes Design.",
+    "sampleNote": "Alle Beispiele zeigen eine Musterhochzeit mit erfundenen Beispieldaten.",
     "cta": "Mit diesem Design starten"
   },
   "support": {
     "title": "Support",
     "subtitle": "Fragen, Probleme oder Feedback? Schreiben Sie uns. Wir antworten per E-Mail.",
-    "metaDescription": "Kontakt zum Support von %brand%: Fragen zu Gästemappen, Abrechnung und Technik.",
+    "metaDescription": "Kontakt zum Support von %brand%: Fragen zu Planungsmappen, Abrechnung und Technik.",
     "name": "Name",
     "email": "E-Mail",
     "topic": "Thema",
@@ -1261,7 +1361,7 @@
   },
   "footer": {
     "support": "Support & Kontakt",
-    "tagline": "Gästemappen für Ferienunterkünfte, fertig in Minuten.",
+    "tagline": "Planungsmappen für Hochzeiten und Feste, fertig in Minuten.",
     "product": "Produkt",
     "features": "Funktionen",
     "legal": "Rechtliches",
@@ -1275,5 +1375,29 @@
     "privacy": { "title": "Datenschutz" },
     "terms": { "title": "AGB" },
     "withdrawal": { "title": "Widerrufsbelehrung" }
+  },
+  "rsvp": {
+    "metaTitle": "Ihre Rückmeldung",
+    "untitled": "Sie sind eingeladen",
+    "question": "Kommen Sie?",
+    "yes": "Ja, ich komme",
+    "no": "Leider kann ich nicht",
+    "name": "Ihr Name",
+    "email": "E-Mail (optional)",
+    "emailHint": "Nötig, wenn Sie Ihre Antwort später ändern möchten.",
+    "plusOnes": "Wie viele Personen bringen Sie mit?",
+    "dietary": "Gibt es etwas, das Sie nicht essen?",
+    "dietaryPlaceholder": "z. B. vegetarisch, keine Nüsse",
+    "note": "Eine Nachricht an die Gastgeber (optional)",
+    "send": "Antwort senden",
+    "thanksYes": "Vielen Dank! Die Gastgeber freuen sich auf Sie.",
+    "thanksNo": "Vielen Dank für Ihre Rückmeldung.",
+    "change": "Anders entschieden? Antworten Sie erneut mit derselben E-Mail-Adresse.",
+    "privacy": "Ihre Antwort landet in der Gästeliste der Gastgeber und dient der Planung dieser Feier.",
+    "error": "Ihre Antwort konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "rateLimited": "Zu viele Antworten von hier in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "missingTitle": "Dieser Link ist nicht aktiv",
+    "missingText": "Vielleicht haben die Gastgeber ihn ausgeschaltet. Bitten Sie sie um einen neuen Link.",
+    "privacyLink": "Datenschutzerklärung"
   }
 }

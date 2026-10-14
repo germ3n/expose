@@ -4,8 +4,8 @@ import { Section, SectionHead } from "./Section";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-const ROWS = ["time", "cost", "design", "location", "texts", "wifi", "changes"] as const;
-/** The usual ways to a welcome book: do it yourself in Word / Canva, or fill in a bought template. */
+const ROWS = ["time", "cost", "plan", "budget", "seating", "location", "inquiries", "design"] as const;
+/** The usual ways to plan an event on paper: spreadsheets and notes, or a bought planner template. */
 const OTHERS = ["diy", "template"] as const;
 
 // Phone view only: each alternative's wording reduced to a symbol. "no" = you do it by hand,
@@ -14,11 +14,12 @@ type Rating = "yes" | "partly" | "no";
 const RATINGS: Record<(typeof ROWS)[number], Record<(typeof OTHERS)[number], Rating>> = {
   time: { diy: "no", template: "partly" },
   cost: { diy: "partly", template: "partly" },
-  design: { diy: "partly", template: "partly" },
+  plan: { diy: "no", template: "partly" },
+  budget: { diy: "partly", template: "partly" },
+  seating: { diy: "no", template: "partly" },
   location: { diy: "no", template: "no" },
-  texts: { diy: "no", template: "no" },
-  wifi: { diy: "partly", template: "partly" },
-  changes: { diy: "partly", template: "partly" },
+  inquiries: { diy: "no", template: "no" },
+  design: { diy: "partly", template: "partly" },
 };
 const RATING_ICON = { yes: Check, partly: Minus, no: X } as const;
 

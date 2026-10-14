@@ -1,4 +1,4 @@
-"""Generated brochure designs (v2).
+"""Generated packet designs (v2).
 
 Every exposé gets its own parametric design (`DesignSpec`), never a pick from a preset list:
 
@@ -146,8 +146,9 @@ def build_brief(expose: Any, *, brand_color: str | None = None, photo_count: int
     d = expose.data or {}
     addr = d.get("address") or {}
     return {
-        "property_type": d.get("property_type"),
+        "event_type": d.get("event_type"),
         "guests": d.get("guests"),
+        "vibe": d.get("vibe"),
         "city": addr.get("city"),
         "language": expose.language,
         "brand_color": brand_color,
@@ -157,26 +158,33 @@ def build_brief(expose: Any, *, brand_color: str | None = None, photo_count: int
     }
 
 
+_ELEGANT = re.compile(r"elegan|classic|formal|black.?tie|gold|candle|vintage|romant|klassisch|festlich", re.I)
+_NATURE = re.compile(r"garden|rustic|boho|forest|barn|meadow|green|sage|garten|wald|scheune|jard", re.I)
+_BOLD = re.compile(r"modern|bold|colou?rful|neon|disco|pop art|bunt|retro", re.I)
+
+
 def style_weights(brief: dict) -> dict[str, float]:
-    """How well each style family suits the rental (a prior; the seed still decides)."""
+    """How well each style family suits the event (a prior; the seed still decides)."""
     w = {k: 1.0 for k in STYLES}
 
     def add(**kv: float) -> None:
         for k, v in kv.items():
             w[k] += v
 
-    pt = str(brief.get("property_type") or "")
-    if pt == "cabin":
-        add(botanic=3, heritage=2, editorial=1)
-    elif pt == "villa":
-        add(coastal=2.5, nocturne=2, gallery=1.5, editorial=1.5)
-    elif pt == "house":
-        add(heritage=1.5, botanic=1.5, coastal=1.5, editorial=1)
-    elif pt in ("apartment", "room"):
-        add(soft=1.5, swiss=1.5, loft=1.5, gallery=1.5, graphic=1)
-    guests = brief.get("guests")
-    if isinstance(guests, int) and guests >= 8:
-        add(coastal=1, soft=1, graphic=1)  # groups and families: friendly rather than formal
+    et = str(brief.get("event_type") or "")
+    if et in ("wedding", "anniversary"):
+        add(editorial=2.5, heritage=2, botanic=2, nocturne=1.5, gallery=1)
+    elif et in ("corporate", "conference"):
+        add(swiss=3, slate=3, graphic=1)
+    elif et in ("birthday", "party"):
+        add(graphic=2.5, soft=2, loft=1.5, coastal=1)
+    vibe = str(brief.get("vibe") or "")
+    if _ELEGANT.search(vibe):
+        add(nocturne=2, heritage=1.5, editorial=1)
+    if _NATURE.search(vibe):
+        add(botanic=3, coastal=1)
+    if _BOLD.search(vibe):
+        add(graphic=2, loft=1.5)
     hint = str(brief.get("style_hint") or "")
     if hint == "minimal":
         add(gallery=2, swiss=2)

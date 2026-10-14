@@ -4,18 +4,18 @@ from string import Template
 
 from app.config import get_settings
 
-# welcome book: the welcome message gets the rental's photos (welcome_photos explains how to use them)
-PROMPT_VERSIONS = {"system": "v1", "welcome": "v1", "welcome_photos": "v1", "location": "v2", "contact": "v2",
-                   "extract": "v1", "extract_web": "v1", "design": "v1"}
+# event packet: the introduction gets the organiser's photos (welcome_photos explains how to use them)
+PROMPT_VERSIONS = {"system": "v1", "welcome": "v1", "welcome_photos": "v1", "location": "v1", "contact": "v1",
+                   "extract": "v1", "design": "v1", "plan_system": "v1", "plan": "v1"}
 LANGUAGE_NAMES = {"de": "German", "en": "English", "es": "Spanish"}
 _ENGLISH = {
-    "GB": "British English (UK spelling and vocabulary: colour, flat, lift, rubbish, metres, holiday)",
-    "US": "American English (US spelling and vocabulary: color, apartment, elevator, trash, feet and miles, vacation)",
+    "GB": "British English (UK spelling and vocabulary: colour, organise, programme, metres, cheque)",
+    "US": "American English (US spelling and vocabulary: color, organize, program, feet and miles, check)",
 }
 
 
 def language_name(lang: str, variant: str | None = None) -> str:
-    """Language name for the prompts; English is British or American depending on the rental's country."""
+    """Language name for the prompts; English is British or American depending on the venue's country."""
     if lang == "en":
         return _ENGLISH.get(variant or "GB", _ENGLISH["GB"])
     return LANGUAGE_NAMES[lang]

@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SelectField, type SelectOption } from "@/components/common/SelectField";
 import { EMPTY_FILTERS, activeFilterCount, type ExposeFilters, type SortKey } from "@/lib/dashboard/filter";
-import { optionLabel, PROPERTY_TYPES } from "@/lib/expose/strings";
+import { optionLabel } from "@/lib/expose/strings";
+import { EVENT_TYPES } from "@/lib/types";
 import { useExposeStrings } from "@/lib/use-expose-strings";
 import type { ExposeStatus, RegionCode } from "@/lib/types";
 
@@ -22,13 +23,13 @@ export function DashboardFilters({
   onChange,
   cities,
   regions,
-  propertyTypes,
+  eventTypes,
 }: {
   value: ExposeFilters;
   onChange: (next: ExposeFilters) => void;
   cities: string[];
   regions: RegionCode[];
-  propertyTypes: string[];
+  eventTypes: string[];
 }) {
   const t = useTranslations("dashboard.filters");
   const ts = useTranslations("status");
@@ -40,8 +41,8 @@ export function DashboardFilters({
 
   const all = (label: string): SelectOption => ({ value: ALL, label });
   const pick = (v: string) => (v === ALL ? "" : v);
-  const types = PROPERTY_TYPES.filter((p) => propertyTypes.includes(p)).concat(
-    propertyTypes.filter((p) => !(PROPERTY_TYPES as readonly string[]).includes(p)) as never[],
+  const types = EVENT_TYPES.filter((p) => eventTypes.includes(p)).concat(
+    eventTypes.filter((p) => !(EVENT_TYPES as readonly string[]).includes(p)) as never[],
   );
 
   return (
@@ -96,12 +97,12 @@ export function DashboardFilters({
               options={[all(t("allStatuses")), ...STATUSES.map((s) => ({ value: s, label: ts(s) }))]}
             />
           </Field>
-          <Field id="dash-type" label={t("propertyType")}>
+          <Field id="dash-type" label={t("eventType")}>
             <SelectField
               id="dash-type"
-              value={value.propertyType || ALL}
-              onChange={(v) => set("propertyType", pick(v))}
-              options={[all(t("allTypes")), ...types.map((p) => ({ value: p, label: optionLabel(tx, "propertyTypes", p) }))]}
+              value={value.eventType || ALL}
+              onChange={(v) => set("eventType", pick(v))}
+              options={[all(t("allTypes")), ...types.map((p) => ({ value: p, label: optionLabel(tx, "eventTypes", p) }))]}
             />
           </Field>
           <Field id="dash-city" label={t("city")}>

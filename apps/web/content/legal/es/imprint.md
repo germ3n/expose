@@ -32,6 +32,7 @@ Número de identificación a efectos del IVA conforme al § 27a UStG: [DE…]
 
 [NOMBRE APELLIDOS]
 [DIRECCIÓN COMO ARRIBA]
+<!-- Solo necesario con contenidos periodístico-editoriales (p. ej. páginas de guías o blog). Actualmente el sitio no tiene ninguno; comprobar si puede suprimirse esta sección. -->
 
 ## Resolución de litigios en materia de consumo
 
@@ -41,6 +42,6 @@ No estamos dispuestos ni obligados a participar en procedimientos de resolución
 
 Somos responsables de nuestros propios contenidos en estas páginas conforme a las leyes generales. Nuestras páginas contienen enlaces a sitios web de terceros sobre cuyo contenido no tenemos influencia; el responsable es el proveedor correspondiente. Retiramos dichos enlaces sin demora en cuanto tenemos conocimiento de una infracción.
 
-## Libros de bienvenida de ejemplo
+## Dosieres de planificación de ejemplo
 
-Los libros de bienvenida de ejemplo que se muestran en este sitio web sirven de ilustración. Los alojamientos, anfitriones, datos de contacto, datos de wifi y códigos de acceso mostrados son [ficticios / se muestran con el consentimiento de sus titulares]. Los derechos sobre las fotos mostradas corresponden a [ORIGEN DE LAS FOTOS, p. ej. fotos propias / licenciante].
+Los dosieres de planificación de ejemplo que se muestran en este sitio web sirven de ilustración. Los eventos, anfitriones, invitados, planos de mesas, proveedores, lugares, presupuestos y datos de contacto mostrados son [ficticios / se muestran con el consentimiento de sus titulares]. Cualquier parecido con personas reales no es intencionado. Los derechos sobre las fotos mostradas corresponden a [ORIGEN DE LAS FOTOS, p. ej. fotos propias / licenciante].

@@ -68,7 +68,7 @@ def test_other_users_cannot_access_expose(client, user):
 def test_manual_fields_win_over_pdf_extraction(client, user):
     e = create_expose(client)
     eid = e["id"]
-    assert client.patch(f"/api/exposes/{eid}", json={"data": {"title": "My manual title", "guests": 2}}).status_code == 200
+    assert client.patch(f"/api/exposes/{eid}", json={"data": {"title": "My manual title", "guests": 120}}).status_code == 200
 
     r = client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("sheet.pdf", make_pdf(), "application/pdf")})
     assert r.status_code == 200, r.text
@@ -77,22 +77,23 @@ def test_manual_fields_win_over_pdf_extraction(client, user):
 
     got = client.get(f"/api/exposes/{eid}").json()
     assert got["data"]["title"] == "My manual title" and got["field_sources"]["title"] == "manual"
-    assert got["data"]["guests"] == 2 and got["field_sources"]["guests"] == "manual"
-    assert got["field_sources"]["checkin_from"] == "pdf" and got["data"]["checkin_from"] == "15:00"
-    assert got["field_sources"]["address.city"] == "pdf" and got["data"]["address"]["city"] == "Berlin"
-    assert got["data"]["wifi_password"] == "harbour2024" and got["data"]["rules"][0] == "No smoking inside"
-    assert got["data"]["favourites"] == [{"name": "Café Mira", "category": "cafe", "note": "Best breakfast in the street"}]
-    assert got["field_sources"]["property_type"] == "ai"  # model marked as inferred
+    assert got["data"]["guests"] == 120 and got["field_sources"]["guests"] == "manual"
+    assert got["field_sources"]["date"] == "pdf" and got["data"]["date"] == "2027-06-12"
+    assert got["field_sources"]["address.city"] == "pdf" and got["data"]["address"]["city"] == "Potsdam"
+    assert got["data"]["budget"] == 25000 and got["data"]["key_dates"][0]["label"] == "RSVP deadline"
+    assert got["data"]["vendors"] == [{"category": "photo", "name": "", "note": "Documentary style, no posed group shots",
+                                       "booked": False}]
+    assert got["field_sources"]["event_type"] == "ai"  # model marked as inferred
     assert got["title"] == "My manual title"
 
     # editing an extracted field makes it manual; a second extraction does not touch it
-    client.patch(f"/api/exposes/{eid}", json={"data": {"checkin_from": "16:00", "address": {"city": "Hamburg"}}})
+    client.patch(f"/api/exposes/{eid}", json={"data": {"date": "2027-07-01", "address": {"city": "Hamburg"}}})
     r = client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("sheet.pdf", make_pdf(), "application/pdf")})
     assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
     got = client.get(f"/api/exposes/{eid}").json()
-    assert got["data"]["checkin_from"] == "16:00" and got["field_sources"]["checkin_from"] == "manual"
+    assert got["data"]["date"] == "2027-07-01" and got["field_sources"]["date"] == "manual"
     assert got["data"]["address"]["city"] == "Hamburg" and got["field_sources"]["address.city"] == "manual"
-    assert got["data"]["address"]["street"] == "Harbour Street"  # untouched pdf field stays
+    assert got["data"]["address"]["street"] == "Lindenweg"  # untouched pdf field stays
 
 
 def test_pdf_upload_rejects_non_pdf(client, user):
@@ -115,7 +116,7 @@ def test_location_limit_is_two_per_expose(client, user):
 
     got = client.get(f"/api/exposes/{eid}").json()
     keys = [c["key"] for c in got["location"]["categories"]]
-    assert keys == ["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
+    assert keys == ["lodging", "florists", "bakeries", "beauty", "restaurants", "transit", "parking"]
     items = got["location"]["categories"][0]["items"]
     assert 1 <= len(items) <= 3 and items == sorted(items, key=lambda i: i["distance_m"])
     # the allowance is per expose
@@ -153,8 +154,8 @@ def test_texts_generation_languages_and_manual_protection(client, user):
     r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "location"})
     assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
     texts = client.get(f"/api/exposes/{eid}").json()["texts"]
-    assert "Altbauwohnung am Kanal" in texts["welcome"] and "Cerca encontrará" in texts["location"]
-    assert "Café Mira" in texts["location"]  # the host's favourites go into the neighbourhood guide
+    assert "Anna & Ben's wedding" in texts["welcome"] and "Alrededor del lugar" in texts["location"]
+    assert "Hotel am Park" in texts["location"]  # the places found around the venue
     # manual edit is protected
     client.patch(f"/api/exposes/{eid}", json={"texts": {"welcome": "Mein eigener Text"}})
     r = client.post(f"/api/exposes/{eid}/texts/generate", json={"kind": "welcome"})
@@ -171,7 +172,7 @@ def test_prompts_forbid_invented_facts():
 
     system = (Path(__file__).resolve().parent.parent / "prompts" / f"system.{PROMPT_VERSIONS['system']}.md").read_text()
     assert "Do not invent" in system and "ONLY the facts" in system
-    assert "Never repeat the Wi-Fi password" in system
+    assert "Never invent" in (Path(__file__).resolve().parent.parent / "prompts" / "plan_system.v1.md").read_text()
 
 
 def test_files_order_cover_and_delete(client, user):
@@ -238,14 +239,14 @@ def test_partial_style_patch_merges_into_stored_style(client, user):
 
 def test_list_summary_has_filterable_fields(client, user):
     e = create_expose(client, DE_FULL)
-    client.patch(f"/api/exposes/{e['id']}", json={"data": {"property_type": "house", "address": {"city": "Leipzig"}}})
+    client.patch(f"/api/exposes/{e['id']}", json={"data": {"event_type": "birthday", "address": {"city": "Leipzig"}}})
     create_expose(client)  # an empty draft
     rows = {r["id"]: r for r in client.get("/api/exposes").json()}
     row = rows[e["id"]]
-    assert (row["property_type"], row["guests"], row["city"]) == ("house", 4, "Leipzig")
+    assert (row["event_type"], row["guests"], row["city"], row["date"]) == ("birthday", 80, "Leipzig", "2027-06-12")
     assert row["created_at"] and row["created_at"] <= row["updated_at"]
     empty = next(r for r in rows.values() if r["id"] != e["id"])
-    assert empty["city"] is None and empty["property_type"] is None
+    assert empty["city"] is None and empty["event_type"] is None
 
 
 def _pdf_with_pictures() -> bytes:
@@ -262,7 +263,7 @@ def _pdf_with_pictures() -> bytes:
 
     doc = fitz.open()
     page = doc.new_page()
-    page.insert_text((72, 72), "Hausbuch: Altbauwohnung in Berlin fuer 4 Gaeste, Check-in ab 15 Uhr, Check-out bis 11 Uhr")
+    page.insert_text((72, 72), "Hochzeit Anna und Ben, 12. Juni 2027 bei Potsdam, etwa 80 Gaeste, Budget 25.000 EUR")
     photo = jpeg((800, 600), "red")
     page.insert_image(fitz.Rect(72, 100, 272, 250), stream=photo)
     page.insert_image(fitz.Rect(300, 100, 500, 250), stream=photo)

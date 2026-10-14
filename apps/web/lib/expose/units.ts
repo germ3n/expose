@@ -25,10 +25,10 @@ export function normalizeCountry(value: string | null | undefined): string {
 }
 
 export type EnglishVariant = "GB" | "US";
-/** What the number / date formatters key on (a rental's country, not the account's region). */
+/** What the number / date formatters key on (the venue's country, not the account's region). */
 export type FormatRegion = "DE" | "ES" | "GB" | "US" | "AU" | "CH";
 
-/** British or American English: the rental's country decides, then the account's region (US), else British. */
+/** British or American English: the venue's country decides, then the account's region (US), else British. */
 export function englishVariantOf(data: Pick<ExposeData, "address">, accountRegion?: string): EnglishVariant {
   const c = normalizeCountry(data.address?.country);
   if (c === "US") return "US";
@@ -36,7 +36,7 @@ export function englishVariantOf(data: Pick<ExposeData, "address">, accountRegio
   return accountRegion === "US" ? "US" : "GB";
 }
 
-/** Region for number / date formatting: the rental's country where the formatters know it, else the account's. */
+/** Region for number / date formatting: the venue's country where the formatters know it, else the account's. */
 export function formatRegionOf(data: Pick<ExposeData, "address">, accountRegion: string): FormatRegion {
   const c = normalizeCountry(data.address?.country);
   if (["DE", "ES", "GB", "US", "CH"].includes(c)) return c as FormatRegion;

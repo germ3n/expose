@@ -1,4 +1,4 @@
-import type { Expose, ExposeFile, LocationResult, Profile, Style } from "../types";
+import type { Expose, ExposeFile, Guest, LocationResult, Profile, Style } from "../types";
 import { DEFAULT_PALETTE, PALETTE_PRESETS } from "../expose/palette";
 import { computeMissing } from "../expose/fields";
 import { regionConfigFor } from "./regions";
@@ -27,41 +27,29 @@ export function demoFiles(): ExposeFile[] {
 }
 
 export const DEMO_LOCATION: LocationResult = {
-  lat: 48.1351,
-  lng: 11.582,
+  lat: 52.3906,
+  lng: 13.0645,
   categories: [
-    {
-      key: "groceries",
-      items: [
-        { name: "Supermarkt Mitte", distance_m: 220, lat: 48.1366, lng: 11.5846 },
-        { name: "Bäckerei Sonnenschein", distance_m: 140, lat: 48.1338, lng: 11.5791 },
-      ],
-    },
-    { key: "food", items: [{ name: "Café Lindenhof", distance_m: 180, lat: 48.1347, lng: 11.5838 }, { name: "Trattoria Roma", distance_m: 350, lat: 48.1359, lng: 11.5869 }] },
-    {
-      key: "transit",
-      items: [
-        { name: "U-Bahn Hauptplatz", distance_m: 450, lat: 48.1389, lng: 11.5801 },
-        { name: "Bushaltestelle Mitte", distance_m: 120, lat: 48.1356, lng: 11.5833 },
-      ],
-    },
-    { key: "health", items: [{ name: "Apotheke Mitte", distance_m: 310, lat: 48.1372, lng: 11.5788 }, { name: "Klinikum Zentrum", distance_m: 1200, lat: 48.1301, lng: 11.5899 }] },
-    { key: "sights", items: [{ name: "Altes Rathaus", distance_m: 640, lat: 48.1311, lng: 11.5868 }] },
-    { key: "nature", items: [{ name: "Stadtpark", distance_m: 700, lat: 48.1398, lng: 11.5872 }] },
-    { key: "nightlife", items: [{ name: "Laternen-Bar", distance_m: 520, lat: 48.1325, lng: 11.5776 }] },
+    { key: "lodging", items: [{ name: "Hotel am Park", distance_m: 650, lat: 52.3941, lng: 13.0612 }, { name: "Landhaus Linde", distance_m: 1400, lat: 52.3851, lng: 13.0721 }] },
+    { key: "florists", items: [{ name: "Blumen Mira", distance_m: 900, lat: 52.3928, lng: 13.0702 }] },
+    { key: "bakeries", items: [{ name: "Tortenatelier", distance_m: 1200, lat: 52.3866, lng: 13.0583 }] },
+    { key: "beauty", items: [{ name: "Salon Belle", distance_m: 800, lat: 52.3889, lng: 13.0688 }] },
+    { key: "restaurants", items: [{ name: "Trattoria Roma", distance_m: 450, lat: 52.3915, lng: 13.0661 }] },
+    { key: "transit", items: [{ name: "Bahnhof Potsdam", distance_m: 2100, lat: 52.3912, lng: 13.0669 }, { name: "Taxistand Markt", distance_m: 700, lat: 52.3899, lng: 13.0633 }] },
+    { key: "parking", items: [{ name: "Parkplatz Lindenweg", distance_m: 150, lat: 52.3902, lng: 13.0651 }] },
   ],
 };
 
 export const DEMO_TEXT_WELCOME =
-  "Herzlich willkommen in der Altbauwohnung am Stadtpark! Wir freuen uns, dass Sie Ihre Tage in München bei uns verbringen.\n\nDie Wohnung liegt im dritten Stock eines ruhigen Altbaus, mit hohen Decken, einem sonnigen Balkon und einer voll ausgestatteten Küche. Alles Wichtige für Ihre Ankunft, das WLAN und die Hausregeln finden Sie auf den nächsten Seiten.\n\nWir wünschen Ihnen eine schöne Zeit.";
+  "Willkommen zur Planung der Hochzeit von Anna und Ben am Samstag, dem 12. Juni 2027, auf Gut Lindenhof bei Potsdam. Gewünscht ist ein entspanntes Gartenfest in Salbeigrün und Creme, mit langen Tafeln, vielen Kerzen und Musik bis spät in die Nacht.\n\nIn dieser Mappe finden Sie den Zeitplan bis zum großen Tag, die Aufteilung des Budgets, den Ablauf des Tages, Anfragen an die Dienstleister, die noch fehlen, und einen ersten Sitzplan.";
 export const DEMO_TEXT_LOCATION =
-  "Für den ersten Einkauf liegt der Supermarkt Mitte nur 220 m entfernt, die Bäckerei Sonnenschein öffnet direkt an der Ecke. Die Apotheke Mitte erreichen Sie in fünf Gehminuten, die U-Bahn am Hauptplatz in etwa 450 m.\n\nUnser Lieblingsfrühstück gibt es im Café Lindenhof. Abends lohnt der Spaziergang zum Alten Rathaus und durch den Stadtpark, und wer danach noch ausgehen möchte, ist in der Laternen-Bar richtig.";
+  "Gut Lindenhof liegt am Rand von Potsdam. Für Gäste, die übernachten, ist das Hotel am Park nur 650 m entfernt, das Landhaus Linde etwa 1,4 km. Direkt am Gut gibt es einen Parkplatz, ein Taxistand ist rund 700 m entfernt, der Bahnhof Potsdam etwa 2 km.\n\nFür die Vorbereitungen sind Blumen Mira, das Tortenatelier und der Salon Belle in der Nähe.";
 
 export const DEMO_BRAND: Partial<Profile> = {
   company: null,
-  name: "Alex & Sam",
-  phone: "+49 89 000000",
-  email_public: "hallo@staydraft.app",
+  name: "Anna Weber",
+  phone: "+49 30 000000",
+  email_public: "anna@example.com",
   website: null,
   address: null,
   logo_url: null,
@@ -86,31 +74,92 @@ export function styleDefaults(layout: Style["layout"]): Style {
   return { layout, palette: PALETTE_PRESETS[d.palette].palette, fonts: d.fonts };
 }
 
-/** A full demo welcome book (status draft). */
+const DEMO_GUESTS: Guest[] = [
+  ["Inge Weber", "Familie Braut", 1, "yes", null], ["Peter Weber", "Familie Braut", 0, "yes", null], ["Lena Weber", "Familie Braut", 1, "yes", "vegetarisch"],
+  ["Karl Brandt", "Familie Bräutigam", 1, "yes", null], ["Sophie Brandt", "Familie Bräutigam", 0, "pending", null], ["Max Brandt", "Familie Bräutigam", 1, "yes", null],
+  ["Mia Koch", "Freunde", 1, "yes", "vegan"], ["Jonas Hahn", "Freunde", 0, "yes", null], ["Clara Wolf", "Freunde", 1, "pending", null], ["Tom Berg", "Freunde", 0, "no", null],
+  ["Julia Klein", "Kollegen", 0, "yes", null], ["David Roth", "Kollegen", 1, "yes", "glutenfrei"], ["Nora Fuchs", "Kollegen", 0, "yes", null],
+].map(([name, group, plus_ones, rsvp, dietary], i) => ({
+  id: `demo-guest-${i + 1}`,
+  name: name as string,
+  group: group as string,
+  plus_ones: plus_ones as number,
+  rsvp: rsvp as Guest["rsvp"],
+  dietary: dietary as string | null,
+  email: null,
+  note: null,
+  source: "manual",
+  updated_at: "2026-10-08T10:00:00Z",
+}));
+
+/** A full demo planning packet (status draft). */
 export function sampleExpose(overrides: Partial<Expose> = {}, layout: Style["layout"] = "elegant"): Expose {
   const region = overrides.region ?? "DE";
   const data: Expose["data"] = {
-    title: "Altbauwohnung am Stadtpark",
-    property_type: "apartment",
-    guests: 4,
-    bedrooms: 2,
-    bathrooms: 1,
-    address: { street: "Beispielstraße", number: "12", zip: "80331", city: "München", country: "DE" },
-    checkin_from: "15:00",
-    checkin_until: "22:00",
-    checkout_by: "11:00",
-    wifi_name: "Stadtpark-Gast",
-    wifi_password: "sonnenbalkon24",
-    parking: "Kostenlos in der Seitenstraße, Anwohnerzone beachten",
-    checkin_notes:
-      "Der Schlüsselkasten hängt rechts neben der Haustür. Den Code schicken wir Ihnen am Anreisetag.\nDie Wohnung liegt im dritten Stock links, einen Aufzug gibt es nicht.",
-    checkout_notes: "Bitte schalten Sie die Spülmaschine ein, bringen Sie den Müll in den Hof und legen Sie den Schlüssel zurück in den Kasten.",
-    rules: ["no_smoking", "quiet_hours", "no_parties", "recycling"],
-    extra: { Heizung: "Thermostat im Flur, bitte nicht über 22 °C", Waschmaschine: "Im Bad, Waschmittel unter dem Waschbecken" },
-    favourites: [
-      { name: "Café Lindenhof", category: "cafe", note: "Das beste Frühstück der Straße, am Wochenende früh kommen." },
-      { name: "Viktualienmarkt", category: "shop", note: "Samstags für Käse, Obst und eine Weißwurst." },
-      { name: "Englischer Garten", category: "nature", note: "Mit dem Rad in zehn Minuten, im Sommer zum Eisbach." },
+    title: "Hochzeit Anna & Ben",
+    event_type: "wedding",
+    hosts: "Anna Weber & Ben Brandt",
+    date: "2027-06-12",
+    start_time: "14:00",
+    end_time: "01:00",
+    guests: 80,
+    budget: 25000,
+    currency: "EUR",
+    vibe: "Entspanntes Gartenfest in Salbeigrün und Creme, lange Tafeln, viele Kerzen",
+    venue_name: "Gut Lindenhof",
+    address: { street: "Lindenweg", number: "3", zip: "14469", city: "Potsdam", country: "DE" },
+    table_size: 8,
+    key_dates: [
+      { date: "2026-12-01", label: "Save-the-Date verschicken" },
+      { date: "2027-03-01", label: "Rückmeldefrist der Gäste" },
+      { date: "2027-05-15", label: "Finale Gästezahl an das Catering" },
+    ],
+    vendors: [
+      { category: "venue", name: "Gut Lindenhof", note: "Garten und Scheune, bis 1 Uhr", booked: true },
+      { category: "photo", name: "", note: "Reportagestil, keine gestellten Gruppenfotos", booked: false },
+      { category: "music", name: "", note: "DJ, ab 21 Uhr", booked: false },
+      { category: "flowers", name: "Blumen Mira", note: "Wiesenblumen, Salbei", booked: true },
+    ],
+    timeline: [
+      { when: "12 Monate vorher", task: "Budget und Gästeliste festlegen", done: true },
+      { when: "10 Monate vorher", task: "Location und Catering buchen", done: true },
+      { when: "8 Monate vorher", task: "Fotograf und Musik buchen", done: false },
+      { when: "6 Monate vorher", task: "Save-the-Date verschicken", done: false },
+      { when: "4 Monate vorher", task: "Einladungen verschicken", done: false },
+      { when: "6 Wochen vorher", task: "Finale Gästezahl an das Catering", done: false },
+      { when: "2 Wochen vorher", task: "Sitzplan festlegen", done: false },
+      { when: "1 Woche vorher", task: "Ablauf mit allen Dienstleistern bestätigen", done: false },
+    ],
+    schedule: [
+      { time: "13:00", item: "Aufbau, Dekoration", who: "Location" },
+      { time: "14:00", item: "Ankunft der Gäste, Empfang", who: "Location" },
+      { time: "14:30", item: "Freie Trauung im Garten", who: "Trauredner" },
+      { time: "15:15", item: "Sektempfang, Gruppenfotos", who: "Fotograf" },
+      { time: "18:00", item: "Abendessen an langen Tafeln", who: "Catering" },
+      { time: "20:30", item: "Reden und Torte", who: "Trauzeugen" },
+      { time: "21:00", item: "Eröffnungstanz, Party", who: "DJ" },
+      { time: "01:00", item: "Ende", who: "Location" },
+    ],
+    budget_split: [
+      { category: "Location & Catering", percent: 45, note: "Essen, Getränke, Service" },
+      { category: "Foto & Video", percent: 12, note: null },
+      { category: "Musik", percent: 8, note: null },
+      { category: "Blumen & Deko", percent: 10, note: null },
+      { category: "Kleidung & Styling", percent: 10, note: null },
+      { category: "Papeterie & Sonstiges", percent: 5, note: null },
+      { category: "Puffer", percent: 10, note: "Für Unvorhergesehenes" },
+    ],
+    inquiries: [
+      {
+        category: "photo",
+        subject: "Hochzeitsreportage am 12. Juni 2027",
+        body: "Guten Tag,\n\nwir heiraten am 12. Juni 2027 auf Gut Lindenhof bei Potsdam, mit etwa 80 Gästen, und suchen eine Fotografin oder einen Fotografen im Reportagestil, von der Trauung um 14:30 Uhr bis zum Eröffnungstanz. Haben Sie an diesem Tag Zeit, und was würde es kosten?\n\nViele Grüße",
+      },
+      {
+        category: "music",
+        subject: "DJ für unsere Hochzeit am 12. Juni 2027",
+        body: "Guten Tag,\n\nfür unsere Hochzeit am 12. Juni 2027 auf Gut Lindenhof suchen wir einen DJ für die Party ab 21 Uhr bis 1 Uhr, für etwa 80 Gäste. Sind Sie verfügbar, und mit welchem Preis dürfen wir rechnen?\n\nViele Grüße",
+      },
     ],
     ...(overrides.data ?? {}),
   };
@@ -135,6 +184,8 @@ export function sampleExpose(overrides: Partial<Expose> = {}, layout: Style["lay
     location: DEMO_LOCATION,
     location_analyses_left: 2,
     can_download: false,
+    guest_list: DEMO_GUESTS,
+    rsvp_link: null,
     ...overrides,
   };
 }

@@ -48,11 +48,11 @@ export function fieldMessageKey(path: string): string {
   return path.replace(/\./g, "_");
 }
 
-/** Which wizard step edits a given field (the address and the favourites live in step 2, the neighbourhood). */
+/** Which wizard step edits a given field (venue and photos: step 2, guests: 3, plan and texts: 4). */
 export function stepForField(path: string): number {
-  if (path.startsWith("texts.")) return 4;
-  if (path.startsWith("files.")) return 3;
-  if (path.startsWith("location") || path.startsWith("address") || path === "favourites") return 2;
+  if (path.startsWith("texts.") || ["timeline", "schedule", "budget_split", "inquiries"].includes(path)) return 4;
+  if (path === "table_size" || path.startsWith("guests.")) return 3;
+  if (path.startsWith("files.") || path.startsWith("location") || path.startsWith("address") || path === "venue_name") return 2;
   return 1;
 }
 
@@ -60,17 +60,17 @@ export interface Completeness {
   /** Missing required data fields (block the purchase). */
   missingRequired: string[];
   /** Recommended items that are not blocking. */
-  hints: { id: "cover" | "welcomeText" | "locationText" | "location" | "wifi" | "favourites"; step: number }[];
+  hints: { id: "cover" | "welcomeText" | "locationText" | "location" | "plan" | "guests"; step: number }[];
   complete: boolean;
 }
 
 export function computeCompleteness(expose: Expose, required: string[]): Completeness {
   const missingRequired = computeMissing(expose.data, required);
   const hints: Completeness["hints"] = [];
-  if (!isFilled(expose.data.wifi_name)) hints.push({ id: "wifi", step: 1 });
-  if (!expose.files.some((f) => f.kind === "photo")) hints.push({ id: "cover", step: 3 });
+  if (!isFilled(expose.data.timeline) && !isFilled(expose.data.schedule)) hints.push({ id: "plan", step: 4 });
+  if (!expose.guest_list?.length) hints.push({ id: "guests", step: 3 });
   if (!expose.location) hints.push({ id: "location", step: 2 });
-  if (!isFilled(expose.data.favourites)) hints.push({ id: "favourites", step: 2 });
+  if (!expose.files.some((f) => f.kind === "photo")) hints.push({ id: "cover", step: 2 });
   if (!isFilled(expose.texts.welcome)) hints.push({ id: "welcomeText", step: 4 });
   if (expose.location && !isFilled(expose.texts.location)) hints.push({ id: "locationText", step: 4 });
   return { missingRequired, hints, complete: missingRequired.length === 0 };
@@ -85,8 +85,8 @@ export function computeStepStates(expose: Expose, required: string[]): Record<nu
   return {
     1: c.missingRequired.length > 0 ? "warn" : "done",
     2: expose.location ? "done" : "todo",
-    3: has("cover") ? "todo" : "done",
-    4: has("welcomeText") || has("locationText") ? "todo" : "done",
+    3: has("guests") ? "todo" : "done",
+    4: has("plan") || has("welcomeText") ? "todo" : "done",
     5: "done",
     6: c.complete ? "done" : "warn",
   };

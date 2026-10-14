@@ -1,25 +1,29 @@
 import { orderPages, pageIdsOf, withoutHidden } from "./arrange";
 import { englishVariantOf, formatRegionOf } from "./units";
-import { budgetOf, descriptionCapacity, locationCapacity, splitFeatures } from "./budget";
+import { budgetOf, descriptionCapacity, locationCapacity } from "./budget";
 import { leadAndBody } from "./text";
 import type {
+  BudgetLine,
+  DesignSpec,
   Expose,
   ExposeFile,
-  FavouriteCategory,
+  Guest,
+  Inquiry,
   LocationCategory,
   LocationResult,
   Profile,
   RegionConfig,
+  ScheduleItem,
   Style,
-  DesignSpec,
+  TimelineItem,
 } from "../types";
-import { formatDistance, formatNumber } from "../format";
+import { formatCurrency, formatDistance, formatNumber } from "../format";
 import { regionConfigFor } from "../demo/regions";
 import { isFilled } from "./fields";
 import { exposeTranslator, optionLabel, type Tx } from "./strings";
 import { designColors } from "./design";
 import { FALLBACK_DESIGN } from "./fallback-design";
-import { wifiPayload } from "./wifi";
+import { guestCounts, seatingPlan, type GuestCounts, type Table } from "./seating";
 
 export interface Fact {
   key: string;
@@ -36,7 +40,7 @@ export interface Brand {
   address: string | null;
   imprint: string | null;
   logoUrl: string | null;
-  /** Logo of the page footers: this book's own one, else the profile logo. */
+  /** Logo of the page footers: this packet's own one, else the profile logo. */
   footerLogoUrl: string | null;
   photoUrl: string | null;
 }
@@ -47,37 +51,31 @@ export interface LocationGroup {
   items: { name: string; distance: string; distance_m: number }[];
 }
 
-export interface Wifi {
-  name: string;
-  password: string | null;
-  /** What the QR code on the essentials page encodes (phones join the network by scanning it). */
-  qr: string;
-}
-
-export interface Pick {
-  no: number;
-  name: string;
-  category: FavouriteCategory;
-  categoryLabel: string;
-  note: string | null;
+export interface BudgetRow extends BudgetLine {
+  /** The share in money, when the packet has a total budget. */
+  amount: string | null;
 }
 
 export type PageSpec =
   | { kind: "cover" }
-  /* essentials: Wi-Fi, check-in / check-out times, address, parking, sizes */
+  /* at a glance: date, times, venue, guests, budget, vibe */
   | { kind: "facts" }
-  /* the welcome message */
+  /* the introduction */
   | { kind: "description"; text: string; part: number; parts: number }
-  /* how to get in and how to leave; `part` both / in / out (long instructions get a page each) */
-  | { kind: "arrival"; part: "both" | "in" | "out" }
-  /* house rules (`features`) and "good to know" (`extra`): index ranges [from, to) shown on this page */
-  | { kind: "features"; features?: [number, number]; extra?: [number, number] }
+  /* planning checklist with the key dates: range [from, to) of model.timeline */
+  | { kind: "timeline"; range: [number, number] }
+  | { kind: "budget" }
+  /* run-of-show on the day: range [from, to) of model.schedule */
+  | { kind: "schedule"; range: [number, number] }
   | { kind: "gallery"; files: ExposeFile[]; part: number }
+  /* venue floor plan (e.g. for the seating) */
   | { kind: "floorplan"; file: ExposeFile; part: number }
-  /* `text`: the part of the neighbourhood guide on this page; `part` > 0 is a continuation page with text only */
+  /* the venue and what is around it; `part` > 0 is a continuation page with text only */
   | { kind: "location"; text?: string | null; part?: number }
-  /* the host's favourite places: index range [from, to) of model.picks */
-  | { kind: "picks"; range: [number, number] }
+  /* vendors wished for / booked, and the inquiry e-mails: range [from, to) of model.inquiries */
+  | { kind: "vendors"; range: [number, number]; part: number }
+  /* seating chart: range [from, to) of model.tables */
+  | { kind: "seating"; range: [number, number]; part: number }
   | { kind: "contact" }
   /* rhythm pages (generated designs only) */
   | { kind: "statement"; text: string }
@@ -90,7 +88,7 @@ export interface ExposeModel {
   tx: Tx;
   style: Style;
   layout: Style["layout"];
-  /** The book's design (generated; books without one get the fallback design). */
+  /** The packet's design (generated; packets without one get the fallback design). */
   design: DesignSpec;
   colors: {
     primary: string;
@@ -102,36 +100,37 @@ export interface ExposeModel {
     onSecondary: string;
   };
   title: string;
-  /** "Welcome guide" (the cover's and pages' eyebrow). */
+  /** "Wedding planning" etc. (the cover's and pages' eyebrow). */
   bookLabel: string;
   typeLabel: string | null;
+  /** The day, written out ("Saturday, 12 June 2027"); the raw value when it is not an ISO date. */
+  dateLine: string | null;
+  timeLine: string | null;
+  venueLine: string | null;
   addressLine: string | null;
   cityLine: string | null;
   hideAddress: boolean;
-  /** Essentials list (address, parking, rooms...). */
+  /** At-a-glance list (venue, hosts, vibe...). */
   facts: Fact[];
-  /** Big figures: check-in, check-out, guests. */
+  /** Big figures: date, guests, budget. */
   stats: Fact[];
-  wifi: Wifi | null;
-  checkinNotes: string | null;
-  checkoutNotes: string | null;
-  checkinLine: string | null;
-  checkoutLine: string | null;
+  vibe: string | null;
   coverUrl: string | null;
   /** All photo urls (cover first), used by header bands of generated designs. */
   photoUrls: string[];
-  /** House rules (labels). */
-  rules: string[];
-  /** "Good to know" entries. */
-  extra: Fact[];
-  picks: Pick[];
-  /** The host's emergency number(s), else the region's standard number. */
-  emergency: string;
-  /** Nearest pharmacy / hospital from the neighbourhood analysis (for the host page). */
-  nearestHealth: LocationGroup["items"];
+  keyDates: { date: string; label: string }[];
+  timeline: TimelineItem[];
+  schedule: ScheduleItem[];
+  budget: BudgetRow[];
+  budgetTotal: string | null;
+  vendors: { category: string; name: string | null; note: string | null; booked: boolean }[];
+  inquiries: Inquiry[];
+  guests: Guest[];
+  counts: GuestCounts;
+  tables: Table[];
   welcomeText: string | null;
   locationText: string | null;
-  /** The host's note on the last page (null = the standard sentence). */
+  /** The organiser's note on the last page (null = the standard sentence). */
   contactText: string | null;
   location: LocationResult | null;
   locationGroups: LocationGroup[];
@@ -139,10 +138,6 @@ export interface ExposeModel {
   pages: PageSpec[];
   /** Stable id per page (kind, kind-2, ...): the key of hand edits in design.arrange. */
   pageIds: string[];
-}
-
-function model_title(t: string | null | undefined): string | null {
-  return t?.trim() || null;
 }
 
 /** The first sentence(s) of a text, up to `max` characters: used for pull quotes. */
@@ -216,25 +211,48 @@ function paginate(text: string, design: DesignSpec, hasPhoto: boolean): string[]
 }
 
 const GALLERY_PER_PAGE = 4;
-/** Arrival instructions longer than this get a page each for check-in and check-out. */
-const ARRIVAL_CHARS = 1500;
+const TIMELINE_PER_PAGE = 16;
+const SCHEDULE_PER_PAGE = 18;
+const TABLES_PER_PAGE = 12;
 
-/** Favourites per page: few with long notes, more with short ones. */
-function splitPicks(picks: Pick[]): [number, number][] {
+/** Inquiry e-mails per page: about two long ones, or three short ones. */
+function splitInquiries(items: Inquiry[], first: number): [number, number][] {
   const out: [number, number][] = [];
   let from = 0;
-  let chars = 0;
-  picks.forEach((p, i) => {
-    const size = 90 + p.name.length + (p.note?.length ?? 0);
-    if (i > from && (chars + size > 1500 || i - from >= 6)) {
+  let chars = first;
+  items.forEach((x, i) => {
+    const size = 160 + x.subject.length + x.body.length;
+    if (i > from && chars + size > 2000) {
       out.push([from, i]);
       from = i;
       chars = 0;
     }
     chars += size;
   });
-  if (from < picks.length) out.push([from, picks.length]);
+  if (from < items.length) out.push([from, items.length]);
   return out;
+}
+
+function chunks(n: number, per: number): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = 0; i < n; i += per) out.push([i, Math.min(n, i + per)]);
+  return out;
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** "Saturday, 12 June 2027" in the packet's language (dates are calendar days: no time-zone shift). */
+export function longDate(value: string, lang: string, region?: string): string {
+  if (!ISO_DATE.test(value)) return value;
+  const tag = lang === "en" ? (region === "US" ? "en-US" : "en-GB") : lang === "es" ? "es-ES" : "de-DE";
+  return new Intl.DateTimeFormat(tag, { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
+}
+
+/** "12 Jun 2027" for list entries. */
+export function shortDate(value: string, lang: string, region?: string): string {
+  if (!ISO_DATE.test(value)) return value;
+  const tag = lang === "en" ? (region === "US" ? "en-US" : "en-GB") : lang === "es" ? "es-ES" : "de-DE";
+  return new Intl.DateTimeFormat(tag, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
 }
 
 export interface BuildOptions {
@@ -247,48 +265,49 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const variant = englishVariantOf(expose.data, expose.region);
   const fmt = formatRegionOf(expose.data, expose.region);
   const tx = exposeTranslator(lang, variant);
-  const region = opts.region ?? regionConfigFor(expose.region);
+  void (opts.region ?? regionConfigFor(expose.region));
   const d = expose.data;
   const style = expose.style;
   const clean = (v: string | null | undefined) => v?.trim() || null;
+  const regionTag = variant === "US" ? "US" : expose.region;
 
-  /* ---- address */
+  /* ---- address and venue */
   const a = d.address ?? {};
   const street = [a.street, a.number].filter(Boolean).join(" ");
   const cityPart = [a.zip, a.city].filter(Boolean).join(" ");
   const hideAddress = expose.hide_address;
   const addressLine = hideAddress ? null : [street, cityPart].filter(Boolean).join(", ") || null;
   const cityLine = hideAddress ? (a.city ?? null) : cityPart || null;
+  const venueLine = [clean(d.venue_name), a.city].filter(Boolean).join(", ") || null;
 
-  /* ---- times and essentials */
-  const checkinFrom = clean(d.checkin_from);
-  const checkinUntil = clean(d.checkin_until);
-  const checkout = clean(d.checkout_by);
-  const checkinLine = checkinFrom
-    ? checkinUntil
-      ? tx("misc.time_range", { from: checkinFrom, until: checkinUntil })
-      : tx("misc.time_from", { time: checkinFrom })
-    : null;
-  const checkoutLine = checkout ? tx("misc.time_until", { time: checkout }) : null;
+  /* ---- the day, people, money */
+  const date = clean(d.date);
+  const dateLine = date ? longDate(date, lang, regionTag) : null;
+  const start = clean(d.start_time);
+  const end = clean(d.end_time);
+  const timeLine = start ? (end ? tx("misc.time_range", { from: start, until: end }) : tx("misc.time_from", { time: start })) : null;
+  const currency = d.currency ?? (expose.region === "GB" ? "GBP" : expose.region === "US" ? "USD" : "EUR");
+  const money = (v: number) => formatCurrency(v, currency, lang, fmt, { maximumFractionDigits: 0 });
+  const total = typeof d.budget === "number" && d.budget > 0 ? d.budget : null;
+
+  const guests = expose.guest_list ?? [];
+  const counts = guestCounts(guests);
   const stats: Fact[] = [];
-  if (checkinFrom) stats.push({ key: "checkin", label: tx("labels.checkin"), value: checkinFrom });
-  if (checkout) stats.push({ key: "checkout", label: tx("labels.checkout"), value: checkout });
+  if (date) stats.push({ key: "date", label: tx("labels.date"), value: shortDate(date, lang, regionTag) });
   if (typeof d.guests === "number") stats.push({ key: "guests", label: tx("labels.guests"), value: formatNumber(d.guests, lang, fmt, 0) });
+  if (total) stats.push({ key: "budget", label: tx("labels.budget"), value: money(total) });
 
   const facts: Fact[] = [];
   const add = (key: string, value: string | null | undefined | false) => {
     if (value) facts.push({ key, label: tx(`labels.${key}`), value });
   };
+  add("event_type", d.event_type ? optionLabel(tx, "eventTypes", d.event_type) : null);
+  add("hosts", clean(d.hosts));
+  add("day", dateLine);
+  add("time", timeLine);
+  add("venue", clean(d.venue_name));
   add("address", addressLine ?? cityLine);
-  if (checkinUntil) add("checkin_until", checkinUntil);
-  add("parking", clean(d.parking));
-  add("property_type", d.property_type ? optionLabel(tx, "propertyTypes", d.property_type) : null);
-  if (typeof d.bedrooms === "number") add("bedrooms", formatNumber(d.bedrooms, lang, fmt, 0));
-  if (typeof d.bathrooms === "number") add("bathrooms", formatNumber(d.bathrooms, lang, fmt, 0));
-
-  const wifiName = clean(d.wifi_name);
-  const wifiPassword = clean(d.wifi_password);
-  const wifi: Wifi | null = wifiName ? { name: wifiName, password: wifiPassword, qr: wifiPayload(wifiName, wifiPassword) } : null;
+  if (guests.length) add("rsvp", tx("misc.rsvp_counts", { yes: counts.yes, pending: counts.pending, no: counts.no }));
 
   /* ---- files */
   const files = [...expose.files].sort((x, y) => x.position - y.position);
@@ -297,20 +316,22 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
   const galleryPhotos = photos.filter((f) => f.id !== cover?.id);
   const floorplans = files.filter((f) => f.kind === "floorplan");
 
-  /* ---- rules, good to know, favourites */
-  const rules = (d.rules ?? []).filter((r) => r?.trim()).map((r) => optionLabel(tx, "rules", r));
-  const extra: Fact[] = Object.entries(d.extra ?? {})
-    .filter(([, v]) => isFilled(v))
-    .map(([k, v]) => ({ key: `extra:${k}`, label: k, value: String(v) }));
-  const picks: Pick[] = (d.favourites ?? [])
-    .filter((f) => f?.name?.trim())
-    .map((f, i) => ({
-      no: i + 1,
-      name: f.name.trim(),
-      category: f.category,
-      categoryLabel: optionLabel(tx, "favouriteCategories", f.category),
-      note: clean(f.note),
-    }));
+  /* ---- plan */
+  const keyDates = (d.key_dates ?? [])
+    .filter((k) => k.label?.trim())
+    .map((k) => ({ date: k.date ? shortDate(k.date, lang, regionTag) : "", label: k.label.trim(), sort: k.date || "~" }))
+    .sort((x, y) => x.sort.localeCompare(y.sort))
+    .map(({ date: kd, label }) => ({ date: kd, label }));
+  const timeline = (d.timeline ?? []).filter((t) => t.task?.trim());
+  const schedule = (d.schedule ?? []).filter((t) => t.item?.trim());
+  const budget: BudgetRow[] = (d.budget_split ?? [])
+    .filter((b) => b.category?.trim() && b.percent > 0)
+    .map((b) => ({ ...b, amount: total ? money((total * b.percent) / 100) : null }));
+  const vendors = (d.vendors ?? [])
+    .filter((v) => v.name?.trim() || v.note?.trim())
+    .map((v) => ({ category: optionLabel(tx, "vendorCategories", v.category), name: clean(v.name), note: clean(v.note), booked: v.booked }));
+  const inquiries = (d.inquiries ?? []).filter((x) => x.body?.trim());
+  const tables = seatingPlan(guests, d.table_size, d.guests);
 
   /* ---- location */
   const locationGroups: LocationGroup[] = (expose.location?.categories ?? [])
@@ -323,9 +344,8 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
         .slice(0, 3)
         .map((i) => ({ name: i.name, distance: formatDistance(i.distance_m, lang), distance_m: i.distance_m })),
     }));
-  const nearestHealth = locationGroups.find((g) => g.key === "health")?.items.slice(0, 2) ?? [];
 
-  /* ---- brand (the host) */
+  /* ---- brand (the organiser) */
   const b = opts.brand ?? {};
   const brand: Brand = {
     company: b.company ?? null,
@@ -340,20 +360,15 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     photoUrl: b.photo_url ?? null,
   };
 
-  /* ---- design and colours */
   const design = style.design ?? FALLBACK_DESIGN;
   const colors: ExposeModel["colors"] = designColors(design);
-
   const welcomeText = isFilled(expose.texts.welcome) ? expose.texts.welcome : null;
   const locationText = isFilled(expose.texts.location) ? expose.texts.location : null;
   const contactText = isFilled(expose.texts.contact) ? (expose.texts.contact as string).trim() : null;
-  const checkinNotes = clean(d.checkin_notes);
-  const checkoutNotes = clean(d.checkout_notes);
 
   /* ---- pages */
   const rhythm = design.pages?.rhythm ?? "dense";
   const photoUrls = [cover, ...galleryPhotos].filter((f): f is NonNullable<typeof f> => !!f).map((f) => f.url);
-  const placeLine = hideAddress ? cityLine : addressLine;
   const title = d.title?.trim() || "";
   const pages: PageSpec[] = [{ kind: "cover" }];
   const statementText = welcomeText ? statementSentence(welcomeText, 170) : null;
@@ -362,60 +377,41 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     const parts = paginate(welcomeText, design, photoUrls.length > 0);
     parts.forEach((text, i) => pages.push({ kind: "description", text, part: i, parts: parts.length }));
   }
-  // an essentials page without a single entry would be an empty sheet
-  if (wifi || stats.length > 0 || facts.length > 0) pages.push({ kind: "facts" });
-  if (checkinNotes || checkoutNotes || checkinLine || checkoutLine) {
-    const long = (checkinNotes?.length ?? 0) + (checkoutNotes?.length ?? 0) > ARRIVAL_CHARS;
-    if (long && checkinNotes && checkoutNotes) pages.push({ kind: "arrival", part: "in" }, { kind: "arrival", part: "out" });
-    else pages.push({ kind: "arrival", part: "both" });
+  if (stats.length > 0 || facts.length > 0) pages.push({ kind: "facts" });
+  if (timeline.length || keyDates.length) {
+    // the key dates sit above the first page of the checklist
+    const first = Math.max(4, TIMELINE_PER_PAGE - Math.ceil(keyDates.length / 2) - (keyDates.length ? 2 : 0));
+    pages.push({ kind: "timeline", range: [0, Math.min(timeline.length, first)] });
+    for (const r of chunks(Math.max(0, timeline.length - first), TIMELINE_PER_PAGE)) pages.push({ kind: "timeline", range: [r[0] + first, r[1] + first] });
   }
+  if (budget.length || total) pages.push({ kind: "budget" });
   if (rhythm === "paced" && statementText) pages.push({ kind: "statement", text: statementText });
-  if (rules.length > 0 || extra.length > 0) {
-    for (const part of splitFeatures(design, rules, extra)) pages.push({ kind: "features", ...part });
-  }
-  if (rhythm !== "dense" && photoUrls.length >= 3) {
-    pages.push({ kind: "photo", url: photoUrls[1], caption: placeLine });
-  }
-  if (rhythm === "editorial" && galleryPhotos.length > 0 && photoUrls.length > 0) {
-    pages.push({ kind: "opener", title: tx("sections.gallery"), number: "01", url: photoUrls[Math.min(2, photoUrls.length - 1)] ?? null, text: model_title(d.title) });
-  }
-  for (let i = 0; i < galleryPhotos.length; i += GALLERY_PER_PAGE) {
-    pages.push({ kind: "gallery", files: galleryPhotos.slice(i, i + GALLERY_PER_PAGE), part: i / GALLERY_PER_PAGE });
-  }
-  if (rhythm === "paced" && photoUrls.length >= 5) {
-    pages.push({ kind: "photo", url: photoUrls[photoUrls.length - 1], caption: null });
-  }
-  floorplans.forEach((file, i) => pages.push({ kind: "floorplan", file, part: i }));
+  for (const range of chunks(schedule.length, SCHEDULE_PER_PAGE)) pages.push({ kind: "schedule", range });
+  if (rhythm !== "dense" && photoUrls.length >= 3) pages.push({ kind: "photo", url: photoUrls[1], caption: venueLine });
   if (rhythm === "editorial" && (expose.location || locationText) && photoUrls.length > 0) {
-    pages.push({ kind: "opener", title: tx("sections.location"), number: "02", url: photoUrls[photoUrls.length - 1] ?? null, text: placeLine });
+    pages.push({ kind: "opener", title: tx("sections.location"), number: "01", url: photoUrls[photoUrls.length - 1] ?? null, text: venueLine });
   }
   if (expose.location || locationText) {
     if (locationText) {
-      // a long neighbourhood guide continues on text-only pages instead of running off the page
+      // a long text about the surroundings continues on text-only pages instead of running off the page
       const cap = locationCapacity(design, !!expose.location, locationText.length, locationGroups.map((g) => g.items.length));
       const head = cap.first >= locationText.length ? [locationText] : splitText(locationText, Math.max(200, cap.first));
-      let first = cap.first < 200 && head.length > 1 ? null : head[0];
-      let tail = first === null ? locationText : head.slice(1).join("\n\n");
-      if (first && tail && tail.length < 350) {
-        // a few leftover lines alone on a page: share the text evenly over the two pages instead
-        const halves = splitText(locationText, Math.ceil((locationText.length / 2) * 1.15));
-        // (or, when half the text does not fit next to the map, at least a real paragraph's worth moves over)
-        const shared = halves.length === 2 && halves[0].length <= cap.first ? halves : splitText(locationText, Math.max(200, locationText.length - 500));
-        if (shared.length === 2) [first, tail] = shared;
-      }
+      const first = cap.first < 200 && head.length > 1 ? null : head[0];
+      const tail = first === null ? locationText : head.slice(1).join("\n\n");
       pages.push({ kind: "location", text: first, part: 0 });
-      if (tail) {
-        let more = splitText(tail, cap.rest);
-        if (more.length > 1 && more[more.length - 1].length < 350) {
-          // the same for a short last continuation page: even pages instead of full ones and a stub
-          const even = splitText(tail, Math.ceil((tail.length / more.length) * 1.12));
-          if (even.length <= more.length) more = even;
-        }
-        more.forEach((text, i) => pages.push({ kind: "location", text, part: i + 1 }));
-      }
+      if (tail) splitText(tail, cap.rest).forEach((text, i) => pages.push({ kind: "location", text, part: i + 1 }));
     } else pages.push({ kind: "location" });
   }
-  for (const range of splitPicks(picks)) pages.push({ kind: "picks", range });
+  if (vendors.length || inquiries.length) {
+    const ranges = splitInquiries(inquiries, vendors.length * 90);
+    if (!ranges.length) pages.push({ kind: "vendors", range: [0, 0], part: 0 });
+    ranges.forEach((range, i) => pages.push({ kind: "vendors", range, part: i }));
+  }
+  chunks(tables.length, TABLES_PER_PAGE).forEach((range, i) => pages.push({ kind: "seating", range, part: i }));
+  for (let i = 0; i < galleryPhotos.length; i += GALLERY_PER_PAGE) {
+    pages.push({ kind: "gallery", files: galleryPhotos.slice(i, i + GALLERY_PER_PAGE), part: i / GALLERY_PER_PAGE });
+  }
+  floorplans.forEach((file, i) => pages.push({ kind: "floorplan", file, part: i }));
   pages.push({ kind: "contact" });
   const sorted = orderPages(pages, pageIdsOf(pages.map((p) => p.kind)), design.arrange?.order);
   const ordered = withoutHidden(sorted.items, sorted.ids, design.arrange?.hidden);
@@ -427,25 +423,29 @@ export function buildExposeModel(expose: Expose, opts: BuildOptions = {}): Expos
     design,
     colors,
     title,
-    bookLabel: tx("misc.welcome_guide"),
-    typeLabel: d.property_type ? optionLabel(tx, "propertyTypes", d.property_type) : null,
+    bookLabel: d.event_type ? tx(`misc.book.${d.event_type}`) : tx("misc.book.other"),
+    typeLabel: d.event_type ? optionLabel(tx, "eventTypes", d.event_type) : null,
+    dateLine,
+    timeLine,
+    venueLine,
     addressLine,
     cityLine,
     hideAddress,
     facts,
     stats,
-    wifi,
-    checkinNotes,
-    checkoutNotes,
-    checkinLine,
-    checkoutLine,
+    vibe: clean(d.vibe),
     coverUrl: cover?.url ?? null,
     photoUrls,
-    rules,
-    extra,
-    picks,
-    emergency: clean(d.emergency) ?? region.emergency_number,
-    nearestHealth,
+    keyDates,
+    timeline,
+    schedule,
+    budget,
+    budgetTotal: total ? money(total) : null,
+    vendors,
+    inquiries,
+    guests,
+    counts,
+    tables,
     welcomeText,
     locationText,
     contactText,

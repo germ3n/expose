@@ -1,17 +1,11 @@
 {
   "sections": {
-    "location": "The neighborhood",
-    "picks": "Our favorite places"
+    "schedule": "Run of show"
   },
-  "rules": {
-    "quiet_hours": "Quiet hours from 10 p.m. to 7 a.m.",
-    "recycling": "Please sort the trash for recycling"
+  "vendorCategories": {
+    "beauty": "Hair & makeup"
   },
-  "categories": {
-    "transit": "Public transit",
-    "health": "Pharmacies and doctors"
-  },
-  "propertyTypes": {
-    "other": "Vacation home"
+  "currencies": {
+    "GBP": "British pound (£)"
   }
 }

@@ -13,19 +13,19 @@ _T = {
         "es": ("Restablecer contraseña", "Hola,\n\nusa este enlace para establecer una nueva contraseña (válido {minutes} minutos):\n{link}\n\nSi no fuiste tú, ignora este correo."),
     },
     "inactivity_warning": {
-        "de": ("Dein Konto wird bald gelöscht", "Hallo,\n\nwir haben dich seit {months} Monaten nicht gesehen. Dein Konto und alle Gästemappen werden am {date} gelöscht. Melde dich vorher an, um das Konto zu behalten:\n{link}"),
-        "en": ("Your account will be deleted soon", "Hello,\n\nwe have not seen you for {months} months. Your account and all welcome books will be deleted on {date}. Log in before then to keep your account:\n{link}"),
-        "es": ("Tu cuenta se eliminará pronto", "Hola,\n\nno te vemos desde hace {months} meses. Tu cuenta y todas las guías de bienvenida se eliminarán el {date}. Inicia sesión antes para conservarla:\n{link}"),
+        "de": ("Dein Konto wird bald gelöscht", "Hallo,\n\nwir haben dich seit {months} Monaten nicht gesehen. Dein Konto und alle Planungsmappen werden am {date} gelöscht. Melde dich vorher an, um das Konto zu behalten:\n{link}"),
+        "en": ("Your account will be deleted soon", "Hello,\n\nwe have not seen you for {months} months. Your account and all planning packets will be deleted on {date}. Log in before then to keep your account:\n{link}"),
+        "es": ("Tu cuenta se eliminará pronto", "Hola,\n\nno te vemos desde hace {months} meses. Tu cuenta y todos los dosieres de planificación se eliminarán el {date}. Inicia sesión antes para conservarla:\n{link}"),
     },
     "subscription_ended": {
-        "de": ("Dein Abo ist beendet", "Hallo,\n\ndein Abo ist beendet. Deine Gästemappen und Dateien bleiben bis zum {date} gespeichert und werden danach gelöscht. Lade sie bis dahin herunter oder reaktiviere dein Abo:\n{link}"),
-        "en": ("Your subscription has ended", "Hello,\n\nyour subscription has ended. Your welcome books and files are kept until {date} and deleted afterwards. Download them until then or reactivate your subscription:\n{link}"),
-        "es": ("Tu suscripción ha terminado", "Hola,\n\ntu suscripción ha terminado. Tus guías de bienvenida y archivos se conservan hasta el {date} y luego se eliminan. Descárgalas antes o reactiva tu suscripción:\n{link}"),
+        "de": ("Dein Abo ist beendet", "Hallo,\n\ndein Abo ist beendet. Deine Planungsmappen und Dateien bleiben bis zum {date} gespeichert und werden danach gelöscht. Lade sie bis dahin herunter oder reaktiviere dein Abo:\n{link}"),
+        "en": ("Your subscription has ended", "Hello,\n\nyour subscription has ended. Your planning packets and files are kept until {date} and deleted afterwards. Download them until then or reactivate your subscription:\n{link}"),
+        "es": ("Tu suscripción ha terminado", "Hola,\n\ntu suscripción ha terminado. Tus dosieres de planificación y archivos se conservan hasta el {date} y luego se eliminan. Descárgalos antes o reactiva tu suscripción:\n{link}"),
     },
     "subscription_deletion": {
-        "de": ("Letzte Erinnerung: Daten werden gelöscht", "Hallo,\n\nam {date} werden deine Gästemappen und Dateien gelöscht. Jetzt herunterladen oder Abo reaktivieren:\n{link}"),
-        "en": ("Last reminder: your data will be deleted", "Hello,\n\non {date} your welcome books and files will be deleted. Download them now or reactivate your subscription:\n{link}"),
-        "es": ("Último aviso: se eliminarán tus datos", "Hola,\n\nel {date} se eliminarán tus guías de bienvenida y archivos. Descárgalas ahora o reactiva tu suscripción:\n{link}"),
+        "de": ("Letzte Erinnerung: Daten werden gelöscht", "Hallo,\n\nam {date} werden deine Planungsmappen und Dateien gelöscht. Jetzt herunterladen oder Abo reaktivieren:\n{link}"),
+        "en": ("Last reminder: your data will be deleted", "Hello,\n\non {date} your planning packets and files will be deleted. Download them now or reactivate your subscription:\n{link}"),
+        "es": ("Último aviso: se eliminarán tus datos", "Hola,\n\nel {date} se eliminarán tus dosieres de planificación y archivos. Descárgalos ahora o reactiva tu suscripción:\n{link}"),
     },
 }
 

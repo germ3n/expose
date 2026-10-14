@@ -382,7 +382,7 @@ def _dispatch(db: Session, etype: str, obj: dict) -> None:
                               obj.get("currency"), db=db)
     elif etype == "payment_intent.payment_failed" and (obj.get("metadata") or {}).get("expose_id"):
         # only the single-exposé checkout tags its payment intent; subscription charges report via their invoice
-        notify.payment_failed(_user_for(db, obj), "Single welcome book", obj.get("amount"), obj.get("currency"),
+        notify.payment_failed(_user_for(db, obj), "Single planning packet", obj.get("amount"), obj.get("currency"),
                               reason=(obj.get("last_payment_error") or {}).get("message"), db=db)
     # everything else: recorded in webhook_events and ignored
 
@@ -418,7 +418,7 @@ def _on_checkout(db: Session, sess: dict) -> None:
         db.add(order)
     if order.status != "paid":
         buyer = users_repo.get(db, expose.user_id)
-        notify.payment_succeeded(db, buyer, "Single welcome book", order.amount, sess.get("currency") or order.currency)
+        notify.payment_succeeded(db, buyer, "Single planning packet", order.amount, sess.get("currency") or order.currency)
         if buyer is not None and sess.get("payment_status") == "paid":
             affiliate.grant_reward(db, buyer, paid=True)  # a referred account became a paying customer
     order.status = "paid"

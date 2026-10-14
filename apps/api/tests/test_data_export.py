@@ -18,6 +18,7 @@ def test_export_contains_own_data_only(client, db):
     db.add(SupportMessage(user_id=other.id, email="other@example.com", message="not mine"))
     db.commit()
     expose_id = client.post("/api/exposes", json={}).json()["id"]
+    client.post(f"/api/exposes/{expose_id}/guests", json={"guests": [{"name": "Inge", "dietary": "vegan"}]})
 
     r = client.get("/api/account/export")
     assert r.status_code == 200, r.text
@@ -27,6 +28,7 @@ def test_export_contains_own_data_only(client, db):
     assert data["account"]["has_password"] is True
     assert data["account"]["came_through_referral_link"] is True
     assert [e["id"] for e in data["exposes"]] == [expose_id]
+    assert [(g["name"], g["dietary"]) for g in data["exposes"][0]["guests"]] == [("Inge", "vegan")]
     assert [m["message"] for m in data["support_messages"]] == ["Hallo"]
     assert len(data["sessions"]) == 1 and "id" not in data["sessions"][0]
     raw = r.text

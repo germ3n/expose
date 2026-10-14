@@ -744,157 +744,251 @@
   gap: 2.4mm;
 }
 
-/* ---------- Wi-Fi card (essentials) ---------- */
-.x2-wifi {
-  flex: none;
+/* ---------- planning timeline ---------- */
+.x2-keydates {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: calc(var(--d-gap) * 1.4);
-  padding: calc(var(--d-gap) * 0.9);
-  background: color-mix(in srgb, var(--d-accent) 8%, var(--d-surface));
-  border-radius: var(--d-radius, 0);
-  container-type: inline-size;
+  grid-template-columns: repeat(auto-fill, minmax(70mm, 1fr));
+  gap: 1.6mm var(--d-gap);
 }
-.x2-wifi-text {
+.x2-keydates > div {
   display: flex;
-  flex-direction: column;
-  gap: 2mm;
-  min-width: 0;
-  container-type: inline-size;
+  gap: 3mm;
+  padding: 1.6mm 0;
+  border-bottom: 0.2mm solid var(--d-line);
 }
-.x2-wifi dl {
-  display: flex;
-  flex-direction: column;
-  gap: 2.2mm;
-}
-.x2-wifi dt {
-  font-size: 7pt;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--d-muted);
-  margin-bottom: 0.6mm;
-}
-.x2-wifi dd {
-  font-size: calc(var(--d-body) * 1.25);
-  overflow-wrap: anywhere;
-}
-.x2-wifi .x2-wifi-pass {
-  font-family: var(--x-font-heading);
-  font-weight: var(--d-weight);
-  font-size: min(calc(var(--d-price) * 0.72), calc(100cqi / (var(--n, 8) * 0.6)));
-  line-height: 1.05;
-  color: var(--d-accent);
-  letter-spacing: 0.01em;
-  overflow-wrap: anywhere;
-}
-.x2-wifi-qr {
-  width: 30mm;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.4mm;
-}
-.x2-wifi-qr svg {
-  width: 30mm;
-  height: 30mm;
-  display: block;
-}
-.x2-wifi-qr figcaption {
-  font-size: 6.4pt;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--d-muted);
-  text-align: center;
-}
-
-/* ---------- arrival & departure ---------- */
-.x2-step + .x2-step {
-  padding-top: var(--d-gap);
-  border-top: 0.25mm solid var(--d-line);
-}
-.x2-step .x2-h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2mm 6mm;
-}
-.x2-step-time {
-  font-family: var(--x-font-body);
-  font-size: calc(var(--d-body) * 1.05);
+.x2-keydates dt {
+  flex: none;
+  min-width: 24mm;
   font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
   color: var(--d-accent);
 }
-.x2-content[data-fill="sparse"] .x2-step .x2-text {
-  font-size: calc(var(--d-body) * 1.12);
+.x2-when {
+  font-size: 7pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--d-muted);
 }
-
-/* ---------- the host's favourites ---------- */
-.x2-picks {
+.x2-checklist {
   flex: none;
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--d-gap) * 1.1);
 }
-.x2-pick {
+.x2-checklist li {
   display: grid;
-  grid-template-columns: 11mm 1fr;
-  gap: 4mm;
+  grid-template-columns: 5mm 30mm 1fr;
+  align-items: baseline;
+  gap: 3mm;
+  padding: 2mm 0;
+  border-bottom: 0.2mm solid var(--d-line);
   break-inside: avoid;
 }
-.x2-pick + .x2-pick {
-  padding-top: calc(var(--d-gap) * 1.1);
-  border-top: 0.25mm solid var(--d-line);
+.x2-check {
+  width: 3.4mm;
+  height: 3.4mm;
+  border: 0.3mm solid var(--d-ink);
+  border-radius: 0.6mm;
+  align-self: center;
 }
-.x2-pick-no {
+.x2-checklist li[data-done] .x2-check {
+  background: var(--d-accent);
+  border-color: var(--d-accent);
+}
+
+/* ---------- budget ---------- */
+.x2-budget {
+  flex: none;
+  display: grid;
+  grid-template-columns: 62mm 1fr;
+  gap: calc(var(--d-gap) * 1.6);
+  align-items: start;
+}
+.x2-donut-wrap {
+  position: relative;
+}
+.x2-donut {
+  width: 100%;
+  display: block;
+  transform: rotate(0deg);
+}
+.x2-donut-total {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.x2-donut-total b {
   font-family: var(--x-font-heading);
   font-weight: var(--d-weight);
-  font-size: calc(var(--d-h2) * 1.15);
-  line-height: 1;
-  color: var(--d-accent);
+  font-size: calc(var(--d-h2) * 1.05);
+  line-height: 1.05;
 }
-.x2-pick-cat {
-  display: block;
-  font-size: 6.8pt;
+.x2-donut-total span {
+  font-size: 6.6pt;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--d-muted);
-  margin-bottom: 1mm;
 }
-.x2-pick-name {
-  font-family: var(--x-font-heading);
-  font-weight: var(--d-weight);
-  font-size: var(--d-h2);
-  line-height: 1.15;
-  text-transform: var(--d-case);
-  letter-spacing: var(--d-tracking);
-  overflow-wrap: anywhere;
+.x2-budget-table {
+  width: 100%;
+  border-collapse: collapse;
 }
-.x2-pick p {
-  margin-top: 1.4mm;
-  text-wrap: pretty;
-  overflow-wrap: break-word;
+.x2-budget-table td {
+  padding: 2mm 1.6mm;
+  border-bottom: 0.2mm solid var(--d-line);
+  vertical-align: top;
 }
-.x2-content[data-fill="sparse"] .x2-pick p {
-  font-size: calc(var(--d-body) * 1.12);
+.x2-budget-table td:first-child {
+  padding-left: 0;
+  width: 5mm;
+}
+.x2-budget-table b {
+  display: block;
+  font-weight: 600;
+}
+.x2-budget-table span:not(.x2-swatch) {
+  display: block;
+  font-size: 0.9em;
+  color: var(--d-muted);
+}
+.x2-swatch {
+  display: block;
+  width: 3.2mm;
+  height: 3.2mm;
+  margin-top: 0.8mm;
+  border-radius: 50%;
+}
+.x2-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- emergency (host page) ---------- */
-.x2-emergency {
+/* ---------- run-of-show ---------- */
+.x2-schedule {
+  flex: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.x2-schedule li {
+  display: grid;
+  grid-template-columns: 18mm 1fr auto;
+  gap: 4mm;
+  align-items: baseline;
+  padding: 2.2mm 0;
+  border-bottom: 0.2mm solid var(--d-line);
+  break-inside: avoid;
+}
+.x2-time {
+  font-family: var(--x-font-heading);
+  font-weight: var(--d-weight);
+  color: var(--d-accent);
+  font-variant-numeric: tabular-nums;
+}
+.x2-who {
+  font-size: 7.4pt;
+  color: var(--d-muted);
+  text-align: right;
+}
+
+/* ---------- vendors and inquiries ---------- */
+.x2-vendors {
+  flex: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.x2-vendors li {
+  display: grid;
+  grid-template-columns: 28mm 1fr auto;
+  gap: 3mm;
+  align-items: baseline;
+  padding: 1.8mm 0;
+  border-bottom: 0.2mm solid var(--d-line);
+}
+.x2-tag {
+  font-size: 6.6pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.6mm 1.8mm;
+  border: 0.2mm solid var(--d-line);
+  border-radius: 999px;
+  color: var(--d-muted);
+}
+.x2-tag[data-on] {
+  background: var(--d-accent);
+  border-color: var(--d-accent);
+  color: var(--d-on-accent);
+}
+.x2-inquiries {
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: 2mm;
-  padding-top: var(--d-gap);
-  border-top: 0.25mm solid var(--d-line);
+  gap: calc(var(--d-gap) * 1.1);
 }
-.x2-emergency .x2-h3 {
-  font-size: calc(var(--d-h2) * 0.8);
+.x2-inquiry {
+  padding: calc(var(--d-gap) * 0.8);
+  background: color-mix(in srgb, var(--d-accent) 6%, var(--d-surface));
+  border-radius: var(--d-radius, 0);
+  break-inside: avoid;
+}
+.x2-inquiry p + p {
+  margin-top: 1.2mm;
+}
+.x2-subject {
+  font-weight: 600;
+}
+
+/* ---------- seating chart ---------- */
+.x2-tables {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--d-gap) * 1.2) var(--d-gap);
+}
+.x2-tables:not([data-named]) {
+  grid-template-columns: repeat(4, 1fr);
+}
+.x2-table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6mm;
+  break-inside: avoid;
+}
+.x2-table-ring {
+  width: 14mm;
+  height: 14mm;
+  border-radius: 50%;
+  border: 0.5mm solid var(--d-accent);
+  display: grid;
+  place-items: center;
+  font-family: var(--x-font-heading);
+  font-weight: var(--d-weight);
+  font-size: 11pt;
+  color: var(--d-accent);
+}
+.x2-table ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 7.6pt;
+  line-height: 1.4;
+}
+.x2-table .x2-free {
+  color: var(--d-muted);
+  font-style: italic;
+}
+.x2-table figcaption {
+  font-size: 7.4pt;
+  color: var(--d-muted);
 }
 
 /* ---------- contact (full dark page) ---------- */

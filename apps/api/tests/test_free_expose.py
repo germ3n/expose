@@ -39,8 +39,8 @@ def test_free_expose_via_checkout(client, user, free_one):
 
 
 def test_plan_quota_is_used_before_the_free_expose(client, user, free_one, db):
-    from tests.test_billing import _sub_event
     from tests.conftest import post_event
+    from tests.test_billing import _sub_event
 
     set_plan_quota("pro", 1)
     post_event(client, _sub_event(user["id"], plan="pro"))

@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Check, FileText } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { SamplePage } from "@/components/expose/SamplePage";
 import { CATEGORY_COLOR_VAR } from "@/lib/categories";
 import { RevealArticle, RevealItem } from "@/components/common/Reveal";
@@ -9,13 +9,16 @@ import { PALETTE_PRESETS } from "@/lib/expose/palette";
 import { Section, SectionHead } from "./Section";
 import { demoDesign } from "./demo-design";
 
-/** Category of each demo row in the neighbourhood cell (its dot colour). */
+/** Category of each demo row in the venue cell (its dot colour). */
 const NEARBY = [
-  ["l1", "groceries"],
-  ["l2", "transit"],
-  ["l3", "health"],
-  ["l4", "nature"],
+  ["l1", "lodging"],
+  ["l2", "florists"],
+  ["l3", "bakeries"],
+  ["l4", "transit"],
 ] as const;
+
+/** The three planning pages the AI fills: checklist until the day, budget donut, run-of-show. */
+const PLAN_PAGES = ["timeline", "budget", "schedule"] as const;
 
 function Cell({ id, title, headline, text, className, children }: { id: string; title: string; headline: string; text: string; className?: string; children: React.ReactNode }) {
   return (
@@ -28,7 +31,7 @@ function Cell({ id, title, headline, text, className, children }: { id: string; 
   );
 }
 
-/** Six feature blocks with small product visuals (no screenshots: the real book pages and tokens). */
+/** Six feature blocks with small product visuals (no screenshots: the real packet pages and tokens). */
 export function FeatureSections() {
   const t = useTranslations("landing.features");
   const tc = useTranslations("landing.features.demo");
@@ -74,13 +77,31 @@ export function FeatureSections() {
             </ul>
           </div>
         </Cell>
-        <Cell id="f-texts" title={t("texts.title")} headline={t("texts.headline")} text={t("texts.text")} className="lg:col-span-3">
-          <div className="rounded-lg bg-background p-4 text-[15px] leading-relaxed text-neutral-800 shadow-sm">
-            {tc("sampleText")}
-            <span className="ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-0.5 animate-pulse bg-ziegel-500" aria-hidden="true" />
+        <Cell id="f-plan" title={t("plan.title")} headline={t("plan.headline")} text={t("plan.text")} className="lg:col-span-6">
+          <div className="grid max-w-3xl grid-cols-3 gap-3 sm:gap-5">
+            {PLAN_PAGES.map((p) => (
+              <SamplePage key={p} layout="elegant" kind={p} design={demoDesign("gallery")} />
+            ))}
           </div>
         </Cell>
-        <Cell id="f-brand" title={t("brand.title")} headline={t("brand.headline")} text={t("brand.text")} className="lg:col-span-3">
+        <Cell id="f-guests" title={t("guests.title")} headline={t("guests.headline")} text={t("guests.text")} className="lg:col-span-2">
+          <div className="max-w-[220px]">
+            <SamplePage layout="elegant" kind="seating" design={demoDesign("heritage")} />
+          </div>
+        </Cell>
+        <Cell id="f-inquiries" title={t("inquiries.title")} headline={t("inquiries.headline")} text={t("inquiries.text")} className="lg:col-span-2">
+          <div className="flex flex-col gap-2 rounded-lg bg-background p-4 text-sm leading-relaxed text-neutral-800 shadow-sm">
+            <span className="flex items-center gap-2 font-medium">
+              <Mail className="size-4 text-neutral-500" aria-hidden="true" />
+              {tc("subject")}
+            </span>
+            <p>
+              {tc("sampleText")}
+              <span className="ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-0.5 animate-pulse bg-ziegel-500" aria-hidden="true" />
+            </p>
+          </div>
+        </Cell>
+        <Cell id="f-brand" title={t("brand.title")} headline={t("brand.headline")} text={t("brand.text")} className="lg:col-span-2">
           <div className="flex flex-col gap-3">
             <div className="flex h-10 overflow-hidden rounded-lg shadow-sm" aria-hidden="true">
               {Object.values(PALETTE_PRESETS[1].palette).map((c, i) => (
@@ -94,24 +115,6 @@ export function FeatureSections() {
                 </span>
               ))}
             </div>
-          </div>
-        </Cell>
-        <Cell id="f-wifi" title={t("wifi.title")} headline={t("wifi.headline")} text={t("wifi.text")} className="lg:col-span-3">
-          <div className="grid max-w-xs grid-cols-2 gap-3">
-            <SamplePage layout="elegant" kind="facts" design={demoDesign("heritage")} />
-            <SamplePage layout="elegant" kind="arrival" design={demoDesign("heritage")} />
-          </div>
-        </Cell>
-        <Cell id="f-rules" title={t("rules.title")} headline={t("rules.headline")} text={t("rules.text")} className="lg:col-span-3">
-          <div className="flex flex-col gap-2">
-            {(["r1", "r2", "r3"] as const).map((k) => (
-              <div key={k} className="flex items-center gap-3 rounded-lg bg-background p-3 text-sm shadow-sm">
-                <span className="grid size-5 place-items-center rounded-full bg-emph text-emph-foreground">
-                  <Check className="size-3" aria-hidden="true" />
-                </span>
-                {tc(k)}
-              </div>
-            ))}
           </div>
         </Cell>
       </div>

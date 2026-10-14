@@ -13,7 +13,10 @@ import { Section, SectionHead } from "./Section";
 
 const PLANS = ["starter", "pro", "ultra"] as const;
 
-/** Pricing: single welcome book (30 EUR net) plus Starter/Pro/Ultra (prices from `GET /billing/plans`) with interval toggle. */
+/**
+ * Pricing: single planning packet (30 EUR net) plus Starter/Pro/Ultra (prices from `GET /billing/plans`) with interval
+ * toggle. The guest link (online RSVP) comes with the plans only.
+ */
 export function PricingSection() {
   const t = useTranslations("pricing");
   const locale = useLocale() as Locale;
@@ -59,6 +62,7 @@ export function PricingSection() {
               perExpose={perBook ? t("perExpose", { price: perBook }) : t("perExposeTbd")}
               features={[
                 quota != null ? t("quota", { n: quota }) : t("quotaTbd"),
+                t("guestLink"),
                 t("expiresNote"),
                 t("storageSub"),
                 t("featuresCommon"),

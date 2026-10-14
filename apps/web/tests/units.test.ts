@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COUNTRIES, englishVariantOf, formatRegionOf, normalizeCountry } from "@/lib/expose/units";
 import { buildExposeModel } from "@/lib/expose/model";
-import { wifiPayload, qrPath } from "@/lib/expose/wifi";
 import { DEMO_BRAND, sampleExpose } from "@/lib/demo/sample";
 
 describe("countries", () => {
@@ -16,7 +15,7 @@ describe("countries", () => {
     expect(normalizeCountry(null)).toBe("");
   });
 
-  it("the rental's country decides the English variant, then the account's region", () => {
+  it("the venue's country decides the English variant, then the account's region", () => {
     expect(englishVariantOf({ address: { country: "US" } }, "DE")).toBe("US");
     expect(englishVariantOf({ address: { country: "PT" } }, "US")).toBe("GB");
     expect(englishVariantOf({}, "US")).toBe("US");
@@ -27,78 +26,66 @@ describe("countries", () => {
   });
 });
 
-describe("welcome book model", () => {
-  it("builds the pages of a full book in reading order", () => {
+describe("planning packet model", () => {
+  it("builds the pages of a full packet in reading order", () => {
     const m = buildExposeModel(sampleExpose(), { brand: DEMO_BRAND });
-    // content pages in order; a page that continues on the next one (a long guide text) is listed once
     const kinds = m.pages
       .map((p) => p.kind)
       .filter((k) => !["statement", "photo", "opener", "gallery", "floorplan"].includes(k))
       .filter((k, i, all) => k !== all[i - 1]);
-    expect(kinds).toEqual(["cover", "description", "facts", "arrival", "features", "location", "picks", "contact"]);
-    expect(m.stats.map((s) => s.key)).toEqual(["checkin", "checkout", "guests"]);
-    expect(m.rules).toContain("Rauchen ist in der Unterkunft nicht erlaubt");
-    expect(m.picks.map((p) => p.no)).toEqual([1, 2, 3]);
-    expect(m.nearestHealth[0].name).toBe("Apotheke Mitte");
+    expect(kinds).toEqual(["cover", "description", "facts", "timeline", "budget", "schedule", "location", "vendors", "seating", "contact"]);
+    expect(m.stats.map((s) => s.key)).toEqual(["date", "guests", "budget"]);
+    expect(m.dateLine).toBe("Samstag, 12. Juni 2027");
+    expect(m.budget[0].amount).toMatch(/11.250/); // 45 % of 25,000
+    expect(m.keyDates[0].label).toBe("Save-the-Date verschicken"); // in date order
   });
 
   it("leaves out pages that would be empty", () => {
     const e = sampleExpose();
-    e.data = { title: "Leer", address: { city: "Berlin" } };
+    e.data = { title: "Leer", event_type: "party", date: "2027-01-01" };
     e.texts = { welcome: null, location: null };
     e.location = null;
     e.files = [];
+    e.guest_list = [];
     const kinds = buildExposeModel(e, { brand: DEMO_BRAND }).pages.map((p) => p.kind);
-    expect(kinds).toEqual(["cover", "facts", "contact"]); // the essentials page still shows the address
+    expect(kinds).toEqual(["cover", "facts", "contact"]);
   });
 
-  it("gives long arrival instructions a page each and splits many favourites", () => {
+  it("splits long lists over pages", () => {
     const e = sampleExpose();
     e.data = {
       ...e.data,
-      checkin_notes: "Schlüssel. ".repeat(100),
-      checkout_notes: "Müll. ".repeat(100),
-      favourites: Array.from({ length: 9 }, (_, i) => ({ name: `Ort ${i + 1}`, category: "food" as const, note: "Ein Tipp. ".repeat(12) })),
+      timeline: Array.from({ length: 40 }, (_, i) => ({ when: `${i}`, task: `Task ${i}`, done: false })),
+      inquiries: Array.from({ length: 6 }, (_, i) => ({ category: "photo", subject: `S${i}`, body: "Text. ".repeat(80) })),
     };
     const pages = buildExposeModel(e, { brand: DEMO_BRAND }).pages;
-    expect(pages.filter((p) => p.kind === "arrival").map((p) => (p as { part: string }).part)).toEqual(["in", "out"]);
-    const picks = pages.filter((p) => p.kind === "picks") as { range: [number, number] }[];
-    expect(picks.length).toBeGreaterThan(1);
-    expect(picks[picks.length - 1].range[1]).toBe(9);
+    const timeline = pages.filter((p) => p.kind === "timeline") as { range: [number, number] }[];
+    expect(timeline.length).toBeGreaterThan(2);
+    expect(timeline[timeline.length - 1].range[1]).toBe(40);
+    expect(pages.filter((p) => p.kind === "vendors").length).toBeGreaterThan(1);
   });
 
-  it("prints the region's emergency number unless the host gives one", () => {
-    const e = sampleExpose({ region: "US", language: "en" });
-    expect(buildExposeModel(e, { brand: DEMO_BRAND }).emergency).toBe("911");
-    e.data = { ...e.data, emergency: "112 · Police 110" };
-    expect(buildExposeModel(e, { brand: DEMO_BRAND }).emergency).toBe("112 · Police 110");
+  it("seats the guest list, or lays out tables for the expected guests", () => {
+    const m = buildExposeModel(sampleExpose(), { brand: DEMO_BRAND });
+    expect(m.tables.flatMap((t) => t.seats.map((s) => s.label))).toContain("Inge Weber +1");
+    expect(m.tables.flatMap((t) => t.seats.map((s) => s.label))).not.toContain("Tom Berg"); // declined
+    const e = sampleExpose();
+    e.guest_list = [];
+    expect(buildExposeModel(e, { brand: DEMO_BRAND }).tables.length).toBe(10); // 80 expected guests, 8 per table
   });
 
-  it("uses the custom host note when set and the standard sentence otherwise", () => {
+  it("uses the custom organiser note when set and the standard sentence otherwise", () => {
     const e = sampleExpose({ language: "de" });
     expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBeNull();
     e.texts = { ...e.texts, contact: "  Schreiben Sie uns jederzeit.  " };
     expect(buildExposeModel(e, { brand: DEMO_BRAND }).contactText).toBe("Schreiben Sie uns jederzeit.");
   });
 
-  it("uses American vocabulary for a US rental", () => {
+  it("writes dates and money for the packet's language", () => {
     const e = sampleExpose({ language: "en" });
-    e.data = { ...e.data, rules: ["recycling", "Shoes off, please"], address: { country: "US", city: "Austin" } };
-    expect(buildExposeModel(e, { brand: DEMO_BRAND }).rules).toEqual(["Please sort the trash for recycling", "Shoes off, please"]);
-    e.data = { ...e.data, address: { country: "GB", city: "Leeds" } };
-    expect(buildExposeModel(e, { brand: DEMO_BRAND }).rules[0]).toBe("Please sort the rubbish for recycling");
-  });
-});
-
-describe("Wi-Fi QR code", () => {
-  it("escapes special characters and handles open networks", () => {
-    expect(wifiPayload("Café;Gast", 'p"w:1')).toBe(String.raw`WIFI:T:WPA;S:Café\;Gast;P:p\"w\:1;;`);
-    expect(wifiPayload("Open", null)).toBe("WIFI:T:nopass;S:Open;;");
-  });
-
-  it("draws a square code", () => {
-    const { d, size } = qrPath(wifiPayload("Stadtpark-Gast", "sonnenbalkon24"));
-    expect(size).toBeGreaterThanOrEqual(21);
-    expect(d.startsWith("M")).toBe(true);
+    e.data = { ...e.data, currency: "USD", address: { country: "US", city: "Austin" } };
+    const m = buildExposeModel(e, { brand: DEMO_BRAND });
+    expect(m.dateLine).toBe("Saturday, June 12, 2027");
+    expect(m.budgetTotal).toBe("$25,000");
   });
 });

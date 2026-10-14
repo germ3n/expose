@@ -16,9 +16,9 @@ const base: ExposeSummary = {
 const make = (o: Partial<ExposeSummary>): ExposeSummary => ({ ...base, ...o });
 
 const list = [
-  make({ id: "a", title: "Loft Mitte", city: "Berlin", property_type: "apartment", status: "downloaded", created_at: "2026-09-10T12:00:00Z", updated_at: "2026-09-20T12:00:00Z" }),
-  make({ id: "b", title: "Villa am See", city: "München", property_type: "house", status: "purchased", region: "DE", created_at: "2026-10-05T12:00:00Z", updated_at: "2026-10-06T12:00:00Z" }),
-  make({ id: "c", title: null, city: "Madrid", property_type: "apartment", region: "ES", created_at: "2026-10-09T12:00:00Z", updated_at: "2026-10-09T12:00:00Z" }),
+  make({ id: "a", title: "Sommerfest Mitte", city: "Berlin", event_type: "party", status: "downloaded", created_at: "2026-09-10T12:00:00Z", updated_at: "2026-09-20T12:00:00Z" }),
+  make({ id: "b", title: "Hochzeit am See", city: "München", event_type: "wedding", status: "purchased", region: "DE", created_at: "2026-10-05T12:00:00Z", updated_at: "2026-10-06T12:00:00Z" }),
+  make({ id: "c", title: null, city: "Madrid", event_type: "party", region: "ES", created_at: "2026-10-09T12:00:00Z", updated_at: "2026-10-09T12:00:00Z" }),
 ];
 const ids = (l: ExposeSummary[]) => l.map((e) => e.id);
 
@@ -26,14 +26,14 @@ describe("filterExposes", () => {
   it("returns everything sorted by last change by default", () => {
     expect(ids(filterExposes(list, EMPTY_FILTERS))).toEqual(["c", "b", "a"]);
   });
-  it("searches title, city and the translated property type, ignoring case", () => {
-    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, query: "VILLA" }))).toEqual(["b"]);
+  it("searches title, city and the translated event type, ignoring case", () => {
+    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, query: "HOCHZEIT" }))).toEqual(["b"]);
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, query: "madrid" }))).toEqual(["c"]);
-    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, query: "wohnung" }, (c) => (c === "apartment" ? "Wohnung" : c)))).toEqual(["c", "a"]);
+    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, query: "fest" }, (c) => (c === "party" ? "Fest" : c)))).toEqual(["c", "a"]);
   });
-  it("combines status, rental type, city and region", () => {
+  it("combines status, event type, city and region", () => {
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, status: "downloaded" }))).toEqual(["a"]);
-    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, propertyType: "apartment", region: "ES" }))).toEqual(["c"]);
+    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, eventType: "party", region: "ES" }))).toEqual(["c"]);
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, city: "berlin" }))).toEqual(["a"]);
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, region: "ES" }))).toEqual(["c"]);
     expect(filterExposes(list, { ...EMPTY_FILTERS, status: "draft", region: "DE" })).toEqual([]);
@@ -46,7 +46,7 @@ describe("filterExposes", () => {
   it("sorts by creation date and by title, untitled last", () => {
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, sort: "newest" }))).toEqual(["c", "b", "a"]);
     expect(ids(filterExposes(list, { ...EMPTY_FILTERS, sort: "oldest" }))).toEqual(["a", "b", "c"]);
-    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, sort: "title" }))).toEqual(["a", "b", "c"]);
+    expect(ids(filterExposes(list, { ...EMPTY_FILTERS, sort: "title" }))).toEqual(["b", "a", "c"]);
   });
 });
 

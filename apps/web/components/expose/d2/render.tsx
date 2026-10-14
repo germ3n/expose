@@ -1,7 +1,7 @@
 import type { ExposeModel, PageSpec } from "@/lib/expose/model";
-import { Arrival, Contact, Cover, Description, Facts, Features, Floorplan, Gallery, Location, Opener, PhotoPage, Picks, Statement } from "./pages";
+import { BudgetPage, Contact, Cover, Description, Facts, Floorplan, Gallery, Location, Opener, PhotoPage, Schedule, Seating, Statement, Timeline, Vendors } from "./pages";
 
-/** Render one page of the welcome book from its generated design (v2). */
+/** Render one page of the planning packet from its generated design (v2). */
 export function renderPage2(
   model: ExposeModel,
   spec: PageSpec,
@@ -16,8 +16,16 @@ export function renderPage2(
       return <Facts key={index} {...common} />;
     case "description":
       return <Description key={index} {...common} text={spec.text} part={spec.part} />;
-    case "features":
-      return <Features key={index} {...common} features={spec.features} extra={spec.extra} />;
+    case "timeline":
+      return <Timeline key={index} {...common} range={spec.range} />;
+    case "budget":
+      return <BudgetPage key={index} {...common} />;
+    case "schedule":
+      return <Schedule key={index} {...common} range={spec.range} />;
+    case "vendors":
+      return <Vendors key={index} {...common} range={spec.range} part={spec.part} />;
+    case "seating":
+      return <Seating key={index} {...common} range={spec.range} part={spec.part} />;
     case "statement":
       return <Statement key={index} {...common} text={spec.text} />;
     case "photo":
@@ -30,10 +38,6 @@ export function renderPage2(
       return <Floorplan key={index} {...common} file={spec.file} />;
     case "location":
       return <Location key={index} {...common} region={opts.region} text={spec.text} part={spec.part} />;
-    case "arrival":
-      return <Arrival key={index} {...common} part={spec.part} />;
-    case "picks":
-      return <Picks key={index} {...common} range={spec.range} />;
     case "contact":
       return <Contact key={index} {...common} />;
   }

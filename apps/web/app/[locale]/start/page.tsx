@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/routing";
 export const metadata = { robots: { index: false } };
 
 /**
- * Target of every "Create welcome book" button. Signed-in users go straight to the
+ * Target of every "Create planning packet" button. Signed-in users go straight to the
  * wizard, everyone else to registration (which continues into the wizard afterwards).
  */
 export default async function StartPage({

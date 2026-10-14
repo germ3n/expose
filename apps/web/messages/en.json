@@ -26,18 +26,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Welcome Books for Holiday Rentals in Minutes – %brand%",
-    "homeDescription": "Create a welcome book for your holiday rental: import your house manual, %brand% finds what is nearby, writes the texts and designs a print-ready PDF with a Wi-Fi QR code. First book free.",
+    "homeTitle": "Event & Wedding Planner: Your Planning Packet in Minutes – %brand%",
+    "homeDescription": "Plan a wedding, birthday or company event: %brand% drafts the timeline, run-of-show, budget split and vendor inquiries, finds places near the venue and designs a print-ready PDF with a seating chart. First packet free.",
     "loginTitle": "Sign in",
     "registerTitle": "Create account",
     "forgotTitle": "Forgot password",
     "resetTitle": "New password",
     "verifyTitle": "Confirm e-mail",
-    "dashboardTitle": "My welcome books",
+    "dashboardTitle": "My planning packets",
     "profileTitle": "Profile",
     "billingTitle": "Plan and invoices",
-    "examplesTitle": "Example welcome books",
-    "examplesDescription": "Six design directions for welcome books at a glance, from quiet to bold. Shown with sample data."
+    "examplesTitle": "Example planning packets",
+    "examplesDescription": "Six design directions for planning packets at a glance, from quiet to bold. Shown with a sample wedding."
   },
   "locales": {
     "label": "Choose language",
@@ -60,12 +60,12 @@
     "pricing": "Pricing",
     "faq": "FAQ",
     "login": "Sign in",
-    "cta": "Create welcome book",
+    "cta": "Create planning packet",
     "ctaShort": "Get started",
     "dashboard": "Dashboard",
     "profile": "Profile",
     "billing": "Plan & invoices",
-    "createExpose": "Create welcome book",
+    "createExpose": "Create planning packet",
     "account": "Account",
     "logout": "Sign out"
   },
@@ -74,14 +74,9 @@
     "oauth_no_email": "Facebook did not share an e-mail address. Allow the e-mail permission at Facebook, or sign up with your e-mail address instead.",
     "captcha_required": "The bot check could not run. Please reload the page and try again; a content blocker may be stopping it.",
     "captcha_failed": "The bot check did not pass. Please try again.",
-    "expose_rate_limited": "Too many new welcome books in a short time. Please try again later.",
+    "expose_rate_limited": "Too many new planning packets in a short time. Please try again later.",
     "ai_rate_limited": "Too many AI requests in a short time. Please try again later.",
     "email_not_verified": "Please confirm your email address first.",
-    "import_blocked": "This website does not allow automated access (Airbnb, for example). Save your house manual or listing as a PDF and upload it above, or fill in the form.",
-    "import_failed": "The page could not be loaded. Please check the link.",
-    "import_empty": "No details about the place were found on this page.",
-    "import_url_invalid": "Please enter a valid link (https://…).",
-    "import_limit_reached": "The import limit for this welcome book has been reached.",
     "signup_limit_reached": "Too many accounts were created from this network. Please try again later.",
     "unknown_error": "Something went wrong. Please try again.",
     "network_error": "Cannot reach the server. Please check your internet connection.",
@@ -95,24 +90,24 @@
     "validation_error": "Please check your input.",
     "rate_limited": "Too many attempts. Please wait a moment.",
     "csrf_origin_mismatch": "The request was rejected for security reasons.",
-    "expose_not_found": "This welcome book was not found.",
-    "expose_locked": "This welcome book has already been downloaded and can no longer be edited.",
-    "location_limit_reached": "The maximum of 2 searches for places nearby has been reached for this welcome book.",
+    "expose_not_found": "This planning packet was not found.",
+    "expose_locked": "This planning packet has already been downloaded and can no longer be edited.",
+    "location_limit_reached": "The maximum of 2 searches around the venue has been reached for this packet.",
     "address_required": "Please enter an address first.",
     "address_not_found": "The address was not found. Please check street and city.",
-    "location_required": "Please search for places nearby or add a favourite place first.",
+    "location_required": "Please search around the venue or add a place first.",
     "text_manually_edited": "You have edited this text.",
-    "text_generation_limit_reached": "The text generation limit for this welcome book has been reached.",
+    "text_generation_limit_reached": "The text generation limit for this packet has been reached.",
     "payment_required": "Payment is required for the download.",
     "missing_required_fields": "Required details are still missing. Please complete them first.",
-    "already_purchased": "This welcome book has already been paid for.",
+    "already_purchased": "This planning packet has already been paid for.",
     "already_subscribed": "You already have a subscription.",
     "plan_unavailable": "This plan is not available yet.",
     "no_active_subscription": "You do not have an active subscription.",
     "already_on_plan": "You are already on this plan.",
     "payment_failed": "The payment was declined. Please check your payment details.",
     "billing_unavailable": "Billing is temporarily unavailable. Please try again later.",
-    "expose_not_downloaded": "This welcome book has not been downloaded yet.",
+    "expose_not_downloaded": "This planning packet has not been downloaded yet.",
     "file_too_large": "The file is too large.",
     "unsupported_file_type": "This file type is not supported.",
     "invalid_image": "The image could not be read.",
@@ -133,8 +128,19 @@
       "password_too_short": "The password needs at least 8 characters.",
       "too_small": "Value too small",
       "too_large": "Value too large",
-      "email_taken": "An account with this e-mail address already exists."
-    }
+      "email_taken": "An account with this e-mail address already exists.",
+      "too_long": "Too long"
+    },
+    "plan_needs_basics": "For the plan we need the type of event and the date (step 1).",
+    "plan_limit_reached": "The planning limit for this packet has been reached. You can still edit every line by hand.",
+    "plan_required": "Guest links are part of the plans. Choose a plan to share one.",
+    "too_many_guests": "This guest list has reached the maximum of 1,000 guests.",
+    "guest_not_found": "This guest is no longer on the list.",
+    "rsvp_not_found": "This guest link is not active.",
+    "rsvp_rate_limited": "Too many answers in a short time. Please try again later.",
+    "ai_empty_response": "The AI returned no result. Please try again.",
+    "render_failed": "The PDF could not be created. Please try again later.",
+    "too_many_files": "This packet has reached the maximum number of files."
   },
   "status": {
     "draft": "Draft",
@@ -147,7 +153,7 @@
     "htmlButton": "Export as HTML",
     "htmlStarted": "The HTML file has been created.",
     "confirmTitle": "Download the PDF now?",
-    "confirmText": "With the first download your welcome book is final. It can no longer be edited afterwards. Use “Duplicate” to create a copy as a new draft (counts as a new welcome book).",
+    "confirmText": "With the first download your planning packet is final. It can no longer be edited afterwards; the guest list stays open. Use “Duplicate” to create a copy as a new draft (counts as a new packet).",
     "confirm": "Download and lock",
     "cancel": "Cancel"
   },
@@ -158,7 +164,7 @@
   },
   "auth": {
     "side": {
-      "title": "Your welcome book is ready in minutes.",
+      "title": "Your planning packet is ready in minutes.",
       "point1": "Start for free, no credit card needed",
       "point2": "Live preview at every step",
       "point3": "You only pay when you download"
@@ -172,10 +178,10 @@
     "passwordHint": "At least 8 characters.",
     "language": "Language",
     "region": "Region",
-    "regionHint": "Sets the emergency number, units and formats in the book.",
+    "regionHint": "Sets the default currency, units and date formats in the packet.",
     "register": {
       "title": "Create account",
-      "subtitle": "Create your free account. Your welcome book is saved automatically.",
+      "subtitle": "Create your free account. Your planning packet is saved automatically.",
       "submit": "Create account & get started",
       "legal": "No credit card needed. By registering you accept our <terms>terms</terms>. How we process your data is described in the <privacy>privacy policy</privacy>.",
       "haveAccount": "Already registered?"
@@ -199,7 +205,7 @@
       "subtitle": "One moment, we are checking your link.",
       "done": "Your e-mail address is confirmed. Thank you!",
       "missingToken": "The link is incomplete. Please request a new one from your account.",
-      "toApp": "Go to my welcome books",
+      "toApp": "Go to my planning packets",
       "retry": "Back to sign in"
     },
     "verifyRequired": {
@@ -221,11 +227,11 @@
     }
   },
   "dashboard": {
-    "title": "My welcome books",
-    "subtitle": "All drafts and finished welcome books in one place.",
-    "new": "New welcome book",
-    "emptyTitle": "No welcome book yet",
-    "emptyText": "Import your house manual or fill in a short form, and see your first welcome book in a few minutes.",
+    "title": "My planning packets",
+    "subtitle": "All drafts and finished planning packets in one place.",
+    "new": "New planning packet",
+    "emptyTitle": "No planning packet yet",
+    "emptyText": "Enter the basics of your event or import your notes as a PDF, and see your first planning packet in a few minutes.",
     "untitled": "Untitled",
     "noCover": "No cover image",
     "locked": "Locked",
@@ -250,7 +256,6 @@
       "clear": "Clear filters",
       "status": "Status",
       "allStatuses": "All statuses",
-      "propertyType": "Type of place",
       "allTypes": "All types",
       "city": "Location",
       "allCities": "All locations",
@@ -258,33 +263,34 @@
       "allCountries": "All countries",
       "createdFrom": "Created from",
       "createdTo": "Created until",
-      "results": "{shown} of {total} welcome books",
-      "noResultsTitle": "No welcome book matches",
+      "results": "{shown} of {total} planning packets",
+      "noResultsTitle": "No planning packet matches",
       "noResultsText": "Try other search terms or clear the filters.",
       "sorts": {
         "updated": "Last changed",
         "newest": "Newest first",
         "oldest": "Oldest first",
         "title": "Title A to Z"
-      }
+      },
+      "eventType": "Type of event"
     },
     "plan": {
-      "noneTitle": "Single purchase: €30 net per welcome book",
-      "noneText": "You only pay at download. If you host several listings, a plan with a monthly quota pays off.",
-      "freeTitle": "Your first welcome book is free",
-      "freeText": "Create and download one welcome book at no cost. After that you pay per book (€30 net) or choose a plan with a monthly quota.",
+      "noneTitle": "Single purchase: €30 net per planning packet",
+      "noneText": "You only pay at download. If you plan several events, or want guests to answer online with a guest link, a plan pays off.",
+      "freeTitle": "Your first planning packet is free",
+      "freeText": "Create and download one planning packet at no cost. After that you pay per packet (€30 net) or choose a plan with a monthly quota and guest links.",
       "compare": "View plans",
       "title": "Your plan: {plan}",
       "renews": "Renews on {date}",
       "quotaLabel": "Monthly quota used",
-      "quota": "{left} of {total} welcome books left",
-      "expires": "Unused welcome books expire at the end of the period."
+      "quota": "{left} of {total} planning packets left",
+      "expires": "Unused planning packets expire at the end of the period."
     }
   },
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Only pay when you are satisfied.",
-    "subtitle": "Your first welcome book, PDF included, is free. After that you see every book for free in the live preview and only pay at download.",
+    "subtitle": "Your first planning packet, PDF included, is free. After that you see every packet for free in the live preview and only pay at download.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "yearlyHint": "2 months free when paid yearly",
@@ -292,13 +298,13 @@
     "tbd": "TBD",
     "perMonth": "net / month",
     "perYear": "net / year",
-    "perExpose": "About {price} per welcome book",
-    "perExposeTbd": "Price per welcome book: TBD",
-    "quotaTbd": "TBD welcome books per month",
-    "quota": "{n} welcome books per month",
-    "expiresNote": "Unused welcome books expire at the end of the month",
+    "perExpose": "About {price} per packet",
+    "perExposeTbd": "Price per packet: TBD",
+    "quotaTbd": "TBD packets per month",
+    "quota": "{n} planning packets per month",
+    "expiresNote": "Unused packets expire at the end of the month",
     "storageSub": "Permanent storage while the plan is active",
-    "featuresCommon": "Neighbourhood map, AI texts, Wi-Fi QR code, DE / EN / ES",
+    "featuresCommon": "Plan, budget chart, seating chart, venue map, DE / EN / ES",
     "recommended": "Recommended",
     "planCta": "Get started",
     "below1": "No credit card to start",
@@ -306,23 +312,24 @@
     "below3": "Invoice with VAT shown",
     "vatNote": "All prices net, plus {vat}% VAT.",
     "single": {
-      "name": "Single welcome book",
-      "audience": "For one holiday home",
-      "note": "net per welcome book",
-      "per": "First welcome book free, then pay at download",
+      "name": "Single planning packet",
+      "audience": "For one event",
+      "note": "net per packet",
+      "per": "First packet free, then pay at download",
       "f1": "Stored until 6 months of inactivity",
       "f2": "1 user",
       "f3": "No plan, no commitment",
-      "cta": "Create welcome book"
+      "cta": "Create planning packet"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "For hosts with a few listings" },
+      "audience": "For couples and families" },
       "pro": { "name": "Pro",
-      "audience": "For hosts with several listings" },
+      "audience": "For freelance planners and venues" },
       "ultra": { "name": "Ultra",
-      "audience": "For rental agencies with many listings" }
-    }
+      "audience": "For agencies and event teams" }
+    },
+    "guestLink": "Guest link: guests answer online (RSVP)"
   },
   "billing": {
     "title": "Plan and invoices",
@@ -331,7 +338,7 @@
     "checkoutSuccess": "Thank you, your plan is active.",
     "checkoutCancel": "The checkout was cancelled.",
     "currentPlan": "Current plan: {plan}",
-    "currentDetails": "{left} of {total} welcome books left. Renews on {date}.",
+    "currentDetails": "{left} of {total} planning packets left. Renews on {date}.",
     "plans": "Plans",
     "active": "Current plan",
     "unavailable": "Coming soon",
@@ -341,7 +348,7 @@
     "confirmCta": "Confirm change",
     "cancelCta": "Cancel",
     "confirmUpgradeTitle": "Upgrade to {plan}?",
-    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and welcome books you used on your current plan do not count.",
+    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and planning packets you used on your current plan do not count.",
     "confirmSwitchTitle": "Switch to {plan}?",
     "confirmSwitchBody": "Your current plan and its allowance stay until the end of the current period ({date}). From then on you are on the new plan. No credit or extra charge applies.",
     "planScheduled": "Done. The new plan starts on {date}.",
@@ -350,7 +357,7 @@
     "scheduled": "Starts {date}",
     "cancelSubscription": "Cancel subscription",
     "confirmCancelTitle": "Cancel your subscription?",
-    "confirmCancelBody": "You can keep using your plan and your remaining welcome books until {date}. After that the subscription ends and you will not be charged again. There is no refund for the current period.",
+    "confirmCancelBody": "You can keep using your plan and your remaining planning packets until {date}. After that the subscription ends and you will not be charged again. There is no refund for the current period.",
     "confirmCancelCta": "Cancel subscription",
     "keepIt": "Keep it",
     "cancelNotice": "Your subscription ends on {date}. You can use your plan until then.",
@@ -382,27 +389,27 @@
       "copied": "Link copied.",
       "signups": "Sign-ups",
       "customers": "Paying customers",
-      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free welcome book} other {# free welcome books}}.",
-      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free welcome book} other {# free welcome books}}.",
-      "rewardInvitee": "They get {n, plural, one {# extra free welcome book} other {# extra free welcome books}} as well.",
+      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free planning packet} other {# free planning packets}}.",
+      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free planning packet} other {# free planning packets}}.",
+      "rewardInvitee": "They get {n, plural, one {# extra free planning packet} other {# extra free planning packets}} as well.",
       "rewardCap": "Rewarded so far: {done} of {cap} sign-ups."
     },
     "title": "Profile",
-    "subtitle": "These details appear on the host page of every new welcome book.",
-    "brokerData": "Host details",
-    "company": "Business name (optional)",
-    "name": "Your name, as guests see it",
-    "phone": "Phone for guests",
-    "emailPublic": "E-mail for guests",
+    "subtitle": "These details appear on the contact page of every new planning packet.",
+    "brokerData": "Organiser details",
+    "company": "Company or planning studio (optional)",
+    "name": "Your name, as printed in the packet",
+    "phone": "Phone (contact page)",
+    "emailPublic": "E-mail (contact page)",
     "website": "Website",
     "address": "Postal address",
     "imprint": "Legal notice (optional)",
-    "imprintHint": "Only if you let commercially and need one. The welcome book does not print it at the moment.",
+    "imprintHint": "Only if you plan events commercially and need one. The packet does not print it at the moment.",
     "branding": "Brand",
     "brandColor": "Brand colour",
     "brandColorHint": "A matching palette can be generated from it in the design step.",
     "logo": "Logo",
-    "photo": "Photo (host page)",
+    "photo": "Photo (contact page)",
     "logoAlt": "Your logo",
     "photoAlt": "Your photo",
     "replace": "Replace",
@@ -414,31 +421,31 @@
     "fonts": "Typeface",
     "clearHouseStyle": "Remove house style",
     "clearHouseStyleTitle": "Remove house style?",
-    "clearHouseStyleText": "New welcome books will start with the default style again. Existing books stay unchanged.",
+    "clearHouseStyleText": "New planning packets will start with the default style again. Existing packets stay unchanged.",
     "houseStyleCleared": "House style removed.",
     "noHouseStyle": "No house style saved yet. You can save it in the wizard (design step).",
     "preferences": "Preferences",
     "uiLanguage": "Interface language",
     "region": "Region",
-    "regionHint": "Sets the emergency number, units and formats in the book.",
+    "regionHint": "Sets the default currency, units and date formats in the packet.",
     "save": "Save",
     "saved": "Profile saved.",
     "cancel": "Cancel",
     "exportData": "Your data",
-    "exportDataText": "Download a copy of everything we store about your account: account and profile details, welcome books with their data and texts, orders, invoices and support messages, as a JSON file. Uploaded files are listed but not included; you can request them from support.",
+    "exportDataText": "Download a copy of everything we store about your account: account and profile details, planning packets with their data, plans and texts, orders, invoices and support messages, as a JSON file. Uploaded files are listed but not included; you can request them from support.",
     "exportDataButton": "Download my data",
     "dangerZone": "Delete account",
     "deleteAccount": "Delete account",
     "deleteAccountTitle": "Really delete your account?",
-    "deleteAccountText": "Your account including all welcome books and files will be deleted permanently. If you have an active plan, cancel it first."
+    "deleteAccountText": "Your account including all planning packets, guest lists and files will be deleted permanently. If you have an active plan, cancel it first."
   },
   "wizard": {
-    "stepsLabel": "Steps of the welcome book wizard",
+    "stepsLabel": "Steps of the planning packet wizard",
     "stepOf": "Step {n} of {total}",
     "stepMissing": "required details missing",
     "stepDone": "complete",
-    "steps": {"1": "The basics", "2": "Neighbourhood", "3": "Photos", "4": "Texts", "5": "Layout", "6": "Review & buy"},
-    "intro": {"1": "Import your house manual or listing, or fill in the form: arrival, Wi-Fi, house rules and what guests should know.", "2": "Check the address and let us find shops, pharmacies, transport and sights nearby. Then add your own favourite places.", "3": "Add photos of the place, set the order and choose the cover image.", "4": "Choose the language of the book and have the welcome message and the neighbourhood guide written.", "5": "Your design is set. Open a group only if you want to change something; every change shows in the preview at once.", "6": "Page through the finished welcome book, check that nothing is missing and download it."},
+    "steps": {"1": "The event", "2": "Venue & photos", "3": "Guests & seating", "4": "Plan & texts", "5": "Layout", "6": "Review & buy"},
+    "intro": {"1": "Import a brief or offer as PDF, or fill in the form: the basics, the vibe, key dates and the vendors you want.", "2": "Where it takes place. We search hotels for guests, florists, bakeries, beauty, restaurants, transport and parking nearby. Add photos of the venue or a moodboard.", "3": "Paste your guest list, track answers, and see the seating chart take shape. Guests can answer online with an RSVP link.", "4": "Let the AI plan the timeline, the run-of-show, the budget split and the vendor inquiries. Then the introduction and the venue text.", "5": "Your design is set. Open a group only if you want to change something; every change shows in the preview at once.", "6": "Page through the finished planning packet, check that nothing is missing and download it."},
     "back": "Back",
     "next": "Next",
     "close": "To dashboard",
@@ -482,19 +489,20 @@
         "quote": "Quote",
         "caption": "Caption",
         "stats": "At a glance",
-        "facts": "Essentials",
-        "extras": "Good to know",
-        "details": "Good to know",
-        "features": "House rules",
+        "facts": "Key facts",
         "groups": "Nearby places",
         "contact": "Contact details",
-        "wifi": "Wi-Fi",
-        "checkin": "Check-in",
-        "checkout": "Check-out",
-        "picks": "Favourite places",
-        "emergency": "In an emergency",
-        "person": "Host",
-        "mark": "Logo / name"
+        "person": "Organiser",
+        "mark": "Logo / name",
+        "vibe": "Theme and vibe",
+        "keydates": "Key dates",
+        "checklist": "Checklist",
+        "chart": "Budget chart",
+        "schedule": "Run-of-show",
+        "vendors": "Vendors",
+        "inquiries": "Inquiry templates",
+        "summary": "Summary",
+        "tables": "Tables"
       }
     },
     "arrange": {
@@ -510,13 +518,13 @@
       "creating": "Creating a new draft …",
       "stage": "Step {n} of {total}",
       "paletteTitle": "Your colours",
-      "paletteText": "Pick the colours of your welcome book. Your own colours come first; every palette can be adjusted colour by colour. The designs you see next all use them.",
+      "paletteText": "Pick the colours of your planning packet. Your own colours come first; every palette can be adjusted colour by colour. The designs you see next all use them.",
       "paletteOwn": "Your colours",
       "paletteAdjust": "Adjust colours",
       "paletteContinue": "Show designs in these colours",
       "paletteBack": "Change colours",
       "layoutTitle": "Choose your design",
-      "layoutText": "Six designs in your colours, each with a different cover and page structure. Not the right one yet? Ask for new suggestions. This choice applies to the whole welcome book.",
+      "layoutText": "Six designs in your colours, each with a different cover and page structure. Not the right one yet? Ask for new suggestions. This choice applies to the whole planning packet.",
       "moreDesigns": "New suggestions",
       "useDesign": "Use this design",
       "pickFirst": "Choose a design to continue.",
@@ -532,12 +540,12 @@
       "locked": "Locked"
     },
     "locked": {
-      "text": "This welcome book has been downloaded and is locked. You can view it, download it again or duplicate it as a new draft.",
+      "text": "This planning packet has been downloaded and is locked. You can view it, download it again or duplicate it as a new draft. The guest list stays open.",
       "duplicate": "Duplicate"
     },
     "source": {
       "web": "Web",
-      "webHint": "Taken from your listing. Please check.",
+      "webHint": "Taken from a web page. Please check.",
       "pdf": "PDF",
       "ai": "AI",
       "pdfHint": "Taken from your PDF. Please check.",
@@ -546,86 +554,73 @@
     },
     "fields": {
       "choose": "Select",
-      "title": "Name of the place",
-      "property_type": "Type",
-      "bedrooms": "Bedrooms",
-      "bathrooms": "Bathrooms",
+      "title": "Name of the event",
       "street": "Street",
       "number": "House number",
       "zip": "Postcode",
       "city": "City",
       "country": "Country",
       "address": "Address",
-      "titlePlaceholder": "e.g. Sea-view loft in Alfama",
-      "guests": "Max. guests",
-      "checkin_from": "Check-in from",
-      "checkin_until": "Check-in until",
-      "checkout_by": "Check-out by",
-      "checkin_notes": "How to get in",
-      "checkin_notesPlaceholder": "Where the keys are, door or key-box codes, which floor, where to park for unloading …",
-      "checkout_notes": "Before you leave",
-      "checkout_notesPlaceholder": "Dishes, rubbish, windows, where to leave the keys …",
-      "wifi_name": "Wi-Fi network",
-      "wifi_password": "Wi-Fi password",
-      "parking": "Parking",
-      "parkingPlaceholder": "e.g. Free on the street, or space no. 4 in the courtyard",
-      "emergency": "Emergency number",
-      "emergencyHint": "Leave empty for the standard number of your country (e.g. 112)."
+      "titlePlaceholder": "e.g. Anna & Ben's wedding",
+      "guests": "Expected guests",
+      "event_type": "Type of event",
+      "hosts": "Hosts",
+      "date": "Date",
+      "start_time": "Starts",
+      "end_time": "Ends",
+      "budget": "Total budget",
+      "currency": "Currency",
+      "vibe": "Theme and vibe",
+      "vibePlaceholder": "e.g. Relaxed garden party, sage green and cream, long tables, lots of candles",
+      "venue_name": "Venue",
+      "venue_namePlaceholder": "e.g. Gut Lindenhof",
+      "table_size": "Seats per table",
+      "table_sizeHint": "Unset: 8."
     },
     "data": {
-      "urlTitle": "Import from your listing",
-      "urlText": "Paste the link to your listing page. We take over what it states, and the photos if you want.",
-      "url": {
-        "label": "Link to the listing",
-        "placeholder": "https://www.example.com/rooms/123",
-        "submit": "Import",
-        "reading": "Reading the listing …",
-        "images": "Also import the photos",
-        "hint": "For your own listings only: you need the rights to the texts and photos. Some platforms (Airbnb, for example) block automated access; use the PDF import or the form in that case.",
-        "done": "The listing was imported. Please check the marked values."
-      },
-      "pdfTitle": "Import your house manual",
-      "pdfText": "Upload the PDF you give guests today, or any notes as PDF. We take over times, Wi-Fi, rules and tips.",
+      "pdfTitle": "Import a brief or an offer",
+      "pdfText": "Upload your notes, a venue offer or an existing plan as PDF. We take over date, guests, budget, venue, key dates and vendors.",
       "pdf": {
         "label": "Drop a PDF here or select one",
         "uploading": "Uploading …",
         "reading": "Reading data …",
-        "hint": "House manual, welcome letter or notes. Pictures in the PDF are added as photos.",
+        "hint": "Notes, venue offer, existing plan. Pictures in the PDF are added as photos.",
         "done": "The data has been read.",
         "found": "{n} fields taken from the PDF. Please check the marked values."
       },
-      "basics": "The place",
-      "removeExtra": "Remove {name}",
-      "extraLabel": "Topic, e.g. Heating",
-      "extraValue": "What guests should know",
-      "addExtra": "Add",
-      "arrivalTitle": "Arrival and departure",
-      "arrivalText": "Times and step-by-step instructions. They are printed exactly as you write them.",
-      "essentialsTitle": "Wi-Fi, parking, emergencies",
-      "essentialsText": "The Wi-Fi gets a QR code in the book: guests scan it and are online. Without an emergency number we print your country's standard one.",
-      "rulesTitle": "House rules",
-      "rulesText": "Pick the usual ones or write your own. Keep each rule to one short sentence.",
-      "rules": "Rules",
-      "removeRule": "Remove {name}",
-      "addRulePlaceholder": "Another rule, e.g. Please use the beach towels in the hallway",
-      "addRule": "Add",
-      "extraTitle": "Good to know",
-      "extraText": "Heating, rubbish, washing machine, the tricky front door: anything guests ask you about."
+      "basics": "The basics",
+      "vibeTitle": "The vibe",
+      "vibeText": "Theme, style, colours, mood. It shapes the design of the packet and the plan the AI writes.",
+      "keyDatesTitle": "Key dates",
+      "keyDatesText": "Deadlines and milestones on the way: save-the-dates, RSVP deadline, final numbers to the caterer.",
+      "keyDatesEmpty": "No key dates yet.",
+      "addKeyDate": "Add date",
+      "keyDateDate": "Date {n}",
+      "keyDateLabel": "What happens on date {n}",
+      "keyDatePlaceholder": "e.g. RSVP deadline",
+      "vendorsTitle": "Vendors",
+      "vendorsText": "Who you have booked and who you still need, with your wishes. The AI writes inquiries for the open ones.",
+      "vendorsEmpty": "No vendors yet.",
+      "addVendor": "Add vendor",
+      "vendorCategory": "Kind of vendor {n}",
+      "vendorName": "Name (if known)",
+      "vendorNote": "Your wishes, e.g. documentary style, no posed group shots",
+      "vendorBooked": "Booked"
     },
     "location": {
-      "addressTitle": "Address",
-      "addressText": "The address of the place. It is printed on the essentials page and used to find what is nearby.",
+      "addressTitle": "The venue",
+      "addressText": "Name and address. It is printed in the packet and used to find what is nearby.",
       "hideAddress": "Do not print the exact address",
-      "hideAddressHint": "The address is only used for the analysis. The book shows only the town and an approximate area on the map.",
+      "hideAddressHint": "The address is only used for the search. The packet shows only the town and an approximate area on the map.",
       "analysisTitle": "What is nearby",
-      "analysisText": "We look for groceries, restaurants, public transport, pharmacies, sights, parks and bars around the place.",
-      "analyze": "Find places nearby",
+      "analysisText": "We look for hotels for your guests, florists, bakeries, hair and beauty, restaurants, transport and parking around the venue.",
+      "analyze": "Search around the venue",
       "reanalyze": "Analyse again",
       "analyzing": "Analysing …",
       "remaining": "{left} of {max} analyses left",
       "needAddress": "Please enter at least the city or street first.",
-      "limitReached": "You have used all searches for this book. The result stays saved.",
-      "done": "The neighbourhood has been analysed.",
+      "limitReached": "You have used all searches for this packet. The result stays saved.",
+      "done": "The surroundings have been searched.",
       "resultTitle": "Result",
       "removePlace": "Remove {name}",
       "addedByHand": "added by hand",
@@ -638,29 +633,18 @@
       "addButton": "Add place",
       "editHint": "Remove places that don't fit, or add ones the analysis missed. Your changes stay when you analyse again.",
       "nothingFound": "Nothing was found nearby.",
-      "mapLabel": "Map with the rental and places nearby",
+      "mapLabel": "Map with the venue and places nearby",
       "mapCredit": "Map data © Google",
       "mapConsentButton": "Load Google map",
       "mapConsentText": "The interactive map comes from Google. Loading it sends your IP address to Google. The PDF always contains the map.",
       "mapConsentRevoke": "Switch the Google map off again in this browser",
-      "approx": "Approximate location",
-      "favouritesTitle": "Your favourite places",
-      "favouritesText": "Your own tips get a page of their own: the café you love, the best beach, the walk at sunset. Up to 10.",
-      "favouritesEmpty": "No favourites yet.",
-      "favouritesMax": "That is the maximum of {max} places.",
-      "favouriteAdd": "Add a place",
-      "favouriteName": "Name of the place",
-      "favouriteCategory": "Kind of place",
-      "favouriteNote": "Your tip, e.g. Go early on Saturdays, the market is next door",
-      "favouriteUp": "Move {name} up",
-      "favouriteDown": "Move {name} down",
-      "favouriteRemove": "Remove {name}"
+      "approx": "Approximate location"
     },
     "images": {
-      "photosTitle": "Photos of the place",
-      "photosText": "The first photo, or the one marked with a star, is the cover image.",
-      "plansTitle": "Floor plans",
-      "plansText": "Floor plans get a page of their own in the welcome book.",
+      "photosTitle": "Photos & moodboard",
+      "photosText": "The venue, inspiration, colours. The first photo, or the one with a star, is the cover.",
+      "plansTitle": "Floor plans of the venue",
+      "plansText": "Helpful for the seating and the set-up. Printed on their own pages.",
       "uploadPhotos": "Drop photos here or select them",
       "uploadPlans": "Drop floor plans here or select them",
       "hint": "JPG or PNG",
@@ -672,11 +656,11 @@
       "delete": "Delete"
     },
     "texts": {
-      "languageTitle": "Language of the book",
-      "languageText": "Applies to the generated texts and all fixed texts in the book. It can differ from the interface language.",
-      "language": "Language of the book",
-      "locationTitle": "Neighbourhood guide",
-      "location": {"label": "Neighbourhood guide", "placeholder": "No text yet. Find places nearby or add your favourites first (step 2)."},
+      "languageTitle": "Language of the packet",
+      "languageText": "Applies to the generated texts and all fixed texts in the packet. It can differ from the interface language.",
+      "language": "Language of the packet",
+      "locationTitle": "The venue and its surroundings",
+      "location": {"label": "The venue and its surroundings", "placeholder": "No text yet. Search around the venue first (step 2)."},
       "generate": "Generate text",
       "regenerate": "Generate again",
       "generated": "The text has been created.",
@@ -687,18 +671,15 @@
       "contactLabel": "Sentence above your contact details",
       "contactReset": "Use standard sentence",
       "contactHint": "Shown on the last page. Leave it empty for the standard sentence. Up to {max} characters.",
-      "needLocation": "For the neighbourhood guide we need places nearby or at least one of your favourites (step 2).",
+      "needLocation": "For this text we need the search around the venue (step 2).",
       "overwriteTitle": "Overwrite your own text?",
       "overwriteText": "You have edited this text. If you generate it again, your version is lost.",
       "overwrite": "Overwrite",
       "cancel": "Cancel",
-      "welcomeTitle": "Welcome message",
-      "welcomeText": "The first page guests read. Written from your details and photos; your Wi-Fi password, codes and arrival notes are not sent to the AI for it.",
-      "welcome": {
-        "label": "Welcome message",
-        "placeholder": "No text yet. Generate one or write it yourself."
-      },
-      "locationText": "Written from the places found nearby and your own favourites."
+      "welcomeTitle": "Introduction",
+      "welcomeText": "The first page of the packet. Written from your details and photos.",
+      "welcome": {"label": "Introduction", "placeholder": "No text yet. Generate one or write it yourself."},
+      "locationText": "Written from the places found around the venue: hotels, transport, parking, local vendors."
     },
     "design": {
       "arrange": {
@@ -714,33 +695,36 @@
         "blocks": {
           "photo": "Photo",
           "stats": "At a glance",
-          "facts": "Essentials",
+          "facts": "Key facts",
           "lead": "Lead",
           "body": "Text",
-          "features": "House rules",
-          "details": "Good to know",
           "map": "Map",
           "groups": "Nearby places",
-          "wifi": "Wi-Fi",
-          "checkin": "Check-in",
-          "checkout": "Check-out",
-          "picks": "Favourite places"
+          "vibe": "Theme and vibe",
+          "keydates": "Key dates",
+          "checklist": "Checklist",
+          "vendors": "Vendors",
+          "inquiries": "Inquiry templates",
+          "summary": "Summary",
+          "tables": "Tables"
         },
         "resetOrder": "Original order",
         "kinds": {
           "cover": "Cover",
-          "facts": "Essentials",
-          "description": "Welcome",
-          "features": "House rules",
-          "gallery": "Gallery",
+          "facts": "At a glance",
+          "description": "Introduction",
+          "gallery": "Photos & moodboard",
           "floorplan": "Floor plan",
-          "location": "Neighbourhood",
-          "contact": "Host & emergencies",
+          "location": "The venue",
+          "contact": "Contact",
           "statement": "Statement",
           "photo": "Photo",
           "opener": "Chapter opener",
-          "arrival": "Arrival & departure",
-          "picks": "Favourite places"
+          "timeline": "Planning timeline",
+          "budget": "Budget",
+          "schedule": "Run-of-show",
+          "vendors": "Vendors & inquiries",
+          "seating": "Seating chart"
         }
       },
       "tweaks": {
@@ -776,8 +760,8 @@
           "frame_background": "Page background",
           "pages_compose": "Page family",
           "pages_rhythm": "Rhythm",
-          "pages_facts": "Essentials",
-          "pages_features": "House rules",
+          "pages_facts": "At a glance",
+          "pages_features": "Lists",
           "pages_gallery": "Gallery",
           "cover_mark": "Show logo / name on the cover",
           "cover_variant": "Cover layout",
@@ -878,14 +862,14 @@
         }
       },
       "groups": {
-        "colors": { "title": "Colours", "hint": "The five colours of the welcome book" },
+        "colors": { "title": "Colours", "hint": "The five colours of the planning packet" },
         "type": { "title": "Fonts", "hint": "Typefaces, sizes and spacing" },
         "frame": { "title": "General layout", "hint": "Margins, corners, page header and footer" },
-        "families": { "title": "Page content", "hint": "How photos, essentials, house rules and the gallery are arranged" },
+        "families": { "title": "Page content", "hint": "How photos, the at-a-glance page and the gallery are arranged" },
         "cover": { "title": "Cover", "hint": "Structure and colour of the front page" },
         "order": { "title": "Page order", "hint": "Reorder or hide pages and the blocks on a page" },
-        "branding": { "title": "Logo and contact", "hint": "Your logos and your contact details in the welcome book" },
-        "house": { "title": "House style", "hint": "Start new welcome books with this look" }
+        "branding": { "title": "Logo and contact", "hint": "Your logos and your contact details in the planning packet" },
+        "house": { "title": "House style", "hint": "Start new planning packets with this look" }
       },
       "layouts": {
         "minimal": { "name": "Minimal" },
@@ -895,18 +879,18 @@
       },
       "branding": {
         "logo": "Logo",
-        "logoHint": "Shown on the cover and the host page. It comes from your profile.",
+        "logoHint": "Shown on the cover and the contact page. It comes from your profile.",
         "footerLogo": "Footer logo (optional)",
-        "footerLogoHint": "Only for this welcome book: shown in the footer of every inner page. Without one, your profile logo is used there as well.",
+        "footerLogoHint": "Only for this planning packet: shown in the footer of every inner page. Without one, your profile logo is used there as well.",
         "footerLogoRemove": "Remove footer logo",
-        "profileHint": "Changes also apply to your profile and all new welcome books.",
+        "profileHint": "Changes also apply to your profile and all new planning packets.",
         "toProfile": "To profile"
       },
       "saveHouseStyle": "Save as house style",
       "houseStyleSaved": "House style saved."
     },
     "review": {
-      "previewTitle": "Your welcome book",
+      "previewTitle": "Your planning packet",
       "previewText": "All pages in preview. Until payment the preview carries a watermark; afterwards it does not.",
       "previewTextPaid": "All pages in preview, without a watermark.",
       "complete": {
@@ -916,253 +900,365 @@
         "goToStep": "Go to step {n}",
         "hints": {
           "cover": "No photo has been added yet.",
-          "location": "The places nearby have not been searched yet.",
-          "locationText": "The neighbourhood guide is still missing.",
-          "welcomeText": "The welcome message is still missing.",
-          "wifi": "No Wi-Fi details yet.",
-          "favourites": "You have not added any favourite places yet."
+          "location": "The surroundings of the venue have not been searched yet.",
+          "locationText": "The text about the venue is still missing.",
+          "welcomeText": "The introduction is still missing.",
+          "plan": "The plan (timeline, run-of-show, budget) has not been written yet.",
+          "guests": "The guest list is still empty."
         }
       },
       "buy": {
-        "title": "Buy welcome book",
+        "title": "Buy planning packet",
         "net": "net",
         "vat": "plus {vat}% VAT ({gross} gross)",
         "quotaTitle": "Use plan quota",
-        "quotaText": "1 of your {left} remaining welcome books (of {total}) will be used.",
+        "quotaText": "1 of your {left} remaining planning packets (of {total}) will be used.",
         "useQuota": "Use quota",
         "pay": "Pay now",
         "blocked": "Please complete the missing required details first.",
         "watermarkNote": "After payment the watermark disappears: in the preview and in the PDF.",
         "lockWarningTitle": "Not editable afterwards",
-        "lockWarningText": "With the first download the welcome book is final. You cannot change it afterwards. Check all pages now.",
-        "paid": "Paid. You can now download the welcome book.",
+        "lockWarningText": "With the first download the planning packet is final. You cannot change it afterwards; the guest list stays open. Check all pages now.",
+        "paid": "Paid. You can now download the planning packet.",
         "paidToast": "Payment successful.",
         "cancelledToast": "The payment was cancelled.",
-        "quotaUsed": "One welcome book from your quota has been used.",
-        "freeTitle": "Your first welcome book is free",
-        "freeText": "This welcome book is on us. After this one, each book costs €30 net, or you can pick a plan.",
-        "useFree": "Use my free welcome book",
-        "freeUsed": "Free welcome book used. You can download it now.",
+        "quotaUsed": "One planning packet from your quota has been used.",
+        "freeTitle": "Your first planning packet is free",
+        "freeText": "This planning packet is on us. After this one, each packet costs €30 net, or you can pick a plan.",
+        "useFree": "Use my free planning packet",
+        "freeUsed": "Free planning packet used. You can download it now.",
         "lockedTitle": "Locked",
-        "lockedText": "This welcome book has been downloaded and can no longer be edited. You can download it again as often as you like.",
+        "lockedText": "This planning packet has been downloaded and can no longer be edited. You can download it again as often as you like.",
         "duplicate": "Duplicate as new draft",
         "duplicated": "Copy created as a new draft.",
-        "duplicateHint": "The duplicate counts as a new welcome book (new purchase or quota)."
+        "duplicateHint": "The duplicate counts as a new planning packet (new purchase or quota)."
       }
+    },
+    "guests": {
+      "summaryTitle": "Answers so far",
+      "counts": {
+        "invited": "Invited",
+        "yes": "Coming",
+        "pending": "Not answered",
+        "no": "Declined"
+      },
+      "dietary": "Dietary needs",
+      "rsvpTitle": "Guest link (RSVP)",
+      "rsvpText": "Share one link: guests say whether they come, with how many and what they eat. Answers land here, also after the download.",
+      "rsvpCreate": "Create guest link",
+      "rsvpLink": "Guest link",
+      "rsvpOff": "Switch off",
+      "rsvpHint": "Anyone with the link can answer. Switching it off keeps the answers; a new link gets a new address.",
+      "rsvpNeedsPlan": "Guest links are part of the plans. Single packets keep the guest list for you to fill in.",
+      "rsvpPlans": "See the plans",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "copyFailed": "Copying did not work. Select the link and copy it by hand.",
+      "listTitle": "Guest list",
+      "listText": "Names stay private: the AI only ever sees numbers and groups.",
+      "paste": "Add guests",
+      "pastePlaceholder": "One guest per line: Name, Group\nInge Weber +1, Family\nJonas Hahn, Friends",
+      "pasteHint": "Paste from a spreadsheet works too. “+1” after a name adds a companion.",
+      "add": "Add guests ({n})",
+      "name": "Name",
+      "group": "Group",
+      "plusOnes": "+",
+      "dietaryShort": "Dietary",
+      "rsvp": "Answer",
+      "status": {
+        "pending": "Not answered",
+        "yes": "Coming",
+        "no": "Declined"
+      },
+      "viaLink": "via guest link",
+      "remove": "Remove {name}",
+      "empty": "No guests yet.",
+      "seatingTitle": "Seating chart",
+      "seatingText": "A first draft: everyone who has accepted or not answered gets a seat, groups sit together. It updates with the list.",
+      "seatingSummary": "{seats} seats at {tables} tables.",
+      "seatingDraft": "Without a guest list: {tables} tables for the expected guests.",
+      "seatingNone": "No seating chart yet: add guests, or the expected number of guests in step 1."
+    },
+    "plan": {
+      "aiTitle": "Your plan",
+      "aiText": "The AI writes the planning timeline, the run-of-show, the budget split and inquiries to the vendors you still need, from everything in step 1. Guest names are never sent.",
+      "generate": "Plan my event",
+      "regenerate": "Plan again",
+      "generating": "Planning … (about a minute)",
+      "done": "Your plan is ready.",
+      "needBasics": "Needs the type of event and the date (step 1).",
+      "overwriteTitle": "Plan again?",
+      "overwriteText": "The timeline, the run-of-show, the budget split and the inquiries are replaced, including your own changes.",
+      "empty": "Nothing here yet.",
+      "timelineTitle": "Planning timeline",
+      "timelineText": "What to do when, until the day. Tick what is done.",
+      "addTask": "Add task",
+      "taskDone": "Task {n} done",
+      "when": "When",
+      "whenPlaceholder": "e.g. 6 weeks before",
+      "task": "Task {n}",
+      "scheduleTitle": "Run-of-show",
+      "scheduleText": "The day, hour by hour, with who is responsible.",
+      "addItem": "Add line",
+      "time": "Time {n}",
+      "item": "What happens {n}",
+      "who": "Who",
+      "budgetTitle": "Budget split",
+      "budgetText": "Shares of the total budget; the packet shows them as a chart with the amounts.",
+      "addBudget": "Add category",
+      "category": "Category {n}",
+      "percent": "Share of category {n} in %",
+      "note": "Note",
+      "sum": "Together {sum} %",
+      "inquiriesTitle": "Inquiry templates",
+      "inquiriesText": "E-mails to send to vendors. Copy them or print them with the packet.",
+      "addInquiry": "Add inquiry",
+      "inquiryCategory": "Vendor of inquiry {n}",
+      "subject": "Subject",
+      "body": "Text of inquiry {n}"
+    },
+    "rows": {
+      "up": "Move row {n} up",
+      "down": "Move row {n} down",
+      "remove": "Remove row {n}",
+      "max": "That is the maximum of {max}."
     }
   },
   "landing": {
     "hero": {
-      "eyebrow": "For holiday-rental hosts",
-      "title": "A welcome book your guests actually read. Ready in minutes.",
-      "subtitle": "Import your house manual as a PDF or fill in a short form. %brand% finds what is nearby, writes the welcome message and a neighbourhood guide, and designs a print-ready PDF with a Wi-Fi QR code. You see every page live.",
-      "ctaPrimary": "Create your welcome book",
+      "eyebrow": "For weddings, birthdays and company events",
+      "title": "Plan your event in one packet. Ready in minutes.",
+      "subtitle": "Enter the basics or import your notes as a PDF. %brand% plans the timeline, the run-of-show and the budget split, finds hotels, florists and transport near the venue, drafts inquiries to vendors and designs a print-ready PDF with a seating chart. You see every page live.",
+      "ctaPrimary": "Create your planning packet",
       "ctaSecondary": "View examples",
       "ctaSecondaryShort": "Examples",
-      "micro1": "First welcome book incl. PDF free",
+      "micro1": "First planning packet incl. PDF free",
       "micro2": "No credit card needed",
       "micro3": "You only pay when you like the result",
-      "stageLabel": "A house manual becomes a designed welcome book",
-      "pdfName": "House-manual.pdf",
+      "stageLabel": "Planning notes become a designed planning packet",
+      "pdfName": "Venue-offer.pdf",
       "pdfStatus": "Reading …",
       "live": "Live preview"
     },
     "problem": {
       "eyebrow": "Sound familiar?",
-      "title": "Every stay, the same questions: what is the Wi-Fi password, where can I park, where is the nearest pharmacy?",
+      "title": "Twelve browser tabs, three spreadsheets and still no idea who is bringing a plus-one.",
       "p1": {
-        "title": "Messages at 11 pm",
-        "text": "Guests write about the Wi-Fi, the key box or the heating, often just when you are busy or asleep."
+        "title": "Lists everywhere",
+        "text": "To-dos in one app, the budget in a spreadsheet, vendor offers in your inbox. Nothing shows the whole picture."
       },
       "p2": {
-        "title": "A binder nobody opens",
-        "text": "A printed Word file with old tips and a blurry photo of the router does not invite anyone to read it."
+        "title": "Chasing answers",
+        "text": "Who is coming, who eats vegetarian, who has not replied yet? Answers arrive by message, by phone and in passing."
       },
       "p3": {
-        "title": "Tips scattered everywhere",
-        "text": "Your best recommendations live in old chats, notes and your head, and you type them again for every guest."
+        "title": "The same e-mail ten times",
+        "text": "Every florist, photographer and caterer needs the date, the number of guests and your wishes, typed out again each time."
       },
-      "bridge": "A clear welcome book answers these questions before they are asked, and it is the first thing your guests hold in their hands."
+      "bridge": "One planning packet puts the timeline, the budget, the day and the guests on paper, so everyone involved works from the same plan."
     },
     "beforeAfter": {
-      "title": "From house notes to welcome book.",
+      "title": "From scattered notes to planning packet.",
       "before": "Before",
       "after": "After",
       "slider": "Slider between before and after",
-      "sheetTitle": "House notes",
-      "caption": "The same notes. A finished welcome book.",
+      "sheetTitle": "Wedding notes",
+      "caption": "The same notes. A finished planning packet.",
       "rows": {
         "r1": {
-          "k": "Wi-Fi",
-          "v": "Stadtpark-Gast · sonnenbalkon24"
+          "k": "Date",
+          "v": "12 June 2027"
         },
         "r2": {
-          "k": "Check-in",
-          "v": "15:00–22:00"
+          "k": "Guests",
+          "v": "about 80"
         },
         "r3": {
-          "k": "Check-out",
-          "v": "by 11:00"
+          "k": "Budget",
+          "v": "€25,000"
         },
         "r4": {
-          "k": "Keys",
-          "v": "Key box right of the door"
+          "k": "Venue",
+          "v": "Gut Lindenhof, Potsdam"
         },
         "r5": {
-          "k": "Parking",
-          "v": "Side street, free"
+          "k": "Photographer",
+          "v": "still open!"
         },
         "r6": {
-          "k": "Rubbish",
-          "v": "Bins in the courtyard"
+          "k": "RSVP by",
+          "v": "1 March"
         }
       }
     },
     "how": {
       "eyebrow": "How it works",
-      "title": "Three steps. No design skills needed.",
+      "title": "Three steps. No planning experience needed.",
       "s1": {
-        "title": "Import or fill in",
-        "text": "Upload your house manual as a PDF, paste the link to your listing or use the form: arrival, Wi-Fi, parking, house rules and what guests should know. Imported values are marked for you to check."
+        "title": "Enter or import",
+        "text": "Fill in the basics: type of event, date, guests, budget, venue and the vibe you want. Or upload your notes or a venue offer as a PDF; imported values are marked for you to check."
       },
       "s2": {
-        "title": "Check & watch live",
-        "text": "Add photos and your favourite places. We search the area for groceries, restaurants, transport, pharmacies and sights, and the AI writes the welcome message and the neighbourhood guide. Every change shows in the preview at once."
+        "title": "Plan & watch live",
+        "text": "One click and the AI drafts the planning timeline, the run-of-show, the budget split and the vendor inquiries. Paste your guest list, search around the venue, and see every change in the preview at once."
       },
       "s3": {
         "title": "Download",
-        "text": "Happy with the result? Download a print-ready A4 PDF to leave in the place or to send to guests before they arrive."
+        "text": "Happy with it? Download a print-ready A4 PDF for yourself, your family, the venue or the team that helps on the day."
       },
-      "cta": "Create your welcome book",
-      "micro": "The first welcome book is free."
+      "cta": "Create your planning packet",
+      "micro": "The first planning packet is free."
     },
     "features": {
       "eyebrow": "Features",
-      "title": "Everything a good welcome book needs. Done for you.",
+      "title": "Everything your plan needs. Drafted for you.",
       "read": {
         "title": "Import",
         "headline": "Start from what you already have.",
-        "text": "Upload your house manual or welcome letter as a PDF and the form fills itself. Listing links work for many sites; Airbnb blocks automated access, so there the PDF or the form is the reliable way. Imported values are marked for you to check."
+        "text": "Upload your notes, a venue offer or an existing plan as a PDF and the form fills itself: date, guests, budget, venue, key dates and vendors. Pictures in the PDF become photos. Imported values are marked for you to check."
       },
       "location": {
-        "title": "Neighbourhood with map",
-        "headline": "What is nearby, on one page.",
-        "text": "Enter the address. We find groceries, restaurants, public transport, pharmacies, sights, parks and bars nearby and show them on a clear map in the book. Without the exact address if you prefer."
+        "title": "Venue with map",
+        "headline": "What your guests need near the venue.",
+        "text": "Enter the venue's address. We find hotels for guests, florists, bakeries, hair and beauty, restaurants, transport and parking nearby and show them on a map in the packet. Remove what does not fit, add what is missing."
       },
-      "texts": {
-        "title": "Texts",
-        "headline": "A welcome and a local guide, written for you.",
-        "text": "The AI writes a warm welcome message and a neighbourhood guide from your details, the places nearby and your favourite spots. Edit every sentence or have it written again. While writing, the AI never sees your Wi-Fi password or door codes."
+      "plan": {
+        "title": "The plan",
+        "headline": "Timeline, budget and the day, drafted in one go.",
+        "text": "From your details the AI writes a checklist until the day, a run-of-show hour by hour with who is responsible, and a budget split that the packet shows as a donut chart with the amounts. Edit every line, tick off what is done, or plan again."
+      },
+      "guests": {
+        "title": "Guests & seating",
+        "headline": "Answers tracked, tables drafted.",
+        "text": "Paste your guest list and note who is coming and what they eat. A seating chart draft keeps groups together and leaves out those who declined. Names stay private: the AI only sees numbers and groups."
+      },
+      "inquiries": {
+        "title": "Vendor inquiries",
+        "headline": "Inquiries ready to send.",
+        "text": "For every vendor you still need, the AI drafts an e-mail with your date, guest count and wishes. Copy it, adjust it, or print it with the packet."
       },
       "brand": {
         "title": "Design",
-        "headline": "Every book gets its own design.",
-        "text": "Each welcome book gets a design generated for it: colours, typefaces and page layouts. Adjust it to your taste, add your logo and save a house style for all your listings."
-      },
-      "wifi": {
-        "title": "Essentials",
-        "headline": "Online with one scan.",
-        "text": "The Wi-Fi gets a QR code: guests point their phone camera at it and are connected. Check-in and check-out, parking and the emergency number are right there too."
-      },
-      "rules": {
-        "title": "House rules & tips",
-        "headline": "Rules and tips guests can find.",
-        "text": "Pick the usual house rules or write your own, add what guests always ask about, and up to 10 favourite places of your own, each with your personal tip."
+        "headline": "Every packet gets its own design.",
+        "text": "Colours, typefaces and page layouts are generated for each packet, to suit your vibe. Adjust them to your taste and add your logo."
       },
       "demo": {
-        "pdf": "House-manual.pdf",
+        "pdf": "Venue-offer.pdf",
         "missing": "Missing",
         "f1": {
-          "k": "Check-in",
-          "v": "15:00"
+          "k": "Date",
+          "v": "12 June 2027"
         },
         "f2": {
-          "k": "Check-out",
-          "v": "11:00"
+          "k": "Guests",
+          "v": "80"
         },
         "f3": {
-          "k": "Wi-Fi",
-          "v": "Stadtpark-Gast"
+          "k": "Budget",
+          "v": "€25,000"
         },
         "f4": {
-          "k": "Parking"
+          "k": "Photographer"
         },
         "l1": {
-          "k": "Supermarket",
-          "v": "220 m"
+          "k": "Hotel am Park",
+          "v": "650 m"
         },
         "l2": {
-          "k": "Bus stop",
-          "v": "120 m"
+          "k": "Blumen Mira",
+          "v": "900 m"
         },
         "l3": {
-          "k": "Pharmacy",
-          "v": "310 m"
+          "k": "Tortenatelier",
+          "v": "1.2 km"
         },
         "l4": {
-          "k": "City park",
-          "v": "700 m"
+          "k": "Bahnhof Potsdam",
+          "v": "2.1 km"
         },
-        "sampleText": "Welcome to the period flat by the city park! We are glad you are spending your days in Munich with us. Everything you need for your arrival is on the next pages.",
-        "r1": "No smoking",
-        "r2": "Quiet hours from 10 pm",
-        "r3": "Please separate the rubbish"
+        "subject": "Wedding photography on 12 June 2027",
+        "sampleText": "Hello, we are getting married on 12 June 2027 at Gut Lindenhof near Potsdam, with about 80 guests, and are looking for a photographer in documentary style. Are you available that day?"
+      }
+    },
+    "guestLink": {
+      "eyebrow": "Included in the plans",
+      "title": "Guests answer online. Your list keeps itself.",
+      "lead": "With a plan, every packet can have a guest link. Share it in your invitation or group chat: guests say whether they come, with how many people and what they eat.",
+      "p1": "Answers land in your guest list, with companions and dietary needs.",
+      "p2": "Also after the download: the PDF is final, the guest list keeps updating.",
+      "p3": "Guests need no account. Switch the link off at any time; the answers stay.",
+      "p4": "Only you see the answers. Guest names are never sent to the AI.",
+      "note": "A single packet has the guest list too; there you enter the answers yourself.",
+      "toPricing": "Compare plans",
+      "mockLabel": "Example: the RSVP page a guest sees, and the guest list the answer lands in",
+      "mockEvent": "Anna & Ben · 12 June 2027",
+      "listTitle": "Your guest list",
+      "mockGuests": {
+        "g1": "Inge Weber +1",
+        "g2": "Jonas Hahn",
+        "g3": "Lena Brandt"
       }
     },
     "styles": {
       "eyebrow": "Designs",
       "title": "Find your style.",
-      "lead": "Every welcome book gets its own design for the whole document. These six directions show the range; yours is composed for your place.",
-      "sampleNote": "Sample holiday flat with example data.",
+      "lead": "Every planning packet gets its own design for the whole document. These six directions show the range; yours is composed for your event.",
+      "sampleNote": "Sample wedding with example data.",
       "cta": "Start with this design"
     },
     "compare": {
-      "title": "How do you make your welcome book today?",
+      "title": "How do you plan your event today?",
       "criterion": "Criterion",
-      "diy": "Word / Canva",
-      "template": "Bought template",
+      "diy": "Spreadsheets & notes",
+      "template": "Planner template",
       "rows": {
         "time": {
           "label": "Time required",
           "diy": "High",
           "template": "Medium",
-          "us": "A few minutes"
+          "us": "A few minutes for the draft"
         },
         "cost": {
           "label": "Cost",
           "diy": "Your working time",
           "template": "Template plus your time",
-          "us": "First book free, then €30 net"
+          "us": "First packet free, then €30 net"
+        },
+        "plan": {
+          "label": "Timeline & run-of-show",
+          "diy": "Write yourself",
+          "template": "Fill in blank pages",
+          "us": "Drafted for your event, editable"
+        },
+        "budget": {
+          "label": "Budget split",
+          "diy": "Build the formulas",
+          "template": "By hand",
+          "us": "Split, with chart and amounts"
+        },
+        "seating": {
+          "label": "Seating chart",
+          "diy": "By hand",
+          "template": "Blank table plan",
+          "us": "Draft from your guest list"
+        },
+        "location": {
+          "label": "Places near the venue",
+          "diy": "Search yourself",
+          "template": "Search yourself",
+          "us": "Found and shown on a map"
+        },
+        "inquiries": {
+          "label": "Vendor inquiries",
+          "diy": "Write each one",
+          "template": "Write each one",
+          "us": "Drafted per vendor"
         },
         "design": {
           "label": "Design",
           "diy": "Depends on talent",
           "template": "The same as other buyers'",
-          "us": "Its own design per book"
-        },
-        "location": {
-          "label": "Map of places nearby",
-          "diy": "By hand",
-          "template": "By hand",
-          "us": "Included"
-        },
-        "texts": {
-          "label": "Welcome & local guide",
-          "diy": "Write yourself",
-          "template": "Write yourself",
-          "us": "AI-written, editable"
-        },
-        "wifi": {
-          "label": "Wi-Fi QR code",
-          "diy": "With an extra tool",
-          "template": "With an extra tool",
-          "us": "Built in"
-        },
-        "changes": {
-          "label": "Changes",
-          "diy": "Anytime, but tedious",
-          "template": "Anytime, but tedious",
-          "us": "Unlimited until download"
+          "us": "Its own design per packet"
         }
       }
     },
@@ -1171,39 +1267,43 @@
       "items": {
         "pay": {
           "q": "Do I have to pay in advance?",
-          "a": "No. Your first welcome book is free, PDF download included. After that you create every book for free and see it completely in the preview. You only pay at download."
+          "a": "No. Your first planning packet is free, PDF download included. After that you create every packet for free and see it completely in the preview. You only pay at download, or use a plan."
         },
         "pdf": {
           "q": "What can I import?",
-          "a": "Any PDF with information about your place: a house manual, a welcome letter or your notes. Pictures in the PDF are added as photos. You can also paste the link to your listing; some platforms, Airbnb among them, block automated access, so there the PDF or the form is the reliable way. Or simply type everything into the form."
+          "a": "Any PDF about your event: your notes, a venue offer or an existing plan. We take over date, guests, budget, venue, key dates and vendors; pictures in the PDF are added as photos. Or simply type everything into the form."
         },
         "wrong": {
           "q": "What if something is read incorrectly?",
-          "a": "All fields are editable. Imported values are marked so you can check them quickly."
+          "a": "All fields are editable. Imported values are marked so you can check them quickly. The same goes for the plan: every line of the timeline, the run-of-show, the budget and the inquiries can be changed."
         },
-        "secrets": {
-          "q": "Does the AI see my Wi-Fi password and door codes?",
-          "a": "Not when it writes your texts. The Wi-Fi password, the arrival and departure instructions (where door and key-box codes usually are) and the emergency number are left out before the welcome message and the neighbourhood guide are written; they are printed exactly as you entered them. If you import a PDF or a listing, the AI reads its text once to fill in the form, with e-mail addresses and phone numbers removed first. If you prefer, type those details into the form instead."
+        "names": {
+          "q": "Does the AI see my guests' names?",
+          "a": "No. Names you type or paste into the guest list are never sent to the AI; for the plan it only gets counts, groups and dietary needs. If you import a PDF, the AI reads its text once to fill in the form, with e-mail addresses and phone numbers removed first, so better leave guest lists out of the PDF you import."
+        },
+        "guestLink": {
+          "q": "How does the guest link work?",
+          "a": "It is part of the plans (Starter, Pro, Ultra). In the guest step you create one link per event and share it. Guests open it without an account, say whether they come, with how many people and what they eat, and the answer lands in your guest list, also after the PDF was downloaded. You can switch the link off at any time. With a single packet you keep the guest list yourself."
         },
         "edit": {
-          "q": "Can I still change the welcome book after purchase?",
-          "a": "Until download you can change your book as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed. Use “Duplicate” to create a copy as a new draft, for example for next season (it counts as a new welcome book)."
+          "q": "Can I still change the packet after purchase?",
+          "a": "Until download you can change your packet as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed; the guest list stays open. Use “Duplicate” to create a copy as a new draft, for example for a second version (it counts as a new packet)."
         },
-        "address": {
-          "q": "Does the exact address have to be printed?",
-          "a": "No. The address is used to find places nearby. You can hide it; the book then shows only the town and an approximate area on the map."
+        "seating": {
+          "q": "How is the seating chart made?",
+          "a": "From your guest list, without AI: everyone who has accepted or not answered yet gets a seat, groups sit together, and guests who declined get none. You set the seats per table (8 if you leave it empty). It is a first draft to print and adjust; without a guest list it plans tables for the expected number of guests."
         },
         "languages": {
-          "q": "In which languages can I create the book?",
-          "a": "German, English and Spanish. The language of the book can differ from the interface language. For guests from several countries, create a copy per language (each counts as a welcome book of its own)."
+          "q": "In which languages can I create the packet?",
+          "a": "German, English and Spanish. The language of the packet can differ from the interface language. For a family from several countries, create a copy per language (each counts as a packet of its own)."
         },
         "print": {
-          "q": "Can I print the book or send it to guests?",
-          "a": "Both. You get a print-ready A4 PDF: print it for the place, or send the file to guests before they arrive."
+          "q": "Can I print the packet or share it?",
+          "a": "Both. You get a print-ready A4 PDF: print it for the venue and your helpers, or send the file to everyone involved."
         },
         "storage": {
-          "q": "How long are my welcome books stored?",
-          "a": "Subscribers: permanently. If the plan ends, books and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in."
+          "q": "How long are my planning packets stored?",
+          "a": "Subscribers: permanently. If the plan ends, packets and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in."
         },
         "cancel": {
           "q": "Can I cancel my plan?",
@@ -1216,30 +1316,30 @@
       }
     },
     "final": {
-      "title": "Your guests deserve a better welcome.",
-      "subtitle": "Start for free now. You will see your welcome book in a few minutes.",
-      "cta": "Create your welcome book",
-      "micro": "No credit card needed · First welcome book incl. PDF free"
+      "title": "Your event deserves a plan everyone can follow.",
+      "subtitle": "Start for free now. You will see your planning packet in a few minutes.",
+      "cta": "Create your planning packet",
+      "micro": "No credit card needed · First planning packet incl. PDF free"
     }
   },
   "showcase": {
     "gallery": { "name": "Gallery", "text": "Quiet and light: generous white space, fine type and photos that lead. Paced with full-page pictures." },
-    "slate": { "name": "Slate", "text": "Structured and clear: firm columns, strong rules and condensed type. Suits city apartments and modern lofts." },
+    "slate": { "name": "Slate", "text": "Structured and clear: firm columns, strong rules and condensed type. Suits city venues and company events." },
     "editorial": { "name": "Editorial", "text": "Magazine feel: pull quotes, big numerals and asymmetric image play with a deliberate rhythm." },
-    "heritage": { "name": "Heritage", "text": "For country houses, fincas and period homes: display serifs, fine frames and considered ornament." },
+    "heritage": { "name": "Heritage", "text": "For country estates, barns and castles: display serifs, fine frames and considered ornament." },
     "nocturne": { "name": "Nocturne", "text": "Dark pages, one warm accent and big photography. Cinematic, with chapter openers." },
     "graphic": { "name": "Graphic", "text": "Bold and direct: big capitals, thick rules, offset images and a typeset cover." }
   },
   "examples": {
-    "title": "Example welcome books",
-    "lead": "Six design directions, one engine. Every page is rendered live from the data, exactly as in your finished PDF, and your own welcome book gets a design composed just for it.",
-    "sampleNote": "All examples show a sample holiday flat with made-up example data.",
+    "title": "Example planning packets",
+    "lead": "Six design directions, one engine. Every page is rendered live from the data, exactly as in your finished PDF, and your own planning packet gets a design composed just for it.",
+    "sampleNote": "All examples show a sample wedding with made-up example data.",
     "cta": "Start with this design"
   },
   "support": {
     "title": "Support",
     "subtitle": "Questions, problems or feedback? Write to us. We reply by email.",
-    "metaDescription": "Contact %brand% support: questions about welcome books, billing and technical issues.",
+    "metaDescription": "Contact %brand% support: questions about planning packets, billing and technical issues.",
     "name": "Name",
     "email": "Email",
     "topic": "Topic",
@@ -1261,7 +1361,7 @@
   },
   "footer": {
     "support": "Support & contact",
-    "tagline": "Welcome books for holiday rentals, ready in minutes.",
+    "tagline": "Planning packets for weddings and events, ready in minutes.",
     "product": "Product",
     "features": "Features",
     "legal": "Legal",
@@ -1275,5 +1375,29 @@
     "privacy": { "title": "Privacy policy" },
     "terms": { "title": "Terms and conditions" },
     "withdrawal": { "title": "Right of withdrawal" }
+  },
+  "rsvp": {
+    "metaTitle": "Your answer",
+    "untitled": "You are invited",
+    "question": "Will you come?",
+    "yes": "Yes, I will come",
+    "no": "Sorry, I can't come",
+    "name": "Your name",
+    "email": "E-mail (optional)",
+    "emailHint": "Needed if you want to change your answer later.",
+    "plusOnes": "How many people are you bringing?",
+    "dietary": "Anything you don't eat?",
+    "dietaryPlaceholder": "e.g. vegetarian, no nuts",
+    "note": "A note for the hosts (optional)",
+    "send": "Send my answer",
+    "thanksYes": "Thank you! The hosts look forward to seeing you.",
+    "thanksNo": "Thank you for letting the hosts know.",
+    "change": "Changed your mind? Answer again with the same e-mail address.",
+    "privacy": "Your answer goes to the hosts' guest list and is used to plan this event.",
+    "error": "Your answer could not be sent. Please try again.",
+    "rateLimited": "Too many answers from here in a short time. Please try again later.",
+    "missingTitle": "This link is not active",
+    "missingText": "The hosts may have switched it off. Please ask them for a new link.",
+    "privacyLink": "Privacy policy"
   }
 }

@@ -11,6 +11,7 @@ import { ProblemSection } from "@/components/marketing/ProblemSection";
 import { BeforeAfter } from "@/components/marketing/BeforeAfter";
 import { HowItWorks } from "@/components/marketing/HowItWorks";
 import { FeatureSections } from "@/components/marketing/FeatureSections";
+import { GuestLinkSection } from "@/components/marketing/GuestLinkSection";
 import { StyleShowcase } from "@/components/marketing/StyleShowcase";
 import { ComparisonTable } from "@/components/marketing/ComparisonTable";
 import { PricingSection } from "@/components/marketing/PricingSection";
@@ -45,6 +46,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
       <BeforeAfter />
       <HowItWorks />
       <FeatureSections />
+      <GuestLinkSection />
       <StyleShowcase />
       <ComparisonTable />
       <PricingSection />

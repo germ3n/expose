@@ -3,7 +3,7 @@
 > BORRADOR, 14 de octubre de 2026, debe revisarlo un abogado antes de publicarse. Traducción de `../de/withdrawal.md`; la versión alemana es la vinculante. Los datos entre [corchetes] deben completarse; [TODO: …] señala puntos pendientes.
 > El texto sigue el modelo legal de información (anexo 1 del art. 246a § 1, apdo. 2, EGBGB) en la versión para servicios y contenidos digitales.
 
-El derecho de desistimiento solo existe para los consumidores. Es consumidor toda persona física que celebra un negocio jurídico con fines que, en su mayor parte, no pueden atribuirse a su actividad comercial ni a su actividad profesional autónoma (§ 13 BGB). Muchos anfitriones que alquilan de forma particular su propio piso o casa de vacaciones son consumidores y tienen el derecho de desistimiento que se describe a continuación. Quien utiliza [NOMBRE DEL SERVICIO] para una actividad de alquiler profesional o para otra empresa (p. ej., agencia de alquiler vacacional, hotel, administración de fincas) no tiene derecho legal de desistimiento.
+El derecho de desistimiento solo existe para los consumidores. Es consumidor toda persona física que celebra un negocio jurídico con fines que, en su mayor parte, no pueden atribuirse a su actividad comercial ni a su actividad profesional autónoma (§ 13 BGB). Quien utiliza [NOMBRE DEL SERVICIO] para una celebración privada, como su propia boda o un cumpleaños familiar, suele ser consumidor y tiene el derecho de desistimiento que se describe a continuación. Quien utiliza el servicio con fines profesionales o para una empresa (p. ej., como wedding planner u organizador de eventos, lugar de celebración o agencia, o para un evento de empresa) no tiene derecho legal de desistimiento.
 
 [TODO: desde el 19.06.2026, la Directiva (UE) 2023/2673 (art. 11 bis de la Directiva sobre derechos de los consumidores) exige, en los contratos celebrados en línea, una función electrónica de desistimiento («botón de desistimiento»). Comprobar la transposición alemana y la posible modificación del texto del modelo legal, e incorporar la función en la cuenta.]
 
@@ -25,17 +25,17 @@ Si usted ha solicitado que la prestación de servicios dé comienzo durante el p
 
 ## Extinción anticipada del derecho de desistimiento
 
-**Libro de bienvenida individual (contenido digital).** El derecho de desistimiento se extingue cuando hayamos comenzado la ejecución del contrato después de que usted
+**Dosier de planificación individual (contenido digital).** El derecho de desistimiento se extingue cuando hayamos comenzado la ejecución del contrato después de que usted
 
 1. haya consentido expresamente que comencemos la ejecución antes de que finalice el plazo de desistimiento,
 2. haya confirmado su conocimiento de que, con este consentimiento, pierde su derecho de desistimiento al comenzar la ejecución, y
 3. haya recibido de nosotros una confirmación del contrato en un soporte duradero (p. ej. por correo electrónico)
 
-(§ 356, apdo. 5, BGB). La ejecución comienza cuando el libro de bienvenida se desbloquea sin marca de agua, lo que ocurre inmediatamente después del pago.
+(§ 356, apdo. 5, BGB). La ejecución comienza cuando el dosier de planificación se desbloquea sin marca de agua, lo que ocurre inmediatamente después del pago.
 
-**Suscripción (servicio digital).** El derecho de desistimiento se extingue cuando hayamos prestado íntegramente el servicio, siempre que hayamos comenzado la ejecución solo después de que usted diera su consentimiento expreso y confirmara al mismo tiempo su conocimiento de que pierde su derecho de desistimiento una vez que hayamos ejecutado íntegramente el contrato (§ 356, apdo. 4, BGB).
+**Suscripción (servicio digital, incluido el enlace para invitados).** El derecho de desistimiento se extingue cuando hayamos prestado íntegramente el servicio, siempre que hayamos comenzado la ejecución solo después de que usted diera su consentimiento expreso y confirmara al mismo tiempo su conocimiento de que pierde su derecho de desistimiento una vez que hayamos ejecutado íntegramente el contrato (§ 356, apdo. 4, BGB).
 
-[TODO: el proceso de pedido no recoge actualmente el consentimiento y la confirmación de los puntos 1 y 2 (ni en el servicio ni en Stripe Checkout), y el servicio no envía por correo ninguna confirmación del contrato propia. Mientras sea así, el derecho de desistimiento no se extingue anticipadamente: los consumidores pueden desistir en un plazo de 14 días y recuperar el precio completo, aunque el libro de bienvenida ya se haya descargado y, por tanto, esté cerrado. Añadir antes del pago una declaración separada que deba confirmarse activamente y garantizar la confirmación en un soporte duradero. Comprobar además que canjear el libro de bienvenida gratuito o el cupo de una suscripción no da lugar a un contrato de pago propio.]
+[TODO: el proceso de pedido no recoge actualmente el consentimiento y la confirmación de los puntos 1 y 2 (ni en el servicio ni en Stripe Checkout), y el servicio no envía por correo ninguna confirmación del contrato propia. Mientras sea así, el derecho de desistimiento no se extingue anticipadamente: los consumidores pueden desistir en un plazo de 14 días y recuperar el precio completo, aunque el dosier de planificación ya se haya descargado y, por tanto, esté cerrado. Añadir antes del pago una declaración separada que deba confirmarse activamente y garantizar la confirmación en un soporte duradero. Comprobar además que canjear el dosier de planificación gratuito o el cupo de una suscripción no da lugar a un contrato de pago propio. Aclarar qué ocurre, en caso de desistimiento de una suscripción, con un enlace para invitados ya creado y las respuestas recibidas a través de él (desactivar el enlace; la lista de invitados se queda con el usuario).]
 
 ## Modelo de formulario de desistimiento
 

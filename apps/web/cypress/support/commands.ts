@@ -4,18 +4,20 @@ import en from "../../messages/en.json";
 export const t = en;
 export const PASSWORD = "e2e-password-1";
 
-/** A complete welcome book: everything the rule set requires before it can be downloaded, plus the usual extras. */
+/** A complete planning packet: everything the rule set requires before it can be downloaded, plus the usual extras. */
 export const PROPERTY = {
-  title: "Canal-side loft in Kreuzberg",
-  property_type: "apartment",
-  guests: 4,
-  address: { street: "Lindenstraße", number: "12", zip: "10969", city: "Berlin" },
-  checkin_from: "15:00",
-  checkout_by: "11:00",
-  wifi_name: "Loft-Guest",
-  wifi_password: "canal2026",
-  rules: ["no_smoking", "quiet_hours"],
-  favourites: [{ name: "Café Mira", category: "cafe", note: "Best breakfast in the street" }],
+  title: "Wedding of Anna & Ben",
+  event_type: "wedding",
+  hosts: "Anna & Ben",
+  date: "2027-06-12",
+  start_time: "14:00",
+  guests: 80,
+  budget: 25000,
+  currency: "EUR",
+  venue_name: "Gut Lindenhof",
+  address: { street: "Lindenweg", number: "3", zip: "14469", city: "Potsdam" },
+  key_dates: [{ date: "2027-03-01", label: "RSVP deadline" }],
+  vendors: [{ category: "photo", name: "", note: "Documentary style", booked: false }],
 };
 
 /** Repeats a request until its answer satisfies `ok` (for state that settles in the background). */

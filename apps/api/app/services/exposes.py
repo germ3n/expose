@@ -8,7 +8,7 @@ from app.config import get_settings
 from app.db import utcnow
 from app.errors import ApiError
 from app.integrations.registry import get_integrations
-from app.models import Expose, ExposeFile, ExposeText, LocationResult, User
+from app.models import EventGuest, Expose, ExposeFile, ExposeText, LocationResult, User
 from app.repositories import exposes as repo
 from app.repositories import users as users_repo
 from app.schemas import (
@@ -26,7 +26,7 @@ from app.schemas import (
 )
 from app.schemas import LocationResult as LocationResultOut
 from app.security import rate_limiter
-from app.services import billing, design, regions
+from app.services import billing, design, guests, regions
 
 DEFAULT_STYLE = {
     "layout": "elegant",
@@ -35,7 +35,7 @@ DEFAULT_STYLE = {
     "fonts": "default",
 }
 GROUPS = ("address",)
-CATEGORY_ORDER = ["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
+CATEGORY_ORDER = ["lodging", "florists", "bakeries", "beauty", "restaurants", "transit", "parking"]
 
 
 def file_url(file_id: str) -> str:
@@ -69,7 +69,7 @@ def check_create_rate(user: User) -> None:
         if s.exposes_per_day > 0:
             rate_limiter.check(f"expose_create_d:{user.id}", s.exposes_per_day, window=86400)
     except ApiError as exc:
-        raise ApiError(429, "expose_rate_limited", "too many new welcome books, try again later") from exc
+        raise ApiError(429, "expose_rate_limited", "too many new planning packets, try again later") from exc
 
 
 def create(db: Session, user: User, language: str | None) -> Expose:
@@ -189,6 +189,11 @@ def duplicate(db: Session, user: User, src: Expose) -> Expose:
     for it in repo.get_location_items(db, src.id, include_removed=True):
         db.add(LocationResult(expose_id=e.id, category=it.category, name=it.name, distance_m=it.distance_m,
                               lat=it.lat, lng=it.lng, place_id=it.place_id))
+    # the guest list comes along (e.g. the next event of the same family), but the answers start over
+    now = utcnow()
+    for g in guests.list_guests(db, src):
+        db.add(EventGuest(expose_id=e.id, name=g.name, email=g.email, group=g.group, plus_ones=g.plus_ones,
+                          dietary=g.dietary, rsvp="pending", note=g.note, created_at=now, updated_at=now))
     db.commit()
     return e
 
@@ -309,8 +314,8 @@ def summary(db: Session, e: Expose) -> ExposeSummary:
     return ExposeSummary(
         id=e.id, title=e.title, status=e.status, language=e.language, region=e.region,  # type: ignore[arg-type]
         cover_url=file_url(cover.id) if cover else None, created_at=e.created_at, updated_at=e.updated_at,
-        locked=is_locked(e), property_type=data.get("property_type"), city=(data.get("address") or {}).get("city"),
-        guests=data.get("guests"), design=style.design,
+        locked=is_locked(e), event_type=data.get("event_type"), date=data.get("date"),
+        city=(data.get("address") or {}).get("city"), guests=data.get("guests"), design=style.design,
     )
 
 
@@ -367,6 +372,8 @@ def to_out(db: Session, e: Expose, *, public: bool = False, url_suffix: str = ""
         location=location_out(db, e, public=public),
         location_analyses_left=max(0, get_settings().max_location_analyses - e.location_analyses_count),
         can_download=can_download(db, e),
+        guest_list=[guests.to_out(g, public=public) for g in guests.list_guests(db, e)],
+        rsvp_link=None if public else guests.link_path(e),
     )
 
 

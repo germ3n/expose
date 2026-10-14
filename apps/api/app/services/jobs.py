@@ -39,11 +39,11 @@ def check_ai_budget(db: Session, user_id: str) -> None:
 
 
 def run_job(job_id: str) -> None:
-    from app.services import extraction, listing_import, location, texts
+    from app.services import extraction, location, plan, texts
 
     handlers = {
         "extract_pdf": extraction.run,
-        "import_url": listing_import.run,
+        "plan": plan.run,
         "location": location.run,
         "text_welcome": texts.run,
         "text_location": texts.run,

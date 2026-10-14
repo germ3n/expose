@@ -298,38 +298,137 @@ class AddressModel(BaseModel):
     country: str | None = Field(None, max_length=64)
 
 
-class FavouriteModel(BaseModel):
-    """One of the host's own recommendations (restaurant, beach, walk...). An empty name is a row the host is still
-    filling in: it is stored (the editor saves as they type) but never printed."""
-    name: str = Field("", max_length=120)
-    category: Literal["food", "cafe", "bar", "shop", "sight", "nature", "activity", "other"] = "other"
-    note: str | None = Field(None, max_length=400)
-
-
+EventType = Literal["wedding", "birthday", "anniversary", "corporate", "conference", "party", "other"]
+VendorCategory = Literal["venue", "catering", "photo", "video", "music", "flowers", "cake", "attire", "beauty", "decor",
+                         "transport", "stationery", "rentals", "officiant", "lodging", "other"]
 Short = Annotated[str, StringConstraints(max_length=200)]
 
 
+class KeyDate(BaseModel):
+    """A fixed date on the way to the event (save-the-date out, RSVP deadline, final numbers to the caterer)."""
+    date: str = Field("", max_length=32)
+    label: str = Field("", max_length=200)
+
+
+class VendorPref(BaseModel):
+    """A vendor the organiser has in mind or has booked, and what they want from them. An empty row is one the
+    organiser is still filling in: stored (the editor saves as they type) but never printed."""
+    category: VendorCategory = "other"
+    name: str = Field("", max_length=120)
+    note: str | None = Field(None, max_length=400)
+    booked: bool = False
+
+
+class TimelineItem(BaseModel):
+    when: str = Field("", max_length=60)  # "12 months before", "6 weeks before", or a date
+    task: str = Field("", max_length=300)
+    done: bool = False
+
+
+class ScheduleItem(BaseModel):
+    """One line of the run-of-show on the day."""
+    time: str = Field("", max_length=32)
+    item: str = Field("", max_length=300)
+    who: str | None = Field(None, max_length=120)  # who is responsible
+
+
+class BudgetLine(BaseModel):
+    category: str = Field("", max_length=80)
+    percent: float = Field(0, ge=0, le=100)
+    note: str | None = Field(None, max_length=300)
+
+
+class Inquiry(BaseModel):
+    """An e-mail template for asking a vendor about availability and prices."""
+    category: str = Field("", max_length=40)
+    subject: str = Field("", max_length=200)
+    body: str = Field("", max_length=3000)
+
+
 class ExposeData(BaseModel):
-    """The welcome book of one rental (stored in exposes.data)."""
+    """The planning packet of one event (stored in exposes.data). The guests live in their own table (EventGuest),
+    so the guest list and the RSVPs keep changing after the packet was downloaded."""
     model_config = ConfigDict(populate_by_name=True)
-    title: str | None = Field(None, max_length=255)  # name of the place, e.g. "Sea-view loft in Alfama"
-    property_type: Literal["apartment", "house", "villa", "cabin", "room", "other"] | None = None
-    address: AddressModel | None = None
-    guests: int | None = Field(None, ge=1, le=100)
-    bedrooms: int | None = Field(None, ge=0, le=100)
-    bathrooms: int | None = Field(None, ge=0, le=100)
-    checkin_from: str | None = Field(None, max_length=32)  # free text, usually a time ("15:00")
-    checkin_until: str | None = Field(None, max_length=32)
-    checkout_by: str | None = Field(None, max_length=32)
-    wifi_name: str | None = Field(None, max_length=64)
-    wifi_password: str | None = Field(None, max_length=64)
-    parking: str | None = Field(None, max_length=255)
-    emergency: str | None = Field(None, max_length=255)  # local emergency number(s)
-    checkin_notes: str | None = Field(None, max_length=2000)  # how to get in: keys, codes, directions
-    checkout_notes: str | None = Field(None, max_length=2000)  # what to do before leaving
-    rules: list[Short] | None = Field(None, max_length=40)  # house rules (known codes or free text)
-    extra: dict[Annotated[str, StringConstraints(max_length=64)], str | float | int | bool | None] | None = None
-    favourites: list[FavouriteModel] | None = Field(None, max_length=10)
+    title: str | None = Field(None, max_length=255)  # "Anna & Ben's wedding"
+    event_type: EventType | None = None
+    hosts: str | None = Field(None, max_length=200)  # who is celebrating / organising
+    date: str | None = Field(None, max_length=32)  # the day of the event, ISO yyyy-mm-dd from the form
+    start_time: str | None = Field(None, max_length=32)
+    end_time: str | None = Field(None, max_length=32)
+    guests: int | None = Field(None, ge=1, le=5000)  # expected guests (the guest list may not be complete yet)
+    budget: float | None = Field(None, ge=0, le=1e9)
+    currency: Literal["EUR", "GBP", "USD", "CHF"] | None = None
+    vibe: str | None = Field(None, max_length=400)  # theme, style, colours, mood
+    venue_name: str | None = Field(None, max_length=200)
+    address: AddressModel | None = None  # the venue
+    table_size: int | None = Field(None, ge=2, le=30)  # seats per table for the seating chart (unset: 8)
+    key_dates: list[KeyDate] | None = Field(None, max_length=20)
+    vendors: list[VendorPref] | None = Field(None, max_length=30)
+    # written by the AI (services/plan.py), then edited by hand
+    timeline: list[TimelineItem] | None = Field(None, max_length=60)
+    schedule: list[ScheduleItem] | None = Field(None, max_length=60)
+    budget_split: list[BudgetLine] | None = Field(None, max_length=16)
+    inquiries: list[Inquiry] | None = Field(None, max_length=12)
+
+
+class GuestIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1, max_length=120)
+    email: str | None = Field(None, max_length=254)
+    group: str | None = Field(None, max_length=80)  # family, friends, colleagues... kept together at the tables
+    plus_ones: int = Field(0, ge=0, le=5)
+    dietary: str | None = Field(None, max_length=200)
+    rsvp: Literal["pending", "yes", "no"] = "pending"
+    note: str | None = Field(None, max_length=400)
+
+
+class GuestPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str | None = Field(None, min_length=1, max_length=120)
+    email: str | None = Field(None, max_length=254)
+    group: str | None = Field(None, max_length=80)
+    plus_ones: int | None = Field(None, ge=0, le=5)
+    dietary: str | None = Field(None, max_length=200)
+    rsvp: Literal["pending", "yes", "no"] | None = None
+    note: str | None = Field(None, max_length=400)
+
+
+class GuestOut(GuestIn):
+    id: str
+    source: Literal["manual", "rsvp"] = "manual"
+    updated_at: datetime
+
+
+class GuestsIn(BaseModel):
+    guests: list[GuestIn] = Field(max_length=500)
+
+
+class RsvpLinkOut(BaseModel):
+    path: str | None  # "/rsvp/<token>", or None when there is no link
+
+
+class RsvpEventOut(BaseModel):
+    """What the public RSVP page shows about the event (no guest data, no address details)."""
+    title: str | None
+    event_type: str | None
+    hosts: str | None
+    date: str | None
+    start_time: str | None
+    venue_name: str | None
+    city: str | None
+    language: Locale
+    accent: str | None = None  # the packet design's accent colour, so the page looks like the invitation
+
+
+class RsvpIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1, max_length=120)
+    email: str | None = Field(None, max_length=254)
+    attending: bool
+    plus_ones: int = Field(0, ge=0, le=5)
+    dietary: str | None = Field(None, max_length=200)
+    note: str | None = Field(None, max_length=400)
+    captcha: str | None = Field(None, max_length=4096)
 
 
 class TextsModel(BaseModel):
@@ -364,13 +463,13 @@ class LocationItem(BaseModel):
 
 class LocationItemIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    category: Literal["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
+    category: Literal["lodging", "florists", "bakeries", "beauty", "restaurants", "transit", "parking"]
     name: str = Field(min_length=1, max_length=120)
     distance_m: int = Field(ge=0, le=50000)
 
 
 class LocationCategory(BaseModel):
-    key: Literal["groceries", "food", "transit", "health", "sights", "nature", "nightlife"]
+    key: Literal["lodging", "florists", "bakeries", "beauty", "restaurants", "transit", "parking"]
     items: list[LocationItem]
 
 
@@ -390,8 +489,9 @@ class ExposeSummary(BaseModel):
     created_at: datetime
     updated_at: datetime
     locked: bool
-    # Taken from the welcome-book data, so the dashboard can filter without loading every book
-    property_type: str | None = None
+    # Taken from the event data, so the dashboard can filter without loading every packet
+    event_type: str | None = None
+    date: str | None = None
     city: str | None = None
     guests: int | None = None
     design: DesignSpec | None = None
@@ -410,6 +510,9 @@ class ExposeOut(ExposeSummary):
     location: LocationResult | None
     location_analyses_left: int
     can_download: bool
+    # the guest list (separate from the locked packet data); e-mail addresses are left out of the render payload
+    guest_list: list[GuestOut] = []
+    rsvp_link: str | None = None  # "/rsvp/<token>" while guests can answer online (premium)
 
 
 class ExposeCreate(BaseModel):
@@ -423,11 +526,6 @@ class ExposePatch(BaseModel):
     texts: TextsPatch | None = None
     hide_address: bool | None = None
     language: Locale | None = None
-
-
-class ImportUrlIn(BaseModel):
-    url: str = Field(min_length=8, max_length=2000)
-    images: bool = True  # also import the listing's photos
 
 
 class JobRef(BaseModel):
@@ -529,7 +627,6 @@ class InvoiceOut(BaseModel):
 class RegionOut(BaseModel):
     code: RegionCode
     currency: str
-    emergency_number: str  # printed in the book when the host gives no emergency number of their own
     required_fields: list[str]
     optional_fields: list[str]
 

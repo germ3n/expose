@@ -29,14 +29,14 @@ export function DashboardView() {
   const [filters, setFilters] = useState<ExposeFilters>(EMPTY_FILTERS);
   const all = useMemo(() => list.data ?? [], [list.data]);
   const visible = useMemo(
-    () => filterExposes(all, filters, (code) => optionLabel(tx, "propertyTypes", code)),
+    () => filterExposes(all, filters, (code) => optionLabel(tx, "eventTypes", code)),
     [all, filters, tx],
   );
   const options = useMemo(
     () => ({
       cities: distinct(all.map((e) => e.city)),
       regions: distinct(all.map((e) => e.region)) as RegionCode[],
-      propertyTypes: distinct(all.map((e) => e.property_type)),
+      eventTypes: distinct(all.map((e) => e.event_type)),
     }),
     [all],
   );

@@ -3,10 +3,10 @@ import type { ExposeStatus, ExposeSummary, RegionCode } from "../types";
 export type SortKey = "updated" | "newest" | "oldest" | "title";
 
 export interface ExposeFilters {
-  /** Free text: matches the title, the city and the rental type label. */
+  /** Free text: matches the title, the city and the event type label. */
   query: string;
   status: ExposeStatus | "";
-  propertyType: string;
+  eventType: string;
   city: string;
   region: RegionCode | "";
   /** Inclusive creation date range, "YYYY-MM-DD" (empty = open). */
@@ -18,7 +18,7 @@ export interface ExposeFilters {
 export const EMPTY_FILTERS: ExposeFilters = {
   query: "",
   status: "",
-  propertyType: "",
+  eventType: "",
   city: "",
   region: "",
   createdFrom: "",
@@ -28,7 +28,7 @@ export const EMPTY_FILTERS: ExposeFilters = {
 
 /** Number of narrowing filters in use (sorting does not count). */
 export function activeFilterCount(f: ExposeFilters): number {
-  return [f.query.trim(), f.status, f.propertyType, f.city, f.region, f.createdFrom, f.createdTo].filter(
+  return [f.query.trim(), f.status, f.eventType, f.city, f.region, f.createdFrom, f.createdTo].filter(
     Boolean,
   ).length;
 }
@@ -45,25 +45,25 @@ function dayEnd(day: string): number {
   return new Date(y, m - 1, d, 23, 59, 59, 999).getTime();
 }
 
-/** `propertyLabel` maps a rental type code to its translated name, so the text search finds "Apartment". */
+/** `typeLabel` maps an event type code to its translated name, so the text search finds "Wedding". */
 export function filterExposes(
   list: ExposeSummary[],
   f: ExposeFilters,
-  propertyLabel: (code: string) => string = (c) => c,
+  typeLabel: (code: string) => string = (c) => c,
 ): ExposeSummary[] {
   const q = norm(f.query.trim());
   const from = f.createdFrom ? dayStart(f.createdFrom) : null;
   const to = f.createdTo ? dayEnd(f.createdTo) : null;
   const out = list.filter((e) => {
     if (f.status && e.status !== f.status) return false;
-    if (f.propertyType && e.property_type !== f.propertyType) return false;
+    if (f.eventType && e.event_type !== f.eventType) return false;
     if (f.city && norm(e.city) !== norm(f.city)) return false;
     if (f.region && e.region !== f.region) return false;
     const created = new Date(e.created_at).getTime();
     if (from !== null && created < from) return false;
     if (to !== null && created > to) return false;
     if (q) {
-      const hay = [e.title, e.city, e.property_type ? propertyLabel(e.property_type) : ""].map(norm).join(" ");
+      const hay = [e.title, e.city, e.event_type ? typeLabel(e.event_type) : ""].map(norm).join(" ");
       if (!hay.includes(q)) return false;
     }
     return true;

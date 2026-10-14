@@ -34,12 +34,12 @@ def test_hourly_budget_spans_all_exposes_and_rolls(client, user, db, limits):
     r = _text(client, b["id"], "contact")
     assert r.status_code == 429 and r.json()["error"]["code"] == "ai_rate_limited"
     assert db.query(Job).count() == 3  # the refused request created no job
-    # PDF extraction and listing import draw from the same budget
+    # PDF extraction and the AI plan draw from the same budget
     r = client.post(f"/api/exposes/{a['id']}/source-pdf", files={"file": ("a.pdf", make_pdf(), "application/pdf")})
     assert r.status_code == 429
-    assert client.post(f"/api/exposes/{a['id']}/import-url", json={"url": "https://example.com/x"}).status_code == 429
+    assert client.post(f"/api/exposes/{a['id']}/plan/generate").status_code == 429
     # things that do not call the model are unaffected
-    assert client.patch(f"/api/exposes/{a['id']}", json={"data": {"rooms": 4}}).status_code == 200
+    assert client.patch(f"/api/exposes/{a['id']}", json={"data": {"guests": 90}}).status_code == 200
 
     oldest = db.query(Job).order_by(Job.created_at).first()
     oldest.created_at = utcnow() - timedelta(minutes=61)

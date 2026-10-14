@@ -54,7 +54,7 @@ export function Frame({
     .join("\n");
   // a per-page layout stays within the design's vocabulary: only the page family and the list style change
   const styleAttr =
-    kind === "facts" ? "data-facts" : kind === "features" ? "data-features" : kind === "gallery" ? "data-gallery" : null;
+    kind === "facts" ? "data-facts" : kind === "gallery" ? "data-gallery" : null;
   const attrs: Record<string, string | undefined> = {
     ...designDataAttrs(d),
     "data-compose": pageDesign(model, pageNo).pages.compose,

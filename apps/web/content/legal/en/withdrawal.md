@@ -3,7 +3,7 @@
 > DRAFT, 14 October 2026, to be reviewed by a lawyer before publication. Translation of `../de/withdrawal.md`; the German version is binding. Items in [square brackets] must be filled in, [TODO: …] marks open points.
 > The text follows the statutory model instructions (Annex 1 to Art. 246a § 1 (2) EGBGB) in the version for services and digital content.
 
-The right of withdrawal exists only for consumers. A consumer is any natural person who enters into a transaction for purposes that are predominantly outside their trade, business or profession (§ 13 BGB). Many hosts who privately let their own flat or holiday home are consumers and have the right of withdrawal set out below. Anyone who uses [SERVICE NAME] for a commercial letting business or another business (e.g. holiday rental agency, hotel, property management) has no statutory right of withdrawal.
+The right of withdrawal exists only for consumers. A consumer is any natural person who enters into a transaction for purposes that are predominantly outside their trade, business or profession (§ 13 BGB). Anyone who uses [SERVICE NAME] for a private celebration, such as their own wedding or a family birthday, is usually a consumer and has the right of withdrawal set out below. Anyone who uses the service professionally or for a business (e.g. as a wedding or event planner, venue or agency, or for a company event) has no statutory right of withdrawal.
 
 [TODO: since 19 June 2026, Directive (EU) 2023/2673 (Art. 11a of the Consumer Rights Directive) requires an electronic withdrawal function ("withdrawal button") for contracts concluded online. Check the German implementation and any changed wording of the statutory model, and build the function into the account.]
 
@@ -25,17 +25,17 @@ If you requested that the services begin during the withdrawal period, you shall
 
 ## Early expiry of the right of withdrawal
 
-**Single welcome book (digital content).** The right of withdrawal expires once we have begun performing the contract after you
+**Single planning packet (digital content).** The right of withdrawal expires once we have begun performing the contract after you
 
 1. expressly consented to us beginning performance before the end of the withdrawal period,
 2. acknowledged that by giving this consent you lose your right of withdrawal when performance begins, and
 3. received from us a confirmation of the contract on a durable medium (e.g. by e-mail)
 
-(§ 356 (5) BGB). Performance begins when the welcome book is unlocked without a watermark, which happens immediately after payment.
+(§ 356 (5) BGB). Performance begins when the planning packet is unlocked without a watermark, which happens immediately after payment.
 
-**Subscription (digital service).** The right of withdrawal expires once we have fully performed the service, provided we began performance only after you gave your express consent and at the same time acknowledged that you lose your right of withdrawal once we have fully performed the contract (§ 356 (4) BGB).
+**Subscription (digital service, including the RSVP link).** The right of withdrawal expires once we have fully performed the service, provided we began performance only after you gave your express consent and at the same time acknowledged that you lose your right of withdrawal once we have fully performed the contract (§ 356 (4) BGB).
 
-[TODO: the order process does not currently collect the consent and acknowledgement under nos. 1 and 2 (neither in the service nor in Stripe Checkout), and the service sends no contract confirmation of its own by e-mail. As long as this is the case, the right of withdrawal does not expire early: consumers can withdraw within 14 days and get the full price back, even if the welcome book has already been downloaded and is therefore locked. Add a separate declaration to be actively confirmed before payment and ensure confirmation on a durable medium. Also check that redeeming the free welcome book or subscription allowance does not create a separate paid contract.]
+[TODO: the order process does not currently collect the consent and acknowledgement under nos. 1 and 2 (neither in the service nor in Stripe Checkout), and the service sends no contract confirmation of its own by e-mail. As long as this is the case, the right of withdrawal does not expire early: consumers can withdraw within 14 days and get the full price back, even if the planning packet has already been downloaded and is therefore locked. Add a separate declaration to be actively confirmed before payment and ensure confirmation on a durable medium. Also check that redeeming the free planning packet or subscription allowance does not create a separate paid contract. Clarify what happens on withdrawal from a subscription to an RSVP link already created and the answers received through it (switch the link off; the guest list stays with the user).]
 
 ## Model withdrawal form
 

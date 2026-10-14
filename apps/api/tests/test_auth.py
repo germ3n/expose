@@ -208,7 +208,7 @@ def test_unconfirmed_account_cannot_reach_someone_elses_or_its_own_data_by_id(cl
     register(client, email="fresh@example.com", verify=False)
     for method, path in (("get", f"/api/exposes/{eid}"), ("get", f"/api/exposes/{eid}/preview"),
                          ("post", f"/api/exposes/{eid}/checkout"), ("post", f"/api/exposes/{eid}/download"),
-                         ("post", f"/api/exposes/{eid}/texts/generate"), ("post", f"/api/exposes/{eid}/import-url")):
+                         ("post", f"/api/exposes/{eid}/texts/generate"), ("post", f"/api/exposes/{eid}/plan/generate")):
         assert getattr(client, method)(path).status_code == 403, path  # refused before anything is looked up
 
 

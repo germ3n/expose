@@ -1,31 +1,31 @@
 {
   "code": "AU",
   "currency": "AUD",
-  "emergency_number": "000 / 112",
   "required_fields": [
     "title",
-    "address.city",
-    "checkin_from",
-    "checkout_by"
+    "event_type",
+    "date",
+    "guests"
   ],
   "optional_fields": [
-    "property_type",
+    "hosts",
+    "start_time",
+    "end_time",
+    "budget",
+    "currency",
+    "vibe",
+    "venue_name",
     "address.street",
     "address.number",
     "address.zip",
+    "address.city",
     "address.country",
-    "guests",
-    "bedrooms",
-    "bathrooms",
-    "checkin_until",
-    "wifi_name",
-    "wifi_password",
-    "parking",
-    "emergency",
-    "checkin_notes",
-    "checkout_notes",
-    "rules",
-    "extra",
-    "favourites"
+    "table_size",
+    "key_dates",
+    "vendors",
+    "timeline",
+    "schedule",
+    "budget_split",
+    "inquiries"
   ]
 }

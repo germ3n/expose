@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field, create_model
 
 from app.extraction_schema import ExtractedData
 from app.integrations.openai_client import AiClient
+from app.plan_schema import PlanDraft
 
 log = logging.getLogger("anthropic")
 
@@ -132,6 +133,18 @@ class AnthropicAiClient(AiClient):
         if resp.stop_reason == "refusal":
             raise ValueError("model refused the request")
         return "".join(b.text for b in resp.content if b.type == "text").strip()
+
+    def generate_plan(self, *, system: str, user: str) -> PlanDraft:
+        resp = self.client.messages.parse(
+            model=self.model_text, max_tokens=16000, system=system,
+            messages=[{"role": "user", "content": user}], output_format=PlanDraft,
+        )
+        log.info("anthropic plan tokens in=%s out=%s", resp.usage.input_tokens, resp.usage.output_tokens)
+        if resp.stop_reason == "refusal":
+            raise ValueError("model refused the request")
+        if resp.parsed_output is None:
+            raise ValueError("model returned no parsable output")
+        return resp.parsed_output
 
     def generate_design(self, *, system: str, user: str) -> str | None:
         resp = self.client.messages.create(

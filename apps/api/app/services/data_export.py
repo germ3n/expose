@@ -47,6 +47,7 @@ def _expose(e: Expose) -> dict:
         "files": [_row(f) for f in e.files],
         "texts": [_row(t) for t in e.texts],
         "location_items": [_row(i) for i in e.location_items],
+        "guests": [_row(g) for g in e.guests],  # the guest list and the answers from the RSVP link
     }
 
 

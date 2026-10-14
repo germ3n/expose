@@ -99,12 +99,12 @@ def user(client):
 
 
 DE_FULL = {
-    "title": "Altbauwohnung am Kanal", "property_type": "apartment", "guests": 4, "bedrooms": 2, "bathrooms": 1,
+    "title": "Anna & Ben's wedding", "event_type": "wedding", "hosts": "Anna & Ben", "date": "2027-06-12",
+    "start_time": "14:00", "end_time": "01:00", "guests": 80, "budget": 25000, "currency": "EUR",
+    "vibe": "Relaxed garden party, sage green and cream", "venue_name": "Gut Lindenhof",
     "address": {"street": "Musterstrasse", "number": "12", "zip": "10115", "city": "Berlin", "country": "DE"},
-    "checkin_from": "15:00", "checkin_until": "22:00", "checkout_by": "11:00",
-    "wifi_name": "Kanal-Gast", "wifi_password": "geheim123",
-    "rules": ["Bitte nicht rauchen", "Nachtruhe ab 22 Uhr"],
-    "favourites": [{"name": "Café Mira", "category": "cafe", "note": "Bestes Frühstück der Straße"}],
+    "key_dates": [{"date": "2027-03-01", "label": "RSVP deadline"}],
+    "vendors": [{"category": "photo", "name": "", "note": "Documentary style", "booked": False}],
 }
 
 
@@ -119,7 +119,7 @@ def create_expose(c: TestClient, data: dict | None = None, language: str | None 
     return e
 
 
-def make_pdf(text="House manual. Apartment in Berlin for 4 guests. Check-in from 15:00, check-out by 11:00. Wi-Fi: Loft-Guest.") -> bytes:
+def make_pdf(text="Wedding brief. Anna and Ben, 12 June 2027 near Potsdam, about 80 guests, budget 25000 EUR.") -> bytes:
     from reportlab.pdfgen import canvas
 
     buf = io.BytesIO()

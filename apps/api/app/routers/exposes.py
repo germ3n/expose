@@ -23,7 +23,6 @@ from app.schemas import (
     FileOrderIn,
     FileOut,
     HtmlExportOut,
-    ImportUrlIn,
     JobRef,
     LocationItem,
     LocationItemIn,
@@ -33,7 +32,7 @@ from app.schemas import (
     TextGenerateIn,
 )
 from app.security import check_render_token
-from app.services import billing, downloads, extraction, files, listing_import, location, texts
+from app.services import billing, downloads, extraction, files, location, texts
 from app.services import exposes as svc
 
 router = APIRouter(tags=["exposes"])
@@ -89,15 +88,6 @@ def upload_source_pdf(expose_id: str, file: UploadFile = FileUpload, user: User 
     svc.ensure_editable(e)
     data = read_upload(file, get_settings().max_upload_mb * 1024 * 1024)
     return JobRef(job_id=extraction.upload_source_pdf(db, user, e, data, file.filename))
-
-
-@router.post("/exposes/{expose_id}/import-url", response_model=JobRef,
-             responses={**ERR, 422: {"model": ErrorResponse}, 429: {"model": ErrorResponse}})
-def import_listing_url(expose_id: str, body: ImportUrlIn, user: User = Depends(verified_user),
-                       db: Session = Depends(get_db)):
-    """Read the facts (and photos) of the user's own listing from its public web page."""
-    e = svc.get_owned(db, user, expose_id)
-    return JobRef(job_id=listing_import.request_import(db, user, e, body.url, body.images))
 
 
 @router.post("/exposes/{expose_id}/location/items", status_code=201, response_model=LocationItem, responses=ERR)

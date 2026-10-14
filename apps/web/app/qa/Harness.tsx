@@ -27,16 +27,32 @@ type Fixture = { name: string; expose: Expose; brand: Partial<Profile> };
 const brand = (over: Partial<Profile> = {}): Partial<Profile> => ({ ...DEMO_BRAND, ...over });
 
 /** Content that stresses the layouts in different directions. Extend it when a new kind of defect shows up. */
+const manyGuests = (n: number) =>
+  Array.from({ length: n }, (_, i) => ({
+    id: `g${i}`,
+    name: `Gast mit langem Namen Nummer ${i + 1}`,
+    group: ["Familie", "Freunde", "Kollegen", "Nachbarn"][i % 4],
+    plus_ones: i % 3 === 0 ? 1 : 0,
+    rsvp: (["yes", "pending", "no"] as const)[i % 3],
+    dietary: i % 5 === 0 ? "vegetarisch" : null,
+    email: null,
+    note: null,
+    source: "manual" as const,
+    updated_at: "",
+  }));
+
+/** Content that stresses the layouts in different directions. Extend it when a new kind of defect shows up. */
 export const FIXTURES: Fixture[] = [
   { name: "default", expose: sampleExpose(), brand: brand() },
   {
     name: "minimal",
     expose: sampleExpose({
-      data: { title: "Wohnung", address: { city: "Berlin" }, checkin_from: "15:00", checkout_by: "11:00" },
+      data: { title: "Feier", event_type: "party", date: "2027-06-12", guests: 20 },
       texts: { welcome: null, location: null },
       files: [],
       location: null,
       cover_url: null,
+      guest_list: [],
     }),
     brand: { company: "M", name: null, phone: null, email_public: null, website: null, address: null, imprint: null, logo_url: null, photo_url: null },
   },
@@ -44,29 +60,29 @@ export const FIXTURES: Fixture[] = [
     name: "very-long",
     expose: sampleExpose({
       data: {
-        title: "Außergewöhnlich großzügige, lichtdurchflutete Maisonette mit Dachterrasse, Wintergarten und Blick über die gesamte Altstadt",
-        guests: 16,
-        bedrooms: 7,
-        bathrooms: 4,
-        wifi_name: "Maisonette-Altstadt-Gaeste-5GHz-Netzwerk",
-        wifi_password: "Sehr-langes-und-sicheres-Passwort-2026!",
-        parking: "Tiefgarage im Nachbarhaus, Stellplatz 14, Einfahrt über die Hofeinfahrt rechts, Schlüssel am Bund",
-        checkin_notes: "Der Schlüsselkasten hängt rechts neben der Haustür. ".repeat(18).trim(),
-        checkout_notes: "Bitte Spülmaschine einschalten, Müll trennen und die Fenster schließen. ".repeat(14).trim(),
-        rules: Array.from({ length: 30 }, (_, i) => `Hausregel Nummer ${i + 1} mit etwas längerer Erklärung für die Gäste`),
-        extra: Object.fromEntries(Array.from({ length: 24 }, (_, i) => [`Gut zu wissen ${i + 1}`, `Hinweis ${i + 1} mit etwas mehr Text`])),
-        favourites: Array.from({ length: 10 }, (_, i) => ({ name: `Lieblingsort Nummer ${i + 1}`, category: "food" as const, note: "Ein ausführlicher Tipp mit Öffnungszeiten, Lage und unserer Empfehlung für das beste Gericht. ".repeat(3).trim() })),
+        title: "Außergewöhnlich große Sommerhochzeit mit Trauung im Garten, Empfang in der Scheune und Party bis zum Morgen",
+        guests: 240,
+        budget: 125000,
+        vibe: "Ein langes, ausführlich beschriebenes Thema mit vielen Farben, Materialien und Wünschen für die Dekoration, das Licht und die Musik. ".repeat(3).trim(),
+        key_dates: Array.from({ length: 20 }, (_, i) => ({ date: `2027-0${(i % 9) + 1}-1${i % 9}`, label: `Wichtiger Termin Nummer ${i + 1} mit längerer Beschreibung` })),
+        vendors: Array.from({ length: 16 }, (_, i) => ({ category: "photo" as const, name: `Dienstleister ${i + 1}`, note: "Ein ausführlicher Wunsch mit vielen Details zum Stil und Ablauf", booked: i % 2 === 0 })),
+        timeline: Array.from({ length: 40 }, (_, i) => ({ when: `${40 - i} Wochen vorher`, task: `Aufgabe Nummer ${i + 1} mit einer längeren Beschreibung dessen, was zu tun ist`, done: i < 5 })),
+        schedule: Array.from({ length: 40 }, (_, i) => ({ time: `${10 + Math.floor(i / 3)}:${(i % 3) * 20 || "00"}`, item: `Programmpunkt Nummer ${i + 1} mit längerer Beschreibung`, who: "Verantwortliche Person" })),
+        budget_split: Array.from({ length: 16 }, (_, i) => ({ category: `Budgetposten Nummer ${i + 1}`, percent: 6.25, note: "Eine längere Notiz zum Posten" })),
+        inquiries: Array.from({ length: 8 }, (_, i) => ({ category: "catering", subject: `Anfrage Nummer ${i + 1} für unsere große Feier`, body: "Guten Tag,\n\n" + "wir planen eine große Feier und hätten gern ein Angebot. ".repeat(10) + "\n\nViele Grüße" })),
       },
-      texts: { welcome: LONG, location: (DEMO_TEXT_LOCATION + " ").repeat(8).trim(), contact: "Wir sind während Ihres ganzen Aufenthalts für Sie da und helfen gern bei allen Fragen. ".repeat(3).trim() },
+      texts: { welcome: LONG, location: (DEMO_TEXT_LOCATION + " ").repeat(8).trim(), contact: "Bei Fragen zur Planung sind wir jederzeit für Sie da und helfen gern weiter. ".repeat(3).trim() },
       files: [...photos(20), ...plans(3)],
+      guest_list: manyGuests(240),
     }),
-    brand: brand({ company: "Ferienwohnungen Müller, Schneider & Partner Gesellschaft mbH", name: "Dr. Maximilian-Alexander von Hohenstein-Wittgenstein", logo_url: LOGO }),
+    brand: brand({ company: "Hochzeits- und Eventplanung Müller, Schneider & Partner GmbH", name: "Dr. Maximilian-Alexander von Hohenstein-Wittgenstein", logo_url: LOGO }),
   },
   {
-    name: "house",
+    name: "conference",
     expose: sampleExpose({
-      data: { title: "Ferienhaus mit Garten am See", property_type: "house", guests: 8, bedrooms: 4, bathrooms: 2 },
+      data: { title: "Produkttag 2027", event_type: "conference", guests: 200, table_size: 10, vibe: "Klar, modern, Markenfarben" },
       files: [...photos(12), ...plans(2)],
+      guest_list: manyGuests(60),
     }),
     brand: brand({ logo_url: LOGO }),
   },
@@ -76,14 +92,12 @@ export const FIXTURES: Fixture[] = [
     expose: sampleExpose({
       data: {
         title: `${WORD} am Grundstücksverkehrsgenehmigungszuständigkeitsamt`,
-        rules: [WORD, "Fußbodenheizungsverteilerkasten", "Rechtsschutzversicherungsgesellschaften", "Bal", "K"],
-        extra: { [WORD.slice(0, 40)]: WORD, Kurz: "x" },
-        wifi_name: WORD.slice(0, 60),
-        parking: "Anwohnerparkberechtigungsausweisausgabestelle",
+        venue_name: WORD.slice(0, 60),
+        vendors: [{ category: "decor", name: WORD.slice(0, 60), note: WORD, booked: false }],
       },
       texts: { welcome: `${WORD} ${WORD} ${DEMO_TEXT_WELCOME}`, location: DEMO_TEXT_LOCATION },
     }),
-    brand: brand({ company: "Ferienwohnungsverwaltungsgesellschaft" }),
+    brand: brand({ company: "Veranstaltungsplanungsgesellschaft" }),
   },
   {
     name: "en-one-photo",
@@ -91,23 +105,24 @@ export const FIXTURES: Fixture[] = [
       language: "en",
       region: "GB",
       hide_address: true,
-      data: { title: "Bright two-bed flat near the park", guests: 3, rules: ["no_smoking", "quiet_hours"], wifi_name: "ParkFlat", wifi_password: null, favourites: [] },
-      texts: { welcome: "Welcome to the flat. " + "It is a short walk to shops and the station. ".repeat(3), location: "Quiet side street close to the park." },
+      data: { title: "Tom's 40th", event_type: "birthday", guests: 35, currency: "GBP", budget: 3000, inquiries: [], vendors: [] },
+      texts: { welcome: "Welcome to the plans for Tom's 40th. " + "A relaxed evening with good food and music. ".repeat(3), location: "A pub with a garden close to the station." },
       files: photos(1),
+      guest_list: [],
     }),
     brand: brand({ logo_url: LOGO }),
   },
   {
-    name: "villa-es",
+    name: "wedding-es",
     expose: sampleExpose({
       language: "es",
       region: "ES",
-      data: { title: "Villa con piscina junto al mar", property_type: "villa", guests: 10, bedrooms: 5, bathrooms: 4, rules: [] },
+      data: { title: "Boda de Ana y Benito", event_type: "wedding", guests: 120, budget: 30000 },
       texts: { welcome: (DEMO_TEXT_WELCOME + " ").repeat(3).trim(), location: null },
       files: photos(6),
       location: DEMO_LOCATION,
     }),
-    brand: brand({ company: "CASAS DEL MAR ALQUILERES VACACIONALES", logo_url: LOGO }),
+    brand: brand({ company: "BODAS DEL MAR ORGANIZACIÓN DE EVENTOS", logo_url: LOGO }),
   },
 ];
 
@@ -247,8 +262,8 @@ function measure(): Issue[] {
     }
 
     // a page that is mostly empty
-    // (statement and arrival pages are short by nature)
-    if (!/^(cover|photo|opener|statement|arrival)/.test(pid)) {
+    // (statement and budget pages are short by nature)
+    if (!/^(cover|photo|opener|statement|budget)/.test(pid)) {
       const used = blocks.filter((b) => !blocks.some((o) => o !== b && o.contains(b))).reduce((s, b) => s + b.getBoundingClientRect().width * b.getBoundingClientRect().height, 0);
       if (used / (P.width * P.height) < 0.06) add("nearly-empty-page", `${((used / (P.width * P.height)) * 100).toFixed(0)}% used`);
     }

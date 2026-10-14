@@ -78,8 +78,8 @@ class FakePdfRenderer(PdfRenderer):
         data = ex.get("data", {})
         styles = getSampleStyleSheet()
         buf = io.BytesIO()
-        doc = SimpleDocTemplate(buf, pagesize=A4, title=ex.get("title") or "Welcome book")
-        story = [Paragraph(escape(ex.get("title") or "Welcome book"), styles["Title"])]
+        doc = SimpleDocTemplate(buf, pagesize=A4, title=ex.get("title") or "Planning packet")
+        story = [Paragraph(escape(ex.get("title") or "Planning packet"), styles["Title"])]
         brand = payload.get("brand", {})
         if brand.get("company"):
             story.append(Paragraph(escape(brand["company"]), styles["Heading3"]))

@@ -4,10 +4,10 @@ import { SamplePage } from "@/components/expose/SamplePage";
 import { Section } from "./Section";
 import { StartCta } from "./StartCta";
 
-/** One page of every kind the book has: cover, welcome, essentials, arrival, house rules, neighbourhood, favourites, host. */
-const PAGES = ["cover", "description", "facts", "arrival", "features", "location", "picks", "contact"] as const;
+/** Eight pages of the packet: cover, at a glance, timeline, budget, run-of-show, venue, vendors, seating chart. */
+const PAGES = ["cover", "facts", "timeline", "budget", "schedule", "location", "vendors", "seating"] as const;
 
-/** Examples page: six generated design directions, each with eight pages of the demo welcome book. */
+/** Examples page: six generated design directions, each with eight pages of the demo wedding packet. */
 export function ExamplesGallery() {
   const t = useTranslations("examples");
   const td = useTranslations("showcase");

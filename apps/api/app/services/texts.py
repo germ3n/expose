@@ -24,7 +24,7 @@ def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn)
     existing = repo.get_texts(db, e.id).get(body.kind)
     if existing and existing.is_manual_edit and not body.force:
         raise ApiError(409, "text_manually_edited", "set force=true to overwrite the manually edited text")
-    if body.kind == "location" and not repo.get_location_items(db, e.id) and not (e.data or {}).get("favourites"):
+    if body.kind == "location" and not repo.get_location_items(db, e.id):
         raise ApiError(422, "location_required")
     if repo.count_jobs(db, e.id, f"text_{body.kind}") >= get_settings().text_generation_max_per_expose:
         raise ApiError(429, "text_generation_limit_reached")
@@ -32,8 +32,8 @@ def request_generation(db: Session, user: User, e: Expose, body: TextGenerateIn)
     return jobs.create_and_enqueue(db, user_id=user.id, expose_id=e.id, kind=f"text_{body.kind}").id
 
 
-# never sent to the model: printed in the book as they are, and of no use for writing a text
-PRIVATE_FIELDS = ("wifi_password", "checkin_notes", "checkout_notes", "emergency")
+# not needed for writing a text: the plan lists (long, and written by the model itself) and the inquiry e-mails
+PRIVATE_FIELDS = ("timeline", "schedule", "budget_split", "inquiries")
 
 
 def build_facts(db: Session, e: Expose, kind: str) -> dict:
@@ -44,7 +44,7 @@ def build_facts(db: Session, e: Expose, kind: str) -> dict:
         data["address"].pop("street", None)
         data["address"].pop("number", None)
     profile = users_repo.get_profile(db, e.user_id)
-    host = {"name": profile.name if profile else None, "company": profile.company if profile else None}
+    host = {"name": profile.name if profile else None, "company": profile.company if profile else None}  # the organiser
     facts: dict = {"hide_address": e.hide_address, "host": host}
     if kind == "welcome":
         facts["data"] = data
