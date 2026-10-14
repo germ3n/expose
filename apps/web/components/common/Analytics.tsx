@@ -17,14 +17,13 @@ import {
   useReferralConsent,
 } from "@/lib/analytics";
 import { CAPTCHA_PROVIDER } from "@/lib/captcha";
-import { useMapsConsent } from "@/lib/maps-consent";
 
-const CHOICES = ["analytics", "referral", "maps"] as const;
-const ALL: ConsentChoice = { analytics: true, referral: true, maps: true };
-const NONE: ConsentChoice = { analytics: false, referral: false, maps: false };
+const CHOICES = ["analytics", "referral"] as const;
+const ALL: ConsentChoice = { analytics: true, referral: true };
+const NONE: ConsentChoice = { analytics: false, referral: false };
 
 /**
- * Consent banner (analytics, referral cookie, Google Maps) and Google Analytics 4, which is loaded only after the
+ * Consent banner (analytics, referral cookie) and Google Analytics 4, which is loaded only after the
  * visitor accepted and only with NEXT_PUBLIC_GA_ID. The banner is shown either way.
  */
 export function Analytics() {
@@ -51,7 +50,6 @@ function ConsentBanner() {
   const saved: ConsentChoice = {
     analytics: useConsent() === "granted",
     referral: useReferralConsent() === "granted",
-    maps: useMapsConsent(),
   };
   // Only what the visitor switched in this banner; the rest shows the saved choice (all off on the first visit).
   const [draft, setDraft] = useState<Partial<ConsentChoice>>({});

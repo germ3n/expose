@@ -1,9 +1,9 @@
 # Derecho de desistimiento
 
-> BORRADOR, 12 de octubre de 2026. Traducción de `../de/withdrawal.md`; la versión alemana es la vinculante. Los datos entre [corchetes] deben completarse.
+> BORRADOR, 14 de octubre de 2026. Traducción de `../de/withdrawal.md`; la versión alemana es la vinculante. Los datos entre [corchetes] deben completarse.
 > El texto sigue el modelo legal de información (anexo 1 del art. 246a § 1, apdo. 2, EGBGB) en la versión para servicios y contenidos digitales.
 
-El derecho de desistimiento solo existe para los consumidores. Es consumidor toda persona física que celebra un negocio jurídico con fines que, en su mayor parte, no pueden atribuirse a su actividad comercial ni a su actividad profesional autónoma (§ 13 BGB). Quien utiliza [NOMBRE DEL SERVICIO] para su actividad como agente inmobiliario o para otra empresa no tiene derecho legal de desistimiento.
+El derecho de desistimiento solo existe para los consumidores. Es consumidor toda persona física que celebra un negocio jurídico con fines que, en su mayor parte, no pueden atribuirse a su actividad comercial ni a su actividad profesional autónoma (§ 13 BGB). Quien utiliza [NOMBRE DEL SERVICIO] para su actividad comercial o profesional no tiene derecho legal de desistimiento.
 
 ## Derecho de desistimiento
 
@@ -23,13 +23,13 @@ Si usted ha solicitado que la prestación de servicios dé comienzo durante el p
 
 ## Extinción anticipada del derecho de desistimiento
 
-**Dosier individual (contenido digital).** El derecho de desistimiento se extingue cuando hayamos comenzado la ejecución del contrato después de que usted
+**Currículum individual (contenido digital).** El derecho de desistimiento se extingue cuando hayamos comenzado la ejecución del contrato después de que usted
 
 1. haya consentido expresamente que comencemos la ejecución antes de que finalice el plazo de desistimiento,
 2. haya confirmado su conocimiento de que, con este consentimiento, pierde su derecho de desistimiento al comenzar la ejecución, y
 3. haya recibido de nosotros una confirmación del contrato en un soporte duradero (p. ej. por correo electrónico)
 
-(§ 356, apdo. 5, BGB). La ejecución comienza cuando el dosier se desbloquea sin marca de agua.
+(§ 356, apdo. 5, BGB). La ejecución comienza cuando el currículum se desbloquea para su descarga.
 
 **Suscripción (servicio digital).** El derecho de desistimiento se extingue cuando hayamos prestado íntegramente el servicio, siempre que hayamos comenzado la ejecución solo después de que usted diera su consentimiento expreso y confirmara al mismo tiempo su conocimiento de que pierde su derecho de desistimiento una vez que hayamos ejecutado íntegramente el contrato (§ 356, apdo. 4, BGB).
 

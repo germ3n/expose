@@ -98,23 +98,24 @@ def user(client):
     return register(client)
 
 
-DE_FULL = {
-    "title": "Helle 3-Zimmer-Wohnung", "property_type": "apartment", "marketing_type": "sale", "price": 450000,
-    "area_living": 92.5, "rooms": 3, "year_built": 1998,
-    "address": {"street": "Musterstrasse", "number": "12", "zip": "10115", "city": "Berlin", "country": "DE"},
-    "energy": {"certificate_type": "consumption", "value": 112, "carrier": "gas", "class": "C"},
-    "commission": "3,57 % inkl. MwSt.",
+# A CV that is complete enough to be bought and downloaded.
+CV_FULL = {
+    "full_name": "Anna Becker", "title": "Product Designer", "email": "anna@example.com",
+    "experience": [{"role": "Product Designer", "company": "Northwind", "start": "2021", "end": "Present",
+                    "bullets": ["Redesigned onboarding"]}],
 }
+DE_FULL = CV_FULL  # older tests use this name for "a complete document"
 
 
 def create_expose(c: TestClient, data: dict | None = None, language: str | None = None) -> dict:
-    r = c.post("/api/exposes", json={"language": language} if language else {})
+    """A new CV; with `data` its content is saved too (pass CV_FULL for one that can be downloaded)."""
+    r = c.post("/api/exposes", json={"language": language} if language else None)
     assert r.status_code == 201, r.text
     e = r.json()
-    if data:
-        r = c.patch(f"/api/exposes/{e['id']}", json={"data": data})
+    if data is not None:
+        r = c.put(f"/api/exposes/{e['id']}/cv", json=data)
         assert r.status_code == 200, r.text
-        e = r.json()
+        e = c.get(f"/api/exposes/{e['id']}").json()
     return e
 
 

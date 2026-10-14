@@ -3,22 +3,17 @@ import { LinkButton } from "@/components/common/LinkButton";
 import { cn } from "@/lib/utils";
 
 /**
- * The primary "Jetzt Exposé erstellen" button. Links to /start, which sends signed-in users to
- * the wizard and everyone else to registration. `design` starts the draft with one of the showcase designs
- * (lib/demo/showcase-designs.ts); `style` is the legacy layout-style preselect.
+ * The primary "Create a CV" button. Links to /start, which sends signed-in users to
+ * the editor and everyone else to registration.
  */
 export function StartCta({
   label,
-  style,
-  design,
   size = "lg",
   variant = "default",
   className,
   arrow = true,
 }: {
   label: string;
-  style?: string;
-  design?: string;
   size?: "default" | "lg";
   variant?: "default" | "outline" | "secondary";
   className?: string;
@@ -26,7 +21,7 @@ export function StartCta({
 }) {
   return (
     <LinkButton
-      href={design ? `/start?design=${encodeURIComponent(design)}` : style ? `/start?style=${style}` : "/start"}
+      href="/start"
       size={size}
       variant={variant}
       className={cn("group", className)}

@@ -3,7 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Section, SectionHead } from "./Section";
 
 // Questions whose answers still need legal input (usage rights, hosting location) stay hidden.
-export const FAQ_ITEMS = ["pay", "pdf", "wrong", "edit", "address", "legal", "storage", "cancel", "invoice"] as const;
+export const FAQ_ITEMS = ["pay", "pdf", "wrong", "edit", "storage", "cancel", "invoice"] as const;
 
 export function FaqSection() {
   const t = useTranslations("landing.faq");

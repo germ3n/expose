@@ -57,7 +57,7 @@ export function RegisterForm({ next }: { next?: string }) {
     },
   });
   const { errors, isSubmitting } = form.formState;
-  const target = safeNext(next);
+  const target = safeNext(next, "/cv/new");
 
   const onSubmit = form.handleSubmit(async (values) => {
     setFormError(null);

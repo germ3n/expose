@@ -59,7 +59,7 @@
 /*
  * Dark mode: next-themes puts `.dark` on <html>. The neutral scale is mirrored (0 = page background, 950 = text), so every
  * component that uses neutral-* or the semantic variables follows without per-component dark: classes. The brand accent
- * (ziegel) stays; its light tints become dark tints. The exposé pages themselves are never themed (own colours).
+ * (ziegel) stays; its light tints become dark tints. The CV pages themselves are never themed (own colours).
  */
 .dark {
   color-scheme: dark;

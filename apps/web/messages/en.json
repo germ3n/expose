@@ -16,8 +16,6 @@
       "analyticsHint": "Google Analytics, to understand how the site is used. Sets cookies and sends usage data to Google.",
       "referral": "Referral link",
       "referralHint": "Remembers for 30 days in a cookie the referral link you arrived through.",
-      "maps": "Google Maps",
-      "mapsHint": "Loads the interactive map and map images from Google. This sends your IP address to Google.",
       "privacy": "Privacy policy",
       "acceptAll": "Accept all",
       "declineAll": "Decline all",
@@ -26,18 +24,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Create Property Brochures in Minutes – %brand%",
-    "homeDescription": "Turn your property data PDF into a brochure: %brand% reads it, analyses the location, writes the texts and designs it in your branding. First brochure free.",
+    "homeTitle": "Create a CV in Minutes – %brand%",
+    "homeDescription": "Turn your notes or an old CV into a clear, well-designed CV: %brand% writes the wording, lays out the page and exports a PDF. First CV free.",
     "loginTitle": "Sign in",
     "registerTitle": "Create account",
     "forgotTitle": "Forgot password",
     "resetTitle": "New password",
     "verifyTitle": "Confirm e-mail",
-    "dashboardTitle": "My brochures",
+    "dashboardTitle": "My CVs",
     "profileTitle": "Profile",
     "billingTitle": "Plan and invoices",
-    "examplesTitle": "Example brochures",
-    "examplesDescription": "Six design directions at a glance, from minimal to bold. Shown with sample data."
+    "examplesTitle": "Example CVs",
+    "examplesDescription": "Seven CV designs at a glance, from classic to modern, each in the colour you choose. Shown with sample data."
   },
   "locales": {
     "label": "Choose language",
@@ -60,12 +58,12 @@
     "pricing": "Pricing",
     "faq": "FAQ",
     "login": "Sign in",
-    "cta": "Create brochure now",
+    "cta": "Create a CV",
     "ctaShort": "Get started",
     "dashboard": "Dashboard",
     "profile": "Profile",
     "billing": "Plan & invoices",
-    "createExpose": "Create brochure now",
+    "createExpose": "Create a CV",
     "account": "Account",
     "logout": "Sign out"
   },
@@ -74,14 +72,11 @@
     "oauth_no_email": "Facebook did not share an e-mail address. Allow the e-mail permission at Facebook, or sign up with your e-mail address instead.",
     "captcha_required": "The bot check could not run. Please reload the page and try again; a content blocker may be stopping it.",
     "captcha_failed": "The bot check did not pass. Please try again.",
-    "expose_rate_limited": "Too many new brochures in a short time. Please try again later.",
+    "expose_rate_limited": "Too many new CVs in a short time. Please try again later.",
     "ai_rate_limited": "Too many AI requests in a short time. Please try again later.",
+    "ai_failed": "The text could not be written. Please try again.",
+    "render_failed": "The PDF could not be created. Please try again.",
     "email_not_verified": "Please confirm your email address first.",
-    "import_blocked": "This website does not allow automated access. Save the listing as a PDF and upload it above.",
-    "import_failed": "The page could not be loaded. Please check the link.",
-    "import_empty": "No property data was found on this page.",
-    "import_url_invalid": "Please enter a valid link (https://…).",
-    "import_limit_reached": "The import limit for this brochure has been reached.",
     "signup_limit_reached": "Too many accounts were created from this network. Please try again later.",
     "unknown_error": "Something went wrong. Please try again.",
     "network_error": "Cannot reach the server. Please check your internet connection.",
@@ -95,33 +90,24 @@
     "validation_error": "Please check your input.",
     "rate_limited": "Too many attempts. Please wait a moment.",
     "csrf_origin_mismatch": "The request was rejected for security reasons.",
-    "expose_not_found": "This brochure was not found.",
-    "expose_locked": "This brochure has already been downloaded and can no longer be edited.",
-    "location_limit_reached": "The maximum of 2 location analyses for this brochure has been reached.",
-    "address_required": "Please enter an address first.",
-    "address_not_found": "The address was not found. Please check street and city.",
-    "location_required": "Please run the location analysis first.",
-    "text_manually_edited": "You have edited this text.",
-    "text_generation_limit_reached": "The text generation limit for this brochure has been reached.",
+    "expose_not_found": "This CV was not found.",
+    "expose_locked": "This CV has already been downloaded and can no longer be edited.",
     "payment_required": "Payment is required for the download.",
     "missing_required_fields": "Required details are still missing. Please complete them first.",
-    "already_purchased": "This brochure has already been paid.",
+    "already_purchased": "This CV has already been paid.",
     "already_subscribed": "You already have a subscription.",
     "plan_unavailable": "This plan is not available yet.",
     "no_active_subscription": "You do not have an active subscription.",
     "already_on_plan": "You are already on this plan.",
     "payment_failed": "The payment was declined. Please check your payment details.",
     "billing_unavailable": "Billing is temporarily unavailable. Please try again later.",
-    "expose_not_downloaded": "This brochure has not been downloaded yet.",
+    "expose_not_downloaded": "This CV has not been downloaded yet.",
     "file_too_large": "The file is too large.",
     "unsupported_file_type": "This file type is not supported.",
     "invalid_image": "The image could not be read.",
     "pdf_unreadable": "The PDF could not be read. You can also enter the data manually.",
-    "job_failed": "Processing failed. Please try again.",
-    "job_timeout": "Processing takes too long. Please try again later.",
     "internal_error": "Internal error. Please try again later.",
     "active_subscription": "Please cancel your subscription first.",
-    "region_not_found": "This region is not available.",
     "not_found": "Not found.",
     "fields": {
       "required": "Required field",
@@ -144,21 +130,173 @@
   "download": {
     "button": "Download PDF",
     "started": "The download has started.",
-    "htmlButton": "Export as HTML",
-    "htmlStarted": "The HTML file has been created.",
     "confirmTitle": "Download the PDF now?",
-    "confirmText": "With the first download your brochure is final. It can no longer be edited afterwards. Use “Duplicate” to create a copy as a new draft (counts as a new brochure).",
+    "confirmText": "With the first download your CV is final. It can no longer be edited afterwards. Use “Duplicate” to create a copy as a new draft (counts as a new CV).",
     "confirm": "Download and lock",
     "cancel": "Cancel"
   },
-  "preview": {
-    "pageOf": "Page {n} of {total}",
-    "previous": "Previous page",
-    "next": "Next page"
+  "cv": {
+    "start": {
+      "title": "Let's build your CV",
+      "subtitle": "Start from a few notes about your career, your old CV, or a blank page.",
+      "describe": "Describe it",
+      "paste": "Use my old CV",
+      "blank": "Start blank",
+      "briefPlaceholder": "e.g. Alex Morgan, product designer in Berlin. Since 2021 senior designer at Northwind: redesigned onboarding (activation 41% to 63%), built the design system. 2017–2021 designer at Contoso. B.A. Communication Design, Potsdam, 2017. Figma, prototyping, user research. German native, English C1.",
+      "docPlaceholder": "Paste the text of your old CV or your profile here.",
+      "upload": "Upload your old CV as a PDF",
+      "generate": "Write my CV",
+      "build": "Build from this",
+      "blankCta": "Start with a blank CV"
+    },
+    "editor": {
+      "full_name": "Full name",
+      "full_namePh": "Alex Morgan",
+      "title": "Job title",
+      "titlePh": "Senior Product Designer",
+      "email": "E-mail",
+      "emailPh": "alex@example.com",
+      "phone": "Phone",
+      "phonePh": "+49 30 1234567",
+      "location": "City",
+      "locationPh": "Berlin",
+      "website": "Website",
+      "websitePh": "alexmorgan.example",
+      "linkedin": "LinkedIn",
+      "linkedinPh": "linkedin.com/in/alexmorgan",
+      "photo": "Photo",
+      "photoAdd": "Add photo",
+      "photoChange": "Change photo",
+      "photoRemove": "Remove",
+      "photoHint": "Optional. A portrait is usual in Germany, Austria and Spain, and best left out in the UK and the US.",
+      "summary": "Profile",
+      "summaryPh": "Two to four sentences: who you are professionally, what you are best at, and what you are looking for.",
+      "job": "Position {n}",
+      "role": "Role",
+      "rolePh": "Senior Product Designer",
+      "company": "Employer",
+      "companyPh": "Northwind",
+      "place": "Place",
+      "placePh": "Berlin",
+      "from": "From",
+      "fromPh": "03/2021",
+      "to": "To",
+      "toPh": "Present",
+      "bullets": "Achievements",
+      "bulletsHint": "One per line, up to eight.",
+      "bulletsPh": "Redesigned onboarding, raising activation from 41% to 63%",
+      "addJob": "Add position",
+      "school": "Education {n}",
+      "degree": "Degree or training",
+      "degreePh": "B.A. Communication Design",
+      "institution": "School or university",
+      "institutionPh": "University of Applied Sciences Potsdam",
+      "details": "Details",
+      "detailsPh": "Grade, focus or thesis (optional)",
+      "addSchool": "Add education",
+      "group": "Group",
+      "groupPh": "Group, e.g. Tools",
+      "items": "Skills",
+      "itemsPh": "Figma, Prototyping, User research",
+      "itemsHint": "Separate skills with commas. The group name is optional.",
+      "addGroup": "Add skill group",
+      "language": "Language",
+      "languagePh": "English",
+      "level": "Level",
+      "levelPh": "C1 or Fluent",
+      "addLanguage": "Add language",
+      "extraTitle": "Entry",
+      "extraTitlePh": "Certificate, project or award",
+      "extraDetail": "Detail",
+      "extraDetailPh": "Year or short note",
+      "addExtra": "Add entry",
+      "remove": "Remove",
+      "aiTitle": "Write this section with AI",
+      "aiHint": {
+        "summary": "Jot down what you do and what you are good at. The AI writes the profile from it.",
+        "experience": "Describe a job in your own words, or say what to change. Existing positions stay unless you say otherwise.",
+        "education": "List your degrees and training with years. Existing entries stay unless you say otherwise.",
+        "skills": "List what you can do in any order. The AI sorts it into groups.",
+        "languages": "List your languages and how well you speak them.",
+        "extras": "Mention certificates, projects, awards or volunteering."
+      },
+      "aiPh": {
+        "summary": "e.g. Designer for 8 years, mostly B2B software, like leading projects from research to launch",
+        "experience": "e.g. 2017 to 2021 designer at Contoso in Hamburg, built the mobile app, 120,000 monthly users",
+        "education": "e.g. B.A. Communication Design, Potsdam, 2013 to 2017",
+        "skills": "e.g. Figma, design systems, user interviews, some HTML and CSS",
+        "languages": "e.g. German native, English fluent, some Spanish",
+        "extras": "e.g. Google UX certificate 2020, volunteer design mentor"
+      },
+      "draft": "Write"
+    },
+    "wizard": {
+      "name": "Your name",
+      "saving": "Saving",
+      "saved": "Saved",
+      "theme": "Design",
+      "color": "Colour",
+      "colorDefault": "Colour of the design",
+      "font": "Font",
+      "fontDefault": "Design's own",
+      "download": "Download PDF",
+      "creating": "Creating your CV …",
+      "loadError": "Could not load this CV.",
+      "genError": "The text could not be written. Please try again.",
+      "uploadError": "We could not read that file. Try a text-based PDF, or paste the text instead.",
+      "notReady": "The CV is not ready to download yet. Add your name and at least one position or one education entry.",
+      "payTitle": "Buy this CV",
+      "payText": "Your free CV is used up. This CV costs {net} net ({gross} incl. VAT). You pay on a secure payment page and come back here to download it.",
+      "pay": "Continue to payment",
+      "paid": "Payment received. You can download your CV now.",
+      "payCancelled": "The payment was cancelled. Nothing was charged.",
+      "payError": "The payment page could not be opened. Please try again.",
+      "photoError": "The photo could not be saved. Use a JPEG, PNG or WEBP image.",
+      "downloadError": "The PDF could not be created. Please try again.",
+      "locked": "This CV has been downloaded and is final. Duplicate it on your dashboard to make a new version.",
+      "sections": "Sections",
+      "progress": "{n} of {total} sections filled",
+      "stepOf": "Section {n} of {total}",
+      "previous": "Back",
+      "next": "Next",
+      "preview": "Live preview",
+      "filled": "Done",
+      "empty": "To do"
+    },
+    "sections": {
+      "contact": {
+        "label": "Contact",
+        "brief": "Your name, the job title you go by, and how to reach you."
+      },
+      "summary": {
+        "label": "Profile",
+        "brief": "A short paragraph at the top that says who you are professionally."
+      },
+      "experience": {
+        "label": "Experience",
+        "brief": "Your jobs, newest first, with what you achieved in each."
+      },
+      "education": {
+        "label": "Education",
+        "brief": "Degrees, vocational training and courses, newest first."
+      },
+      "skills": {
+        "label": "Skills",
+        "brief": "What you can do, in a few groups."
+      },
+      "languages": {
+        "label": "Languages",
+        "brief": "The languages you speak and your level in each."
+      },
+      "extras": {
+        "label": "Additional",
+        "brief": "Certificates, projects, awards or volunteering. Leave it empty if nothing fits."
+      }
+    }
   },
   "auth": {
     "side": {
-      "title": "Your next brochure is ready in minutes.",
+      "title": "Your next CV is ready in minutes.",
       "point1": "Start for free, no credit card needed",
       "point2": "Live preview at every step",
       "point3": "You only pay when you download"
@@ -172,10 +310,10 @@
     "passwordHint": "At least 8 characters.",
     "language": "Language",
     "region": "Region",
-    "regionHint": "Determines the mandatory details in the brochure.",
+    "regionHint": "Used for your invoices.",
     "register": {
       "title": "Create account",
-      "subtitle": "Create your free account. Your brochure is saved automatically.",
+      "subtitle": "Create your free account. Your CV is saved automatically.",
       "submit": "Create account & get started",
       "legal": "No credit card needed. By registering you accept our <terms>terms</terms>. How we process your data is described in the <privacy>privacy policy</privacy>.",
       "haveAccount": "Already registered?"
@@ -199,7 +337,7 @@
       "subtitle": "One moment, we are checking your link.",
       "done": "Your e-mail address is confirmed. Thank you!",
       "missingToken": "The link is incomplete. Please request a new one from your account.",
-      "toApp": "Go to my brochures",
+      "toApp": "Go to my CVs",
       "retry": "Back to sign in"
     },
     "verifyRequired": {
@@ -221,13 +359,12 @@
     }
   },
   "dashboard": {
-    "title": "My brochures",
-    "subtitle": "All drafts and finished brochures in one place.",
-    "new": "New brochure",
-    "emptyTitle": "No brochure yet",
-    "emptyText": "Upload a PDF with property data and see your first brochure in a few minutes.",
+    "title": "My CVs",
+    "subtitle": "All your CVs in one place.",
+    "new": "New CV",
+    "emptyTitle": "No CV yet",
+    "emptyText": "Tell us about your career and get a finished CV in minutes.",
     "untitled": "Untitled",
-    "noCover": "No cover image",
     "locked": "Locked",
     "updated": "Changed {date}",
     "continue": "Continue editing",
@@ -244,26 +381,16 @@
     "filters": {
       "title": "Search and filters",
       "search": "Search",
-      "searchPlaceholder": "Search title, city or type",
+      "searchPlaceholder": "Search by name",
       "sort": "Sort by",
       "filters": "Filters",
       "clear": "Clear filters",
       "status": "Status",
       "allStatuses": "All statuses",
-      "propertyType": "Property type",
-      "allTypes": "All types",
-      "marketing": "Offer",
-      "allMarketing": "Sale and rent",
-      "sale": "For sale",
-      "rent": "To let",
-      "city": "Location",
-      "allCities": "All locations",
-      "country": "Country",
-      "allCountries": "All countries",
       "createdFrom": "Created from",
       "createdTo": "Created until",
-      "results": "{shown} of {total} brochures",
-      "noResultsTitle": "No brochure matches",
+      "results": "{shown} of {total} CVs",
+      "noResultsTitle": "No CV matches",
       "noResultsText": "Try other search terms or clear the filters.",
       "sorts": {
         "updated": "Last changed",
@@ -273,22 +400,22 @@
       }
     },
     "plan": {
-      "noneTitle": "Single purchase: €30 net per brochure",
+      "noneTitle": "Single purchase: €30 net per CV",
       "noneText": "You only pay at download. For regular marketing, a plan with a monthly quota pays off.",
-      "freeTitle": "Your first brochure is free",
-      "freeText": "Create and download one brochure at no cost. After that you pay per brochure (€30 net) or choose a plan with a monthly quota.",
+      "freeTitle": "Your first CV is free",
+      "freeText": "Create and download one CV at no cost. After that you pay per CV (€30 net) or choose a plan with a monthly quota.",
       "compare": "View plans",
       "title": "Your plan: {plan}",
       "renews": "Renews on {date}",
       "quotaLabel": "Monthly quota used",
-      "quota": "{left} of {total} brochures left",
-      "expires": "Unused brochures expire at the end of the period."
+      "quota": "{left} of {total} CVs left",
+      "expires": "Unused CVs expire at the end of the period."
     }
   },
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Only pay when you are satisfied.",
-    "subtitle": "Your first brochure, PDF included, is free. After that you see every brochure for free in the live preview and only pay at download.",
+    "subtitle": "Your first CV is free. After that you preview every CV for free and only pay when you download it.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "yearlyHint": "2 months free when paid yearly",
@@ -296,14 +423,14 @@
     "tbd": "TBD",
     "perMonth": "net / month",
     "perYear": "net / year",
-    "perExpose": "About {price} per brochure",
-    "perExpose": "About {price} per brochure",
-    "perExposeTbd": "Price per brochure: TBD",
-    "quotaTbd": "TBD brochures per month",
-    "quota": "{n} brochures per month",
-    "expiresNote": "Unused brochures expire at the end of the month",
+    "perExpose": "About {price} per deck",
+    "perExpose": "About {price} per CV",
+    "perExposeTbd": "Price per CV: TBD",
+    "quotaTbd": "TBD CVs per month",
+    "quota": "{n} CVs per month",
+    "expiresNote": "Unused CVs expire at the end of the month",
     "storageSub": "Permanent storage while the plan is active",
-    "featuresCommon": "Location analysis, AI texts, DE / EN / ES, house style",
+    "featuresCommon": "AI wording, seven designs, DE / EN / ES",
     "recommended": "Recommended",
     "planCta": "Get started",
     "below1": "No credit card to start",
@@ -311,22 +438,22 @@
     "below3": "Invoice with VAT shown",
     "vatNote": "All prices net, plus {vat}% VAT.",
     "single": {
-      "name": "Single brochure",
-      "audience": "For occasional marketing",
-      "note": "net per brochure",
-      "per": "First brochure free, then pay at download",
+      "name": "Single CV",
+      "audience": "For one application",
+      "note": "net per CV",
+      "per": "First CV free, then pay at download",
       "f1": "Stored until 6 months of inactivity",
       "f2": "1 user",
       "f3": "No plan, no commitment",
-      "cta": "Create brochure"
+      "cta": "Create a CV"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "For solo agents with a few listings" },
+      "audience": "For an active job search" },
       "pro": { "name": "Pro",
-      "audience": "For active agents and small offices" },
+      "audience": "For career coaches" },
       "ultra": { "name": "Ultra",
-      "audience": "For teams and agencies with high volume" }
+      "audience": "For recruiters and agencies with high volume" }
     }
   },
   "billing": {
@@ -336,7 +463,7 @@
     "checkoutSuccess": "Thank you, your plan is active.",
     "checkoutCancel": "The checkout was cancelled.",
     "currentPlan": "Current plan: {plan}",
-    "currentDetails": "{left} of {total} brochures left. Renews on {date}.",
+    "currentDetails": "{left} of {total} CVs left. Renews on {date}.",
     "plans": "Plans",
     "active": "Current plan",
     "unavailable": "Coming soon",
@@ -346,7 +473,7 @@
     "confirmCta": "Confirm change",
     "cancelCta": "Cancel",
     "confirmUpgradeTitle": "Upgrade to {plan}?",
-    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and brochures you used on your current plan do not count.",
+    "confirmUpgradeBody": "The new plan starts today with its full allowance. You pay the full price of the new plan now, a new billing period begins today, and CVs you used on your current plan do not count.",
     "confirmSwitchTitle": "Switch to {plan}?",
     "confirmSwitchBody": "Your current plan and its allowance stay until the end of the current period ({date}). From then on you are on the new plan. No credit or extra charge applies.",
     "planScheduled": "Done. The new plan starts on {date}.",
@@ -355,7 +482,7 @@
     "scheduled": "Starts {date}",
     "cancelSubscription": "Cancel subscription",
     "confirmCancelTitle": "Cancel your subscription?",
-    "confirmCancelBody": "You can keep using your plan and your remaining brochures until {date}. After that the subscription ends and you will not be charged again. There is no refund for the current period.",
+    "confirmCancelBody": "You can keep using your plan and your remaining CVs until {date}. After that the subscription ends and you will not be charged again. There is no refund for the current period.",
     "confirmCancelCta": "Cancel subscription",
     "keepIt": "Keep it",
     "cancelNotice": "Your subscription ends on {date}. You can use your plan until then.",
@@ -387,810 +514,125 @@
       "copied": "Link copied.",
       "signups": "Sign-ups",
       "customers": "Paying customers",
-      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free brochure} other {# free brochures}}.",
-      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free brochure} other {# free brochures}}.",
-      "rewardInvitee": "They get {n, plural, one {# extra free brochure} other {# extra free brochures}} as well.",
+      "rewardInviter": "For every person who signs up through your link and confirms their e-mail address, you get {n, plural, one {# free CV} other {# free CVs}}.",
+      "rewardInviterPaid": "For every person who signs up through your link and becomes a paying customer, you get {n, plural, one {# free CV} other {# free CVs}}.",
+      "rewardInvitee": "They get {n, plural, one {# extra free CV} other {# extra free CVs}} as well.",
       "rewardCap": "Rewarded so far: {done} of {cap} sign-ups."
     },
     "title": "Profile",
-    "subtitle": "These details are applied automatically to every new brochure.",
-    "brokerData": "Broker details",
+    "subtitle": "Your invoice details and preferences.",
+    "brokerData": "Invoice details",
     "company": "Company",
     "name": "Name",
-    "phone": "Phone",
-    "emailPublic": "E-mail for enquiries",
-    "website": "Website",
     "address": "Address",
-    "imprint": "Legal notice",
-    "imprintHint": "Appears on the legal notes page of the brochure.",
-    "branding": "Brand",
-    "brandColor": "Brand colour",
-    "brandColorHint": "A matching palette can be generated from it in the design step.",
-    "logo": "Logo",
-    "photo": "Photo",
-    "logoAlt": "Your logo",
-    "photoAlt": "Your photo",
-    "replace": "Replace",
-    "upload": "Upload",
-    "imageHint": "PNG, JPG or SVG",
-    "uploaded": "File uploaded.",
-    "houseStyle": "House style",
-    "layout": "Layout",
-    "fonts": "Typeface",
-    "clearHouseStyle": "Remove house style",
-    "clearHouseStyleTitle": "Remove house style?",
-    "clearHouseStyleText": "New brochures will start with the default style again. Existing brochures stay unchanged.",
-    "houseStyleCleared": "House style removed.",
-    "noHouseStyle": "No house style saved yet. You can save it in the wizard (design step).",
     "preferences": "Preferences",
     "uiLanguage": "Interface language",
     "region": "Region",
-    "regionHint": "Determines mandatory details and notes in the brochure.",
+    "regionHint": "Used for your invoices.",
     "save": "Save",
     "saved": "Profile saved.",
     "cancel": "Cancel",
     "exportData": "Your data",
-    "exportDataText": "Download a copy of everything we store about your account: account and profile details, brochures with their data and texts, orders, invoices and support messages, as a JSON file. Uploaded files are listed but not included; you can request them from support.",
+    "exportDataText": "Download a copy of everything we store about your account: account and profile details, CVs with their content, orders, invoices and support messages, as a JSON file. Uploaded files are listed but not included; you can request them from support.",
     "exportDataButton": "Download my data",
     "dangerZone": "Delete account",
     "deleteAccount": "Delete account",
     "deleteAccountTitle": "Really delete your account?",
-    "deleteAccountText": "Your account including all brochures and files will be deleted permanently. If you have an active plan, cancel it first."
-  },
-  "wizard": {
-    "stepsLabel": "Steps of the brochure wizard",
-    "stepOf": "Step {n} of {total}",
-    "stepMissing": "required details missing",
-    "stepDone": "complete",
-    "steps": {
-      "1": "Key data",
-      "2": "Location",
-      "3": "Images",
-      "4": "Texts",
-      "5": "Layout",
-      "6": "Review & buy"
-    },
-    "intro": {
-      "1": "Upload a PDF with the property data or enter it yourself. Detected fields are marked.",
-      "2": "Check the address and let the surroundings be analysed. The map also appears in the brochure.",
-      "3": "Add photos and floor plans, set the order and choose the cover image.",
-      "4": "Choose the language of the brochure and have the property and location descriptions written.",
-      "5": "Your design is set. Open a group only if you want to change something; every change shows in the preview at once.",
-      "6": "Page through the finished brochure, check completeness and download it."
-    },
-    "back": "Back",
-    "next": "Next",
-    "close": "To dashboard",
-    "viewTabs": "View",
-    "tabForm": "Input",
-    "tabPreview": "Preview",
-    "element": {
-      "edit": "Edit elements",
-      "hint": "Click a text or element on the page to change only that one.",
-      "title": "Element",
-      "close": "Close",
-      "size": "Size",
-      "weight": "Weight",
-      "align": "Alignment",
-      "case": "Case",
-      "color": "Text colour",
-      "bg": "Background",
-      "radius": "Corner radius",
-      "asDesigned": "As designed",
-      "reset": "Reset this element",
-      "weights": {
-        "300": "Light",
-        "400": "Regular",
-        "500": "Medium",
-        "700": "Bold"
-      },
-      "aligns": {
-        "left": "Left",
-        "center": "Centred",
-        "right": "Right"
-      },
-      "cases": {
-        "none": "Normal",
-        "upper": "UPPERCASE"
-      },
-      "blocks": {
-        "title": "Headline",
-        "eyebrow": "Top line",
-        "lead": "Lead",
-        "body": "Text",
-        "quote": "Quote",
-        "caption": "Caption",
-        "price": "Price",
-        "stats": "Key figures",
-        "facts": "Facts",
-        "extras": "Details",
-        "details": "Details",
-        "features": "Amenities",
-        "groups": "Nearby places",
-        "energy": "Energy certificate",
-        "commission": "Commission",
-        "contact": "Contact details",
-        "legal": "Legal notes",
-        "imprint": "Imprint"
-      }
-    },
-    "arrange": {
-      "move": "Move text",
-      "reset": "Reset moves",
-      "hint": "Drag a text block on the page to move it. Moves are saved with the design."
-    },
-    "livePreview": "Live preview",
-    "previewWatermarked": "Preview with watermark",
-    "previewClean": "Preview without watermark",
-    "toDashboard": "To dashboard",
-    "new": {
-      "creating": "Creating a new draft …",
-      "stage": "Step {n} of {total}",
-      "paletteTitle": "Your colours",
-      "paletteText": "Pick the colours of your brochure. Your own colours come first; every palette can be adjusted colour by colour. The designs you see next all use them.",
-      "paletteOwn": "Your colours",
-      "paletteAdjust": "Adjust colours",
-      "paletteContinue": "Show designs in these colours",
-      "paletteBack": "Change colours",
-      "layoutTitle": "Choose your design",
-      "layoutText": "Six designs in your colours, each with a different cover and page structure. Not the right one yet? Ask for new suggestions. This choice applies to the whole brochure.",
-      "moreDesigns": "New suggestions",
-      "useDesign": "Use this design",
-      "pickFirst": "Choose a design to continue.",
-      "pickContinue": "Continue",
-      "failed": "The draft could not be created.",
-      "retry": "Try again"
-    },
-    "save": {
-      "saved": "Saved",
-      "dirty": "Changes …",
-      "saving": "Saving …",
-      "error": "Saving failed",
-      "locked": "Locked"
-    },
-    "locked": {
-      "text": "This brochure has been downloaded and is locked. You can view it, download it again or duplicate it as a new draft.",
-      "duplicate": "Duplicate"
-    },
-    "source": {
-      "web": "Web",
-      "webHint": "Taken from your listing. Please check.",
-      "pdf": "PDF",
-      "ai": "AI",
-      "pdfHint": "Detected from your PDF. Please check.",
-      "aiHint": "Generated by AI. Please check.",
-      "missing": "Required detail missing"
-    },
-    "fields": {
-      "currency": "Currency",
-      "area_unit": "Area unit",
-      "choose": "Select",
-      "title": "Brochure title",
-      "property_type": "Property type",
-      "marketing_type": "Marketing type",
-      "price": "Price",
-      "area_living": "Living area",
-      "area_plot": "Plot size",
-      "rooms": "Rooms",
-      "bedrooms": "Bedrooms",
-      "bathrooms": "Bathrooms",
-      "floor": "Floor",
-      "year_built": "Year built",
-      "condition": "Condition",
-      "heating": "Heating",
-      "available_from": "Available from",
-      "additional_costs": "Additional costs",
-      "service_charge": "Service charge",
-      "commission": "Commission (buyer's commission)",
-      "street": "Street",
-      "number": "House number",
-      "zip": "Postcode",
-      "city": "City",
-      "country": "Country",
-      "energy_certificate_type": "Energy certificate type",
-      "energy_value": "Energy value",
-      "energy_carrier": "Main energy source",
-      "energy_class": "Energy efficiency class",
-      "address": "Address",
-      "energy": "Energy certificate"
-    },
-    "data": {
-      "urlTitle": "Import from an existing listing",
-      "urlText": "Paste the link to your listing. We take over the key data and photos.",
-      "url": {
-        "label": "Link to the listing",
-        "placeholder": "https://www.example-portal.com/listing/123",
-        "submit": "Import",
-        "reading": "Reading the listing …",
-        "images": "Also import the photos",
-        "hint": "For your own listings only: you need the rights to the texts and photos. Some portals (e.g. ImmoScout24) block automated access; use the PDF import in that case.",
-        "done": "The listing was imported. Please check the marked values."
-      },
-      "pdfTitle": "Property data from PDF",
-      "pdfText": "We read the key data automatically. Alternatively, fill in the form directly.",
-      "pdf": {
-        "label": "Drop a PDF here or select one",
-        "uploading": "Uploading …",
-        "reading": "Reading data …",
-        "hint": "Property data, exports from your broker software. Pictures in the PDF are added as photos.",
-        "done": "The data has been read.",
-        "found": "{n} fields taken from the PDF. Please check the marked values."
-      },
-      "basics": "Basic data",
-      "sizes": "Areas and rooms",
-      "conditionTitle": "Condition and availability",
-      "addressTitle": "Address",
-      "energyTitle": "Energy certificate",
-      "costsTitle": "Commission and costs",
-      "moreTitle": "Features and further details",
-      "features": "Features",
-      "removeFeature": "Remove {name}",
-      "addFeaturePlaceholder": "Another feature",
-      "addFeature": "Add",
-      "extra": "Further details",
-      "removeExtra": "Remove {name}",
-      "extraLabel": "Label",
-      "extraValue": "Value",
-      "addExtra": "Add"
-    },
-    "location": {
-      "addressTitle": "Address",
-      "addressText": "The address from step 1. Changes apply to the whole brochure.",
-      "hideAddress": "Do not show the exact address in the brochure",
-      "hideAddressHint": "The address is only used for the analysis. The brochure shows only the city and an approximate area on the map.",
-      "analysisTitle": "Surroundings analysis",
-      "analysisText": "We look for shopping, transport, sport, education, health, food and nature nearby.",
-      "analyze": "Analyse location",
-      "reanalyze": "Analyse again",
-      "analyzing": "Analysing …",
-      "remaining": "{left} of {max} analyses left",
-      "needAddress": "Please enter at least the city or street first.",
-      "limitReached": "You have used all analyses for this brochure. The result stays saved.",
-      "done": "The location has been analysed.",
-      "resultTitle": "Result",
-      "removePlace": "Remove {name}",
-      "addedByHand": "added by hand",
-      "addTitle": "Add a place",
-      "addCategory": "Category",
-      "addName": "Name",
-      "addNamePlaceholder": "e.g. Corner bakery",
-      "addDistance": "Distance",
-      "addUnit": "Unit",
-      "addButton": "Add place",
-      "editHint": "Remove places that don't fit, or add ones the analysis missed. Your changes stay when you analyse again.",
-      "nothingFound": "No facilities were found nearby.",
-      "mapLabel": "Map with property and facilities",
-      "mapCredit": "Map data © Google",
-      "mapConsentButton": "Load Google map",
-      "mapConsentText": "The interactive map comes from Google. Loading it sends your IP address to Google. The PDF always contains the map.",
-      "mapConsentRevoke": "Switch the Google map off again in this browser",
-      "approx": "Approximate location"
-    },
-    "images": {
-      "photosTitle": "Property photos",
-      "photosText": "The first photo, or the one marked with a star, is the cover image.",
-      "plansTitle": "Floor plans",
-      "plansText": "Floor plans are labelled as such in the brochure.",
-      "uploadPhotos": "Drop photos here or select them",
-      "uploadPlans": "Drop floor plans here or select them",
-      "hint": "JPG or PNG",
-      "noPhotos": "No photos yet. Without a cover image the cover page stays empty.",
-      "cover": "Cover",
-      "moveBack": "Move earlier",
-      "moveForward": "Move later",
-      "setCover": "Set as cover image",
-      "delete": "Delete"
-    },
-    "texts": {
-      "languageTitle": "Brochure language",
-      "languageText": "Applies to the generated texts and all fixed texts in the brochure. It can differ from the interface language.",
-      "language": "Brochure language",
-      "objectTitle": "Property description",
-      "locationTitle": "Location description",
-      "object": {
-        "label": "Property description",
-        "placeholder": "No text yet. Generate one or write it yourself."
-      },
-      "location": {
-        "label": "Location description",
-        "placeholder": "No text yet. Run the location analysis first."
-      },
-      "generate": "Generate text",
-      "regenerate": "Generate again",
-      "generated": "The text has been created.",
-      "drop": "Drop a .txt or .md file here to use its text.",
-      "dropBad": "Only text files (.txt, .md) can be dropped here.",
-      "editHint": "You can adjust every sentence.",
-      "contactTitle": "Contact page text",
-      "contactLabel": "Sentence above your contact details",
-      "contactReset": "Use standard sentence",
-      "contactHint": "Shown on the last page. Leave it empty for the standard sentence. Up to {max} characters.",
-      "needLocation": "For the location description we first need the location analysis (step 2).",
-      "overwriteTitle": "Overwrite your own text?",
-      "overwriteText": "You have edited this text. If you generate it again, your version is lost.",
-      "overwrite": "Overwrite",
-      "cancel": "Cancel"
-    },
-    "design": {
-      "arrange": {
-        "title": "Page order",
-        "text": "Hide optional pages, reorder pages and the blocks on a page, or let a page be rearranged automatically. It keeps the document's colours, type and furniture. The cover stays first and the contact page last.",
-        "up": "Move up",
-        "down": "Move down",
-        "hide": "Hide page",
-        "show": "Show page",
-        "hiddenTag": "hidden",
-        "auto": "Rearrange this page automatically",
-        "resetLayout": "Back to the document's layout",
-        "layout": "Page layout",
-        "layoutDefault": "Document default",
-        "blocks": {
-          "photo": "Photo",
-          "price": "Price",
-          "stats": "Key figures",
-          "facts": "Facts",
-          "lead": "Lead",
-          "body": "Text",
-          "features": "Amenities",
-          "details": "Details",
-          "map": "Map",
-          "groups": "Nearby places",
-          "energy": "Energy certificate",
-          "commission": "Commission",
-          "legal": "Legal notes",
-          "imprint": "Imprint"
-        },
-        "resetOrder": "Original order",
-        "kinds": {
-          "cover": "Cover",
-          "facts": "Facts",
-          "description": "Description",
-          "features": "Amenities",
-          "gallery": "Gallery",
-          "floorplan": "Floor plan",
-          "location": "Location",
-          "legal": "Legal notes",
-          "contact": "Contact",
-          "statement": "Statement",
-          "photo": "Photo",
-          "opener": "Chapter opener"
-        }
-      },
-      "tweaks": {
-        "title": "Colours and typefaces",
-        "text": "Adjust the generated design. Contrast and pairings are checked automatically so the brochure stays readable.",
-        "colors": {
-          "accent": "Accent",
-          "ink": "Text",
-          "paper": "Background",
-          "panel": "Panel tint",
-          "dark": "Dark surface"
-        },
-        "heading": "Heading typeface",
-        "body": "Body typeface",
-        "bodyHint": "Only typefaces that pair well with the heading are shown.",
-        "reset": "Back to generated",
-        "groups": {
-          "colors": "Colours",
-          "type": "Typography",
-          "frame": "Page layout",
-          "families": "Page families",
-          "cover": "Cover"
-        },
-        "fields": {
-          "type_scale": "Heading scale",
-          "type_body": "Body size (pt)",
-          "type_leading": "Line spacing",
-          "type_tracking": "Letter spacing",
-          "type_weight": "Heading weight",
-          "type_case": "Capitals",
-          "type_italic": "Italic headings",
-          "frame_margin": "Margin (mm)",
-          "frame_radius": "Corner radius (mm)",
-          "frame_device_size": "Device size",
-          "frame_title": "Page title style",
-          "frame_head": "Running head",
-          "frame_foot": "Running foot",
-          "frame_device": "Repeating device",
-          "frame_device_tone": "Device colour",
-          "frame_density": "Spacing",
-          "frame_image": "Photos",
-          "frame_background": "Page background",
-          "pages_compose": "Page family",
-          "pages_rhythm": "Rhythm",
-          "pages_facts": "Facts",
-          "pages_features": "Amenities",
-          "pages_gallery": "Gallery",
-          "cover_mark": "Show logo / company name on the cover",
-          "cover_variant": "Cover layout",
-          "cover_tone": "Cover colour",
-          "cover_align": "Alignment"
-        },
-        "values": {
-          "type_case": {
-            "none": "Normal",
-            "upper": "Capitals"
-          },
-          "frame_title": {
-            "plain": "Plain",
-            "rule": "Rule",
-            "tag": "Tag",
-            "number": "Number",
-            "bar": "Bar"
-          },
-          "frame_head": {
-            "none": "None",
-            "minimal": "Text",
-            "rule": "With rule"
-          },
-          "frame_foot": {
-            "none": "None",
-            "number": "Page number",
-            "rule": "With rule"
-          },
-          "frame_device": {
-            "none": "None",
-            "bar": "Top bar",
-            "edge": "Side edge",
-            "corner": "Corner",
-            "frame": "Frame",
-            "dots": "Dots"
-          },
-          "frame_device_tone": {
-            "accent": "Accent",
-            "dark": "Dark",
-            "panel": "Soft"
-          },
-          "frame_density": {
-            "airy": "Airy",
-            "regular": "Regular",
-            "tight": "Tight"
-          },
-          "frame_image": {
-            "flush": "Full width",
-            "inset": "Inset"
-          },
-          "frame_background": {
-            "paper": "Paper",
-            "panel": "Tinted"
-          },
-          "pages_compose": {
-            "hero": "Photo band",
-            "split": "Photo column",
-            "statement": "Type-led",
-            "overlay": "Photo with panels"
-          },
-          "pages_rhythm": {
-            "dense": "Dense",
-            "paced": "Paced",
-            "editorial": "Editorial"
-          },
-          "pages_facts": {
-            "list": "List",
-            "cards": "Cards",
-            "columns": "Columns"
-          },
-          "pages_features": {
-            "list": "List",
-            "chips": "Chips",
-            "columns": "Columns"
-          },
-          "pages_gallery": {
-            "grid": "Grid",
-            "mosaic": "Mosaic",
-            "strip": "Strip"
-          },
-          "cover_variant": {
-            "bleed": "Full photo",
-            "split": "Split",
-            "band": "Photo band",
-            "frame": "Framed",
-            "type": "Typographic"
-          },
-          "cover_tone": {
-            "dark": "Dark",
-            "paper": "Paper",
-            "accent": "Accent",
-            "panel": "Soft"
-          },
-          "cover_align": {
-            "left": "Left",
-            "center": "Centred"
-          }
-        }
-      },
-      "groups": {
-        "colors": { "title": "Colours", "hint": "The five colours of the brochure" },
-        "type": { "title": "Fonts", "hint": "Typefaces, sizes and spacing" },
-        "frame": { "title": "General layout", "hint": "Margins, corners, page header and footer" },
-        "families": { "title": "Page content", "hint": "How photos, facts, features and the gallery are arranged" },
-        "cover": { "title": "Cover", "hint": "Structure and colour of the front page" },
-        "order": { "title": "Page order", "hint": "Reorder or hide pages and the blocks on a page" },
-        "branding": { "title": "Logo and contact", "hint": "Your logos and the contact details in the brochure" },
-        "house": { "title": "House style", "hint": "Start new brochures with this look" }
-      },
-      "designFonts": "Type: {heading} + {body}",
-      "layoutTitle": "Layout style",
-      "layoutText": "We suggest a style that fits your property. You can switch at any time.",
-      "suggested": "Suggested",
-      "suggestionNote": "For this property we suggest “{style}”.",
-      "applySuggestion": "Apply",
-      "layouts": {
-        "minimal": { "name": "Minimal", "text": "Lots of white space, clean lines, calm typography." },
-        "elegant": { "name": "Elegant", "text": "Serif headings, centred cover page, fine details." },
-        "luxury": { "name": "Premium", "text": "Dark surfaces, full-bleed cover photo, golden accents." },
-        "modern": { "name": "Modern", "text": "Colour blocks, bold typography, eye-catching price." }
-      },
-      "colorsTitle": "Colours",
-      "colors": {
-        "mode": "How to choose colours",
-        "preset": "Ready-made palette",
-        "brand": "From brand colour",
-        "custom": "Set individually",
-        "brandColor": "Brand colour",
-        "brandHint": "We generate a matching palette from your colour automatically.",
-        "presets": {
-          "graphite": "Graphite",
-          "forest": "Forest",
-          "navy": "Navy",
-          "bordeaux": "Bordeaux",
-          "stone": "Stone",
-          "azure": "Azure"
-        },
-        "keys": {
-          "primary": "Primary",
-          "secondary": "Secondary",
-          "accent": "Accent",
-          "background": "Background",
-          "text": "Text"
-        }
-      },
-      "fontsTitle": "Typeface",
-      "fontsText": "Selected, professional combinations of heading and body typeface.",
-      "fonts": {
-        "label": "Font pair",
-        "sampleHeading": "Bright period flat",
-        "sampleBody": "Ä Ö Ü ß ñ ¿ ¡ – The flat is central and quiet."
-      },
-      "brandingTitle": "Branding and contact",
-      "branding": {
-        "logo": "Logo",
-        "logoHint": "Shown on the cover and the contact page. It comes from your profile.",
-        "footerLogo": "Footer logo (optional)",
-        "footerLogoHint": "Only for this brochure: shown in the footer of every inner page. Without one, your profile logo is used there as well.",
-        "footerLogoRemove": "Remove footer logo",
-        "profileHint": "Changes also apply to your profile and all new brochures.",
-        "toProfile": "To profile"
-      },
-      "houseStyleTitle": "House style",
-      "houseStyleText": "Save layout, colours and typeface. New brochures will then start with this style.",
-      "saveHouseStyle": "Save as house style",
-      "houseStyleSaved": "House style saved."
-    },
-    "review": {
-      "previewTitle": "Your brochure",
-      "previewText": "All pages in preview. Until payment the preview carries a watermark; afterwards it does not.",
-      "previewTextPaid": "All pages in preview, without a watermark.",
-      "complete": {
-        "title": "Completeness",
-        "allGood": "All required details are present.",
-        "missing": "Required detail missing: {field}.",
-        "goToStep": "Go to step {n}",
-        "hints": {
-          "cover": "No photo has been added yet.",
-          "location": "The location has not been analysed yet.",
-          "objectText": "The property description is still missing.",
-          "locationText": "The location description is still missing."
-        }
-      },
-      "buy": {
-        "title": "Buy brochure",
-        "net": "net",
-        "vat": "plus {vat}% VAT ({gross} gross)",
-        "quotaTitle": "Use plan quota",
-        "quotaText": "1 of your {left} remaining brochures (of {total}) will be used.",
-        "useQuota": "Use quota",
-        "pay": "Pay now",
-        "blocked": "Please complete the missing required details first.",
-        "watermarkNote": "After payment the watermark disappears: in the preview and in the PDF.",
-        "lockWarningTitle": "Not editable afterwards",
-        "lockWarningText": "With the first download the brochure is final. You cannot change it afterwards. Check all pages now.",
-        "paid": "Paid. You can now download the brochure.",
-        "paidToast": "Payment successful.",
-        "cancelledToast": "The payment was cancelled.",
-        "quotaUsed": "One brochure from your quota has been used.",
-        "freeTitle": "Your first brochure is free",
-        "freeText": "This brochure is on us. After this one, each brochure costs €30 net, or you can pick a plan.",
-        "useFree": "Use my free brochure",
-        "freeUsed": "Free brochure used. You can download it now.",
-        "lockedTitle": "Locked",
-        "lockedText": "This brochure has been downloaded and can no longer be edited. You can download it again as often as you like.",
-        "duplicate": "Duplicate as new draft",
-        "duplicated": "Copy created as a new draft.",
-        "duplicateHint": "The duplicate counts as a new brochure (new purchase or quota)."
-      }
-    }
+    "deleteAccountText": "Your account including all CVs and files will be deleted permanently. If you have an active plan, cancel it first."
   },
   "landing": {
     "hero": {
-      "eyebrow": "For real estate agents",
-      "title": "From your key data to a brochure that sells, in 10 minutes.",
-      "subtitle": "Simply upload your PDF with the property data. %brand% reads everything, analyses the location, writes the texts and designs a high-quality brochure in your branding. You see every step live.",
-      "ctaPrimary": "Create brochure now",
+      "eyebrow": "For job seekers",
+      "title": "From rough notes to a CV you are glad to send, in minutes.",
+      "subtitle": "Tell us about your career, or upload your old CV. %brand% turns it into clear, concrete wording and a clean design you can edit and download as a PDF.",
+      "ctaPrimary": "Create a CV",
       "ctaSecondary": "View examples",
       "ctaSecondaryShort": "Examples",
-      "micro1": "First brochure incl. PDF free",
+      "micro1": "First CV free",
       "micro2": "No credit card needed",
       "micro3": "You only pay when you like the result",
-      "stageLabel": "A data PDF becomes a designed brochure",
-      "pdfName": "Property-data.pdf",
-      "pdfStatus": "Reading …",
+      "stageLabel": "A few notes become a finished CV",
+      "pdfName": "your-cv.pdf",
+      "pdfStatus": "Sample CV",
       "live": "Live preview"
-    },
-    "problem": {
-      "eyebrow": "Sound familiar?",
-      "title": "A good brochure costs you hours you would rather spend with clients.",
-      "p1": {
-        "title": "Hours in Word and InDesign",
-        "text": "Writing texts, fitting images, nudging the layout. Per property a lot of time is quickly lost."
-      },
-      "p2": {
-        "title": "Expensive agencies, long waits",
-        "text": "A professionally designed brochure from an agency costs money and takes time. Until then the property is not online."
-      },
-      "p3": {
-        "title": "Brochures that look like everyone else's",
-        "text": "Standard templates from broker software make your property interchangeable and your brand invisible."
-      },
-      "bridge": "Yet the brochure is often the first impression a buyer gets of you and your property."
-    },
-    "beforeAfter": {
-      "title": "From data list to sales document.",
-      "before": "Before",
-      "after": "After",
-      "slider": "Slider between before and after",
-      "sheetTitle": "Property data",
-      "caption": "The same data. A finished brochure.",
-      "rows": {
-        "r1": { "k": "Property", "v": "3-room apartment" },
-        "r2": { "k": "Area", "v": "94.5 sqm" },
-        "r3": { "k": "Price", "v": "€489,000" },
-        "r4": { "k": "Year built", "v": "1998" },
-        "r5": { "k": "Floor", "v": "3rd floor" },
-        "r6": { "k": "Energy class", "v": "C" }
-      }
     },
     "how": {
       "eyebrow": "How it works",
       "title": "Three steps. No design skills needed.",
       "s1": {
-        "title": "Upload PDF",
-        "text": "Upload your property data. We read price, area, rooms, energy certificate and everything else automatically. You add what is missing in a few clicks."
+        "title": "Tell us about your career",
+        "text": "Write a few lines about your jobs and training, or upload your old CV. We turn it into a complete CV with every section written for you."
       },
       "s2": {
-        "title": "Adjust & watch live",
-        "text": "Add images, choose a style, set colours and logo. The location is analysed automatically, the AI writes the texts. You see every change instantly in the preview."
+        "title": "Edit and watch live",
+        "text": "Change any line, have a section rewritten from your notes, and pick a design. You see every change instantly in the preview."
       },
       "s3": {
         "title": "Download",
-        "text": "Happy with the result? Then download your brochure as a print-ready PDF."
+        "text": "Happy with it? Download your CV as an A4 PDF, ready to attach to your application."
       },
-      "cta": "Create brochure now",
-      "micro": "The first draft is free."
-    },
-    "features": {
-      "eyebrow": "Features",
-      "title": "Everything a strong brochure needs. Automatically.",
-      "read": {
-        "title": "Automatic reading",
-        "headline": "No more retyping.",
-        "text": "Our AI reads your PDF and pre-fills all fields. Missing mandatory details are highlighted so nothing is forgotten."
-      },
-      "location": {
-        "title": "Location analysis with map",
-        "headline": "Location sells. We show it.",
-        "text": "Enter the address. We find supermarkets, schools, stations, doctors, gyms and parks nearby and show them on a clear map in the brochure. Without the exact address if you prefer."
-      },
-      "texts": {
-        "title": "Texts",
-        "headline": "Property description at the push of a button.",
-        "text": "The AI writes an appealing property and location description based on your data. You can adjust every sentence or have it regenerated."
-      },
-      "brand": {
-        "title": "Branding",
-        "headline": "Every brochure unmistakably yours.",
-        "text": "Set logo, brand colour and typeface once, and all future brochures look consistent. Choose from styles such as Minimal, Elegant or Premium. We suggest the right style for your property."
-      },
-      "live": {
-        "title": "Live preview",
-        "headline": "You see what you get.",
-        "text": "Every input appears instantly in the preview. No surprises at download."
-      },
-      "law": {
-        "title": "Mandatory details",
-        "headline": "Mandatory details included.",
-        "text": "Energy certificate details and commission notes are built in per region. The tool reminds you when something is missing."
-      },
-      "demo": {
-        "pdf": "Property-data.pdf",
-        "missing": "Missing",
-        "open": "Open",
-        "ok": "Ok",
-        "f1": { "k": "Price", "v": "€489,000" },
-        "f2": { "k": "Area", "v": "94.5 sqm" },
-        "f3": { "k": "Rooms", "v": "3" },
-        "f4": { "k": "Energy class", "v": "–" },
-        "l1": { "k": "Metro", "v": "450 m" },
-        "l2": { "k": "Supermarket", "v": "220 m" },
-        "l3": { "k": "Primary school", "v": "640 m" },
-        "l4": { "k": "City park", "v": "700 m" },
-        "sampleText": "This bright 3-room apartment impresses with its well-planned layout and large windows that bring plenty of daylight into the rooms.",
-        "c1": "Energy certificate details",
-        "c2": "Commission notice",
-        "c3": "Energy efficiency class"
-      }
+      "cta": "Create a CV",
+      "micro": "The first CV is free."
     },
     "styles": {
-      "eyebrow": "Styles",
-      "title": "Find your style.",
-      "lead": "Every brochure gets its own design for the whole document. These six directions show the range; yours is composed for your property.",
-      "sampleNote": "Sample property with example data.",
+      "eyebrow": "Designs",
+      "title": "Pick a design you like.",
+      "lead": "Seven clean designs, each in the colour you choose, applied to your CV in one click. Change it any time — your content stays put.",
+      "sampleNote": "Example CV with made-up data.",
       "cta": "Start with this design"
-    },
-    "compare": {
-      "title": "What does a brochure cost you today?",
-      "criterion": "Criterion",
-      "diy": "Do it yourself",
-      "agency": "Agency / designer",
-      "rows": {
-        "time": { "label": "Time required", "diy": "High", "agency": "With waiting time", "us": "A few minutes" },
-        "cost": { "label": "Cost", "diy": "Your working time", "agency": "Depends on the job", "us": "From €30 net" },
-        "design": { "label": "Professional design", "diy": "Depends on talent", "agency": "Yes", "us": "Yes" },
-        "location": { "label": "Location analysis with map", "diy": "Manual", "agency": "Usually extra", "us": "Included" },
-        "texts": { "label": "Texts", "diy": "Write yourself", "agency": "Partly", "us": "AI-generated, editable" },
-        "brand": { "label": "Your branding", "diy": "Laborious", "agency": "Yes", "us": "Save house style" },
-        "changes": { "label": "Changes", "diy": "Anytime, but tedious", "agency": "Chargeable", "us": "Unlimited until download" }
-      }
     },
     "faq": {
       "title": "Frequently asked questions",
       "items": {
-        "pay": { "q": "Do I have to pay in advance?", "a": "No. Your first brochure is free, PDF download included. After that you create every brochure for free and see it completely in the preview. You only pay at download." },
-        "pdf": { "q": "Which PDFs can I upload?", "a": "Any PDF with property data, for example exports from your broker software. You can also type in the data directly." },
-        "wrong": { "q": "What if data is recognised incorrectly?", "a": "All fields are editable. Automatically detected values are marked so you can check them quickly." },
-        "edit": { "q": "Can I still change the brochure after purchase?", "a": "Until download you can change your brochure as often as you like and view it in the browser with a watermark. After the first download it is final and can no longer be changed. Use “Duplicate” to create a copy as a new draft." },
-        "address": { "q": "Does the exact address have to appear in the brochure?", "a": "No. The address is used for the location analysis. In the brochure you can hide it and show only the city or district." },
-        "legal": { "q": "Are the mandatory details included?", "a": "Yes. Energy certificate details and commission details are built in per region. The tool flags missing mandatory details." },
-        "storage": { "q": "How long are my brochures stored?", "a": "Subscribers: permanently. If the plan ends, brochures and files are deleted one month later, and we remind you by e-mail beforehand. Single buyers: after 6 months without signing in we remind you by e-mail, and one month later the account is deleted unless you sign in." },
+        "pay": { "q": "Do I have to pay in advance?", "a": "No. Your first CV is free, PDF download included. After that you build every CV for free and only pay when you download it." },
+        "pdf": { "q": "Can I start from my old CV?", "a": "Yes. Upload your old CV as a PDF or paste its text, and we transfer your jobs, education and skills. You can also just describe your career in a few lines." },
+        "wrong": { "q": "How much can I edit?", "a": "Everything. The AI writes a first draft of each section; you can change any line, have a section rewritten from your own notes, or write it all yourself. It is set up to use only what you give it — still, read the result before you send it." },
+        "edit": { "q": "Can I change the CV after I download it?", "a": "Until you download it, change it as often as you like. After the download the CV is final; use “Duplicate” to start a new version, for example for another application." },
+        "storage": { "q": "How long are my CVs stored?", "a": "Subscribers: permanently. If the plan ends, CVs and files are deleted one month later. Single CVs are kept while your account is active." },
         "cancel": { "q": "Can I cancel my plan?", "a": "Yes, anytime. You manage cancellation in your account." },
         "invoice": { "q": "Do I get an invoice?", "a": "Yes, every payment automatically creates an invoice with VAT shown in your account." }
       }
     },
     "final": {
-      "title": "Your next property deserves a better brochure.",
+      "title": "Your next application deserves a better CV.",
       "subtitle": "Start for free now. You will see the result in a few minutes.",
-      "cta": "Create brochure now",
-      "micro": "No credit card needed · First brochure incl. PDF free"
+      "cta": "Create a CV",
+      "micro": "No credit card needed · First CV free"
     }
   },
-  "showcase": {
-    "gallery": { "name": "Gallery", "text": "Quiet luxury: generous white space, fine type and photography that leads. Paced with full-bleed picture pages." },
-    "slate": { "name": "Slate", "text": "Structured and confident: clear columns, strong rules and condensed type. Made for commercial and investment properties." },
-    "editorial": { "name": "Editorial", "text": "Magazine feel: pull quotes, big numerals and asymmetric image play with a deliberate rhythm." },
-    "heritage": { "name": "Heritage", "text": "For estates and period buildings: display serifs, fine frames and considered ornament." },
-    "nocturne": { "name": "Nocturne", "text": "Dark pages, one warm accent and big photography. Cinematic, with chapter openers." },
-    "graphic": { "name": "Graphic", "text": "Bold and direct: big capitals, thick rules, offset images and a typeset cover." }
-  },
   "examples": {
-    "title": "Example brochures",
-    "lead": "Six design directions, one template. Every page is rendered live from the data, exactly as in your finished PDF, and your own brochure gets a design composed just for it.",
-    "sampleNote": "All examples show a sample property with made-up example data.",
-    "cta": "Start with this design"
+    "designs": {
+      "classic": {
+        "text": "Centred header and serif headings. A safe choice for banks, law, public service and academia."
+      },
+      "modern": {
+        "text": "Left-aligned with a colour accent. Works well for tech, marketing and start-ups."
+      },
+      "sidebar": {
+        "text": "Contact, skills and languages in a dark side column, so the main column is all experience."
+      },
+      "mono": {
+        "text": "Black and white, nothing else. Prints cleanly on any printer."
+      },
+      "banner": {
+        "text": "Name and contact details in a full-width colour band. Confident, and easy to spot in a stack."
+      },
+      "split": {
+        "text": "Experience on the left, contact, skills and languages in a softly tinted column on the right. Calm and well ordered."
+      },
+      "compact": {
+        "text": "Smaller type and section titles in the margin. Fits a long career on one page."
+      }
+    },
+    "title": "Example CVs",
+    "lead": "Seven designs, one CV. Every page is drawn live from the data, exactly as in your finished PDF. In the editor you can also change the colour of each design.",
+    "sampleNote": "All examples show an invented person with made-up data.",
+    "cta": "Create a CV"
   },
   "support": {
     "title": "Support",
     "subtitle": "Questions, problems or feedback? Write to us. We reply by email.",
-    "metaDescription": "Contact %brand% support: questions about brochures, billing and technical issues.",
+    "metaDescription": "Contact %brand% support: questions about your CV, billing and technical issues.",
     "name": "Name",
     "email": "Email",
     "topic": "Topic",
@@ -1212,9 +654,8 @@
   },
   "footer": {
     "support": "Support & contact",
-    "tagline": "Professional property brochures in minutes.",
+    "tagline": "A CV you are glad to send, in minutes.",
     "product": "Product",
-    "features": "Features",
     "legal": "Legal",
     "vatNote": "All prices net, plus {vat}% VAT."
   },

@@ -1,7 +1,5 @@
 import type { Locale } from "./types";
-import type { FormatRegion } from "./expose/units";
-
-type RegionCode = FormatRegion;
+type RegionCode = "DE" | "ES" | "GB" | "US" | "AU" | "CH";
 
 export const REGION_CURRENCY: Record<RegionCode, string> = {
   DE: "EUR",
@@ -12,7 +10,7 @@ export const REGION_CURRENCY: Record<RegionCode, string> = {
   CH: "CHF",
 };
 
-/** Intl locale tag for an exposé/UI language (+ optional region for English variants). */
+/** Intl locale tag for a CV/UI language (+ optional region for English variants). */
 export function intlTag(locale: Locale, region?: RegionCode): string {
   if (locale === "en") {
     if (region === "GB") return "en-GB";

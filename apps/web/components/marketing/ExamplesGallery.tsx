@@ -1,15 +1,13 @@
 import { useTranslations } from "next-intl";
-import { SHOWCASE_DESIGNS } from "@/lib/demo/showcase-designs";
-import { SamplePage } from "@/components/expose/SamplePage";
+import { CvPage } from "@/components/cv/CvPage";
+import { CV_THEMES } from "@/lib/cv/themes";
+import { SAMPLE_CV } from "@/lib/cv/sample";
 import { Section } from "./Section";
 import { StartCta } from "./StartCta";
 
-const PAGES = ["cover", "facts", "description", "features"] as const;
-
-/** Examples page: six generated design directions, each with four pages of the demo exposé. */
+/** Examples page: the same sample CV in each of the designs. */
 export function ExamplesGallery() {
   const t = useTranslations("examples");
-  const td = useTranslations("showcase");
   return (
     <>
       <Section className="pb-8 sm:pb-10 lg:pb-12">
@@ -17,19 +15,15 @@ export function ExamplesGallery() {
         <p className="mt-5 max-w-[60ch] text-lg text-neutral-600">{t("lead")}</p>
         <p className="mt-3 text-sm text-neutral-500">{t("sampleNote")}</p>
       </Section>
-      {SHOWCASE_DESIGNS.map((s, i) => (
-        <Section key={s.id} tone={i % 2 === 0 ? "subtle" : "default"} className="py-14 sm:py-20 lg:py-24" id={s.id}>
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-3xl tracking-[-0.02em]">{td(`${s.id}.name`)}</h2>
-              <p className="mt-2 max-w-[50ch] text-neutral-600">{td(`${s.id}.text`)}</p>
+      {CV_THEMES.map((theme, i) => (
+        <Section key={theme.id} tone={i % 2 === 0 ? "subtle" : "default"} className="py-14 sm:py-20 lg:py-24" id={theme.id}>
+          <div className="grid items-start gap-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16">
+            <div className="flex flex-col items-start gap-4">
+              <h2 className="text-3xl tracking-[-0.02em]">{theme.name}</h2>
+              <p className="max-w-[46ch] text-neutral-600">{t(`designs.${theme.id}.text` as never)}</p>
+              <StartCta label={t("cta")} />
             </div>
-            <StartCta label={t("cta")} design={s.id} />
-          </div>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {PAGES.map((p) => (
-              <SamplePage key={p} layout="elegant" kind={p} design={s.design} />
-            ))}
+            <CvPage cv={SAMPLE_CV} themeId={theme.id} language="en" />
           </div>
         </Section>
       ))}

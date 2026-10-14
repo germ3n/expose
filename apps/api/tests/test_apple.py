@@ -17,7 +17,7 @@ def test_mock_login_creates_an_apple_account(client, db):
     r = client.get("/api/auth/apple/callback?mock=1", follow_redirects=False)
     assert r.status_code == 302 and r.headers["location"].endswith("/de/dashboard")
     me = client.get("/api/auth/me").json()
-    assert me["email"] == "mock.apple.user@expose-ai.app" and me["has_password"] is False
+    assert me["email"] == "mock.apple.user@draftcv.app" and me["has_password"] is False
     assert [i.provider for i in db.query(OAuthIdentity)] == ["apple"]
     # a second sign-in finds the same account
     client.post("/api/auth/logout")

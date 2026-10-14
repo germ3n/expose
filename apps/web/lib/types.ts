@@ -6,9 +6,6 @@ export const REGION_CODES: RegionCode[] = ["DE", "ES", "GB", "US", "AU"];
 
 export type PlanName = "starter" | "pro" | "ultra";
 export type BillingInterval = "month" | "year";
-export type LayoutStyle = "minimal" | "elegant" | "luxury" | "modern";
-export const LAYOUT_STYLES: LayoutStyle[] = ["minimal", "elegant", "luxury", "modern"];
-
 export interface UserPlan {
   name: PlanName;
   interval: BillingInterval;
@@ -30,312 +27,8 @@ export interface User {
   has_password: boolean;
   email_verified: boolean;
   plan: UserPlan | null;
-  /** Lifetime free exposés left (used after plan quota, before paying). */
+  /** Lifetime free CVs left (used after plan quota, before paying). */
   free_exposes_remaining?: number;
-}
-
-export interface Palette {
-  primary: string;
-  secondary: string;
-  accent: string;
-  background: string;
-  text: string;
-}
-
-/** Layout change of one page, within the document's own design vocabulary. */
-export interface PageLayout {
-  compose?: "hero" | "split" | "statement" | "overlay" | null;
-  style?: "list" | "cards" | "columns" | "chips" | "grid" | "mosaic" | "strip" | null;
-  /** Block keys, top to bottom. */
-  order?: string[];
-}
-
-/** Hand-set properties of one element (a block of one page). Unset = what the design gives it. */
-export interface ElementStyle {
-  /** Scale of the whole element, 0.6 to 1.8. */
-  size?: number | null;
-  weight?: number | null;
-  color?: string | null;
-  align?: "left" | "center" | "right" | null;
-  case?: "none" | "upper" | null;
-  /** Background and corner radius (mm) of the items of a list-like element: chips, cards, figures. */
-  bg?: string | null;
-  radius?: number | null;
-}
-
-export interface DesignArrange {
-  order: string[];
-  offsets: Record<string, { x: number; y: number }>;
-  /** "<page id>.<block>" -> properties of that one element. */
-  styles?: Record<string, ElementStyle>;
-  /** Page ids left out of the brochure. */
-  hidden?: string[];
-  layouts?: Record<string, PageLayout>;
-}
-
-export type DesignPalette = DesignSpec["palette"];
-export interface DesignPalettes {
-  /** The broker's own colours: the saved house style, else a palette keyed to the brand colour. */
-  own: DesignPalette | null;
-  palettes: { name: string; night: boolean; palette: DesignPalette }[];
-}
-
-/** A generated, parametric design (API: DesignSpec, version 2). When present the exposé renders from it, not from layout/palette/fonts. */
-export interface DesignSpec {
-  version: 2;
-  seed: string;
-  name: string;
-  concept?: string;
-  palette: { ink: string; paper: string; panel: string; accent: string; dark: string };
-  type: {
-    heading: string;
-    body: string;
-    scale: number;
-    weight: number;
-    case: "none" | "upper";
-    tracking: number;
-    body_pt: number;
-    leading: number;
-    italic: boolean;
-  };
-  frame: {
-    margin_mm: number;
-    head: "none" | "minimal" | "rule";
-    foot: "none" | "number" | "rule";
-    title: "plain" | "rule" | "tag" | "number" | "bar";
-    device: "none" | "bar" | "edge" | "corner" | "frame" | "dots";
-    device_tone: "accent" | "dark" | "panel";
-    device_size: number;
-    background: "paper" | "panel";
-    density: "airy" | "regular" | "tight";
-    image: "flush" | "inset";
-    radius_mm: number;
-  };
-  cover: {
-    variant: "bleed" | "split" | "band" | "frame" | "type";
-    tone: "dark" | "paper" | "accent" | "panel";
-    align: "left" | "center";
-    /** Show the broker's logo / name on the cover. */
-    mark: boolean;
-  };
-  pages: {
-    compose: "hero" | "split" | "statement" | "overlay";
-    rhythm: "dense" | "paced" | "editorial";
-    facts: "list" | "cards" | "columns";
-    features: "list" | "chips" | "columns";
-    gallery: "grid" | "mosaic" | "strip";
-  };
-  /** Hand edits on top of the generated design (page order, moved text blocks). */
-  arrange?: DesignArrange | null;
-}
-
-export interface Style {
-  layout: LayoutStyle;
-  palette: Palette;
-  /** font pair id, see lib/expose/font-pairs.ts */
-  fonts: string;
-  /** Generated design; takes precedence over layout/palette/fonts when set. */
-  design?: DesignSpec | null;
-}
-
-export interface Profile {
-  locale: Locale;
-  region: RegionCode;
-  company: string | null;
-  name: string | null;
-  phone: string | null;
-  email_public: string | null;
-  website: string | null;
-  address: string | null;
-  imprint: string | null;
-  brand_color: string | null;
-  logo_url: string | null;
-  photo_url: string | null;
-  house_style: Style | null;
-}
-
-export type ExposeStatus = "draft" | "purchased" | "downloaded";
-
-export interface ExposeSummary {
-  id: string;
-  title: string | null;
-  status: ExposeStatus;
-  language: Locale;
-  region: RegionCode;
-  cover_url: string | null;
-  created_at: string;
-  updated_at: string;
-  locked: boolean;
-  property_type?: string | null;
-  marketing_type?: MarketingType | null;
-  city?: string | null;
-  /** For the dashboard card preview (rendered cover page when there is no cover photo). */
-  price?: number | null;
-  area_living?: number | null;
-  rooms?: number | null;
-  design?: DesignSpec | null;
-}
-
-export type MarketingType = "sale" | "rent";
-
-export interface Address {
-  street?: string | null;
-  number?: string | null;
-  zip?: string | null;
-  city?: string | null;
-  country?: string | null;
-}
-
-export interface Energy {
-  certificate_type?: string | null;
-  value?: number | null;
-  carrier?: string | null;
-  class?: string | null;
-}
-
-export interface ExposeData {
-  title?: string | null;
-  property_type?: string | null;
-  marketing_type?: MarketingType | null;
-  price?: number | null;
-  area_living?: number | null;
-  area_plot?: number | null;
-  /** Currency of the price fields (unset: EUR, or the country's currency). */
-  currency?: "EUR" | "GBP" | "USD" | "CHF" | null;
-  /** Unit of the area fields (unset: square metres). */
-  area_unit?: "sqm" | "sqft" | null;
-  rooms?: number | null;
-  bedrooms?: number | null;
-  bathrooms?: number | null;
-  floor?: number | null;
-  year_built?: number | null;
-  condition?: string | null;
-  heating?: string | null;
-  features?: string[] | null;
-  address?: Address | null;
-  energy?: Energy | null;
-  commission?: string | null;
-  additional_costs?: number | null;
-  service_charge?: number | null;
-  available_from?: string | null;
-  extra?: Record<string, string | number> | null;
-}
-
-export type FieldSource = "pdf" | "web" | "manual" | "ai";
-
-export interface ExposeFile {
-  id: string;
-  kind: "photo" | "floorplan";
-  url: string;
-  position: number;
-  is_cover: boolean;
-}
-
-export type LocationCategoryKey =
-  | "shopping"
-  | "transit"
-  | "sport"
-  | "education"
-  | "health"
-  | "food"
-  | "nature";
-
-export const LOCATION_CATEGORY_KEYS: LocationCategoryKey[] = [
-  "shopping",
-  "transit",
-  "sport",
-  "education",
-  "health",
-  "food",
-  "nature",
-];
-
-export interface LocationItem {
-  /** Row id (remove by it). Demo data has none. */
-  id?: string;
-  /** Added by hand instead of found by the analysis; has no map pin. */
-  custom?: boolean;
-  name: string;
-  distance_m: number;
-  /** null when the address is hidden (backend strips coordinates of facilities). */
-  lat: number | null;
-  lng: number | null;
-}
-
-export interface LocationCategory {
-  key: LocationCategoryKey;
-  items: LocationItem[];
-}
-
-export interface LocationResult {
-  lat: number;
-  lng: number;
-  categories: LocationCategory[];
-}
-
-export interface ExposeTexts {
-  object: string | null;
-  location: string | null;
-  /** The line on the contact page; empty = the standard sentence. */
-  contact?: string | null;
-}
-
-export interface Expose extends ExposeSummary {
-  data: ExposeData;
-  /** Keys are dotted field paths (e.g. "price", "energy.class"). */
-  field_sources: Record<string, FieldSource>;
-  missing_required: string[];
-  style: Style;
-  texts: ExposeTexts;
-  hide_address: boolean;
-  files: ExposeFile[];
-  /** This exposé's own logo for the page footers; null = the profile logo is used there too. */
-  footer_logo_url?: string | null;
-  location: LocationResult | null;
-  location_analyses_left: number;
-  can_download: boolean;
-}
-
-export interface ExposePatch {
-  data?: DeepPartialNullable<ExposeData>;
-  style?: Partial<Style>;
-  texts?: Partial<ExposeTexts>;
-  hide_address?: boolean;
-  language?: Locale;
-}
-
-export type DeepPartialNullable<T> = {
-  [K in keyof T]?: T[K] extends object | null | undefined
-    ? T[K] extends Array<infer U>
-      ? U[] | null
-      : DeepPartialNullable<NonNullable<T[K]>> | null
-    : T[K] | null;
-};
-
-export type JobStatus = "pending" | "running" | "done" | "failed";
-
-export interface Job {
-  status: JobStatus;
-  error_code?: string;
-}
-
-export interface PreviewResponse {
-  expose: Expose;
-  /** Always true for the browser preview. */
-  watermark: boolean;
-  brand: Partial<Profile> | null;
-}
-
-export interface RegionConfig {
-  code: RegionCode;
-  currency: string;
-  area_unit: string;
-  required_fields: string[];
-  optional_fields: string[];
-  energy_classes: string[];
-  legal_notes: Record<Locale, string>;
-  /** true when the region rules are only placeholders (not legally reviewed). */
-  todo_legal_review?: boolean;
 }
 
 export interface PlanPrice {
@@ -365,7 +58,7 @@ export interface Invoice {
 export interface CheckoutResult {
   url: string | null;
   paid_with_plan?: boolean;
-  /** Covered by the user's free exposé. */
+  /** Covered by the user's free CV. */
   free?: boolean;
 }
 
@@ -383,7 +76,7 @@ export interface Affiliate {
   link: string | null;
   signups: number;
   customers: number;
-  /** Referral rewards in free brochures (0 = none): per confirmed sign-up for the inviter / the new account. */
+  /** Referral rewards in free CVs (0 = none): per confirmed sign-up for the inviter / the new account. */
   reward_inviter: number;
   reward_invitee: number;
   /** Granted once the invited account has confirmed its e-mail address, or only once it has paid. */
@@ -395,3 +88,32 @@ export interface Affiliate {
 
 export type SupportTopic = "general" | "billing" | "technical" | "privacy" | "feedback";
 export const SUPPORT_TOPICS: SupportTopic[] = ["general", "billing", "technical", "privacy", "feedback"];
+
+/** Account settings; company, name and address are printed on invoices. */
+export interface Profile {
+  locale: Locale;
+  region: RegionCode;
+  company: string | null;
+  name: string | null;
+  address: string | null;
+}
+
+export type ExposeStatus = "draft" | "purchased" | "downloaded";
+
+/** One CV in the list (the API calls the documents "exposes", from the product's first version). */
+export interface ExposeSummary {
+  id: string;
+  /** The name on the CV. */
+  title: string | null;
+  status: ExposeStatus;
+  language: Locale;
+  created_at: string;
+  updated_at: string;
+  /** Downloaded: final, no further edits. */
+  locked: boolean;
+}
+
+export interface Expose extends ExposeSummary {
+  /** Paid for, or an allowance (plan / free CV) covers it. */
+  can_download: boolean;
+}

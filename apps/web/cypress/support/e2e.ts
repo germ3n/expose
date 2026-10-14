@@ -22,7 +22,7 @@ beforeEach(() => {
   cy.intercept("https://challenges.cloudflare.com/**", (req) => req.destroy());
 });
 
-// Leave nothing behind: the accounts of this spec go, with their brochures and files.
+// Leave nothing behind: the accounts of this spec go, with their CVs and files.
 after(() => {
   if (!createdEmails.length) return;
   apiHeaders().then((headers) =>

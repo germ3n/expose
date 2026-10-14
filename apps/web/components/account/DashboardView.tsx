@@ -5,10 +5,7 @@ import { useTranslations } from "next-intl";
 import { FilePlus2, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useExposes, useMe } from "@/lib/queries";
-import { EMPTY_FILTERS, activeFilterCount, distinct, filterExposes, type ExposeFilters } from "@/lib/dashboard/filter";
-import { optionLabel } from "@/lib/expose/strings";
-import { useExposeStrings } from "@/lib/use-expose-strings";
-import type { RegionCode } from "@/lib/types";
+import { EMPTY_FILTERS, activeFilterCount, filterExposes, type ExposeFilters } from "@/lib/dashboard/filter";
 import { useErrorMessage } from "@/lib/queries";
 import { PageHeader } from "@/components/common/PageHeader";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -25,21 +22,9 @@ export function DashboardView() {
   const list = useExposes();
   const errMsg = useErrorMessage();
   const tf = useTranslations("dashboard.filters");
-  const tx = useExposeStrings();
   const [filters, setFilters] = useState<ExposeFilters>(EMPTY_FILTERS);
   const all = useMemo(() => list.data ?? [], [list.data]);
-  const visible = useMemo(
-    () => filterExposes(all, filters, (code) => optionLabel(tx, "propertyTypes", code)),
-    [all, filters, tx],
-  );
-  const options = useMemo(
-    () => ({
-      cities: distinct(all.map((e) => e.city)),
-      regions: distinct(all.map((e) => e.region)) as RegionCode[],
-      propertyTypes: distinct(all.map((e) => e.property_type)),
-    }),
-    [all],
-  );
+  const visible = useMemo(() => filterExposes(all, filters), [all, filters]);
 
   return (
     <div className="flex flex-col gap-8">
@@ -47,7 +32,7 @@ export function DashboardView() {
         title={t("title")}
         description={t("subtitle")}
         actions={
-          <LinkButton href="/wizard/new">
+          <LinkButton href="/cv/new">
             <FilePlus2 aria-hidden="true" />
             {t("new")}
           </LinkButton>
@@ -66,12 +51,12 @@ export function DashboardView() {
           icon={<FilePlus2 className="size-8" aria-hidden="true" />}
           title={t("emptyTitle")}
           description={t("emptyText")}
-          action={<LinkButton href="/wizard/new">{t("new")}</LinkButton>}
+          action={<LinkButton href="/cv/new">{t("new")}</LinkButton>}
         />
       ) : (
         <>
           {all.length > 1 ? (
-            <DashboardFilters value={filters} onChange={setFilters} {...options} />
+            <DashboardFilters value={filters} onChange={setFilters} />
           ) : null}
           {all.length > 1 && activeFilterCount(filters) > 0 ? (
             <p className="text-sm text-muted-foreground" role="status">

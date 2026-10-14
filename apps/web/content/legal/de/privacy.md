@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-> ENTWURF, Stand 12.10.2026. Angaben in [eckigen Klammern] müssen ergänzt werden.
+> ENTWURF, Stand 14.10.2026. Angaben in [eckigen Klammern] müssen ergänzt werden.
 
 ## 1. Verantwortlicher
 
@@ -14,7 +14,7 @@ E-Mail: [DATENSCHUTZ-E-MAIL]
 
 ## 2. Überblick
 
-[NAME DES DIENSTES] ist ein Werkzeug, mit dem Immobilienmakler Exposés erstellen. Wir verarbeiten personenbezogene Daten nur, soweit es für den Betrieb der Website, das Konto, die Erstellung der Exposés, die Abrechnung und die Sicherheit des Dienstes nötig ist oder Sie eingewilligt haben. Wir verkaufen keine Daten und nutzen Ihre Inhalte nicht zum Training von KI-Modellen.
+[NAME DES DIENSTES] ist ein Werkzeug, mit dem Sie Ihren Lebenslauf erstellen. Wir verarbeiten personenbezogene Daten nur, soweit es für den Betrieb der Website, das Konto, die Erstellung der Lebensläufe, die Abrechnung und die Sicherheit des Dienstes nötig ist oder Sie eingewilligt haben. Wir verkaufen keine Daten und nutzen Ihre Inhalte nicht zum Training von KI-Modellen.
 
 ## 3. Aufruf der Website und Hosting
 
@@ -30,7 +30,7 @@ Beim Aufruf der Website verarbeitet unser Hosting-Anbieter technisch notwendige 
 Die Registrierung, „Passwort vergessen“ und das Kontaktformular sind durch Cloudflare Turnstile vor automatisierten Anfragen (Bots) geschützt. Turnstile wird nur auf den Seiten mit diesen Formularen geladen. Beim Absenden prüft der Dienst, ob die Anfrage von einem Menschen stammt. Dazu verarbeitet Cloudflare Ihre IP-Adresse, die Browserkennung (User-Agent), technische Merkmale der verschlüsselten Verbindung (TLS-Fingerabdruck) sowie die Kennung und Adresse unserer Website und liest dafür Informationen aus Ihrem Browser aus. Das dauerhafte Freigabe-Cookie von Cloudflare (`cf_clearance`, „Pre-Clearance“) ist bei uns ausgeschaltet. Wir erhalten von Cloudflare nur das Ergebnis der Prüfung.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Schutz des Dienstes vor Missbrauch und Spam); § 25 Abs. 2 Nr. 2 TDDDG (für den von Ihnen gewünschten Dienst unbedingt erforderlich). Eine Einwilligung wird dafür nicht abgefragt; im Cookie-Hinweis weisen wir darauf hin.
-- Anbieter: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Für die Bot-Erkennung verarbeitet Cloudflare die Daten in unserem Auftrag nach seinem Data Processing Addendum. Soweit Cloudflare dieselben Daten nutzt, um seine Bot-Erkennung zu verbessern, ist Cloudflare dafür selbst verantwortlich. Für die Übermittlung in die USA gilt Abschnitt 15.
+- Anbieter: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Für die Bot-Erkennung verarbeitet Cloudflare die Daten in unserem Auftrag nach seinem Data Processing Addendum. Soweit Cloudflare dieselben Daten nutzt, um seine Bot-Erkennung zu verbessern, ist Cloudflare dafür selbst verantwortlich. Für die Übermittlung in die USA gilt Abschnitt 14.
 - Speicherdauer bei Cloudflare: nur so lange, wie es für diese Zwecke erforderlich ist; eine feste Frist nennt Cloudflare nicht.
 <!-- endif -->
 
@@ -48,10 +48,10 @@ Die Registrierung, „Passwort vergessen“ und das Kontaktformular sind durch F
 
 Für ein Konto verarbeiten wir: E-Mail-Adresse, Passwort (nur als Hash), gewählte Sprache und Region, Zeitpunkt der Registrierung, der E-Mail-Bestätigung und der letzten Anmeldung. Für angemeldete Sitzungen speichern wir eine Sitzungskennung, deren Ablaufzeit und die Browserkennung.
 
-Um Missbrauch des kostenlosen Exposés zu verhindern, speichern wir bei der Registrierung einen nicht rückrechenbaren, mit einem geheimen Schlüssel gebildeten Hash Ihrer IP-Adresse. Die IP-Adresse selbst speichern wir dabei nicht. Der Hash wird nach [12 Stunden] gelöscht.
+Um Missbrauch des kostenlosen Lebenslaufs zu verhindern, speichern wir bei der Registrierung einen nicht rückrechenbaren, mit einem geheimen Schlüssel gebildeten Hash Ihrer IP-Adresse. Die IP-Adresse selbst speichern wir dabei nicht. Der Hash wird nach [12 Stunden] gelöscht.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertrag); für den IP-Hash Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch).
-- Speicherdauer: bis zur Löschung des Kontos, siehe Abschnitt 16.
+- Speicherdauer: bis zur Löschung des Kontos, siehe Abschnitt 15.
 
 ## 5. Anmeldung mit Google
 
@@ -78,43 +78,35 @@ Ebenso können Sie sich mit Ihrer Apple-ID anmelden. Auch hier werden Sie erst n
 - Anbieter: Apple Distribution International Ltd., Irland.
 <!-- endif -->
 
-## 6. Makler-Profil, Exposés und Dateien
+## 6. Lebensläufe, Rechnungsangaben und Dateien
 
 Wir verarbeiten die Inhalte, die Sie im Dienst hinterlegen:
 
-- Makler-Profil: Firma, Name, Telefon, öffentliche E-Mail-Adresse, Website, Anschrift, Impressumstext, Logo, Foto, Farben und Hausstil.
-- Exposés: Objektdaten (z. B. Adresse, Preis, Flächen, Ausstattung), Texte, Designeinstellungen, Koordinaten des Objekts und Ergebnisse der Lageanalyse.
-- Dateien: hochgeladene PDF-Dokumente, Fotos und Grundrisse sowie die erzeugten Exposés.
-- Verarbeitungsprotokoll: welche automatischen Schritte (Auslesen, Import, Texte, Lageanalyse) für ein Exposé gelaufen sind und ob sie erfolgreich waren.
+- Lebensläufe: die Angaben, die Sie eintragen oder aus einem hochgeladenen Dokument übernehmen lassen, also Name, Berufsbezeichnung, Kontaktdaten (E-Mail-Adresse, Telefon, Wohnort, Website, LinkedIn-Adresse), Profiltext, beruflicher Werdegang, Ausbildung, Kenntnisse, Sprachen und weitere Angaben sowie das gewählte Design.
+- Dateien: ein hochgeladenes Foto und die erzeugten PDF-Dateien. Ein hochgeladenes PDF-Dokument (z. B. Ihr bisheriger Lebenslauf) lesen wir nur aus; die Datei selbst speichern wir nicht.
+- Rechnungsangaben: Firma, Name und Anschrift, soweit Sie diese im Profil für Ihre Rechnungen hinterlegen.
 
-Dateien liegen in einem nicht öffentlichen Speicher und werden nur über kurzlebige, signierte Links an angemeldete Berechtigte ausgeliefert.
+Dateien liegen in einem nicht öffentlichen Speicher und werden nur an Sie als angemeldeten Inhaber des Kontos ausgeliefert.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
-- Speicherdauer: bis zur Löschung des Exposés oder des Kontos.
+- Speicherdauer: bis zur Löschung des Lebenslaufs oder des Kontos.
 
-Zu personenbezogenen Daten Dritter in Ihren Inhalten siehe Abschnitt 20.
+**Besonders schutzwürdige Angaben.** Ein Lebenslauf kann Angaben enthalten, aus denen zum Beispiel Gesundheit, Religion, Herkunft oder eine Gewerkschaftszugehörigkeit hervorgehen (Art. 9 DSGVO); auch ein Foto kann solche Rückschlüsse zulassen. Diese Angaben sind nie erforderlich. Tragen Sie sie nur ein, wenn Sie das möchten. Wir verarbeiten sie ausschließlich, um Ihren Lebenslauf zu erstellen und zu speichern.
+
+- Rechtsgrundlage: [Art. 9 Abs. 2 lit. a DSGVO (Einwilligung). Bitte rechtlich prüfen, ob dafür im Dienst eine ausdrückliche Einwilligung eingeholt werden muss.]
+
+Zu personenbezogenen Daten Dritter in Ihren Inhalten siehe Abschnitt 19.
 
 ## 7. Verarbeitung mit künstlicher Intelligenz
 
-Um Daten aus Ihren Unterlagen auszulesen, Inserate zu importieren und Text- und Gestaltungsvorschläge zu erzeugen, senden wir die dafür nötigen Inhalte an einen KI-Dienstleister: Objektdaten, den Text hochgeladener PDF-Dokumente (bei gescannten Dokumenten Bilder der Seiten), bis zu [8] Fotos eines Exposés sowie Angaben aus dem Makler-Profil, soweit sie für den Text benötigt werden. Der Dienstleister verarbeitet die Daten in unserem Auftrag und darf sie nicht zum Training seiner Modelle verwenden. Vor dem Versand entfernen wir E-Mail-Adressen, Telefonnummern und Bankverbindungen automatisch aus dem Text und weisen das Modell an, keine Namen oder Kontaktdaten auszugeben. Namen im Text und Inhalte von Bildern können wir nicht automatisch entfernen.
+Um aus Ihren Notizen oder einem hochgeladenen Dokument einen Lebenslauf zu erstellen und einzelne Abschnitte auf Ihren Wunsch neu zu formulieren, senden wir die dafür nötigen Inhalte an einen KI-Dienstleister: Ihre Notizen, den Text eines hochgeladenen PDF-Dokuments sowie die Angaben des betreffenden Abschnitts Ihres Lebenslaufs. Dazu gehören Ihr Name und die Kontaktdaten und sonstigen Angaben, die in diesen Texten stehen. Ihr Foto senden wir nicht an den KI-Dienstleister. Der Dienstleister verarbeitet die Daten in unserem Auftrag und darf sie nicht zum Training seiner Modelle verwenden.
 
-- Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+- Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO; für besonders schutzwürdige Angaben siehe Abschnitt 6.
 - Anbieter: [Anthropic, PBC, USA / Anthropic Ireland Limited, Irland] [und/oder OpenAI Ireland Limited, Irland]. <!-- Den tatsächlich eingesetzten Anbieter eintragen; im Code über AI_PROVIDER wählbar. -->
 - Speicherdauer beim Anbieter: [laut Vertrag, z. B. bis zu 30 Tage zur Missbrauchserkennung].
-- KI-erzeugte Inhalte sind im Dienst gekennzeichnet. Es findet keine automatisierte Entscheidung über Personen statt.
+- Die KI formuliert Texte nur auf Ihre Anforderung. Bitte prüfen Sie das Ergebnis, bevor Sie den Lebenslauf verwenden. Es findet keine automatisierte Entscheidung über Personen statt.
 
-## 8. Lageanalyse und Karten (Google Maps Platform)
-
-**Auf unserem Server.** Für die Adresssuche, die Lageanalyse und die Karte im PDF senden unsere Server die Adresse bzw. die Koordinaten des Objekts an die Google Maps Platform (Geocoding, Places, Static Maps). Ihre IP-Adresse wird dabei nicht an Google übertragen. Google verarbeitet diese Angaben nach den Bedingungen der Google Maps Platform als eigener Verantwortlicher.
-
-- Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
-
-**In Ihrem Browser, nur mit Einwilligung.** Die interaktive Karte im Schritt „Lage“ und das Kartenbild in der Vorschau und im HTML-Export werden direkt von Google geladen. Dabei erhält Google Ihre IP-Adresse und Browserdaten. Das geschieht erst, wenn Sie im Cookie-Hinweis oder über „Google-Karte laden“ zugestimmt haben. Ohne Zustimmung sehen Sie eine stilisierte Karte, für die nichts von Google geladen wird.
-
-- Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG. Widerruf jederzeit über „Cookie-Einstellungen“ im Seitenfuß oder direkt an der Karte.
-- Anbieter: Google Cloud EMEA Limited, Irland.
-
-## 9. Zahlungen
+## 8. Zahlungen
 
 Zahlungen wickelt Stripe ab. Zahlungsdaten (z. B. Kartennummer) geben Sie direkt bei Stripe ein; wir erhalten und speichern sie nicht. Wir übermitteln an Stripe Ihre E-Mail-Adresse und die Bestelldaten und speichern Stripe-Kundennummer, Bestellungen, Abonnementstatus und Rechnungen. Stripe verarbeitet einen Teil der Daten in eigener Verantwortung, etwa zur Betrugsprävention und zur Erfüllung eigener gesetzlicher Pflichten.
 
@@ -122,21 +114,21 @@ Zahlungen wickelt Stripe ab. Zahlungsdaten (z. B. Kartennummer) geben Sie direkt
 - Anbieter: Stripe Payments Europe, Limited, Irland.
 - Speicherdauer: Rechnungen und Buchungsbelege [8 bzw. 10 Jahre] nach den gesetzlichen Aufbewahrungsfristen.
 
-## 10. E-Mails
+## 9. E-Mails
 
 Wir senden E-Mails, die für den Dienst nötig sind: Bestätigung der E-Mail-Adresse, Zurücksetzen des Passworts, Hinweise zu Abonnement und Zahlungen sowie Erinnerungen vor der Löschung von Konto und Inhalten. Werbung per E-Mail versenden wir nicht ohne Ihre gesonderte Einwilligung.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
 - Anbieter: [E-MAIL-DIENSTLEISTER, SITZ].
 
-## 11. Support-Formular und Kontakt
+## 10. Support-Formular und Kontakt
 
 Wenn Sie uns über das Support-Formular oder per E-Mail schreiben, verarbeiten wir Name (freiwillig), E-Mail-Adresse, Thema, Nachricht, Sprache und, falls Sie angemeldet sind, die Zuordnung zu Ihrem Konto. Zum Schutz vor Missbrauch ist die Zahl der Nachrichten je IP-Adresse begrenzt.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO bei Anfragen zu einem Vertrag, sonst Art. 6 Abs. 1 lit. f DSGVO (Beantwortung von Anfragen).
 - Speicherdauer: 12 Monate nach Eingang der Nachricht; mit dem Konto verknüpfte Nachrichten spätestens mit Löschung des Kontos.
 
-## 12. Cookies und lokale Speicherung
+## 11. Cookies und lokale Speicherung
 
 Technisch notwendige Einträge setzen wir ohne Einwilligung (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO). Alle anderen nur, wenn Sie im Cookie-Hinweis zugestimmt haben (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO).
 
@@ -145,14 +137,14 @@ Technisch notwendige Einträge setzen wir ohne Einwilligung (§ 25 Abs. 2 Nr. 2 
 | `session` | Cookie | hält Sie angemeldet | 30 Tage | nein, notwendig |
 | `oauth_state` | Cookie | sichert die Anmeldung mit Google ab | 10 Minuten | nein, notwendig |
 | `NEXT_LOCALE` | Cookie | merkt sich die gewählte Sprache | [1 Jahr] | nein, notwendig |
-| `xp-analytics-consent`, `xp-referral-consent`, `xp-maps-consent` | lokaler Speicher | merken sich Ihre Auswahl im Cookie-Hinweis und deren Zeitpunkt | 12 Monate, danach fragen wir erneut | nein, notwendig |
+| `xp-analytics-consent`, `xp-referral-consent` | lokaler Speicher | merken sich Ihre Auswahl im Cookie-Hinweis und deren Zeitpunkt | 12 Monate, danach fragen wir erneut | nein, notwendig |
 | [Design-Einstellung hell/dunkel] | lokaler Speicher | merkt sich die Darstellung | bis Sie sie löschen | nein, notwendig |
 | `ref` | Cookie | merkt sich den Empfehlungslink, über den Sie gekommen sind | 30 Tage | ja |
 | `_ga`, `_ga_*` | Cookie | Google Analytics | bis zu 2 Jahre | ja |
 
 Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern.
 
-## 13. Google Analytics
+## 12. Google Analytics
 
 Nur mit Ihrer Einwilligung nutzen wir Google Analytics 4, um zu verstehen, wie die Website genutzt wird. Dabei werden Cookies gesetzt und Nutzungsdaten (aufgerufene Seiten, ungefährer Standort, Geräte- und Browserdaten, gekürzte IP-Adresse) an Google übermittelt. Ohne Einwilligung wird das Analyse-Skript nicht geladen. Wenn Sie die Einwilligung widerrufen, beenden wir die Messung und löschen die Analytics-Cookies dieser Website.
 
@@ -161,15 +153,15 @@ Nur mit Ihrer Einwilligung nutzen wir Google Analytics 4, um zu verstehen, wie d
 - Speicherdauer bei Google: [2 / 14 Monate laut Einstellung in Analytics].
 <!-- Abschnitt streichen, wenn Google Analytics nicht eingesetzt wird (keine Mess-ID gesetzt). -->
 
-## 14. Empfehlungslinks
+## 13. Empfehlungslinks
 
 Kommen Sie über einen Empfehlungslink (`?ref=…`) zu uns, halten wir den Code für die Dauer Ihres Besuchs im Arbeitsspeicher Ihres Browsers und speichern ihn bei einer Registrierung an Ihrem Konto, damit die Empfehlung zugeordnet werden kann. Nur mit Ihrer Einwilligung legen wir den Code zusätzlich für 30 Tage in einem Cookie ab, damit er auch bei einem späteren Besuch zählt. Der Empfehlende erfährt [nur die Anzahl der geworbenen Registrierungen und zahlenden Kunden, nicht deren Identität].
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Zuordnung von Empfehlungen); für das Cookie Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG.
 
-## 15. Empfänger und Übermittlung in Drittländer
+## 14. Empfänger und Übermittlung in Drittländer
 
-Wir setzen die in den Abschnitten 3 bis 13 genannten Dienstleister ein. Mit Dienstleistern, die Daten in unserem Auftrag verarbeiten, bestehen Verträge zur Auftragsverarbeitung nach Art. 28 DSGVO.
+Wir setzen die in den Abschnitten 3 bis 12 genannten Dienstleister ein. Mit Dienstleistern, die Daten in unserem Auftrag verarbeiten, bestehen Verträge zur Auftragsverarbeitung nach Art. 28 DSGVO.
 
 Einige Dienstleister oder deren Konzerngesellschaften haben ihren Sitz in den USA (Google, Stripe, [KI-Anbieter], [E-Mail-Dienstleister]). Eine Übermittlung dorthin stützen wir auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Empfänger zertifiziert ist, und im Übrigen auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Eine Kopie der Garantien erhalten Sie auf Anfrage.
 
@@ -178,33 +170,33 @@ Für interne Benachrichtigungen über neue Registrierungen und Zahlungen nutzen 
 
 Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind oder es zur Durchsetzung von Ansprüchen nötig ist.
 
-## 16. Speicherdauer und Löschung
+## 15. Speicherdauer und Löschung
 
-- **Konto mit Abonnement:** Daten bleiben gespeichert, solange das Abonnement läuft. 30 Tage nach seinem Ende werden Konto, Exposés und Dateien gelöscht. Vorher erinnern wir per E-Mail.
-- **Konto ohne Abonnement:** Nach 6 Monaten ohne Anmeldung senden wir eine Warnung. Melden Sie sich innerhalb von 30 Tagen nicht an, werden Konto, Exposés und Dateien gelöscht.
-- **Löschung durch Sie:** Sie können einzelne Exposés und Ihr gesamtes Konto jederzeit selbst löschen. Ein laufendes Abonnement muss vorher gekündigt werden.
+- **Konto mit Abonnement:** Daten bleiben gespeichert, solange das Abonnement läuft. 30 Tage nach seinem Ende werden Konto, Lebensläufe und Dateien gelöscht. Vorher erinnern wir per E-Mail.
+- **Konto ohne Abonnement:** Nach 6 Monaten ohne Anmeldung senden wir eine Warnung. Melden Sie sich innerhalb von 30 Tagen nicht an, werden Konto, Lebensläufe und Dateien gelöscht.
+- **Löschung durch Sie:** Sie können einzelne Lebensläufe, solange sie noch nicht heruntergeladen wurden, und Ihr gesamtes Konto jederzeit selbst löschen. Ein laufendes Abonnement muss vorher gekündigt werden.
 - **Rechnungen:** bleiben für die gesetzliche Aufbewahrungsfrist gespeichert, sind nach der Kontolöschung aber nicht mehr mit einem Konto verknüpft, und werden danach gelöscht (bei uns nach 10 Jahren). Den Kundendatensatz bei Stripe (E-Mail-Adresse, Name, Anschrift) löschen wir zusammen mit dem Konto; die ausgestellten Rechnungen bewahrt Stripe im Rahmen der gesetzlichen Pflichten auf.
 - **Sitzungen:** laufen nach 30 Tagen ab. Links zur E-Mail-Bestätigung gelten 48 Stunden.
 - **Datensicherungen:** werden nach [7 Tagen] überschrieben.
 
-## 17. Ihre Rechte
+## 16. Ihre Rechte
 
 Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen, die auf berechtigten Interessen beruhen (Art. 21). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3).
 
 Schreiben Sie uns dazu an [DATENSCHUTZ-E-MAIL]. Wir antworten innerhalb eines Monats. Eine Kopie Ihrer gespeicherten Daten können Sie jederzeit selbst im Profil unter „Ihre Daten“ als JSON-Datei herunterladen; hochgeladene Dateien stellen wir auf Anfrage bereit.
 
-## 18. Beschwerderecht
+## 17. Beschwerderecht
 
 Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der für uns zuständigen Behörde: [NAME UND ANSCHRIFT DER LANDESDATENSCHUTZBEHÖRDE].
 
-## 19. Pflicht zur Bereitstellung, automatisierte Entscheidungen
+## 18. Pflicht zur Bereitstellung, automatisierte Entscheidungen
 
-Für ein Konto ist die Angabe einer E-Mail-Adresse erforderlich; ohne sie können wir den Dienst nicht bereitstellen. Alle weiteren Angaben sind freiwillig, soweit sie nicht für das jeweilige Exposé benötigt werden. Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht statt.
+Für ein Konto ist die Angabe einer E-Mail-Adresse erforderlich; ohne sie können wir den Dienst nicht bereitstellen. Alle weiteren Angaben sind freiwillig, soweit sie nicht für Ihren Lebenslauf benötigt werden. Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht statt.
 
-## 20. Personenbezogene Daten Dritter in Ihren Inhalten
+## 19. Personenbezogene Daten Dritter in Ihren Inhalten
 
-Hochgeladene Unterlagen und Fotos können Daten anderer Personen enthalten, etwa von Eigentümern oder Mietern. Für diese Daten sind Sie als Makler verantwortlich; wir verarbeiten sie in Ihrem Auftrag nach dem Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO), der Teil unserer AGB ist. Bitte entfernen Sie Daten, die für das Exposé nicht gebraucht werden, vor dem Hochladen.
+Ein Lebenslauf kann Daten anderer Personen enthalten, etwa die Namen und Kontaktdaten von Referenzgebern oder früheren Vorgesetzten. Tragen Sie solche Angaben nur ein, wenn die betroffenen Personen damit einverstanden sind, und lassen Sie weg, was für den Lebenslauf nicht gebraucht wird.
 
-## 21. Änderungen
+## 20. Änderungen
 
 Wir passen diese Datenschutzerklärung an, wenn sich der Dienst oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.

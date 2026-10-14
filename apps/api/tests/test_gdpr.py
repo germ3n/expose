@@ -5,38 +5,7 @@ from app.db import utcnow
 from app.integrations.registry import get_integrations
 from app.models import Invoice, Order, RateLimitCounter, SupportMessage, User
 from app.services import cleanup
-from app.services.redact import redact
 from tests.conftest import register
-
-
-def test_redact_removes_contact_and_bank_details_but_keeps_facts():
-    text = ("Kaufpreis 450.000 EUR, Wohnfläche 92,5 m², Baujahr 1998, frei ab 01.03.2025 oder 01/03/2025, "
-            "Energie 85,4 kWh, PLZ 10115 Berlin, Objekt-Nr. 2024-0815.\n"
-            "Eigentümer: max.mustermann@example.com, Tel. +49 30 1234567, mobil 0171 / 123 45 67, (030) 987654-3.\n"
-            "IBAN DE89 3704 0044 0532 0130 00")
-    out = redact(text)
-    for kept in ("450.000", "92,5", "1998", "01.03.2025", "01/03/2025", "85,4", "10115", "2024-0815"):
-        assert kept in out, kept
-    for gone in ("max.mustermann", "1234567", "123 45 67", "987654", "3704 0044"):
-        assert gone not in out, gone
-    assert out.count("[phone]") == 3 and "[e-mail]" in out and "[iban]" in out
-
-
-def test_extraction_sends_redacted_text(client, user, monkeypatch):
-    from tests.conftest import create_expose
-
-    seen = {}
-    ai = get_integrations().ai
-    real = ai.extract
-    monkeypatch.setattr(ai, "extract", lambda **kw: seen.update(kw) or real(**kw))
-    import fitz
-
-    doc = fitz.open()
-    doc.new_page().insert_text((72, 72), "3-Zimmer-Wohnung Berlin, 92,5 m2, Kaufpreis 450.000 EUR. Kontakt owner@example.com")
-    eid = create_expose(client)["id"]
-    r = client.post(f"/api/exposes/{eid}/source-pdf", files={"file": ("a.pdf", doc.tobytes(), "application/pdf")})
-    assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
-    assert "owner@example.com" not in seen["text"] and "450.000" in seen["text"]
 
 
 def test_rate_limit_counters_hold_no_client_address(client, db):

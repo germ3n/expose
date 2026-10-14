@@ -1,4 +1,4 @@
-import { PROPERTY, t, uniqueEmail } from "../support/commands";
+import { t, uniqueEmail } from "../support/commands";
 
 describe("account area", () => {
   beforeEach(() => {
@@ -6,34 +6,17 @@ describe("account area", () => {
     cy.task("clearDir", Cypress.config("downloadsFolder"));
   });
 
-  it("saves the broker details and uses them in a brochure", () => {
+  it("lists, finds, duplicates and deletes CVs on the dashboard", () => {
     cy.signUp();
-    cy.visit("/en/profile");
-    cy.get("#company").type("Nordlicht Immobilien GmbH");
-    cy.get("#name").type("Jana Petersen");
-    cy.get("#phone").type("+49 30 1234567");
-    cy.contains("button", t.profile.save).click();
-    cy.contains(t.profile.saved).should("be.visible");
-    cy.reload();
-    cy.get("#company").should("have.value", "Nordlicht Immobilien GmbH");
-
-    cy.createExpose().then(({ id }) => {
-      cy.visit(`/en/wizard/${id}/6`);
-      cy.get("main").contains("Nordlicht Immobilien GmbH").should("exist");
-    });
-  });
-
-  it("lists, finds, duplicates and deletes brochures on the dashboard", () => {
-    cy.signUp();
-    cy.createExpose({ data: { title: "Townhouse by the canal" } });
-    cy.createExpose({ data: { title: "Loft above the harbour" } });
+    cy.createCv().then(({ id }) => cy.api("PUT", `/api/exposes/${id}/cv`, { full_name: "Tara Townsend" }));
+    cy.createCv().then(({ id }) => cy.api("PUT", `/api/exposes/${id}/cv`, { full_name: "Harry Loft" }));
     cy.visit("/en/dashboard");
-    cy.get("a[aria-label='Townhouse by the canal']").should("exist");
-    cy.get("a[aria-label='Loft above the harbour']").should("exist");
+    cy.get("a[aria-label='Tara Townsend']").should("exist");
+    cy.get("a[aria-label='Harry Loft']").should("exist");
 
     cy.get("#dash-search").type("loft");
-    cy.get("a[aria-label='Townhouse by the canal']").should("not.exist");
-    cy.get("a[aria-label='Loft above the harbour']").should("exist");
+    cy.get("a[aria-label='Tara Townsend']").should("not.exist");
+    cy.get("a[aria-label='Harry Loft']").should("exist");
     cy.get("#dash-search").clear();
 
     cy.get(`button[aria-label='${t.dashboard.moreActions}']`).first().click();
@@ -51,14 +34,14 @@ describe("account area", () => {
 
   it("hands out a copy of the stored data", () => {
     cy.signUp().then((account) => {
-      cy.createExpose();
+      cy.createCv();
       cy.visit("/en/profile");
       cy.contains("button", t.profile.exportDataButton).click();
       cy.downloaded(".json").then((file) => {
         cy.readFile(file).then((dump) => {
           const text = JSON.stringify(dump);
           expect(text).to.contain(account.email);
-          expect(text).to.contain(PROPERTY.title);
+          expect(text).to.contain("Northwind");
           expect(text).not.to.contain("password_hash");
         });
       });
@@ -67,7 +50,7 @@ describe("account area", () => {
 
   it("deletes the account for good", () => {
     cy.signUp().then((account) => {
-      cy.createExpose();
+      cy.createCv();
       cy.visit("/en/profile");
       cy.contains("button", t.profile.deleteAccount).click();
       cy.get("[role='alertdialog'], [role='dialog']").contains("button", t.profile.deleteAccount).click();

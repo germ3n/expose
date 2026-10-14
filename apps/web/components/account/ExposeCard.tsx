@@ -3,12 +3,11 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Code, Copy, Lock, MoreHorizontal, Trash2 } from "lucide-react";
+import { Copy, Lock, MoreHorizontal, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
 import { qk, useErrorMessage } from "@/lib/queries";
-import { exportExposeHtml } from "@/lib/expose/export-html";
 import { formatDateTime } from "@/lib/format";
 import type { ExposeSummary, Locale } from "@/lib/types";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -20,16 +19,29 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
-import { CardPreview } from "./CardPreview";
 import { DownloadButton } from "@/components/common/DownloadButton";
 import { EXPOSE_STATUS_TONE, StatusBadge } from "@/components/common/StatusBadge";
 import { cn } from "@/lib/utils";
 
-/** One exposé in the dashboard list: cover, title, status, and actions. */
+/** A small sheet of paper standing in for the CV: the name on top, grey lines for the text. */
+function CvThumb({ name }: { name: string }) {
+  return (
+    <div className="grid size-full place-items-center bg-sand-100 transition-transform duration-300 group-hover:scale-[1.03]" aria-hidden="true">
+      <div className="flex h-[86%] aspect-[210/297] flex-col gap-[5%] rounded-[3px] bg-white px-[7%] py-[8%] shadow-sm">
+        <span className="truncate font-heading text-[11px] leading-none font-semibold text-neutral-950">{name}</span>
+        <span className="h-px w-full bg-ziegel-500" />
+        {[92, 78, 85, 40, 88, 70, 80, 55].map((w, i) => (
+          <span key={i} className="h-[3px] rounded-full bg-neutral-200" style={{ width: `${w}%` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** One CV in the dashboard list: thumbnail, title, status, and actions. */
 export function ExposeCard({ expose }: { expose: ExposeSummary }) {
   const t = useTranslations("dashboard");
   const ts = useTranslations("status");
-  const td = useTranslations("download");
   const locale = useLocale() as Locale;
   const router = useRouter();
   const qc = useQueryClient();
@@ -41,7 +53,7 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
     onSuccess: (copy) => {
       qc.invalidateQueries({ queryKey: qk.exposes });
       toast.success(t("duplicated"));
-      router.push(`/wizard/${copy.id}/1`);
+      router.push(`/cv/${copy.id}`);
     },
     onError: (e) => toast.error(errMsg(e)),
   });
@@ -61,21 +73,12 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
 
   const title = expose.title?.trim() || t("untitled");
   const isDraft = expose.status === "draft";
-  const href = expose.locked ? `/wizard/${expose.id}/6` : `/wizard/${expose.id}/1`;
+  const href = `/cv/${expose.id}`;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl bg-card shadow-sm">
       <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-neutral-100" aria-label={title}>
-        {expose.cover_url ? (
-           
-          <img src={expose.cover_url} alt="" className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-        ) : expose.design ? (
-          <div className="size-full bg-sand-100">
-            <CardPreview summary={expose} />
-          </div>
-        ) : (
-          <div className="grid size-full place-items-center bg-sand-100 font-mono text-xs text-neutral-500">{t("noCover")}</div>
-        )}
+        <CvThumb name={title} />
         {expose.locked ? (
           <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-emph px-2.5 py-1 text-xs font-medium text-emph-foreground">
             <Lock className="size-3" aria-hidden="true" />
@@ -111,18 +114,6 @@ export function ExposeCard({ expose }: { expose: ExposeSummary }) {
                 <Copy aria-hidden="true" />
                 {t("duplicate")}
               </DropdownMenuItem>
-              {!isDraft ? (
-                <DropdownMenuItem
-                  onClick={() =>
-                    exportExposeHtml(expose.id, expose.title)
-                      .then(() => toast.success(td("htmlStarted")))
-                      .catch((e) => toast.error(errMsg(e)))
-                  }
-                >
-                  <Code aria-hidden="true" />
-                  {td("htmlButton")}
-                </DropdownMenuItem>
-              ) : null}
               {isDraft ? (
                 <>
                   <DropdownMenuSeparator />

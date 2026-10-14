@@ -7,7 +7,7 @@ describe("public pages", () => {
       cy.visit(`/${locale}`);
       cy.get("html").should("have.attr", "lang", locale);
       cy.get("h1").should("be.visible");
-      for (const id of ["how", "features", "styles", "compare", "pricing", "faq"]) cy.get(`#${id}`).should("exist");
+      for (const id of ["how", "themes", "pricing", "faq"]) cy.get(`#${id}`).should("exist");
       cy.get("footer a[href*='/legal/imprint']").should("exist");
     });
   }
@@ -30,7 +30,7 @@ describe("public pages", () => {
     }
     cy.visit("/en/examples");
     cy.get("h1").should("contain.text", t.examples.title);
-    cy.get(".xp-page, [class*='xp-']").should("exist"); // real brochure pages, not screenshots
+    cy.get(".cv-page").should("exist"); // real CV pages, not screenshots
   });
 
   it("answers unknown addresses with 404", () => {
@@ -89,7 +89,6 @@ describe("phone layout", () => {
 
   it("has no sideways scrolling on the landing page", () => {
     cy.visit("/en");
-    cy.get("#compare table").first().should("be.visible"); // the symbol table, not the wide one
     cy.document().then((doc) => expect(doc.documentElement.scrollWidth).to.be.at.most(375));
   });
 });

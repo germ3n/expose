@@ -5,7 +5,7 @@ import { routing, isLocale } from "./i18n/routing";
 const intl = createMiddleware(routing);
 
 /** Areas that need a signed-in user (optimistic check of the session cookie; the API enforces it). */
-const PROTECTED = /^\/(dashboard|wizard|profile|billing)(\/|$)/;
+const PROTECTED = /^\/(dashboard|cv|profile|billing)(\/|$)/;
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -23,6 +23,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except API, internal render route, the design QA harness, Next internals and static files.
-  matcher: ["/((?!api|render|qa|_next|_vercel|.*\\..*).*)"],
+  // Everything except API, internal render route, Next internals and static files.
+  matcher: ["/((?!api|render|_next|_vercel|.*\\..*).*)"],
 };

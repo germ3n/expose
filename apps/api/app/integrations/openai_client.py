@@ -1,181 +1,100 @@
-"""OpenAI integration (structured extraction + text generation) and a deterministic fake."""
-import base64
+"""The AI client interface, its OpenAI implementation, and a deterministic fake (used without an API key)."""
 import logging
 from abc import ABC, abstractmethod
 
-from app.extraction_schema import ExtractedAddress, ExtractedData, ExtractedEnergy, ExtraItem
+from app.cv import CvDraft
 
 log = logging.getLogger("openai")
 
 
 class AiClient(ABC):
-    @abstractmethod
-    def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData: ...
+    """Every call returns a CvDraft (app/cv.py): the CV shape with plain strings, as the model fills it."""
 
     @abstractmethod
-    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str,
-                      images: list[bytes] | None = None) -> str:
-        """`images` are JPEG photos of the property the model may look at (property description only)."""
+    def generate_cv(self, *, system: str, user: str) -> CvDraft:
+        """A full CV from the person's notes."""
 
-    #: text kinds written by the (cheaper) short-text model
-    SHORT_TEXT_KINDS = frozenset({"location", "contact"})
+    @abstractmethod
+    def extract_cv(self, *, system: str, user: str) -> CvDraft:
+        """A CV pulled from an uploaded document's text."""
 
-    def generate_design(self, *, system: str, user: str) -> str | None:
-        """Raw JSON text of a brochure design, or None when no model is available (fake client)."""
-        return None
+    @abstractmethod
+    def draft_cv_section(self, *, system: str, user: str, section: str) -> CvDraft:
+        """One section drafted from the person's notes; only that section of the answer is used."""
 
 
 class OpenAiClient(AiClient):
-    def __init__(self, api_key: str, model_extract: str, model_text: str, model_design: str | None = None,
-                 model_short: str | None = None):
+    def __init__(self, api_key: str, model: str):
         from openai import OpenAI
 
         self.client = OpenAI(api_key=api_key, max_retries=3, timeout=90)
-        self.model_extract = model_extract
-        self.model_text = model_text
-        self.model_design = model_design or model_text
-        self.model_short = model_short or model_text
+        self.model = model
 
-    def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
-        content: list[dict] = [{"type": "text", "text": f"<document>\n{text}\n</document>"}]
-        for img in images or []:
-            b64 = base64.b64encode(img).decode()
-            content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
+    def _parse(self, system: str, user: str) -> CvDraft:
         resp = self.client.chat.completions.parse(
-            model=self.model_extract,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": content}],
-            response_format=ExtractedData,
+            model=self.model,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            response_format=CvDraft,
         )
-        log.info("openai extract tokens=%s", getattr(resp.usage, "total_tokens", None))
+        log.info("openai cv tokens=%s", getattr(resp.usage, "total_tokens", None))
         parsed = resp.choices[0].message.parsed
         if parsed is None:
             raise ValueError("model returned no parsable output")
         return parsed
 
-    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str,
-                      images: list[bytes] | None = None) -> str:
-        content: str | list[dict] = user
-        if images:
-            content = [{"type": "text", "text": user}] + [
-                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64.b64encode(i).decode()}"}}
-                for i in images
-            ]
-        resp = self.client.chat.completions.create(
-            model=self.model_short if kind in self.SHORT_TEXT_KINDS else self.model_text,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": content}],
-        )
-        log.info("openai text tokens=%s", getattr(resp.usage, "total_tokens", None))
-        return (resp.choices[0].message.content or "").strip()
+    def generate_cv(self, *, system: str, user: str) -> CvDraft:
+        return self._parse(system, user)
 
-    def generate_design(self, *, system: str, user: str) -> str | None:
-        resp = self.client.chat.completions.create(
-            model=self.model_design,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-            response_format={"type": "json_object"},
-        )
-        log.info("openai design tokens=%s", getattr(resp.usage, "total_tokens", None))
-        return (resp.choices[0].message.content or "").strip()
+    def extract_cv(self, *, system: str, user: str) -> CvDraft:
+        return self._parse(system, user)
+
+    def draft_cv_section(self, *, system: str, user: str, section: str) -> CvDraft:
+        return self._parse(system, user)
 
 
 class FakeAiClient(AiClient):
-    """Deterministic stand-in used when OPENAI_API_KEY is empty."""
+    """Always answers with the same sample CV, so the whole flow works locally and in tests."""
 
-    def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
-        return ExtractedData(
-            title="Sample apartment with balcony",
-            property_type="apartment",
-            marketing_type="sale",
-            price=450000,
-            area_living=92.5,
-            rooms=3.5,
-            bedrooms=2,
-            bathrooms=1,
-            floor=3,
-            year_built=1998,
-            condition="well kept",
-            heating="gas central heating",
-            features=["balcony", "cellar", "lift"],
-            address=ExtractedAddress(street="Sample Street", number="12", zip="10115", city="Berlin", country="DE"),
-            energy=ExtractedEnergy(certificate_type="consumption", value=112.0, carrier="gas", energy_class="C"),
-            commission="3.57% incl. VAT paid by buyer",
-            service_charge=310.0,
-            extra=[ExtraItem(label="Parking", value="underground space")],
-            inferred_fields=["condition"],
-        )
+    def generate_cv(self, *, system: str, user: str) -> CvDraft:
+        return _fake_cv()
 
-    def generate_text(self, *, system: str, user: str, facts: dict, kind: str, language: str,
-                      images: list[bytes] | None = None) -> str:
-        self.last_images = list(images or [])  # lets tests see what would have been sent
-        return _fake_text(kind, language, facts)
+    def extract_cv(self, *, system: str, user: str) -> CvDraft:
+        return _fake_cv()
+
+    def draft_cv_section(self, *, system: str, user: str, section: str) -> CvDraft:
+        return _fake_cv()
 
 
-_L = {
-    "de": {
-        "obj": "Diese Immobilie ({ptype}) bietet {area} und {rooms} Zimmer. ",
-        "year": "Baujahr {y}. ",
-        "city": "Sie befindet sich in {c}. ",
-        "feat": "Ausstattung: {f}. ",
-        "loc": "Im Umfeld des Objekts finden sich: ",
-        "cat": {"shopping": "Einkaufen", "transit": "ÖPNV", "sport": "Sport", "education": "Bildung",
-                "health": "Gesundheit", "food": "Gastronomie", "nature": "Natur"},
-        "none": "Zur Lage liegen keine Daten vor.",
-        "away": "{n} ({d} m)",
-        "contact": "Gern beantworte ich Ihre Fragen und vereinbare einen Besichtigungstermin.",
-        "contact_named": "Ich bin {n} und freue mich auf Ihre Anfrage; gern vereinbare ich einen Besichtigungstermin mit Ihnen.",
-    },
-    "en": {
-        "obj": "This property ({ptype}) offers {area} and {rooms} rooms. ",
-        "year": "Built in {y}. ",
-        "city": "It is located in {c}. ",
-        "feat": "Features: {f}. ",
-        "loc": "Nearby you will find: ",
-        "cat": {"shopping": "Shopping", "transit": "Transit", "sport": "Sports", "education": "Education",
-                "health": "Health", "food": "Dining", "nature": "Nature"},
-        "none": "No location data is available.",
-        "away": "{n} ({d} m)",
-        "contact": "I am happy to answer your questions and arrange a viewing.",
-        "contact_named": "I am {n} and look forward to your enquiry; I will gladly arrange a viewing with you.",
-    },
-    "es": {
-        "obj": "Esta propiedad ({ptype}) ofrece {area} y {rooms} habitaciones. ",
-        "year": "Construida en {y}. ",
-        "city": "Se encuentra en {c}. ",
-        "feat": "Características: {f}. ",
-        "loc": "En los alrededores encontrará: ",
-        "cat": {"shopping": "Compras", "transit": "Transporte", "sport": "Deporte", "education": "Educación",
-                "health": "Salud", "food": "Gastronomía", "nature": "Naturaleza"},
-        "none": "No hay datos de ubicación disponibles.",
-        "away": "{n} ({d} m)",
-        "contact": "Estaré encantado de resolver sus dudas y concertar una visita.",
-        "contact_named": "Soy {n} y espero su consulta; con gusto concertaré una visita con usted.",
-    },
-}
-
-
-def _fake_text(kind: str, language: str, facts: dict) -> str:
-    t = _L.get(language, _L["en"])
-    if kind == "object":
-        d = facts.get("data", {})
-        out = t["obj"].format(
-            ptype=d.get("property_type", "-"), area=d.get("area_living", "-"), rooms=d.get("rooms", "-")
-        )
-        if d.get("year_built"):
-            out += t["year"].format(y=d["year_built"])
-        city = (d.get("address") or {}).get("city")
-        if city:
-            out += t["city"].format(c=city)
-        if d.get("features"):
-            out += t["feat"].format(f=", ".join(d["features"]))
-        return out.strip()
-    if kind == "contact":
-        name = (facts.get("broker") or {}).get("name")
-        return t["contact_named"].format(n=name) if name else t["contact"]
-    cats = facts.get("location", {}).get("categories", [])
-    if not cats:
-        return t["none"]
-    parts = []
-    for c in cats:
-        if c["items"]:
-            items = "; ".join(t["away"].format(n=i["name"], d=i["distance_m"]) for i in c["items"])
-            parts.append(f"{t['cat'].get(c['key'], c['key'])}: {items}")
-    return (t["loc"] + " | ".join(parts) + ".").strip()
+def _fake_cv() -> CvDraft:
+    return CvDraft.model_validate({
+        "full_name": "Alex Morgan",
+        "title": "Senior Product Designer",
+        "email": "alex.morgan@example.com",
+        "phone": "+49 30 1234567",
+        "location": "Berlin, Germany",
+        "website": "alexmorgan.example",
+        "linkedin": "linkedin.com/in/alexmorgan",
+        "summary": "Product designer with eight years of experience shipping B2B software. Leads design from "
+                   "research to launch and has built two design systems used by more than forty engineers.",
+        "experience": [
+            {"role": "Senior Product Designer", "company": "Northwind", "location": "Berlin",
+             "start": "03/2021", "end": "Present",
+             "bullets": ["Redesigned invoicing onboarding, raising activation from 41% to 63%",
+                         "Built the design system now used by six product teams",
+                         "Mentors three designers"]},
+            {"role": "Product Designer", "company": "Contoso", "location": "Hamburg",
+             "start": "06/2017", "end": "02/2021",
+             "bullets": ["Designed the mobile app from first prototype to 120,000 monthly users",
+                         "Ran 60+ customer interviews to shape the roadmap"]},
+        ],
+        "education": [
+            {"degree": "B.A. Communication Design", "school": "University of Applied Sciences Potsdam",
+             "location": "Potsdam", "start": "2013", "end": "2017", "details": "Thesis on accessible form design"},
+        ],
+        "skills": [
+            {"name": "Design", "items": ["Product design", "Design systems", "Prototyping", "User research"]},
+            {"name": "Tools", "items": ["Figma", "Framer", "HTML & CSS"]},
+        ],
+        "languages": [{"name": "German", "level": "Native"}, {"name": "English", "level": "C1"}],
+        "extras": [{"title": "Google UX Design Certificate", "detail": "2020"}],
+    })

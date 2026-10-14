@@ -25,12 +25,11 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: mysql+pymysql://expose:expose@db:3306/expose?charset=utf8mb4
-      APP_DOMAIN: expose-ai.app
+      APP_DOMAIN: draftcv.app
       APP_BASE_URL: http://localhost:3000
       API_PUBLIC_URL: http://localhost:8000
       STORAGE_LOCAL_DIR: /data/storage
-      TASK_QUEUE: thread
-      # OPENAI_API_KEY, GOOGLE_MAPS_API_KEY, STRIPE_SECRET_KEY, GOOGLE_CLIENT_ID/SECRET: leave empty for fakes
+      # OPENAI_API_KEY, ANTHROPIC_API_KEY, STRIPE_SECRET_KEY, GOOGLE_CLIENT_ID/SECRET: leave empty for fakes
     env_file:
       - path: ./apps/api/.env
         required: false

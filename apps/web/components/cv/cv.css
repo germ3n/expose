@@ -1,0 +1,398 @@
+/* CV page renderer. The page is A4 and sizes everything in container units (cqw), so it scales cleanly from the
+   small live preview to the real print page. 1cqw = 1% of the page width = 2.1mm on paper, so a size of N pt on
+   paper is roughly (N / 5.95) cqw. */
+
+.cv-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+.cv-frame[data-mode="screen"] {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.cv-page {
+  box-sizing: border-box;
+  width: 100cqw;
+  min-height: 141.4cqw; /* A4 */
+  padding: 6.4cqw 7.2cqw;
+  background: #fff;
+  color: var(--cv-ink);
+  font-family: var(--cv-body), system-ui, sans-serif;
+  font-size: 1.62cqw;
+  line-height: 1.45;
+  /* every printed page gets the same padding (and, in the sidebar layout, the same coloured column) */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.cv-page *,
+.cv-page *::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.cv-page ul {
+  list-style: none;
+}
+
+/* ---- header ---- */
+.cv-head {
+  margin-bottom: 3.4cqw;
+}
+.cv-name {
+  font-family: var(--cv-heading), serif;
+  font-size: 4.6cqw;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.cv-title {
+  margin-top: 0.7cqw;
+  font-size: 2cqw;
+  color: var(--cv-accent);
+  font-weight: 500;
+}
+.cv-contact {
+  margin-top: 1.4cqw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3cqw 2cqw;
+  color: var(--cv-muted);
+  font-size: 1.5cqw;
+}
+.cv-page[data-header="center"] .cv-head {
+  text-align: center;
+  padding-bottom: 2.6cqw;
+  border-bottom: 0.18cqw solid var(--cv-accent);
+}
+.cv-page[data-header="center"] .cv-contact {
+  justify-content: center;
+}
+.cv-page[data-theme="modern"] .cv-head {
+  padding-left: 2cqw;
+  border-left: 0.7cqw solid var(--cv-accent);
+}
+.cv-page[data-theme="mono"] .cv-head {
+  padding-bottom: 2.2cqw;
+  border-bottom: 0.3cqw solid var(--cv-ink);
+}
+.cv-page[data-theme="mono"] .cv-title {
+  color: var(--cv-muted);
+}
+
+/* ---- photo ---- */
+.cv-photo {
+  display: block;
+  flex-shrink: 0;
+  width: 15cqw;
+  height: 19cqw;
+  object-fit: cover;
+  border-radius: 0.6cqw;
+}
+.cv-head[data-photo] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4cqw;
+}
+.cv-head[data-photo] .cv-head-text {
+  min-width: 0;
+  flex: 1;
+}
+.cv-page[data-header="center"] .cv-head[data-photo] {
+  flex-direction: column-reverse;
+  gap: 2.4cqw;
+}
+.cv-page[data-header="center"] .cv-photo {
+  width: 15cqw;
+  height: 15cqw;
+  border-radius: 50%;
+}
+.cv-side .cv-photo {
+  width: 16cqw;
+  height: 16cqw;
+  border-radius: 50%;
+  margin: 0 auto 4cqw;
+}
+
+/* ---- blocks ---- */
+.cv-block {
+  margin-top: 3cqw;
+}
+.cv-block:first-child,
+.cv-side .cv-photo + .cv-block {
+  margin-top: 0;
+}
+.cv-h {
+  font-family: var(--cv-heading), serif;
+  font-size: 1.5cqw;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+  padding-bottom: 0.7cqw;
+  margin-bottom: 1.5cqw;
+  border-bottom: 0.12cqw solid color-mix(in srgb, var(--cv-ink) 16%, transparent);
+  break-after: avoid;
+}
+.cv-summary {
+  white-space: pre-line;
+}
+
+.cv-entry {
+  break-inside: avoid;
+}
+.cv-entry + .cv-entry {
+  margin-top: 2cqw;
+}
+.cv-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2cqw;
+}
+.cv-entry-title {
+  font-weight: 650;
+  font-size: 1.78cqw;
+}
+.cv-when {
+  flex-shrink: 0;
+  color: var(--cv-muted);
+  font-size: 1.5cqw;
+  font-variant-numeric: tabular-nums;
+}
+.cv-org {
+  color: var(--cv-muted);
+}
+.cv-detail {
+  margin-top: 0.4cqw;
+}
+.cv-bullets {
+  margin-top: 0.7cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35cqw;
+}
+.cv-bullets li {
+  position: relative;
+  padding-left: 1.9cqw;
+}
+.cv-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0.2cqw;
+  top: 0.95cqw;
+  width: 0.55cqw;
+  height: 0.55cqw;
+  border-radius: 50%;
+  background: var(--cv-accent);
+}
+
+.cv-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7cqw;
+}
+.cv-skills > div {
+  display: grid;
+  grid-template-columns: 17cqw 1fr;
+  gap: 2cqw;
+  break-inside: avoid;
+}
+.cv-skills dt {
+  font-weight: 650;
+}
+.cv-skills dt + dd,
+.cv-skills dd:only-child {
+  grid-column: auto;
+}
+.cv-skills dd:only-child {
+  grid-column: 1 / -1;
+}
+.cv-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5cqw 4cqw;
+}
+.cv-langs li {
+  display: flex;
+  gap: 1cqw;
+}
+.cv-level {
+  color: var(--cv-muted);
+}
+.cv-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+}
+.cv-extras strong {
+  font-weight: 650;
+}
+.cv-extras span {
+  color: var(--cv-muted);
+}
+
+/* ---- side-column layouts (sidebar: dark column on the left; split: tinted column on the right) ---- */
+.cv-page[data-side] {
+  display: grid;
+  grid-template-columns: 31cqw 1fr;
+  padding: 0;
+  background: linear-gradient(to right, var(--cv-side-bg) 31cqw, #fff 31cqw);
+}
+.cv-page[data-side] .cv-side,
+.cv-page[data-side] .cv-main {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.cv-page[data-side] .cv-side {
+  padding: 6.4cqw 3.4cqw 6.4cqw 4.4cqw;
+  color: var(--cv-side-fg);
+  font-size: 1.5cqw;
+}
+.cv-page[data-side] .cv-main {
+  padding: 6.4cqw 6cqw 6.4cqw 5cqw;
+}
+.cv-side .cv-h {
+  color: var(--cv-side-fg);
+  border-bottom-color: color-mix(in srgb, var(--cv-side-fg) 28%, transparent);
+}
+.cv-side .cv-contact {
+  margin-top: 0;
+  flex-direction: column;
+  gap: 0.7cqw;
+  font-size: 1.45cqw;
+  color: var(--cv-side-fg);
+  overflow-wrap: anywhere;
+}
+.cv-side .cv-skills > div {
+  display: block;
+}
+.cv-side .cv-skills dt {
+  margin-bottom: 0.2cqw;
+}
+.cv-side .cv-skills dd {
+  color: color-mix(in srgb, var(--cv-side-fg) 78%, transparent);
+}
+.cv-side .cv-langs {
+  flex-direction: column;
+}
+.cv-side .cv-langs li {
+  justify-content: space-between;
+}
+.cv-side .cv-level {
+  color: color-mix(in srgb, var(--cv-side-fg) 70%, transparent);
+}
+
+.cv-page[data-layout="split"] {
+  grid-template-columns: 1fr 31cqw;
+  background: linear-gradient(to left, var(--cv-side-bg) 31cqw, #fff 31cqw);
+}
+.cv-page[data-layout="split"] .cv-side {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 6.4cqw 4.4cqw 6.4cqw 3.4cqw;
+}
+.cv-page[data-layout="split"] .cv-main {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 6.4cqw 5cqw 6.4cqw 6cqw;
+}
+.cv-page[data-layout="split"] .cv-side .cv-h {
+  color: var(--cv-accent);
+}
+.cv-page[data-layout="split"] .cv-name {
+  color: var(--cv-accent);
+}
+.cv-page[data-layout="split"] .cv-title {
+  color: var(--cv-muted);
+}
+
+/* ---- banner: the header is a full-width band in the accent colour ---- */
+.cv-page[data-header="band"] .cv-head {
+  margin: -6.4cqw -7.2cqw 4cqw;
+  padding: 5.4cqw 7.2cqw 5cqw;
+  background: var(--cv-accent);
+  color: #fff;
+}
+.cv-page[data-header="band"] .cv-title {
+  color: rgb(255 255 255 / 0.86);
+}
+.cv-page[data-header="band"] .cv-contact {
+  color: rgb(255 255 255 / 0.9);
+}
+.cv-page[data-header="band"] .cv-photo {
+  outline: 0.5cqw solid rgb(255 255 255 / 0.9);
+}
+
+/* ---- compact: smaller type, and each section's heading sits in a left gutter beside its content ---- */
+.cv-page[data-theme="compact"] {
+  padding: 5.4cqw 6.2cqw;
+  font-size: 1.5cqw;
+  line-height: 1.4;
+}
+.cv-page[data-theme="compact"] .cv-head {
+  margin-bottom: 2.4cqw;
+  padding-bottom: 2cqw;
+  border-bottom: 0.25cqw solid var(--cv-accent);
+}
+.cv-page[data-theme="compact"] .cv-name {
+  font-size: 3.8cqw;
+  font-weight: 700;
+}
+.cv-page[data-theme="compact"] .cv-title {
+  font-size: 1.8cqw;
+}
+.cv-page[data-theme="compact"] .cv-contact {
+  margin-top: 1cqw;
+  font-size: 1.4cqw;
+}
+.cv-page[data-theme="compact"] .cv-block {
+  display: grid;
+  grid-template-columns: 15cqw 1fr;
+  column-gap: 2.4cqw;
+  margin-top: 2cqw;
+  padding-top: 2cqw;
+  border-top: 0.12cqw solid color-mix(in srgb, var(--cv-ink) 14%, transparent);
+}
+.cv-page[data-theme="compact"] .cv-block:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+.cv-page[data-theme="compact"] .cv-h {
+  grid-row: 1 / span 20;
+  margin: 0;
+  padding: 0.15cqw 0 0;
+  border: 0;
+  font-size: 1.35cqw;
+}
+.cv-page[data-theme="compact"] .cv-block > :not(.cv-h) {
+  grid-column: 2;
+}
+.cv-page[data-theme="compact"] .cv-entry + .cv-entry {
+  margin-top: 1.4cqw;
+}
+.cv-page[data-theme="compact"] .cv-entry-title {
+  font-size: 1.6cqw;
+}
+.cv-page[data-theme="compact"] .cv-when {
+  font-size: 1.4cqw;
+}
+.cv-page[data-theme="compact"] .cv-skills > div {
+  grid-template-columns: 13cqw 1fr;
+}
+.cv-page[data-theme="compact"] .cv-photo {
+  width: 12cqw;
+  height: 15cqw;
+}
+
+/* ---- print ---- */
+.cv-frame[data-mode="print"] .cv-page {
+  min-height: 297mm;
+}
+/* The coloured column must run the full height of every printed page, including a short last one: its last
+   fragment casts a page-high shadow in the same colour downwards, which the page edge clips. */
+.cv-frame[data-mode="print"] .cv-page[data-side] .cv-side {
+  box-shadow: 0 297mm 0 0 var(--cv-side-bg);
+}

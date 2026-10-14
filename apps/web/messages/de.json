@@ -16,8 +16,6 @@
       "analyticsHint": "Google Analytics, um zu verstehen, wie die Seite genutzt wird. Setzt Cookies und überträgt Nutzungsdaten an Google.",
       "referral": "Empfehlungslink",
       "referralHint": "Merkt sich 30 Tage lang in einem Cookie den Empfehlungslink, über den Sie gekommen sind.",
-      "maps": "Google Maps",
-      "mapsHint": "Lädt die interaktive Karte und Kartenbilder von Google. Dabei wird Ihre IP-Adresse an Google übertragen.",
       "privacy": "Datenschutzerklärung",
       "acceptAll": "Alle akzeptieren",
       "declineAll": "Alle ablehnen",
@@ -26,18 +24,18 @@
     }
   },
   "meta": {
-    "homeTitle": "Immobilien-Exposé erstellen in Minuten – %brand%",
-    "homeDescription": "Exposé aus Objektdaten: PDF hochladen, %brand% liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet es in Ihrem Branding. Erstes Exposé gratis.",
+    "homeTitle": "Lebenslauf in Minuten erstellen – %brand%",
+    "homeDescription": "Aus Ihren Notizen oder einem alten Lebenslauf wird ein klarer, gut gestalteter Lebenslauf: %brand% formuliert, gestaltet die Seite und exportiert ein PDF. Der erste Lebenslauf ist kostenlos.",
     "loginTitle": "Anmelden",
     "registerTitle": "Konto erstellen",
     "forgotTitle": "Passwort vergessen",
     "resetTitle": "Neues Passwort",
     "verifyTitle": "E-Mail bestätigen",
-    "dashboardTitle": "Meine Exposés",
+    "dashboardTitle": "Meine Lebensläufe",
     "profileTitle": "Profil",
     "billingTitle": "Abo und Rechnungen",
-    "examplesTitle": "Beispiel-Exposés",
-    "examplesDescription": "Sechs Designrichtungen im Überblick, von minimalistisch bis markant. Mit Musterdaten dargestellt."
+    "examplesTitle": "Beispiel-Lebensläufe",
+    "examplesDescription": "Sieben Lebenslauf-Designs auf einen Blick, von klassisch bis modern, jeweils in der Farbe Ihrer Wahl. Mit Beispieldaten."
   },
   "locales": {
     "label": "Sprache wählen",
@@ -60,12 +58,12 @@
     "pricing": "Preise",
     "faq": "FAQ",
     "login": "Anmelden",
-    "cta": "Jetzt Exposé erstellen",
+    "cta": "Lebenslauf erstellen",
     "ctaShort": "Jetzt starten",
     "dashboard": "Dashboard",
     "profile": "Profil",
     "billing": "Abo & Rechnungen",
-    "createExpose": "Jetzt Exposé erstellen",
+    "createExpose": "Lebenslauf erstellen",
     "account": "Konto",
     "logout": "Abmelden"
   },
@@ -74,14 +72,11 @@
     "oauth_no_email": "Facebook hat keine E-Mail-Adresse übermittelt. Erlauben Sie bei Facebook die Weitergabe der E-Mail-Adresse oder registrieren Sie sich stattdessen mit Ihrer E-Mail-Adresse.",
     "captcha_required": "Die Bot-Prüfung konnte nicht ausgeführt werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut; möglicherweise verhindert ein Inhaltsblocker die Prüfung.",
     "captcha_failed": "Die Bot-Prüfung wurde nicht bestanden. Bitte versuchen Sie es erneut.",
-    "expose_rate_limited": "Zu viele neue Exposés in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "expose_rate_limited": "Zu viele neue Lebensläufe in kurzer Zeit. Bitte versuchen Sie es später erneut.",
     "ai_rate_limited": "Zu viele KI-Anfragen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+    "ai_failed": "Der Text konnte nicht geschrieben werden. Bitte versuchen Sie es erneut.",
+    "render_failed": "Das PDF konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
     "email_not_verified": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
-    "import_blocked": "Diese Website lässt keinen automatischen Abruf zu. Speichern Sie das Inserat als PDF und laden Sie es oben hoch.",
-    "import_failed": "Die Seite konnte nicht geladen werden. Bitte prüfen Sie den Link.",
-    "import_empty": "Auf dieser Seite wurden keine Objektdaten gefunden.",
-    "import_url_invalid": "Bitte geben Sie einen gültigen Link ein (https://…).",
-    "import_limit_reached": "Das Limit für Importe dieses Exposés ist erreicht.",
     "signup_limit_reached": "Von diesem Anschluss wurden zu viele Konten angelegt. Bitte versuchen Sie es später erneut.",
     "unknown_error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "network_error": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
@@ -95,33 +90,24 @@
     "validation_error": "Bitte prüfen Sie Ihre Eingaben.",
     "rate_limited": "Zu viele Versuche. Bitte warten Sie einen Moment.",
     "csrf_origin_mismatch": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
-    "expose_not_found": "Dieses Exposé wurde nicht gefunden.",
-    "expose_locked": "Dieses Exposé wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
-    "location_limit_reached": "Die maximale Zahl von 2 Lage-Analysen für dieses Exposé ist erreicht.",
-    "address_required": "Bitte geben Sie zuerst eine Adresse an.",
-    "address_not_found": "Die Adresse wurde nicht gefunden. Bitte prüfen Sie Straße und Ort.",
-    "location_required": "Bitte führen Sie zuerst die Lage-Analyse durch.",
-    "text_manually_edited": "Dieser Text wurde von Ihnen bearbeitet.",
-    "text_generation_limit_reached": "Das Limit für Textgenerierungen dieses Exposés ist erreicht.",
+    "expose_not_found": "Dieser Lebenslauf wurde nicht gefunden.",
+    "expose_locked": "Dieser Lebenslauf wurde bereits heruntergeladen und kann nicht mehr bearbeitet werden.",
     "payment_required": "Für den Download ist eine Zahlung nötig.",
     "missing_required_fields": "Es fehlen noch Pflichtangaben. Bitte ergänzen Sie diese zuerst.",
-    "already_purchased": "Dieses Exposé wurde bereits bezahlt.",
+    "already_purchased": "Dieser Lebenslauf wurde bereits bezahlt.",
     "already_subscribed": "Sie haben bereits ein Abo.",
     "plan_unavailable": "Dieser Tarif ist noch nicht verfügbar.",
     "no_active_subscription": "Du hast kein aktives Abo.",
     "already_on_plan": "Du hast diesen Tarif bereits.",
     "payment_failed": "Die Zahlung wurde abgelehnt. Bitte prüfe deine Zahlungsdaten.",
     "billing_unavailable": "Die Abrechnung ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
-    "expose_not_downloaded": "Dieses Exposé wurde noch nicht heruntergeladen.",
+    "expose_not_downloaded": "Dieser Lebenslauf wurde noch nicht heruntergeladen.",
     "file_too_large": "Die Datei ist zu groß.",
     "unsupported_file_type": "Dieser Dateityp wird nicht unterstützt.",
     "invalid_image": "Das Bild konnte nicht gelesen werden.",
     "pdf_unreadable": "Die PDF konnte nicht gelesen werden. Sie können die Daten auch manuell eingeben.",
-    "job_failed": "Die Verarbeitung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
-    "job_timeout": "Die Verarbeitung dauert zu lange. Bitte versuchen Sie es später erneut.",
     "internal_error": "Interner Fehler. Bitte versuchen Sie es später erneut.",
     "active_subscription": "Bitte kündigen Sie zuerst Ihr Abo.",
-    "region_not_found": "Diese Region ist nicht verfügbar.",
     "not_found": "Nicht gefunden.",
     "fields": {
       "required": "Pflichtfeld",
@@ -144,21 +130,173 @@
   "download": {
     "button": "PDF herunterladen",
     "started": "Der Download wurde gestartet.",
-    "htmlButton": "Als HTML exportieren",
-    "htmlStarted": "Die HTML-Datei wurde erstellt.",
     "confirmTitle": "PDF jetzt herunterladen?",
-    "confirmText": "Mit dem ersten Download ist Ihr Exposé abgeschlossen. Danach kann es nicht mehr bearbeitet werden. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neues Exposé).",
+    "confirmText": "Mit dem ersten Download ist Ihr Lebenslauf abgeschlossen. Danach kann er nicht mehr bearbeitet werden. Über „Duplizieren“ können Sie eine Kopie als neuen Entwurf anlegen (zählt als neuer Lebenslauf).",
     "confirm": "Herunterladen und sperren",
     "cancel": "Abbrechen"
   },
-  "preview": {
-    "pageOf": "Seite {n} von {total}",
-    "previous": "Vorherige Seite",
-    "next": "Nächste Seite"
+  "cv": {
+    "start": {
+      "title": "Erstellen wir Ihren Lebenslauf",
+      "subtitle": "Starten Sie mit ein paar Notizen zu Ihrem Werdegang, Ihrem alten Lebenslauf oder einer leeren Seite.",
+      "describe": "Beschreiben",
+      "paste": "Alten Lebenslauf nutzen",
+      "blank": "Leer starten",
+      "briefPlaceholder": "z. B. Alex Morgan, Produktdesignerin in Berlin. Seit 2021 Senior Designerin bei Northwind: Onboarding neu gestaltet (Aktivierung von 41 % auf 63 %), Designsystem aufgebaut. 2017–2021 Designerin bei Contoso. B.A. Kommunikationsdesign, Potsdam, 2017. Figma, Prototyping, Nutzerforschung. Deutsch Muttersprache, Englisch C1.",
+      "docPlaceholder": "Fügen Sie hier den Text Ihres alten Lebenslaufs oder Ihres Profils ein.",
+      "upload": "Alten Lebenslauf als PDF hochladen",
+      "generate": "Lebenslauf schreiben",
+      "build": "Daraus erstellen",
+      "blankCta": "Mit leerem Lebenslauf starten"
+    },
+    "editor": {
+      "full_name": "Vor- und Nachname",
+      "full_namePh": "Alex Morgan",
+      "title": "Berufsbezeichnung",
+      "titlePh": "Senior Produktdesignerin",
+      "email": "E-Mail",
+      "emailPh": "alex@example.com",
+      "phone": "Telefon",
+      "phonePh": "+49 30 1234567",
+      "location": "Wohnort",
+      "locationPh": "Berlin",
+      "website": "Website",
+      "websitePh": "alexmorgan.example",
+      "linkedin": "LinkedIn",
+      "linkedinPh": "linkedin.com/in/alexmorgan",
+      "photo": "Foto",
+      "photoAdd": "Foto hinzufügen",
+      "photoChange": "Foto ändern",
+      "photoRemove": "Entfernen",
+      "photoHint": "Optional. In Deutschland, Österreich und Spanien ist ein Porträt üblich, in Großbritannien und den USA lässt man es besser weg.",
+      "summary": "Profil",
+      "summaryPh": "Zwei bis vier Sätze: wer Sie beruflich sind, was Sie am besten können und was Sie suchen.",
+      "job": "Station {n}",
+      "role": "Position",
+      "rolePh": "Senior Produktdesignerin",
+      "company": "Arbeitgeber",
+      "companyPh": "Northwind",
+      "place": "Ort",
+      "placePh": "Berlin",
+      "from": "Von",
+      "fromPh": "03/2021",
+      "to": "Bis",
+      "toPh": "heute",
+      "bullets": "Erfolge und Aufgaben",
+      "bulletsHint": "Eine pro Zeile, höchstens acht.",
+      "bulletsPh": "Onboarding neu gestaltet, Aktivierung von 41 % auf 63 % gesteigert",
+      "addJob": "Station hinzufügen",
+      "school": "Ausbildung {n}",
+      "degree": "Abschluss oder Ausbildung",
+      "degreePh": "B.A. Kommunikationsdesign",
+      "institution": "Schule oder Hochschule",
+      "institutionPh": "Fachhochschule Potsdam",
+      "details": "Details",
+      "detailsPh": "Note, Schwerpunkt oder Abschlussarbeit (optional)",
+      "addSchool": "Ausbildung hinzufügen",
+      "group": "Gruppe",
+      "groupPh": "Gruppe, z. B. Tools",
+      "items": "Kenntnisse",
+      "itemsPh": "Figma, Prototyping, Nutzerforschung",
+      "itemsHint": "Trennen Sie Kenntnisse mit Kommas. Der Gruppenname ist optional.",
+      "addGroup": "Gruppe hinzufügen",
+      "language": "Sprache",
+      "languagePh": "Englisch",
+      "level": "Niveau",
+      "levelPh": "C1 oder fließend",
+      "addLanguage": "Sprache hinzufügen",
+      "extraTitle": "Eintrag",
+      "extraTitlePh": "Zertifikat, Projekt oder Auszeichnung",
+      "extraDetail": "Detail",
+      "extraDetailPh": "Jahr oder kurze Angabe",
+      "addExtra": "Eintrag hinzufügen",
+      "remove": "Entfernen",
+      "aiTitle": "Diesen Abschnitt mit KI schreiben",
+      "aiHint": {
+        "summary": "Notieren Sie, was Sie tun und was Sie gut können. Die KI schreibt daraus das Profil.",
+        "experience": "Beschreiben Sie eine Station in eigenen Worten oder sagen Sie, was sich ändern soll. Vorhandene Stationen bleiben, sofern Sie nichts anderes schreiben.",
+        "education": "Nennen Sie Abschlüsse und Ausbildungen mit Jahren. Vorhandene Einträge bleiben, sofern Sie nichts anderes schreiben.",
+        "skills": "Zählen Sie auf, was Sie können – in beliebiger Reihenfolge. Die KI sortiert es in Gruppen.",
+        "languages": "Nennen Sie Ihre Sprachen und wie gut Sie sie sprechen.",
+        "extras": "Nennen Sie Zertifikate, Projekte, Auszeichnungen oder Ehrenämter."
+      },
+      "aiPh": {
+        "summary": "z. B. Seit 8 Jahren Designerin, vor allem B2B-Software, leite Projekte gern von der Recherche bis zum Launch",
+        "experience": "z. B. 2017 bis 2021 Designerin bei Contoso in Hamburg, mobile App aufgebaut, 120.000 Nutzer im Monat",
+        "education": "z. B. B.A. Kommunikationsdesign, Potsdam, 2013 bis 2017",
+        "skills": "z. B. Figma, Designsysteme, Nutzerinterviews, etwas HTML und CSS",
+        "languages": "z. B. Deutsch Muttersprache, Englisch fließend, etwas Spanisch",
+        "extras": "z. B. Google-UX-Zertifikat 2020, ehrenamtliche Design-Mentorin"
+      },
+      "draft": "Schreiben"
+    },
+    "wizard": {
+      "name": "Ihr Name",
+      "saving": "Speichert",
+      "saved": "Gespeichert",
+      "theme": "Design",
+      "color": "Farbe",
+      "colorDefault": "Farbe des Designs",
+      "font": "Schrift",
+      "fontDefault": "Wie im Design",
+      "download": "PDF herunterladen",
+      "creating": "Ihr Lebenslauf wird angelegt …",
+      "loadError": "Dieser Lebenslauf konnte nicht geladen werden.",
+      "genError": "Der Text konnte nicht geschrieben werden. Bitte versuchen Sie es erneut.",
+      "uploadError": "Diese Datei konnten wir nicht lesen. Versuchen Sie ein textbasiertes PDF oder fügen Sie den Text ein.",
+      "notReady": "Der Lebenslauf ist noch nicht bereit zum Download. Ergänzen Sie Ihren Namen und mindestens eine Station oder eine Ausbildung.",
+      "payTitle": "Diesen Lebenslauf kaufen",
+      "payText": "Ihr kostenloser Lebenslauf ist aufgebraucht. Dieser Lebenslauf kostet {net} netto ({gross} inkl. MwSt.). Sie zahlen auf einer sicheren Zahlungsseite und kommen zum Download hierher zurück.",
+      "pay": "Weiter zur Zahlung",
+      "paid": "Zahlung erhalten. Sie können Ihren Lebenslauf jetzt herunterladen.",
+      "payCancelled": "Die Zahlung wurde abgebrochen. Es wurde nichts berechnet.",
+      "payError": "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",
+      "photoError": "Das Foto konnte nicht gespeichert werden. Verwenden Sie ein JPEG-, PNG- oder WEBP-Bild.",
+      "downloadError": "Das PDF konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+      "locked": "Dieser Lebenslauf wurde heruntergeladen und ist abgeschlossen. Duplizieren Sie ihn in der Übersicht, um eine neue Version zu erstellen.",
+      "sections": "Abschnitte",
+      "progress": "{n} von {total} Abschnitten ausgefüllt",
+      "stepOf": "Abschnitt {n} von {total}",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "preview": "Live-Vorschau",
+      "filled": "Erledigt",
+      "empty": "Offen"
+    },
+    "sections": {
+      "contact": {
+        "label": "Kontakt",
+        "brief": "Ihr Name, Ihre Berufsbezeichnung und wie man Sie erreicht."
+      },
+      "summary": {
+        "label": "Profil",
+        "brief": "Ein kurzer Absatz ganz oben, der sagt, wer Sie beruflich sind."
+      },
+      "experience": {
+        "label": "Berufserfahrung",
+        "brief": "Ihre Stationen, die neueste zuerst, mit dem, was Sie jeweils erreicht haben."
+      },
+      "education": {
+        "label": "Ausbildung",
+        "brief": "Abschlüsse, Berufsausbildung und Kurse, das Neueste zuerst."
+      },
+      "skills": {
+        "label": "Kenntnisse",
+        "brief": "Was Sie können, in wenigen Gruppen."
+      },
+      "languages": {
+        "label": "Sprachen",
+        "brief": "Die Sprachen, die Sie sprechen, mit Ihrem Niveau."
+      },
+      "extras": {
+        "label": "Weiteres",
+        "brief": "Zertifikate, Projekte, Auszeichnungen oder Ehrenämter. Lassen Sie es leer, wenn nichts passt."
+      }
+    }
   },
   "auth": {
     "side": {
-      "title": "Ihr nächstes Exposé ist in Minuten fertig.",
+      "title": "Ihr nächster Lebenslauf ist in wenigen Minuten fertig.",
       "point1": "Kostenlos starten, keine Kreditkarte nötig",
       "point2": "Live-Vorschau bei jedem Schritt",
       "point3": "Bezahlt wird erst beim Download"
@@ -172,10 +310,10 @@
     "passwordHint": "Mindestens 8 Zeichen.",
     "language": "Sprache",
     "region": "Region",
-    "regionHint": "Bestimmt Pflichtangaben im Exposé.",
+    "regionHint": "Wird für Ihre Rechnungen verwendet.",
     "register": {
       "title": "Konto erstellen",
-      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihr Exposé wird automatisch gespeichert.",
+      "subtitle": "Erstellen Sie Ihr kostenloses Konto. Ihr Lebenslauf wird automatisch gespeichert.",
       "submit": "Konto erstellen & loslegen",
       "legal": "Keine Kreditkarte nötig. Mit der Registrierung akzeptieren Sie unsere <terms>AGB</terms>. Wie wir Ihre Daten verarbeiten, steht in der <privacy>Datenschutzerklärung</privacy>.",
       "haveAccount": "Bereits registriert?"
@@ -199,7 +337,7 @@
       "subtitle": "Einen Moment, wir prüfen deinen Link.",
       "done": "Deine E-Mail-Adresse ist bestätigt. Danke!",
       "missingToken": "Der Link ist unvollständig. Bitte fordere in deinem Konto einen neuen an.",
-      "toApp": "Zu meinen Exposés",
+      "toApp": "Zu meinen Lebensläufen",
       "retry": "Zurück zur Anmeldung"
     },
     "verifyRequired": {
@@ -221,13 +359,12 @@
     }
   },
   "dashboard": {
-    "title": "Meine Exposés",
-    "subtitle": "Alle Entwürfe und fertigen Exposés an einem Ort.",
-    "new": "Neues Exposé",
-    "emptyTitle": "Noch kein Exposé",
-    "emptyText": "Laden Sie eine PDF mit Objektdaten hoch und sehen Sie in wenigen Minuten Ihr erstes Exposé.",
+    "title": "Meine Lebensläufe",
+    "subtitle": "Alle Lebensläufe an einem Ort.",
+    "new": "Neuer Lebenslauf",
+    "emptyTitle": "Noch kein Lebenslauf",
+    "emptyText": "Beschreiben Sie Ihren Werdegang und erhalten Sie in Minuten einen fertigen Lebenslauf.",
     "untitled": "Ohne Titel",
-    "noCover": "Kein Titelbild",
     "locked": "Gesperrt",
     "updated": "Geändert {date}",
     "continue": "Weiter bearbeiten",
@@ -244,26 +381,16 @@
     "filters": {
       "title": "Suche und Filter",
       "search": "Suche",
-      "searchPlaceholder": "Titel, Ort oder Objektart suchen",
+      "searchPlaceholder": "Nach Namen suchen",
       "sort": "Sortieren nach",
       "filters": "Filter",
       "clear": "Filter zurücksetzen",
       "status": "Status",
       "allStatuses": "Alle Status",
-      "propertyType": "Objektart",
-      "allTypes": "Alle Objektarten",
-      "marketing": "Angebot",
-      "allMarketing": "Kauf und Miete",
-      "sale": "Zu verkaufen",
-      "rent": "Zu vermieten",
-      "city": "Ort",
-      "allCities": "Alle Orte",
-      "country": "Land",
-      "allCountries": "Alle Länder",
       "createdFrom": "Erstellt ab",
       "createdTo": "Erstellt bis",
-      "results": "{shown} von {total} Exposés",
-      "noResultsTitle": "Kein Exposé gefunden",
+      "results": "{shown} von {total} Lebensläufen",
+      "noResultsTitle": "Kein Lebenslauf passt",
       "noResultsText": "Versuche andere Suchbegriffe oder setze die Filter zurück.",
       "sorts": {
         "updated": "Zuletzt geändert",
@@ -273,22 +400,22 @@
       }
     },
     "plan": {
-      "noneTitle": "Einzelkauf: 30 € netto pro Exposé",
+      "noneTitle": "Einzelkauf: 30 € netto pro Lebenslauf",
       "noneText": "Sie zahlen erst beim Download. Für regelmäßige Vermarktung lohnt sich ein Abo mit monatlichem Kontingent.",
-      "freeTitle": "Ihr erstes Exposé ist kostenlos",
-      "freeText": "Erstellen und laden Sie ein Exposé kostenlos herunter. Danach zahlen Sie pro Exposé (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
+      "freeTitle": "Ihr erster Lebenslauf ist kostenlos",
+      "freeText": "Erstellen und laden Sie einen Lebenslauf kostenlos herunter. Danach zahlen Sie pro Lebenslauf (30 € netto) oder wählen ein Abo mit monatlichem Kontingent.",
       "compare": "Abos ansehen",
       "title": "Ihr Tarif: {plan}",
       "renews": "Verlängert sich am {date}",
       "quotaLabel": "Verbrauchtes Monatskontingent",
-      "quota": "{left} von {total} Exposés übrig",
-      "expires": "Nicht genutzte Exposés verfallen am Ende des Zeitraums."
+      "quota": "Noch {left} von {total} Lebensläufen",
+      "expires": "Nicht genutzte Lebensläufe verfallen am Ende des Zeitraums."
     }
   },
   "pricing": {
     "eyebrow": "Preise",
     "title": "Zahlen Sie nur, wenn Sie zufrieden sind.",
-    "subtitle": "Ihr erstes Exposé ist inklusive PDF kostenlos. Danach sehen Sie jedes Exposé kostenlos in der Live-Vorschau und zahlen erst beim Download.",
+    "subtitle": "Ihr erster Lebenslauf ist kostenlos. Danach sehen Sie jeden Lebenslauf kostenlos in der Vorschau und zahlen erst beim Download.",
     "monthly": "Monatlich",
     "yearly": "Jährlich",
     "yearlyHint": "Bei jährlicher Zahlung 2 Monate gratis",
@@ -296,14 +423,14 @@
     "tbd": "TBD",
     "perMonth": "netto / Monat",
     "perYear": "netto / Jahr",
-    "perExpose": "Ca. {price} pro Exposé",
-    "perExpose": "Ca. {price} pro Exposé",
-    "perExposeTbd": "Preis pro Exposé: TBD",
-    "quotaTbd": "TBD Exposés pro Monat",
-    "quota": "{n} Exposés pro Monat",
-    "expiresNote": "Nicht genutzte Exposés verfallen am Monatsende",
+    "perExpose": "Ca. {price} pro Deck",
+    "perExpose": "Ca. {price} pro Lebenslauf",
+    "perExposeTbd": "Preis pro Lebenslauf: TBD",
+    "quotaTbd": "TBD Lebensläufe pro Monat",
+    "quota": "{n} Lebensläufe pro Monat",
+    "expiresNote": "Nicht genutzte Lebensläufe verfallen am Monatsende",
     "storageSub": "Dauerhafte Speicherung, solange das Abo aktiv ist",
-    "featuresCommon": "Lageanalyse, KI-Texte, DE / EN / ES, Hausstil",
+    "featuresCommon": "KI-Formulierungen, sieben Designs, DE / EN / ES",
     "recommended": "Empfohlen",
     "planCta": "Jetzt starten",
     "below1": "Keine Kreditkarte für den Start",
@@ -311,22 +438,22 @@
     "below3": "Rechnung mit ausgewiesener MwSt.",
     "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt.",
     "single": {
-      "name": "Einzel-Exposé",
-      "audience": "Für gelegentliche Vermarktung",
-      "note": "netto pro Exposé",
-      "per": "Erstes Exposé kostenlos, danach Bezahlung beim Download",
+      "name": "Einzelner Lebenslauf",
+      "audience": "Für eine Bewerbung",
+      "note": "netto pro Lebenslauf",
+      "per": "Erster Lebenslauf kostenlos, danach Bezahlung beim Download",
       "f1": "Speicherung bis 6 Monate Inaktivität",
       "f2": "1 Nutzer",
       "f3": "Kein Abo, keine Bindung",
-      "cta": "Exposé erstellen"
+      "cta": "Lebenslauf erstellen"
     },
     "plans": {
       "starter": { "name": "Starter",
-      "audience": "Für Einzelmakler mit wenigen Objekten" },
+      "audience": "Für die aktive Jobsuche" },
       "pro": { "name": "Pro",
-      "audience": "Für aktive Makler und kleine Büros" },
+      "audience": "Für Karriere-Coaches" },
       "ultra": { "name": "Ultra",
-      "audience": "Für Teams und Agenturen mit hohem Volumen" }
+      "audience": "Für Personalvermittler und Agenturen mit hohem Volumen" }
     }
   },
   "billing": {
@@ -336,7 +463,7 @@
     "checkoutSuccess": "Vielen Dank, Ihr Abo ist aktiv.",
     "checkoutCancel": "Der Bezahlvorgang wurde abgebrochen.",
     "currentPlan": "Aktueller Tarif: {plan}",
-    "currentDetails": "{left} von {total} Exposés übrig. Verlängert sich am {date}.",
+    "currentDetails": "Noch {left} von {total} Lebensläufen. Verlängert sich am {date}.",
     "plans": "Tarife",
     "active": "Aktueller Tarif",
     "unavailable": "Bald verfügbar",
@@ -346,7 +473,7 @@
     "confirmCta": "Wechsel bestätigen",
     "cancelCta": "Abbrechen",
     "confirmUpgradeTitle": "Auf {plan} upgraden?",
-    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Du zahlst jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute und bereits genutzte Exposés des bisherigen Tarifs zählen nicht mit.",
+    "confirmUpgradeBody": "Der neue Tarif startet heute mit vollem Kontingent. Du zahlst jetzt den vollen Preis des neuen Tarifs, ein neuer Abrechnungszeitraum beginnt heute und bereits genutzte Lebensläufe des bisherigen Tarifs zählen nicht mit.",
     "confirmSwitchTitle": "Zu {plan} wechseln?",
     "confirmSwitchBody": "Dein aktueller Tarif und sein Kontingent bleiben bis zum Ende des laufenden Zeitraums ({date}) bestehen. Danach gilt der neue Tarif. Es gibt keine Gutschrift und keine Zusatzkosten.",
     "planScheduled": "Erledigt. Der neue Tarif startet am {date}.",
@@ -355,7 +482,7 @@
     "scheduled": "Startet am {date}",
     "cancelSubscription": "Abo kündigen",
     "confirmCancelTitle": "Abo kündigen?",
-    "confirmCancelBody": "Du kannst deinen Tarif und deine übrigen Exposés bis zum {date} weiter nutzen. Danach endet das Abo und es wird nichts mehr abgebucht. Für den laufenden Zeitraum gibt es keine Erstattung.",
+    "confirmCancelBody": "Du kannst deinen Tarif und deine übrigen Lebensläufe bis zum {date} weiter nutzen. Danach endet das Abo und es wird nichts mehr abgebucht. Für den laufenden Zeitraum gibt es keine Erstattung.",
     "confirmCancelCta": "Abo kündigen",
     "keepIt": "Behalten",
     "cancelNotice": "Dein Abo endet am {date}. Bis dahin kannst du deinen Tarif nutzen.",
@@ -387,810 +514,125 @@
       "copied": "Link kopiert.",
       "signups": "Registrierungen",
       "customers": "Zahlende Kunden",
-      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenloses Exposé} other {# kostenlose Exposés}}.",
-      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenloses Exposé} other {# kostenlose Exposés}}.",
-      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzliches kostenloses Exposé} other {# zusätzliche kostenlose Exposés}}.",
+      "rewardInviter": "Für jede Person, die sich über Ihren Link registriert und ihre E-Mail-Adresse bestätigt, erhalten Sie {n, plural, one {# kostenlosen Lebenslauf} other {# kostenlose Lebensläufe}}.",
+      "rewardInviterPaid": "Für jede Person, die sich über Ihren Link registriert und zahlender Kunde wird, erhalten Sie {n, plural, one {# kostenlosen Lebenslauf} other {# kostenlose Lebensläufe}}.",
+      "rewardInvitee": "Die neue Person erhält ebenfalls {n, plural, one {# zusätzlichen kostenlosen Lebenslauf} other {# zusätzliche kostenlose Lebensläufe}}.",
       "rewardCap": "Bisher belohnt: {done} von {cap} Registrierungen."
     },
     "title": "Profil",
-    "subtitle": "Diese Angaben werden automatisch in jedes neue Exposé übernommen.",
-    "brokerData": "Maklerdaten",
+    "subtitle": "Ihre Rechnungsangaben und Einstellungen.",
+    "brokerData": "Rechnungsangaben",
     "company": "Firma",
     "name": "Name",
-    "phone": "Telefon",
-    "emailPublic": "E-Mail für Interessenten",
-    "website": "Webseite",
     "address": "Anschrift",
-    "imprint": "Impressum",
-    "imprintHint": "Erscheint auf der Seite mit den rechtlichen Hinweisen im Exposé.",
-    "branding": "Marke",
-    "brandColor": "Brand Color",
-    "brandColorHint": "Daraus kann im Design-Schritt eine passende Palette erzeugt werden.",
-    "logo": "Logo",
-    "photo": "Foto",
-    "logoAlt": "Ihr Logo",
-    "photoAlt": "Ihr Foto",
-    "replace": "Ersetzen",
-    "upload": "Hochladen",
-    "imageHint": "PNG, JPG oder SVG",
-    "uploaded": "Datei hochgeladen.",
-    "houseStyle": "Hausstil",
-    "layout": "Layout",
-    "fonts": "Schrift",
-    "clearHouseStyle": "Hausstil entfernen",
-    "clearHouseStyleTitle": "Hausstil entfernen?",
-    "clearHouseStyleText": "Neue Exposés starten dann wieder mit dem Standardstil. Bestehende Exposés bleiben unverändert.",
-    "houseStyleCleared": "Hausstil entfernt.",
-    "noHouseStyle": "Noch kein Hausstil gespeichert. Sie können ihn im Wizard (Schritt Design) speichern.",
     "preferences": "Einstellungen",
     "uiLanguage": "Oberflächensprache",
     "region": "Region",
-    "regionHint": "Bestimmt Pflichtangaben und Hinweise im Exposé.",
+    "regionHint": "Wird für Ihre Rechnungen verwendet.",
     "save": "Speichern",
     "saved": "Profil gespeichert.",
     "cancel": "Abbrechen",
     "exportData": "Ihre Daten",
-    "exportDataText": "Laden Sie eine Kopie aller Daten herunter, die wir zu Ihrem Konto speichern: Konto- und Profilangaben, Exposés mit ihren Daten und Texten, Bestellungen, Rechnungen und Support-Nachrichten, als JSON-Datei. Hochgeladene Dateien sind aufgelistet, aber nicht enthalten; Sie können sie beim Support anfordern.",
+    "exportDataText": "Laden Sie eine Kopie aller Daten herunter, die wir zu Ihrem Konto speichern: Konto- und Profilangaben, Lebensläufe mit ihren Inhalten, Bestellungen, Rechnungen und Support-Nachrichten, als JSON-Datei. Hochgeladene Dateien sind aufgelistet, aber nicht enthalten; Sie können sie beim Support anfordern.",
     "exportDataButton": "Meine Daten herunterladen",
     "dangerZone": "Konto löschen",
     "deleteAccount": "Konto löschen",
     "deleteAccountTitle": "Konto wirklich löschen?",
-    "deleteAccountText": "Ihr Konto samt aller Exposés und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
-  },
-  "wizard": {
-    "stepsLabel": "Schritte des Exposé-Assistenten",
-    "stepOf": "Schritt {n} von {total}",
-    "stepMissing": "Pflichtangaben fehlen",
-    "stepDone": "vollständig",
-    "steps": {
-      "1": "Eckdaten",
-      "2": "Lage",
-      "3": "Bilder",
-      "4": "Texte",
-      "5": "Layout",
-      "6": "Prüfen & Kaufen"
-    },
-    "intro": {
-      "1": "Laden Sie eine PDF mit den Objektdaten hoch oder tragen Sie die Daten selbst ein. Erkannte Felder sind markiert.",
-      "2": "Prüfen Sie die Adresse und lassen Sie das Umfeld analysieren. Die Karte erscheint auch im Exposé.",
-      "3": "Fügen Sie Fotos und Grundrisse hinzu, legen Sie die Reihenfolge fest und wählen Sie das Titelbild.",
-      "4": "Wählen Sie die Sprache des Exposés und lassen Sie Objekt- und Lagebeschreibung formulieren.",
-      "5": "Ihr Design steht fest. Öffnen Sie eine Gruppe nur, wenn Sie etwas ändern möchten; jede Änderung erscheint sofort in der Vorschau.",
-      "6": "Blättern Sie durch das fertige Exposé, prüfen Sie die Vollständigkeit und laden Sie es herunter."
-    },
-    "back": "Zurück",
-    "next": "Weiter",
-    "close": "Zum Dashboard",
-    "viewTabs": "Ansicht",
-    "tabForm": "Eingabe",
-    "tabPreview": "Vorschau",
-    "element": {
-      "edit": "Elemente bearbeiten",
-      "hint": "Klicken Sie auf einen Text oder ein Element der Seite, um nur dieses zu ändern.",
-      "title": "Element",
-      "close": "Schließen",
-      "size": "Größe",
-      "weight": "Schriftstärke",
-      "align": "Ausrichtung",
-      "case": "Schreibweise",
-      "color": "Textfarbe",
-      "bg": "Hintergrund",
-      "radius": "Eckenradius",
-      "asDesigned": "Wie im Design",
-      "reset": "Dieses Element zurücksetzen",
-      "weights": {
-        "300": "Leicht",
-        "400": "Normal",
-        "500": "Mittel",
-        "700": "Fett"
-      },
-      "aligns": {
-        "left": "Links",
-        "center": "Zentriert",
-        "right": "Rechts"
-      },
-      "cases": {
-        "none": "Normal",
-        "upper": "GROSSBUCHSTABEN"
-      },
-      "blocks": {
-        "title": "Überschrift",
-        "eyebrow": "Dachzeile",
-        "lead": "Vorspann",
-        "body": "Text",
-        "quote": "Zitat",
-        "caption": "Bildunterschrift",
-        "price": "Preis",
-        "stats": "Kennzahlen",
-        "facts": "Eckdaten",
-        "extras": "Details",
-        "details": "Details",
-        "features": "Ausstattung",
-        "groups": "Orte in der Nähe",
-        "energy": "Energieausweis",
-        "commission": "Provision",
-        "contact": "Kontaktdaten",
-        "legal": "Rechtliche Hinweise",
-        "imprint": "Impressum"
-      }
-    },
-    "arrange": {
-      "move": "Text verschieben",
-      "reset": "Verschiebungen zurücksetzen",
-      "hint": "Ziehen Sie einen Textblock auf der Seite, um ihn zu verschieben. Die Verschiebungen werden mit dem Design gespeichert."
-    },
-    "livePreview": "Live-Vorschau",
-    "previewWatermarked": "Vorschau mit Wasserzeichen",
-    "previewClean": "Vorschau ohne Wasserzeichen",
-    "toDashboard": "Zum Dashboard",
-    "new": {
-      "creating": "Neuer Entwurf wird angelegt …",
-      "stage": "Schritt {n} von {total}",
-      "paletteTitle": "Ihre Farben",
-      "paletteText": "Wählen Sie die Farben Ihres Exposés. Ihre eigenen Farben stehen an erster Stelle; jede Palette lässt sich Farbe für Farbe anpassen. Die Designs im nächsten Schritt verwenden genau diese Farben.",
-      "paletteOwn": "Ihre Farben",
-      "paletteAdjust": "Farben anpassen",
-      "paletteContinue": "Designs in diesen Farben zeigen",
-      "paletteBack": "Farben ändern",
-      "layoutTitle": "Wählen Sie Ihr Design",
-      "layoutText": "Sechs Designs in Ihren Farben, jedes mit eigenem Titelblatt und Seitenaufbau. Noch nicht das Richtige? Lassen Sie sich neue Vorschläge zeigen. Die Auswahl gilt für das gesamte Exposé.",
-      "moreDesigns": "Neue Vorschläge",
-      "useDesign": "Dieses Design verwenden",
-      "pickFirst": "Wählen Sie ein Design, um fortzufahren.",
-      "pickContinue": "Weiter",
-      "failed": "Der Entwurf konnte nicht angelegt werden.",
-      "retry": "Erneut versuchen"
-    },
-    "save": {
-      "saved": "Gespeichert",
-      "dirty": "Änderungen …",
-      "saving": "Speichert …",
-      "error": "Speichern fehlgeschlagen",
-      "locked": "Gesperrt"
-    },
-    "locked": {
-      "text": "Dieses Exposé wurde heruntergeladen und ist gesperrt. Sie können es ansehen, erneut herunterladen oder als neuen Entwurf duplizieren.",
-      "duplicate": "Duplizieren"
-    },
-    "source": {
-      "web": "Web",
-      "webHint": "Aus Ihrem Inserat übernommen. Bitte prüfen.",
-      "pdf": "PDF",
-      "ai": "KI",
-      "pdfHint": "Aus Ihrer PDF erkannt. Bitte prüfen.",
-      "aiHint": "Von der KI erzeugt. Bitte prüfen.",
-      "missing": "Pflichtangabe fehlt"
-    },
-    "fields": {
-      "currency": "Währung",
-      "area_unit": "Flächeneinheit",
-      "choose": "Auswählen",
-      "title": "Titel des Exposés",
-      "property_type": "Objektart",
-      "marketing_type": "Vermarktungsart",
-      "price": "Preis",
-      "area_living": "Wohnfläche",
-      "area_plot": "Grundstücksfläche",
-      "rooms": "Zimmer",
-      "bedrooms": "Schlafzimmer",
-      "bathrooms": "Badezimmer",
-      "floor": "Etage",
-      "year_built": "Baujahr",
-      "condition": "Zustand",
-      "heating": "Heizungsart",
-      "available_from": "Verfügbar ab",
-      "additional_costs": "Nebenkosten",
-      "service_charge": "Hausgeld",
-      "commission": "Provision (Käuferprovision)",
-      "street": "Straße",
-      "number": "Hausnummer",
-      "zip": "PLZ",
-      "city": "Ort",
-      "country": "Land",
-      "energy_certificate_type": "Art des Energieausweises",
-      "energy_value": "Energiekennwert",
-      "energy_carrier": "Wesentlicher Energieträger",
-      "energy_class": "Energieeffizienzklasse",
-      "address": "Adresse",
-      "energy": "Energieausweis"
-    },
-    "data": {
-      "urlTitle": "Aus bestehendem Inserat übernehmen",
-      "urlText": "Fügen Sie den Link zu Ihrem Inserat ein. Wir übernehmen Eckdaten und Fotos.",
-      "url": {
-        "label": "Link zum Inserat",
-        "placeholder": "https://www.beispiel-portal.de/expose/123",
-        "submit": "Importieren",
-        "reading": "Inserat wird gelesen …",
-        "images": "Fotos mit übernehmen",
-        "hint": "Nur für eigene Inserate: Sie benötigen die Rechte an Texten und Fotos. Manche Portale (z. B. ImmoScout24) sperren den automatischen Abruf; nutzen Sie dann den PDF-Import.",
-        "done": "Das Inserat wurde übernommen. Bitte prüfen Sie die markierten Werte."
-      },
-      "pdfTitle": "Objektdaten aus PDF",
-      "pdfText": "Wir lesen die Eckdaten automatisch aus. Alternativ füllen Sie das Formular direkt aus.",
-      "pdf": {
-        "label": "PDF hierher ziehen oder auswählen",
-        "uploading": "Wird hochgeladen …",
-        "reading": "Daten werden ausgelesen …",
-        "hint": "Exposé-Daten, Exporte aus Ihrer Maklersoftware. Bilder aus der PDF werden als Fotos übernommen.",
-        "done": "Die Daten wurden ausgelesen.",
-        "found": "{n} Felder aus der PDF übernommen. Bitte prüfen Sie die markierten Werte."
-      },
-      "basics": "Grunddaten",
-      "sizes": "Flächen und Räume",
-      "conditionTitle": "Zustand und Verfügbarkeit",
-      "addressTitle": "Adresse",
-      "energyTitle": "Energieausweis",
-      "costsTitle": "Provision und Kosten",
-      "moreTitle": "Ausstattung und weitere Angaben",
-      "features": "Ausstattung",
-      "removeFeature": "{name} entfernen",
-      "addFeaturePlaceholder": "Weitere Ausstattung",
-      "addFeature": "Hinzufügen",
-      "extra": "Weitere Angaben",
-      "removeExtra": "{name} entfernen",
-      "extraLabel": "Bezeichnung",
-      "extraValue": "Wert",
-      "addExtra": "Hinzufügen"
-    },
-    "location": {
-      "addressTitle": "Adresse",
-      "addressText": "Die Adresse aus Schritt 1. Änderungen gelten für das ganze Exposé.",
-      "hideAddress": "Genaue Adresse im Exposé nicht anzeigen",
-      "hideAddressHint": "Die Adresse wird nur für die Analyse verwendet. Im Exposé erscheint nur der Ort und ein ungefährer Bereich auf der Karte.",
-      "analysisTitle": "Umfeld-Analyse",
-      "analysisText": "Wir suchen Einkauf, Verkehr, Sport, Bildung, Gesundheit, Gastronomie und Natur in der Umgebung.",
-      "analyze": "Lage analysieren",
-      "reanalyze": "Erneut analysieren",
-      "analyzing": "Analysiere …",
-      "remaining": "{left} von {max} Analysen übrig",
-      "needAddress": "Bitte tragen Sie zuerst mindestens Ort oder Straße ein.",
-      "limitReached": "Sie haben alle Analysen dieses Exposés genutzt. Das Ergebnis bleibt gespeichert.",
-      "done": "Die Lage wurde analysiert.",
-      "resultTitle": "Ergebnis",
-      "removePlace": "{name} entfernen",
-      "addedByHand": "manuell ergänzt",
-      "addTitle": "Ort ergänzen",
-      "addCategory": "Kategorie",
-      "addName": "Name",
-      "addNamePlaceholder": "z. B. Bäckerei an der Ecke",
-      "addDistance": "Entfernung",
-      "addUnit": "Einheit",
-      "addButton": "Ort hinzufügen",
-      "editHint": "Entfernen Sie Orte, die nicht passen, oder ergänzen Sie Orte, die die Analyse nicht gefunden hat. Ihre Änderungen bleiben bei einer erneuten Analyse erhalten.",
-      "nothingFound": "In der Umgebung wurden keine Einrichtungen gefunden.",
-      "mapLabel": "Karte mit Objekt und Einrichtungen",
-      "mapCredit": "Kartendaten © Google",
-      "mapConsentButton": "Google-Karte laden",
-      "mapConsentText": "Die interaktive Karte kommt von Google. Beim Laden wird Ihre IP-Adresse an Google übertragen. Im PDF ist die Karte immer enthalten.",
-      "mapConsentRevoke": "Google-Karte in diesem Browser wieder deaktivieren",
-      "approx": "Ungefähre Lage"
-    },
-    "images": {
-      "photosTitle": "Objektfotos",
-      "photosText": "Das erste Foto oder das mit Stern markierte ist das Titelbild.",
-      "plansTitle": "Grundrisse",
-      "plansText": "Grundrisse werden im Exposé als solche gekennzeichnet.",
-      "uploadPhotos": "Fotos hierher ziehen oder auswählen",
-      "uploadPlans": "Grundrisse hierher ziehen oder auswählen",
-      "hint": "JPG oder PNG",
-      "noPhotos": "Noch keine Fotos. Ohne Titelbild bleibt das Titelblatt leer.",
-      "cover": "Titel",
-      "moveBack": "Nach vorn",
-      "moveForward": "Nach hinten",
-      "setCover": "Als Titelbild festlegen",
-      "delete": "Löschen"
-    },
-    "texts": {
-      "languageTitle": "Sprache des Exposés",
-      "languageText": "Gilt für die generierten Texte und alle festen Texte im Exposé. Sie kann von der Oberflächensprache abweichen.",
-      "language": "Exposé-Sprache",
-      "objectTitle": "Objektbeschreibung",
-      "locationTitle": "Lagebeschreibung",
-      "object": {
-        "label": "Objektbeschreibung",
-        "placeholder": "Noch kein Text. Lassen Sie ihn generieren oder schreiben Sie selbst."
-      },
-      "location": {
-        "label": "Lagebeschreibung",
-        "placeholder": "Noch kein Text. Führen Sie zuerst die Lage-Analyse durch."
-      },
-      "generate": "Text generieren",
-      "regenerate": "Neu generieren",
-      "generated": "Der Text wurde erstellt.",
-      "drop": "Legen Sie hier eine .txt- oder .md-Datei ab, um ihren Text zu übernehmen.",
-      "dropBad": "Hier können nur Textdateien (.txt, .md) abgelegt werden.",
-      "editHint": "Sie können jeden Satz anpassen.",
-      "contactTitle": "Text der Kontaktseite",
-      "contactLabel": "Satz über Ihren Kontaktdaten",
-      "contactReset": "Standardsatz verwenden",
-      "contactHint": "Wird auf der letzten Seite angezeigt. Leer lassen für den Standardsatz. Bis zu {max} Zeichen.",
-      "needLocation": "Für die Lagebeschreibung brauchen wir zuerst die Lage-Analyse (Schritt 2).",
-      "overwriteTitle": "Eigenen Text überschreiben?",
-      "overwriteText": "Sie haben diesen Text bearbeitet. Wenn Sie neu generieren, geht Ihre Fassung verloren.",
-      "overwrite": "Überschreiben",
-      "cancel": "Abbrechen"
-    },
-    "design": {
-      "arrange": {
-        "title": "Seitenreihenfolge",
-        "text": "Blenden Sie optionale Seiten aus, sortieren Sie Seiten und die Blöcke einer Seite um oder lassen Sie eine Seite automatisch neu anordnen. Farben, Schrift und Gestaltung des Dokuments bleiben erhalten. Das Titelblatt bleibt vorn, der Kontakt hinten.",
-        "up": "Nach oben",
-        "down": "Nach unten",
-        "hide": "Seite ausblenden",
-        "show": "Seite einblenden",
-        "hiddenTag": "ausgeblendet",
-        "auto": "Diese Seite automatisch neu anordnen",
-        "resetLayout": "Zurück zum Layout des Dokuments",
-        "layout": "Seitenlayout",
-        "layoutDefault": "Wie das Dokument",
-        "blocks": {
-          "photo": "Foto",
-          "price": "Preis",
-          "stats": "Kennzahlen",
-          "facts": "Eckdaten",
-          "lead": "Einleitung",
-          "body": "Text",
-          "features": "Ausstattung",
-          "details": "Details",
-          "map": "Karte",
-          "groups": "Orte in der Nähe",
-          "energy": "Energieausweis",
-          "commission": "Provision",
-          "legal": "Rechtliche Hinweise",
-          "imprint": "Impressum"
-        },
-        "resetOrder": "Ursprüngliche Reihenfolge",
-        "kinds": {
-          "cover": "Titelblatt",
-          "facts": "Eckdaten",
-          "description": "Beschreibung",
-          "features": "Ausstattung",
-          "gallery": "Galerie",
-          "floorplan": "Grundriss",
-          "location": "Lage",
-          "legal": "Rechtliche Hinweise",
-          "contact": "Kontakt",
-          "statement": "Leitsatz",
-          "photo": "Foto",
-          "opener": "Kapitelauftakt"
-        }
-      },
-      "tweaks": {
-        "title": "Farben und Schriften",
-        "text": "Passen Sie das generierte Design an. Kontrast und Schriftkombination werden automatisch geprüft, damit die Broschüre lesbar bleibt.",
-        "colors": {
-          "accent": "Akzent",
-          "ink": "Text",
-          "paper": "Hintergrund",
-          "panel": "Flächentönung",
-          "dark": "Dunkle Fläche"
-        },
-        "heading": "Schrift für Überschriften",
-        "body": "Schrift für Fließtext",
-        "bodyHint": "Angezeigt werden nur Schriften, die zur Überschrift passen.",
-        "reset": "Zurück zum generierten Design",
-        "groups": {
-          "colors": "Farben",
-          "type": "Schrift",
-          "frame": "Seitenlayout",
-          "families": "Seitenfamilien",
-          "cover": "Titelblatt"
-        },
-        "fields": {
-          "type_scale": "Überschriftengröße",
-          "type_body": "Textgröße (pt)",
-          "type_leading": "Zeilenabstand",
-          "type_tracking": "Buchstabenabstand",
-          "type_weight": "Schriftstärke Überschriften",
-          "type_case": "Großbuchstaben",
-          "type_italic": "Überschriften kursiv",
-          "frame_margin": "Rand (mm)",
-          "frame_radius": "Eckenradius (mm)",
-          "frame_device_size": "Größe des Elements",
-          "frame_title": "Stil der Seitentitel",
-          "frame_head": "Kopfzeile",
-          "frame_foot": "Fußzeile",
-          "frame_device": "Wiederkehrendes Element",
-          "frame_device_tone": "Farbe des Elements",
-          "frame_density": "Abstände",
-          "frame_image": "Fotos",
-          "frame_background": "Seitenhintergrund",
-          "pages_compose": "Seitenfamilie",
-          "pages_rhythm": "Rhythmus",
-          "pages_facts": "Eckdaten",
-          "pages_features": "Ausstattung",
-          "pages_gallery": "Galerie",
-          "cover_mark": "Logo / Firmenname auf dem Titelblatt zeigen",
-          "cover_variant": "Titelblatt-Layout",
-          "cover_tone": "Farbe des Titelblatts",
-          "cover_align": "Ausrichtung"
-        },
-        "values": {
-          "type_case": {
-            "none": "Normal",
-            "upper": "Großbuchstaben"
-          },
-          "frame_title": {
-            "plain": "Schlicht",
-            "rule": "Linie",
-            "tag": "Etikett",
-            "number": "Nummer",
-            "bar": "Balken"
-          },
-          "frame_head": {
-            "none": "Keine",
-            "minimal": "Text",
-            "rule": "Mit Linie"
-          },
-          "frame_foot": {
-            "none": "Keine",
-            "number": "Seitenzahl",
-            "rule": "Mit Linie"
-          },
-          "frame_device": {
-            "none": "Keines",
-            "bar": "Balken oben",
-            "edge": "Streifen links",
-            "corner": "Ecke",
-            "frame": "Rahmen",
-            "dots": "Punkte"
-          },
-          "frame_device_tone": {
-            "accent": "Akzent",
-            "dark": "Dunkel",
-            "panel": "Zart"
-          },
-          "frame_density": {
-            "airy": "Luftig",
-            "regular": "Normal",
-            "tight": "Kompakt"
-          },
-          "frame_image": {
-            "flush": "Randlos",
-            "inset": "Eingerückt"
-          },
-          "frame_background": {
-            "paper": "Papier",
-            "panel": "Getönt"
-          },
-          "pages_compose": {
-            "hero": "Fotoband",
-            "split": "Fotospalte",
-            "statement": "Typografisch",
-            "overlay": "Foto mit Flächen"
-          },
-          "pages_rhythm": {
-            "dense": "Dicht",
-            "paced": "Aufgelockert",
-            "editorial": "Redaktionell"
-          },
-          "pages_facts": {
-            "list": "Liste",
-            "cards": "Karten",
-            "columns": "Spalten"
-          },
-          "pages_features": {
-            "list": "Liste",
-            "chips": "Chips",
-            "columns": "Spalten"
-          },
-          "pages_gallery": {
-            "grid": "Raster",
-            "mosaic": "Mosaik",
-            "strip": "Streifen"
-          },
-          "cover_variant": {
-            "bleed": "Ganzes Foto",
-            "split": "Geteilt",
-            "band": "Fotoband",
-            "frame": "Gerahmt",
-            "type": "Typografisch"
-          },
-          "cover_tone": {
-            "dark": "Dunkel",
-            "paper": "Papier",
-            "accent": "Akzent",
-            "panel": "Zart"
-          },
-          "cover_align": {
-            "left": "Links",
-            "center": "Zentriert"
-          }
-        }
-      },
-      "groups": {
-        "colors": { "title": "Farben", "hint": "Die fünf Farben des Exposés" },
-        "type": { "title": "Schriften", "hint": "Schriftarten, Größen und Abstände" },
-        "frame": { "title": "Allgemeines Layout", "hint": "Ränder, Ecken, Kopf- und Fußzeile" },
-        "families": { "title": "Seiteninhalt", "hint": "Anordnung von Fotos, Eckdaten, Ausstattung und Galerie" },
-        "cover": { "title": "Titelblatt", "hint": "Aufbau und Farbe der ersten Seite" },
-        "order": { "title": "Seitenreihenfolge", "hint": "Seiten und ihre Blöcke umsortieren oder ausblenden" },
-        "branding": { "title": "Logo und Kontakt", "hint": "Ihre Logos und die Kontaktdaten im Exposé" },
-        "house": { "title": "Hausstil", "hint": "Neue Exposés mit diesem Aussehen beginnen" }
-      },
-      "designFonts": "Schrift: {heading} + {body}",
-      "layoutTitle": "Layout-Stil",
-      "layoutText": "Passend zu Ihrem Objekt schlagen wir einen Stil vor. Sie können jederzeit wechseln.",
-      "suggested": "Empfohlen",
-      "suggestionNote": "Für dieses Objekt empfehlen wir „{style}“.",
-      "applySuggestion": "Übernehmen",
-      "layouts": {
-        "minimal": { "name": "Minimalistisch", "text": "Viel Weißraum, klare Linien, ruhige Typografie." },
-        "elegant": { "name": "Elegant", "text": "Serifen-Überschriften, zentrierte Titelseite, feine Details." },
-        "luxury": { "name": "Hochwertig", "text": "Dunkle Flächen, Vollbild-Titelfoto, goldene Akzente." },
-        "modern": { "name": "Modern", "text": "Farbblöcke, kräftige Typografie, auffälliger Preis." }
-      },
-      "colorsTitle": "Farben",
-      "colors": {
-        "mode": "Art der Farbwahl",
-        "preset": "Fertige Palette",
-        "brand": "Aus Brand Color",
-        "custom": "Einzeln festlegen",
-        "brandColor": "Brand Color",
-        "brandHint": "Aus Ihrer Farbe erzeugen wir automatisch eine passende Palette.",
-        "presets": {
-          "graphite": "Graphit",
-          "forest": "Wald",
-          "navy": "Marine",
-          "bordeaux": "Bordeaux",
-          "stone": "Stein",
-          "azure": "Azur"
-        },
-        "keys": {
-          "primary": "Hauptfarbe",
-          "secondary": "Zweitfarbe",
-          "accent": "Akzent",
-          "background": "Hintergrund",
-          "text": "Text"
-        }
-      },
-      "fontsTitle": "Schrift",
-      "fontsText": "Ausgewählte, seriöse Schriftkombinationen aus Überschrift und Fließtext.",
-      "fonts": {
-        "label": "Schriftkombination",
-        "sampleHeading": "Helle Altbauwohnung",
-        "sampleBody": "Ä Ö Ü ß ñ ¿ ¡ – Die Wohnung liegt zentral und ruhig."
-      },
-      "brandingTitle": "Branding und Kontakt",
-      "branding": {
-        "logo": "Logo",
-        "logoHint": "Erscheint auf dem Titelblatt und der Kontaktseite. Es stammt aus Ihrem Profil.",
-        "footerLogo": "Logo für die Fußzeile (optional)",
-        "footerLogoHint": "Nur für dieses Exposé: erscheint in der Fußzeile jeder Innenseite. Ohne eigenes Logo wird dort ebenfalls Ihr Profil-Logo verwendet.",
-        "footerLogoRemove": "Fußzeilen-Logo entfernen",
-        "profileHint": "Änderungen gelten auch für Ihr Profil und alle neuen Exposés.",
-        "toProfile": "Zum Profil"
-      },
-      "houseStyleTitle": "Hausstil",
-      "houseStyleText": "Speichern Sie Layout, Farben und Schrift. Neue Exposés starten dann mit diesem Stil.",
-      "saveHouseStyle": "Als Hausstil speichern",
-      "houseStyleSaved": "Hausstil gespeichert."
-    },
-    "review": {
-      "previewTitle": "Ihr Exposé",
-      "previewText": "Alle Seiten in der Vorschau. Bis zur Zahlung trägt die Vorschau ein Wasserzeichen; danach nicht mehr.",
-      "previewTextPaid": "Alle Seiten in der Vorschau, ohne Wasserzeichen.",
-      "complete": {
-        "title": "Vollständigkeit",
-        "allGood": "Alle Pflichtangaben sind vorhanden.",
-        "missing": "Pflichtangabe fehlt: {field}.",
-        "goToStep": "Zu Schritt {n}",
-        "hints": {
-          "cover": "Es ist noch kein Foto hinterlegt.",
-          "location": "Die Lage wurde noch nicht analysiert.",
-          "objectText": "Die Objektbeschreibung fehlt noch.",
-          "locationText": "Die Lagebeschreibung fehlt noch."
-        }
-      },
-      "buy": {
-        "title": "Exposé kaufen",
-        "net": "netto",
-        "vat": "zzgl. {vat} % MwSt. ({gross} brutto)",
-        "quotaTitle": "Abo-Kontingent nutzen",
-        "quotaText": "Es werden 1 von {left} verbleibenden Exposés (von {total}) verbraucht.",
-        "useQuota": "Kontingent nutzen",
-        "pay": "Jetzt bezahlen",
-        "blocked": "Bitte ergänzen Sie zuerst die fehlenden Pflichtangaben.",
-        "watermarkNote": "Nach der Zahlung verschwindet das Wasserzeichen: in der Vorschau und im PDF.",
-        "lockWarningTitle": "Danach nicht mehr bearbeitbar",
-        "lockWarningText": "Mit dem ersten Download ist das Exposé abgeschlossen. Danach können Sie es nicht mehr ändern. Prüfen Sie jetzt alle Seiten.",
-        "paid": "Bezahlt. Sie können das Exposé jetzt herunterladen.",
-        "paidToast": "Zahlung erfolgreich.",
-        "cancelledToast": "Die Zahlung wurde abgebrochen.",
-        "quotaUsed": "Ein Exposé aus Ihrem Kontingent wurde verbraucht.",
-        "freeTitle": "Ihr erstes Exposé ist kostenlos",
-        "freeText": "Dieses Exposé schenken wir Ihnen. Danach kostet jedes Exposé 30 € netto, oder Sie wählen ein Abo.",
-        "useFree": "Kostenloses Exposé einlösen",
-        "freeUsed": "Kostenloses Exposé eingelöst. Sie können es jetzt herunterladen.",
-        "lockedTitle": "Gesperrt",
-        "lockedText": "Dieses Exposé wurde heruntergeladen und kann nicht mehr bearbeitet werden. Sie können es beliebig oft erneut herunterladen.",
-        "duplicate": "Als neuen Entwurf duplizieren",
-        "duplicated": "Kopie als neuer Entwurf angelegt.",
-        "duplicateHint": "Das Duplikat zählt als neues Exposé (neuer Kauf bzw. Kontingent)."
-      }
-    }
+    "deleteAccountText": "Ihr Konto samt aller Lebensläufe und Dateien wird endgültig gelöscht. Bei einem laufenden Abo müssen Sie dieses zuerst kündigen."
   },
   "landing": {
     "hero": {
-      "eyebrow": "Für Immobilienmakler",
-      "title": "Aus Ihren Eckdaten wird in 10 Minuten ein Immobilien-Exposé, das verkauft.",
-      "subtitle": "Immobilien-Exposé erstellen ohne Layout-Arbeit: Laden Sie einfach Ihre PDF mit den Objektdaten hoch. %brand% liest alles aus, analysiert die Lage, schreibt die Texte und gestaltet ein hochwertiges Exposé in Ihrem Branding. Sie sehen jeden Schritt live.",
-      "ctaPrimary": "Jetzt Exposé erstellen",
+      "eyebrow": "Für Ihre Bewerbung",
+      "title": "Von ein paar Notizen zum Lebenslauf, den Sie gern verschicken – in Minuten.",
+      "subtitle": "Beschreiben Sie Ihren Werdegang oder laden Sie Ihren alten Lebenslauf hoch. %brand% macht daraus klare, konkrete Formulierungen und ein sauberes Design, das Sie bearbeiten und als PDF herunterladen.",
+      "ctaPrimary": "Lebenslauf erstellen",
       "ctaSecondary": "Beispiele ansehen",
       "ctaSecondaryShort": "Beispiele",
-      "micro1": "Erstes Exposé inkl. PDF kostenlos",
+      "micro1": "Erster Lebenslauf kostenlos",
       "micro2": "Keine Kreditkarte nötig",
       "micro3": "Sie zahlen erst, wenn Ihnen das Ergebnis gefällt",
-      "stageLabel": "Aus einer Daten-PDF wird ein gestaltetes Exposé",
-      "pdfName": "Objektdaten.pdf",
-      "pdfStatus": "Wird ausgelesen …",
+      "stageLabel": "Aus ein paar Notizen wird ein fertiger Lebenslauf",
+      "pdfName": "ihr-lebenslauf.pdf",
+      "pdfStatus": "Beispiel-Lebenslauf",
       "live": "Live-Vorschau"
-    },
-    "problem": {
-      "eyebrow": "Kennen Sie das?",
-      "title": "Ein gutes Exposé kostet Sie Stunden, die Sie lieber mit Kunden verbringen würden.",
-      "p1": {
-        "title": "Stunden in Word und InDesign",
-        "text": "Texte formulieren, Bilder einpassen, Layout zurechtschieben. Pro Objekt geht schnell viel Zeit verloren."
-      },
-      "p2": {
-        "title": "Teure Agenturen, lange Wartezeiten",
-        "text": "Ein professionell gestaltetes Exposé von der Agentur kostet Geld und braucht Zeit. Bis dahin ist das Objekt nicht online."
-      },
-      "p3": {
-        "title": "Exposés, die aussehen wie alle anderen",
-        "text": "Standard-Vorlagen aus der Maklersoftware machen Ihr Objekt austauschbar und Ihre Marke unsichtbar."
-      },
-      "bridge": "Dabei ist das Exposé oft der erste Eindruck, den ein Käufer von Ihnen und Ihrem Objekt bekommt."
-    },
-    "beforeAfter": {
-      "title": "Von der Datenliste zum Verkaufsdokument.",
-      "before": "Vorher",
-      "after": "Nachher",
-      "slider": "Regler zwischen Vorher und Nachher",
-      "sheetTitle": "Objektdaten",
-      "caption": "Dieselben Daten. Ein fertiges Exposé.",
-      "rows": {
-        "r1": { "k": "Objekt", "v": "3-Zimmer-Wohnung" },
-        "r2": { "k": "Fläche", "v": "94,5 m²" },
-        "r3": { "k": "Preis", "v": "489.000 €" },
-        "r4": { "k": "Baujahr", "v": "1998" },
-        "r5": { "k": "Etage", "v": "3. OG" },
-        "r6": { "k": "Energieklasse", "v": "C" }
-      }
     },
     "how": {
       "eyebrow": "So funktioniert's",
       "title": "Drei Schritte. Kein Design-Wissen nötig.",
       "s1": {
-        "title": "PDF hochladen",
-        "text": "Laden Sie Ihre Objektdaten hoch. Wir lesen Preis, Fläche, Zimmer, Energieausweis und alles Weitere automatisch aus. Fehlendes ergänzen Sie mit wenigen Klicks."
+        "title": "Beschreiben Sie Ihren Werdegang",
+        "text": "Schreiben Sie ein paar Zeilen zu Ihren Stationen und Ihrer Ausbildung oder laden Sie Ihren alten Lebenslauf hoch. Wir machen daraus einen vollständigen Lebenslauf – jeder Abschnitt für Sie vorformuliert."
       },
       "s2": {
-        "title": "Anpassen & live ansehen",
-        "text": "Bilder hinzufügen, Stil wählen, Farben und Logo festlegen. Die Lage wird automatisch analysiert, die Texte schreibt die KI. Jede Änderung sehen Sie sofort in der Vorschau."
+        "title": "Bearbeiten und live ansehen",
+        "text": "Ändern Sie jede Zeile, lassen Sie einen Abschnitt aus Ihren Notizen neu formulieren und wählen Sie ein Design. Jede Änderung sehen Sie sofort in der Vorschau."
       },
       "s3": {
         "title": "Herunterladen",
-        "text": "Gefällt Ihnen das Ergebnis? Dann laden Sie Ihr Exposé als druckfertige PDF herunter."
+        "text": "Zufrieden? Laden Sie Ihren Lebenslauf als A4-PDF herunter – fertig für Ihre Bewerbung."
       },
-      "cta": "Jetzt Exposé erstellen",
-      "micro": "Der erste Entwurf ist kostenlos."
-    },
-    "features": {
-      "eyebrow": "Funktionen",
-      "title": "Alles, was ein starkes Exposé braucht. Automatisch.",
-      "read": {
-        "title": "Automatisches Auslesen",
-        "headline": "Schluss mit Abtippen.",
-        "text": "Unsere KI liest Ihre PDF und füllt alle Felder vor. Pflichtangaben, die fehlen, werden markiert, damit nichts vergessen wird."
-      },
-      "location": {
-        "title": "Lageanalyse mit Karte",
-        "headline": "Die Lage verkauft. Wir zeigen sie.",
-        "text": "Geben Sie die Adresse ein. Wir finden Supermärkte, Schulen, Bahnhöfe, Ärzte, Fitnessstudios und Parks in der Umgebung und zeigen sie auf einer übersichtlichen Karte im Exposé. Auf Wunsch ohne genaue Adresse."
-      },
-      "texts": {
-        "title": "Texte",
-        "headline": "Objektbeschreibung auf Knopfdruck.",
-        "text": "Die KI schreibt eine ansprechende Objekt- und Lagebeschreibung auf Basis Ihrer Daten. Sie können jeden Satz anpassen oder neu generieren lassen."
-      },
-      "brand": {
-        "title": "Branding",
-        "headline": "Jedes Exposé unverwechselbar Ihres.",
-        "text": "Logo, Markenfarbe und Schrift einmal festlegen, und alle künftigen Exposés sehen einheitlich aus. Wählen Sie aus Stilen wie Minimalistisch, Elegant oder Hochwertig. Wir schlagen Ihnen den passenden Stil zu Ihrem Objekt vor."
-      },
-      "live": {
-        "title": "Live-Vorschau",
-        "headline": "Sie sehen, was Sie bekommen.",
-        "text": "Jede Eingabe erscheint sofort in der Vorschau. Keine Überraschungen beim Download."
-      },
-      "law": {
-        "title": "Pflichtangaben",
-        "headline": "Pflichtangaben inklusive.",
-        "text": "Energieausweis-Angaben und Provisionshinweise je nach Region sind fest eingebaut. Das Tool erinnert Sie, wenn etwas fehlt."
-      },
-      "demo": {
-        "pdf": "Objektdaten.pdf",
-        "missing": "Fehlt",
-        "open": "Offen",
-        "ok": "Ok",
-        "f1": { "k": "Preis", "v": "489.000 €" },
-        "f2": { "k": "Fläche", "v": "94,5 m²" },
-        "f3": { "k": "Zimmer", "v": "3" },
-        "f4": { "k": "Energieklasse", "v": "–" },
-        "l1": { "k": "U-Bahn", "v": "450 m" },
-        "l2": { "k": "Supermarkt", "v": "220 m" },
-        "l3": { "k": "Grundschule", "v": "640 m" },
-        "l4": { "k": "Stadtpark", "v": "700 m" },
-        "sampleText": "Diese helle 3-Zimmer-Wohnung überzeugt durch ihren durchdachten Grundriss und große Fensterflächen, die viel Tageslicht in die Räume bringen.",
-        "c1": "Energieausweis-Angaben",
-        "c2": "Provisionshinweis",
-        "c3": "Energieeffizienzklasse"
-      }
+      "cta": "Lebenslauf erstellen",
+      "micro": "Der erste Lebenslauf ist kostenlos."
     },
     "styles": {
-      "eyebrow": "Stile",
-      "title": "Finden Sie Ihren Stil.",
-      "lead": "Jedes Exposé bekommt sein eigenes Design für das ganze Dokument. Diese sechs Richtungen zeigen die Bandbreite; Ihres wird für Ihre Immobilie zusammengestellt.",
-      "sampleNote": "Musterobjekt mit Beispieldaten.",
+      "eyebrow": "Designs",
+      "title": "Wählen Sie ein Design, das zu Ihnen passt.",
+      "lead": "Sieben klare Designs, jeweils in der Farbe Ihrer Wahl, mit einem Klick auf Ihren Lebenslauf angewendet. Jederzeit änderbar – Ihre Inhalte bleiben erhalten.",
+      "sampleNote": "Beispiel-Lebenslauf mit erfundenen Daten.",
       "cta": "Mit diesem Design starten"
-    },
-    "compare": {
-      "title": "Was kostet Sie ein Exposé heute?",
-      "criterion": "Kriterium",
-      "diy": "Selbst gemacht",
-      "agency": "Agentur / Grafiker",
-      "rows": {
-        "time": { "label": "Zeitaufwand", "diy": "Hoch", "agency": "Mit Wartezeit", "us": "Wenige Minuten" },
-        "cost": { "label": "Kosten", "diy": "Ihre Arbeitszeit", "agency": "Je nach Auftrag", "us": "Ab 30 € netto" },
-        "design": { "label": "Professionelles Design", "diy": "Je nach Talent", "agency": "Ja", "us": "Ja" },
-        "location": { "label": "Lageanalyse mit Karte", "diy": "Manuell", "agency": "Meist extra", "us": "Inklusive" },
-        "texts": { "label": "Texte", "diy": "Selbst schreiben", "agency": "Teilweise", "us": "KI-generiert, editierbar" },
-        "brand": { "label": "Ihr Branding", "diy": "Aufwendig", "agency": "Ja", "us": "Hausstil speichern" },
-        "changes": { "label": "Änderungen", "diy": "Jederzeit, aber mühsam", "agency": "Kostenpflichtig", "us": "Bis zum Download beliebig oft" }
-      }
     },
     "faq": {
       "title": "Häufige Fragen",
       "items": {
-        "pay": { "q": "Muss ich vorher bezahlen?", "a": "Nein. Ihr erstes Exposé ist inklusive PDF-Download kostenlos. Danach erstellen Sie jedes Exposé kostenlos und sehen es vollständig in der Vorschau. Bezahlt wird erst beim Download." },
-        "pdf": { "q": "Welche PDFs kann ich hochladen?", "a": "Jede PDF mit Objektdaten, zum Beispiel Exporte aus Ihrer Maklersoftware. Sie können die Daten auch direkt eintippen." },
-        "wrong": { "q": "Was, wenn Daten falsch erkannt werden?", "a": "Alle Felder sind editierbar. Automatisch erkannte Werte sind markiert, damit Sie sie schnell prüfen können." },
-        "edit": { "q": "Kann ich das Exposé nach dem Kauf noch ändern?", "a": "Bis zum Download können Sie Ihr Exposé beliebig oft ändern und im Browser mit Wasserzeichen ansehen. Nach dem ersten Download ist es abgeschlossen und nicht mehr änderbar. Über „Duplizieren“ legen Sie eine Kopie als neuen Entwurf an." },
-        "address": { "q": "Muss die genaue Adresse im Exposé stehen?", "a": "Nein. Die Adresse wird für die Lageanalyse genutzt. Im Exposé können Sie sie ausblenden und nur Ort bzw. Stadtteil anzeigen." },
-        "legal": { "q": "Sind die Pflichtangaben enthalten?", "a": "Ja. Energieausweis-Angaben und Provisionsangaben sind je nach Region fester Bestandteil. Das Tool markiert fehlende Pflichtangaben." },
-        "storage": { "q": "Wie lange werden meine Exposés gespeichert?", "a": "Abonnenten: dauerhaft. Endet das Abo, werden Exposés und Dateien einen Monat später gelöscht, vorher erinnern wir Sie per E-Mail. Einzelkäufer: Nach 6 Monaten ohne Anmeldung erinnern wir Sie per E-Mail, einen Monat später wird das Konto gelöscht, sofern Sie sich nicht anmelden." },
+        "pay": { "q": "Muss ich im Voraus bezahlen?", "a": "Nein. Ihr erster Lebenslauf ist kostenlos, inklusive PDF-Download. Danach erstellen Sie jeden Lebenslauf kostenlos und zahlen erst beim Download." },
+        "pdf": { "q": "Kann ich mit meinem alten Lebenslauf starten?", "a": "Ja. Laden Sie Ihren alten Lebenslauf als PDF hoch oder fügen Sie den Text ein – wir übernehmen Ihre Stationen, Ihre Ausbildung und Ihre Kenntnisse. Sie können Ihren Werdegang auch einfach in wenigen Zeilen beschreiben." },
+        "wrong": { "q": "Wie viel kann ich bearbeiten?", "a": "Alles. Die KI schreibt einen ersten Entwurf jedes Abschnitts; Sie können jede Zeile ändern, einen Abschnitt aus eigenen Notizen neu formulieren lassen oder alles selbst schreiben. Sie ist darauf ausgelegt, nur Ihre Angaben zu verwenden – lesen Sie das Ergebnis trotzdem, bevor Sie es verschicken." },
+        "edit": { "q": "Kann ich den Lebenslauf nach dem Download noch ändern?", "a": "Bis zum Download können Sie ihn beliebig oft ändern. Nach dem Download ist der Lebenslauf final; über „Duplizieren“ starten Sie eine neue Version, zum Beispiel für eine weitere Bewerbung." },
+        "storage": { "q": "Wie lange werden meine Lebensläufe gespeichert?", "a": "Abonnenten: dauerhaft. Endet das Abo, werden Lebensläufe und Dateien einen Monat später gelöscht. Einzelne Lebensläufe bleiben erhalten, solange Ihr Konto aktiv ist." },
         "cancel": { "q": "Kann ich mein Abo kündigen?", "a": "Ja, jederzeit. Die Kündigung verwalten Sie in Ihrem Konto." },
-        "invoice": { "q": "Gibt es eine Rechnung?", "a": "Ja, jede Zahlung erzeugt automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto." }
+        "invoice": { "q": "Erhalte ich eine Rechnung?", "a": "Ja, zu jeder Zahlung wird automatisch eine Rechnung mit ausgewiesener MwSt. in Ihrem Konto erstellt." }
       }
     },
     "final": {
-      "title": "Ihr nächstes Objekt verdient ein besseres Exposé.",
+      "title": "Ihre nächste Bewerbung verdient einen besseren Lebenslauf.",
       "subtitle": "Starten Sie jetzt kostenlos. In wenigen Minuten sehen Sie das Ergebnis.",
-      "cta": "Jetzt Exposé erstellen",
-      "micro": "Keine Kreditkarte nötig · Erstes Exposé inkl. PDF kostenlos"
+      "cta": "Lebenslauf erstellen",
+      "micro": "Keine Kreditkarte nötig · Erster Lebenslauf kostenlos"
     }
   },
-  "showcase": {
-    "gallery": { "name": "Galerie", "text": "Stiller Luxus: viel Weißraum, feine Typografie und Fotografie im Mittelpunkt. Mit ganzseitigen Bildseiten getaktet." },
-    "slate": { "name": "Schiefer", "text": "Klar und souverän: deutliche Spalten, kräftige Linien und schmale Schrift. Für Gewerbe- und Anlageobjekte." },
-    "editorial": { "name": "Editorial", "text": "Magazin-Anmutung: Zitate, große Ziffern und asymmetrisches Bildspiel mit bewusstem Rhythmus." },
-    "heritage": { "name": "Heritage", "text": "Für Anwesen und Altbauten: Display-Serifen, feine Rahmen und wohldosierter Schmuck." },
-    "nocturne": { "name": "Nocturne", "text": "Dunkle Seiten, ein warmer Akzent und große Fotografie. Filmisch, mit Kapitelseiten." },
-    "graphic": { "name": "Grafisch", "text": "Kräftig und direkt: große Versalien, dicke Linien, versetzte Bilder und ein gesetztes Titelblatt." }
-  },
   "examples": {
-    "title": "Beispiel-Exposés",
-    "lead": "Sechs Designrichtungen, eine Vorlage. Jede Seite wird live aus den Daten gerendert, genau wie im fertigen PDF, und Ihr Exposé bekommt ein eigens zusammengestelltes Design.",
-    "sampleNote": "Alle Beispiele zeigen ein Musterobjekt mit erfundenen Beispieldaten.",
-    "cta": "Mit diesem Design starten"
+    "designs": {
+      "classic": {
+        "text": "Zentrierter Kopf und Serifen-Überschriften. Eine sichere Wahl für Banken, Recht, den öffentlichen Dienst und die Wissenschaft."
+      },
+      "modern": {
+        "text": "Linksbündig mit Farbakzent. Passt gut zu Tech, Marketing und Start-ups."
+      },
+      "sidebar": {
+        "text": "Kontakt, Kenntnisse und Sprachen in einer dunklen Seitenspalte – die Hauptspalte gehört ganz der Erfahrung."
+      },
+      "mono": {
+        "text": "Schwarz und Weiß, sonst nichts. Druckt sauber auf jedem Drucker."
+      },
+      "banner": {
+        "text": "Name und Kontaktdaten in einem farbigen Band über die ganze Breite. Selbstbewusst und im Stapel leicht wiederzufinden."
+      },
+      "split": {
+        "text": "Erfahrung links, Kontakt, Kenntnisse und Sprachen in einer zart getönten Spalte rechts. Ruhig und aufgeräumt."
+      },
+      "compact": {
+        "text": "Kleinere Schrift und Abschnittstitel am Rand. Bringt einen langen Werdegang auf eine Seite."
+      }
+    },
+    "title": "Beispiel-Lebensläufe",
+    "lead": "Sieben Designs, ein Lebenslauf. Jede Seite wird live aus den Daten erzeugt – genau wie in Ihrem fertigen PDF. Im Editor können Sie außerdem die Farbe jedes Designs ändern.",
+    "sampleNote": "Alle Beispiele zeigen eine erfundene Person mit erfundenen Daten.",
+    "cta": "Lebenslauf erstellen"
   },
   "support": {
     "title": "Support",
     "subtitle": "Fragen, Probleme oder Feedback? Schreiben Sie uns. Wir antworten per E-Mail.",
-    "metaDescription": "Kontakt zum Support von %brand%: Fragen zu Exposés, Abrechnung und Technik.",
+    "metaDescription": "Kontakt zum %brand%-Support: Fragen zu Ihrem Lebenslauf, zur Abrechnung und zu technischen Problemen.",
     "name": "Name",
     "email": "E-Mail",
     "topic": "Thema",
@@ -1212,9 +654,8 @@
   },
   "footer": {
     "support": "Support & Kontakt",
-    "tagline": "Professionelle Immobilien-Exposés in Minuten.",
+    "tagline": "Ein Lebenslauf, den Sie gern verschicken – in Minuten.",
     "product": "Produkt",
-    "features": "Funktionen",
     "legal": "Rechtliches",
     "vatNote": "Alle Preise netto, zzgl. {vat} % MwSt."
   },

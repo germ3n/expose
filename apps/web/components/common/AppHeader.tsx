@@ -28,7 +28,7 @@ const LINKS = [
   { href: "/billing", key: "billing" },
 ] as const;
 
-/** Header of the signed-in area: navigation, "create exposé" CTA, language and account menu. */
+/** Header of the signed-in area: navigation, "create CV" CTA, language and account menu. */
 export function AppHeader() {
   const t = useTranslations("nav");
   const me = useMe();
@@ -65,7 +65,7 @@ export function AppHeader() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <LinkButton href="/wizard/new" size="default" className="hidden sm:inline-flex">
+          <LinkButton href="/cv/new" size="default" className="hidden sm:inline-flex">
             {t("createExpose")}
           </LinkButton>
           <LocaleSwitcher />
@@ -88,7 +88,7 @@ export function AppHeader() {
                   {t(l.key)}
                 </DropdownMenuItem>
               ))}
-              <DropdownMenuItem onClick={() => router.push("/wizard/new")} className="sm:hidden">
+              <DropdownMenuItem onClick={() => router.push("/cv/new")} className="sm:hidden">
                 {t("createExpose")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={logout}>

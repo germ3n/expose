@@ -15,18 +15,10 @@ from tests.conftest import (
 )
 
 
-def test_unpaid_preview_always_has_watermark(client, user):
+def test_render_data_needs_a_valid_render_token(client, user):
     e = create_expose(client, DE_FULL)
-    for url in (f"/api/exposes/{e['id']}/preview", f"/api/exposes/{e['id']}/preview?watermark=false",
-                f"/api/exposes/{e['id']}/preview?watermark=0&token=x"):
-        r = client.get(url)
-        assert r.status_code == 200 and r.json()["watermark"] is True
-    # only payment removes it
-    complete_checkout(client, client.post(f"/api/exposes/{e['id']}/checkout").json()["url"])
-    assert client.get(f"/api/exposes/{e['id']}/preview").json()["watermark"] is False
-    # the unwatermarked render data is not reachable without a valid render token
-    assert client.get(f"/api/exposes/{e['id']}/render-data?token=bogus").status_code == 404
-    assert client.get(f"/api/exposes/{e['id']}/render-data").status_code == 422
+    assert client.get(f"/api/exposes/{e['id']}/cv/render-data?token=bogus").status_code == 404
+    assert client.get(f"/api/exposes/{e['id']}/cv/render-data").status_code == 422
 
 
 def test_download_requires_payment(client, user):
@@ -36,15 +28,16 @@ def test_download_requires_payment(client, user):
     assert r.status_code == 402 and r.json()["error"]["code"] == "payment_required"
     assert client.get(f"/api/exposes/{eid}/download").status_code == 409  # not downloaded yet
     assert client.get(f"/api/exposes/{eid}").json()["status"] == "draft"
-    # forging a "paid" state through the API is impossible: PATCH has no status field
-    assert client.patch(f"/api/exposes/{eid}", json={"status": "purchased"}).status_code == 422
+    # forging a "paid" state through the API is impossible: the content endpoint takes no status
+    assert client.put(f"/api/exposes/{eid}/cv", json={"status": "purchased"}).status_code == 422
+    assert client.get(f"/api/exposes/{eid}").json()["status"] == "draft"
 
 
 def test_checkout_incomplete_expose_is_rejected(client, user):
     e = create_expose(client, {"title": "only a title"})
     r = client.post(f"/api/exposes/{e['id']}/checkout")
     assert r.status_code == 422 and r.json()["error"]["code"] == "missing_required_fields"
-    assert "price" in r.json()["error"]["fields"]
+    assert "full_name" in r.json()["error"]["fields"]
 
 
 def test_checkout_uses_net_price_and_tax_params(client, user, monkeypatch):

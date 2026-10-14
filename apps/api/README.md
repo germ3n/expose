@@ -1,7 +1,10 @@
-# exposé-ai.app API
+# draftcv.app API
 
 FastAPI + SQLAlchemy 2 + Alembic, MySQL 8. Contract: `/API.md`, architecture: `/tech.md`.
-Without any API keys everything runs on fakes (OpenAI, Google Maps, Stripe, Google login, PDF rendering, mail to log).
+Without any API keys everything runs on fakes (AI, Stripe, Google login, PDF rendering, mail to log).
+
+The product is a CV generator. A CV is one row of the `exposes` table (the name is from the product's first
+version, a property-brochure generator); its content is `app/cv.py`, stored in the row's `data` column.
 
 ## Run locally
 
@@ -25,27 +28,21 @@ Plans have no quota/price yet (TBD): `uv run python -m app.cli set-plan starter 
 
 | Variable | Effect |
 |---|---|
-| `OPENAI_API_KEY`, `OPENAI_MODEL_EXTRACT`, `OPENAI_MODEL_TEXT` | structured PDF extraction + text generation |
-| `SHORT_TEXT_MODEL` | model for the short texts (location text, contact line); empty = the text model |
-| `DESIGN_MODEL` | model for brochure design generation with either provider; empty = the text model |
-| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL_EXTRACT`, `ANTHROPIC_MODEL_TEXT` | same, with Claude (default model `claude-opus-5-5`; `claude-sonnet-5-5` / `claude-haiku-5-5` are cheaper) |
+| `OPENAI_API_KEY`, `OPENAI_MODEL_TEXT` | writes CVs (structured output: `CvDraft` in `app/cv.py`) |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL_TEXT` | same, with Claude (default model `claude-opus-5-5`; `claude-sonnet-5-5` / `claude-haiku-5-5` are cheaper) |
 | `AI_PROVIDER=openai\|anthropic` | pick the provider; empty = whichever key is set, OpenAI first if both |
-| `GOOGLE_MAPS_API_KEY` | Geocoding + Places (New) Nearby Search |
 | `GOOGLE_CLIENT_ID/SECRET` | Google OIDC (callback: `{API_PUBLIC_URL}/api/auth/google/callback`) |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Checkout, portal, webhooks (also set plan `stripe_price_id_*` in table `plans`) |
 | `PDF_RENDERER=playwright\|remote` | `playwright`: Chromium renders `WEB_INTERNAL_URL/render/{id}?token=` (`uv sync --extra render && uv run playwright install chromium`); `remote`: calls the worker's `/internal/render` (`WORKER_URL`) |
 | `STORAGE_BACKEND=gcs`, `GCS_BUCKET` | Cloud Storage (`uv sync --extra gcp`; credentials via ADC) |
 | `MAIL_BACKEND=smtp`, `SMTP_*` | real mail; default prints mails to the log |
-| `TASK_QUEUE=thread\|inline\|cloud_tasks` | `cloud_tasks` needs `GCP_PROJECT`, `GCP_LOCATION`, `CLOUD_TASKS_QUEUE`, `WORKER_URL`, `TASKS_SERVICE_ACCOUNT` |
-| `SERVICE_ROLE=api\|worker\|all` | `worker`/`all` mount `/internal/*` (job runner, PDF render); production API runs as `api` |
-| `APP_NAME` | brand name in mails, invoices and the API docs (default `exposé-ai.app`); the web app uses `NEXT_PUBLIC_APP_NAME` / `lib/site-config.ts` |
+| `SERVICE_ROLE=api\|worker\|all` | `worker`/`all` mount `/internal/*` (PDF render); production API runs as `api` |
+| `APP_NAME` | brand name in mails, invoices and the API docs (default `draftcv.app`); the web app uses `NEXT_PUBLIC_APP_NAME` / `lib/site-config.ts` |
 | `REQUIRE_EMAIL_VERIFICATION` | default on: the API answers 403 `email_not_verified` for unconfirmed accounts (all routes except me, logout, verify/resend, delete account, support). Dev: the link is printed in the log |
 | `SUPPORT_EMAIL` | mailbox that receives the support form (default `support@APP_DOMAIN`); messages are also stored in `support_messages` |
 | `SIGNUP_MAX_PER_IP`, `SIGNUP_WINDOW_HOURS` | new accounts per client address in a rolling window (default 5 in 12 h, 0 = off); needs a correct `TRUSTED_PROXY_HOPS` |
-| `AI_JOBS_MAX_CONCURRENT`, `AI_JOBS_PER_HOUR`, `AI_JOBS_PER_DAY` | per account, across all exposés: jobs that call the AI model (texts, PDF extraction, listing import). Default 3 at once, 6 per minute, 30 per hour, 120 per day (rolling; `AI_JOBS_PER_MINUTE`); 0 = off. Over the limit: 429 `ai_rate_limited` |
-| `EXPOSES_PER_HOUR`, `EXPOSES_PER_DAY` | new exposés per account, duplicates included (default 20 / 60, 0 = off). Over the limit: 429 `expose_rate_limited` |
-| `TEXT_PHOTOS_MAX` | photos sent with the description prompt (default 8, 0 = facts only) |
-| `URL_IMPORTS_MAX_PER_EXPOSE`, `URL_IMPORT_MAX_IMAGES` | limits of the listing-URL import (default 5 imports, 12 photos) |
+| `AI_JOBS_PER_MINUTE`, `AI_JOBS_PER_HOUR`, `AI_JOBS_PER_DAY` | per account, across all CVs: calls of the AI model (write a CV, read an uploaded one, rewrite a section). Default 6 per minute, 30 per hour, 120 per day; 0 = off. Over the limit: 429 `ai_rate_limited` |
+| `EXPOSES_PER_HOUR`, `EXPOSES_PER_DAY` | new CVs per account, duplicates included (default 20 / 60, 0 = off). Over the limit: 429 `expose_rate_limited` |
 | `TRUSTED_PROXY_HOPS` | X-Forwarded-For entries (from the right) added by our load balancer; 2 behind the Google LB. Used for rate limiting |
 
 ## Tests, schema, jobs
@@ -61,5 +58,4 @@ uv run alembic revision --autogenerate -m "..."
 ## Layout
 
 `app/routers` (HTTP) -> `app/services` (logic) -> `app/repositories` (queries); `app/integrations` (one interface plus
-real and fake implementation each, chosen in `registry.py`); `prompts/` (versioned prompt templates);
-`regions/*.json` (per-country rules, `todo_legal_review` marks placeholders).
+real and fake implementation each, chosen in `registry.py`); `prompts/` (versioned prompt templates).

@@ -6,7 +6,7 @@ type Json = Record<string, unknown>;
 
 const site = () => siteConfig.domain.replace(/\/$/, "");
 
-/** Other spellings people search for: the domain, and the brand without accents ("exposé-ai.app" -> "expose-ai.app"). */
+/** Other spellings people search for: the domain, and the brand without accents. */
 function altNames(): string[] {
   const plain = siteConfig.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return [...new Set([plain, new URL(site()).host])].filter((n) => n !== siteConfig.name);

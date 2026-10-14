@@ -16,8 +16,8 @@ class Settings(BaseSettings):
     db_pool_size: int = 5
 
     # --- domain / URLs -------------------------------------------------
-    app_name: str = "exposé-ai.app"  # brand name in mails, invoices and the API docs (web: NEXT_PUBLIC_APP_NAME)
-    app_domain: str = "expose-ai.app"
+    app_name: str = "draftcv.app"  # brand name in mails, invoices and the API docs (web: NEXT_PUBLIC_APP_NAME)
+    app_domain: str = "draftcv.app"
     app_base_url: str = "http://localhost:3000"  # public URL of the web app (redirects, mail links)
     api_public_url: str = "http://localhost:8000"  # public URL of this API (OAuth callback)
     web_internal_url: str = "http://localhost:3000"  # used by the PDF renderer to open /render/{id}
@@ -44,36 +44,22 @@ class Settings(BaseSettings):
     render_token_ttl_seconds: int = 300
 
     # --- OpenAI ----------------------------------------------------------------
-    # Which provider serves extraction + texts: "openai", "anthropic", or empty = whichever API key is set (OpenAI first).
+    # Which provider writes the CVs: "openai", "anthropic", or empty = whichever API key is set (OpenAI first).
     ai_provider: str = ""
     openai_api_key: str = ""
-    openai_model_extract: str = "cheapest-extract-model-placeholder"
     openai_model_text: str = "cheapest-text-model-placeholder"
-    text_generation_max_per_expose: int = 10
-    # New exposés per account (created or duplicated), fixed windows. 0 = no limit.
+    # New CVs per account (created or duplicated), fixed windows. 0 = no limit.
     exposes_per_hour: int = 20
     exposes_per_day: int = 60
-    # Per account, across all its exposés: jobs that call the AI model (texts, PDF extraction, listing import).
+    # Per account, across all its CVs: calls of the AI model (write a CV, read an uploaded one, rewrite a section).
     # 0 switches a limit off.
-    ai_jobs_max_concurrent: int = 3  # the wizard has three text buttons; more at once is not a person clicking
     ai_jobs_per_minute: int = 6
     ai_jobs_per_hour: int = 30
     ai_jobs_per_day: int = 120
-    text_photos_max: int = 8  # photos sent along with the description prompt (0 = facts only)
-    url_imports_max_per_expose: int = 5
-    url_import_max_images: int = 12
-    pdf_import_max_images: int = 20  # pictures taken over from an uploaded source PDF (0 = none)
     anthropic_api_key: str = ""
-    anthropic_model_extract: str = "claude-opus-5-5"
     anthropic_model_text: str = "claude-opus-5-5"
-    # Model for brochure design generation (whichever provider is active). Empty = the provider's text model.
-    design_model: str = ""
-    # Model for the short texts (location text, contact line). Empty = the text model, which keeps writing the
-    # property description. A cheaper model (e.g. claude-haiku-5-5) fits here: facts in, a few sentences out.
-    short_text_model: str = ""
 
     # --- Google ---------------------------------------------------------------
-    google_maps_api_key: str = ""
     google_client_id: str = ""
     google_client_secret: str = ""
     # Sign in with Apple: Services ID (client id), team id, and a "Sign in with Apple" key (id + .p8 contents; line
@@ -92,8 +78,6 @@ class Settings(BaseSettings):
     stripe_webhook_secret: str = "whsec_dev_fake"
     stripe_price_id_expose: str = ""  # optional; otherwise an inline price of expose_price_cents is used
     expose_price_cents: int = 3000  # net
-    design_options_per_hour: int = 60  # per exposé: "show me new suggestions" clicks
-    design_generations_per_hour: int = 20  # per exposé; each call may use the AI model
     free_exposes_per_user: int = 1  # lifetime allowance; used only when no plan quota is available
     # Referral rewards: free exposés for the account that shared the link and for the new account. 0 = no reward.
     referral_free_exposes_inviter: int = 0
@@ -105,7 +89,7 @@ class Settings(BaseSettings):
     referral_max_rewarded_signups: int = 10
     stripe_require_tos: bool = False
     # Redirect targets after Stripe Checkout / Portal (relative to APP_BASE_URL)
-    checkout_expose_return_path: str = "/{locale}/wizard/{expose_id}?step=6"
+    checkout_expose_return_path: str = "/{locale}/cv/{expose_id}"
     checkout_billing_return_path: str = "/{locale}/account/billing"
 
     # --- storage / mail / pdf / queue --------------------------------------------
@@ -132,26 +116,20 @@ class Settings(BaseSettings):
     friendly_captcha_sitekey: str = ""
     friendly_captcha_eu: bool = False
     telegram_show_email: bool = False  # False: messages carry only the account id, never an address
-    task_queue: str = "thread"  # thread | inline | cloud_tasks
     # End-to-end tests against this deployment (app/e2e.py). Empty = off, which it must be once real customers
     # sign up; it also switches itself off when STRIPE_SECRET_KEY is a live key.
     e2e_test_token: str = ""
     e2e_email_domain: str = "e2e.example.com"  # only accounts on this domain can be touched by the test endpoints
 
     # --- GCP (prod) ----------------------------------------------------------------
-    # api: public API only; worker: also serves /internal/* (jobs, PDF rendering); all: dev default
+    # api: public API only; worker: also serves /internal/* (PDF rendering); all: dev default
     service_role: str = "all"
     gcp_project: str = ""
-    gcp_location: str = ""  # Cloud Tasks region
-    cloud_tasks_queue: str = "jobs"
-    worker_url: str = ""  # base URL of the worker Cloud Run service (task target, remote PDF renderer)
-    tasks_service_account: str = ""  # SA whose OIDC token Cloud Tasks attaches (needs run.invoker on the worker)
+    worker_url: str = ""  # base URL of the worker Cloud Run service (remote PDF renderer)
     max_upload_mb: int = 20
     max_image_mb: int = 15
-    max_photos_per_expose: int = 60
 
     # --- business rules (tech.md) -------------------------------------------------
-    max_location_analyses: int = 2
     grace_days: int = 30
     support_retention_days: int = 365  # support messages are deleted after this
     # invoices and orders of deleted accounts are deleted after the statutory retention period

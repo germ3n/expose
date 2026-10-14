@@ -117,7 +117,7 @@ class ExposeFile(Base):
     __tablename__ = "expose_files"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     expose_id: Mapped[str] = mapped_column(ForeignKey("exposes.id", ondelete="CASCADE"), index=True)
-    kind: Mapped[str] = mapped_column(String(16))  # source_pdf | photo | floorplan | render | footer_logo
+    kind: Mapped[str] = mapped_column(String(16))  # source_pdf | photo | floorplan | render | footer_logo | cv_photo
     storage_key: Mapped[str] = mapped_column(String(512))
     content_type: Mapped[str] = mapped_column(String(64))
     original_name: Mapped[str | None] = mapped_column(String(255))

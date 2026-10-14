@@ -1,9 +1,9 @@
 # Right of withdrawal
 
-> DRAFT, 12 October 2026. Translation of `../de/withdrawal.md`; the German version is binding. Items in [square brackets] must be filled in.
+> DRAFT, 14 October 2026. Translation of `../de/withdrawal.md`; the German version is binding. Items in [square brackets] must be filled in.
 > The text follows the statutory model instructions (Annex 1 to Art. 246a § 1 (2) EGBGB) in the version for services and digital content.
 
-The right of withdrawal exists only for consumers. A consumer is any natural person who enters into a transaction for purposes that are predominantly outside their trade, business or profession (§ 13 BGB). Anyone who uses [SERVICE NAME] for their work as an estate agent or for another business has no statutory right of withdrawal.
+The right of withdrawal exists only for consumers. A consumer is any natural person who enters into a transaction for purposes that are predominantly outside their trade, business or profession (§ 13 BGB). Anyone who uses [SERVICE NAME] for their trade, business or profession has no statutory right of withdrawal.
 
 ## Right of withdrawal
 
@@ -23,13 +23,13 @@ If you requested that the services begin during the withdrawal period, you shall
 
 ## Early expiry of the right of withdrawal
 
-**Single brochure (digital content).** The right of withdrawal expires once we have begun performing the contract after you
+**Single CV (digital content).** The right of withdrawal expires once we have begun performing the contract after you
 
 1. expressly consented to us beginning performance before the end of the withdrawal period,
 2. acknowledged that by giving this consent you lose your right of withdrawal when performance begins, and
 3. received from us a confirmation of the contract on a durable medium (e.g. by e-mail)
 
-(§ 356 (5) BGB). Performance begins when the brochure is unlocked without a watermark.
+(§ 356 (5) BGB). Performance begins when the CV is unlocked for download.
 
 **Subscription (digital service).** The right of withdrawal expires once we have fully performed the service, provided we began performance only after you gave your express consent and at the same time acknowledged that you lose your right of withdrawal once we have fully performed the contract (§ 356 (4) BGB).
 

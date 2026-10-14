@@ -1,5 +1,5 @@
-"""Download: entitlement check (paid or plan quota), lock, PDF generation. The clean PDF never leaves
-this module without payment/quota; previews of unpaid exposés are watermarked and never produce a PDF."""
+"""Download: entitlement check (paid, plan allowance or free CV), lock, PDF generation. The PDF never leaves this
+module without one of them."""
 import uuid
 
 from sqlalchemy.orm import Session
@@ -9,36 +9,13 @@ from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.models import Expose, ExposeFile, User
 from app.repositories import exposes as repo
-from app.schemas import HtmlExportOut, PreviewOut, RenderOut
 from app.security import make_render_token
-from app.services import billing, regions
-from app.services import exposes as expose_service
-
-
-def preview(db: Session, user: User, e: Expose) -> PreviewOut:
-    """hide_address applied. Watermarked until the exposé is paid for; no request flag can switch it off."""
-    return PreviewOut(
-        expose=expose_service.to_out(db, e, public=True),
-        watermark=not is_paid(e),
-        brand=expose_service.brand_out(db, user.id),
-    )
-
-
-def is_paid(e: Expose) -> bool:
-    return e.status in ("purchased", "downloaded")
-
-
-def render_data(db: Session, e: Expose, token: str) -> RenderOut:
-    suffix = f"?token={token}"
-    return RenderOut(
-        expose=expose_service.to_out(db, e, public=True, url_suffix=suffix),
-        brand=expose_service.brand_out(db, e.user_id, expose_id=e.id, url_suffix=suffix),
-    )
+from app.services import billing, cv_svc
 
 
 def _render_pdf(db: Session, e: Expose) -> bytes:
     token = make_render_token(e.id)
-    payload = render_data(db, e, token).model_dump(mode="json")
+    payload = cv_svc.render_data(e, token=token, watermark=False)
     pdf = get_integrations().pdf.render(expose_id=e.id, token=token, payload=payload)
     if not pdf.startswith(b"%PDF"):
         raise ApiError(500, "render_failed")
@@ -51,7 +28,7 @@ def _stored_pdf(db: Session, e: Expose) -> ExposeFile | None:
 
 def download(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
     storage = get_integrations().storage
-    filename = f"expose-{e.id[:8]}.pdf"
+    filename = f"cv-{e.id[:8]}.pdf"
     if e.status == "downloaded":
         stored = _stored_pdf(db, e)
         if stored and storage.exists(stored.storage_key):
@@ -69,7 +46,7 @@ def download(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
             via_free = True
         else:
             raise ApiError(402, "payment_required")
-    missing = regions.missing_required(e.data or {}, e.region)
+    missing = cv_svc.missing_required(cv_svc.get_cv(e))
     if missing:
         raise ApiError(422, "missing_required_fields", fields={k: "required" for k in missing})
 
@@ -99,18 +76,10 @@ def _store(db: Session, e: Expose, pdf: bytes) -> None:
         get_integrations().storage.delete(old.storage_key)
         db.delete(old)
     db.add(ExposeFile(expose_id=e.id, kind="render", storage_key=key, content_type="application/pdf",
-                      original_name="expose.pdf", size=len(pdf)))
+                      original_name="cv.pdf", size=len(pdf)))
 
 
 def redownload(db: Session, user: User, e: Expose) -> tuple[bytes, str]:
     if e.status != "downloaded":
         raise ApiError(409, "expose_not_downloaded")
     return download(db, user, e)
-
-
-def html_export(e: Expose) -> HtmlExportOut:
-    """Access for the HTML export. Same entitlement as the PDF (paid, or already downloaded), but it neither consumes
-    quota nor locks the exposé: the clean document only leaves the API once it has been paid for."""
-    if not is_paid(e):
-        raise ApiError(402, "payment_required")
-    return HtmlExportOut(token=make_render_token(e.id), filename=f"expose-{e.id[:8]}.html")

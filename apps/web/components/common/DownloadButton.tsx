@@ -13,7 +13,7 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import { Spinner } from "./Spinner";
 
 /**
- * PDF download. The first download (status "purchased") locks the exposé, so it asks for
+ * PDF download. The first download (status "purchased") makes the CV final, so it asks for
  * confirmation with a clear warning; repeated downloads ("downloaded") start immediately.
  */
 export function DownloadButton({
@@ -27,7 +27,7 @@ export function DownloadButton({
 }: {
   exposeId: string;
   status: ExposeStatus;
-  /** Called after the file was handed to the browser (the wizard reloads its working copy: the brochure is locked now). */
+  /** Called after the file was handed to the browser (the wizard reloads its working copy: the CV is final now). */
   onDownloaded?: () => void | Promise<unknown>;
   title?: string | null;
   variant?: "default" | "outline" | "secondary" | "ghost";
@@ -44,7 +44,7 @@ export function DownloadButton({
     setBusy(true);
     try {
       const blob = status === "downloaded" ? await api.redownload(exposeId) : await api.download(exposeId);
-      const name = `${(title ?? "expose").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "expose"}.pdf`;
+      const name = `${(title ?? "cv").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "cv"}.pdf`;
       saveBlob(blob, name);
       setConfirm(false);
       toast.success(t("started"));

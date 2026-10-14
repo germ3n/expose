@@ -3,9 +3,9 @@ import { PASSWORD, t, uniqueEmail } from "../support/commands";
 describe("accounts", () => {
   beforeEach(() => cy.declineCookies());
 
-  it("signs up, is held back until the e-mail is confirmed, then reaches the wizard", () => {
+  it("signs up, is held back until the e-mail is confirmed, then reaches the CV editor", () => {
     const email = uniqueEmail("signup");
-    cy.visit("/en/register?next=%2Fwizard%2Fnew");
+    cy.visit("/en/register?next=%2Fcv%2Fnew");
     cy.get("#email").type(email);
     cy.get("#password").type(PASSWORD);
     cy.contains("button", t.auth.register.submit).click();
@@ -18,8 +18,8 @@ describe("accounts", () => {
 
     cy.mailLink(email, "verify-email").then((link) => cy.visit(link));
     cy.contains(t.auth.verify.done).should("be.visible");
-    cy.visit("/en/wizard/new");
-    cy.contains("h1", t.wizard.new.paletteTitle).should("be.visible");
+    cy.visit("/en/cv/new");
+    cy.contains("h1", t.cv.start.title).should("be.visible");
   });
 
   it("rejects a short password and a taken address", () => {
@@ -40,7 +40,7 @@ describe("accounts", () => {
   it("signs in and out, and refuses a wrong password", () => {
     cy.signUp().then((account) => {
       cy.clearCookies();
-      cy.visit("/en/login?next=%2Fdashboard");
+      cy.visit("/en/login"); // no ?next: a returning user lands on the dashboard
       cy.get("#email").type(account.email);
       cy.get("#password").type("not-my-password");
       cy.contains("button", t.auth.login.submit).click();
@@ -73,7 +73,7 @@ describe("accounts", () => {
       cy.contains(t.auth.reset.done).should("be.visible");
       cy.location("pathname", { timeout: 10000 }).should("eq", "/en/login");
 
-      cy.visit("/en/login?next=%2Fdashboard");
+      cy.visit("/en/login"); // no ?next: a returning user lands on the dashboard
       cy.get("#email").type(account.email);
       cy.get("#password").type("a-new-password-2");
       cy.contains("button", t.auth.login.submit).click();

@@ -7,12 +7,8 @@ import { localizedMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import type { Locale } from "@/i18n/routing";
 import { Hero } from "@/components/marketing/Hero";
-import { ProblemSection } from "@/components/marketing/ProblemSection";
-import { BeforeAfter } from "@/components/marketing/BeforeAfter";
 import { HowItWorks } from "@/components/marketing/HowItWorks";
-import { FeatureSections } from "@/components/marketing/FeatureSections";
-import { StyleShowcase } from "@/components/marketing/StyleShowcase";
-import { ComparisonTable } from "@/components/marketing/ComparisonTable";
+import { CvThemes } from "@/components/marketing/CvThemes";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import { FaqSection, FAQ_ITEMS } from "@/components/marketing/FaqSection";
 import { FinalCta } from "@/components/marketing/FinalCta";
@@ -41,12 +37,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         ]}
       />
       <Hero />
-      <ProblemSection />
-      <BeforeAfter />
       <HowItWorks />
-      <FeatureSections />
-      <StyleShowcase />
-      <ComparisonTable />
+      <CvThemes />
       <PricingSection />
       <FaqSection />
       <FinalCta />

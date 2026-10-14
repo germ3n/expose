@@ -9,7 +9,7 @@ def test_mock_login_creates_a_facebook_account(client, db):
     r = client.get("/api/auth/facebook/callback?mock=1", follow_redirects=False)
     assert r.status_code == 302 and r.headers["location"].endswith("/de/dashboard")
     me = client.get("/api/auth/me").json()
-    assert me["email"] == "mock.facebook.user@expose-ai.app" and me["has_password"] is False
+    assert me["email"] == "mock.facebook.user@draftcv.app" and me["has_password"] is False
     assert [i.provider for i in db.query(OAuthIdentity)] == ["facebook"]
 
 

@@ -8,42 +8,28 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SelectField, type SelectOption } from "@/components/common/SelectField";
 import { EMPTY_FILTERS, activeFilterCount, type ExposeFilters, type SortKey } from "@/lib/dashboard/filter";
-import { optionLabel, PROPERTY_TYPES } from "@/lib/expose/strings";
-import { useExposeStrings } from "@/lib/use-expose-strings";
-import type { ExposeStatus, MarketingType, RegionCode } from "@/lib/types";
+import type { ExposeStatus } from "@/lib/types";
 
 const ALL = "__all__";
 const SORTS: SortKey[] = ["updated", "newest", "oldest", "title"];
 const STATUSES: ExposeStatus[] = ["draft", "purchased", "downloaded"];
 
-/** Search + filters + sorting above the dashboard list. Options only list values that exist in the user's brochures. */
+/** Search + filters + sorting above the dashboard list. */
 export function DashboardFilters({
   value,
   onChange,
-  cities,
-  regions,
-  propertyTypes,
 }: {
   value: ExposeFilters;
   onChange: (next: ExposeFilters) => void;
-  cities: string[];
-  regions: RegionCode[];
-  propertyTypes: string[];
 }) {
   const t = useTranslations("dashboard.filters");
   const ts = useTranslations("status");
-  const tr = useTranslations("regions");
-  const tx = useExposeStrings();
   const count = activeFilterCount(value);
   const [open, setOpen] = useState(count > 0);
   const set = <K extends keyof ExposeFilters>(key: K, v: ExposeFilters[K]) => onChange({ ...value, [key]: v });
 
   const all = (label: string): SelectOption => ({ value: ALL, label });
   const pick = (v: string) => (v === ALL ? "" : v);
-  const types = PROPERTY_TYPES.filter((p) => propertyTypes.includes(p)).concat(
-    propertyTypes.filter((p) => !(PROPERTY_TYPES as readonly string[]).includes(p)) as never[],
-  );
-
   return (
     <section aria-label={t("title")} className="flex flex-col gap-4 rounded-xl bg-neutral-50 p-4">
       <div className="flex flex-wrap items-end gap-3">
@@ -87,7 +73,7 @@ export function DashboardFilters({
       </div>
 
       {open ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-3">
           <Field id="dash-status" label={t("status")}>
             <SelectField
               id="dash-status"
@@ -96,40 +82,6 @@ export function DashboardFilters({
               options={[all(t("allStatuses")), ...STATUSES.map((s) => ({ value: s, label: ts(s) }))]}
             />
           </Field>
-          <Field id="dash-type" label={t("propertyType")}>
-            <SelectField
-              id="dash-type"
-              value={value.propertyType || ALL}
-              onChange={(v) => set("propertyType", pick(v))}
-              options={[all(t("allTypes")), ...types.map((p) => ({ value: p, label: optionLabel(tx, "propertyTypes", p) }))]}
-            />
-          </Field>
-          <Field id="dash-marketing" label={t("marketing")}>
-            <SelectField
-              id="dash-marketing"
-              value={value.marketing || ALL}
-              onChange={(v) => set("marketing", pick(v) as MarketingType | "")}
-              options={[all(t("allMarketing")), { value: "sale", label: t("sale") }, { value: "rent", label: t("rent") }]}
-            />
-          </Field>
-          <Field id="dash-city" label={t("city")}>
-            <SelectField
-              id="dash-city"
-              value={value.city || ALL}
-              onChange={(v) => set("city", pick(v))}
-              options={[all(t("allCities")), ...cities.map((c) => ({ value: c, label: c }))]}
-            />
-          </Field>
-          {regions.length > 1 ? (
-            <Field id="dash-region" label={t("country")}>
-              <SelectField
-                id="dash-region"
-                value={value.region || ALL}
-                onChange={(v) => set("region", pick(v) as RegionCode | "")}
-                options={[all(t("allCountries")), ...regions.map((r) => ({ value: r, label: tr(r) }))]}
-              />
-            </Field>
-          ) : null}
           <Field id="dash-from" label={t("createdFrom")}>
             <Input id="dash-from" type="date" value={value.createdFrom} max={value.createdTo || undefined} onChange={(e) => set("createdFrom", e.target.value)} />
           </Field>

@@ -107,7 +107,7 @@ def test_csrf_missing_origin_is_refused():
         eid = bare.post("/api/exposes", json={}, headers=ours).json()["id"]
 
         # the session cookie is there, the origin is not
-        for method, path in (("post", "/api/exposes"), ("patch", f"/api/exposes/{eid}"), ("delete", f"/api/exposes/{eid}"),
+        for method, path in (("post", "/api/exposes"), ("put", f"/api/exposes/{eid}/cv"), ("delete", f"/api/exposes/{eid}"),
                              ("post", "/api/auth/logout"), ("delete", "/api/account")):
             assert getattr(bare, method)(path).status_code == 403, path
         for site in ("cross-site", "same-site", "none"):
@@ -115,7 +115,7 @@ def test_csrf_missing_origin_is_refused():
         assert bare.get(f"/api/exposes/{eid}").status_code == 200  # nothing was deleted, reads are unaffected
 
         # accepted proofs: our Origin, or (no Origin) a same-origin fetch
-        assert bare.patch(f"/api/exposes/{eid}", json={"data": {"rooms": 3}}, headers=ours).status_code == 200
+        assert bare.put(f"/api/exposes/{eid}/cv", json={"full_name": "Anna"}, headers=ours).status_code == 200
         assert bare.post("/api/exposes", json={}, headers={"Sec-Fetch-Site": "same-origin"}).status_code == 201
         # Stripe cannot send an Origin: its webhook is exempt and checked by signature instead
         r = bare.post("/api/webhooks/stripe", content=b"{}", headers={"Stripe-Signature": "t=1,v1=bad"})
@@ -128,7 +128,7 @@ def test_google_mock_login_and_open_redirect_guard(client):
     r = client.get("/api/auth/google/callback?mock=1", follow_redirects=False)
     assert r.status_code == 302 and r.headers["location"].endswith("/de/dashboard")
     me = client.get("/api/auth/me").json()
-    assert me["email"] == "mock.google.user@expose-ai.app" and me["has_password"] is False
+    assert me["email"] == "mock.google.user@draftcv.app" and me["has_password"] is False
 
     client.post("/api/auth/logout")
     client.get("/api/auth/google/start?next=//evil.example", follow_redirects=False)
@@ -206,9 +206,9 @@ def test_unconfirmed_account_cannot_reach_someone_elses_or_its_own_data_by_id(cl
     eid = client.post("/api/exposes").json()["id"]
     client.post("/api/auth/logout")
     register(client, email="fresh@example.com", verify=False)
-    for method, path in (("get", f"/api/exposes/{eid}"), ("get", f"/api/exposes/{eid}/preview"),
+    for method, path in (("get", f"/api/exposes/{eid}"), ("get", f"/api/exposes/{eid}/cv"),
                          ("post", f"/api/exposes/{eid}/checkout"), ("post", f"/api/exposes/{eid}/download"),
-                         ("post", f"/api/exposes/{eid}/texts/generate"), ("post", f"/api/exposes/{eid}/import-url")):
+                         ("post", f"/api/exposes/{eid}/cv/generate"), ("post", f"/api/exposes/{eid}/cv/section")):
         assert getattr(client, method)(path).status_code == 403, path  # refused before anything is looked up
 
 
@@ -223,7 +223,7 @@ def test_free_expose_needs_a_confirmed_email(client, monkeypatch):
     assert client.post("/api/exposes").status_code == 403
     confirm_email("anna@example.com")
     e = client.post("/api/exposes").json()
-    assert client.patch(f"/api/exposes/{e['id']}", json={"data": DE_FULL}).status_code == 200
+    assert client.put(f"/api/exposes/{e['id']}/cv", json=DE_FULL).status_code == 200
     assert client.post(f"/api/exposes/{e['id']}/checkout").json()["free"] is True
     get_settings.cache_clear()
 
@@ -243,7 +243,7 @@ def test_every_signed_in_route_requires_a_confirmed_email():
     from fastapi.routing import APIRoute
 
     from app.deps import current_user, verified_user
-    from app.routers import auth, exposes, misc, profile
+    from app.routers import auth, cvs, exposes, misc, profile
 
     allowed = {"/auth/me", "/auth/resend-verification", "/account", "/account/export"}
 
@@ -253,9 +253,9 @@ def test_every_signed_in_route_requires_a_confirmed_email():
             out |= calls(d)
         return out
 
-    routes = [r for m in (auth, exposes, misc, profile) for r in m.router.routes if isinstance(r, APIRoute)]
+    routes = [r for m in (auth, cvs, exposes, misc, profile) for r in m.router.routes if isinstance(r, APIRoute)]
     assert len(routes) > 40  # the walk really sees the API
-    assert sum(verified_user in calls(r.dependant) for r in routes) > 30
+    assert sum(verified_user in calls(r.dependant) for r in routes) > 25
     session_only = sorted(
         r.path for r in routes if current_user in calls(r.dependant) and verified_user not in calls(r.dependant)
     )

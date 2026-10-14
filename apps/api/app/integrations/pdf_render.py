@@ -70,6 +70,8 @@ class FakePdfRenderer(PdfRenderer):
     """Simple A4 document so the download flow works locally without Chromium."""
 
     def render(self, *, expose_id: str, token: str, payload: dict) -> bytes:
+        if "cv" in payload:
+            return _fake_cv_pdf(payload)
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.styles import getSampleStyleSheet
         from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
@@ -103,3 +105,35 @@ class FakePdfRenderer(PdfRenderer):
                 story.append(Paragraph(escape(text), styles["BodyText"]))
         doc.build(story)
         return buf.getvalue()
+
+
+def _fake_cv_pdf(payload: dict) -> bytes:
+    """A plain A4 CV so the download flow works locally without Chromium."""
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+    cv = payload.get("cv", {})
+    styles = getSampleStyleSheet()
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=A4, title=cv.get("full_name") or "CV")
+    story: list = [Paragraph(escape(cv.get("full_name") or "CV"), styles["Title"])]
+    if cv.get("title"):
+        story.append(Paragraph(escape(cv["title"]), styles["Heading3"]))
+    contact = [cv.get(k) for k in ("email", "phone", "location", "website", "linkedin") if cv.get(k)]
+    if contact:
+        story.append(Paragraph(escape(" | ".join(contact)), styles["Normal"]))
+    if cv.get("summary"):
+        story += [Spacer(1, 10), Paragraph(escape(cv["summary"]), styles["BodyText"])]
+    for job in cv.get("experience") or []:
+        head = " - ".join(x for x in (job.get("role"), job.get("company")) if x)
+        dates = " - ".join(x for x in (job.get("start"), job.get("end")) if x)
+        story += [Spacer(1, 10), Paragraph(f"<b>{escape(head)}</b> {escape(dates)}", styles["Normal"])]
+        story += [Paragraph("- " + escape(b), styles["Normal"]) for b in job.get("bullets") or []]
+    for edu in cv.get("education") or []:
+        head = " - ".join(x for x in (edu.get("degree"), edu.get("school")) if x)
+        story += [Spacer(1, 10), Paragraph(f"<b>{escape(head)}</b>", styles["Normal"])]
+    for group in cv.get("skills") or []:
+        story.append(Paragraph(escape(f"{group.get('name') or ''}: {', '.join(group.get('items') or [])}"), styles["Normal"]))
+    doc.build(story)
+    return buf.getvalue()

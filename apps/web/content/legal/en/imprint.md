@@ -1,6 +1,6 @@
 # Legal notice
 
-> DRAFT, 12 October 2026. Translation of `../de/imprint.md`; the German version is binding. Items in [square brackets] must be filled in.
+> DRAFT, 14 October 2026. Translation of `../de/imprint.md`; the German version is binding. Items in [square brackets] must be filled in.
 
 ## Information pursuant to § 5 DDG (German Digital Services Act)
 
@@ -41,6 +41,6 @@ We are neither willing nor obliged to take part in dispute resolution proceeding
 
 We are responsible for our own content on these pages under the general laws. Our pages contain links to third-party websites whose content we cannot influence; the respective provider is responsible for it. We remove such links without delay when we learn of an infringement.
 
-## Sample brochures
+## Sample CVs
 
-The sample brochures shown on this website are for illustration. The properties, prices and contact details shown are [fictitious / shown with the consent of those entitled].
+The sample CVs shown on this website are for illustration. The people, employers and contact details shown are entirely fictitious.

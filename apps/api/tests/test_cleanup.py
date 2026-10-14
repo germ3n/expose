@@ -117,7 +117,7 @@ def test_deletion_removes_data_files_but_keeps_invoices(client, db):
     e = create_expose(client, DE_FULL)
     from tests.conftest import make_png
 
-    client.post(f"/api/exposes/{e['id']}/files", files={"file": ("a.png", make_png(), "image/png")}, data={"kind": "photo"})
+    assert client.put(f"/api/exposes/{e['id']}/cv/photo", files={"file": ("a.png", make_png(), "image/png")}).status_code == 200
     storage = get_integrations().storage
     key = db.query(Expose).one().files[0].storage_key
     assert storage.exists(key)

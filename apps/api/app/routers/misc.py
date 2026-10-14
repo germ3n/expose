@@ -10,21 +10,18 @@ from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.integrations.stripe_client import InvalidSignature
 from app.models import User
-from app.repositories import jobs as jobs_repo
 from app.schemas import (
     AffiliateOut,
     ErrorResponse,
     InvoiceOut,
-    JobOut,
     PlanOut,
     PlanState,
-    RegionOut,
     SubscribeIn,
     SupportIn,
     UrlOut,
 )
 from app.security import client_ip, ip_token, rate_limiter
-from app.services import affiliate, billing, captcha, regions, support
+from app.services import affiliate, billing, captcha, support
 
 router = APIRouter()
 
@@ -34,20 +31,6 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@router.get("/regions/{code}", response_model=RegionOut, tags=["misc"], responses={404: {"model": ErrorResponse}})
-def get_region(code: str):
-    return regions.get_region(code)
-
-
-@router.get("/jobs/{job_id}", response_model=JobOut, tags=["jobs"], responses={404: {"model": ErrorResponse}})
-def get_job(job_id: str, user: User = Depends(verified_user), db: Session = Depends(get_db)):
-    job = jobs_repo.get(db, job_id)
-    if job is None or job.user_id != user.id:
-        raise ApiError(404, "job_not_found")
-    return JobOut(status=job.status, error_code=job.error_code)  # type: ignore[arg-type]
-
-
-# ---- affiliate / support -----------------------------------------------------------------------------
 @router.get("/affiliate", response_model=AffiliateOut, tags=["affiliate"])
 def get_affiliate(user: User = Depends(verified_user), db: Session = Depends(get_db)):
     return affiliate.to_out(db, user)

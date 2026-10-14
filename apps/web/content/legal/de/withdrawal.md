@@ -1,9 +1,9 @@
 # Widerrufsbelehrung
 
-> ENTWURF, Stand 12.10.2026. Angaben in [eckigen Klammern] müssen ergänzt werden.
+> ENTWURF, Stand 14.10.2026. Angaben in [eckigen Klammern] müssen ergänzt werden.
 > Der Text folgt dem gesetzlichen Muster (Anlage 1 zu Art. 246a § 1 Abs. 2 EGBGB) in der Fassung für Dienstleistungen und digitale Inhalte. Am Wortlaut des Musters sollte nichts geändert werden.
 
-Das Widerrufsrecht besteht nur für Verbraucher. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können (§ 13 BGB). Wer [NAME DES DIENSTES] für seine Tätigkeit als Immobilienmakler oder für ein anderes Unternehmen nutzt, hat kein gesetzliches Widerrufsrecht.
+Das Widerrufsrecht besteht nur für Verbraucher. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können (§ 13 BGB). Wer [NAME DES DIENSTES] für seine gewerbliche oder selbständige berufliche Tätigkeit nutzt, hat kein gesetzliches Widerrufsrecht.
 
 ## Widerrufsrecht
 
@@ -23,13 +23,13 @@ Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginn
 
 ## Vorzeitiges Erlöschen des Widerrufsrechts
 
-**Einzelnes Exposé (digitaler Inhalt).** Das Widerrufsrecht erlischt, wenn wir mit der Ausführung des Vertrags begonnen haben, nachdem Sie
+**Einzelner Lebenslauf (digitaler Inhalt).** Das Widerrufsrecht erlischt, wenn wir mit der Ausführung des Vertrags begonnen haben, nachdem Sie
 
 1. ausdrücklich zugestimmt haben, dass wir mit der Ausführung des Vertrags vor Ablauf der Widerrufsfrist beginnen,
 2. Ihre Kenntnis davon bestätigt haben, dass Sie durch Ihre Zustimmung mit Beginn der Ausführung des Vertrags Ihr Widerrufsrecht verlieren, und
 3. wir Ihnen eine Bestätigung des Vertrags auf einem dauerhaften Datenträger (z. B. per E-Mail) zur Verfügung gestellt haben
 
-(§ 356 Abs. 5 BGB). Die Ausführung beginnt mit der Freischaltung des Exposés ohne Wasserzeichen.
+(§ 356 Abs. 5 BGB). Die Ausführung beginnt mit der Freischaltung des Lebenslaufs zum Download.
 
 **Abonnement (digitale Dienstleistung).** Das Widerrufsrecht erlischt, wenn wir die Dienstleistung vollständig erbracht haben und mit der Ausführung erst begonnen haben, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung durch uns verlieren (§ 356 Abs. 4 BGB).
 

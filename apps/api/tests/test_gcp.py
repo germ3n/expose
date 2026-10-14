@@ -79,56 +79,6 @@ def test_gcs_roundtrip_and_prefix_delete(gcs):
         st.put("../evil", b"x", "text/plain")
 
 
-# ---- Cloud Tasks ----------------------------------------------------------------------------------
-def test_cloud_tasks_queue_creates_oidc_http_task(monkeypatch):
-    created = []
-
-    class AlreadyExists(Exception):
-        pass
-
-    class Client:
-        def queue_path(self, p, loc, q):
-            return f"projects/{p}/locations/{loc}/queues/{q}"
-
-        def create_task(self, parent, task):
-            created.append((parent, task))
-            if len(created) == 2:
-                raise AlreadyExists()
-
-    class Obj(types.SimpleNamespace):
-        def __init__(self, **kw):
-            super().__init__(**kw)
-
-    tasks_v2 = types.SimpleNamespace(
-        CloudTasksClient=Client, Task=Obj, HttpRequest=Obj, OidcToken=Obj,
-        HttpMethod=types.SimpleNamespace(POST="POST"),
-    )
-    google = types.ModuleType("google")
-    cloud = types.ModuleType("google.cloud")
-    cloud.tasks_v2 = tasks_v2
-    api_core = types.ModuleType("google.api_core")
-    exceptions = types.ModuleType("google.api_core.exceptions")
-    exceptions.AlreadyExists = AlreadyExists
-    google.cloud, google.api_core = cloud, api_core
-    for name, mod in {"google": google, "google.cloud": cloud, "google.cloud.tasks_v2": tasks_v2,
-                      "google.api_core": api_core, "google.api_core.exceptions": exceptions}.items():
-        monkeypatch.setitem(sys.modules, name, mod)
-    from app.integrations.taskqueue import CloudTasksQueue
-
-    s = Settings(gcp_project="p", gcp_location="europe-west3", cloud_tasks_queue="jobs",
-                 worker_url="https://worker.run.app/", tasks_service_account="tasks@p.iam.gserviceaccount.com")
-    q = CloudTasksQueue(s)
-    q.enqueue("abc")
-    q.enqueue("abc")  # duplicate is swallowed
-    parent, task = created[0]
-    assert parent == "projects/p/locations/europe-west3/queues/jobs"
-    assert task.name.endswith("/tasks/job-abc")
-    assert task.http_request.url == "https://worker.run.app/internal/jobs/abc/run"
-    assert task.http_request.oidc_token.audience == "https://worker.run.app"
-    with pytest.raises(RuntimeError):
-        CloudTasksQueue(Settings())
-
-
 # ---- internal endpoints / remote renderer -----------------------------------------------------------
 def test_internal_endpoints_mounted_by_role(client, monkeypatch):
     r = client.post("/internal/render", json={"expose_id": "x", "token": "t", "payload": {}})
@@ -141,12 +91,8 @@ def test_internal_endpoints_mounted_by_role(client, monkeypatch):
 
     get_settings.cache_clear()
     with TestClient(create_app()) as c:
-        assert c.post("/internal/jobs/x/run").status_code == 404
+        assert c.post("/internal/render", json={"expose_id": "x", "token": "t", "payload": {}}).status_code == 404
         assert c.get("/api/health").status_code == 200
-
-
-def test_internal_job_run_unknown_job_is_noop(client):
-    assert client.post("/internal/jobs/does-not-exist/run").status_code == 204
 
 
 def test_remote_renderer_calls_worker_with_id_token(monkeypatch):

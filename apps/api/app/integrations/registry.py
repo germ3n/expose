@@ -4,31 +4,21 @@ from functools import lru_cache
 
 from app.config import Settings, get_settings
 from app.integrations.anthropic_client import AnthropicAiClient
-from app.integrations.google_maps import FakeMapsClient, GoogleMapsClient, MapsClient
 from app.integrations.mailer import LogMailer, Mailer, SmtpMailer
 from app.integrations.notifier import LogNotifier, Notifier, TelegramNotifier
 from app.integrations.openai_client import AiClient, FakeAiClient, OpenAiClient
 from app.integrations.pdf_render import FakePdfRenderer, PdfRenderer, PlaywrightPdfRenderer, RemotePdfRenderer
 from app.integrations.storage import GcsStorage, LocalStorage, Storage
 from app.integrations.stripe_client import FakeStripeGateway, RealStripeGateway, StripeGateway
-from app.integrations.taskqueue import (
-    CloudTasksQueue,
-    InlineTaskQueue,
-    LazyTaskQueue,
-    TaskQueue,
-    ThreadTaskQueue,
-)
 
 
 @dataclass
 class Integrations:
     ai: AiClient
-    maps: MapsClient
     stripe: StripeGateway
     storage: Storage
     mailer: Mailer
     pdf: PdfRenderer
-    queue: TaskQueue
     notifier: Notifier
 
 
@@ -43,40 +33,25 @@ def build_pdf_renderer(s: Settings) -> PdfRenderer:
 def build_ai(s: Settings) -> AiClient:
     provider = s.ai_provider.lower() or ("openai" if s.openai_api_key else "anthropic")
     if provider == "openai" and s.openai_api_key:
-        return OpenAiClient(
-            s.openai_api_key, s.openai_model_extract, s.openai_model_text, s.design_model or None, s.short_text_model or None
-        )
+        return OpenAiClient(s.openai_api_key, s.openai_model_text)
     if provider == "anthropic" and s.anthropic_api_key:
-        return AnthropicAiClient(
-            s.anthropic_api_key, s.anthropic_model_extract, s.anthropic_model_text, s.design_model or None,
-            s.short_text_model or None,
-        )
+        return AnthropicAiClient(s.anthropic_api_key, s.anthropic_model_text)
     return FakeAiClient()
 
 
 def build_integrations(s: Settings) -> Integrations:
-    from app.services.jobs import run_job  # late import: services depend on integrations
-
     storage: Storage = GcsStorage(s.gcs_bucket) if s.storage_backend == "gcs" else LocalStorage(s.storage_local_dir)
     mailer: Mailer = (
         SmtpMailer(s.smtp_host, s.smtp_port, s.smtp_user, s.smtp_password, s.sender)
         if s.mail_backend == "smtp" and s.smtp_host
         else LogMailer()
     )
-    if s.task_queue == "inline":
-        queue: TaskQueue = InlineTaskQueue(run_job)
-    elif s.task_queue == "cloud_tasks":
-        queue = LazyTaskQueue(lambda: CloudTasksQueue(s))
-    else:
-        queue = ThreadTaskQueue(run_job)
     return Integrations(
         ai=build_ai(s),
-        maps=GoogleMapsClient(s.google_maps_api_key) if s.google_maps_api_key else FakeMapsClient(),
         stripe=RealStripeGateway(s) if s.stripe_secret_key else FakeStripeGateway(s),
         storage=storage,
         mailer=mailer,
         pdf=build_pdf_renderer(s),
-        queue=queue,
         notifier=(
             TelegramNotifier(s.telegram_bot_token, s.telegram_chat_id)
             if s.telegram_bot_token and s.telegram_chat_id

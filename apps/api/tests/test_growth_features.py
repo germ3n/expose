@@ -1,60 +1,6 @@
-"""Watermark-free preview after payment, photos in the description prompt, affiliate codes, support form,
-import from a listing URL."""
-import io
-
-import pytest
-from PIL import Image
-
-from app.errors import ApiError
-from app.integrations.registry import get_integrations
+"""Affiliate codes, the support form, and sign-up limits."""
 from app.models import SupportMessage, User
-from app.services import listing_import
 from tests.conftest import DE_FULL, complete_checkout, confirm_email, create_expose, register
-
-
-def _jpeg(size=(900, 700), color=(40, 90, 160)) -> bytes:
-    buf = io.BytesIO()
-    Image.new("RGB", size, color).save(buf, "JPEG")
-    return buf.getvalue()
-
-
-def _job_done(client, job_id: str) -> dict:
-    r = client.get(f"/api/jobs/{job_id}")
-    assert r.status_code == 200, r.text
-    return r.json()
-
-
-# ---- watermark ------------------------------------------------------------------------------------------
-def test_preview_loses_the_watermark_once_paid(client, user):
-    e = create_expose(client, DE_FULL)
-    assert client.get(f"/api/exposes/{e['id']}/preview").json()["watermark"] is True
-    url = client.post(f"/api/exposes/{e['id']}/checkout").json()["url"]
-    complete_checkout(client, url)
-    assert client.get(f"/api/exposes/{e['id']}/preview").json()["watermark"] is False
-
-
-# ---- photos in the description prompt -------------------------------------------------------------------
-def test_description_prompt_gets_the_photos(client, user):
-    e = create_expose(client, DE_FULL)
-    for color in ((10, 10, 10), (200, 200, 200)):
-        r = client.post(f"/api/exposes/{e['id']}/files", data={"kind": "photo"},
-                        files={"file": ("a.jpg", _jpeg(size=(3000, 2000), color=color), "image/jpeg")})
-        assert r.status_code == 200, r.text
-    r = client.post(f"/api/exposes/{e['id']}/files", data={"kind": "floorplan"},
-                    files={"file": ("plan.jpg", _jpeg(), "image/jpeg")})
-    assert r.status_code == 200, r.text
-
-    job = client.post(f"/api/exposes/{e['id']}/texts/generate", json={"kind": "object"}).json()["job_id"]
-    assert _job_done(client, job)["status"] == "done"
-    sent = get_integrations().ai.last_images
-    assert len(sent) == 2  # photos only, no floor plan
-    for blob in sent:
-        img = Image.open(io.BytesIO(blob))
-        assert img.format == "JPEG" and max(img.size) <= 1024
-
-    # short texts never get photos
-    client.post(f"/api/exposes/{e['id']}/texts/generate", json={"kind": "contact"})
-    assert get_integrations().ai.last_images == []
 
 
 # ---- affiliate ------------------------------------------------------------------------------------------
@@ -107,7 +53,7 @@ def test_support_message_is_stored_and_mailed(client, db, mailer):
     row = db.query(SupportMessage).one()
     assert (row.email, row.topic, row.user_id, row.name) == ("anna@example.com", "billing", None, "Anna B")
     mail = mailer.outbox[-1]
-    assert mail["to"] == "support@expose-ai.app" and mail["reply_to"] == "anna@example.com"
+    assert mail["to"] == "support@draftcv.app" and mail["reply_to"] == "anna@example.com"
     assert "Rechnung" in mail["body"]
 
 
@@ -120,75 +66,6 @@ def test_support_honeypot_validation_and_rate_limit(client, db, user):
         assert client.post("/api/support", json=ok).status_code == 204
     assert db.query(SupportMessage).filter(SupportMessage.user_id.isnot(None)).count() == 4  # linked to the account
     assert client.post("/api/support", json=ok).status_code == 429
-
-
-# ---- import from a listing URL --------------------------------------------------------------------------
-LISTING = """<html><head><title>3-Zimmer-Wohnung in Berlin</title>
-<meta property="og:image" content="/img/cover.jpg">
-<script type="application/ld+json">{"@type":"Apartment","image":["https://cdn.example.com/a.jpg","https://cdn.example.com/logo.svg"]}</script>
-</head><body><nav>Home | Suche</nav><h1>Helle Wohnung mit Balkon</h1>
-<p>Kaufpreis 450.000 EUR, 92,5 m2 Wohnflaeche, 3,5 Zimmer, Baujahr 1998. Die Wohnung liegt im dritten Stock eines
-gepflegten Hauses und verfuegt ueber Balkon, Keller und Aufzug. Gaszentralheizung, Energieausweis vorhanden.</p>
-<img src="https://cdn.example.com/a.jpg"><img src="/img/tiny.jpg"><script>ignore()</script></body></html>"""
-
-
-def _fake_fetch(pages: dict):
-    def fetch(url, *, max_bytes, accept):
-        if url not in pages:
-            raise ApiError(422, "import_failed")
-        ctype, body = pages[url]
-        return url, ctype, body
-    return fetch
-
-
-def test_read_page_extracts_text_and_photo_candidates():
-    text, images = listing_import.read_page(LISTING, "https://portal.example.com/expose/1")
-    assert "Kaufpreis 450.000 EUR" in text and "ignore()" not in text and "Home | Suche" not in text
-    assert images == ["https://cdn.example.com/a.jpg", "https://portal.example.com/img/cover.jpg",
-                      "https://portal.example.com/img/tiny.jpg"]
-
-
-def test_import_url_fills_fields_and_photos(client, user, monkeypatch):
-    monkeypatch.setattr(listing_import, "fetch", _fake_fetch({
-        "https://portal.example.com/expose/1": ("text/html", LISTING.encode()),
-        "https://cdn.example.com/a.jpg": ("image/jpeg", _jpeg()),
-        "https://portal.example.com/img/cover.jpg": ("image/jpeg", _jpeg()),  # same bytes: duplicate
-        "https://portal.example.com/img/tiny.jpg": ("image/jpeg", _jpeg(size=(120, 90))),
-    }))
-    e = create_expose(client, {"title": "Mein Titel"})
-    r = client.post(f"/api/exposes/{e['id']}/import-url", json={"url": "https://portal.example.com/expose/1"})
-    assert r.status_code == 200, r.text
-    assert _job_done(client, r.json()["job_id"])["status"] == "done"
-    out = client.get(f"/api/exposes/{e['id']}").json()
-    assert out["data"]["title"] == "Mein Titel"  # manual values are kept
-    assert out["data"]["price"] == 450000 and out["field_sources"]["price"] == "web"
-    assert out["field_sources"]["condition"] == "ai"
-    assert [f["kind"] for f in out["files"]] == ["photo"]
-
-
-def test_import_url_blocked_site_and_bad_urls(client, user, monkeypatch):
-    def blocked(url, *, max_bytes, accept):
-        raise ApiError(422, "import_blocked")
-    monkeypatch.setattr(listing_import, "fetch", blocked)
-    e = create_expose(client)
-    r = client.post(f"/api/exposes/{e['id']}/import-url", json={"url": "https://www.immobilienscout24.de/expose/1"})
-    assert _job_done(client, r.json()["job_id"]) == {"status": "failed", "error_code": "import_blocked"}
-    for bad in ("ftp://example.com/x", "https://user:pw@example.com/", "https://example.com:8443/x", "not a url at all"):
-        r = client.post(f"/api/exposes/{e['id']}/import-url", json={"url": bad})
-        assert r.status_code == 422 and r.json()["error"]["code"] == "import_url_invalid", bad
-
-
-@pytest.mark.parametrize("host", ["localhost", "127.0.0.1", "169.254.169.254", "10.0.0.5", "[::1]", "192.168.1.1"])
-def test_internal_addresses_are_refused(host):
-    with pytest.raises(ApiError) as exc:
-        listing_import.fetch(f"http://{host}/latest/meta-data", max_bytes=1000, accept="*/*")
-    assert exc.value.code == "import_url_invalid"
-
-
-def test_captcha_page_counts_as_blocked():
-    with pytest.raises(ApiError) as exc:
-        listing_import.read_page("<html><body><p>Ich bin kein Roboter</p></body></html>", "https://x.example/")
-    assert exc.value.code == "import_blocked"
 
 
 # ---- sign-up limit per address --------------------------------------------------------------------------
@@ -237,4 +114,4 @@ def test_google_signup_takes_the_affiliate_code_from_the_start_url(client, db):
     assert "ref" not in client.cookies  # nothing but the short-lived OAuth state cookie is set
     assert client.get("/api/auth/google/callback?mock=1", follow_redirects=False).status_code == 302
     partner = db.query(User).filter_by(email="partner@example.com").one()
-    assert [u.email for u in db.query(User).filter_by(referred_by=partner.id)] == ["mock.google.user@expose-ai.app"]
+    assert [u.email for u in db.query(User).filter_by(referred_by=partner.id)] == ["mock.google.user@draftcv.app"]

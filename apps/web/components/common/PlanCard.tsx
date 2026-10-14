@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * A pricing column (single exposé or subscription plan). Pure presentation:
+ * A pricing column (single CV or subscription plan). Pure presentation:
  * all texts are passed in. `featured` renders the dark, recommended variant.
  */
 export function PlanCard({
@@ -21,7 +21,7 @@ export function PlanCard({
   audience?: string;
   /** Main price text, e.g. "30 €" or "TBD". */
   price: string;
-  /** Small text next to the price, e.g. "netto pro Exposé". */
+  /** Small text next to the price, e.g. "net per CV". */
   priceNote?: string;
   perExpose?: string;
   features: string[];

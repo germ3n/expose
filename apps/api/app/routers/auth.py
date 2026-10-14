@@ -194,7 +194,7 @@ async def google_callback(request: Request, mock: int = 0):
     s = get_settings()
     next_path = _safe_next(request.session.pop("next", "/"))
     if not s.google_configured:
-        info = {"sub": "mock-google-user", "email": "mock.google.user@expose-ai.app", "email_verified": True,
+        info = {"sub": "mock-google-user", "email": "mock.google.user@draftcv.app", "email_verified": True,
                 "locale": "de"}
     else:
         try:
@@ -283,7 +283,7 @@ async def apple_callback(request: Request, mock: int = 0, error: str | None = No
     if not s.apple_configured:
         if not (mock and _mock_allowed()):
             raise ApiError(404, "not_found")
-        info = {"sub": "mock-apple-user", "email": "mock.apple.user@expose-ai.app", "email_verified": True}
+        info = {"sub": "mock-apple-user", "email": "mock.apple.user@draftcv.app", "email_verified": True}
     else:
         try:
             token = await _apple().authorize_access_token(request)
@@ -341,7 +341,7 @@ async def facebook_callback(request: Request, mock: int = 0, error: str | None =
     if not s.facebook_configured:
         if not (mock and _mock_allowed()):
             raise ApiError(404, "not_found")
-        me = {"id": "mock-facebook-user", "email": "mock.facebook.user@expose-ai.app"}
+        me = {"id": "mock-facebook-user", "email": "mock.facebook.user@draftcv.app"}
     else:
         try:
             token = await _facebook().authorize_access_token(request)

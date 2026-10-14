@@ -3,15 +3,12 @@
 import { useQuery, type QueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { api, isApiError } from "./api";
-import type { RegionCode } from "./types";
-import { regionConfigFor } from "./demo/regions";
 
 export const qk = {
   me: ["me"] as const,
   profile: ["profile"] as const,
   exposes: ["exposes"] as const,
   expose: (id: string) => ["expose", id] as const,
-  region: (code: RegionCode) => ["region", code] as const,
   plans: ["plans"] as const,
   invoices: ["invoices"] as const,
   affiliate: ["affiliate"] as const,
@@ -40,22 +37,6 @@ export function useProfile(enabled = true) {
 
 export function useExposes() {
   return useQuery({ queryKey: qk.exposes, queryFn: api.exposes });
-}
-
-/** Region config; falls back to the built-in defaults when the endpoint is unavailable. */
-export function useRegion(code: RegionCode | undefined) {
-  return useQuery({
-    queryKey: qk.region(code ?? "DE"),
-    enabled: !!code,
-    staleTime: 10 * 60_000,
-    queryFn: async () => {
-      try {
-        return await api.region(code!);
-      } catch {
-        return regionConfigFor(code);
-      }
-    },
-  });
 }
 
 export function usePlans() {

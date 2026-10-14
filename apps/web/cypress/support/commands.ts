@@ -4,20 +4,6 @@ import en from "../../messages/en.json";
 export const t = en;
 export const PASSWORD = "e2e-password-1";
 
-/** A complete German property: everything the DE rule set requires before a brochure can be downloaded. */
-export const PROPERTY = {
-  title: "Bright 3-room flat with balcony",
-  property_type: "apartment",
-  marketing_type: "sale",
-  price: 489000,
-  area_living: 92,
-  rooms: 3,
-  year_built: 1998,
-  commission: "3.57 % incl. VAT",
-  address: { street: "Lindenstraße", number: "12", zip: "10969", city: "Berlin" },
-  energy: { certificate_type: "consumption", value: 92, carrier: "gas", class: "C" },
-};
-
 /** Repeats a request until its answer satisfies `ok` (for state that settles in the background). */
 export function until<T>(get: () => Cypress.Chainable<T>, ok: (value: T) => boolean, left = 40): Cypress.Chainable<T> {
   return get().then((value) => {
@@ -43,12 +29,8 @@ declare global {
       /** New account through the API, signed in; e-mail confirmed unless `verified: false`. */
       signUp(opts?: { verified?: boolean; locale?: string }): Chainable<Account>;
       login(account: Account): Chainable<void>;
-      /** Uploads a file of the machine running the tests to an exposé. */
-      uploadFile(exposeId: string, file: string, kind?: "photo" | "floorplan"): Chainable<void>;
-      /** Draft through the API. `complete` (default) fills every required field and adds a photo. */
-      createExpose(opts?: { complete?: boolean; data?: Record<string, unknown> }): Chainable<ExposeRef>;
-      /** Waits for a background job (text generation, extraction, location analysis). */
-      waitForJob(jobId: string): Chainable<void>;
+      /** A CV through the API. `generate` (default true) fills every section with the fake AI. */
+      createCv(opts?: { generate?: boolean }): Chainable<ExposeRef>;
       /** Path of the newest downloaded file with this extension (waits for the download to land). */
       downloaded(ext: string): Chainable<string>;
       /**
@@ -57,7 +39,7 @@ declare global {
        * through the test endpoint and the browser sent to where Stripe would send it.
        */
       passCheckout(): Chainable<void>;
-      /** Free brochures on top of the one every account has. */
+      /** Free CVs on top of the one every account has. */
       grantFreeExposes(email: string, n: number): Chainable<void>;
     }
   }
@@ -88,7 +70,7 @@ Cypress.Commands.add("api", (method: string, url: string, body?: unknown) =>
 
 Cypress.Commands.add("declineCookies", () => {
   cy.on("window:before:load", (win) => {
-    for (const key of ["xp-analytics-consent", "xp-referral-consent", "xp-maps-consent"]) {
+    for (const key of ["xp-analytics-consent", "xp-referral-consent"]) {
       win.localStorage.setItem(key, `denied|${Date.now()}`);
     }
   });
@@ -121,36 +103,13 @@ Cypress.Commands.add("login", (account: Account) => {
   cy.api("POST", "/api/auth/login", account);
 });
 
-Cypress.Commands.add("uploadFile", (exposeId: string, file: string, kind: "photo" | "floorplan" = "photo") => {
-  cy.readFile(file, "binary", { log: false }).then((bin: string) => {
-    const name = file.split("/").pop() as string;
-    const type = /\.png$/i.test(name) ? "image/png" : /\.webp$/i.test(name) ? "image/webp" : "image/jpeg";
-    const form = new FormData();
-    form.append("file", Cypress.Blob.binaryStringToBlob(bin, type), name);
-    form.append("kind", kind);
-    apiHeaders().then((headers) => cy.request({ method: "POST", url: `/api/exposes/${exposeId}/files`, body: form, headers }));
+Cypress.Commands.add("createCv", (opts: { generate?: boolean } = {}) => {
+  return cy.api<ExposeRef>("POST", "/api/exposes", { language: "en" }).then((cv) => {
+    if (opts.generate !== false) {
+      cy.api("POST", `/api/exposes/${cv.id}/cv/generate`, { mode: "brief", text: "Product designer in Berlin, eight years of experience." });
+    }
+    return cy.wrap({ id: cv.id }, { log: false });
   });
-});
-
-Cypress.Commands.add("createExpose", (opts: { complete?: boolean; data?: Record<string, unknown> } = {}) => {
-  return cy.api<ExposeRef>("POST", "/api/exposes", { language: "en" }).then((expose) => {
-    if (opts.complete === false && !opts.data) return cy.wrap({ id: expose.id }, { log: false });
-    const data = opts.complete === false ? opts.data : { ...PROPERTY, ...opts.data };
-    cy.api("PATCH", `/api/exposes/${expose.id}`, { data });
-    if (opts.complete !== false) cy.uploadFile(expose.id, "cypress/fixtures/house.jpg");
-    return cy.wrap({ id: expose.id }, { log: false });
-  });
-});
-
-Cypress.Commands.add("waitForJob", (jobId: string) => {
-  const poll = (left: number): Cypress.Chainable<void> =>
-    cy.api<{ status: string; error_code: string | null }>("GET", `/api/jobs/${jobId}`).then((job) => {
-      if (job.status === "done") return;
-      if (job.status === "failed") throw new Error(`job failed: ${job.error_code}`);
-      if (!left) throw new Error("job did not finish");
-      return cy.wait(500, { log: false }).then(() => poll(left - 1));
-    }) as unknown as Cypress.Chainable<void>;
-  return poll(120);
 });
 
 Cypress.Commands.add("grantFreeExposes", (email: string, n: number) => {

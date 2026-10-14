@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from "react";
 
 import { readChoice, writeChoice } from "./consent-store";
-import { setMapsConsent } from "./maps-consent";
 
 /** Google Analytics 4 measurement id (build-time). Without it nothing is tracked; the consent banner is shown anyway. */
 const RAW_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
@@ -9,7 +8,7 @@ export const GA_ID = /^G-[A-Z0-9]+$/.test(RAW_ID) ? RAW_ID : "";
 
 export type Consent = "granted" | "denied" | null;
 /** What the banner asks for, one switch each. */
-export type ConsentChoice = { analytics: boolean; referral: boolean; maps: boolean };
+export type ConsentChoice = { analytics: boolean; referral: boolean };
 
 const KEY = "xp-analytics-consent";
 const REFERRAL_KEY = "xp-referral-consent";
@@ -55,7 +54,6 @@ export function saveConsent(choice: ConsentChoice) {
   writeChoice(REFERRAL_KEY, choice.referral ? "granted" : "denied");
   if (!choice.analytics) revokeAnalytics();
   reopened = false;
-  setMapsConsent(choice.maps);
   window.dispatchEvent(new Event(EVENT));
 }
 
