@@ -55,11 +55,11 @@ AI real-estate *Exposé* (property brochure) generator. **Next.js** App Router (
 
 ## Validated Findings
 
-### HP-02 · CSRF origin check skipped when Origin header absent — Low (VALIDATED)
+### HP-02 · CSRF origin check skipped when Origin header absent — Low (VALIDATED) -- DONE
 Wrong `Origin` is rejected (`403`), but a request with **no** `Origin` is processed normally — on both auth and authenticated write endpoints (`PATCH /api/exposes/{id}`). Browsers reliably send `Origin` on cross-site POSTs, and `SameSite=lax` prevents cookie attachment, so real-world exploitability is near-zero. However, this is a genuine gap in the CSRF defense layer — if `SameSite` were ever weakened (browser bug, future `SameSite=none` requirement), the gap becomes exploitable.
 → Treat missing Origin as untrusted on state-changing requests, or add a synchronizer/double-submit CSRF token.
 
-### HP-06 · No rate limit on LLM text generation — Low (VALIDATED)
+### HP-06 · No rate limit on LLM text generation — Low (VALIDATED) -- DONE
 `POST /api/exposes/{id}/texts/generate` triggers server-side LLM inference. 5 rapid sequential calls all returned `200` with distinct `job_id` values — no rate limit, throttle, or quota. Each call provably triggers backend inference (generated text appears on the expose). An authenticated user can fire unlimited parallel LLM jobs, causing unbounded API cost to the operator.
 → Implement per-user rate limiting (e.g., max 2–3 concurrent jobs, or N calls per minute per user).
 

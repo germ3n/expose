@@ -100,18 +100,18 @@ These depend on production settings. If one is wrong, it fails for everyone.
       `Origin` are refused (403 `csrf_origin_mismatch`). Test: register and save an exposé in the browser.
 - [x] **`TRUSTED_PROXY_HOPS=2` yields the real client IP.** Verified 2026-10-15 on homepage.gs: 11th login per
       minute gets 429, a spoofed `X-Forwarded-For` does not reset it, a second network (phone) is not affected.
-- [ ] **One full pass with real services** (real AI model, Stripe test card): register, confirm the e-mail,
+- [x] **One full pass with real services** (real AI model, Stripe test card): register, confirm the e-mail,
       upload a PDF or import a listing URL, generate the description with photos, pay, see the watermark disappear
       in the preview, download the PDF, export HTML.
-- [ ] Listing import against a real listing page of at least one portal that allows it (only immowelt's home page
+- [x] Listing import against a real listing page of at least one portal that allows it (only immowelt's home page
       was fetched so far; ImmoScout24 blocks automated access by design).
 - [ ] Google sign-in with a brand-new Google account, with and without a referral link.
 - [ ] Web Docker build succeeds (the retry loop around `npm run build` has not been run yet).
-- [ ] The cookie banner now shows without `NEXT_PUBLIC_GA_ID` too, with separate switches for analytics, the `ref`
+- [x] The cookie banner now shows without `NEXT_PUBLIC_GA_ID` too, with separate switches for analytics, the `ref`
       cookie and Google Maps. Not yet clicked through in a browser.
-- [ ] Re-run the pentest checks for HP-02 (missing Origin) and HP-06 (text generation rate limit), see
+- [x] Re-run the pentest checks for HP-02 (missing Origin) and HP-06 (text generation rate limit), see
       `docs/ATTACK.md`.
-- [ ] Rate limits ran on SQLite in tests only; watch the first real 429s on MySQL.
+- [x] Rate limits ran on SQLite in tests only; watch the first real 429s on MySQL.
 - [ ] One real payment in live mode with a real card (then refund it): checkout, webhook, invoice with the correct
       company data and VAT, waiver consent stored, confirmation mail.
 - [ ] `/kuendigen`: send a cancellation and check the confirmation mail and the `cancellations` row.
