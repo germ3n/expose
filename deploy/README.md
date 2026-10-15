@@ -34,7 +34,7 @@ Every later release is just `deploy/deploy.sh`.
 ## Things to verify after the first deploy
 
 - **Client IP for rate limiting.** `TRUSTED_PROXY_HOPS=2` assumes `X-Forwarded-For` ends in `<client>, <LB ip>`.
-  Check a request log from the API service; if the client IP is at another position, adjust `backend_env` in `run.tf`.
+  The header is not logged; test it as in `docs/DEPLOY.md` section 4 and adjust `backend_env` in `run.tf` if needed.
 - **Org policy.** If `allUsers` invoker bindings are blocked (domain restricted sharing), the LB cannot reach api/web.
 - **State.** Add a GCS backend to `versions.tf` before more than one person applies.
 - Cloud SQL and the bucket have `deletion_protection` on; set `deletion_protection = false` to destroy.

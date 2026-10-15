@@ -71,7 +71,7 @@ Status when this was written: code and Terraform are complete and tested locally
 
 ## 4. Verify after the first deploy .
 
-- [ ] **Client IP / rate limiting.** `TRUSTED_PROXY_HOPS=2` assumes `X-Forwarded-For` ends in `<client>, <LB ip>`. Read a request log of `expose-api` (Logs Explorer, `httpRequest` / headers) and confirm the entry at position -2 is your real IP. Adjust `backend_env` in `deploy/terraform/run.tf` if not. Then hit `/api/auth/login` more than `AUTH_RATE_LIMIT_PER_MINUTE` times and confirm a 429, and that a different network is not affected.
+- [ ] **Client IP / rate limiting.** `TRUSTED_PROXY_HOPS=2` assumes `X-Forwarded-For` ends in `<client>, <LB ip>`. The logs do not show that header, so test the behaviour: POST `/api/auth/login` more than `AUTH_RATE_LIMIT_PER_MINUTE` times with curl (add `-H "Origin: https://<domain>"`, otherwise 403 `csrf_origin_mismatch`) and confirm a 429; repeat with a different `-H "X-Forwarded-For: 1.2.3.$i"` per request and confirm the 429 still comes (else hops is too high); log in from a different network (phone on mobile data) during the block and confirm it works (else hops is too low). Adjust `backend_env` in `deploy/terraform/run.tf` if a check fails.
 - [ ] **Health:** `GET /api/health` returns ok through the domain.
 - [ ] **Ingress:** `expose-api` and `expose-web` run.app URLs are NOT reachable directly (403/404); only the domain works.
 - [ ] **Worker auth:** calling `expose-worker`'s run.app URL without a token returns 403.

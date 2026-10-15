@@ -98,9 +98,8 @@ These depend on production settings. If one is wrong, it fails for everyone.
 
 - [ ] **`CORS_ORIGINS` / `APP_BASE_URL` contain the live origin.** State-changing requests without a matching
       `Origin` are refused (403 `csrf_origin_mismatch`). Test: register and save an exposé in the browser.
-- [ ] **`TRUSTED_PROXY_HOPS=2` yields the real client IP.** Otherwise all visitors share one IP and sign-ups stop
-      after 5 in 12 hours (and the support form after 5 per hour). Check a request log of `expose-api`, then confirm
-      a second network is not affected.
+- [x] **`TRUSTED_PROXY_HOPS=2` yields the real client IP.** Verified 2026-10-15 on homepage.gs: 11th login per
+      minute gets 429, a spoofed `X-Forwarded-For` does not reset it, a second network (phone) is not affected.
 - [ ] **One full pass with real services** (real AI model, Stripe test card): register, confirm the e-mail,
       upload a PDF or import a listing URL, generate the description with photos, pay, see the watermark disappear
       in the preview, download the PDF, export HTML.

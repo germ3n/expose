@@ -22,7 +22,7 @@ locals {
       CORS_ORIGINS          = local.public_url
       WEB_INTERNAL_URL      = local.public_url # Chromium in the worker opens the public site
       COOKIE_SECURE         = "true"
-      TRUSTED_PROXY_HOPS    = "2" # X-Forwarded-For: <client>, <LB>; verify in request logs after the first deploy
+      TRUSTED_PROXY_HOPS    = "2" # X-Forwarded-For: <client>, <LB>; verified 2026-10-15 (docs/DEPLOY.md section 4)
       DB_POOL_SIZE          = "3"
       STORAGE_BACKEND       = "gcs"
       GCS_BUCKET            = google_storage_bucket.uploads.name
