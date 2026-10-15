@@ -29,9 +29,20 @@ echo "==> 1/4 base infrastructure (APIs, Artifact Registry)"
 gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
 
 echo "==> 2/4 build and push images ($TAG)"
-docker buildx build --platform linux/amd64 --push --target api    -t "$REGISTRY/api:$TAG"    "$ROOT/apps/api"
-docker buildx build --platform linux/amd64 --push --target worker -t "$REGISTRY/worker:$TAG" "$ROOT/apps/api"
-docker buildx build --platform linux/amd64 --push -t "$REGISTRY/web:$TAG" \
+# Build locally, then push with plain `docker push`: pushing from buildx gives up on slow uploads (DeadlineExceeded),
+# while `docker push` retries layers and skips the ones already in the registry.
+push() {
+  for attempt in 1 2 3; do
+    docker push "$1" && return 0
+    echo "push of $1 failed (attempt $attempt), retrying"
+  done
+  return 1
+}
+docker buildx build --platform linux/amd64 --load --target api    -t "$REGISTRY/api:$TAG"    "$ROOT/apps/api"
+push "$REGISTRY/api:$TAG"
+docker buildx build --platform linux/amd64 --load --target worker -t "$REGISTRY/worker:$TAG" "$ROOT/apps/api"
+push "$REGISTRY/worker:$TAG"
+docker buildx build --platform linux/amd64 --load -t "$REGISTRY/web:$TAG" \
   --build-arg "API_URL=https://$DOMAIN" \
   --build-arg "NEXT_PUBLIC_APP_URL=https://$DOMAIN" \
   --build-arg "NEXT_PUBLIC_GOOGLE_MAPS_KEY=$MAPS_KEY" \
@@ -43,6 +54,7 @@ docker buildx build --platform linux/amd64 --push -t "$REGISTRY/web:$TAG" \
   --build-arg "NEXT_PUBLIC_APPLE_SIGNIN=$APPLE_SIGNIN" \
   --build-arg "NEXT_PUBLIC_FACEBOOK_SIGNIN=$FACEBOOK_SIGNIN" \
   "$ROOT/apps/web"
+push "$REGISTRY/web:$TAG"
 
 echo "==> 3/4 database migrations (before the new revisions receive traffic)"
 "${APPLY[@]}" -target=google_cloud_run_v2_job.job
