@@ -18,6 +18,7 @@ from app.integrations.taskqueue import (
     TaskQueue,
     ThreadTaskQueue,
 )
+from app.services.outbox import OutboxMailer
 
 
 @dataclass
@@ -58,7 +59,7 @@ def build_integrations(s: Settings) -> Integrations:
     from app.services.jobs import run_job  # late import: services depend on integrations
 
     storage: Storage = GcsStorage(s.gcs_bucket) if s.storage_backend == "gcs" else LocalStorage(s.storage_local_dir)
-    mailer: Mailer = (
+    mailer: Mailer = OutboxMailer(  # a mail that fails is queued and retried (app/services/outbox.py)
         SmtpMailer(s.smtp_host, s.smtp_port, s.smtp_user, s.smtp_password, s.sender)
         if s.mail_backend == "smtp" and s.smtp_host
         else LogMailer()

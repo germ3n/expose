@@ -366,3 +366,176 @@ resource "google_cloud_scheduler_job" "daily_report" {
   }
   depends_on = [google_project_service.apis]
 }
+
+# ---------------------------------------------------------------- failures the app catches (no 5xx)
+# Internal errors of background jobs (texts, PDF import, design): the job is marked failed, Cloud Tasks gets a 200.
+resource "google_logging_metric" "job_failures" {
+  name   = "expose_job_failures"
+  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"expose-worker\" AND textPayload=~\"^ERROR:jobs:job [^ ]+ [(][a-z_]+[)] failed\""
+  metric_descriptor {
+    metric_kind = "DELTA"
+    value_type  = "INT64"
+  }
+}
+
+resource "google_monitoring_alert_policy" "job_failures" {
+  display_name = "KI-Jobs schlagen fehl"
+  combiner     = "OR"
+  conditions {
+    display_name = "mindestens ${var.alert_job_failures} fehlgeschlagene Jobs in 15 Minuten"
+    condition_prometheus_query_language {
+      query    = "sum(increase(logging_googleapis_com:user_${google_logging_metric.job_failures.name}{monitored_resource=\"cloud_run_revision\"}[15m])) >= ${var.alert_job_failures}"
+      duration = "0s"
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy { auto_close = "1800s" }
+  documentation {
+    content = "Logs: expose-worker, Suche nach \"failed\". Häufige Ursache: Anthropic gestört oder Guthaben leer."
+  }
+}
+
+# A rejected Stripe webhook (wrong STRIPE_WEBHOOK_SECRET answers 400): customers pay, nothing gets unlocked.
+resource "google_monitoring_alert_policy" "stripe_webhook" {
+  display_name = "Stripe-Webhook abgelehnt"
+  combiner     = "OR"
+  conditions {
+    display_name = "/api/webhooks/stripe antwortet mit Fehler"
+    condition_matched_log {
+      filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"expose-api\" AND log_id(\"run.googleapis.com/requests\") AND httpRequest.requestUrl:\"/api/webhooks/stripe\" AND httpRequest.status>=400"
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy {
+    notification_rate_limit { period = "3600s" }
+    auto_close = "3600s"
+  }
+  documentation {
+    content = "Zahlungen werden nicht freigeschaltet. STRIPE_WEBHOOK_SECRET und Stripe-Dashboard > Webhooks prüfen; Stripe wiederholt fehlgeschlagene Events bis zu 3 Tage."
+  }
+}
+
+# Mails that failed (confirmation, order confirmation, cancellation, support): queued in the outbox and retried.
+resource "google_monitoring_alert_policy" "mail_failures" {
+  display_name = "E-Mails werden nicht versendet"
+  combiner     = "OR"
+  conditions {
+    display_name = "Versand fehlgeschlagen"
+    condition_matched_log {
+      filter = "resource.type=(\"cloud_run_revision\" OR \"cloud_run_job\") AND textPayload=~\"could not send verification email|mail failed|notification failed\""
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy {
+    notification_rate_limit { period = "3600s" }
+    auto_close = "3600s"
+  }
+  documentation {
+    content = "Resend-Dashboard (Domain verifiziert? Kontingent?) und SMTP_PASSWORD prüfen."
+  }
+}
+
+resource "google_monitoring_alert_policy" "mail_given_up" {
+  display_name = "E-Mail endgültig nicht zustellbar"
+  combiner     = "OR"
+  conditions {
+    display_name = "nach 24 Stunden Wiederholung aufgegeben"
+    condition_matched_log {
+      filter = "resource.type=\"cloud_run_job\" AND textPayload:\"mail permanently failed\""
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy {
+    notification_rate_limit { period = "3600s" }
+    auto_close = "3600s"
+  }
+  documentation {
+    content = "Die Mail liegt mit Status failed in der Tabelle mail_outbox (30 Tage). Ursache beheben, dann status = 'pending' setzen, um sie erneut senden zu lassen."
+  }
+}
+
+# The relay itself: errors go by e-mail only, since Telegram is what is broken.
+resource "google_monitoring_alert_policy" "relay" {
+  count        = var.alert_email == "" ? 0 : 1
+  display_name = "Telegram-Weiterleitung gestört (5xx)"
+  combiner     = "OR"
+  conditions {
+    display_name = "expose-alerts antwortet mit 5xx"
+    condition_prometheus_query_language {
+      query    = "sum(increase(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"expose-alerts\",response_code_class=\"5xx\"}[15m])) > 0"
+      duration = "0s"
+    }
+  }
+  notification_channels = google_monitoring_notification_channel.email[*].id
+  alert_strategy { auto_close = "3600s" }
+}
+
+resource "google_monitoring_alert_policy" "relay_refused" {
+  count        = var.alert_email == "" ? 0 : 1
+  display_name = "Telegram lehnt Nachrichten ab"
+  combiner     = "OR"
+  conditions {
+    display_name = "telegram refused the message"
+    condition_matched_log {
+      filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"expose-alerts\" AND textPayload:\"telegram refused the message\""
+    }
+  }
+  notification_channels = google_monitoring_notification_channel.email[*].id
+  alert_strategy {
+    notification_rate_limit { period = "3600s" }
+    auto_close = "3600s"
+  }
+  documentation {
+    content = "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID prüfen (Bot aus dem Chat entfernt?)."
+  }
+}
+
+# ---------------------------------------------------------------- capacity and abuse
+resource "google_monitoring_alert_policy" "db_load" {
+  for_each     = { cpu = "CPU", memory = "Arbeitsspeicher" }
+  display_name = "Datenbank ausgelastet (${each.value})"
+  combiner     = "OR"
+  conditions {
+    display_name = "${each.value} über 90 % (15 Minuten)"
+    condition_prometheus_query_language {
+      query    = "max(cloudsql_googleapis_com:database_${each.key}_utilization{monitored_resource=\"cloudsql_database\",database_id=\"${local.db_id}\"}) > 0.9"
+      duration = "900s"
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy { auto_close = "3600s" }
+  documentation {
+    content = "Dauerhaft? db_tier in terraform.tfvars erhöhen (z. B. db-custom-1-3840)."
+  }
+}
+
+resource "google_monitoring_alert_policy" "task_backlog" {
+  display_name = "Job-Warteschlange staut sich"
+  combiner     = "OR"
+  conditions {
+    display_name = "mehr als ${var.alert_task_backlog} Aufgaben in der Queue (15 Minuten)"
+    condition_prometheus_query_language {
+      query    = "max(cloudtasks_googleapis_com:queue_depth{monitored_resource=\"cloud_tasks_queue\",queue_id=\"${google_cloud_tasks_queue.jobs.name}\"}) > ${var.alert_task_backlog}"
+      duration = "900s"
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy { auto_close = "1800s" }
+}
+
+resource "google_monitoring_alert_policy" "rate_limited" {
+  display_name = "Viele abgewiesene Anmeldeversuche (429)"
+  combiner     = "OR"
+  conditions {
+    display_name = "mehr als ${var.alert_rate_limited} Antworten 429 in 10 Minuten"
+    condition_prometheus_query_language {
+      query    = "sum(increase(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"expose-api\",response_code=\"429\"}[10m])) > ${var.alert_rate_limited}"
+      duration = "0s"
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy { auto_close = "1800s" }
+  documentation {
+    content = "Möglicher Brute-Force- oder Bot-Angriff. Dauerhaft? enable_cloud_armor = true setzen."
+  }
+}

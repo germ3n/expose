@@ -35,7 +35,7 @@ from app.models import (
 )
 from app.repositories import billing as billing_repo
 from app.repositories import users as users_repo
-from app.services import emails, exposes
+from app.services import emails, exposes, outbox
 from app.services.billing import LIVE_STATUSES, add_months
 
 log = logging.getLogger("cleanup")
@@ -77,6 +77,7 @@ def purge_retained(db: Session, now: datetime) -> None:
     proof = add_months(now, -12 * s.proof_retention_years)
     db.execute(delete(Consent).where(Consent.created_at < proof))
     db.execute(delete(Cancellation).where(Cancellation.created_at < proof))
+    outbox.purge_failed(db, now)
 
 
 def _record(db: Session, user: User, kind: str, ref: str, now: datetime, deletion_at: datetime | None) -> bool:

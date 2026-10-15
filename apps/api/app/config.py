@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     mail_from: str = ""  # defaults to noreply@APP_DOMAIN
     support_email: str = ""  # receives the support form; defaults to support@APP_DOMAIN
     support_messages_per_hour: int = 5  # per client IP
+    # Mails that could not be sent wait in the outbox (app/services/outbox.py) and are retried for this long
+    mail_retry_hours: int = 24
+    mail_failed_retention_days: int = 30  # mails that never went out are kept this long to resend or check, then deleted
 
     # --- sessions / security ------------------------------------------------
     secret_key: str = "dev-insecure-change-me"

@@ -205,3 +205,21 @@ variable "daily_report_schedule" {
   default     = "0 8 * * *"
   description = "Cron (Europe/Berlin) of the daily Telegram report."
 }
+
+variable "alert_job_failures" {
+  type        = number
+  default     = 3
+  description = "Failed background jobs (internal errors) within 15 minutes that raise an alert."
+}
+
+variable "alert_task_backlog" {
+  type        = number
+  default     = 50
+  description = "Tasks waiting in the Cloud Tasks queue for 15 minutes that raise an alert."
+}
+
+variable "alert_rate_limited" {
+  type        = number
+  default     = 100
+  description = "429 answers of the API within 10 minutes that raise an alert (brute force, bots)."
+}

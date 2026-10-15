@@ -45,8 +45,8 @@ Für jeden Dienstleister: Auftragsverarbeitungsvertrag abschließen bzw. dessen 
 
 ### 1.4 Dokumentation und Abläufe (Art. 30, 32–34, 12 DSGVO)
 
-- [ ] **Verzeichnis von Verarbeitungstätigkeiten** anlegen. Die Abschnitte 3 bis 14 der Datenschutzerklärung sind
-      eine brauchbare Vorlage: Zweck, Daten, Empfänger, Rechtsgrundlage, Löschfrist je Verarbeitung.
+- [x] **Verzeichnis von Verarbeitungstätigkeiten**: `docs/VVT.md` (15.10.2026, aus der Datenschutzerklärung
+      abgeleitet, einschließlich Zwischenspeicher nicht versendeter E-Mails). Bei Änderungen mitpflegen.
 - [ ] **Technische und organisatorische Maßnahmen** aufschreiben (Verschlüsselung, Zugriffsrechte, Sicherungen,
       Löschkonzept). Wird auch als Anlage zum Kunden-AVV gebraucht.
 - [ ] **Ablauf bei Datenpannen**: Wer bewertet, wer meldet innerhalb von 72 Stunden an die Aufsichtsbehörde, wie

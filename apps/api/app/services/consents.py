@@ -6,6 +6,8 @@ service) the customer asks us to start early and owes a proportional amount on w
 Abs. 2 BGB). The wording must match the checkbox in the web app (messages: wizard.review.buy.waiver,
 billing.waiver). DRAFT wording: to be confirmed by a lawyer together with the terms.
 """
+import logging
+
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -14,6 +16,8 @@ from app.errors import ApiError
 from app.integrations.registry import get_integrations
 from app.models import Consent, User
 from app.services import emails
+
+log = logging.getLogger("consents")
 
 WAIVER: dict[str, dict[str, str]] = {
     "expose": {
@@ -52,7 +56,8 @@ def record_waiver(db: Session, user: User, what: str, ref: str) -> Consent:
 
 
 def send_confirmation(db: Session, user: User, ref: str, item: str) -> None:
-    """Order confirmation on a durable medium (§ 312f BGB) including the consent, after the payment went through."""
+    """Order confirmation on a durable medium (§ 312f BGB) including the consent, after the payment went through.
+    A failed mail is logged (and alerted on) but never blocks the webhook that unlocks what the customer paid for."""
     c = (db.query(Consent).filter(Consent.user_id == user.id, Consent.ref == ref, Consent.kind == "withdrawal_waiver")
          .order_by(Consent.created_at.desc()).first())
     base = get_settings().app_base_url.rstrip("/")
@@ -61,4 +66,7 @@ def send_confirmation(db: Session, user: User, ref: str, item: str) -> None:
         consent=(f"{c.text}\n({c.created_at:%d.%m.%Y %H:%M} UTC)" if c else "-"),
         terms=f"{base}/{user.locale}/legal/terms", withdrawal=f"{base}/{user.locale}/legal/withdrawal",
     )
-    get_integrations().mailer.send(user.email, subject, body)
+    try:
+        get_integrations().mailer.send(user.email, subject, body)
+    except Exception:  # noqa: BLE001  support re-sends it by hand
+        log.exception("order confirmation mail failed for user %s (%s)", user.id, ref)

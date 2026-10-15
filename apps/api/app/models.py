@@ -312,3 +312,22 @@ class RateLimitCounter(Base):
     key: Mapped[str] = mapped_column(String(128), primary_key=True)
     window_start: Mapped[int] = mapped_column(Integer, primary_key=True)  # unix time the window began
     count: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class OutboxMail(Base):
+    """A mail that could not be sent (app/services/outbox.py): retried until it goes out, then deleted at once.
+    One that still fails after MAIL_RETRY_HOURS stays as "failed" for MAIL_FAILED_RETENTION_DAYS."""
+
+    __tablename__ = "mail_outbox"
+    __table_args__ = (Index("ix_mail_outbox_status_next", "status", "next_attempt_at"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    to: Mapped[str] = mapped_column(String(255))
+    subject: Mapped[str] = mapped_column(String(500))
+    body: Mapped[str] = mapped_column(Text)
+    reply_to: Mapped[str | None] = mapped_column(String(255))
+    status: Mapped[str] = mapped_column(String(16), default="pending")  # pending | failed
+    attempts: Mapped[int] = mapped_column(Integer, default=1)
+    last_error: Mapped[str | None] = mapped_column(String(500))
+    next_attempt_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime)  # a link in the mail stops working then
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)

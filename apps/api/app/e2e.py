@@ -10,6 +10,7 @@ import hashlib
 import hmac
 import json
 from contextvars import ContextVar
+from datetime import datetime
 
 from app.config import get_settings
 
@@ -51,7 +52,7 @@ def _mail_key(email: str) -> str:
     return f"e2e/mail/{hashlib.sha256(email.lower().encode()).hexdigest()}.json"
 
 
-def send_mail(to: str, subject: str, body: str) -> None:
+def send_mail(to: str, subject: str, body: str, expires_at: datetime | None = None) -> None:
     """Sends a mail, except to a test address: that one is stored instead (no bounces from addresses nobody owns)."""
     from app.integrations.registry import get_integrations  # late: the registry imports half the app
 
@@ -59,7 +60,7 @@ def send_mail(to: str, subject: str, body: str) -> None:
         get_integrations().storage.put(_mail_key(to), json.dumps({"subject": subject, "body": body}).encode(),
                                        "application/json")
         return
-    get_integrations().mailer.send(to, subject, body)
+    get_integrations().mailer.send(to, subject, body, expires_at=expires_at)
 
 
 def last_mail(email: str) -> dict | None:

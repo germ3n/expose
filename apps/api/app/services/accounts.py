@@ -120,7 +120,7 @@ def send_verification(user: User) -> None:
     token = _verify_serializer().dumps({"uid": user.id, "email": user.email})
     link = f"{s.app_base_url.rstrip('/')}/{user.locale}/verify-email?token={token}"
     subject, body = emails.render("verify_email", user.locale, link=link, hours=s.email_verify_hours)
-    e2e.send_mail(user.email, subject, body)
+    e2e.send_mail(user.email, subject, body, expires_at=utcnow() + timedelta(hours=s.email_verify_hours))
 
 
 def verify_email(db: Session, token: str) -> None:
@@ -162,11 +162,12 @@ def forgot_password(db: Session, email: str) -> None:
         return
     s = get_settings()
     token = new_token()
-    users_repo.add_reset_token(db, token_hash(token), user.id, utcnow() + timedelta(minutes=s.password_reset_minutes))
+    expires_at = utcnow() + timedelta(minutes=s.password_reset_minutes)
+    users_repo.add_reset_token(db, token_hash(token), user.id, expires_at)
     db.commit()
     link = f"{s.app_base_url.rstrip('/')}/{user.locale}/reset-password?token={token}"
     subject, body = emails.render("password_reset", user.locale, link=link, minutes=s.password_reset_minutes)
-    e2e.send_mail(user.email, subject, body)
+    e2e.send_mail(user.email, subject, body, expires_at=expires_at)
 
 
 def reset_password(db: Session, token: str, password: str) -> None:

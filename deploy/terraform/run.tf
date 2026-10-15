@@ -220,8 +220,9 @@ resource "google_cloud_run_v2_service_iam_member" "public" {
 # ---------------------------------------------------------------- jobs: migrations + daily retention cleanup
 resource "google_cloud_run_v2_job" "job" {
   for_each = {
-    migrate = ["alembic", "upgrade", "head"]
-    cleanup = ["python", "-m", "app.cli", "cleanup"]
+    migrate    = ["alembic", "upgrade", "head"]
+    cleanup    = ["python", "-m", "app.cli", "cleanup"]
+    mail-retry = ["python", "-m", "app.cli", "mail-retry"]
   }
   name                = "expose-${each.key}"
   location            = var.region
@@ -277,8 +278,14 @@ resource "google_cloud_run_v2_job" "job" {
   ]
 }
 
+moved {
+  from = google_cloud_run_v2_job_iam_member.scheduler_runs_cleanup
+  to   = google_cloud_run_v2_job_iam_member.scheduler_runs_cleanup["cleanup"]
+}
+
 resource "google_cloud_run_v2_job_iam_member" "scheduler_runs_cleanup" {
-  name     = google_cloud_run_v2_job.job["cleanup"].name
+  for_each = toset(["cleanup", "mail-retry"])
+  name     = google_cloud_run_v2_job.job[each.value].name
   location = var.region
   role     = "roles/run.invoker"
   member   = "serviceAccount:${google_service_account.scheduler.email}"
@@ -293,6 +300,23 @@ resource "google_cloud_scheduler_job" "cleanup" {
   http_target {
     http_method = "POST"
     uri         = "https://run.googleapis.com/v2/projects/${var.project_id}/locations/${var.region}/jobs/${google_cloud_run_v2_job.job["cleanup"].name}:run"
+    oauth_token {
+      service_account_email = google_service_account.scheduler.email
+    }
+  }
+  depends_on = [google_project_service.apis]
+}
+
+# Mails that failed wait in the outbox (apps/api/app/services/outbox.py) and are sent again from here.
+resource "google_cloud_scheduler_job" "mail_retry" {
+  name      = "expose-mail-retry"
+  region    = var.region
+  schedule  = "*/10 * * * *"
+  time_zone = "Europe/Berlin"
+
+  http_target {
+    http_method = "POST"
+    uri         = "https://run.googleapis.com/v2/projects/${var.project_id}/locations/${var.region}/jobs/${google_cloud_run_v2_job.job["mail-retry"].name}:run"
     oauth_token {
       service_account_email = google_service_account.scheduler.email
     }

@@ -135,7 +135,9 @@ Payments are handled by Stripe. You enter payment details (e.g. card number) dir
 
 We send e-mails that are necessary for the service: confirmation of the e-mail address, password reset, order confirmations, acknowledgements of receipt of cancellations, notices about subscriptions and payments, and reminders before the account and content are deleted. We do not send advertising by e-mail without your separate consent.
 
-- Legal basis: Art. 6(1)(b) GDPR.
+If an e-mail cannot be sent because of a technical fault, we store it (recipient address, subject, content, error message) and retry sending it for up to 24 hours. Once it has been sent, it is deleted immediately. E-mails with a link that expires (password reset, e-mail confirmation) are not sent after the link has expired and are deleted. An e-mail that still could not be sent after 24 hours is kept for at most 30 days so that we can deliver it by hand or investigate the fault, and is deleted afterwards.
+
+- Legal basis: Art. 6(1)(b) GDPR; for temporarily storing e-mails that could not be sent, also Art. 6(1)(f) GDPR (reliable delivery of the notices needed for the contract).
 - Provider: Resend, Inc., San Francisco, USA (sending the e-mails on our behalf; see section 16).
 
 ## 12. Support form and contact
@@ -192,6 +194,7 @@ Beyond that, we pass on data only where we are legally obliged to do so or where
 - **Deletion by you:** you can delete individual brochures and your whole account yourself at any time. A running subscription must be cancelled first.
 - **Invoices:** are kept for the statutory retention period, but are no longer linked to an account after the account is deleted, and are deleted afterwards (in our systems after 8 years). We delete the customer record at Stripe (e-mail address, name, address) together with the account; Stripe keeps the issued invoices as required by its legal obligations.
 - **Records of orders and cancellations:** 4 years, see section 10.
+- **E-mails that could not be sent:** until they are sent, at most 24 hours; after that at most 30 more days, see section 11.
 - **Sessions:** expire after 30 days. E-mail confirmation links are valid for 48 hours.
 - **Backups:** are overwritten after 7 days.
 

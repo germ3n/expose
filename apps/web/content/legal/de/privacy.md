@@ -135,7 +135,9 @@ Zahlungen wickelt Stripe ab. Zahlungsdaten (z. B. Kartennummer) geben Sie direkt
 
 Wir senden E-Mails, die für den Dienst nötig sind: Bestätigung der E-Mail-Adresse, Zurücksetzen des Passworts, Bestellbestätigungen, Eingangsbestätigungen von Kündigungen, Hinweise zu Abonnement und Zahlungen sowie Erinnerungen vor der Löschung von Konto und Inhalten. Werbung per E-Mail versenden wir nicht ohne Ihre gesonderte Einwilligung.
 
-- Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+Kann eine E-Mail wegen einer technischen Störung nicht versendet werden, speichern wir sie (Empfängeradresse, Betreff, Inhalt, Fehlermeldung) und versuchen den Versand bis zu 24 Stunden lang erneut. Nach erfolgreichem Versand wird sie sofort gelöscht. E-Mails mit einem befristeten Link (Passwort zurücksetzen, E-Mail-Bestätigung) senden wir nach Ablauf des Links nicht mehr nach und löschen sie. Eine E-Mail, die auch nach 24 Stunden nicht versendet werden konnte, bewahren wir höchstens 30 Tage auf, um sie von Hand zuzustellen oder den Fehler zu klären, und löschen sie dann.
+
+- Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO; für die Zwischenspeicherung nicht versendeter E-Mails zusätzlich Art. 6 Abs. 1 lit. f DSGVO (zuverlässige Zustellung der für den Vertrag nötigen Mitteilungen).
 - Anbieter: Resend, Inc., San Francisco, USA (Versand der E-Mails in unserem Auftrag; siehe Abschnitt 16).
 
 ## 12. Support-Formular und Kontakt
@@ -192,6 +194,7 @@ Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichte
 - **Löschung durch Sie:** Sie können einzelne Exposés und Ihr gesamtes Konto jederzeit selbst löschen. Ein laufendes Abonnement muss vorher gekündigt werden.
 - **Rechnungen:** bleiben für die gesetzliche Aufbewahrungsfrist gespeichert, sind nach der Kontolöschung aber nicht mehr mit einem Konto verknüpft, und werden danach gelöscht (bei uns nach 8 Jahren). Den Kundendatensatz bei Stripe (E-Mail-Adresse, Name, Anschrift) löschen wir zusammen mit dem Konto; die ausgestellten Rechnungen bewahrt Stripe im Rahmen der gesetzlichen Pflichten auf.
 - **Nachweise zu Bestellungen und Kündigungen:** 4 Jahre, siehe Abschnitt 10.
+- **Nicht versendete E-Mails:** bis zum erfolgreichen Versand, höchstens 24 Stunden; danach noch höchstens 30 Tage, siehe Abschnitt 11.
 - **Sitzungen:** laufen nach 30 Tagen ab. Links zur E-Mail-Bestätigung gelten 48 Stunden.
 - **Datensicherungen:** werden nach 7 Tagen überschrieben.
 

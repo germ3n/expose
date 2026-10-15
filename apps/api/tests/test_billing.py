@@ -109,6 +109,19 @@ def test_webhook_signature_and_idempotency(client, user):
         assert s.query(Order).count() == 1
 
 
+def test_webhook_unlocks_even_when_the_confirmation_mail_fails(client, user, monkeypatch, caplog):
+    from app.integrations.registry import get_integrations
+
+    def broken(*a, **kw):
+        raise ConnectionError("smtp down")
+
+    monkeypatch.setattr(get_integrations().mailer, "send", broken)
+    e = create_expose(client, DE_FULL)
+    assert post_event(client, _checkout_event(e["id"], user["id"])).status_code == 200
+    assert client.get(f"/api/exposes/{e['id']}").json()["status"] == "purchased"
+    assert "order confirmation mail failed" in caplog.text  # the line the mail alert matches
+
+
 def test_webhook_does_not_downgrade_downloaded(client, user):
     e = create_expose(client, DE_FULL)
     post_event(client, _checkout_event(e["id"], user["id"]))
