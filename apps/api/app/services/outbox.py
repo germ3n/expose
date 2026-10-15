@@ -3,14 +3,14 @@ mail-retry`, every 10 minutes) sends it again with growing pauses. Sent mails ar
 fails after MAIL_RETRY_HOURS is marked failed (alerted on) and deleted after MAIL_FAILED_RETENTION_DAYS. A mail with
 a link that expires (password reset, e-mail confirmation) is dropped once the link is dead: the user asks for a new one.
 
-The log lines "mail failed, queued for retry" and "mail permanently failed" are what the alerts in
-deploy/terraform/monitoring.tf match; they carry no address.
+The log lines "mail failed, queued for retry" and "mail permanently failed", and the job's `waiting_over_1h` count
+(a backlog: mail keeps failing), are what the alerts in deploy/terraform/monitoring.tf match; they carry no address.
 """
 import logging
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -61,6 +61,7 @@ class RetryReport:
     retry_later: int = 0
     failed: int = 0
     expired: int = 0
+    waiting_over_1h: int = 0  # still pending after this run and older than an hour
 
 
 def retry_pending(db: Session, now: datetime | None = None, limit: int = 200) -> RetryReport:
@@ -97,6 +98,8 @@ def retry_pending(db: Session, now: datetime | None = None, limit: int = 200) ->
             db.delete(m)
             report.sent += 1
     db.commit()
+    report.waiting_over_1h = db.scalar(select(func.count()).select_from(OutboxMail).where(
+        OutboxMail.status == "pending", OutboxMail.created_at <= now - timedelta(hours=1))) or 0
     return report
 
 

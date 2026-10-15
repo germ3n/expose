@@ -98,3 +98,11 @@ def test_failed_mails_are_purged_after_the_retention_period(db, mailer, monkeypa
     purge_retained(db, utcnow() + timedelta(days=31))
     db.commit()
     assert _rows(db) == []
+
+
+def test_reports_the_backlog(db, mailer, monkeypatch):
+    monkeypatch.setattr(mailer, "inner", Flaky())
+    for i in range(3):
+        mailer.send(f"user{i}@example.com", "Hallo", "Text")
+    assert outbox.retry_pending(db, utcnow() + timedelta(minutes=30)).waiting_over_1h == 0
+    assert outbox.retry_pending(db, utcnow() + timedelta(minutes=61)).waiting_over_1h == 3

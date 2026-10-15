@@ -223,3 +223,9 @@ variable "alert_rate_limited" {
   default     = 100
   description = "429 answers of the API within 10 minutes that raise an alert (brute force, bots)."
 }
+
+variable "alert_mail_backlog" {
+  type        = number
+  default     = 5
+  description = "Mails waiting in the outbox for more than an hour that raise an alert."
+}

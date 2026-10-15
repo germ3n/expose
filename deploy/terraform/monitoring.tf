@@ -435,6 +435,26 @@ resource "google_monitoring_alert_policy" "mail_failures" {
   }
 }
 
+# The mail-retry job logs its counts as JSON; a growing backlog means mail keeps failing (e.g. Resend is down).
+resource "google_monitoring_alert_policy" "mail_backlog" {
+  display_name = "E-Mails stauen sich"
+  combiner     = "OR"
+  conditions {
+    display_name = "mehr als ${var.alert_mail_backlog} E-Mails warten länger als eine Stunde"
+    condition_matched_log {
+      filter = "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"expose-mail-retry\" AND jsonPayload.waiting_over_1h>${var.alert_mail_backlog}"
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy {
+    notification_rate_limit { period = "3600s" }
+    auto_close = "3600s"
+  }
+  documentation {
+    content = "Mails werden seit über einer Stunde nicht zugestellt. Resend-Status und SMTP_PASSWORD prüfen; die Mails werden automatisch nachgesendet, sobald der Versand wieder geht."
+  }
+}
+
 resource "google_monitoring_alert_policy" "mail_given_up" {
   display_name = "E-Mail endgültig nicht zustellbar"
   combiner     = "OR"
