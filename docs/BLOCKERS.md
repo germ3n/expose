@@ -115,7 +115,9 @@ These depend on production settings. If one is wrong, it fails for everyone.
 - [x] Rate limits ran on SQLite in tests only; watch the first real 429s on MySQL.
 - [ ] One real payment in live mode with a real card (then refund it): checkout, webhook, invoice with the correct
       company data and VAT, waiver consent stored, confirmation mail.
-- [ ] `/kuendigen`: send a cancellation and check the confirmation mail and the `cancellations` row.
+- [x] `/kuendigen`: send a cancellation and check the confirmation mail and the `cancellations` row. Verified
+      2026-10-15 on homepage.gs (ordinary and extraordinary, without subscription). The support copy arrives too.
+      Still open: a test with an active subscription (end date in the mail, then resume).
 
 ## 4. Should be done soon, not blocking
 
