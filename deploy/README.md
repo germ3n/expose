@@ -41,5 +41,12 @@ Every later release is just `deploy/deploy.sh`.
 
 ## Not covered
 
-Terraform was validated (`terraform validate`) but not applied against a real project here. No monitoring or alert
-policies yet; Cloud Run and LB logs are enabled by default.
+Cloud Run and LB logs are enabled by default.
+
+## Monitoring
+
+`terraform/monitoring.tf` sets up an uptime check on `/api/health`, alerts (site down, 5xx rate per service, failed
+Cloud Run job, database down, too many DB connections) and a monthly budget (`budget_amount`, `billing_account`).
+Everything is published to the Pub/Sub topic `expose-alerts`; the function in `alerts/` relays it to the Telegram chat
+of `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`, and `alert_email` gets the alerts directly. Test the chain with
+`gcloud pubsub topics publish expose-alerts --message '{"incident":{"policy_name":"Test","state":"open"}}'`.

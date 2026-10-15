@@ -9,6 +9,10 @@ terraform {
       source  = "hashicorp/random"
       version = "~> 3.6"
     }
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.4"
+    }
   }
   # Recommended: keep state in a GCS bucket you create by hand, e.g.
   # backend "gcs" { bucket = "<project>-tfstate" prefix = "expose" }
@@ -19,6 +23,8 @@ terraform {
 }
 
 provider "google" {
-  project = var.project_id
-  region  = var.region
+  project               = var.project_id
+  region                = var.region
+  billing_project       = var.project_id # quota project for the Billing Budgets API under user credentials
+  user_project_override = true
 }

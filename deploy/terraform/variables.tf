@@ -156,3 +156,33 @@ variable "deletion_protection" {
   default     = true
   description = "Protects the Cloud SQL instance and bucket from terraform destroy"
 }
+
+variable "alert_email" {
+  type        = string
+  default     = ""
+  description = "Second channel for alerts and budget notifications besides Telegram (empty = Telegram only)."
+}
+
+variable "budget_amount" {
+  type        = number
+  default     = 100
+  description = "Monthly Google Cloud budget in the billing account's currency; alerts at 50/80/100 % and a forecast of 100 %."
+}
+
+variable "alert_error_ratio" {
+  type        = number
+  default     = 0.05
+  description = "Share of 5xx responses per Cloud Run service (over 10 minutes, at least 10 errors) that raises an alert."
+}
+
+variable "alert_db_connections" {
+  type        = number
+  default     = 150
+  description = "Open Cloud SQL connections that raise an alert (api + worker instances x (DB_POOL_SIZE + overflow) must stay below the tier's max_connections)."
+}
+
+variable "billing_account" {
+  type        = string
+  default     = ""
+  description = "Billing account id (XXXXXX-XXXXXX-XXXXXX, `gcloud billing projects describe <project>`) for the cost budget; empty = no budget."
+}

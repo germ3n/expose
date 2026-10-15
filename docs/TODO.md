@@ -27,7 +27,8 @@ Entschieden am 14.10.2026:
 
 - [ ] Getrennte Google-Cloud-Projekte für `dev` und `staging` (bisher gibt es nur ein Projekt).
 - [ ] Restore-Test der Datenbank-Sicherung (tägliche Sicherung und Point-in-Time-Recovery sind eingerichtet).
-- [ ] Monitoring und Alarme (Erreichbarkeit, Fehlerquote, Datenbank-Verbindungen) sowie ein Budget-Alarm für die Kosten.
+- [x] Monitoring und Alarme (Erreichbarkeit, Fehlerquote, Datenbank-Verbindungen) sowie ein Budget-Alarm für die Kosten: `deploy/terraform/monitoring.tf`, Meldungen per Telegram und an `alert_email`.
+- [ ] Ausgabenlimit für die KI in der Anthropic-Konsole setzen (deckt das Google-Budget nicht ab).
 
 ## D. Umsetzung
 

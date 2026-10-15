@@ -79,8 +79,9 @@ Tick an item when it is done and verified on the live site.
       verification for the final domain.
 - [ ] **Mail deliverability.** SPF, DKIM and DMARC for the sending domain (`docs/DEPLOY.md` lists SPF and DKIM only).
 - [ ] **Two-factor sign-in** on Google Cloud, Stripe, GitHub and the mail provider (the AVV annex promises it).
-- [ ] **Monitoring and alerts** (availability, error rate, database connections), a budget alert for Google Cloud and
-      a spending limit for the AI provider.
+- [x] **Monitoring and alerts** (availability, error rate, database connections), a budget alert for Google Cloud:
+      `deploy/terraform/monitoring.tf`, to Telegram and `alert_email` (set up 2026-10-15).
+- [ ] **Spending limit for the AI provider** (Anthropic console: monthly limit and usage notification).
 - [ ] **Restore test** of the database backup.
 
 ## 2. Deploy steps still open
