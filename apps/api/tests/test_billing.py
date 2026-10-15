@@ -569,6 +569,7 @@ def test_purchase_needs_the_withdrawal_waiver_and_confirms_it(client, user, db, 
     mailer.outbox.clear()
     complete_checkout(client, r.json()["url"])
     mail = next(m for m in mailer.outbox if m["subject"].startswith("Ihre Bestellung"))
+    assert "{" not in mail["subject"] and "{" not in mail["body"]  # every placeholder filled
     assert mail["to"] == "anna@example.com" and c.text in mail["body"] and "/de/legal/withdrawal" in mail["body"]
 
 

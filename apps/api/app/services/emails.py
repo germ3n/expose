@@ -52,4 +52,4 @@ def render(kind: str, locale: str, **kw) -> tuple[str, str]:
     subject, body = _T[kind].get(locale, _T[kind]["en"])
     kw.setdefault("link", get_settings().app_base_url)
     kw.setdefault("brand", get_settings().app_name)
-    return subject, body.format(**kw)
+    return subject.format(**kw), body.format(**kw)
