@@ -278,11 +278,6 @@ resource "google_cloud_run_v2_job" "job" {
   ]
 }
 
-moved {
-  from = google_cloud_run_v2_job_iam_member.scheduler_runs_cleanup
-  to   = google_cloud_run_v2_job_iam_member.scheduler_runs_cleanup["cleanup"]
-}
-
 resource "google_cloud_run_v2_job_iam_member" "scheduler_runs_cleanup" {
   for_each = toset(["cleanup", "mail-retry"])
   name     = google_cloud_run_v2_job.job[each.value].name
