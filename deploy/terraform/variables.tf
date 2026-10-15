@@ -186,3 +186,22 @@ variable "billing_account" {
   default     = ""
   description = "Billing account id (XXXXXX-XXXXXX-XXXXXX, `gcloud billing projects describe <project>`) for the cost budget; empty = no budget."
 }
+
+variable "anthropic_admin_key" {
+  type        = string
+  default     = ""
+  sensitive   = true
+  description = "Anthropic Admin API key (sk-ant-admin01-..., Console > Settings > Admin keys; organizations only) for the Claude costs in the daily Telegram report. Empty = report without costs."
+}
+
+variable "claude_daily_warn_usd" {
+  type        = number
+  default     = 20
+  description = "Claude spend (USD) on one day above which the daily report adds a warning (0 = no warning)."
+}
+
+variable "daily_report_schedule" {
+  type        = string
+  default     = "0 8 * * *"
+  description = "Cron (Europe/Berlin) of the daily Telegram report."
+}

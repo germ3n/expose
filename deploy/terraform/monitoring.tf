@@ -263,8 +263,18 @@ resource "google_cloudfunctions2_function" "alerts" {
     service_account_email = google_service_account.alerts.email
     ingress_settings      = "ALLOW_INTERNAL_ONLY"
     environment_variables = {
-      TELEGRAM_CHAT_ID = var.app_env["TELEGRAM_CHAT_ID"]
-      STATE_BUCKET     = google_storage_bucket.alerts.name
+      TELEGRAM_CHAT_ID      = var.app_env["TELEGRAM_CHAT_ID"]
+      STATE_BUCKET          = google_storage_bucket.alerts.name
+      CLAUDE_DAILY_WARN_USD = tostring(var.claude_daily_warn_usd)
+    }
+    dynamic "secret_environment_variables" {
+      for_each = google_secret_manager_secret.anthropic_admin[*].secret_id
+      content {
+        key        = "ANTHROPIC_ADMIN_KEY"
+        project_id = var.project_id
+        secret     = secret_environment_variables.value
+        version    = "latest"
+      }
     }
     secret_environment_variables {
       key        = "TELEGRAM_BOT_TOKEN"
@@ -285,6 +295,8 @@ resource "google_cloudfunctions2_function" "alerts" {
     google_secret_manager_secret_iam_member.alerts_telegram,
     google_storage_bucket_iam_member.alerts_state,
     google_project_iam_member.alerts_receives_events,
+    google_secret_manager_secret_iam_member.alerts_anthropic_admin,
+    google_secret_manager_secret_version.anthropic_admin,
   ]
 }
 
@@ -295,4 +307,62 @@ resource "google_cloud_run_service_iam_member" "alerts_invoker" {
   service  = google_cloudfunctions2_function.alerts[0].service_config[0].service
   role     = "roles/run.invoker"
   member   = "serviceAccount:${google_service_account.alerts.email}"
+}
+
+# ---------------------------------------------------------------- Claude API (Anthropic)
+# Anthropic has no API for the credit balance or auto-reload events. What is visible: calls rejected with
+# "credit balance is too low" (logged by api, worker and jobs), and the daily cost report of the Admin API.
+resource "google_monitoring_alert_policy" "claude_credit" {
+  display_name = "Claude-Guthaben aufgebraucht"
+  combiner     = "OR"
+  conditions {
+    display_name = "Anthropic lehnt Aufrufe ab: credit balance is too low"
+    condition_matched_log {
+      filter = "resource.type=(\"cloud_run_revision\" OR \"cloud_run_job\") AND textPayload:\"credit balance is too low\""
+    }
+  }
+  notification_channels = local.alert_channels
+  alert_strategy {
+    notification_rate_limit { period = "3600s" } # at most one message per hour while it lasts
+    auto_close = "3600s"
+  }
+  documentation {
+    content = "Guthaben aufladen: https://platform.claude.com/settings/billing (KI-Funktionen fallen bis dahin aus)."
+  }
+}
+
+resource "google_secret_manager_secret" "anthropic_admin" {
+  count     = var.anthropic_admin_key == "" ? 0 : 1
+  secret_id = "expose-anthropic-admin-key"
+  replication {
+    auto {}
+  }
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_secret_manager_secret_version" "anthropic_admin" {
+  count       = var.anthropic_admin_key == "" ? 0 : 1
+  secret      = google_secret_manager_secret.anthropic_admin[0].id
+  secret_data = var.anthropic_admin_key
+}
+
+resource "google_secret_manager_secret_iam_member" "alerts_anthropic_admin" {
+  count     = var.anthropic_admin_key == "" ? 0 : 1
+  secret_id = google_secret_manager_secret.anthropic_admin[0].id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.alerts.email}"
+}
+
+# Daily report: the scheduler publishes {"daily_report": true}, the relay fetches the costs and sends them.
+resource "google_cloud_scheduler_job" "daily_report" {
+  count     = local.telegram_alerts ? 1 : 0
+  name      = "expose-daily-report"
+  region    = var.region
+  schedule  = var.daily_report_schedule
+  time_zone = "Europe/Berlin"
+  pubsub_target {
+    topic_name = google_pubsub_topic.alerts.id
+    data       = base64encode(jsonencode({ daily_report = true }))
+  }
+  depends_on = [google_project_service.apis]
 }
