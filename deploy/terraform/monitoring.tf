@@ -436,20 +436,29 @@ resource "google_monitoring_alert_policy" "mail_failures" {
 }
 
 # The mail-retry job logs its counts as JSON; a growing backlog means mail keeps failing (e.g. Resend is down).
+# A metric, not a log match: the backlog is a state the job reports every 10 minutes, so the alert can close
+# ("Behoben") once it is gone. The other log alarms are single events: no new line does not mean fixed.
+resource "google_logging_metric" "mail_backlog" {
+  name   = "expose_mail_backlog"
+  filter = "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"expose-mail-retry\" AND jsonPayload.waiting_over_1h>${var.alert_mail_backlog}"
+  metric_descriptor {
+    metric_kind = "DELTA"
+    value_type  = "INT64"
+  }
+}
+
 resource "google_monitoring_alert_policy" "mail_backlog" {
   display_name = "E-Mails stauen sich"
   combiner     = "OR"
   conditions {
     display_name = "mehr als ${var.alert_mail_backlog} E-Mails warten länger als eine Stunde"
-    condition_matched_log {
-      filter = "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"expose-mail-retry\" AND jsonPayload.waiting_over_1h>${var.alert_mail_backlog}"
+    condition_prometheus_query_language {
+      query    = "sum(increase(logging_googleapis_com:user_${google_logging_metric.mail_backlog.name}{monitored_resource=\"cloud_run_job\"}[20m])) > 0"
+      duration = "0s"
     }
   }
   notification_channels = local.alert_channels
-  alert_strategy {
-    notification_rate_limit { period = "3600s" }
-    auto_close = "3600s"
-  }
+  alert_strategy { auto_close = "1800s" }
   documentation {
     content = "Mails werden seit über einer Stunde nicht zugestellt. Resend-Status und SMTP_PASSWORD prüfen; die Mails werden automatisch nachgesendet, sobald der Versand wieder geht."
   }
