@@ -50,3 +50,41 @@ budget_amount       = 100 # Google Cloud per month, in the billing-account curre
 billing_account     = "014CAE-EDE8F7-43F92C"
 enable_daily_report = true # Claude cost report; set the admin key once via the secret overlay (key ANTHROPIC_ADMIN_KEY)
 # claude_daily_warn_usd = 20
+
+# ---- everything below is optional; shown with its default. Uncomment a line to override. ----
+
+# bot check (set the site key here + the matching secret via the overlay: key.sh / SECRET_OVERLAY)
+# next_public_turnstile_site_key = ""   # Cloudflare Turnstile site key  (+ secret TURNSTILE_SECRET_KEY)
+# next_public_friendly_sitekey   = ""   # Friendly Captcha site key       (+ secret FRIENDLY_CAPTCHA_API_KEY)
+# captcha_provider               = ""   # "turnstile" | "friendly" | "" (auto; only needed when both are set)
+
+# models
+# short_text_model = ""   # short texts (location/contact); empty = text model. (Or set SHORT_TEXT_MODEL in app_env.)
+
+# domain / CDN
+# www_redirect = true    # also serve www.<domain> and redirect to <domain> (needs a www DNS A record to the LB IP)
+# enable_cdn   = false   # Cloud CDN on the web backend (honours Next.js Cache-Control)
+
+# database
+# db_tier              = "db-g1-small"
+# db_high_availability = false
+# deletion_protection  = true   # protect the Cloud SQL instance and bucket from `terraform destroy`
+
+# scaling (Cloud Run instances)
+# api_min_instances    = 0
+# api_max_instances    = 10
+# web_min_instances    = 0
+# web_max_instances    = 10
+# worker_max_instances = 5      # each holds DB connections + a Chromium; keep this low
+
+# Cloud Armor (needs enable_cloud_armor = true)
+# armor_rate_limit_per_minute = 600   # per-IP request limit across the whole site
+
+# alert thresholds (defaults shown)
+# alert_error_ratio     = 0.05        # share of 5xx per service (10 min, >=10 errors)
+# alert_db_connections  = 150         # open Cloud SQL connections
+# alert_job_failures    = 3           # failed background jobs in 15 min
+# alert_task_backlog    = 50          # tasks queued for 15 min
+# alert_rate_limited    = 100         # 429 answers in 10 min
+# alert_mail_backlog    = 5           # mails waiting >1h in the outbox
+# daily_report_schedule = "0 8 * * *" # cron (Europe/Berlin) for the daily Telegram report
