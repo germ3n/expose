@@ -191,7 +191,17 @@ variable "anthropic_admin_key" {
   type        = string
   default     = ""
   sensitive   = true
-  description = "Anthropic Admin API key (sk-ant-admin01-..., Console > Settings > Admin keys; organizations only) for the Claude costs in the daily Telegram report. Empty = report without costs."
+  description = "Anthropic Admin API key (sk-ant-admin01-..., Console > Settings > Admin keys; organizations only) for the Claude costs in the daily Telegram report. Seeds the secret on first create only; the live value is owned by Secret Manager (see enable_daily_report)."
+}
+
+variable "enable_daily_report" {
+  type        = bool
+  default     = false
+  description = <<-E
+    Whether the daily Telegram cost report runs (creates the ANTHROPIC_ADMIN_KEY secret, scheduler and IAM). The key's
+    VALUE is managed in Secret Manager out of band (deploy secret overlay / console), not from tfvars, so CI needs no
+    admin key in the repo. Set the value once via the overlay after enabling.
+  E
 }
 
 variable "claude_daily_warn_usd" {

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build, push and roll out all services:  deploy/deploy.sh [image-tag]
 # Needs: gcloud (logged in: `gcloud auth login && gcloud auth application-default login`), terraform, docker buildx.
-# Settings come from deploy/terraform/terraform.tfvars (copy terraform.tfvars.example).
+# Config comes from deploy/terraform/config.auto.tfvars (committed). Secret VALUES come from terraform.tfvars and are
+# pushed to Secret Manager by the secret-sync step below: edit a value in terraform.tfvars and re-run to rotate it.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,11 +25,54 @@ FACEBOOK_SIGNIN="$(echo 'contains(nonsensitive(keys(var.app_secrets)), "FACEBOOK
 REGISTRY="$REGION-docker.pkg.dev/$PROJECT/expose"
 APPLY=(terraform apply -input=false -var "image_tag=$TAG")
 
-echo "==> 1/4 base infrastructure (APIs, Artifact Registry)"
-"${APPLY[@]}" -target=google_project_service.apis -target=google_artifact_registry_repository.main
+# ---- Telegram notification on success/failure --------------------------------------------------------------------
+TG_CHAT="$(echo 'lookup(var.app_env, "TELEGRAM_CHAT_ID", "")' | terraform console | tr -d '"')"
+TG_TOKEN="$(gcloud secrets versions access latest --secret=expose-telegram-bot-token --project "$PROJECT" 2>/dev/null \
+  || { echo 'lookup(var.app_secrets, "TELEGRAM_BOT_TOKEN", "")' | terraform console | tr -d '"'; })"
+notify() {
+  [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ] || return 0
+  curl -s -o /dev/null --max-time 10 "https://api.telegram.org/bot$TG_TOKEN/sendMessage" \
+    --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$1" || true
+}
+trap 'rc=$?; if [ $rc -eq 0 ]; then notify "✅ Deploy $TAG erfolgreich ($DOMAIN)"; else notify "🔴 Deploy $TAG fehlgeschlagen (Schritt \"${STAGE:-?}\", exit $rc)"; fi' EXIT
+
+STAGE="base infrastructure + secret containers"
+echo "==> 1/5 $STAGE"
+"${APPLY[@]}" \
+  -target=google_project_service.apis \
+  -target=google_artifact_registry_repository.main \
+  -target=google_secret_manager_secret.app \
+  -target=google_secret_manager_secret_version.app \
+  -target=google_secret_manager_secret.anthropic_admin \
+  -target=google_secret_manager_secret_version.anthropic_admin
 gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
 
-echo "==> 2/4 build and push images ($TAG)"
+STAGE="secret sync"
+echo "==> 2/5 $STAGE (push changed values from terraform.tfvars; unchanged keys are left alone)"
+SECRETS_JSON="$(echo 'jsonencode(merge(var.app_secrets, var.anthropic_admin_key == "" ? {} : { ANTHROPIC_ADMIN_KEY = var.anthropic_admin_key }))' | terraform console)"
+SECRETS_JSON="$SECRETS_JSON" PROJECT="$PROJECT" python3 - <<'PY'
+import json, os, subprocess
+data = json.loads(json.loads(os.environ["SECRETS_JSON"]))  # console returns a JSON-encoded string literal
+project = os.environ["PROJECT"]
+for key, value in data.items():
+    sid = "expose-" + key.lower().replace("_", "-")
+    cur = subprocess.run(["gcloud", "secrets", "versions", "access", "latest", "--secret", sid,
+                          "--project", project], capture_output=True, text=True)
+    if cur.returncode != 0:
+        print(f"  seeded   {key} (created by terraform)")  # brand-new secret: value came from the stage-1 seed
+        continue
+    if cur.stdout == value:
+        print(f"  kept     {key}")
+        continue
+    add = subprocess.run(["gcloud", "secrets", "versions", "add", sid, "--project", project, "--data-file=-"],
+                         input=value, capture_output=True, text=True)
+    print(f"  updated  {key}" if add.returncode == 0 else f"  FAILED   {key}: {add.stderr.strip()}")
+    if add.returncode != 0:
+        raise SystemExit(1)
+PY
+
+STAGE="build and push images"
+echo "==> 3/5 $STAGE ($TAG)"
 # Build locally, then push with plain `docker push`: pushing from buildx gives up on slow uploads (DeadlineExceeded),
 # while `docker push` retries layers and skips the ones already in the registry.
 push() {
@@ -56,7 +100,8 @@ docker buildx build --platform linux/amd64 --load -t "$REGISTRY/web:$TAG" \
   "$ROOT/apps/web"
 push "$REGISTRY/web:$TAG"
 
-echo "==> 3/4 database migrations (before the new revisions receive traffic)"
+STAGE="database migrations"
+echo "==> 4/5 $STAGE (before the new revisions receive traffic)"
 "${APPLY[@]}" -target=google_cloud_run_v2_job.job
 # A freshly created IAM binding (Cloud SQL client) can take a minute to take effect, so retry once.
 gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" --wait || {
@@ -65,6 +110,7 @@ gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" -
   gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" --wait
 }
 
-echo "==> 4/4 roll out services, load balancer, scheduler"
+STAGE="roll out services, load balancer, scheduler"
+echo "==> 5/5 $STAGE"
 "${APPLY[@]}"
 terraform output

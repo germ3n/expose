@@ -332,7 +332,7 @@ resource "google_monitoring_alert_policy" "claude_credit" {
 }
 
 resource "google_secret_manager_secret" "anthropic_admin" {
-  count     = var.anthropic_admin_key == "" ? 0 : 1
+  count     = var.enable_daily_report ? 1 : 0
   secret_id = "expose-anthropic-admin-key"
   replication {
     auto {}
@@ -341,13 +341,17 @@ resource "google_secret_manager_secret" "anthropic_admin" {
 }
 
 resource "google_secret_manager_secret_version" "anthropic_admin" {
-  count       = var.anthropic_admin_key == "" ? 0 : 1
-  secret      = google_secret_manager_secret.anthropic_admin[0].id
-  secret_data = var.anthropic_admin_key
+  count  = var.enable_daily_report ? 1 : 0
+  secret = google_secret_manager_secret.anthropic_admin[0].id
+  # Seed only (Secret Manager rejects an empty payload); the live key is set via the deploy secret overlay afterwards.
+  secret_data = var.anthropic_admin_key != "" ? var.anthropic_admin_key : "set-via-overlay"
+  lifecycle {
+    ignore_changes = [secret_data]
+  }
 }
 
 resource "google_secret_manager_secret_iam_member" "alerts_anthropic_admin" {
-  count     = var.anthropic_admin_key == "" ? 0 : 1
+  count     = var.enable_daily_report ? 1 : 0
   secret_id = google_secret_manager_secret.anthropic_admin[0].id
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:${google_service_account.alerts.email}"

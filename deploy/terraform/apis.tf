@@ -8,6 +8,8 @@ locals {
     "cloudscheduler.googleapis.com",
     "compute.googleapis.com",
     "iam.googleapis.com",
+    "iamcredentials.googleapis.com", # Workload Identity Federation token exchange (GitHub Actions deploy)
+    "sts.googleapis.com",            # Security Token Service, used by WIF
     "cloudresourcemanager.googleapis.com",
     "storage.googleapis.com",
     "monitoring.googleapis.com",

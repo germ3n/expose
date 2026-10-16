@@ -2,5 +2,7 @@
 *.tfstate*
 terraform.tfvars
 *.auto.tfvars
+# committed: non-secret config only (secrets live in Secret Manager)
+!config.auto.tfvars
 crash.log
 .build/

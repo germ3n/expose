@@ -99,4 +99,11 @@ resource "google_secret_manager_secret_version" "app" {
   for_each    = local.secret_names
   secret      = google_secret_manager_secret.app[each.value].id
   secret_data = local.secret_values[each.value]
+  # Terraform seeds the first version, then never overwrites the value. Live values are owned by Secret Manager and
+  # changed out of band (the deploy workflow's secret overlay, `gcloud secrets versions add`, or the console), so a
+  # deploy — or a stale tfvars — can never clobber a live key. Cloud Run reads "latest", so new versions take effect
+  # on the next rollout. To retire a key, delete its secret AND remove it from app_secrets (else it is recreated empty).
+  lifecycle {
+    ignore_changes = [secret_data]
+  }
 }

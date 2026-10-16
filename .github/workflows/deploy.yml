@@ -1,0 +1,162 @@
+name: deploy
+
+# Manual only. The `production` environment adds the approval gate: configure a required reviewer on it in
+# repo Settings → Environments → production, and each run waits for approval before any step executes.
+#
+# Config lives in the committed deploy/terraform/config.auto.tfvars. Secret VALUES live only in Secret Manager; the
+# optional SECRET_OVERLAY secret below carries just the keys you want to change this run (JSON: value = set/rotate,
+# "" = delete, key absent = keep). Required GitHub config:
+#   secrets:   WIF_PROVIDER, DEPLOY_SA, SECRET_OVERLAY (optional)
+#   variables: APP_SECRET_KEYS  (comma-separated active app_secrets keys, e.g. "ANTHROPIC_API_KEY,STRIPE_SECRET_KEY,...")
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag to build and roll out (default: the commit SHA)"
+        required: false
+        default: ""
+
+concurrency:
+  group: deploy-production # never let two deploys race on the Terraform state lock
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write # required to mint the GitHub OIDC token for Workload Identity Federation
+    defaults:
+      run:
+        working-directory: deploy/terraform
+    env:
+      APP_SECRET_KEYS: ${{ vars.APP_SECRET_KEYS }}
+      SECRET_OVERLAY: ${{ secrets.SECRET_OVERLAY }}
+      IMAGE_TAG: ${{ inputs.image_tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.DEPLOY_SA }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Deploy
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE"
+          TAG="${IMAGE_TAG:-$(git rev-parse --short HEAD)}"
+          terraform init -input=false
+
+          # app_secrets as a keys-only map: containers and Cloud Run wiring come from the keys; the VALUES are owned
+          # by Secret Manager (ignore_changes), so empty here never clobbers a live secret.
+          APP_SECRETS_HCL="{"
+          IFS=',' read -ra _k <<< "${APP_SECRET_KEYS:-}"
+          for k in "${_k[@]}"; do k="$(echo "$k" | xargs)"; [ -n "$k" ] && APP_SECRETS_HCL="${APP_SECRETS_HCL}${k}=\"\","; done
+          APP_SECRETS_HCL="${APP_SECRETS_HCL%,}}"
+
+          APPLY=(terraform apply -input=false -auto-approve -var "image_tag=$TAG" -var "app_secrets=$APP_SECRETS_HCL")
+
+          tfvar() { echo "var.$1" | terraform console | tr -d '"'; }
+          PROJECT="$(tfvar project_id)"; REGION="$(tfvar region)"; DOMAIN="$(tfvar domain)"
+          MAPS_KEY="$(tfvar next_public_google_maps_key)"
+          GA_ID="$(tfvar next_public_ga_id)"
+          TURNSTILE_SITE_KEY="$(tfvar next_public_turnstile_site_key)"
+          FRIENDLY_SITEKEY="$(tfvar next_public_friendly_sitekey)"
+          CAPTCHA_PROVIDER="$(tfvar captcha_provider)"
+          FRIENDLY_EU="$(echo 'lookup(var.app_env, "FRIENDLY_CAPTCHA_EU", "")' | terraform console | tr -d '"')"
+          case ",$APP_SECRET_KEYS," in *,APPLE_PRIVATE_KEY,*) APPLE_SIGNIN=1;; *) APPLE_SIGNIN="";; esac
+          case ",$APP_SECRET_KEYS," in *,FACEBOOK_APP_SECRET,*) FACEBOOK_SIGNIN=1;; *) FACEBOOK_SIGNIN="";; esac
+          REGISTRY="$REGION-docker.pkg.dev/$PROJECT/expose"
+
+          echo "==> 1/5 base infrastructure + secret containers"
+          "${APPLY[@]}" \
+            -target=google_project_service.apis \
+            -target=google_artifact_registry_repository.main \
+            -target=google_secret_manager_secret.app \
+            -target=google_secret_manager_secret_version.app \
+            -target=google_secret_manager_secret.anthropic_admin \
+            -target=google_secret_manager_secret_version.anthropic_admin
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+
+          echo "==> 2/5 secret overlay"
+          UNIVERSE="${APP_SECRET_KEYS},ANTHROPIC_ADMIN_KEY"
+          changed=""
+          if [ -n "${SECRET_OVERLAY:-}" ] && [ "$(echo "$SECRET_OVERLAY" | jq -r 'keys|length')" != "0" ]; then
+            while IFS= read -r row; do
+              key="$(echo "$row" | base64 -d | jq -r '.key')"
+              val="$(echo "$row" | base64 -d | jq -r '.value')"
+              sid="expose-$(echo "$key" | tr 'A-Z_' 'a-z-')"
+              if [ -z "$val" ]; then
+                gcloud secrets delete "$sid" --project "$PROJECT" --quiet && echo "  deleted  $key" || echo "  delete   $key (did not exist)"
+              else
+                printf '%s' "$val" | gcloud secrets versions add "$sid" --project "$PROJECT" --data-file=- >/dev/null \
+                  && echo "  updated  $key" || { echo "  FAILED   $key (secret not provisioned? add it to APP_SECRET_KEYS)"; exit 1; }
+              fi
+              changed="$changed $key"
+            done < <(echo "$SECRET_OVERLAY" | jq -r 'to_entries[] | @base64')
+          else
+            echo "  (no overlay given)"
+          fi
+          echo "  --- kept unchanged ---"
+          IFS=',' read -ra _u <<< "$UNIVERSE"
+          for k in "${_u[@]}"; do k="$(echo "$k" | xargs)"; [ -n "$k" ] || continue
+            case " $changed " in *" $k "*) :;; *) echo "  kept     $k";; esac
+          done
+
+          echo "==> 3/5 build and push images ($TAG)"
+          push() { for a in 1 2 3; do docker push "$1" && return 0; echo "push of $1 failed ($a), retrying"; done; return 1; }
+          docker buildx build --platform linux/amd64 --load --target api    -t "$REGISTRY/api:$TAG"    "$ROOT/apps/api"
+          push "$REGISTRY/api:$TAG"
+          docker buildx build --platform linux/amd64 --load --target worker -t "$REGISTRY/worker:$TAG" "$ROOT/apps/api"
+          push "$REGISTRY/worker:$TAG"
+          docker buildx build --platform linux/amd64 --load -t "$REGISTRY/web:$TAG" \
+            --build-arg "API_URL=https://$DOMAIN" \
+            --build-arg "NEXT_PUBLIC_APP_URL=https://$DOMAIN" \
+            --build-arg "NEXT_PUBLIC_GOOGLE_MAPS_KEY=$MAPS_KEY" \
+            --build-arg "NEXT_PUBLIC_GA_ID=$GA_ID" \
+            --build-arg "NEXT_PUBLIC_TURNSTILE_SITE_KEY=$TURNSTILE_SITE_KEY" \
+            --build-arg "NEXT_PUBLIC_FRIENDLY_SITEKEY=$FRIENDLY_SITEKEY" \
+            --build-arg "NEXT_PUBLIC_FRIENDLY_EU=$FRIENDLY_EU" \
+            --build-arg "NEXT_PUBLIC_CAPTCHA_PROVIDER=$CAPTCHA_PROVIDER" \
+            --build-arg "NEXT_PUBLIC_APPLE_SIGNIN=$APPLE_SIGNIN" \
+            --build-arg "NEXT_PUBLIC_FACEBOOK_SIGNIN=$FACEBOOK_SIGNIN" \
+            "$ROOT/apps/web"
+          push "$REGISTRY/web:$TAG"
+
+          echo "==> 4/5 database migrations (before the new revisions receive traffic)"
+          "${APPLY[@]}" -target=google_cloud_run_v2_job.job
+          gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" --wait || {
+            echo "migration failed, retrying in 60s (new IAM permissions may still be propagating)"
+            sleep 60
+            gcloud run jobs execute expose-migrate --region "$REGION" --project "$PROJECT" --wait
+          }
+
+          echo "==> 5/5 roll out services, load balancer, scheduler"
+          "${APPLY[@]}"
+          terraform output
+
+      - name: Notify Telegram
+        if: always()
+        run: |
+          set -uo pipefail
+          PROJECT="$(echo var.project_id | terraform console | tr -d '"')" || exit 0
+          CHAT="$(echo 'lookup(var.app_env,"TELEGRAM_CHAT_ID","")' | terraform console | tr -d '"')"
+          TOKEN="$(gcloud secrets versions access latest --secret=expose-telegram-bot-token --project "$PROJECT" 2>/dev/null || true)"
+          TAG="${IMAGE_TAG:-$(git rev-parse --short HEAD)}"
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "${{ job.status }}" = "success" ]; then
+            TEXT="✅ Deploy $TAG erfolgreich (GitHub Actions)"
+          else
+            TEXT="🔴 Deploy $TAG fehlgeschlagen (GitHub Actions) — $RUN"
+          fi
+          [ -n "$TOKEN" ] && [ -n "$CHAT" ] && curl -s -o /dev/null --max-time 10 \
+            "https://api.telegram.org/bot$TOKEN/sendMessage" \
+            --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TEXT" || true
