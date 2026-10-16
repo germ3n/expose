@@ -11,26 +11,10 @@ cd "$(dirname "$0")/terraform"
 PROJECT="$(echo var.project_id | terraform console | tr -d '"')"
 SNAP="gs://${PROJECT}-tfstate/expose/config-snapshot.json"
 
-# current config as JSON (terraform console returns it as a JSON-encoded string literal)
-CUR_RAW="$(terraform console <<'EOF'
-jsonencode({
-  app_env                     = var.app_env,
-  budget_amount               = var.budget_amount,
-  billing_account             = var.billing_account,
-  alert_email                 = var.alert_email,
-  enable_cloud_armor          = var.enable_cloud_armor,
-  enable_daily_report         = var.enable_daily_report,
-  design_model                = var.design_model,
-  next_public_google_maps_key = var.next_public_google_maps_key,
-  next_public_ga_id           = var.next_public_ga_id,
-  captcha_provider            = var.captcha_provider,
-  daily_report_schedule       = var.daily_report_schedule,
-  claude_daily_warn_usd       = var.claude_daily_warn_usd,
-  domain                      = var.domain,
-  region                      = var.region,
-})
-EOF
-)"
+# current config as JSON (one-line expression, no trailing comma: terraform console returns a JSON string literal)
+EXPR='jsonencode({app_env=var.app_env,budget_amount=var.budget_amount,billing_account=var.billing_account,alert_email=var.alert_email,enable_cloud_armor=var.enable_cloud_armor,enable_daily_report=var.enable_daily_report,design_model=var.design_model,next_public_google_maps_key=var.next_public_google_maps_key,next_public_ga_id=var.next_public_ga_id,captcha_provider=var.captcha_provider,daily_report_schedule=var.daily_report_schedule,claude_daily_warn_usd=var.claude_daily_warn_usd,domain=var.domain,region=var.region})'
+CUR_RAW="$(echo "$EXPR" | terraform console)"
+[ -n "$CUR_RAW" ] || { echo "==> config changes"; echo "  (could not read config)"; exit 0; }
 
 if [ "$action" = "save" ]; then
   printf '%s' "$CUR_RAW" | python3 -c 'import sys,json; sys.stdout.write(json.loads(sys.stdin.read()))' \
