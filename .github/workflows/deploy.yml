@@ -40,6 +40,7 @@ jobs:
       IMAGE_TAG: ${{ inputs.image_tag }}
     steps:
       - name: Confirm
+        working-directory: ${{ github.workspace }}
         run: |
           if [ "${{ inputs.confirm }}" != "DEPLOY" ]; then
             echo "::error::Type DEPLOY in the confirm box to run a production deploy (got '${{ inputs.confirm }}')."
