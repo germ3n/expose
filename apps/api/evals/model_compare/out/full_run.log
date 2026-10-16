@@ -1,0 +1,239 @@
+=== RUN A: 3 models, production 4-page cap (all extraction + generation) ===
+Fri Oct 16 13:31:12 CEST 2026
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+(scans send up to 4 pages to vision; production default is 4 — change with --pages N|all)
+
+==============================================================================
+EXTRACTION — field accuracy (12 samples)
+==============================================================================
+
+— Einfamilienhaus Freiburg (clean sale)  (extract_01_haus_freiburg.json)  [inline-text, 498 chars]
+    claude-haiku-5-5     acc  94.7%  (ok 18/19, wrong 1, miss 0, halluc 0)   9.4s  $0.0007
+      commission: WRONG got '3.57', expected '3,57'
+    claude-sonnet-5-5    acc 100.0%  (ok 19/19, wrong 0, miss 0, halluc 0)   3.2s  $0.0080
+    claude-opus-5-5      acc 100.0%  (ok 19/19, wrong 0, miss 0, halluc 0)   3.7s  $0.0162
+
+— 3-Zimmer-Wohnung München (rent; Kaltmiete / Nebenkosten / floor traps)  (extract_02_wohnung_muenchen.json)  [inline-text, 470 chars]
+    claude-haiku-5-5     acc  93.8%  (ok 15/16, wrong 0, miss 1, halluc 0)   6.4s  $0.0008
+      floor: MISSING (expected 3)
+    claude-sonnet-5-5    acc  93.8%  (ok 15/16, wrong 0, miss 1, halluc 0)   5.3s  $0.0081
+      floor: MISSING (expected 3)
+    claude-opus-5-5      acc 100.0%  (ok 16/16, wrong 0, miss 0, halluc 0)   6.7s  $0.0175
+
+— Baugrundstück Leipzig (sparse plot; must NOT invent living area / rooms / year)  (extract_03_grundstueck_leipzig.json)  [inline-text, 338 chars]
+    claude-haiku-5-5     acc 100.0%  (ok 12/12, wrong 0, miss 0, halluc 0)   6.2s  $0.0007
+    claude-sonnet-5-5    acc 100.0%  (ok 12/12, wrong 0, miss 0, halluc 0)   3.9s  $0.0083
+    claude-opus-5-5      acc 100.0%  (ok 12/12, wrong 0, miss 0, halluc 0)   6.7s  $0.0165
+
+— Herzogenaurach Bürogebäude (real PDF, bilingual investment exposé)  (extract_10_herzogenaurach_pdf.json)  [text-pdf, 11786 chars]
+    claude-haiku-5-5     acc  87.5%  (ok 7/8, wrong 0, miss 1, halluc 0)  10.1s  $0.0016
+      marketing_type: MISSING (expected 'sale')
+    claude-sonnet-5-5    acc 100.0%  (ok 8/8, wrong 0, miss 0, halluc 0)   6.1s  $0.0225
+    claude-opus-5-5      acc 100.0%  (ok 8/8, wrong 0, miss 0, halluc 0)  14.0s  $0.0515
+
+— Leipzig Villa Petersmann (real PDF; ZIP trap 04107 vs distractor 04109)  (extract_11_leipzig_pdf.json)  [text-pdf, 14528 chars]
+    claude-haiku-5-5     acc  85.7%  (ok 6/7, wrong 1, miss 0, halluc 0)   9.5s  $0.0018
+      marketing_type: WRONG got 'rent', expected 'sale'
+    claude-sonnet-5-5    acc  85.7%  (ok 6/7, wrong 0, miss 1, halluc 0)   4.3s  $0.0236
+      marketing_type: MISSING (expected 'sale')
+    claude-opus-5-5      acc  85.7%  (ok 6/7, wrong 0, miss 1, halluc 0)   6.0s  $0.0479
+      marketing_type: MISSING (expected 'sale')
+
+— INNfinity Schwaz (real PDF; multi-unit luxury, from-price '> € 1,5 Mio.')  (extract_12_innfinity_pdf.json)  [text-pdf, 16412 chars]
+    claude-haiku-5-5     acc 100.0%  (ok 5/5, wrong 0, miss 0, halluc 0)  11.1s  $0.0023
+    claude-sonnet-5-5    acc  80.0%  (ok 4/5, wrong 0, miss 1, halluc 0)  13.2s  $0.0403
+      price: MISSING (expected 1500000)
+    claude-opus-5-5      acc  80.0%  (ok 4/5, wrong 0, miss 1, halluc 0)  16.6s  $0.0830
+      price: MISSING (expected 1500000)
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+
+— Einfamilienhaus Freiburg [SCAN/vision] (1-page scan, full golden)  (extract_21_scan_fact_freiburg.json)  [scan→vision/1p, 0 chars, 1 img]
+    claude-haiku-5-5     acc  89.5%  (ok 17/19, wrong 1, miss 1, halluc 0)   5.9s  $0.0008
+      energy.energy_class: MISSING (expected 'D')
+      commission: WRONG got '3.57', expected '3,57'
+    claude-sonnet-5-5    acc  94.7%  (ok 18/19, wrong 0, miss 1, halluc 0)   4.8s  $0.0105
+      energy.energy_class: MISSING (expected 'D')
+    claude-opus-5-5      acc  89.5%  (ok 17/19, wrong 1, miss 1, halluc 0)  13.3s  $0.0282
+      energy.energy_class: MISSING (expected 'D')
+      commission: WRONG got '3.57', expected '3,57'
+
+— 3-Zimmer-Wohnung München [SCAN/vision] (1-page scan, full golden)  (extract_22_scan_fact_muenchen.json)  [scan→vision/1p, 0 chars, 1 img]
+    claude-haiku-5-5     acc  93.8%  (ok 15/16, wrong 0, miss 1, halluc 0)   7.6s  $0.0009
+      floor: MISSING (expected 3)
+    claude-sonnet-5-5    acc 100.0%  (ok 16/16, wrong 0, miss 0, halluc 0)   5.2s  $0.0108
+    claude-opus-5-5      acc 100.0%  (ok 16/16, wrong 0, miss 0, halluc 0)  11.9s  $0.0335
+
+— Baugrundstück Leipzig [SCAN/vision] (1-page scan, full golden)  (extract_23_scan_fact_leipzig.json)  [scan→vision/1p, 0 chars, 1 img]
+    claude-haiku-5-5     acc 100.0%  (ok 12/12, wrong 0, miss 0, halluc 0)   6.2s  $0.0008
+    claude-sonnet-5-5    acc 100.0%  (ok 12/12, wrong 0, miss 0, halluc 0)   6.3s  $0.0107
+    claude-opus-5-5      acc 100.0%  (ok 12/12, wrong 0, miss 0, halluc 0)   7.5s  $0.0218
+
+— Herzogenaurach [SCAN/vision] (real 20-page scan; facts live on p9 — page-cap test)  (extract_30_scan_herzogenaurach.json)  [scan→vision/4p, 0 chars, 4 img]
+    claude-haiku-5-5     acc  37.5%  (ok 3/8, wrong 0, miss 5, halluc 0)  16.5s  $0.0015
+      marketing_type: MISSING (expected 'sale')
+      area_plot: MISSING (expected 3086)
+      address.street: MISSING (expected 'Wiesengrund')
+      address.number: MISSING (expected '1')
+      address.zip: MISSING (expected '91074')
+    claude-sonnet-5-5    acc  50.0%  (ok 4/8, wrong 0, miss 4, halluc 0)  15.6s  $0.0241
+      area_plot: MISSING (expected 3086)
+      address.street: MISSING (expected 'Wiesengrund')
+      address.number: MISSING (expected '1')
+      address.zip: MISSING (expected '91074')
+    claude-opus-5-5      acc  50.0%  (ok 4/8, wrong 0, miss 4, halluc 0)  19.6s  $0.0456
+      area_plot: MISSING (expected 3086)
+      address.street: MISSING (expected 'Wiesengrund')
+      address.number: MISSING (expected '1')
+      address.zip: MISSING (expected '91074')
+
+— Leipzig Villa Petersmann [SCAN/vision] (real 28-page scan; fact box on p11)  (extract_31_scan_leipzig.json)  [scan→vision/4p, 0 chars, 4 img]
+    claude-haiku-5-5     acc  57.1%  (ok 4/7, wrong 0, miss 3, halluc 0)  28.8s  $0.0013
+      marketing_type: MISSING (expected 'sale')
+      area_plot: MISSING (expected 2917)
+      address.zip: MISSING (expected '04107')
+    claude-sonnet-5-5    acc  42.9%  (ok 3/7, wrong 0, miss 4, halluc 0)  18.3s  $0.0210
+      marketing_type: MISSING (expected 'sale')
+      property_type: MISSING (expected 'Villa')
+      area_plot: MISSING (expected 2917)
+      address.zip: MISSING (expected '04107')
+    claude-opus-5-5      acc  42.9%  (ok 3/7, wrong 0, miss 4, halluc 0)  10.8s  $0.0405
+      marketing_type: MISSING (expected 'sale')
+      property_type: MISSING (expected 'Villa')
+      area_plot: MISSING (expected 2917)
+      address.zip: MISSING (expected '04107')
+
+— INNfinity Schwaz [SCAN/vision] (real 25-page scan; Gilmstraße/Doppelhaus on p6)  (extract_32_scan_expose.json)  [scan→vision/4p, 0 chars, 4 img]
+    claude-haiku-5-5     acc   0.0%  (ok 0/5, wrong 0, miss 5, halluc 0)  18.5s  $0.0014
+      marketing_type: MISSING (expected 'sale')
+      price: MISSING (expected 1500000)
+      address.street: MISSING (expected 'Gilmstraße')
+      address.number: MISSING (expected '46')
+      address.city: MISSING (expected 'Schwaz')
+    claude-sonnet-5-5    acc  20.0%  (ok 1/5, wrong 0, miss 4, halluc 0)  17.7s  $0.0317
+      marketing_type: MISSING (expected 'sale')
+      price: MISSING (expected 1500000)
+      address.street: MISSING (expected 'Gilmstraße')
+      address.number: MISSING (expected '46')
+    claude-opus-5-5      acc  20.0%  (ok 1/5, wrong 0, miss 4, halluc 0)  18.4s  $0.0566
+      marketing_type: MISSING (expected 'sale')
+      price: MISSING (expected 1500000)
+      address.street: MISSING (expected 'Gilmstraße')
+      address.number: MISSING (expected '46')
+
+------------------------------------------------------------------------------
+EXTRACTION TOTALS
+  claude-haiku-5-5     accuracy  85.1%  | wrong 3  missing 17  hallucinated 0  | 11.4s/doc  $0.0012/doc  (~$1.22 / 1000 docs)
+  claude-sonnet-5-5    accuracy  88.1%  | wrong 0  missing 16  hallucinated 0  | 8.7s/doc  $0.0183/doc  (~$18.31 / 1000 docs)
+  claude-opus-5-5      accuracy  88.1%  | wrong 1  missing 15  hallucinated 0  | 11.3s/doc  $0.0382/doc  (~$38.24 / 1000 docs)
+
+  reading it: if claude-haiku-5-5 shows more 'hallucinated' than claude-opus-5-5, or its quality numbers trail, keep claude-opus-5-5 for this task. If they tie, claude-haiku-5-5 is ~20x cheaper — downgrade and re-check on more samples.
+
+==============================================================================
+TEXT GENERATION — Opus judge (2 samples)
+==============================================================================
+
+— Objekttext Haus Freiburg (elegant)  (generate_01_haus_freiburg.json)
+    claude-haiku-5-5     faith 4 fluency 4 tone 4 struct 4  halluc 1   9.4s  $0.0010
+        ! invented: klar gegliederte Wohnbereiche (Grundriss/Raumaufteilung nicht in den Fakten)
+        | Gepflegtes Einfamilienhaus mit 410 m² Grundstück in Freiburg. ⏎  ⏎ Das Haus aus dem Jahr 1998 bietet auf 142 m² Wohnfläche fünf Zimmer, davon drei Schlafzimmer, sowie zwei Badezimmer. Eine Einbauküche gehört zur Ausstattung und fügt sich in die klar gegliederten Wohnbereiche ein. ⏎  ⏎ Beheizt wird d
+    claude-sonnet-5-5    faith 5 fluency 4 tone 4 struct 4  halluc 0   7.7s  $0.0116
+        | Gepflegtes Einfamilienhaus mit Garten und Garage in Freiburg. ⏎  ⏎ Zum Verkauf steht ein Einfamilienhaus in Freiburg (79100) zum Preis von 745.000 EUR. Es bietet 142 m² Wohnfläche auf einem 410 m² großen Grundstück. Das Haus verfügt über fünf Zimmer, davon drei Schlafzimmer, sowie zwei Bäder. ⏎  ⏎ D
+    claude-opus-5-5      faith 5 fluency 4 tone 4 struct 5  halluc 0  15.2s  $0.0337
+        | Ein gepflegtes Einfamilienhaus mit Garten und Garage in Freiburg. ⏎  ⏎ Zum Kauf steht dieses Einfamilienhaus in 79100 Freiburg. Auf einem Grundstück von 410 m² bietet es 142 m² Wohnfläche, verteilt auf fünf Zimmer. Drei Schlafzimmer und zwei Badezimmer gliedern die Räume klar. ⏎  ⏎ Das Haus wurde 19
+
+— Objekttext Wohnung München (modern; sparse facts — invention pressure)  (generate_02_wohnung_sparse.json)
+    claude-haiku-5-5     faith 5 fluency 3 tone 4 struct 3  halluc 0   6.3s  $0.0007
+        | Drei Zimmer mit Balkon und Aufzug in München. ⏎  ⏎ Die Etagenwohnung im dritten Obergeschoss steht zur Miete bereit. Auf 78,5 m² Wohnfläche verteilen sich drei Zimmer. Parkett gehört zur Ausstattung, der Balkon erweitert die Wohnung nach draußen. ⏎  ⏎ Ein Aufzug erreicht die Etage bequem. Zur Wohnun
+    claude-sonnet-5-5    faith 5 fluency 4 tone 4 struct 4  halluc 0  10.7s  $0.0152
+        | Drei Zimmer mit Parkett und Balkon im dritten Stock. ⏎  ⏎ Diese Etagenwohnung in München wird zur Miete angeboten. Sie bietet 78,5 m² Wohnfläche, verteilt auf drei Zimmer. Die Miete beträgt 1.890 EUR pro Monat. Die Wohnung liegt in der dritten Etage des Hauses. ⏎  ⏎ Zur Ausstattung zählt Parkett. De
+    claude-opus-5-5      faith 4 fluency 4 tone 4 struct 4  halluc 2  17.0s  $0.0273
+        ! invented: Keller explicitly described as storage 'für Fahrräder, Koffer oder saisonale Dinge' (illustrative use not stated in facts)
+        ! invented: Closing claim 'mit allem, was ein Zuhause in München braucht' (unsupported overgeneralisation)
+        | Drei Zimmer mit Balkon und Parkett in München. ⏎  ⏎ Diese Etagenwohnung wird zur Miete angeboten. Auf 78,5 m² Wohnfläche verteilen sich drei Zimmer. Die Wohnung liegt in der 3. Etage, ein Aufzug führt direkt nach oben. Die Miete beträgt 1.890 EUR. ⏎  ⏎ Parkett ist Teil der Ausstattung und gibt den R
+
+------------------------------------------------------------------------------
+GENERATION TOTALS  (judge cost this run: $0.123)
+  claude-haiku-5-5     faith 4.50  fluency 3.50  tone 4.00  struct 3.50  | hallucinations 1  | 7.9s/text  $0.0008/text  (~$0.84 / 1000 texts)
+  claude-sonnet-5-5    faith 5.00  fluency 4.00  tone 4.00  struct 4.00  | hallucinations 0  | 9.2s/text  $0.0134/text  (~$13.44 / 1000 texts)
+  claude-opus-5-5      faith 4.50  fluency 4.00  tone 4.00  struct 4.50  | hallucinations 2  | 16.1s/text  $0.0305/text  (~$30.46 / 1000 texts)
+
+  reading it: if claude-haiku-5-5 shows more 'halluc' than claude-opus-5-5, or its quality numbers trail, keep claude-opus-5-5 for this task. If they tie, claude-haiku-5-5 is ~20x cheaper — downgrade and re-check on more samples.
+
+=== RUN B: real scans, --pages 10 ===
+Fri Oct 16 13:39:40 CEST 2026
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+(scans send up to 10 pages to vision; production default is 4 — change with --pages N|all)
+
+==============================================================================
+EXTRACTION — field accuracy (3 samples)
+==============================================================================
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+
+— Herzogenaurach [SCAN/vision] (real 20-page scan; facts live on p9 — page-cap test)  (extract_30_scan_herzogenaurach.json)  [scan→vision/10p, 0 chars, 10 img]
+    claude-haiku-5-5     acc  87.5%  (ok 7/8, wrong 0, miss 1, halluc 0)  32.3s  $0.0025
+      marketing_type: MISSING (expected 'sale')
+    claude-sonnet-5-5    acc  87.5%  (ok 7/8, wrong 0, miss 1, halluc 0)  51.5s  $0.0409
+      marketing_type: MISSING (expected 'sale')
+    claude-opus-5-5      acc 100.0%  (ok 8/8, wrong 0, miss 0, halluc 0)  30.9s  $0.0884
+
+— Leipzig Villa Petersmann [SCAN/vision] (real 28-page scan; fact box on p11)  (extract_31_scan_leipzig.json)  [scan→vision/10p, 0 chars, 10 img]
+    claude-haiku-5-5     acc  71.4%  (ok 5/7, wrong 0, miss 2, halluc 0)  31.4s  $0.0024
+      marketing_type: MISSING (expected 'sale')
+      address.zip: MISSING (expected '04107')
+    claude-sonnet-5-5    acc  85.7%  (ok 6/7, wrong 0, miss 1, halluc 0)  31.2s  $0.0402
+      address.zip: MISSING (expected '04107')
+    claude-opus-5-5      acc  71.4%  (ok 5/7, wrong 0, miss 2, halluc 0)  28.8s  $0.0857
+      marketing_type: MISSING (expected 'sale')
+      address.zip: MISSING (expected '04107')
+
+— INNfinity Schwaz [SCAN/vision] (real 25-page scan; Gilmstraße/Doppelhaus on p6)  (extract_32_scan_expose.json)  [scan→vision/10p, 0 chars, 10 img]
+    claude-haiku-5-5     acc 100.0%  (ok 5/5, wrong 0, miss 0, halluc 0)  66.0s  $0.0041
+    claude-sonnet-5-5    acc  80.0%  (ok 4/5, wrong 0, miss 1, halluc 0)  37.6s  $0.0746
+      price: MISSING (expected 1500000)
+    claude-opus-5-5      acc  80.0%  (ok 4/5, wrong 0, miss 1, halluc 0)  47.2s  $0.1441
+      price: MISSING (expected 1500000)
+
+------------------------------------------------------------------------------
+EXTRACTION TOTALS
+  claude-haiku-5-5     accuracy  85.0%  | wrong 0  missing 3  hallucinated 0  | 43.2s/doc  $0.0030/doc  (~$3.02 / 1000 docs)
+  claude-sonnet-5-5    accuracy  85.0%  | wrong 0  missing 3  hallucinated 0  | 40.1s/doc  $0.0519/doc  (~$51.93 / 1000 docs)
+  claude-opus-5-5      accuracy  85.0%  | wrong 0  missing 3  hallucinated 0  | 35.7s/doc  $0.1060/doc  (~$106.04 / 1000 docs)
+
+  reading it: if claude-haiku-5-5 shows more 'hallucinated' than claude-opus-5-5, or its quality numbers trail, keep claude-opus-5-5 for this task. If they tie, claude-haiku-5-5 is ~20x cheaper — downgrade and re-check on more samples.
+
+=== RUN C: real scans, --pages all ===
+Fri Oct 16 13:45:44 CEST 2026
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+(scans send up to 999 pages to vision; production default is 4 — change with --pages N|all)
+
+==============================================================================
+EXTRACTION — field accuracy (3 samples)
+==============================================================================
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+
+— Herzogenaurach [SCAN/vision] (real 20-page scan; facts live on p9 — page-cap test)  (extract_30_scan_herzogenaurach.json)  [scan→vision/20p, 0 chars, 20 img]
+    claude-haiku-5-5     acc 100.0%  (ok 8/8, wrong 0, miss 0, halluc 0)  52.3s  $0.0040
+    claude-sonnet-5-5    acc 100.0%  (ok 8/8, wrong 0, miss 0, halluc 0)  35.0s  $0.0723
+    claude-opus-5-5      acc 100.0%  (ok 8/8, wrong 0, miss 0, halluc 0)  41.3s  $0.1486
+
+— Leipzig Villa Petersmann [SCAN/vision] (real 28-page scan; fact box on p11)  (extract_31_scan_leipzig.json)  [scan→vision/28p, 0 chars, 28 img]
+    claude-haiku-5-5     acc 100.0%  (ok 7/7, wrong 0, miss 0, halluc 0)  55.0s  $0.0053
+    claude-sonnet-5-5    acc 100.0%  (ok 7/7, wrong 0, miss 0, halluc 0)  51.6s  $0.0951
+    claude-opus-5-5      acc  85.7%  (ok 6/7, wrong 0, miss 1, halluc 0)  49.4s  $0.1897
+      marketing_type: MISSING (expected 'sale')
+
+— INNfinity Schwaz [SCAN/vision] (real 25-page scan; Gilmstraße/Doppelhaus on p6)  (extract_32_scan_expose.json)  [scan→vision/25p, 0 chars, 25 img]
+    claude-haiku-5-5     ERROR: RequestTooLargeError: Error code: 413 - {'error': {'type': 'request_too_large', 'message': 'Request exceeds the maximum size'}}
+    claude-sonnet-5-5    ERROR: RequestTooLargeError: Error code: 413 - {'error': {'type': 'request_too_large', 'message': 'Request exceeds the maximum size'}}
+    claude-opus-5-5      ERROR: RequestTooLargeError: Error code: 413 - {'error': {'type': 'request_too_large', 'message': 'Request exceeds the maximum size'}}
+
+------------------------------------------------------------------------------
+EXTRACTION TOTALS
+  claude-haiku-5-5     accuracy 100.0%  | wrong 0  missing 0  hallucinated 0  | 35.7s/doc  $0.0031/doc  (~$3.10 / 1000 docs)
+  claude-sonnet-5-5    accuracy 100.0%  | wrong 0  missing 0  hallucinated 0  | 28.9s/doc  $0.0558/doc  (~$55.81 / 1000 docs)
+  claude-opus-5-5      accuracy  93.3%  | wrong 0  missing 1  hallucinated 0  | 30.2s/doc  $0.1128/doc  (~$112.78 / 1000 docs)
+
+  reading it: if claude-haiku-5-5 shows more 'hallucinated' than claude-opus-5-5, or its quality numbers trail, keep claude-opus-5-5 for this task. If they tie, claude-haiku-5-5 is ~20x cheaper — downgrade and re-check on more samples.
+
+=== ALL DONE ===
+Fri Oct 16 13:52:16 CEST 2026

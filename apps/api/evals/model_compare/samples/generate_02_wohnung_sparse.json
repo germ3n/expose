@@ -1,0 +1,24 @@
+{
+  "kind": "generate",
+  "name": "Objekttext Wohnung München (modern; sparse facts — invention pressure)",
+  "text_kind": "object",
+  "language": "de",
+  "tone_layout": "modern",
+  "region": "DE",
+  "facts": {
+    "hide_address": true,
+    "currency": "EUR",
+    "area_unit": "m²",
+    "data": {
+      "property_type": "Etagenwohnung",
+      "marketing_type": "rent",
+      "price": 1890,
+      "area_living": 78.5,
+      "rooms": 3,
+      "floor": 3,
+      "features": ["Balkon", "Aufzug", "Keller", "Parkett"],
+      "address": {"city": "München"},
+      "energy": {"value": 110, "energy_class": "E"}
+    }
+  }
+}

@@ -81,7 +81,7 @@ def test_anthropic_client_request_shape():
     call = c.client.messages.calls[0]
     assert call["model"] == "m-extract" and call["system"].startswith("sys\n\n") and call["output_format"] is _WIRE
     blocks = call["messages"][0]["content"]
-    assert blocks[0]["type"] == "image" and blocks[0]["source"]["media_type"] == "image/png"
+    assert blocks[0]["type"] == "image" and blocks[0]["source"]["media_type"] == "image/jpeg"
     assert blocks[-1] == {"type": "text", "text": "<document>\ndoc\n</document>"}
     assert c.generate_text(system="s", user="u", facts={}, kind="object", language="en") == "Hello"
     assert c.client.messages.calls[1]["model"] == "m-text"

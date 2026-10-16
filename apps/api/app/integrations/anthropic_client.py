@@ -96,7 +96,7 @@ class AnthropicAiClient(AiClient):
 
     def extract(self, *, system: str, text: str, images: list[bytes] | None = None) -> ExtractedData:
         content: list[dict] = [
-            {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": base64.b64encode(img).decode()}}
+            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(img).decode()}}
             for img in images or []
         ]
         content.append({"type": "text", "text": f"<document>\n{text}\n</document>"})

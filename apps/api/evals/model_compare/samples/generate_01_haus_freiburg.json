@@ -1,0 +1,29 @@
+{
+  "kind": "generate",
+  "name": "Objekttext Haus Freiburg (elegant)",
+  "text_kind": "object",
+  "language": "de",
+  "tone_layout": "elegant",
+  "region": "DE",
+  "facts": {
+    "hide_address": false,
+    "currency": "EUR",
+    "area_unit": "m²",
+    "data": {
+      "property_type": "Einfamilienhaus",
+      "marketing_type": "sale",
+      "price": 745000,
+      "area_living": 142,
+      "area_plot": 410,
+      "rooms": 5,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "year_built": 1998,
+      "condition": "gepflegt",
+      "heating": "Gas-Zentralheizung",
+      "features": ["Garten", "Garage", "Kamin", "Einbauküche"],
+      "address": {"city": "Freiburg", "zip": "79100"},
+      "energy": {"value": 95, "energy_class": "D", "carrier": "Gas"}
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "extract",
+  "name": "Einfamilienhaus Freiburg [SCAN/vision] (1-page scan, full golden)",
+  "currency": "EUR",
+  "area_unit": "m²",
+  "pdf_path": "pdfs/scan_fact_freiburg.pdf",
+  "expected": {
+    "property_type": "Einfamilienhaus",
+    "marketing_type": "sale",
+    "price": 745000,
+    "area_living": 142,
+    "area_plot": 410,
+    "rooms": 5,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "year_built": 1998,
+    "heating": "Gas-Zentralheizung",
+    "energy.value": 95,
+    "energy.energy_class": "D",
+    "energy.carrier": "Gas",
+    "address.street": "Lindenweg",
+    "address.number": "12",
+    "address.zip": "79100",
+    "address.city": "Freiburg",
+    "features": ["Garten", "Garage", "Kamin", "Einbauküche"],
+    "commission": "3,57"
+  }
+}

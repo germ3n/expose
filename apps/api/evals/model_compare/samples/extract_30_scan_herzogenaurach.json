@@ -1,0 +1,17 @@
+{
+  "kind": "extract",
+  "name": "Herzogenaurach [SCAN/vision] (real 20-page scan; facts live on p9 — page-cap test)",
+  "currency": "EUR",
+  "area_unit": "m²",
+  "pdf_path": "pdfs/scan_herzogenaurach.pdf",
+  "expected": {
+    "marketing_type": "sale",
+    "property_type": "Büro",
+    "year_built": 2005,
+    "area_plot": 3086,
+    "address.street": "Wiesengrund",
+    "address.number": "1",
+    "address.zip": "91074",
+    "address.city": "Herzogenaurach"
+  }
+}

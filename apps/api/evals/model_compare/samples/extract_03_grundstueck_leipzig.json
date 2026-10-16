@@ -1,0 +1,21 @@
+{
+  "kind": "extract",
+  "name": "Baugrundstück Leipzig (sparse plot; must NOT invent living area / rooms / year)",
+  "currency": "EUR",
+  "area_unit": "m²",
+  "text": "Grundstück zum Verkauf – Baulücke in Leipzig\n\nArt: Grundstück (Bauland)\nVermarktung: Verkauf\nPreis: 189.000 EUR\nGrundstücksgröße: 620 m²\nErschließung: voll erschlossen\nBebauungsplan vorhanden, GRZ 0,4\nLage: ruhige Wohnstraße, Stadtteil Gohlis\nKeine Angaben zu Wohnfläche, Zimmern oder Baujahr (unbebautes Grundstück).\nAdresse auf Anfrage.",
+  "expected": {
+    "property_type": "Grundstück",
+    "marketing_type": "sale",
+    "price": 189000,
+    "area_plot": 620,
+    "address.city": "Leipzig",
+    "area_living": null,
+    "rooms": null,
+    "bedrooms": null,
+    "bathrooms": null,
+    "year_built": null,
+    "address.street": null,
+    "address.number": null
+  }
+}

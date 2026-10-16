@@ -1,0 +1,17 @@
+{
+  "kind": "extract",
+  "name": "Herzogenaurach Bürogebäude (real PDF, bilingual investment exposé)",
+  "currency": "EUR",
+  "area_unit": "m²",
+  "pdf_path": "../../examples/Herzogenaurach, Wiesengrund.pdf",
+  "expected": {
+    "marketing_type": "sale",
+    "property_type": "Büro",
+    "year_built": 2005,
+    "area_plot": 3086,
+    "address.street": "Wiesengrund",
+    "address.number": "1",
+    "address.zip": "91074",
+    "address.city": "Herzogenaurach"
+  }
+}

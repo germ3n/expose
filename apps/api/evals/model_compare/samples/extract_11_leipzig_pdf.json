@@ -1,0 +1,16 @@
+{
+  "kind": "extract",
+  "name": "Leipzig Villa Petersmann (real PDF; ZIP trap 04107 vs distractor 04109)",
+  "currency": "EUR",
+  "area_unit": "m²",
+  "pdf_path": "../../examples/Leipzig, Schwägrichenstr.pdf",
+  "expected": {
+    "marketing_type": "sale",
+    "property_type": "Villa",
+    "area_plot": 2917,
+    "address.street": "Schwägrichenstraße",
+    "address.number": "23",
+    "address.zip": "04107",
+    "address.city": "Leipzig"
+  }
+}

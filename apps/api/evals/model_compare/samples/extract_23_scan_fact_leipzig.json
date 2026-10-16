@@ -1,0 +1,21 @@
+{
+  "kind": "extract",
+  "name": "Baugrundstück Leipzig [SCAN/vision] (1-page scan, full golden)",
+  "currency": "EUR",
+  "area_unit": "m²",
+  "pdf_path": "pdfs/scan_fact_leipzig.pdf",
+  "expected": {
+    "property_type": "Grundstück",
+    "marketing_type": "sale",
+    "price": 189000,
+    "area_plot": 620,
+    "address.city": "Leipzig",
+    "area_living": null,
+    "rooms": null,
+    "bedrooms": null,
+    "bathrooms": null,
+    "year_built": null,
+    "address.street": null,
+    "address.number": null
+  }
+}

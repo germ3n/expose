@@ -1,0 +1,14 @@
+{
+  "kind": "extract",
+  "name": "INNfinity Schwaz (real PDF; multi-unit luxury, from-price '> € 1,5 Mio.')",
+  "currency": "EUR",
+  "area_unit": "m²",
+  "pdf_path": "../../examples/expose.pdf",
+  "expected": {
+    "marketing_type": "sale",
+    "price": 1500000,
+    "address.street": "Gilmstraße",
+    "address.number": "46",
+    "address.city": "Schwaz"
+  }
+}

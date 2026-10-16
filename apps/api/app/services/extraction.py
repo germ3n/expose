@@ -26,6 +26,13 @@ MIN_TEXT_CHARS = 50
 MAX_TEXT_CHARS = 60_000
 MIN_IMAGE_SIDE = 400  # px; smaller pictures are icons and logos
 MAX_IMAGE_RATIO = 4  # longer side / shorter side; beyond that it is a banner or a rule, not a photo
+# Vision fallback for scans: the fact box in a brochure often sits well past page 4 (measured on real exposés:
+# pages 6-11), so send more pages; but cap pages AND total bytes so a long scan can't exceed the model request
+# size limit of 32 MB (HTTP 413 request_too_large). Pages are rendered as JPEG (5-10x smaller than PNG, fine for
+# OCR), so all 12 fit even for photo-heavy scans; 18 MB of JPEG is ~24 MB after base64 (+~33%), well under 32 MB.
+MAX_VISION_PAGES = 12
+MAX_VISION_BYTES = 18 * 1024 * 1024
+VISION_JPEG_QUALITY = 80
 
 
 def upload_source_pdf(db: Session, user: User, e: Expose, data: bytes, name: str | None) -> str:
@@ -54,14 +61,22 @@ def pdf_text(data: bytes) -> str:
     return text.strip()
 
 
-def pdf_page_images(data: bytes, max_pages: int = 4) -> list[bytes]:
-    """Scanned PDFs: render the first pages to PNG for the vision fallback."""
+def pdf_page_images(data: bytes, max_pages: int = MAX_VISION_PAGES) -> list[bytes]:
+    """Scanned PDFs: render the first pages to JPEG for the vision fallback. Capped at max_pages and a total
+    byte budget (MAX_VISION_BYTES) so a long scan cannot blow past the model request size limit (HTTP 413)."""
     import fitz  # PyMuPDF
 
-    out = []
+    out: list[bytes] = []
+    total = 0
     with fitz.open(stream=data, filetype="pdf") as doc:
         for page in list(doc)[:max_pages]:
-            out.append(page.get_pixmap(dpi=110).tobytes("png"))
+            jpg = page.get_pixmap(dpi=110).tobytes("jpeg", jpg_quality=VISION_JPEG_QUALITY)
+            if out and total + len(jpg) > MAX_VISION_BYTES:  # always keep at least the first page
+                log.info("vision fallback capped at %d of up to %d pages (%d bytes) to stay under the request limit",
+                         len(out), max_pages, total)
+                break
+            out.append(jpg)
+            total += len(jpg)
     return out
 
 

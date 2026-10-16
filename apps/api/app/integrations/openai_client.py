@@ -40,7 +40,7 @@ class OpenAiClient(AiClient):
         content: list[dict] = [{"type": "text", "text": f"<document>\n{text}\n</document>"}]
         for img in images or []:
             b64 = base64.b64encode(img).decode()
-            content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
         resp = self.client.chat.completions.parse(
             model=self.model_extract,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": content}],

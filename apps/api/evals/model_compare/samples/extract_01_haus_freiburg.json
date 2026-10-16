@@ -1,0 +1,28 @@
+{
+  "kind": "extract",
+  "name": "Einfamilienhaus Freiburg (clean sale)",
+  "currency": "EUR",
+  "area_unit": "m²",
+  "text": "Exposé – Einfamilienhaus in Freiburg\n\nObjektart: Einfamilienhaus\nVermarktungsart: Kauf\nKaufpreis: 745.000 €\nWohnfläche: ca. 142 m²\nGrundstücksfläche: 410 m²\nZimmer: 5\nSchlafzimmer: 3\nBadezimmer: 2\nBaujahr: 1998\nZustand: gepflegt\nHeizung: Gas-Zentralheizung\nEnergieausweis: Verbrauchsausweis, 95 kWh/(m²·a), Energieträger Gas, Energieeffizienzklasse D\nAusstattung: Garten, Garage, Kamin, Einbauküche\nProvision: 3,57 % inkl. MwSt.\nAdresse: Lindenweg 12, 79100 Freiburg\nVerfügbar ab: nach Vereinbarung",
+  "expected": {
+    "property_type": "Einfamilienhaus",
+    "marketing_type": "sale",
+    "price": 745000,
+    "area_living": 142,
+    "area_plot": 410,
+    "rooms": 5,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "year_built": 1998,
+    "heating": "Gas-Zentralheizung",
+    "energy.value": 95,
+    "energy.energy_class": "D",
+    "energy.carrier": "Gas",
+    "address.street": "Lindenweg",
+    "address.number": "12",
+    "address.zip": "79100",
+    "address.city": "Freiburg",
+    "features": ["Garten", "Garage", "Kamin", "Einbauküche"],
+    "commission": "3,57"
+  }
+}
