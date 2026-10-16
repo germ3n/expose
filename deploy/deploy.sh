@@ -36,6 +36,8 @@ notify() {
 }
 trap 'rc=$?; if [ $rc -eq 0 ]; then notify "✅ Deploy $TAG erfolgreich ($DOMAIN)"; else notify "🔴 Deploy $TAG fehlgeschlagen (Schritt \"${STAGE:-?}\", exit $rc)"; fi' EXIT
 
+bash "$ROOT/deploy/config-summary.sh" show || true   # value-level diff of config.auto.tfvars vs last deploy
+
 STAGE="base infrastructure + secret containers"
 echo "==> 1/5 $STAGE"
 "${APPLY[@]}" \
@@ -114,3 +116,4 @@ STAGE="roll out services, load balancer, scheduler"
 echo "==> 5/5 $STAGE"
 "${APPLY[@]}"
 terraform output
+bash "$ROOT/deploy/config-summary.sh" save || true   # record the deployed config for the next diff

@@ -75,6 +75,8 @@ jobs:
 
           APPLY=(terraform apply -input=false -auto-approve -var "image_tag=$TAG" -var "app_secrets=$APP_SECRETS_HCL")
 
+          bash "$ROOT/deploy/config-summary.sh" show || true   # value-level diff of config.auto.tfvars vs last deploy
+
           tfvar() { echo "var.$1" | terraform console | tr -d '"'; }
           PROJECT="$(tfvar project_id)"; REGION="$(tfvar region)"; DOMAIN="$(tfvar domain)"
           MAPS_KEY="$(tfvar next_public_google_maps_key)"
@@ -153,6 +155,7 @@ jobs:
           echo "==> 5/5 roll out services, load balancer, scheduler"
           "${APPLY[@]}"
           terraform output
+          bash "$ROOT/deploy/config-summary.sh" save || true   # record the deployed config for the next diff
 
       - name: Notify Telegram
         if: always()
