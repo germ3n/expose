@@ -17,8 +17,14 @@ CUR_RAW="$(echo "$EXPR" | terraform console)"
 [ -n "$CUR_RAW" ] || { echo "==> config changes"; echo "  (could not read config)"; exit 0; }
 
 if [ "$action" = "save" ]; then
-  printf '%s' "$CUR_RAW" | python3 -c 'import sys,json; sys.stdout.write(json.loads(sys.stdin.read()))' \
-    | gcloud storage cp - "$SNAP" --quiet
+  CONFIG_JSON="$(printf '%s' "$CUR_RAW" | python3 -c 'import sys,json; sys.stdout.write(json.loads(sys.stdin.read()))')"
+  # Best-effort: the snapshot only feeds the next deploy's config diff. Don't let a `gcloud storage` problem
+  # (e.g. the PROTOCOL_TLSv1 crash under Python 3.12+) surface as a scary trace — the deploy itself is done.
+  if printf '%s' "$CONFIG_JSON" | gcloud storage cp - "$SNAP" --quiet 2>/dev/null; then
+    :
+  else
+    echo "  (could not save the config snapshot — skipped; the next config diff restarts its baseline here)" >&2
+  fi
   exit 0
 fi
 
