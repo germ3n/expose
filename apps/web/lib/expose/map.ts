@@ -2,7 +2,7 @@ import type { LocationResult } from "../types";
 
 /* Web-Mercator helpers shared by the exposé map and the static-map overlay. */
 
-const TILE = 256;
+export const TILE = 256;
 
 export function project(lat: number, lng: number, zoom: number): { x: number; y: number } {
   const scale = TILE * Math.pow(2, zoom);
@@ -68,6 +68,42 @@ export function seeded(seed: number): () => number {
     s = (s * 48271) % 2147483647;
     return s / 2147483647;
   };
+}
+
+export interface MapTile {
+  url: string;
+  x: number;
+  y: number;
+}
+
+/**
+ * Raster tiles (256 px, Web-Mercator) covering the view, for an OpenStreetMap-style base layer rendered without
+ * a map library. `template` is a `{z}/{x}/{y}` URL. Positions are in the same viewport pixels as toPixel(), so the
+ * pin overlay lines up. Zoom is the (integer) zoom fitView() chose, which is what keeps tiles and pins aligned.
+ */
+export function tileGrid(view: MapView, template: string): MapTile[] {
+  const z = Math.round(view.zoom);
+  const n = Math.pow(2, z);
+  const c = project(view.center.lat, view.center.lng, z);
+  const originX = c.x - view.width / 2;
+  const originY = c.y - view.height / 2;
+  const tiles: MapTile[] = [];
+  const x0 = Math.floor(originX / TILE);
+  const x1 = Math.floor((originX + view.width) / TILE);
+  const y0 = Math.floor(originY / TILE);
+  const y1 = Math.floor((originY + view.height) / TILE);
+  for (let ty = y0; ty <= y1; ty++) {
+    if (ty < 0 || ty >= n) continue; // no tiles above the north pole / below the south pole
+    for (let tx = x0; tx <= x1; tx++) {
+      const wx = ((tx % n) + n) % n; // wrap across the antimeridian
+      tiles.push({
+        url: template.replace("{z}", String(z)).replace("{x}", String(wx)).replace("{y}", String(ty)),
+        x: Math.round(tx * TILE - originX),
+        y: Math.round(ty * TILE - originY),
+      });
+    }
+  }
+  return tiles;
 }
 
 export function staticMapUrl(opts: {

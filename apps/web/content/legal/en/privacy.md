@@ -103,16 +103,18 @@ To extract data from your documents, import listings and generate text and desig
 - Retention at the provider: inputs and outputs are deleted by the provider after no more than 30 days, unless they have to be kept longer because of a breach of its usage policies. <!-- Check against the contract concluded (Commercial Terms / DPA). -->
 - AI-generated content is marked as such in the service. No automated decisions about individuals are made.
 
-## 8. Location analysis and maps (Google Maps Platform)
+## 8. Location analysis and maps
 
-**On our server.** For the address search, the location analysis and the map in the PDF, our servers send the address or the coordinates of the property to the Google Maps Platform (Geocoding, Places, Static Maps). Your IP address is not sent to Google in the process. Google processes these details as a controller in its own right under the Google Maps Platform terms.
+The surroundings analysis and the maps use one of two providers, depending on our configuration: **Google Maps Platform** or **OpenStreetMap** (OpenStreetMap contributors, via the Nominatim, Overpass and tile services or a hosted equivalent). The attribution shown on the map tells you which one is active.
+
+**On our server.** For the address search, the location analysis and the map in the PDF, our servers send the address or the coordinates of the property to the active provider (Google: Geocoding, Places and Static Maps; OpenStreetMap: Nominatim geocoding and Overpass place search). Your IP address is not sent to the provider in the process. The provider processes these details as a controller in its own right under its own terms.
 
 - Legal basis: Art. 6(1)(b) GDPR.
 
-**In your browser, only with consent.** The interactive map in the "Location" step and the map image in the preview and in the HTML export are loaded directly from Google. In the process, Google receives your IP address and browser data. This happens only after you have given your consent in the cookie notice or via "Load Google map". Without consent, you see a stylised map for which nothing is loaded from Google.
+**In your browser, only with consent.** The interactive map in the "Location" step and the map image in the preview and in the HTML export are loaded directly from the provider's servers (Google, or the OpenStreetMap tile server). In the process, the provider receives your IP address and browser data. This happens only after you have given your consent in the cookie notice or at the map. Without consent, you see a stylised map for which nothing is loaded externally.
 
 - Legal basis: Art. 6(1)(a) GDPR, § 25(1) TDDDG. You can withdraw your consent at any time via "Cookie settings" in the footer or directly at the map.
-- Provider: Google Cloud EMEA Limited, Ireland.
+- Providers: Google Cloud EMEA Limited, Ireland (Google Maps Platform); OpenStreetMap Foundation, United Kingdom, and, where we use a hosted instance, its operator (OpenStreetMap).
 
 ## 9. Payments
 

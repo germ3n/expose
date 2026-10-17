@@ -75,6 +75,16 @@ class Settings(BaseSettings):
     # property description. A cheaper model (e.g. claude-haiku-5-5) fits here: facts in, a few sentences out.
     short_text_model: str = ""
 
+    # --- Maps / surroundings --------------------------------------------------
+    # Which backend the location analysis uses: "google", "osm" (OpenStreetMap: Nominatim + Overpass), or empty
+    # = auto (Google when google_maps_api_key is set, otherwise the deterministic fake).
+    maps_provider: str = ""
+    # OpenStreetMap: a contact (email or URL) put in the User-Agent, and the endpoints. The public servers are
+    # rate limited and not meant for heavy production load; point these at your own or a hosted instance there.
+    osm_contact: str = ""
+    osm_nominatim_url: str = "https://nominatim.openstreetmap.org/search"
+    osm_overpass_url: str = "https://overpass-api.de/api/interpreter"
+
     # --- Google ---------------------------------------------------------------
     google_maps_api_key: str = ""
     google_client_id: str = ""

@@ -74,3 +74,7 @@ app_env = {
 # next_public_friendly_sitekey   = "FCMEXAMPLE000"   # Friendly Captcha instead (cookieless, EU-based); also set FRIENDLY_CAPTCHA_API_KEY in app_secrets
 # captcha_provider               = ""   # "turnstile" | "friendly" | "" (auto: whichever one's credentials are set, Turnstile first). Only needed when both are configured.
 # next_public_google_maps_key = "..."   # build arg for the web image (public key, restrict by referrer)
+# maps_provider = ""   # location analysis + exposé map backend: "google" | "osm" (OpenStreetMap, no key) | "" = auto (Google when the key above is set). One switch for both the API and the web image.
+# next_public_map_tile_url         = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"   # OSM tiles (web build arg); point at your own/hosted tiles for production load
+# next_public_map_tile_attribution = "© OpenStreetMap contributors"
+# For OSM on the API side, in app_env: OSM_CONTACT (asked for by Nominatim), OSM_NOMINATIM_URL, OSM_OVERPASS_URL

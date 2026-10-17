@@ -48,7 +48,7 @@ variable "app_secrets" {
 variable "app_env" {
   type        = map(string)
   default     = {}
-  description = "Extra non-secret env vars for api, worker and jobs (e.g. AI_PROVIDER, OPENAI_MODEL_EXTRACT, ANTHROPIC_MODEL_EXTRACT, STRIPE_PRICE_ID_EXPOSE, SMTP_HOST, SMTP_USER, MAIL_FROM, TELEGRAM_CHAT_ID) and the limits (AUTH_RATE_LIMIT_PER_MINUTE, SIGNUP_MAX_PER_IP, EXPOSES_PER_HOUR, AI_JOBS_PER_HOUR, ...): terraform.tfvars.example lists them with their defaults."
+  description = "Extra non-secret env vars for api, worker and jobs (e.g. AI_PROVIDER, OPENAI_MODEL_EXTRACT, ANTHROPIC_MODEL_EXTRACT, STRIPE_PRICE_ID_EXPOSE, SMTP_HOST, SMTP_USER, MAIL_FROM, TELEGRAM_CHAT_ID; OSM tuning when maps_provider=osm: OSM_CONTACT, OSM_NOMINATIM_URL, OSM_OVERPASS_URL) and the limits (AUTH_RATE_LIMIT_PER_MINUTE, SIGNUP_MAX_PER_IP, EXPOSES_PER_HOUR, AI_JOBS_PER_HOUR, ...): terraform.tfvars.example lists them with their defaults."
 }
 
 variable "design_model" {
@@ -67,6 +67,28 @@ variable "next_public_google_maps_key" {
   type        = string
   default     = ""
   description = "Only used by deploy.sh as a web build arg (it is public by design; restrict it by HTTP referrer)"
+}
+
+variable "maps_provider" {
+  type        = string
+  default     = ""
+  description = "Which maps backend the location analysis + exposé map use: \"google\", \"osm\" (OpenStreetMap: Nominatim geocoding, Overpass POIs, OSM raster tiles), or \"\" = auto (Google when next_public_google_maps_key is set, otherwise OSM/fake). Feeds both the API (MAPS_PROVIDER env) and the web image (NEXT_PUBLIC_MAPS_PROVIDER build arg) so one value switches the whole app. OSM needs no API key; tune its endpoints with the osm_* app_env keys and next_public_map_tile_url below."
+  validation {
+    condition     = contains(["", "google", "osm"], var.maps_provider)
+    error_message = "maps_provider must be \"\", \"google\" or \"osm\"."
+  }
+}
+
+variable "next_public_map_tile_url" {
+  type        = string
+  default     = ""
+  description = "OSM-style {z}/{x}/{y} raster tile template for the exposé map when not on Google. Web build arg. Empty = the public OpenStreetMap tiles, which are rate limited and not for heavy production use — point this at your own or a hosted (MapTiler/Stadia/Geoapify) endpoint in production."
+}
+
+variable "next_public_map_tile_attribution" {
+  type        = string
+  default     = ""
+  description = "Attribution shown on the OSM tile map (required by the tile usage policy). Web build arg. Empty = \"© OpenStreetMap contributors\"."
 }
 
 variable "next_public_ga_id" {

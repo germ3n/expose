@@ -5,6 +5,7 @@ from functools import lru_cache
 from app.config import Settings, get_settings
 from app.integrations.anthropic_client import AnthropicAiClient
 from app.integrations.google_maps import FakeMapsClient, GoogleMapsClient, MapsClient
+from app.integrations.osm_maps import OsmMapsClient
 from app.integrations.mailer import LogMailer, Mailer, SmtpMailer
 from app.integrations.notifier import LogNotifier, Notifier, TelegramNotifier
 from app.integrations.openai_client import AiClient, FakeAiClient, OpenAiClient
@@ -41,6 +42,16 @@ def build_pdf_renderer(s: Settings) -> PdfRenderer:
     return FakePdfRenderer()
 
 
+def build_maps(s: Settings) -> MapsClient:
+    # "google", "osm", or empty = whichever fits (Google when its key is set, otherwise the deterministic fake).
+    provider = s.maps_provider.lower() or ("google" if s.google_maps_api_key else "")
+    if provider == "osm":
+        return OsmMapsClient(s.osm_contact, s.osm_nominatim_url, s.osm_overpass_url)
+    if provider == "google" and s.google_maps_api_key:
+        return GoogleMapsClient(s.google_maps_api_key)
+    return FakeMapsClient()
+
+
 def build_ai(s: Settings) -> AiClient:
     provider = s.ai_provider.lower() or ("openai" if s.openai_api_key else "anthropic")
     if provider == "openai" and s.openai_api_key:
@@ -72,7 +83,7 @@ def build_integrations(s: Settings) -> Integrations:
         queue = ThreadTaskQueue(run_job)
     return Integrations(
         ai=build_ai(s),
-        maps=GoogleMapsClient(s.google_maps_api_key) if s.google_maps_api_key else FakeMapsClient(),
+        maps=build_maps(s),
         stripe=RealStripeGateway(s) if s.stripe_secret_key else FakeStripeGateway(s),
         storage=storage,
         mailer=mailer,

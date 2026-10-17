@@ -81,6 +81,9 @@ jobs:
           tfvar() { echo "var.$1" | terraform console | tr -d '"'; }
           PROJECT="$(tfvar project_id)"; REGION="$(tfvar region)"; DOMAIN="$(tfvar domain)"
           MAPS_KEY="$(tfvar next_public_google_maps_key)"
+          MAPS_PROVIDER="$(tfvar maps_provider)"
+          MAP_TILE_URL="$(tfvar next_public_map_tile_url)"
+          MAP_TILE_ATTR="$(tfvar next_public_map_tile_attribution)"
           GA_ID="$(tfvar next_public_ga_id)"
           TURNSTILE_SITE_KEY="$(tfvar next_public_turnstile_site_key)"
           FRIENDLY_SITEKEY="$(tfvar next_public_friendly_sitekey)"
@@ -135,6 +138,9 @@ jobs:
             --build-arg "API_URL=https://$DOMAIN" \
             --build-arg "NEXT_PUBLIC_APP_URL=https://$DOMAIN" \
             --build-arg "NEXT_PUBLIC_GOOGLE_MAPS_KEY=$MAPS_KEY" \
+            --build-arg "NEXT_PUBLIC_MAPS_PROVIDER=$MAPS_PROVIDER" \
+            --build-arg "NEXT_PUBLIC_MAP_TILE_URL=$MAP_TILE_URL" \
+            --build-arg "NEXT_PUBLIC_MAP_TILE_ATTRIBUTION=$MAP_TILE_ATTR" \
             --build-arg "NEXT_PUBLIC_GA_ID=$GA_ID" \
             --build-arg "NEXT_PUBLIC_TURNSTILE_SITE_KEY=$TURNSTILE_SITE_KEY" \
             --build-arg "NEXT_PUBLIC_FRIENDLY_SITEKEY=$FRIENDLY_SITEKEY" \

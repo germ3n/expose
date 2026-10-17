@@ -36,6 +36,7 @@ locals {
     var.captcha_provider == "" ? {} : { CAPTCHA_PROVIDER = var.captcha_provider },
     var.next_public_friendly_sitekey == "" ? {} : { FRIENDLY_CAPTCHA_SITEKEY = var.next_public_friendly_sitekey },
     var.design_model == "" ? {} : { DESIGN_MODEL = var.design_model },
+    var.maps_provider == "" ? {} : { MAPS_PROVIDER = var.maps_provider },
     var.short_text_model == "" ? {} : { SHORT_TEXT_MODEL = var.short_text_model },
     var.app_env,
   )

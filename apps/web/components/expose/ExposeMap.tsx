@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import type { LocationResult } from "@/lib/types";
 import { CATEGORY_COLOR_VAR } from "@/lib/categories";
-import { fitView, locationPoints, seeded, staticMapUrl, toPixel } from "@/lib/expose/map";
-import { googleMapsKey } from "@/lib/site-config";
+import { fitView, locationPoints, seeded, staticMapUrl, TILE, tileGrid, toPixel } from "@/lib/expose/map";
+import { googleMapsKey, mapsProvider, mapTileAttribution, mapTileUrl } from "@/lib/site-config";
 import { useExternalMaps } from "./ExternalMaps";
 
 const W = 640;
@@ -34,8 +34,11 @@ export function ExposeMap({
   const [imgFailed, setImgFailed] = useState(false);
   const view = useMemo(() => fitView(locationPoints(location), W, H), [location]);
   const external = useExternalMaps();
-  const useGoogle = external && !!googleMapsKey && !imgFailed;
+  // Google when configured for it (or auto with a key), otherwise an OpenStreetMap raster-tile base layer.
+  const useGoogle = external && mapsProvider !== "osm" && !!googleMapsKey && !imgFailed;
+  const useOsm = external && !useGoogle && (mapsProvider === "osm" || !googleMapsKey) && !!mapTileUrl && !imgFailed;
   const src = useGoogle ? staticMapUrl({ key: googleMapsKey, view, language, region }) : null;
+  const tiles = useOsm ? tileGrid(view, mapTileUrl) : null;
 
   const home = toPixel(view, { lat: location.lat, lng: location.lng });
   const pins = location.categories.flatMap((c) =>
@@ -61,8 +64,14 @@ export function ExposeMap({
   return (
     <>
       {src ? (
-         
+
         <img className="xp-map-img" src={src} alt="" onError={() => setImgFailed(true)} draggable={false} />
+      ) : tiles ? (
+        <svg className="xp-map-svg xp-map-tiles" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          {tiles.map((t, i) => (
+            <image key={i} href={t.url} x={t.x} y={t.y} width={TILE} height={TILE} />
+          ))}
+        </svg>
       ) : (
         <svg className="xp-map-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <rect width={W} height={H} style={{ fill: "color-mix(in srgb, var(--x-primary) 7%, var(--x-surface))" }} />
@@ -122,7 +131,7 @@ export function ExposeMap({
           </g>
         )}
       </svg>
-      {src ? <span className="xp-map-credit">{credit}</span> : null}
+      {src ? <span className="xp-map-credit">{credit}</span> : tiles ? <span className="xp-map-credit">{mapTileAttribution}</span> : null}
     </>
   );
 }

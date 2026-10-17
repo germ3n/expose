@@ -103,16 +103,18 @@ Um Daten aus Ihren Unterlagen auszulesen, Inserate zu importieren und Text- und 
 - Speicherdauer beim Anbieter: Eingaben und Ausgaben werden beim Anbieter nach höchstens 30 Tagen gelöscht, sofern sie nicht wegen eines Verstoßes gegen dessen Nutzungsrichtlinien länger aufbewahrt werden müssen. <!-- Mit dem abgeschlossenen Vertrag (Commercial Terms / DPA) abgleichen. -->
 - KI-erzeugte Inhalte sind im Dienst gekennzeichnet. Es findet keine automatisierte Entscheidung über Personen statt.
 
-## 8. Lageanalyse und Karten (Google Maps Platform)
+## 8. Lageanalyse und Karten
 
-**Auf unserem Server.** Für die Adresssuche, die Lageanalyse und die Karte im PDF senden unsere Server die Adresse bzw. die Koordinaten des Objekts an die Google Maps Platform (Geocoding, Places, Static Maps). Ihre IP-Adresse wird dabei nicht an Google übertragen. Google verarbeitet diese Angaben nach den Bedingungen der Google Maps Platform als eigener Verantwortlicher.
+Die Lageanalyse und die Karten nutzen je nach unserer Konfiguration einen von zwei Anbietern: **Google Maps Platform** oder **OpenStreetMap** (OpenStreetMap-Mitwirkende, über die Dienste Nominatim, Overpass und den Kachel-Server bzw. eine gehostete Entsprechung). Welcher Anbieter aktiv ist, erkennen Sie am Quellenhinweis auf der Karte.
+
+**Auf unserem Server.** Für die Adresssuche, die Lageanalyse und die Karte im PDF senden unsere Server die Adresse bzw. die Koordinaten des Objekts an den aktiven Anbieter (Google: Geocoding, Places und Static Maps; OpenStreetMap: Nominatim-Geocoding und Overpass-Umkreissuche). Ihre IP-Adresse wird dabei nicht an den Anbieter übertragen. Der Anbieter verarbeitet diese Angaben nach seinen eigenen Bedingungen als eigener Verantwortlicher.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
 
-**In Ihrem Browser, nur mit Einwilligung.** Die interaktive Karte im Schritt „Lage“ und das Kartenbild in der Vorschau und im HTML-Export werden direkt von Google geladen. Dabei erhält Google Ihre IP-Adresse und Browserdaten. Das geschieht erst, wenn Sie im Cookie-Hinweis oder über „Google-Karte laden“ zugestimmt haben. Ohne Zustimmung sehen Sie eine stilisierte Karte, für die nichts von Google geladen wird.
+**In Ihrem Browser, nur mit Einwilligung.** Die interaktive Karte im Schritt „Lage“ und das Kartenbild in der Vorschau und im HTML-Export werden direkt von den Servern des Anbieters geladen (Google bzw. der OpenStreetMap-Kachel-Server). Dabei erhält der Anbieter Ihre IP-Adresse und Browserdaten. Das geschieht erst, wenn Sie im Cookie-Hinweis oder an der Karte zugestimmt haben. Ohne Zustimmung sehen Sie eine stilisierte Karte, für die nichts extern geladen wird.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG. Widerruf jederzeit über „Cookie-Einstellungen“ im Seitenfuß oder direkt an der Karte.
-- Anbieter: Google Cloud EMEA Limited, Irland.
+- Anbieter: Google Cloud EMEA Limited, Irland (Google Maps Platform); OpenStreetMap Foundation, Vereinigtes Königreich, sowie – soweit wir eine gehostete Instanz verwenden – deren Betreiber (OpenStreetMap).
 
 ## 9. Zahlungen
 

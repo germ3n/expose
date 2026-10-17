@@ -21,6 +21,15 @@ export const siteConfig = {
 
 export const isMockMode = process.env.NEXT_PUBLIC_MOCK_API === "1";
 export const googleMapsKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "";
+/** Map image provider for the exposé: "google", "osm" (OpenStreetMap raster tiles), or "" = auto (Google when a
+ *  key is set, otherwise OSM). Must match the API's MAPS_PROVIDER so the pins and the base layer agree. */
+export const mapsProvider = process.env.NEXT_PUBLIC_MAPS_PROVIDER ?? "";
+/** OSM-style `{z}/{x}/{y}` raster tile template used when not on Google. The public OSM server is rate limited
+ *  and asks that heavy users run their own; point this at your own or a hosted (MapTiler/Stadia/…) endpoint in
+ *  production. */
+export const mapTileUrl = process.env.NEXT_PUBLIC_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+/** Attribution shown on the tile map; required by the OSM tile usage policy. */
+export const mapTileAttribution = process.env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION || "© OpenStreetMap contributors";
 /** "Continue with Apple" is shown when the API has Apple credentials (APPLE_* settings); set both together. */
 export const appleSignIn = process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1";
 /** "Continue with Facebook" is shown when the API has the Meta app's id and secret (FACEBOOK_* settings). */

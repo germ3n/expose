@@ -372,6 +372,11 @@
   object-fit: cover;
 }
 
+/* desaturate the OSM tiles so the coloured category pins stand out (the Google base is dimmed via its style=) */
+.xp-map-tiles {
+  filter: saturate(0.55);
+}
+
 .xp-map-credit {
   position: absolute;
   right: 2mm;
