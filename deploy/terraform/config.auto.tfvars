@@ -43,7 +43,7 @@ enable_cloud_armor          = false
 next_public_google_maps_key = "AIzaSyBswRxbpB1aMjabo7BceGUQGC9uTbxhlyQ" # public key (restrict by referrer), web build arg
 # Maps backend for the location analysis + exposé map. One switch for the whole app (API + web).
 # "" = auto (Google, since the key above is set) · "google" · "osm" (OpenStreetMap, no API key needed).
-maps_provider = ""
+maps_provider = "osm"
 # When maps_provider = "osm": the public OSM servers are rate limited and not for heavy production use. Point the
 # map tiles (web) and, in app_env, the geocoding/POI endpoints (API) at your own or a hosted instance for scale.
 # next_public_map_tile_url         = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
