@@ -4,6 +4,7 @@ from functools import lru_cache
 
 from app.config import Settings, get_settings
 from app.integrations.anthropic_client import AnthropicAiClient
+from app.integrations.geoapify_maps import GeoapifyMapsClient
 from app.integrations.google_maps import FakeMapsClient, GoogleMapsClient, MapsClient
 from app.integrations.osm_maps import OsmMapsClient
 from app.integrations.mailer import LogMailer, Mailer, SmtpMailer
@@ -43,10 +44,12 @@ def build_pdf_renderer(s: Settings) -> PdfRenderer:
 
 
 def build_maps(s: Settings) -> MapsClient:
-    # "google", "osm", or empty = whichever fits (Google when its key is set, otherwise the deterministic fake).
+    # "google", "osm", "geoapify", or empty = whichever fits (Google when its key is set, else the fake).
     provider = s.maps_provider.lower() or ("google" if s.google_maps_api_key else "")
     if provider == "osm":
         return OsmMapsClient(s.osm_contact, s.osm_nominatim_url, s.osm_overpass_url)
+    if provider == "geoapify" and s.geoapify_api_key:
+        return GeoapifyMapsClient(s.geoapify_api_key)
     if provider == "google" and s.google_maps_api_key:
         return GoogleMapsClient(s.google_maps_api_key)
     return FakeMapsClient()

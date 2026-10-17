@@ -7,6 +7,7 @@ app_secrets = {
   # OPENAI_API_KEY        = "sk-..."
   # ANTHROPIC_API_KEY     = "sk-ant-..."   # alternative to OpenAI; with both set, OpenAI is used unless AI_PROVIDER=anthropic
   # GOOGLE_MAPS_API_KEY   = "..."
+  # GEOAPIFY_API_KEY      = "..."   # for maps_provider = "geoapify" (server-side geocoding + nearby POIs)
   # STRIPE_SECRET_KEY     = "sk_live_..."
   # STRIPE_WEBHOOK_SECRET = "whsec_..."
   # GOOGLE_CLIENT_ID      = "..."
@@ -74,7 +75,8 @@ app_env = {
 # next_public_friendly_sitekey   = "FCMEXAMPLE000"   # Friendly Captcha instead (cookieless, EU-based); also set FRIENDLY_CAPTCHA_API_KEY in app_secrets
 # captcha_provider               = ""   # "turnstile" | "friendly" | "" (auto: whichever one's credentials are set, Turnstile first). Only needed when both are configured.
 # next_public_google_maps_key = "..."   # build arg for the web image (public key, restrict by referrer)
-# maps_provider = ""   # location analysis + exposé map backend: "google" | "osm" (OpenStreetMap, no key) | "" = auto (Google when the key above is set). One switch for both the API and the web image.
-# next_public_map_tile_url         = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"   # OSM tiles (web build arg); point at your own/hosted tiles for production load
-# next_public_map_tile_attribution = "© OpenStreetMap contributors"
-# For OSM on the API side, in app_env: OSM_CONTACT (asked for by Nominatim), OSM_NOMINATIM_URL, OSM_OVERPASS_URL
+# maps_provider = ""   # location data backend: "google" | "osm" (keyless, public) | "geoapify" (hosted, keyed) | "" = auto (Google when the key above is set). Drives both the API and the web image.
+#                      # "geoapify" needs GEOAPIFY_API_KEY in app_secrets (above).
+# next_public_map_tile_url         = "https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=YOUR_KEY"   # map image tiles (web build arg; key is public). Also: Geoapify (maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey=KEY) or the public OSM server.
+# next_public_map_tile_attribution = "© MapTiler © OpenStreetMap contributors"
+# For maps_provider="osm" on the API side, in app_env: OSM_CONTACT (asked for by Nominatim), OSM_NOMINATIM_URL, OSM_OVERPASS_URL

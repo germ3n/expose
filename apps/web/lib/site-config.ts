@@ -21,14 +21,17 @@ export const siteConfig = {
 
 export const isMockMode = process.env.NEXT_PUBLIC_MOCK_API === "1";
 export const googleMapsKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY ?? "";
-/** Map image provider for the exposé: "google", "osm" (OpenStreetMap raster tiles), or "" = auto (Google when a
- *  key is set, otherwise OSM). Must match the API's MAPS_PROVIDER so the pins and the base layer agree. */
+/** Data backend for the exposé: "google" (static image) or "osm"/"geoapify"/anything else (tile mosaic); "" =
+ *  auto (Google when a key is set). Only "google" vs not matters here; the tile source is mapTileUrl. Keep it in
+ *  sync with the API's MAPS_PROVIDER so the pins and the base layer agree. */
 export const mapsProvider = process.env.NEXT_PUBLIC_MAPS_PROVIDER ?? "";
-/** OSM-style `{z}/{x}/{y}` raster tile template used when not on Google. The public OSM server is rate limited
- *  and asks that heavy users run their own; point this at your own or a hosted (MapTiler/Stadia/…) endpoint in
- *  production. */
+/** `{z}/{x}/{y}` raster tile template used whenever the base layer is not Google. Defaults to the public OSM
+ *  server (rate limited, not for heavy use); in production point it at MapTiler
+ *  (`https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=KEY`), Geoapify
+ *  (`https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey=KEY`), Stadia, or your own. The key here
+ *  is a public client key (restrict it by referrer at the provider). */
 export const mapTileUrl = process.env.NEXT_PUBLIC_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-/** Attribution shown on the tile map; required by the OSM tile usage policy. */
+/** Attribution shown on the tile map; required by every tile provider (set it to match whichever you use). */
 export const mapTileAttribution = process.env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION || "© OpenStreetMap contributors";
 /** "Continue with Apple" is shown when the API has Apple credentials (APPLE_* settings); set both together. */
 export const appleSignIn = process.env.NEXT_PUBLIC_APPLE_SIGNIN === "1";

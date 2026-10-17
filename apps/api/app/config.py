@@ -76,9 +76,11 @@ class Settings(BaseSettings):
     short_text_model: str = ""
 
     # --- Maps / surroundings --------------------------------------------------
-    # Which backend the location analysis uses: "google", "osm" (OpenStreetMap: Nominatim + Overpass), or empty
-    # = auto (Google when google_maps_api_key is set, otherwise the deterministic fake).
+    # Which backend the location analysis uses: "google", "osm" (OpenStreetMap: Nominatim + Overpass),
+    # "geoapify" (hosted, keyed, OSM-based — reliable), or empty = auto (Google when google_maps_api_key is set,
+    # otherwise the deterministic fake).
     maps_provider: str = ""
+    geoapify_api_key: str = ""  # server-side key for maps_provider="geoapify" (keep in Secret Manager)
     # OpenStreetMap: a contact (email or URL) put in the User-Agent, and the endpoints. The public servers are
     # rate limited and not meant for heavy production load; point these at your own or a hosted instance there.
     osm_contact: str = ""

@@ -111,10 +111,10 @@ The surroundings analysis and the maps use one of two providers, depending on ou
 
 - Legal basis: Art. 6(1)(b) GDPR.
 
-**In your browser, only with consent.** The interactive map in the "Location" step and the map image in the preview and in the HTML export are loaded directly from the provider's servers (Google, or the OpenStreetMap tile server). In the process, the provider receives your IP address and browser data. This happens only after you have given your consent in the cookie notice or at the map. Without consent, you see a stylised map for which nothing is loaded externally.
+**In your browser, only with consent.** The interactive map in the "Location" step and the map image in the preview and in the HTML export are loaded directly from the provider's servers (Google, or the tile provider — OpenStreetMap, MapTiler or Geoapify). In the process, the provider receives your IP address and browser data. This happens only after you have given your consent in the cookie notice or at the map. Without consent, you see a stylised map for which nothing is loaded externally.
 
 - Legal basis: Art. 6(1)(a) GDPR, § 25(1) TDDDG. You can withdraw your consent at any time via "Cookie settings" in the footer or directly at the map.
-- Providers: Google Cloud EMEA Limited, Ireland (Google Maps Platform); OpenStreetMap Foundation, United Kingdom, and, where we use a hosted instance, its operator (OpenStreetMap).
+- Providers: Google Cloud EMEA Limited, Ireland (Google Maps Platform); for OpenStreetMap-based maps, the OpenStreetMap Foundation (United Kingdom) and, where we use a hosted service, its operator (e.g. Geoapify GmbH, Germany, or MapTiler AG, Switzerland).
 
 ## 9. Payments
 

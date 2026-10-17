@@ -111,10 +111,10 @@ Die Lageanalyse und die Karten nutzen je nach unserer Konfiguration einen von zw
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
 
-**In Ihrem Browser, nur mit Einwilligung.** Die interaktive Karte im Schritt „Lage“ und das Kartenbild in der Vorschau und im HTML-Export werden direkt von den Servern des Anbieters geladen (Google bzw. der OpenStreetMap-Kachel-Server). Dabei erhält der Anbieter Ihre IP-Adresse und Browserdaten. Das geschieht erst, wenn Sie im Cookie-Hinweis oder an der Karte zugestimmt haben. Ohne Zustimmung sehen Sie eine stilisierte Karte, für die nichts extern geladen wird.
+**In Ihrem Browser, nur mit Einwilligung.** Die interaktive Karte im Schritt „Lage“ und das Kartenbild in der Vorschau und im HTML-Export werden direkt von den Servern des Anbieters geladen (Google bzw. der Kachel-Anbieter – OpenStreetMap, MapTiler oder Geoapify). Dabei erhält der Anbieter Ihre IP-Adresse und Browserdaten. Das geschieht erst, wenn Sie im Cookie-Hinweis oder an der Karte zugestimmt haben. Ohne Zustimmung sehen Sie eine stilisierte Karte, für die nichts extern geladen wird.
 
 - Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG. Widerruf jederzeit über „Cookie-Einstellungen“ im Seitenfuß oder direkt an der Karte.
-- Anbieter: Google Cloud EMEA Limited, Irland (Google Maps Platform); OpenStreetMap Foundation, Vereinigtes Königreich, sowie – soweit wir eine gehostete Instanz verwenden – deren Betreiber (OpenStreetMap).
+- Anbieter: Google Cloud EMEA Limited, Irland (Google Maps Platform); für OpenStreetMap-basierte Karten die OpenStreetMap Foundation (Vereinigtes Königreich) sowie – soweit wir einen gehosteten Dienst verwenden – dessen Betreiber (z. B. Geoapify GmbH, Deutschland, oder MapTiler AG, Schweiz).
 
 ## 9. Zahlungen
 

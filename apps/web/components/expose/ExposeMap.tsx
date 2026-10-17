@@ -34,11 +34,13 @@ export function ExposeMap({
   const [imgFailed, setImgFailed] = useState(false);
   const view = useMemo(() => fitView(locationPoints(location), W, H), [location]);
   const external = useExternalMaps();
-  // Google when configured for it (or auto with a key), otherwise an OpenStreetMap raster-tile base layer.
-  const useGoogle = external && mapsProvider !== "osm" && !!googleMapsKey && !imgFailed;
-  const useOsm = external && !useGoogle && (mapsProvider === "osm" || !googleMapsKey) && !!mapTileUrl && !imgFailed;
+  // Google renders a static image; every other provider (OSM / MapTiler / Geoapify) renders a raster-tile mosaic
+  // from mapTileUrl. The data backend (maps_provider) only decides Google-vs-tiles here; the tile source is the URL.
+  const wantsGoogle = mapsProvider === "google" || (mapsProvider === "" && !!googleMapsKey);
+  const useGoogle = external && wantsGoogle && !!googleMapsKey && !imgFailed;
+  const useTiles = external && !useGoogle && !!mapTileUrl && !imgFailed;
   const src = useGoogle ? staticMapUrl({ key: googleMapsKey, view, language, region }) : null;
-  const tiles = useOsm ? tileGrid(view, mapTileUrl) : null;
+  const tiles = useTiles ? tileGrid(view, mapTileUrl) : null;
 
   const home = toPixel(view, { lat: location.lat, lng: location.lng });
   const pins = location.categories.flatMap((c) =>

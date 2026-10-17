@@ -41,15 +41,19 @@ app_env = {
 
 enable_cloud_armor          = false
 next_public_google_maps_key = "AIzaSyBswRxbpB1aMjabo7BceGUQGC9uTbxhlyQ" # public key (restrict by referrer), web build arg
-# Maps backend for the location analysis + exposé map. One switch for the whole app (API + web).
-# "" = auto (Google, since the key above is set) · "google" · "osm" (OpenStreetMap, no API key needed).
-maps_provider = "google"
-# When maps_provider = "osm": the public OSM servers are rate limited and not for heavy production use. Point the
-# map tiles (web) and, in app_env, the geocoding/POI endpoints (API) at your own or a hosted instance for scale.
-# next_public_map_tile_url         = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-# next_public_map_tile_attribution = "© OpenStreetMap contributors"
-# In app_env (API side) when on OSM: OSM_CONTACT = "mailto:you@example.com"  (asked for by Nominatim's usage policy)
-#                                    OSM_NOMINATIM_URL / OSM_OVERPASS_URL for a self-hosted or hosted endpoint
+# Maps backend for the location analysis (geocoding + nearby POIs). One switch for the whole app (API + web).
+#   "" = auto (Google, since the key above is set) · "google" · "osm" (OpenStreetMap, keyless, public servers) ·
+#   "geoapify" (hosted, keyed, OSM-based — reliable; set GEOAPIFY_API_KEY in app_secrets via the overlay).
+maps_provider = "geoapify"
+# The map IMAGE in the PDF/preview is a separate knob: Google draws a static image, every other backend draws a
+# tile mosaic from this URL. Set it to MapTiler or Geoapify for a reliable, styled basemap (key is public):
+next_public_map_tile_url         = "https://api.maptiler.com/maps/basic-v2/256/{z}/{x}/{y}.png?key=iyy5DNAAfJ0wekDUGbb5 "
+next_public_map_tile_attribution = "© MapTiler © OpenStreetMap contributors"
+#   (Geoapify tiles: "https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey=YOUR_KEY",
+#    attribution "Powered by Geoapify | © OpenStreetMap contributors"; plain OSM default is the public tile server.)
+# For maps_provider = "osm" (public Nominatim/Overpass — rate limited, not for heavy load), in app_env:
+#   OSM_CONTACT = "mailto:you@example.com" (Nominatim usage policy), OSM_NOMINATIM_URL / OSM_OVERPASS_URL for a
+#   self-hosted or hosted endpoint.
 design_model                = "claude-sonnet-5-5"
 # next_public_ga_id          = "G-XXXXXXXXXX"
 
