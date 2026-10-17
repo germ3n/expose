@@ -54,7 +54,10 @@ gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
 
 STAGE="secret sync"
 echo "==> 2/5 $STAGE (push changed values from terraform.tfvars; unchanged keys are left alone)"
-SECRETS_JSON="$(echo 'jsonencode(merge(var.app_secrets, var.anthropic_admin_key == "" ? {} : { ANTHROPIC_ADMIN_KEY = var.anthropic_admin_key }))' | terraform console)"
+# nonsensitive() around the whole expression: without it `terraform console` prints "(sensitive value)" for a
+# sensitive input (app_secrets), which is not JSON and breaks the decode below. The value is only captured into a
+# variable (never echoed), and the python prints key names, not values.
+SECRETS_JSON="$(echo 'nonsensitive(jsonencode(merge(var.app_secrets, var.anthropic_admin_key == "" ? {} : { ANTHROPIC_ADMIN_KEY = var.anthropic_admin_key })))' | terraform console)"
 SECRETS_JSON="$SECRETS_JSON" PROJECT="$PROJECT" python3 - <<'PY'
 import json, os, subprocess
 data = json.loads(json.loads(os.environ["SECRETS_JSON"]))  # console returns a JSON-encoded string literal
