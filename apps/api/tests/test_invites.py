@@ -285,6 +285,19 @@ def _cli(monkeypatch, capsys, *args):
     return json.loads(capsys.readouterr().out)
 
 
+def test_cli_chosen_code(monkeypatch, capsys, client, db):
+    out = _cli(monkeypatch, capsys, "create-invite", "--code", "free1monthpro", "--plan", "pro", "--days", "30",
+               "--max-uses", "100")
+    assert (out["code"], out["plan"], out["duration_days"], out["max_uses"]) == ("FREE1MONTHPRO", "pro", 30, 100)
+    register(client)
+    r = client.get("/api/invite/free1monthpro", follow_redirects=False)  # the link works in any case
+    assert r.headers["location"].endswith("?invite=redeemed") and _plan(client)["complimentary"] is True
+    for code, reason in (("FREE1MONTHPRO", "invite_code_taken"), ("x-1", "validation_error")):
+        monkeypatch.setattr(sys, "argv", ["app.cli", "create-invite", "--plan", "pro", "--code", code])
+        with pytest.raises(SystemExit, match=reason):
+            cli.main()
+
+
 def test_cli_create_list_delete(monkeypatch, capsys):
     out = _cli(monkeypatch, capsys, "create-invite", "--plan", "starter", "--days", "14", "--expires-days", "10",
                "--max-uses", "0", "--note", "Launch")

@@ -58,10 +58,14 @@ def find(db: Session, code: str | None) -> InviteLink | None:
 
 
 def create(db: Session, *, plan_name: str, duration_days: int = 30, valid_days: int = 30,
-           max_redemptions: int | None = 1, note: str | None = None, created_by: str | None = None) -> InviteLink:
+           max_redemptions: int | None = 1, note: str | None = None, created_by: str | None = None,
+           code: str | None = None) -> InviteLink:
     """`valid_days`: how long the link can be redeemed (required: every invite expires). `max_redemptions`: None =
-    unlimited (still bounded by the expiry)."""
+    unlimited (still bounded by the expiry). `code`: a chosen code (6-16 letters/digits, any case) instead of a
+    random one, e.g. for a campaign; a chosen code is easy to pass on, so keep max_redemptions and the expiry tight."""
     errors = {}
+    if code is not None and normalize(code) is None:
+        errors["code"] = "6-16 letters or digits"
     if not 1 <= duration_days <= MAX_DURATION_DAYS:
         errors["duration_days"] = f"1-{MAX_DURATION_DAYS}"
     if not 1 <= valid_days <= MAX_VALID_DAYS:
@@ -73,11 +77,20 @@ def create(db: Session, *, plan_name: str, duration_days: int = 30, valid_days: 
     plan = billing_repo.get_plan_by_name(db, plan_name)
     if plan is None:
         raise ApiError(404, "plan_not_found")
-    expires_at = utcnow() + timedelta(days=valid_days)
+    fields = dict(plan_id=plan.id, duration_days=duration_days, max_redemptions=max_redemptions,
+                  expires_at=utcnow() + timedelta(days=valid_days), note=(note or "").strip()[:255] or None,
+                  created_by=(created_by or "")[:64] or None)
+    if code is not None:
+        link = InviteLink(code=normalize(code), **fields)
+        db.add(link)
+        try:
+            db.commit()
+        except IntegrityError as exc:
+            db.rollback()
+            raise ApiError(409, "invite_code_taken", fields={"code": "taken"}) from exc
+        return link
     for _ in range(6):
-        link = InviteLink(code="".join(secrets.choice(_ALPHABET) for _ in range(CODE_LENGTH)), plan_id=plan.id,
-                          duration_days=duration_days, max_redemptions=max_redemptions, expires_at=expires_at,
-                          note=(note or "").strip()[:255] or None, created_by=(created_by or "")[:64] or None)
+        link = InviteLink(code="".join(secrets.choice(_ALPHABET) for _ in range(CODE_LENGTH)), **fields)
         db.add(link)
         try:
             db.commit()

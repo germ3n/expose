@@ -63,6 +63,7 @@ Telegram. Create, list and delete them with the `expose-invite` Cloud Run job (i
     REGION=europe-west3
     gcloud run jobs execute expose-invite --region $REGION --wait \
       --args='^|^-m|app.cli|create-invite|--plan|pro|--days|30|--expires-days|14|--max-uses|1|--note|spring launch'
+    # a chosen code instead of a random one (6-16 letters/digits, any case): add  |--code|SPRING2027
     gcloud run jobs execute expose-invite --region $REGION --wait                       # list all
     gcloud run jobs execute expose-invite --region $REGION --wait --args='-m,app.cli,delete-invite,<CODE>'
 

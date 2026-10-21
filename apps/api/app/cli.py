@@ -5,6 +5,7 @@ import argparse
 import json
 
 from app.db import get_sessionmaker
+from app.errors import ApiError
 from app.repositories import billing as billing_repo
 from app.security import rate_limiter
 from app.services import invites
@@ -37,6 +38,7 @@ def main() -> None:
                     help=f"days the link can be redeemed, 1-{invites.MAX_VALID_DAYS} (default 30)")
     ci.add_argument("--max-uses", type=int, default=1, help="how many accounts can redeem it, 0 = unlimited (default 1)")
     ci.add_argument("--note", help="internal label, shown by list-invites (in Telegram only with TELEGRAM_SHOW_EMAIL)")
+    ci.add_argument("--code", help="a chosen code, 6-16 letters/digits, any case (default: a random one)")
     sub.add_parser("list-invites", help="list all invite links")
     di = sub.add_parser("delete-invite", help="delete an invite link (plans already granted stay until they end)")
     di.add_argument("code")
@@ -51,8 +53,12 @@ def main() -> None:
         elif args.cmd == "mail-retry":
             print(json.dumps(vars(retry_pending(db))))  # counts only, no addresses
         elif args.cmd == "create-invite":
-            link = invites.create(db, plan_name=args.plan, duration_days=args.days, valid_days=args.expires_days,
-                                  max_redemptions=args.max_uses or None, note=args.note, created_by="cli")
+            try:
+                link = invites.create(db, plan_name=args.plan, duration_days=args.days, valid_days=args.expires_days,
+                                      max_redemptions=args.max_uses or None, note=args.note, created_by="cli",
+                                      code=args.code)
+            except ApiError as exc:
+                raise SystemExit(f"invite not created: {exc.code} {exc.fields or ''}".strip()) from None
             print(json.dumps(_invite_out(link), indent=2))
         elif args.cmd == "list-invites":
             print(json.dumps([_invite_out(link) for link in invites.list_links(db)], indent=2))
