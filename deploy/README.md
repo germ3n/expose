@@ -58,15 +58,14 @@ and buying a paid plan replaces it). Every invite expires; by default it can be 
 `https://<domain>/?invite=<CODE>` (the web app forwards it to `/api/invite/<CODE>`, which can also be shared as is;
 any case): signed in, the plan is added at once; otherwise the code is kept in a cookie and
 redeemed after sign-up + e-mail confirmation, a login or a Google/Apple/Facebook sign-in. Each redemption is posted to
-Telegram. Create, list and delete them with the `expose-invite` Cloud Run job (it lists by default;
-`--args` replaces the arguments for one execution; `^|^` makes `|` the separator so a label may contain commas):
+Telegram. Create, list and delete them with `deploy/invites.sh`, which runs the `expose-invite` Cloud Run job and
+prints its output (about a minute; `DRY_RUN=1` only shows the gcloud command):
 
-    REGION=europe-west3
-    gcloud run jobs execute expose-invite --region $REGION --wait \
-      --args='^|^-m|app.cli|create-invite|--plan|pro|--days|30|--expires-days|14|--max-uses|1|--note|spring launch'
-    # a chosen code instead of a random one (6-16 letters/digits, any case): add  |--code|SPRING2027
-    gcloud run jobs execute expose-invite --region $REGION --wait                       # list all
-    gcloud run jobs execute expose-invite --region $REGION --wait --args='-m,app.cli,delete-invite,<CODE>'
+    deploy/invites.sh list
+    deploy/invites.sh create --plan pro --days 30 --expires-days 14 --max-uses 1 --note "spring launch"
+    deploy/invites.sh create --plan pro --code SPRING2027 --max-uses 100     # a chosen code (6-16 letters/digits)
+    deploy/invites.sh delete <CODE>
 
-The output (code and link) is in the execution's log:
-`gcloud logging read 'resource.type="cloud_run_job" AND resource.labels.job_name="expose-invite"' --freshness=10m --format='value(textPayload)'`.
+Without the script: `gcloud run jobs execute expose-invite --region europe-west3 --wait --args='^|^-m|app.cli|create-invite|--plan|pro'`
+(`--args` replaces the job's arguments for one run; `^|^` makes `|` the separator; without `--args` it lists), then
+read the output from the log: `gcloud logging read 'resource.type="cloud_run_job" AND resource.labels.job_name="expose-invite"' --freshness=10m --format='value(textPayload)'`.

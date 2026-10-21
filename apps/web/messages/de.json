@@ -107,6 +107,11 @@
     "already_purchased": "Dieses Exposé wurde bereits bezahlt.",
     "already_subscribed": "Sie haben bereits ein Abo.",
     "plan_unavailable": "Dieser Tarif ist noch nicht verfügbar.",
+    "complimentary_plan": "Ein kostenloser Einladungstarif kann nicht geändert oder gekündigt werden: Er endet von selbst. Zum Wechseln wählen Sie einen kostenpflichtigen Tarif.",
+    "invite_not_found": "Dieser Einladungslink ist ungültig.",
+    "invite_expired": "Dieser Einladungslink ist abgelaufen.",
+    "invite_used_up": "Dieser Einladungslink wurde bereits vollständig eingelöst.",
+    "invite_already_redeemed": "Sie haben diese Einladung bereits eingelöst.",
     "no_active_subscription": "Du hast kein aktives Abo.",
     "already_on_plan": "Du hast diesen Tarif bereits.",
     "payment_failed": "Die Zahlung wurde abgelehnt. Bitte prüfe deine Zahlungsdaten.",
@@ -330,6 +335,10 @@
     },
     "netNote": "{price} netto für Unternehmen"
   },
+  "invite": {
+    "redeemed": "Einladung eingelöst: Dein kostenloser Tarif ist aktiv.",
+    "pending": "Einladung gespeichert. Sobald dein Konto eingerichtet und deine E-Mail-Adresse bestätigt ist, wird der kostenlose Tarif automatisch hinzugefügt."
+  },
   "billing": {
     "title": "Abo und Rechnungen",
     "subtitle": "Tarif wählen, Zahlungsdaten verwalten und Rechnungen herunterladen.",
@@ -360,6 +369,8 @@
     "confirmCancelCta": "Abo kündigen",
     "keepIt": "Behalten",
     "cancelNotice": "Dein Abo endet am {date}. Bis dahin kannst du deinen Tarif nutzen.",
+    "compDetails": "{left} von {total} Exposés übrig. Kostenlos bis {date} über eine Einladung.",
+    "compNotice": "Dein kostenloser Tarif endet am {date} von selbst, es wird nichts berechnet. Wenn du weitermachen willst, wähle unten einen Tarif: Er startet sofort und ersetzt den kostenlosen.",
     "resume": "Abo fortsetzen",
     "canceledToast": "Dein Abo endet am {date}.",
     "resumedToast": "Dein Abo läuft weiter.",

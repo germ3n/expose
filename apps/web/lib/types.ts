@@ -21,6 +21,9 @@ export interface UserPlan {
   pending?: { name: PlanName; interval: BillingInterval } | null;
   /** The subscription ends at current_period_end. */
   cancel_at_period_end?: boolean;
+  /** Granted through an invite link: free until current_period_end, nothing at Stripe. It cannot be changed or
+   *  cancelled (it ends by itself); subscribing to a paid plan replaces it. */
+  complimentary?: boolean;
 }
 
 export interface User {

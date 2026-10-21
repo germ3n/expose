@@ -87,6 +87,10 @@ export function BillingView() {
   });
 
   const current = me.data?.plan ?? null;
+  // A free plan from an invite has nothing at Stripe: no portal, no change or cancellation. For choosing a plan the
+  // account counts as having none: subscribing goes through checkout, and the paid plan replaces the free one.
+  const comp = !!current?.complimentary;
+  const paid = comp ? null : current;
   const interval: BillingInterval = picked ?? current?.interval ?? "month";
 
   /** A higher tier applies now (and is charged right away); anything else waits for the end of the period. */
@@ -102,7 +106,7 @@ export function BillingView() {
         title={t("title")}
         description={t("subtitle")}
         actions={
-          current ? (
+          paid ? (
             <Button variant="outline" onClick={() => portal.mutate()} disabled={portal.isPending}>
               {portal.isPending ? <Spinner /> : null}
               {t("manage")}
@@ -111,7 +115,19 @@ export function BillingView() {
         }
       />
 
-      {current ? (
+      {current && comp ? (
+        <section className="rounded-xl bg-neutral-50 p-5 text-sm">
+          <h2 className="mb-1 text-lg">{t("currentPlan", { plan: tp(`plans.${current.name}.name`) })}</h2>
+          <p className="text-muted-foreground">
+            {t("compDetails", {
+              left: Math.max(0, current.quota_total - current.quota_used),
+              total: current.quota_total,
+              date: endDate,
+            })}
+          </p>
+          <p className="mt-3">{t("compNotice", { date: endDate })}</p>
+        </section>
+      ) : current ? (
         <section className="rounded-xl bg-neutral-50 p-5 text-sm">
           <h2 className="mb-1 text-lg">{t("currentPlan", { plan: tp(`plans.${current.name}.name`) })}</h2>
           <p className="text-muted-foreground">
@@ -166,7 +182,7 @@ export function BillingView() {
             labels={{ month: tp("monthly"), year: tp("yearly"), yearHint: tp("yearlyHint"), group: tp("intervalLabel") }}
           />
         </div>
-        {!current ? (
+        {!paid ? (
           <WaiverCheckbox id="waiver" text={t("waiver")} linkLabel={t("waiverLink")} checked={waiver} onChange={setWaiver} />
         ) : null}
         {plans.isError ? <ErrorBanner message={errMsg(plans.error)} /> : null}
@@ -176,8 +192,8 @@ export function BillingView() {
           <div className="grid gap-4 lg:grid-cols-3">
             {plans.data?.map((p) => {
               const price = p.prices[interval];
-              const isCurrent = current?.name === p.name && current.interval === interval;
-              const isScheduled = current?.pending?.name === p.name && current.pending.interval === interval;
+              const isCurrent = paid?.name === p.name && paid.interval === interval;
+              const isScheduled = paid?.pending?.name === p.name && paid.pending.interval === interval;
               return (
                 <PlanCard
                   key={p.name}
@@ -196,8 +212,8 @@ export function BillingView() {
                   cta={
                     <Button
                       variant={p.name === "pro" ? "secondary" : "default"}
-                      disabled={isCurrent || isScheduled || subscribe.isPending || changePlan.isPending || price?.amount == null || (!current && !waiver)}
-                      onClick={() => (current ? setTarget({ plan: p.name, upgrade: isUpgrade(p.name) }) : subscribe.mutate(p.name))}
+                      disabled={isCurrent || isScheduled || subscribe.isPending || changePlan.isPending || price?.amount == null || (!paid && !waiver)}
+                      onClick={() => (paid ? setTarget({ plan: p.name, upgrade: isUpgrade(p.name) }) : subscribe.mutate(p.name))}
                     >
                       {isCurrent
                         ? t("active")
@@ -205,7 +221,7 @@ export function BillingView() {
                           ? t("scheduled", { date: endDate })
                           : price?.amount == null
                             ? t("unavailable")
-                            : current
+                            : paid
                               ? isUpgrade(p.name)
                                 ? t("upgrade")
                                 : t("switch")

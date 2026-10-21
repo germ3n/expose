@@ -107,6 +107,11 @@
     "already_purchased": "This brochure has already been paid.",
     "already_subscribed": "You already have a subscription.",
     "plan_unavailable": "This plan is not available yet.",
+    "complimentary_plan": "A free invite plan cannot be changed or cancelled: it ends by itself. To switch, choose a paid plan.",
+    "invite_not_found": "This invite link is not valid.",
+    "invite_expired": "This invite link has expired.",
+    "invite_used_up": "This invite link has already been used up.",
+    "invite_already_redeemed": "You have already redeemed this invite.",
     "no_active_subscription": "You do not have an active subscription.",
     "already_on_plan": "You are already on this plan.",
     "payment_failed": "The payment was declined. Please check your payment details.",
@@ -330,6 +335,10 @@
     },
     "netNote": "{price} net for businesses"
   },
+  "invite": {
+    "redeemed": "Invite redeemed: your free plan is active.",
+    "pending": "Invite saved. Once your account is set up and your e-mail address is confirmed, the free plan is added automatically."
+  },
   "billing": {
     "title": "Plan and invoices",
     "subtitle": "Choose a plan, manage payment details and download invoices.",
@@ -360,6 +369,8 @@
     "confirmCancelCta": "Cancel subscription",
     "keepIt": "Keep it",
     "cancelNotice": "Your subscription ends on {date}. You can use your plan until then.",
+    "compDetails": "{left} of {total} brochures left. Free until {date} through an invite.",
+    "compNotice": "Your free plan ends on {date} by itself; nothing is charged. To keep going, choose a plan below: it starts right away and replaces the free one.",
     "resume": "Resume subscription",
     "canceledToast": "Your subscription will end on {date}.",
     "resumedToast": "Your subscription continues.",
