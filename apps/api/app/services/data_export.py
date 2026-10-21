@@ -11,6 +11,8 @@ from app.models import (
     BrokerProfile,
     Expose,
     HouseStyle,
+    InviteLink,
+    InviteRedemption,
     Invoice,
     Job,
     OAuthIdentity,
@@ -77,4 +79,12 @@ def export(db: Session, user: User) -> dict:
         "invoices": _rows(db, Invoice, uid),
         "retention_reminders": _rows(db, AccountReminder, uid),
         "support_messages": _rows(db, SupportMessage, uid),
+        # which invite links the account redeemed (the free plan itself is under "subscriptions")
+        "invite_redemptions": [
+            {"redeemed_at": r.created_at.isoformat(), "code": link.code,
+             "plan": link.plan.name if link.plan else None, "free_days": link.duration_days}
+            for r, link in db.execute(
+                select(InviteRedemption, InviteLink).join(InviteLink, InviteLink.id == InviteRedemption.invite_link_id)
+                .where(InviteRedemption.user_id == uid).order_by(InviteRedemption.created_at)).all()
+        ],
     }

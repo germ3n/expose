@@ -50,3 +50,21 @@ Cloud Run job, database down, too many DB connections) and a monthly budget (`bu
 Everything is published to the Pub/Sub topic `expose-alerts`; the function in `alerts/` relays it to the Telegram chat
 of `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`, and `alert_email` gets the alerts directly. Test the chain with
 `gcloud pubsub topics publish expose-alerts --message '{"incident":{"policy_name":"Test","state":"open"}}'`.
+
+## Invite links
+
+An invite grants N days of a plan for free (a complimentary subscription with nothing at Stripe; it is not renewed,
+and buying a paid plan replaces it). Every invite expires; by default it can be used once. The link is
+`https://<domain>/api/invite/<CODE>`: signed in, the plan is added at once; otherwise the code is kept in a cookie and
+redeemed after sign-up + e-mail confirmation, a login or a Google/Apple/Facebook sign-in. Each redemption is posted to
+Telegram. Create, list and delete them with the `expose-invite` Cloud Run job (it lists by default;
+`--args` replaces the arguments for one execution; `^|^` makes `|` the separator so a label may contain commas):
+
+    REGION=europe-west3
+    gcloud run jobs execute expose-invite --region $REGION --wait \
+      --args='^|^-m|app.cli|create-invite|--plan|pro|--days|30|--expires-days|14|--max-uses|1|--note|spring launch'
+    gcloud run jobs execute expose-invite --region $REGION --wait                       # list all
+    gcloud run jobs execute expose-invite --region $REGION --wait --args='-m,app.cli,delete-invite,<CODE>'
+
+The output (code and link) is in the execution's log:
+`gcloud logging read 'resource.type="cloud_run_job" AND resource.labels.job_name="expose-invite"' --freshness=10m --format='value(textPayload)'`.

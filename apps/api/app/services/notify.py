@@ -1,4 +1,5 @@
-"""Operator notifications: a new sign-up (plain or through an affiliate link), a successful or failed payment.
+"""Operator notifications: a new sign-up (plain or through an affiliate link), a successful or failed payment, a
+redeemed invite link.
 They go to the Telegram chat from TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID; without those they are only logged.
 A notification must never break or delay the request it belongs to: errors are logged and swallowed."""
 import logging
@@ -66,6 +67,16 @@ def signup(db: Session, user: User, via: str) -> None:
 
 def payment_succeeded(db: Session, user: User | None, what: str, cents: int | None, currency: str | None) -> None:
     queue(db, f"{tag(user)}✅ Payment received\n{what}: {money(cents, currency)} net{who(user)}")
+
+
+def invite_redeemed(db: Session, user: User, link) -> None:
+    """`link`: the InviteLink (already counted). The code says which invite was used; the operator's label is free
+    text that may name a person, so like the e-mail address it is only sent with TELEGRAM_SHOW_EMAIL."""
+    label = f" „{link.note}“" if link.note and get_settings().telegram_show_email else ""
+    uses = f"{link.redeemed_count}/{link.max_redemptions}" if link.max_redemptions else f"{link.redeemed_count}"
+    plan = link.plan.name.title() if link.plan else "?"
+    queue(db, f"{tag(user)}🎟️ Invite link used{label}\n{plan} free for {link.duration_days} days "
+              f"(code {link.code}, use {uses}){who(user)}")
 
 
 def payment_failed(user: User | None, what: str, cents: int | None, currency: str | None, reason: str | None = None,

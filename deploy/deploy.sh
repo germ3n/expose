@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build, push and roll out all services:  deploy/deploy.sh [image-tag]
+# Build, push and roll out all services:  deploy/deploy.sh [--notelegram] [image-tag]
+#   --notelegram   do not post this deploy's success/failure to the Telegram chat
 # Needs: gcloud (logged in: `gcloud auth login && gcloud auth application-default login`), terraform, docker buildx.
 # Config comes from deploy/terraform/config.auto.tfvars (committed). Secret VALUES come from terraform.tfvars and are
 # pushed to Secret Manager by the secret-sync step below: edit a value in terraform.tfvars and re-run to rotate it.
@@ -7,7 +8,16 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TF="$ROOT/deploy/terraform"
-TAG="${1:-$(git -C "$ROOT" rev-parse --short HEAD)}"
+TELEGRAM=1
+TAG=""
+for arg in "$@"; do
+  case "$arg" in
+    --notelegram) TELEGRAM="" ;;
+    -*) echo "unknown option: $arg (usage: deploy/deploy.sh [--notelegram] [image-tag])" >&2; exit 2 ;;
+    *) [ -z "$TAG" ] || { echo "only one image tag allowed (got '$TAG' and '$arg')" >&2; exit 2; }; TAG="$arg" ;;
+  esac
+done
+TAG="${TAG:-$(git -C "$ROOT" rev-parse --short HEAD)}"
 
 cd "$TF"
 terraform init -input=false >/dev/null
@@ -28,10 +38,15 @@ FACEBOOK_SIGNIN="$(echo 'contains(nonsensitive(keys(var.app_secrets)), "FACEBOOK
 REGISTRY="$REGION-docker.pkg.dev/$PROJECT/expose"
 APPLY=(terraform apply -input=false -var "image_tag=$TAG")
 
-# ---- Telegram notification on success/failure --------------------------------------------------------------------
-TG_CHAT="$(echo 'lookup(var.app_env, "TELEGRAM_CHAT_ID", "")' | terraform console | tr -d '"')"
-TG_TOKEN="$(gcloud secrets versions access latest --secret=expose-telegram-bot-token --project "$PROJECT" 2>/dev/null \
-  || { echo 'lookup(var.app_secrets, "TELEGRAM_BOT_TOKEN", "")' | terraform console | tr -d '"'; })"
+# ---- Telegram notification on success/failure (off with --notelegram) ------------------------------------------------
+TG_CHAT="" TG_TOKEN=""
+if [ -n "$TELEGRAM" ]; then
+  TG_CHAT="$(echo 'lookup(var.app_env, "TELEGRAM_CHAT_ID", "")' | terraform console | tr -d '"')"
+  TG_TOKEN="$(gcloud secrets versions access latest --secret=expose-telegram-bot-token --project "$PROJECT" 2>/dev/null \
+    || { echo 'lookup(var.app_secrets, "TELEGRAM_BOT_TOKEN", "")' | terraform console | tr -d '"'; })"
+else
+  echo "==> --notelegram: no Telegram message for this deploy"
+fi
 notify() {
   [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ] || return 0
   curl -s -o /dev/null --max-time 10 "https://api.telegram.org/bot$TG_TOKEN/sendMessage" \

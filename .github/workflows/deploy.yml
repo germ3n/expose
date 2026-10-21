@@ -19,6 +19,10 @@ on:
         description: "Image tag to build and roll out (default: the commit SHA)"
         required: false
         default: ""
+      notelegram:
+        description: "Skip the Telegram message about this deploy"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-production # never let two deploys race on the Terraform state lock
@@ -165,7 +169,7 @@ jobs:
           bash "$ROOT/deploy/config-summary.sh" save || true   # record the deployed config for the next diff
 
       - name: Notify Telegram
-        if: always()
+        if: always() && !inputs.notelegram
         run: |
           set -uo pipefail
           PROJECT="$(echo var.project_id | terraform console | tr -d '"')" || exit 0

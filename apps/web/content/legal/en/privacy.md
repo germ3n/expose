@@ -161,6 +161,7 @@ We set technically necessary entries without consent (§ 25(2) no. 2 TDDDG, Art.
 | `xp-analytics-consent`, `xp-referral-consent`, `xp-maps-consent` | local storage | remember your choice in the cookie notice and when you made it | 12 months, after which we ask again | no, necessary |
 | `theme` | local storage | remembers the light or dark appearance | until you delete it | no, necessary |
 | `ref` | cookie | remembers the referral link through which you arrived | 30 days | yes |
+| `invite` | cookie | remembers an invite link you opened, so its free plan is added once you are signed in with a confirmed address | until it is redeemed, at most 30 days and never past the invite's expiry | no, necessary |
 | `_ga`, `_ga_*` | cookie | Google Analytics | up to 2 years | yes |
 
 You can change your choice at any time via "Cookie settings" in the footer.
@@ -185,7 +186,7 @@ We use the service providers named in sections 3 to 14. With service providers t
 
 Some service providers or their group companies are based in the USA (Google, Stripe, Anthropic, Resend). We base transfers there on the EU Commission's adequacy decision for the EU-US Data Privacy Framework where the recipient is certified, and otherwise on the EU Commission's standard contractual clauses (Art. 46(2)(c) GDPR). You can obtain a copy of the safeguards on request.
 
-For internal notifications about new registrations and payments, we use the messenger Telegram. We do not send it any personal data, only the type of event and the amount.
+For internal notifications about new registrations, payments and redeemed invite links, we use the messenger Telegram. We do not send it any personal data, only the type of event and the amount, or for an invite link its code and plan.
 
 Beyond that, we pass on data only where we are legally obliged to do so or where it is necessary to enforce claims.
 

@@ -63,6 +63,9 @@ class PlanState(BaseModel):
     quota_used: int
     pending: PendingPlan | None = None  # plan that replaces this one at current_period_end
     cancel_at_period_end: bool = False  # the subscription ends at current_period_end
+    # granted through an invite link: free until current_period_end, nothing at Stripe (no change/cancel; subscribing
+    # to a paid plan replaces it)
+    complimentary: bool = False
 
 
 class UserOut(BaseModel):
@@ -565,6 +568,10 @@ class AffiliateOut(BaseModel):
     reward_after: Literal["signup", "payment"] = "signup"  # granted on a confirmed sign-up, or only once they pay
     reward_cap: int = 0
     rewarded_signups: int = 0
+
+
+class InviteRedeemIn(BaseModel):
+    code: str = Field(min_length=4, max_length=32)
 
 
 class CancellationIn(BaseModel):

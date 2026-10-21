@@ -199,6 +199,35 @@ class Subscription(Base):
     pending_plan: Mapped[Plan | None] = relationship(foreign_keys=[pending_plan_id])
 
 
+class InviteLink(Base):
+    """An invite created by an operator (CLI). Redeeming it grants `duration_days` of `plan` for free,
+    as a complimentary subscription without a Stripe subscription behind it (services/invites.py)."""
+
+    __tablename__ = "invite_links"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    code: Mapped[str] = mapped_column(String(16), unique=True)
+    plan_id: Mapped[str] = mapped_column(ForeignKey("plans.id"))
+    duration_days: Mapped[int] = mapped_column(Integer, default=30)  # length of the free period it grants
+    max_redemptions: Mapped[int | None] = mapped_column(Integer)  # NULL = unlimited
+    redeemed_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime)  # cannot be redeemed after this; every invite expires
+    note: Mapped[str | None] = mapped_column(String(255))  # operator's label (Telegram only with TELEGRAM_SHOW_EMAIL)
+    created_by: Mapped[str | None] = mapped_column(String(64))  # what created it ("cli")
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    plan: Mapped[Plan] = relationship()
+
+
+class InviteRedemption(Base):
+    """Who redeemed which invite; an account can redeem a given invite once."""
+
+    __tablename__ = "invite_redemptions"
+    __table_args__ = (UniqueConstraint("invite_link_id", "user_id", name="uq_invite_redemption"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    invite_link_id: Mapped[str] = mapped_column(ForeignKey("invite_links.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
 class Order(Base):
     __tablename__ = "orders"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)

@@ -224,6 +224,9 @@ resource "google_cloud_run_v2_job" "job" {
     migrate    = ["alembic", "upgrade", "head"]
     cleanup    = ["python", "-m", "app.cli", "cleanup"]
     mail-retry = ["python", "-m", "app.cli", "mail-retry"]
+    # invite links on demand: lists them by default; create/delete by overriding the args per execution
+    # (deploy/README.md, "Invite links"). Not scheduled.
+    invite = ["python", "-m", "app.cli", "list-invites"]
   }
   name                = "expose-${each.key}"
   location            = var.region

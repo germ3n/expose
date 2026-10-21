@@ -4,6 +4,7 @@ import uuid
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 
+from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -21,6 +22,8 @@ from app.services.invoice_pdf import render_invoice
 
 log = logging.getLogger("billing")
 LIVE_STATUSES = ("active", "trialing", "past_due", "unpaid")
+# Complimentary subscriptions (invite links) carry this prefix instead of a Stripe subscription id.
+COMP_PREFIX = "comp_"
 
 
 # ---- time helpers ------------------------------------------------------------------------
@@ -125,7 +128,55 @@ def plan_state(db: Session, user_id: str) -> PlanState | None:
         pending=PendingPlan(name=sub.pending_plan.name, interval=sub.pending_interval or sub.interval)  # type: ignore[arg-type]
         if sub.pending_plan else None,
         cancel_at_period_end=bool(sub.cancel_at_period_end),
+        complimentary=is_comp(sub),
     )
+
+
+# ---- complimentary plans (invite links) -------------------------------------------------------------
+def is_comp(sub: Subscription | None) -> bool:
+    return sub is not None and sub.stripe_subscription_id.startswith(COMP_PREFIX)
+
+
+def has_paid_subscription(db: Session, user_id: str) -> bool:
+    """An active subscription that Stripe bills (complimentary ones do not count)."""
+    return db.scalar(select(Subscription.id).where(
+        Subscription.user_id == user_id, Subscription.status.in_(repo.ACTIVE),
+        Subscription.stripe_subscription_id.notlike(f"{COMP_PREFIX}%")).limit(1)) is not None
+
+
+def grant_comp_plan(db: Session, user: User, plan: Plan, days: int, now: datetime | None = None) -> Subscription:
+    """`days` of `plan` for free: a subscription row without a Stripe subscription behind it. Quota and plan work as
+    for a paid plan; nothing renews it (cancel_at_period_end), and expire_comp_subscriptions ends it. A paid
+    subscription replaces it (_on_subscription). The caller commits."""
+    now = now or utcnow()
+    sub = Subscription(
+        user_id=user.id, stripe_subscription_id=f"{COMP_PREFIX}{uuid.uuid4().hex}", plan_id=plan.id, interval="month",
+        status="active", current_period_start=now, current_period_end=now + timedelta(days=days),
+        cancel_at_period_end=True, quota_used=0, quota_window_start=now,
+    )
+    db.add(sub)
+    db.flush()
+    return sub
+
+
+def expire_comp_subscriptions(db: Session, now: datetime | None = None) -> int:
+    """Ends complimentary subscriptions whose free period is over (no Stripe event will). An account that never had
+    a paid subscription gets its row removed: it is a free account again, under the inactivity rule, not a former
+    subscriber whose data the retention job deletes after the grace period. A former paying customer keeps the row as
+    canceled, so their grace period starts again from the end of the free period. The caller commits."""
+    now = now or utcnow()
+    rows = list(db.scalars(select(Subscription).where(
+        Subscription.stripe_subscription_id.like(f"{COMP_PREFIX}%"), Subscription.status.in_(LIVE_STATUSES),
+        Subscription.current_period_end <= now)))
+    for sub in rows:
+        paid_before = db.scalar(select(Subscription.id).where(
+            Subscription.user_id == sub.user_id, Subscription.stripe_subscription_id.notlike(f"{COMP_PREFIX}%"))
+            .limit(1)) is not None
+        if paid_before:
+            sub.status, sub.ended_at = "canceled", sub.current_period_end
+        else:
+            db.delete(sub)
+    return len(rows)
 
 
 # ---- plans ----------------------------------------------------------------------------------------
@@ -193,7 +244,7 @@ def subscribe(db: Session, user: User, plan_name: str, interval: str, waiver: bo
     plan = repo.get_plan_by_name(db, plan_name)
     if plan is None:
         raise ApiError(404, "plan_not_found")
-    if repo.active_subscription(db, user.id):
+    if has_paid_subscription(db, user.id):  # a complimentary plan does not block buying one; the paid one replaces it
         raise ApiError(409, "already_subscribed")
     consents.require_waiver(waiver)
     price_id = plan.stripe_price_id_month if interval == "month" else plan.stripe_price_id_year
@@ -237,6 +288,8 @@ def change_plan(db: Session, user: User, plan_name: str, interval: str) -> PlanS
     sub = repo.active_subscription(db, user.id)
     if sub is None:
         raise ApiError(409, "no_active_subscription")
+    if is_comp(sub):  # nothing at Stripe to change: subscribe to a paid plan instead, which replaces it
+        raise ApiError(409, "complimentary_plan", "a complimentary plan cannot be changed; subscribe to a paid plan")
     if sub.plan_id == plan.id and sub.interval == interval:
         if sub.pending_plan_id is None:
             raise ApiError(409, "already_on_plan")
@@ -283,6 +336,8 @@ def set_cancellation(db: Session, user: User, cancel: bool) -> PlanState:
     sub = repo.active_subscription(db, user.id)
     if sub is None:
         raise ApiError(409, "no_active_subscription")
+    if is_comp(sub):  # it ends at current_period_end anyway and has no Stripe subscription to update
+        raise ApiError(409, "complimentary_plan", "a complimentary plan ends by itself")
     if bool(sub.cancel_at_period_end) != cancel:
         with _stripe_errors(user):
             get_integrations().stripe.set_cancel_at_period_end(subscription_id=sub.stripe_subscription_id, cancel=cancel)
@@ -480,6 +535,9 @@ def _on_subscription(db: Session, obj: dict, deleted: bool) -> None:
     db.refresh(sub)
     if sub.status in ("active", "trialing"):
         sync_quota(sub, utcnow())
+        # a paid plan replaces a complimentary one (invite link) the account may still have
+        db.execute(delete(Subscription).where(Subscription.user_id == user.id, Subscription.id != sub.id,
+                                              Subscription.stripe_subscription_id.like(f"{COMP_PREFIX}%")))
 
 
 def _on_invoice_paid(db: Session, inv: dict) -> None:

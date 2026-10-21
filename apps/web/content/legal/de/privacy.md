@@ -161,6 +161,7 @@ Technisch notwendige Einträge setzen wir ohne Einwilligung (§ 25 Abs. 2 Nr. 2 
 | `xp-analytics-consent`, `xp-referral-consent`, `xp-maps-consent` | lokaler Speicher | merken sich Ihre Auswahl im Cookie-Hinweis und deren Zeitpunkt | 12 Monate, danach fragen wir erneut | nein, notwendig |
 | `theme` | lokaler Speicher | merkt sich die helle oder dunkle Darstellung | bis Sie sie löschen | nein, notwendig |
 | `ref` | Cookie | merkt sich den Empfehlungslink, über den Sie gekommen sind | 30 Tage | ja |
+| `invite` | Cookie | merkt sich einen geöffneten Einladungslink, damit sein kostenloser Tarif hinzugefügt wird, sobald Sie mit bestätigter Adresse angemeldet sind | bis zur Einlösung, höchstens 30 Tage und nie über den Ablauf der Einladung hinaus | nein, notwendig |
 | `_ga`, `_ga_*` | Cookie | Google Analytics | bis zu 2 Jahre | ja |
 
 Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern.
@@ -185,7 +186,7 @@ Wir setzen die in den Abschnitten 3 bis 14 genannten Dienstleister ein. Mit Dien
 
 Einige Dienstleister oder deren Konzerngesellschaften haben ihren Sitz in den USA (Google, Stripe, Anthropic, Resend). Eine Übermittlung dorthin stützen wir auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Empfänger zertifiziert ist, und im Übrigen auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Eine Kopie der Garantien erhalten Sie auf Anfrage.
 
-Für interne Benachrichtigungen über neue Registrierungen und Zahlungen nutzen wir den Messenger Telegram. Dorthin übermitteln wir keine personenbezogenen Daten, sondern nur die Art des Ereignisses und den Betrag.
+Für interne Benachrichtigungen über neue Registrierungen, Zahlungen und eingelöste Einladungslinks nutzen wir den Messenger Telegram. Dorthin übermitteln wir keine personenbezogenen Daten, sondern nur die Art des Ereignisses und den Betrag bzw. bei einem Einladungslink dessen Code und Tarif.
 
 Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind oder es zur Durchsetzung von Ansprüchen nötig ist.
 

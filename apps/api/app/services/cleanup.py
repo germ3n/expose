@@ -23,6 +23,7 @@ from app.models import (
     Consent,
     Expose,
     HouseStyle,
+    InviteRedemption,
     Invoice,
     Job,
     OAuthIdentity,
@@ -36,7 +37,7 @@ from app.models import (
 from app.repositories import billing as billing_repo
 from app.repositories import users as users_repo
 from app.services import emails, exposes, outbox
-from app.services.billing import LIVE_STATUSES, add_months
+from app.services.billing import LIVE_STATUSES, add_months, expire_comp_subscriptions
 
 log = logging.getLogger("cleanup")
 
@@ -45,6 +46,7 @@ log = logging.getLogger("cleanup")
 class CleanupReport:
     mails: list[tuple[str, str]] = field(default_factory=list)  # (kind, email)
     deleted: list[str] = field(default_factory=list)  # emails
+    comps_expired: int = 0  # complimentary plans (invite links) whose free period ended
 
 
 def delete_account(db: Session, user: User) -> None:
@@ -61,7 +63,7 @@ def delete_account(db: Session, user: User) -> None:
     db.execute(update(Invoice).where(Invoice.user_id == user.id).values(user_id=None))
     db.execute(update(Order).where(Order.user_id == user.id).values(user_id=None))
     for model in (Job, Session_, PasswordResetToken, OAuthIdentity, BrokerProfile, HouseStyle, Subscription,
-                  AccountReminder, SupportMessage):
+                  AccountReminder, SupportMessage, InviteRedemption):
         db.execute(delete(model).where(model.user_id == user.id))
     db.delete(user)
     db.commit()
@@ -95,6 +97,8 @@ def run_cleanup(db: Session, now: datetime | None = None) -> CleanupReport:
     report = CleanupReport()
     users_repo.purge_expired(db, now)
     purge_retained(db, now)
+    # before the retention loop, so an account whose free period just ended is judged without it
+    report.comps_expired = expire_comp_subscriptions(db, now)
     db.commit()
     for user in list(db.scalars(select(User))):
         sub = billing_repo.latest_subscription(db, user.id)

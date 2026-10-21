@@ -20,8 +20,8 @@ from app.models import User
 from app.repositories import billing as billing_repo
 from app.schemas import ErrorResponse, ForgotIn, LoginIn, RegisterIn, ResetIn, UserOut, VerifyEmailIn
 from app.security import auth_rate_limit, client_ip, rate_limiter
-from app.services import accounts, affiliate, captcha, cleanup, data_export
-from app.services.billing import LIVE_STATUSES
+from app.services import accounts, affiliate, captcha, cleanup, data_export, invites
+from app.services.billing import LIVE_STATUSES, is_comp
 
 router = APIRouter(tags=["auth"])
 
@@ -47,6 +47,7 @@ def register(body: RegisterIn, request: Request, response: Response, db: Session
     user, token = accounts.register(db, body, _ua(request), ref=ref, ip=client_ip(request))
     set_session_cookie(response, token)
     response.delete_cookie(affiliate.COOKIE, path="/")
+    invites.claim_pending(db, user, request, response)  # only when e-mail confirmation is switched off
     return accounts.user_out(db, user)
 
 
@@ -56,6 +57,7 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
     captcha.verify(body.captcha, client_ip(request))
     user, token = accounts.login(db, body.email, body.password, _ua(request))
     set_session_cookie(response, token)
+    invites.claim_pending(db, user, request, response)  # an invite link opened before signing in
     return accounts.user_out(db, user)
 
 
@@ -68,15 +70,19 @@ def logout(request: Request, response: Response, db: Session = Depends(get_db)):
 
 
 @router.get("/auth/me", response_model=UserOut, responses={401: {"model": ErrorResponse}})
-def me(user: User = Depends(current_user), db: Session = Depends(get_db)):
+def me(request: Request, response: Response, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    # the web app asks on every page load: catches a remembered invite whatever way the account got usable
+    invites.claim_pending(db, user, request, response)
     return accounts.user_out(db, user)
 
 
 @router.post("/auth/verify-email", status_code=204, responses={400: {"model": ErrorResponse}},
              dependencies=[Depends(auth_rate_limit("verify"))])
-def verify_email(body: VerifyEmailIn, db: Session = Depends(get_db)):
-    accounts.verify_email(db, body.token)
-    return Response(status_code=204)
+def verify_email(body: VerifyEmailIn, request: Request, db: Session = Depends(get_db)):
+    user = accounts.verify_email(db, body.token)
+    response = Response(status_code=204)
+    invites.claim_pending(db, user, request, response)  # the account can use a remembered invite now
+    return response
 
 
 @router.post("/auth/resend-verification", status_code=204, responses={401: {"model": ErrorResponse}},
@@ -112,9 +118,10 @@ def export_account(user: User = Depends(current_user), db: Session = Depends(get
 
 @router.delete("/account", status_code=204, responses={409: {"model": ErrorResponse}})
 def delete_account(response: Response, user: User = Depends(current_user), db: Session = Depends(get_db)):
-    """GDPR erasure on request. Active subscriptions must be cancelled first (customer portal)."""
+    """GDPR erasure on request. Active subscriptions must be cancelled first (customer portal); a complimentary plan
+    (invite link) has nothing to cancel and does not block it."""
     sub = billing_repo.latest_subscription(db, user.id)
-    if sub and sub.status in LIVE_STATUSES:
+    if sub and sub.status in LIVE_STATUSES and not is_comp(sub):
         raise ApiError(409, "active_subscription")
     cleanup.delete_account(db, user)
     response = Response(status_code=204)
@@ -153,19 +160,21 @@ async def _finish_oauth(request: Request, provider: str, info: dict, next_path: 
     s = get_settings()
     ua = request.headers.get("user-agent")
     ref = request.session.pop("ref", None) or request.cookies.get(affiliate.COOKIE)
+    invite_code = request.cookies.get(invites.COOKIE)
     ip = client_ip(request)
 
-    def work() -> str:
+    def work() -> tuple[str, bool]:
         with get_sessionmaker()() as db:
-            _, tok = accounts.login_or_create_oauth(
+            user, tok = accounts.login_or_create_oauth(
                 db, provider=provider, sub=info["sub"], email=info["email"], email_verified=bool(info.get("email_verified")),
                 # the UI language of the page the visitor came from (/de/..., /en/...); the provider is not asked for it
                 locale=(info.get("locale") or next_path.strip("/").split("/")[0])[:2], user_agent=ua, ref=ref, ip=ip,
             )
-            return tok
+            # the provider has confirmed the address, so a remembered invite can be redeemed right away
+            return tok, invites.redeem_pending(db, user, invite_code)
 
     try:
-        token_value = await run_in_threadpool(work)
+        token_value, invite_done = await run_in_threadpool(work)
     except ApiError as exc:
         if exc.code != "signup_limit_reached":
             raise
@@ -174,6 +183,8 @@ async def _finish_oauth(request: Request, provider: str, info: dict, next_path: 
     resp = RedirectResponse(s.app_base_url.rstrip("/") + quote(next_path, safe="/?=&%#:"), status_code=302)
     set_session_cookie(resp, token_value)
     resp.delete_cookie(affiliate.COOKIE, path="/")
+    if invite_done:
+        resp.delete_cookie(invites.COOKIE, path="/")
     return resp
 
 

@@ -123,7 +123,7 @@ def send_verification(user: User) -> None:
     e2e.send_mail(user.email, subject, body, expires_at=utcnow() + timedelta(hours=s.email_verify_hours))
 
 
-def verify_email(db: Session, token: str) -> None:
+def verify_email(db: Session, token: str) -> User:
     try:
         data = _verify_serializer().loads(token, max_age=get_settings().email_verify_hours * 3600)
     except BadData as exc:
@@ -135,6 +135,7 @@ def verify_email(db: Session, token: str) -> None:
         user.email_verified_at = utcnow()
         affiliate.grant_reward(db, user)  # a referred sign-up counts once the address is confirmed
         db.commit()
+    return user
 
 
 def user_for_token(db: Session, token: str | None) -> User | None:
