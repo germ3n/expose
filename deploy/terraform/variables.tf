@@ -33,13 +33,14 @@ variable "app_secrets" {
   description = <<-E
     Third-party secrets stored in Secret Manager and injected as env vars. Supported keys:
     OPENAI_API_KEY, ANTHROPIC_API_KEY, GOOGLE_MAPS_API_KEY, GEOAPIFY_API_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
-    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD, TELEGRAM_BOT_TOKEN, TURNSTILE_SECRET_KEY, FRIENDLY_CAPTCHA_API_KEY, APPLE_PRIVATE_KEY, FACEBOOK_APP_SECRET. Unset keys keep the app on its fakes.
+    GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SMTP_PASSWORD, TELEGRAM_BOT_TOKEN, TURNSTILE_SECRET_KEY, FRIENDLY_CAPTCHA_API_KEY, APPLE_PRIVATE_KEY, FACEBOOK_APP_SECRET,
+    OPS_GITHUB_CLIENT_SECRET (ops dashboard; with OPS_GITHUB_CLIENT_ID + OPS_GITHUB_USERS in app_env). Unset keys keep the app on its fakes.
     E2E_TEST_TOKEN switches on the test-only endpoints for `npm run e2e:live` (apps/api/app/e2e.py): remove it before real customers sign up.
   E
   validation {
     condition = alltrue([for k in nonsensitive(keys(var.app_secrets)) : contains([
       "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_MAPS_API_KEY", "GEOAPIFY_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET",
-      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD", "TELEGRAM_BOT_TOKEN", "TURNSTILE_SECRET_KEY", "FRIENDLY_CAPTCHA_API_KEY", "APPLE_PRIVATE_KEY", "FACEBOOK_APP_SECRET", "E2E_TEST_TOKEN",
+      "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "SMTP_PASSWORD", "TELEGRAM_BOT_TOKEN", "TURNSTILE_SECRET_KEY", "FRIENDLY_CAPTCHA_API_KEY", "APPLE_PRIVATE_KEY", "FACEBOOK_APP_SECRET", "OPS_GITHUB_CLIENT_SECRET", "E2E_TEST_TOKEN",
     ], k)])
     error_message = "app_secrets contains an unsupported key."
   }
@@ -48,7 +49,7 @@ variable "app_secrets" {
 variable "app_env" {
   type        = map(string)
   default     = {}
-  description = "Extra non-secret env vars for api, worker and jobs (e.g. AI_PROVIDER, OPENAI_MODEL_EXTRACT, ANTHROPIC_MODEL_EXTRACT, STRIPE_PRICE_ID_EXPOSE, SMTP_HOST, SMTP_USER, MAIL_FROM, TELEGRAM_CHAT_ID; OSM tuning when maps_provider=osm: OSM_CONTACT, OSM_NOMINATIM_URL, OSM_OVERPASS_URL) and the limits (AUTH_RATE_LIMIT_PER_MINUTE, SIGNUP_MAX_PER_IP, EXPOSES_PER_HOUR, AI_JOBS_PER_HOUR, ...): terraform.tfvars.example lists them with their defaults."
+  description = "Extra non-secret env vars for api, worker and jobs (e.g. AI_PROVIDER, OPENAI_MODEL_EXTRACT, ANTHROPIC_MODEL_EXTRACT, STRIPE_PRICE_ID_EXPOSE, SMTP_HOST, SMTP_USER, MAIL_FROM, TELEGRAM_CHAT_ID; OSM tuning when maps_provider=osm: OSM_CONTACT, OSM_NOMINATIM_URL, OSM_OVERPASS_URL; ops dashboard: OPS_GITHUB_CLIENT_ID, OPS_GITHUB_USERS, OPS_SESSION_HOURS) and the limits (AUTH_RATE_LIMIT_PER_MINUTE, SIGNUP_MAX_PER_IP, EXPOSES_PER_HOUR, AI_JOBS_PER_HOUR, ...): terraform.tfvars.example lists them with their defaults."
 }
 
 variable "design_model" {

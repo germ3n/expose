@@ -102,6 +102,16 @@ class Settings(BaseSettings):
     facebook_app_id: str = ""
     facebook_app_secret: str = ""
 
+    # --- Ops dashboard (/api/ops) --------------------------------------------------
+    # Read-only numbers and outages, aggregates only: no personal data is shown. Sign-in with GitHub through an OAuth
+    # App (callback URL: <API_PUBLIC_URL>/api/ops/auth/callback); only the numeric GitHub user ids in ops_github_users
+    # get in (ids, not logins: a login can be renamed and re-registered, and the dashboard never needs a name).
+    # Without client id + secret the dashboard is off (404), except for a mock sign-in in dev/test.
+    ops_github_client_id: str = ""
+    ops_github_client_secret: str = ""
+    ops_github_users: str = ""
+    ops_session_hours: int = 12
+
     # --- Stripe ----------------------------------------------------------------
     stripe_secret_key: str = ""
     stripe_webhook_secret: str = "whsec_dev_fake"
@@ -200,6 +210,10 @@ class Settings(BaseSettings):
     @property
     def facebook_configured(self) -> bool:
         return bool(self.facebook_app_id and self.facebook_app_secret)
+
+    @property
+    def ops_github_configured(self) -> bool:
+        return bool(self.ops_github_client_id and self.ops_github_client_secret)
 
     @property
     def apple_configured(self) -> bool:

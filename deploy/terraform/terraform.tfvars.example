@@ -17,7 +17,9 @@ app_secrets = {
   # TURNSTILE_SECRET_KEY  = "0x4AAAA..."      # enforces the bot check; needs next_public_turnstile_site_key below
   # FRIENDLY_CAPTCHA_API_KEY = ""
   # APPLE_PRIVATE_KEY     = "-----BEGIN PRIVATE KEY-----\\nMIG...\\n-----END PRIVATE KEY-----"   # Sign in with Apple key (.p8), line breaks as \\n; needs APPLE_CLIENT_ID, APPLE_TEAM_ID, APPLE_KEY_ID in app_env
-  # FACEBOOK_APP_SECRET   = "..."   # Facebook Login (Meta app secret); needs FACEBOOK_APP_ID in app_env  # E2E_TEST_TOKEN = "<long random string>"
+  # FACEBOOK_APP_SECRET   = "..."   # Facebook Login (Meta app secret); needs FACEBOOK_APP_ID in app_env
+  # OPS_GITHUB_CLIENT_SECRET = "..."   # ops dashboard GitHub sign-in; needs OPS_GITHUB_CLIENT_ID + OPS_GITHUB_USERS in app_env
+  # E2E_TEST_TOKEN = "<long random string>"
 }
 
 app_env = {
@@ -35,7 +37,11 @@ app_env = {
   # APPLE_CLIENT_ID        = "app.expose-ai.web"   # the Services ID; with APPLE_TEAM_ID, APPLE_KEY_ID and APPLE_PRIVATE_KEY (app_secrets) this enables "Continue with Apple"
   # APPLE_TEAM_ID          = "ABCDE12345"
   # APPLE_KEY_ID           = "ABC123DEFG"
-  # FACEBOOK_APP_ID        = "1234567890123456"   # Meta app id; with FACEBOOK_APP_SECRET (app_secrets) this enables "Continue with Facebook"  # SMTP_USER              = "..."
+  # FACEBOOK_APP_ID        = "1234567890123456"   # Meta app id; with FACEBOOK_APP_SECRET (app_secrets) this enables "Continue with Facebook"
+  # OPS_GITHUB_CLIENT_ID   = "Ov23li..."   # GitHub OAuth App for the ops dashboard at /api/ops (callback https://<domain>/api/ops/auth/callback)
+  # OPS_GITHUB_USERS       = "1234567"     # who may sign in: numeric GitHub user ids, comma-separated
+  # OPS_SESSION_HOURS      = "12"
+  # SMTP_USER              = "..."
   # MAIL_FROM              = "noreply@expose.example.com"
   # FRIENDLY_CAPTCHA_EU    = "true"
 

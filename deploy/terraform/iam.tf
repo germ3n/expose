@@ -44,6 +44,13 @@ resource "google_project_iam_member" "cloudsql_client" {
   member   = "serviceAccount:${each.value}"
 }
 
+# The ops dashboard (/api/ops) reads the uptime check and the request counts: read-only, metrics only.
+resource "google_project_iam_member" "api_monitoring_viewer" {
+  project = var.project_id
+  role    = "roles/monitoring.viewer"
+  member  = "serviceAccount:${google_service_account.api.email}"
+}
+
 resource "google_storage_bucket_iam_member" "uploads" {
   for_each = local.backend_sas
   bucket   = google_storage_bucket.uploads.name

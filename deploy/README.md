@@ -69,3 +69,23 @@ prints its output (about a minute; `DRY_RUN=1` only shows the gcloud command):
 Without the script: `gcloud run jobs execute expose-invite --region europe-west3 --wait --args='^|^-m|app.cli|create-invite|--plan|pro'`
 (`--args` replaces the job's arguments for one run; `^|^` makes `|` the separator; without `--args` it lists), then
 read the output from the log: `gcloud logging read 'resource.type="cloud_run_job" AND resource.labels.job_name="expose-invite"' --freshness=10m --format='value(textPayload)'`.
+
+## Ops dashboard
+
+`https://<domain>/api/ops`: uptime and outages (from the uptime check and the 5xx counts in Cloud Monitoring),
+application health (mail delivery, failed or stuck jobs, payment failures, production on a stand-in or an insecure
+setting), sign-ups and accounts, revenue and plans, usage and invite numbers, integrations. Read-only and aggregates
+only: it shows no e-mail addresses, names, account ids or invite codes (a mail failure appears by its error class).
+Sign-in is with GitHub; the dashboard is off (404) until it is set up:
+
+1. GitHub → Settings → Developer settings → **OAuth Apps** → New: homepage `https://<domain>`, callback
+   `https://<domain>/api/ops/auth/callback`. Copy the client id and generate a client secret.
+2. `config.auto.tfvars` → `app_env`: `OPS_GITHUB_CLIENT_ID`, and `OPS_GITHUB_USERS` with the numeric GitHub user id
+   of each operator, comma-separated (ids, not logins: a login can be renamed and registered by someone else). Your
+   id: `curl -s https://api.github.com/users/<login> | jq .id`, or sign in once: the refusal page shows it.
+3. The secret as `OPS_GITHUB_CLIENT_SECRET`: locally in `terraform.tfvars` → `app_secrets`; for the GitHub workflow
+   add the key to the `APP_SECRET_KEYS` variable and the value once through `SECRET_OVERLAY`.
+4. Deploy (it also grants the API's service account `roles/monitoring.viewer` for the outage data). Use two-factor
+   authentication on every GitHub account on the list: it is the dashboard's only login.
+
+Sign-ins and refused attempts are posted to Telegram without saying who; the API log keeps the GitHub id.

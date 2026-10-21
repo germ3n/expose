@@ -1,5 +1,5 @@
 """Operator notifications: a new sign-up (plain or through an affiliate link), a successful or failed payment, a
-redeemed invite link.
+redeemed invite link, a sign-in to the ops dashboard.
 They go to the Telegram chat from TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID; without those they are only logged.
 A notification must never break or delay the request it belongs to: errors are logged and swallowed."""
 import logging
@@ -84,6 +84,11 @@ def invite_redeemed(db: Session, user: User, link) -> None:
                    else f"use {link.redeemed_count}")
     detail = f" ({', '.join(ref)})" if ref else ""
     queue(db, f"{tag(user)}🎟️ {what}{label}\n{plan} free for {link.duration_days} days{detail}{who(user)}")
+
+
+def ops_event(text: str) -> None:
+    """Sign-ins to the ops dashboard, as a security signal. Never who: the chat is outside the EU."""
+    send(f"📊 Ops dashboard: {text}")
 
 
 def payment_failed(user: User | None, what: str, cents: int | None, currency: str | None, reason: str | None = None,

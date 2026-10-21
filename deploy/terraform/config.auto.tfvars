@@ -21,6 +21,12 @@ app_env = {
   REFERRAL_MAX_REWARDED_SIGNUPS = "0"
   REFERRAL_REWARD_AFTER         = "payment"
 
+  # --- ops dashboard at https://<domain>/api/ops (aggregates only, no personal data; off until set up) ---
+  # GitHub OAuth App callback: https://<domain>/api/ops/auth/callback. Secret: OPS_GITHUB_CLIENT_SECRET in
+  # app_secrets. OPS_GITHUB_USERS: numeric GitHub user ids, comma-separated (deploy/README.md, "Ops dashboard").
+  OPS_GITHUB_CLIENT_ID = "Ov23liqJVv6AAs7WlBtb"          # paste the Client ID of the GitHub OAuth App, then uncomment
+  OPS_GITHUB_USERS = "185808187"       # germ3n
+
   # --- limits (values shown are the defaults; uncomment to change; "0" switches a limit off unless noted) ---
   # AUTH_RATE_LIMIT_PER_MINUTE     = "10"
   # SIGNUP_MAX_PER_IP              = "5"
