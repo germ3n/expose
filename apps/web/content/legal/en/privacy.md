@@ -186,7 +186,7 @@ We use the service providers named in sections 3 to 14. With service providers t
 
 Some service providers or their group companies are based in the USA (Google, Stripe, Anthropic, Resend). We base transfers there on the EU Commission's adequacy decision for the EU-US Data Privacy Framework where the recipient is certified, and otherwise on the EU Commission's standard contractual clauses (Art. 46(2)(c) GDPR). You can obtain a copy of the safeguards on request.
 
-For internal notifications about new registrations, payments and redeemed invite links, we use the messenger Telegram. We do not send it any personal data, only the type of event and the amount, or for an invite link its code and plan.
+For internal notifications about new registrations, payments and redeemed invite links, we use the messenger Telegram. We do not send it any personal data, only the type of event and the amount, or for an invite link the plan and how often the link has been used.
 
 Beyond that, we pass on data only where we are legally obliged to do so or where it is necessary to enforce claims.
 

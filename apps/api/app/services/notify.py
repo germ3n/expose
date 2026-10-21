@@ -70,13 +70,20 @@ def payment_succeeded(db: Session, user: User | None, what: str, cents: int | No
 
 
 def invite_redeemed(db: Session, user: User, link) -> None:
-    """`link`: the InviteLink (already counted). The code says which invite was used; the operator's label is free
-    text that may name a person, so like the e-mail address it is only sent with TELEGRAM_SHOW_EMAIL."""
-    label = f" „{link.note}“" if link.note and get_settings().telegram_show_email else ""
-    uses = f"{link.redeemed_count}/{link.max_redemptions}" if link.max_redemptions else f"{link.redeemed_count}"
+    """`link`: the InviteLink (already counted). The code and the operator's label can point at the person who got the
+    invite, so like the e-mail address they are only sent with TELEGRAM_SHOW_EMAIL; which invite was used shows in
+    `list-invites`. A shared invite (several uses) carries its use count, which says nothing about who used it."""
+    show = get_settings().telegram_show_email
+    label = f" „{link.note}“" if link.note and show else ""
     plan = link.plan.name.title() if link.plan else "?"
-    queue(db, f"{tag(user)}🎟️ Invite link used{label}\n{plan} free for {link.duration_days} days "
-              f"(code {link.code}, use {uses}){who(user)}")
+    single = link.max_redemptions == 1
+    what = "Single-use invite used" if single else "Invite link used"
+    ref = [f"code {link.code}"] if show else []
+    if not single:
+        ref.append(f"use {link.redeemed_count}/{link.max_redemptions}" if link.max_redemptions
+                   else f"use {link.redeemed_count}")
+    detail = f" ({', '.join(ref)})" if ref else ""
+    queue(db, f"{tag(user)}🎟️ {what}{label}\n{plan} free for {link.duration_days} days{detail}{who(user)}")
 
 
 def payment_failed(user: User | None, what: str, cents: int | None, currency: str | None, reason: str | None = None,

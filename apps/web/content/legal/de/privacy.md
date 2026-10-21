@@ -186,7 +186,7 @@ Wir setzen die in den Abschnitten 3 bis 14 genannten Dienstleister ein. Mit Dien
 
 Einige Dienstleister oder deren Konzerngesellschaften haben ihren Sitz in den USA (Google, Stripe, Anthropic, Resend). Eine Übermittlung dorthin stützen wir auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Empfänger zertifiziert ist, und im Übrigen auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Eine Kopie der Garantien erhalten Sie auf Anfrage.
 
-Für interne Benachrichtigungen über neue Registrierungen, Zahlungen und eingelöste Einladungslinks nutzen wir den Messenger Telegram. Dorthin übermitteln wir keine personenbezogenen Daten, sondern nur die Art des Ereignisses und den Betrag bzw. bei einem Einladungslink dessen Code und Tarif.
+Für interne Benachrichtigungen über neue Registrierungen, Zahlungen und eingelöste Einladungslinks nutzen wir den Messenger Telegram. Dorthin übermitteln wir keine personenbezogenen Daten, sondern nur die Art des Ereignisses und den Betrag bzw. bei einem Einladungslink den Tarif und wie oft der Link genutzt wurde.
 
 Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind oder es zur Durchsetzung von Ansprüchen nötig ist.
 

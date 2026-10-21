@@ -80,9 +80,10 @@ def test_redeem_grants_a_complimentary_plan_and_tells_telegram(client, db):
     assert plan["name"] == "pro" and plan["complimentary"] is True and plan["cancel_at_period_end"] is True
     assert plan["quota_total"] == 5 and plan["quota_used"] == 0
     assert billing.quota_available(db, _user(db).id)
-    msg = next(m for m in _telegram() if "Invite link used" in m)
-    assert link.code in msg and "Pro free for 30 days" in msg and "use 1/1" in msg
-    assert "Maier" not in msg and "anna@example.com" not in msg  # the chat is outside the EU: no personal data
+    msg = next(m for m in _telegram() if "invite used" in m.lower())
+    assert msg.startswith("🎟️ Single-use invite used\nPro free for 30 days")
+    # the chat is outside the EU: nothing that points at the person (a single-use code was made for one person)
+    assert link.code not in msg and "Maier" not in msg and "anna@example.com" not in msg
     db.refresh(link)
     assert link.redeemed_count == 1 and invites.status(link) == "used_up"
 
@@ -157,7 +158,7 @@ def test_link_opened_before_sign_up_is_redeemed_once_the_address_is_confirmed(cl
     assert invites.COOKIE not in client.cookies
     plan = _plan(client)
     assert plan["name"] == "ultra" and plan["complimentary"] is True
-    assert any("Invite link used" in m and link.code in m for m in _telegram())
+    assert any(m.startswith("🎟️ Single-use invite used\nUltra free") for m in _telegram())
 
 
 def test_label_and_address_reach_telegram_only_when_opted_in(client, db, monkeypatch):
@@ -167,8 +168,31 @@ def test_label_and_address_reach_telegram_only_when_opted_in(client, db, monkeyp
     get_settings.cache_clear()
     register(client)
     client.post("/api/invite/redeem", json={"code": _invite(db, note="newsletter").code})
-    msg = next(m for m in _telegram() if "Invite link used" in m)
-    assert "Invite link used „newsletter“" in msg and "anna@example.com" in msg
+    msg = next(m for m in _telegram() if "invite used" in m.lower())
+    # opted in to identifying details: label, address and the single-use code
+    assert "Single-use invite used „newsletter“" in msg and "anna@example.com" in msg and "(code " in msg
+
+
+def test_a_shared_invite_shows_its_use_count_but_not_its_code(client, db, monkeypatch):
+    link = _invite(db, max_redemptions=100)
+    register(client)
+    client.post("/api/invite/redeem", json={"code": link.code})
+    assert "🎟️ Invite link used\nPro free for 30 days (use 1/100)" in _telegram()
+    unlimited = _invite(db, max_redemptions=None)
+    client.post("/api/auth/logout")
+    register(client, "b@example.com")
+    client.post("/api/invite/redeem", json={"code": unlimited.code})
+    assert "🎟️ Invite link used\nPro free for 30 days (use 1)" in _telegram()
+    assert not any(link.code in m or unlimited.code in m for m in _telegram())
+
+    monkeypatch.setenv("TELEGRAM_SHOW_EMAIL", "true")  # opted in to identifying details: the code too
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    client.post("/api/auth/logout")
+    register(client, "c@example.com")
+    client.post("/api/invite/redeem", json={"code": link.code})
+    assert any(f"Pro free for 30 days (code {link.code}, use 2/100)" in m for m in _telegram())
 
 
 def test_the_link_keeps_its_language_whatever_the_browser_or_account_says(client, db):
