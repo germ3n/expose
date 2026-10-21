@@ -58,7 +58,7 @@ def test_create_validates_input_and_every_invite_expires(db):
     assert re.fullmatch(r"[A-Z2-9]{10}", link.code)
     assert timedelta(days=6, hours=23) < link.expires_at - utcnow() <= timedelta(days=7)
     assert (link.duration_days, link.max_redemptions, link.note) == (14, 3, "Spring promo")
-    assert invites.link_url(link.code).endswith(f"/api/invite/{link.code}")
+    assert invites.link_url(link.code) == f"http://localhost:3000/?invite={link.code}"  # forwarded by the web app
     assert invites.status(link) == "active"
     for bad in ({"valid_days": 0}, {"valid_days": 366}, {"duration_days": 0}, {"max_redemptions": 0}):
         with pytest.raises(ApiError) as exc:
@@ -125,7 +125,7 @@ def test_opening_the_link_signed_in_redeems_at_once(client, db):
     register(client)
     link = _invite(db)
     r = client.get(f"/api/invite/{link.code}", follow_redirects=False)
-    assert r.status_code == 302 and r.headers["location"].endswith("/de/account/billing?invite=redeemed")
+    assert r.status_code == 302 and r.headers["location"].endswith("/de/account/billing?invite_status=redeemed")
     assert _plan(client)["complimentary"] is True
     r = client.get(f"/api/invite/{link.code}", follow_redirects=False)  # single use: gone now
     assert r.status_code == 302 and "invite_error=invite_used_up" in r.headers["location"]
@@ -145,7 +145,9 @@ def test_invalid_or_expired_link_redirects_with_a_reason_and_sets_no_cookie(clie
 def test_link_opened_before_sign_up_is_redeemed_once_the_address_is_confirmed(client, db):
     link = _invite(db, plan_name="ultra", note="newsletter")
     r = client.get(f"/api/invite/{link.code}", follow_redirects=False, headers={"accept-language": "en-GB,en;q=0.8"})
-    assert r.status_code == 302 and r.headers["location"].endswith("/en/register?invite=pending")
+    assert r.status_code == 302 and r.headers["location"].endswith("/en/register?invite_status=pending")
+    # back on the web app the redirects never carry `invite=` (the web app would forward that to the API again)
+    assert "invite=" not in r.headers["location"].replace("invite_status=", "")
     assert client.cookies.get(invites.COOKIE) == link.code
     register(client, "late@example.com", verify=False)
     assert _plan(client) is None  # not before the confirmation
@@ -167,6 +169,12 @@ def test_label_and_address_reach_telegram_only_when_opted_in(client, db, monkeyp
     client.post("/api/invite/redeem", json={"code": _invite(db, note="newsletter").code})
     msg = next(m for m in _telegram() if "Invite link used" in m)
     assert "Invite link used „newsletter“" in msg and "anna@example.com" in msg
+
+
+def test_visitors_get_a_language_the_web_app_has(client, db):
+    link = _invite(db)
+    r = client.get(f"/api/invite/{link.code}", follow_redirects=False, headers={"accept-language": "es-ES,es;q=0.9"})
+    assert r.headers["location"].endswith("/de/register?invite_status=pending")  # no /es pages: the default
 
 
 def test_link_opened_signed_out_is_redeemed_at_login(client, db):
@@ -291,7 +299,7 @@ def test_cli_chosen_code(monkeypatch, capsys, client, db):
     assert (out["code"], out["plan"], out["duration_days"], out["max_uses"]) == ("FREE1MONTHPRO", "pro", 30, 100)
     register(client)
     r = client.get("/api/invite/free1monthpro", follow_redirects=False)  # the link works in any case
-    assert r.headers["location"].endswith("?invite=redeemed") and _plan(client)["complimentary"] is True
+    assert r.headers["location"].endswith("?invite_status=redeemed") and _plan(client)["complimentary"] is True
     for code, reason in (("FREE1MONTHPRO", "invite_code_taken"), ("x-1", "validation_error")):
         monkeypatch.setattr(sys, "argv", ["app.cli", "create-invite", "--plan", "pro", "--code", code])
         with pytest.raises(SystemExit, match=reason):
@@ -302,7 +310,7 @@ def test_cli_create_list_delete(monkeypatch, capsys):
     out = _cli(monkeypatch, capsys, "create-invite", "--plan", "starter", "--days", "14", "--expires-days", "10",
                "--max-uses", "0", "--note", "Launch")
     assert out["plan"] == "starter" and out["duration_days"] == 14 and out["max_uses"] is None
-    assert out["status"] == "active" and out["created_by"] == "cli" and out["url"].endswith(f"/api/invite/{out['code']}")
+    assert out["status"] == "active" and out["created_by"] == "cli" and out["url"].endswith(f"/?invite={out['code']}")
     assert [i["code"] for i in _cli(monkeypatch, capsys, "list-invites")] == [out["code"]]
     assert _cli(monkeypatch, capsys, "delete-invite", out["code"].lower()) == {"deleted": out["code"]}
     assert _cli(monkeypatch, capsys, "list-invites") == []

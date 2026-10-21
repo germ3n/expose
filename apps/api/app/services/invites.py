@@ -2,7 +2,8 @@
 `duration_days` of a plan for free, as a complimentary subscription (billing.grant_comp_plan). Every invite expires,
 and it can be redeemed `max_redemptions` times (NULL = unlimited), at most once per account.
 
-The link is <API_PUBLIC_URL>/api/invite/<CODE> (routers/invites.py): a signed-in account with a confirmed address gets
+The link is <APP_BASE_URL>/?invite=<CODE>, which the web app forwards to /api/invite/<CODE> (routers/invites.py;
+that URL works directly too): a signed-in account with a confirmed address gets
 the plan at once; anyone else gets the code in a cookie, and it is redeemed as soon as the account may use it (after
 sign-up and e-mail confirmation, a login, or an OAuth sign-in; `claim_pending`). Each redemption is reported to the
 operator's Telegram chat."""
@@ -40,7 +41,9 @@ def normalize(code: str | None) -> str | None:
 
 
 def link_url(code: str) -> str:
-    return f"{get_settings().api_public_url.rstrip('/')}/api/invite/{code}"
+    """The link to share. The web app forwards /?invite=CODE to /api/invite/CODE (apps/web/next.config.ts), which
+    works when shared directly too."""
+    return f"{get_settings().app_base_url.rstrip('/')}/?invite={code}"
 
 
 def status(link: InviteLink, now: datetime | None = None) -> str:

@@ -55,7 +55,8 @@ of `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`, and `alert_email` gets the alerts 
 
 An invite grants N days of a plan for free (a complimentary subscription with nothing at Stripe; it is not renewed,
 and buying a paid plan replaces it). Every invite expires; by default it can be used once. The link is
-`https://<domain>/api/invite/<CODE>`: signed in, the plan is added at once; otherwise the code is kept in a cookie and
+`https://<domain>/?invite=<CODE>` (the web app forwards it to `/api/invite/<CODE>`, which can also be shared as is;
+any case): signed in, the plan is added at once; otherwise the code is kept in a cookie and
 redeemed after sign-up + e-mail confirmation, a login or a Google/Apple/Facebook sign-in. Each redemption is posted to
 Telegram. Create, list and delete them with the `expose-invite` Cloud Run job (it lists by default;
 `--args` replaces the arguments for one execution; `^|^` makes `|` the separator so a label may contain commas):

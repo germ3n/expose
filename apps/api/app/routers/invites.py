@@ -13,7 +13,7 @@ from app.security import client_ip, ip_token, rate_limiter
 from app.services import accounts, invites
 
 router = APIRouter(tags=["invites"])
-_LOCALES = ("de", "en", "es")
+_LOCALES = ("de", "en")  # the web app's locales (apps/web/i18n/routing.ts)
 
 
 def _visitor_locale(request: Request) -> str:
@@ -26,8 +26,10 @@ def _visitor_locale(request: Request) -> str:
 
 @router.get("/invite/{code}", status_code=302, include_in_schema=False)
 def open_invite(code: str, request: Request, user: User | None = Depends(optional_user), db: Session = Depends(get_db)):
-    """The link that is shared. A signed-in, confirmed account gets the plan now and lands on its billing page;
-    anyone else gets the code remembered and goes on to sign up (it is redeemed once the account can use it)."""
+    """Where the shared link (/?invite=CODE, forwarded by the web app) ends up. A signed-in, confirmed account gets
+    the plan now and lands on its billing page; anyone else gets the code remembered and goes on to sign up (it is
+    redeemed once the account can use it). The redirects back carry `invite_status` / `invite_error`, never `invite`:
+    the web app would forward that here again."""
     rate_limiter.check(f"invite-open:{ip_token(client_ip(request))}", 60, window=3600)
     s = get_settings()
     base = s.app_base_url.rstrip("/")
@@ -42,9 +44,10 @@ def open_invite(code: str, request: Request, user: User | None = Depends(optiona
             invites.redeem(db, user, link.code)
         except ApiError as exc:
             return RedirectResponse(f"{billing_page}?invite_error={exc.code}", status_code=302)
-        return RedirectResponse(f"{billing_page}?invite=redeemed", status_code=302)
+        return RedirectResponse(f"{billing_page}?invite_status=redeemed", status_code=302)
     # signed in but not confirmed yet: the billing page asks for the confirmation; otherwise sign up first
-    target = f"{billing_page}?invite=pending" if user is not None else f"{base}/{locale}/register?invite=pending"
+    pending = "invite_status=pending"
+    target = f"{billing_page}?{pending}" if user is not None else f"{base}/{locale}/register?{pending}"
     resp = RedirectResponse(target, status_code=302)
     invites.remember(resp, link)
     return resp

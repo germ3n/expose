@@ -24,6 +24,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    // Shareable invite links: /?invite=CODE (or /de?invite=CODE) go to the API, which grants the plan or remembers
+    // the code until the visitor has an account (apps/api/app/routers/invites.py). Redirects run before proxy.ts,
+    // so the locale redirect does not drop the code. The API marks its own redirects with `invite_status`, never
+    // `invite`, so this cannot loop.
+    const invite = { type: "query" as const, key: "invite", value: "(?<code>[A-Za-z0-9]{6,16})" };
+    return [
+      { source: "/", has: [invite], destination: "/api/invite/:code", permanent: false },
+      { source: "/:locale(de|en)", has: [invite], destination: "/api/invite/:code", permanent: false },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
