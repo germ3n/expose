@@ -16,16 +16,16 @@ router = APIRouter(tags=["invites"])
 _LOCALES = ("de", "en")  # the web app's locales (apps/web/i18n/routing.ts)
 
 
-def _visitor_locale(request: Request) -> str:
-    for part in (request.headers.get("accept-language") or "").split(","):
-        lang = part.split(";")[0].strip()[:2].lower()
-        if lang in _LOCALES:
-            return lang
-    return "de"
+def _link_locale(lang: str | None) -> str:
+    """The language of the link that was opened: /en?invite=… arrives with lang=en, /?invite=… without, which is
+    German, as "/" always opens the German site. Like the web app (i18n/routing.ts: localeDetection off), neither
+    the browser's language nor the account's decides, so the link never switches the language the visitor sees."""
+    return lang if lang in _LOCALES else "de"
 
 
 @router.get("/invite/{code}", status_code=302, include_in_schema=False)
-def open_invite(code: str, request: Request, user: User | None = Depends(optional_user), db: Session = Depends(get_db)):
+def open_invite(code: str, request: Request, lang: str | None = None, user: User | None = Depends(optional_user),
+                db: Session = Depends(get_db)):
     """Where the shared link (/?invite=CODE, forwarded by the web app) ends up. A signed-in, confirmed account gets
     the plan now and lands on its billing page; anyone else gets the code remembered and goes on to sign up (it is
     redeemed once the account can use it). The redirects back carry `invite_status` / `invite_error`, never `invite`:
@@ -33,7 +33,7 @@ def open_invite(code: str, request: Request, user: User | None = Depends(optiona
     rate_limiter.check(f"invite-open:{ip_token(client_ip(request))}", 60, window=3600)
     s = get_settings()
     base = s.app_base_url.rstrip("/")
-    locale = user.locale if user is not None else _visitor_locale(request)
+    locale = _link_locale(lang)
     link = invites.find(db, code)
     state = invites.status(link) if link is not None else "not_found"
     if link is None or state != "active":

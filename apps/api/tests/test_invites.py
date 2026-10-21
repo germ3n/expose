@@ -144,7 +144,7 @@ def test_invalid_or_expired_link_redirects_with_a_reason_and_sets_no_cookie(clie
 
 def test_link_opened_before_sign_up_is_redeemed_once_the_address_is_confirmed(client, db):
     link = _invite(db, plan_name="ultra", note="newsletter")
-    r = client.get(f"/api/invite/{link.code}", follow_redirects=False, headers={"accept-language": "en-GB,en;q=0.8"})
+    r = client.get(f"/api/invite/{link.code}?lang=en", follow_redirects=False)  # opened as /en?invite=…
     assert r.status_code == 302 and r.headers["location"].endswith("/en/register?invite_status=pending")
     # back on the web app the redirects never carry `invite=` (the web app would forward that to the API again)
     assert "invite=" not in r.headers["location"].replace("invite_status=", "")
@@ -171,10 +171,21 @@ def test_label_and_address_reach_telegram_only_when_opted_in(client, db, monkeyp
     assert "Invite link used „newsletter“" in msg and "anna@example.com" in msg
 
 
-def test_visitors_get_a_language_the_web_app_has(client, db):
-    link = _invite(db)
-    r = client.get(f"/api/invite/{link.code}", follow_redirects=False, headers={"accept-language": "es-ES,es;q=0.9"})
-    assert r.headers["location"].endswith("/de/register?invite_status=pending")  # no /es pages: the default
+def test_the_link_keeps_its_language_whatever_the_browser_or_account_says(client, db):
+    def lands(path, **kw) -> str:
+        loc = client.get(path, follow_redirects=False, **kw).headers["location"]
+        return loc.split("localhost:3000", 1)[1]
+
+    link = _invite(db, max_redemptions=5)
+    english_browser = {"headers": {"accept-language": "en-US,en;q=0.9"}}
+    # signed out: /?invite=… is German like "/" itself, even in an English browser; /en?invite=… is English
+    assert lands(f"/api/invite/{link.code}", **english_browser) == "/de/register?invite_status=pending"
+    assert lands(f"/api/invite/{link.code}?lang=en") == "/en/register?invite_status=pending"
+    assert lands(f"/api/invite/{link.code}?lang=fr") == "/de/register?invite_status=pending"  # no such site
+    assert lands("/api/invite/NOPE234567?lang=en") == "/en?invite_error=invite_not_found"
+    # signed in with an English account: the link's language still decides
+    register(client, "eng@example.com", locale="en")
+    assert lands(f"/api/invite/{link.code}", **english_browser) == "/de/account/billing?invite_status=redeemed"
 
 
 def test_link_opened_signed_out_is_redeemed_at_login(client, db):
